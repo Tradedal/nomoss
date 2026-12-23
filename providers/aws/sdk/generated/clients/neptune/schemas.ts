@@ -4,31 +4,31 @@
 import { awsXmlList, awsXmlStruct } from "@nomoss/aws-sdk/rest-xml-codecs";
 import { apply } from "effect/Function";
 import {
+  isMaxCodePoints,
+  isMinLength,
+  isPattern,
+  Literal,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Literal as Schema_Literal,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z][0-9A-Za-z-:._]*$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z][0-9A-Za-z-:._]*$", "u")),
 );
 
 export const AddRoleToDBClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DBClusterIdentifier: Schema_String,
     RoleArn: Schema_String,
-    FeatureName: Schema_optionalKey(Schema_String),
+    FeatureName: optionalKey(Schema_String),
   }),
 );
 
@@ -36,8 +36,8 @@ export type AddRoleToDBClusterMessage = typeof AddRoleToDBClusterMessage.Type;
 
 export const DBClusterNotFoundFault = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      message: Schema_optionalKey(Schema_String),
+    Struct({
+      message: optionalKey(Schema_String),
     }),
   ),
 );
@@ -60,7 +60,7 @@ export type InvalidDBClusterStateFault = typeof InvalidDBClusterStateFault.Type;
 
 export const AddSourceIdentifierToSubscriptionMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SubscriptionName: Schema_String,
       SourceIdentifier: Schema_String,
     }),
@@ -87,7 +87,7 @@ export type DBSnapshotNotFoundFault = typeof DBSnapshotNotFoundFault.Type;
 
 export const ApplyPendingMaintenanceActionMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ResourceIdentifier: Schema_String,
       ApplyAction: Schema_String,
       OptInType: Schema_String,
@@ -208,21 +208,21 @@ export type StorageQuotaExceededFault = typeof StorageQuotaExceededFault.Type;
 export const CreateDBClusterEndpointOutput = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        DBClusterEndpointIdentifier: Schema_optionalKey(Schema_String),
-        DBClusterIdentifier: Schema_optionalKey(Schema_String),
-        DBClusterEndpointResourceIdentifier: Schema_optionalKey(Schema_String),
-        Endpoint: Schema_optionalKey(Schema_String),
-        Status: Schema_optionalKey(Schema_String),
-        EndpointType: Schema_optionalKey(Schema_String),
-        CustomEndpointType: Schema_optionalKey(Schema_String),
-        StaticMembers: Schema_optionalKey(
+      Struct({
+        DBClusterEndpointIdentifier: optionalKey(Schema_String),
+        DBClusterIdentifier: optionalKey(Schema_String),
+        DBClusterEndpointResourceIdentifier: optionalKey(Schema_String),
+        Endpoint: optionalKey(Schema_String),
+        Status: optionalKey(Schema_String),
+        EndpointType: optionalKey(Schema_String),
+        CustomEndpointType: optionalKey(Schema_String),
+        StaticMembers: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
-        ExcludedMembers: Schema_optionalKey(
+        ExcludedMembers: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
-        DBClusterEndpointArn: Schema_optionalKey(Schema_String),
+        DBClusterEndpointArn: optionalKey(Schema_String),
       }),
     ),
 );
@@ -333,10 +333,10 @@ export type GlobalClusterQuotaExceededFault =
   typeof GlobalClusterQuotaExceededFault.Type;
 
 export const DeleteDBClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DBClusterIdentifier: Schema_String,
-    SkipFinalSnapshot: Schema_optionalKey(Schema_Boolean),
-    FinalDBSnapshotIdentifier: Schema_optionalKey(Schema_String),
+    SkipFinalSnapshot: optionalKey(Schema_Boolean),
+    FinalDBSnapshotIdentifier: optionalKey(Schema_String),
   }),
 );
 
@@ -344,7 +344,7 @@ export type DeleteDBClusterMessage = typeof DeleteDBClusterMessage.Type;
 
 export const DeleteDBClusterEndpointMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBClusterEndpointIdentifier: Schema_String,
     }),
 );
@@ -369,7 +369,7 @@ export type InvalidDBClusterEndpointStateFault =
 
 export const DeleteDBClusterParameterGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBClusterParameterGroupName: Schema_String,
     }),
   );
@@ -384,7 +384,7 @@ export type InvalidDBParameterGroupStateFault =
 
 export const DeleteDBClusterSnapshotMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBClusterSnapshotIdentifier: Schema_String,
     }),
 );
@@ -393,10 +393,10 @@ export type DeleteDBClusterSnapshotMessage =
   typeof DeleteDBClusterSnapshotMessage.Type;
 
 export const DeleteDBInstanceMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DBInstanceIdentifier: Schema_String,
-    SkipFinalSnapshot: Schema_optionalKey(Schema_Boolean),
-    FinalDBSnapshotIdentifier: Schema_optionalKey(Schema_String),
+    SkipFinalSnapshot: optionalKey(Schema_Boolean),
+    FinalDBSnapshotIdentifier: optionalKey(Schema_String),
   }),
 );
 
@@ -409,7 +409,7 @@ export type DBSnapshotAlreadyExistsFault =
 
 export const DeleteDBParameterGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBParameterGroupName: Schema_String,
     }),
 );
@@ -418,7 +418,7 @@ export type DeleteDBParameterGroupMessage =
   typeof DeleteDBParameterGroupMessage.Type;
 
 export const DeleteDBSubnetGroupMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DBSubnetGroupName: Schema_String,
   }),
 );
@@ -431,7 +431,7 @@ export type InvalidDBSubnetStateFault = typeof InvalidDBSubnetStateFault.Type;
 
 export const DeleteEventSubscriptionMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SubscriptionName: Schema_String,
     }),
 );
@@ -452,7 +452,7 @@ export type DescribeDBClusterSnapshotAttributesMessage =
 
 export const DescribeValidDBInstanceModificationsMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBInstanceIdentifier: Schema_String,
     }),
   );
@@ -462,9 +462,9 @@ export type DescribeValidDBInstanceModificationsMessage =
 
 export const FailoverDBClusterMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBClusterIdentifier: Schema_optionalKey(Schema_String),
-      TargetDBInstanceIdentifier: Schema_optionalKey(Schema_String),
+    Struct({
+      DBClusterIdentifier: optionalKey(Schema_String),
+      TargetDBInstanceIdentifier: optionalKey(Schema_String),
     }),
   ),
 );
@@ -478,13 +478,13 @@ export type InvalidDBSecurityGroupStateFault =
 
 export const ModifyDBClusterEndpointMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBClusterEndpointIdentifier: Schema_String,
-      EndpointType: Schema_optionalKey(Schema_String),
-      StaticMembers: Schema_optionalKey(
+      EndpointType: optionalKey(Schema_String),
+      StaticMembers: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      ExcludedMembers: Schema_optionalKey(
+      ExcludedMembers: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
     }),
@@ -501,8 +501,8 @@ export type ModifyDBClusterEndpointOutput =
 export const DBClusterParameterGroupNameMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        DBClusterParameterGroupName: Schema_optionalKey(Schema_String),
+      Struct({
+        DBClusterParameterGroupName: optionalKey(Schema_String),
       }),
     ),
   );
@@ -512,13 +512,13 @@ export type DBClusterParameterGroupNameMessage =
 
 export const ModifyDBClusterSnapshotAttributeMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBClusterSnapshotIdentifier: Schema_String,
       AttributeName: Schema_String,
-      ValuesToAdd: Schema_optionalKey(
+      ValuesToAdd: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "AttributeValue", true),
       ),
-      ValuesToRemove: Schema_optionalKey(
+      ValuesToRemove: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "AttributeValue", true),
       ),
     }),
@@ -544,8 +544,8 @@ export type DBUpgradeDependencyFailureFault =
 export const DBParameterGroupNameMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        DBParameterGroupName: Schema_optionalKey(Schema_String),
+      Struct({
+        DBParameterGroupName: optionalKey(Schema_String),
       }),
     ),
 );
@@ -554,9 +554,9 @@ export type DBParameterGroupNameMessage =
   typeof DBParameterGroupNameMessage.Type;
 
 export const ModifyDBSubnetGroupMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DBSubnetGroupName: Schema_String,
-    DBSubnetGroupDescription: Schema_optionalKey(Schema_String),
+    DBSubnetGroupDescription: optionalKey(Schema_String),
     SubnetIds: awsXmlList(
       Schema_Array(Schema_String),
       "SubnetIdentifier",
@@ -573,14 +573,14 @@ export type SubnetAlreadyInUse = typeof SubnetAlreadyInUse.Type;
 
 export const ModifyEventSubscriptionMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SubscriptionName: Schema_String,
-      SnsTopicArn: Schema_optionalKey(Schema_String),
-      SourceType: Schema_optionalKey(Schema_String),
-      EventCategories: Schema_optionalKey(
+      SnsTopicArn: optionalKey(Schema_String),
+      SourceType: optionalKey(Schema_String),
+      EventCategories: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "EventCategory", true),
       ),
-      Enabled: Schema_optionalKey(Schema_Boolean),
+      Enabled: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -589,7 +589,7 @@ export type ModifyEventSubscriptionMessage =
 
 export const PromoteReadReplicaDBClusterMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBClusterIdentifier: Schema_String,
     }),
   );
@@ -598,9 +598,9 @@ export type PromoteReadReplicaDBClusterMessage =
   typeof PromoteReadReplicaDBClusterMessage.Type;
 
 export const RebootDBInstanceMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DBInstanceIdentifier: Schema_String,
-    ForceFailover: Schema_optionalKey(Schema_Boolean),
+    ForceFailover: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -623,7 +623,7 @@ export type RemoveSourceIdentifierFromSubscriptionMessage =
 
 export const RemoveTagsFromResourceMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResourceName: Schema_String,
       TagKeys: awsXmlList(Schema_Array(Schema_String), "member", true),
     }),
@@ -656,21 +656,21 @@ export type StopDBClusterMessage = typeof StopDBClusterMessage.Type;
 
 export const EventSubscription = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CustomerAwsId: Schema_optionalKey(Schema_String),
-      CustSubscriptionId: Schema_optionalKey(Schema_String),
-      SnsTopicArn: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      SubscriptionCreationTime: Schema_optionalKey(Schema_String),
-      SourceType: Schema_optionalKey(Schema_String),
-      SourceIdsList: Schema_optionalKey(
+    Struct({
+      CustomerAwsId: optionalKey(Schema_String),
+      CustSubscriptionId: optionalKey(Schema_String),
+      SnsTopicArn: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      SubscriptionCreationTime: optionalKey(Schema_String),
+      SourceType: optionalKey(Schema_String),
+      SourceIdsList: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SourceId", true),
       ),
-      EventCategoriesList: Schema_optionalKey(
+      EventCategoriesList: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "EventCategory", true),
       ),
-      Enabled: Schema_optionalKey(Schema_Boolean),
-      EventSubscriptionArn: Schema_optionalKey(Schema_String),
+      Enabled: optionalKey(Schema_Boolean),
+      EventSubscriptionArn: optionalKey(Schema_String),
     }).annotate({ identifier: "EventSubscription" }),
   ),
 );
@@ -679,9 +679,9 @@ export type EventSubscription = typeof EventSubscription.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Key: Schema_optionalKey(Schema_String),
-      Value: Schema_optionalKey(Schema_String),
+    Struct({
+      Key: optionalKey(Schema_String),
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "Tag" }),
   ),
 );
@@ -690,11 +690,11 @@ export type Tag = typeof Tag.Type;
 
 export const DBClusterParameterGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBClusterParameterGroupName: Schema_optionalKey(Schema_String),
-      DBParameterGroupFamily: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      DBClusterParameterGroupArn: Schema_optionalKey(Schema_String),
+    Struct({
+      DBClusterParameterGroupName: optionalKey(Schema_String),
+      DBParameterGroupFamily: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      DBClusterParameterGroupArn: optionalKey(Schema_String),
     }).annotate({ identifier: "DBClusterParameterGroup" }),
   ),
 );
@@ -703,38 +703,34 @@ export type DBClusterParameterGroup = typeof DBClusterParameterGroup.Type;
 
 export const DBClusterSnapshot = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      AvailabilityZones: Schema_optionalKey(
+    Struct({
+      AvailabilityZones: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "AvailabilityZone", true),
       ),
-      DBClusterSnapshotIdentifier: Schema_optionalKey(Schema_String),
-      DBClusterIdentifier: Schema_optionalKey(Schema_String),
-      SnapshotCreateTime: Schema_optionalKey(
+      DBClusterSnapshotIdentifier: optionalKey(Schema_String),
+      DBClusterIdentifier: optionalKey(Schema_String),
+      SnapshotCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      Engine: Schema_optionalKey(Schema_String),
-      AllocatedStorage: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      Status: Schema_optionalKey(Schema_String),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      VpcId: Schema_optionalKey(Schema_String),
-      ClusterCreateTime: Schema_optionalKey(
+      Engine: optionalKey(Schema_String),
+      AllocatedStorage: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Status: optionalKey(Schema_String),
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+      VpcId: optionalKey(Schema_String),
+      ClusterCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      MasterUsername: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      LicenseModel: Schema_optionalKey(Schema_String),
-      SnapshotType: Schema_optionalKey(Schema_String),
-      PercentProgress: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      StorageEncrypted: Schema_optionalKey(Schema_Boolean),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      DBClusterSnapshotArn: Schema_optionalKey(Schema_String),
-      SourceDBClusterSnapshotArn: Schema_optionalKey(Schema_String),
-      IAMDatabaseAuthenticationEnabled: Schema_optionalKey(Schema_Boolean),
-      StorageType: Schema_optionalKey(Schema_String),
+      MasterUsername: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      LicenseModel: optionalKey(Schema_String),
+      SnapshotType: optionalKey(Schema_String),
+      PercentProgress: optionalKey(Schema_Number.check(Schema_isFinite())),
+      StorageEncrypted: optionalKey(Schema_Boolean),
+      KmsKeyId: optionalKey(Schema_String),
+      DBClusterSnapshotArn: optionalKey(Schema_String),
+      SourceDBClusterSnapshotArn: optionalKey(Schema_String),
+      IAMDatabaseAuthenticationEnabled: optionalKey(Schema_Boolean),
+      StorageType: optionalKey(Schema_String),
     }).annotate({ identifier: "DBClusterSnapshot" }),
   ),
 );
@@ -743,11 +739,11 @@ export type DBClusterSnapshot = typeof DBClusterSnapshot.Type;
 
 export const DBParameterGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBParameterGroupName: Schema_optionalKey(Schema_String),
-      DBParameterGroupFamily: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      DBParameterGroupArn: Schema_optionalKey(Schema_String),
+    Struct({
+      DBParameterGroupName: optionalKey(Schema_String),
+      DBParameterGroupFamily: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      DBParameterGroupArn: optionalKey(Schema_String),
     }).annotate({ identifier: "DBParameterGroup" }),
   ),
 );
@@ -757,11 +753,11 @@ export type DBParameterGroup = typeof DBParameterGroup.Type;
 export const ServerlessV2ScalingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        MinCapacity: Schema_optionalKey(
+      Struct({
+        MinCapacity: optionalKey(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        MaxCapacity: Schema_optionalKey(
+        MaxCapacity: optionalKey(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       }).annotate({ identifier: "ServerlessV2ScalingConfiguration" }),
@@ -773,8 +769,8 @@ export type ServerlessV2ScalingConfiguration =
 
 export const GlobalClusterIdentifier = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
+    isMinLength(1),
+    isMaxCodePoints(255),
     schemaPattern.annotate({ identifier: "GlobalClusterIdentifier" }),
   ),
 );
@@ -782,7 +778,7 @@ export const GlobalClusterIdentifier = /* @__PURE__ */ initializeSchema(() =>
 export type GlobalClusterIdentifier = typeof GlobalClusterIdentifier.Type;
 
 export const Filter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String,
     Values: awsXmlList(Schema_Array(Schema_String), "Value", true),
   }).annotate({ identifier: "Filter" }),
@@ -792,21 +788,21 @@ export type Filter = typeof Filter.Type;
 
 export const DBClusterEndpoint = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBClusterEndpointIdentifier: Schema_optionalKey(Schema_String),
-      DBClusterIdentifier: Schema_optionalKey(Schema_String),
-      DBClusterEndpointResourceIdentifier: Schema_optionalKey(Schema_String),
-      Endpoint: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      EndpointType: Schema_optionalKey(Schema_String),
-      CustomEndpointType: Schema_optionalKey(Schema_String),
-      StaticMembers: Schema_optionalKey(
+    Struct({
+      DBClusterEndpointIdentifier: optionalKey(Schema_String),
+      DBClusterIdentifier: optionalKey(Schema_String),
+      DBClusterEndpointResourceIdentifier: optionalKey(Schema_String),
+      Endpoint: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      EndpointType: optionalKey(Schema_String),
+      CustomEndpointType: optionalKey(Schema_String),
+      StaticMembers: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      ExcludedMembers: Schema_optionalKey(
+      ExcludedMembers: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      DBClusterEndpointArn: Schema_optionalKey(Schema_String),
+      DBClusterEndpointArn: optionalKey(Schema_String),
     }).annotate({ identifier: "DBClusterEndpoint" }),
   ),
 );
@@ -815,9 +811,9 @@ export type DBClusterEndpoint = typeof DBClusterEndpoint.Type;
 
 export const EventCategoriesMap = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SourceType: Schema_optionalKey(Schema_String),
-      EventCategories: Schema_optionalKey(
+    Struct({
+      SourceType: optionalKey(Schema_String),
+      EventCategories: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "EventCategory", true),
       ),
     }).annotate({ identifier: "EventCategoriesMap" }),
@@ -827,13 +823,13 @@ export const EventCategoriesMap = /* @__PURE__ */ initializeSchema(() =>
 export type EventCategoriesMap = typeof EventCategoriesMap.Type;
 
 export const SourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("db-instance"),
-    Schema_Literal("db-parameter-group"),
-    Schema_Literal("db-security-group"),
-    Schema_Literal("db-snapshot"),
-    Schema_Literal("db-cluster"),
-    Schema_Literal("db-cluster-snapshot"),
+  Union([
+    Literal("db-instance"),
+    Literal("db-parameter-group"),
+    Literal("db-security-group"),
+    Literal("db-snapshot"),
+    Literal("db-cluster"),
+    Literal("db-cluster-snapshot"),
   ]).annotate({ identifier: "SourceType" }),
 );
 
@@ -842,11 +838,11 @@ export type SourceType = typeof SourceType.Type;
 export const CloudwatchLogsExportConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        EnableLogTypes: Schema_optionalKey(
+      Struct({
+        EnableLogTypes: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
-        DisableLogTypes: Schema_optionalKey(
+        DisableLogTypes: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
       }).annotate({ identifier: "CloudwatchLogsExportConfiguration" }),
@@ -858,19 +854,19 @@ export type CloudwatchLogsExportConfiguration =
 
 export const PendingMaintenanceAction = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Action: Schema_optionalKey(Schema_String),
-      AutoAppliedAfterDate: Schema_optionalKey(
+    Struct({
+      Action: optionalKey(Schema_String),
+      AutoAppliedAfterDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      ForcedApplyDate: Schema_optionalKey(
+      ForcedApplyDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      OptInStatus: Schema_optionalKey(Schema_String),
-      CurrentApplyDate: Schema_optionalKey(
+      OptInStatus: optionalKey(Schema_String),
+      CurrentApplyDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      Description: Schema_optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
     }).annotate({ identifier: "PendingMaintenanceAction" }),
   ),
 );
@@ -879,9 +875,9 @@ export type PendingMaintenanceAction = typeof PendingMaintenanceAction.Type;
 
 export const DBClusterOptionGroupStatus = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBClusterOptionGroupName: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
+    Struct({
+      DBClusterOptionGroupName: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
     }).annotate({ identifier: "DBClusterOptionGroupStatus" }),
   ),
 );
@@ -890,11 +886,11 @@ export type DBClusterOptionGroupStatus = typeof DBClusterOptionGroupStatus.Type;
 
 export const DBClusterMember = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBInstanceIdentifier: Schema_optionalKey(Schema_String),
-      IsClusterWriter: Schema_optionalKey(Schema_Boolean),
-      DBClusterParameterGroupStatus: Schema_optionalKey(Schema_String),
-      PromotionTier: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+    Struct({
+      DBInstanceIdentifier: optionalKey(Schema_String),
+      IsClusterWriter: optionalKey(Schema_Boolean),
+      DBClusterParameterGroupStatus: optionalKey(Schema_String),
+      PromotionTier: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "DBClusterMember" }),
   ),
 );
@@ -903,9 +899,9 @@ export type DBClusterMember = typeof DBClusterMember.Type;
 
 export const VpcSecurityGroupMembership = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      VpcSecurityGroupId: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
+    Struct({
+      VpcSecurityGroupId: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
     }).annotate({ identifier: "VpcSecurityGroupMembership" }),
   ),
 );
@@ -914,10 +910,10 @@ export type VpcSecurityGroupMembership = typeof VpcSecurityGroupMembership.Type;
 
 export const DBClusterRole = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      RoleArn: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      FeatureName: Schema_optionalKey(Schema_String),
+    Struct({
+      RoleArn: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      FeatureName: optionalKey(Schema_String),
     }).annotate({ identifier: "DBClusterRole" }),
   ),
 );
@@ -927,11 +923,11 @@ export type DBClusterRole = typeof DBClusterRole.Type;
 export const ServerlessV2ScalingConfigurationInfo =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        MinCapacity: Schema_optionalKey(
+      Struct({
+        MinCapacity: optionalKey(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        MaxCapacity: Schema_optionalKey(
+        MaxCapacity: optionalKey(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       }).annotate({ identifier: "ServerlessV2ScalingConfigurationInfo" }),
@@ -943,10 +939,10 @@ export type ServerlessV2ScalingConfigurationInfo =
 
 export const Endpoint = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Address: Schema_optionalKey(Schema_String),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      HostedZoneId: Schema_optionalKey(Schema_String),
+    Struct({
+      Address: optionalKey(Schema_String),
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+      HostedZoneId: optionalKey(Schema_String),
     }).annotate({ identifier: "Endpoint" }),
   ),
 );
@@ -955,9 +951,9 @@ export type Endpoint = typeof Endpoint.Type;
 
 export const DBSecurityGroupMembership = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBSecurityGroupName: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
+    Struct({
+      DBSecurityGroupName: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
     }).annotate({ identifier: "DBSecurityGroupMembership" }),
   ),
 );
@@ -966,9 +962,9 @@ export type DBSecurityGroupMembership = typeof DBSecurityGroupMembership.Type;
 
 export const DBParameterGroupStatus = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBParameterGroupName: Schema_optionalKey(Schema_String),
-      ParameterApplyStatus: Schema_optionalKey(Schema_String),
+    Struct({
+      DBParameterGroupName: optionalKey(Schema_String),
+      ParameterApplyStatus: optionalKey(Schema_String),
     }).annotate({ identifier: "DBParameterGroupStatus" }),
   ),
 );
@@ -977,9 +973,9 @@ export type DBParameterGroupStatus = typeof DBParameterGroupStatus.Type;
 
 export const OptionGroupMembership = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      OptionGroupName: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
+    Struct({
+      OptionGroupName: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
     }).annotate({ identifier: "OptionGroupMembership" }),
   ),
 );
@@ -988,11 +984,11 @@ export type OptionGroupMembership = typeof OptionGroupMembership.Type;
 
 export const DBInstanceStatusInfo = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      StatusType: Schema_optionalKey(Schema_String),
-      Normal: Schema_optionalKey(Schema_Boolean),
-      Status: Schema_optionalKey(Schema_String),
-      Message: Schema_optionalKey(Schema_String),
+    Struct({
+      StatusType: optionalKey(Schema_String),
+      Normal: optionalKey(Schema_Boolean),
+      Status: optionalKey(Schema_String),
+      Message: optionalKey(Schema_String),
     }).annotate({ identifier: "DBInstanceStatusInfo" }),
   ),
 );
@@ -1001,11 +997,11 @@ export type DBInstanceStatusInfo = typeof DBInstanceStatusInfo.Type;
 
 export const DomainMembership = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Domain: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      FQDN: Schema_optionalKey(Schema_String),
-      IAMRoleName: Schema_optionalKey(Schema_String),
+    Struct({
+      Domain: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      FQDN: optionalKey(Schema_String),
+      IAMRoleName: optionalKey(Schema_String),
     }).annotate({ identifier: "DomainMembership" }),
   ),
 );
@@ -1014,12 +1010,12 @@ export type DomainMembership = typeof DomainMembership.Type;
 
 export const GlobalClusterMember = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBClusterArn: Schema_optionalKey(Schema_String),
-      Readers: Schema_optionalKey(
+    Struct({
+      DBClusterArn: optionalKey(Schema_String),
+      Readers: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      IsWriter: Schema_optionalKey(Schema_Boolean),
+      IsWriter: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "GlobalClusterMember" }),
   ),
 );
@@ -1027,19 +1023,18 @@ export const GlobalClusterMember = /* @__PURE__ */ initializeSchema(() =>
 export type GlobalClusterMember = typeof GlobalClusterMember.Type;
 
 export const ApplyMethod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("immediate"),
-    Schema_Literal("pending-reboot"),
-  ]).annotate({ identifier: "ApplyMethod" }),
+  Union([Literal("immediate"), Literal("pending-reboot")]).annotate({
+    identifier: "ApplyMethod",
+  }),
 );
 
 export type ApplyMethod = typeof ApplyMethod.Type;
 
 export const DBClusterSnapshotAttribute = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      AttributeName: Schema_optionalKey(Schema_String),
-      AttributeValues: Schema_optionalKey(
+    Struct({
+      AttributeName: optionalKey(Schema_String),
+      AttributeValues: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "AttributeValue", true),
       ),
     }).annotate({ identifier: "DBClusterSnapshotAttribute" }),
@@ -1050,9 +1045,9 @@ export type DBClusterSnapshotAttribute = typeof DBClusterSnapshotAttribute.Type;
 
 export const CharacterSet = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CharacterSetName: Schema_optionalKey(Schema_String),
-      CharacterSetDescription: Schema_optionalKey(Schema_String),
+    Struct({
+      CharacterSetName: optionalKey(Schema_String),
+      CharacterSetDescription: optionalKey(Schema_String),
     }).annotate({ identifier: "CharacterSet" }),
   ),
 );
@@ -1061,13 +1056,13 @@ export type CharacterSet = typeof CharacterSet.Type;
 
 export const UpgradeTarget = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      AutoUpgrade: Schema_optionalKey(Schema_Boolean),
-      IsMajorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-      SupportsGlobalDatabases: Schema_optionalKey(Schema_Boolean),
+    Struct({
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      AutoUpgrade: optionalKey(Schema_Boolean),
+      IsMajorVersionUpgrade: optionalKey(Schema_Boolean),
+      SupportsGlobalDatabases: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "UpgradeTarget" }),
   ),
 );
@@ -1076,8 +1071,8 @@ export type UpgradeTarget = typeof UpgradeTarget.Type;
 
 export const Timezone = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      TimezoneName: Schema_optionalKey(Schema_String),
+    Struct({
+      TimezoneName: optionalKey(Schema_String),
     }).annotate({ identifier: "Timezone" }),
   ),
 );
@@ -1086,22 +1081,39 @@ export type Timezone = typeof Timezone.Type;
 
 export const AvailabilityZone = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
+    Struct({
+      Name: optionalKey(Schema_String),
     }).annotate({ identifier: "AvailabilityZone" }),
   ),
 );
 
 export type AvailabilityZone = typeof AvailabilityZone.Type;
 
+export const ServerlessV2FeaturesSupport = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Struct({
+        MinCapacity: optionalKey(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+        MaxCapacity: optionalKey(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      }).annotate({ identifier: "ServerlessV2FeaturesSupport" }),
+    ),
+);
+
+export type ServerlessV2FeaturesSupport =
+  typeof ServerlessV2FeaturesSupport.Type;
+
 export const PendingCloudwatchLogsExports = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        LogTypesToEnable: Schema_optionalKey(
+      Struct({
+        LogTypesToEnable: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
-        LogTypesToDisable: Schema_optionalKey(
+        LogTypesToDisable: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
       }).annotate({ identifier: "PendingCloudwatchLogsExports" }),
@@ -1112,10 +1124,10 @@ export type PendingCloudwatchLogsExports =
   typeof PendingCloudwatchLogsExports.Type;
 
 export const FailoverStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("pending"),
-    Schema_Literal("failing-over"),
-    Schema_Literal("cancelling"),
+  Union([
+    Literal("pending"),
+    Literal("failing-over"),
+    Literal("cancelling"),
   ]).annotate({ identifier: "FailoverStatus" }),
 );
 
@@ -1123,10 +1135,10 @@ export type FailoverStatus = typeof FailoverStatus.Type;
 
 export const Range = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      From: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      To: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Step: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+    Struct({
+      From: optionalKey(Schema_Number.check(Schema_isFinite())),
+      To: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Step: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "Range" }),
   ),
 );
@@ -1135,11 +1147,11 @@ export type Range = typeof Range.Type;
 
 export const DoubleRange = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      From: Schema_optionalKey(
+    Struct({
+      From: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      To: Schema_optionalKey(
+      To: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "DoubleRange" }),
@@ -1151,8 +1163,8 @@ export type DoubleRange = typeof DoubleRange.Type;
 export const AddSourceIdentifierToSubscriptionResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        EventSubscription: Schema_optionalKey(EventSubscription),
+      Struct({
+        EventSubscription: optionalKey(EventSubscription),
       }),
     ),
   );
@@ -1174,9 +1186,9 @@ export type DeleteEventSubscriptionResult =
 
 export const EventSubscriptionsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      EventSubscriptionsList: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      EventSubscriptionsList: optionalKey(
         awsXmlList(Schema_Array(EventSubscription), "EventSubscription", true),
       ),
     }),
@@ -1198,7 +1210,7 @@ export type RemoveSourceIdentifierFromSubscriptionResult =
   typeof RemoveSourceIdentifierFromSubscriptionResult.Type;
 
 export const AddTagsToResourceMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceName: Schema_String,
     Tags: awsXmlList(Schema_Array(Tag), "Tag", true),
   }),
@@ -1208,11 +1220,11 @@ export type AddTagsToResourceMessage = typeof AddTagsToResourceMessage.Type;
 
 export const CopyDBClusterParameterGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SourceDBClusterParameterGroupIdentifier: Schema_String,
       TargetDBClusterParameterGroupIdentifier: Schema_String,
       TargetDBClusterParameterGroupDescription: Schema_String,
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
   );
 
@@ -1221,13 +1233,13 @@ export type CopyDBClusterParameterGroupMessage =
 
 export const CopyDBClusterSnapshotMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SourceDBClusterSnapshotIdentifier: Schema_String,
       TargetDBClusterSnapshotIdentifier: Schema_String,
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      PreSignedUrl: Schema_optionalKey(Schema_String),
-      CopyTags: Schema_optionalKey(Schema_Boolean),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      KmsKeyId: optionalKey(Schema_String),
+      PreSignedUrl: optionalKey(Schema_String),
+      CopyTags: optionalKey(Schema_Boolean),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
 );
 
@@ -1236,11 +1248,11 @@ export type CopyDBClusterSnapshotMessage =
 
 export const CopyDBParameterGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SourceDBParameterGroupIdentifier: Schema_String,
       TargetDBParameterGroupIdentifier: Schema_String,
       TargetDBParameterGroupDescription: Schema_String,
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
 );
 
@@ -1249,17 +1261,17 @@ export type CopyDBParameterGroupMessage =
 
 export const CreateDBClusterEndpointMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBClusterIdentifier: Schema_String,
       DBClusterEndpointIdentifier: Schema_String,
       EndpointType: Schema_String,
-      StaticMembers: Schema_optionalKey(
+      StaticMembers: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      ExcludedMembers: Schema_optionalKey(
+      ExcludedMembers: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
 );
 
@@ -1268,11 +1280,11 @@ export type CreateDBClusterEndpointMessage =
 
 export const CreateDBClusterParameterGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBClusterParameterGroupName: Schema_String,
       DBParameterGroupFamily: Schema_String,
       Description: Schema_String,
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
   );
 
@@ -1281,10 +1293,10 @@ export type CreateDBClusterParameterGroupMessage =
 
 export const CreateDBClusterSnapshotMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBClusterSnapshotIdentifier: Schema_String,
       DBClusterIdentifier: Schema_String,
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
 );
 
@@ -1292,64 +1304,58 @@ export type CreateDBClusterSnapshotMessage =
   typeof CreateDBClusterSnapshotMessage.Type;
 
 export const CreateDBInstanceMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DBName: Schema_optionalKey(Schema_String),
+  Struct({
+    DBName: optionalKey(Schema_String),
     DBInstanceIdentifier: Schema_String,
-    AllocatedStorage: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
+    AllocatedStorage: optionalKey(Schema_Number.check(Schema_isFinite())),
     DBInstanceClass: Schema_String,
     Engine: Schema_String,
-    MasterUsername: Schema_optionalKey(Schema_String),
-    MasterUserPassword: Schema_optionalKey(Schema_String),
-    DBSecurityGroups: Schema_optionalKey(
+    MasterUsername: optionalKey(Schema_String),
+    MasterUserPassword: optionalKey(Schema_String),
+    DBSecurityGroups: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "DBSecurityGroupName", true),
     ),
-    VpcSecurityGroupIds: Schema_optionalKey(
+    VpcSecurityGroupIds: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "VpcSecurityGroupId", true),
     ),
-    AvailabilityZone: Schema_optionalKey(Schema_String),
-    DBSubnetGroupName: Schema_optionalKey(Schema_String),
-    PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-    DBParameterGroupName: Schema_optionalKey(Schema_String),
-    BackupRetentionPeriod: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
-    PreferredBackupWindow: Schema_optionalKey(Schema_String),
-    Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    MultiAZ: Schema_optionalKey(Schema_Boolean),
-    EngineVersion: Schema_optionalKey(Schema_String),
-    AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-    LicenseModel: Schema_optionalKey(Schema_String),
-    Iops: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    OptionGroupName: Schema_optionalKey(Schema_String),
-    CharacterSetName: Schema_optionalKey(Schema_String),
-    PubliclyAccessible: Schema_optionalKey(Schema_Boolean),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    AvailabilityZone: optionalKey(Schema_String),
+    DBSubnetGroupName: optionalKey(Schema_String),
+    PreferredMaintenanceWindow: optionalKey(Schema_String),
+    DBParameterGroupName: optionalKey(Schema_String),
+    BackupRetentionPeriod: optionalKey(Schema_Number.check(Schema_isFinite())),
+    PreferredBackupWindow: optionalKey(Schema_String),
+    Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+    MultiAZ: optionalKey(Schema_Boolean),
+    EngineVersion: optionalKey(Schema_String),
+    AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+    LicenseModel: optionalKey(Schema_String),
+    Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+    OptionGroupName: optionalKey(Schema_String),
+    CharacterSetName: optionalKey(Schema_String),
+    PubliclyAccessible: optionalKey(Schema_Boolean),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     DBClusterIdentifier: Schema_String,
-    StorageType: Schema_optionalKey(Schema_String),
-    TdeCredentialArn: Schema_optionalKey(Schema_String),
-    TdeCredentialPassword: Schema_optionalKey(
+    StorageType: optionalKey(Schema_String),
+    TdeCredentialArn: optionalKey(Schema_String),
+    TdeCredentialPassword: optionalKey(
       Schema_String.annotate({ format: "password" }),
     ),
-    StorageEncrypted: Schema_optionalKey(Schema_Boolean),
-    KmsKeyId: Schema_optionalKey(Schema_String),
-    Domain: Schema_optionalKey(Schema_String),
-    CopyTagsToSnapshot: Schema_optionalKey(Schema_Boolean),
-    MonitoringInterval: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
-    MonitoringRoleArn: Schema_optionalKey(Schema_String),
-    DomainIAMRoleName: Schema_optionalKey(Schema_String),
-    PromotionTier: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    Timezone: Schema_optionalKey(Schema_String),
-    EnableIAMDatabaseAuthentication: Schema_optionalKey(Schema_Boolean),
-    EnablePerformanceInsights: Schema_optionalKey(Schema_Boolean),
-    PerformanceInsightsKMSKeyId: Schema_optionalKey(Schema_String),
-    EnableCloudwatchLogsExports: Schema_optionalKey(
+    StorageEncrypted: optionalKey(Schema_Boolean),
+    KmsKeyId: optionalKey(Schema_String),
+    Domain: optionalKey(Schema_String),
+    CopyTagsToSnapshot: optionalKey(Schema_Boolean),
+    MonitoringInterval: optionalKey(Schema_Number.check(Schema_isFinite())),
+    MonitoringRoleArn: optionalKey(Schema_String),
+    DomainIAMRoleName: optionalKey(Schema_String),
+    PromotionTier: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Timezone: optionalKey(Schema_String),
+    EnableIAMDatabaseAuthentication: optionalKey(Schema_Boolean),
+    EnablePerformanceInsights: optionalKey(Schema_Boolean),
+    PerformanceInsightsKMSKeyId: optionalKey(Schema_String),
+    EnableCloudwatchLogsExports: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "member", true),
     ),
-    DeletionProtection: Schema_optionalKey(Schema_Boolean),
+    DeletionProtection: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1357,11 +1363,11 @@ export type CreateDBInstanceMessage = typeof CreateDBInstanceMessage.Type;
 
 export const CreateDBParameterGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBParameterGroupName: Schema_String,
       DBParameterGroupFamily: Schema_String,
       Description: Schema_String,
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
 );
 
@@ -1369,7 +1375,7 @@ export type CreateDBParameterGroupMessage =
   typeof CreateDBParameterGroupMessage.Type;
 
 export const CreateDBSubnetGroupMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DBSubnetGroupName: Schema_String,
     DBSubnetGroupDescription: Schema_String,
     SubnetIds: awsXmlList(
@@ -1377,7 +1383,7 @@ export const CreateDBSubnetGroupMessage = /* @__PURE__ */ initializeSchema(() =>
       "SubnetIdentifier",
       true,
     ),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
   }),
 );
 
@@ -1385,18 +1391,18 @@ export type CreateDBSubnetGroupMessage = typeof CreateDBSubnetGroupMessage.Type;
 
 export const CreateEventSubscriptionMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SubscriptionName: Schema_String,
       SnsTopicArn: Schema_String,
-      SourceType: Schema_optionalKey(Schema_String),
-      EventCategories: Schema_optionalKey(
+      SourceType: optionalKey(Schema_String),
+      EventCategories: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "EventCategory", true),
       ),
-      SourceIds: Schema_optionalKey(
+      SourceIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SourceId", true),
       ),
-      Enabled: Schema_optionalKey(Schema_Boolean),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Enabled: optionalKey(Schema_Boolean),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
 );
 
@@ -1405,8 +1411,8 @@ export type CreateEventSubscriptionMessage =
 
 export const TagListMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      TagList: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    Struct({
+      TagList: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
   ),
 );
@@ -1416,8 +1422,8 @@ export type TagListMessage = typeof TagListMessage.Type;
 export const CopyDBClusterParameterGroupResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        DBClusterParameterGroup: Schema_optionalKey(DBClusterParameterGroup),
+      Struct({
+        DBClusterParameterGroup: optionalKey(DBClusterParameterGroup),
       }),
     ),
   );
@@ -1434,9 +1440,9 @@ export type CreateDBClusterParameterGroupResult =
 export const DBClusterParameterGroupsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Marker: Schema_optionalKey(Schema_String),
-        DBClusterParameterGroups: Schema_optionalKey(
+      Struct({
+        Marker: optionalKey(Schema_String),
+        DBClusterParameterGroups: optionalKey(
           awsXmlList(
             Schema_Array(DBClusterParameterGroup),
             "DBClusterParameterGroup",
@@ -1453,8 +1459,8 @@ export type DBClusterParameterGroupsMessage =
 export const CopyDBClusterSnapshotResult = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        DBClusterSnapshot: Schema_optionalKey(DBClusterSnapshot),
+      Struct({
+        DBClusterSnapshot: optionalKey(DBClusterSnapshot),
       }),
     ),
 );
@@ -1474,9 +1480,9 @@ export type DeleteDBClusterSnapshotResult =
 
 export const DBClusterSnapshotMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      DBClusterSnapshots: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      DBClusterSnapshots: optionalKey(
         awsXmlList(Schema_Array(DBClusterSnapshot), "DBClusterSnapshot", true),
       ),
     }),
@@ -1487,8 +1493,8 @@ export type DBClusterSnapshotMessage = typeof DBClusterSnapshotMessage.Type;
 
 export const CopyDBParameterGroupResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBParameterGroup: Schema_optionalKey(DBParameterGroup),
+    Struct({
+      DBParameterGroup: optionalKey(DBParameterGroup),
     }),
   ),
 );
@@ -1502,9 +1508,9 @@ export type CreateDBParameterGroupResult =
 
 export const DBParameterGroupsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      DBParameterGroups: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      DBParameterGroups: optionalKey(
         awsXmlList(Schema_Array(DBParameterGroup), "DBParameterGroup", true),
       ),
     }),
@@ -1515,35 +1521,35 @@ export type DBParameterGroupsMessage = typeof DBParameterGroupsMessage.Type;
 
 export const RestoreDBClusterFromSnapshotMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AvailabilityZones: Schema_optionalKey(
+    Struct({
+      AvailabilityZones: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "AvailabilityZone", true),
       ),
       DBClusterIdentifier: Schema_String,
       SnapshotIdentifier: Schema_String,
       Engine: Schema_String,
-      EngineVersion: Schema_optionalKey(Schema_String),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      DBSubnetGroupName: Schema_optionalKey(Schema_String),
-      DatabaseName: Schema_optionalKey(Schema_String),
-      OptionGroupName: Schema_optionalKey(Schema_String),
-      VpcSecurityGroupIds: Schema_optionalKey(
+      EngineVersion: optionalKey(Schema_String),
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DBSubnetGroupName: optionalKey(Schema_String),
+      DatabaseName: optionalKey(Schema_String),
+      OptionGroupName: optionalKey(Schema_String),
+      VpcSecurityGroupIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "VpcSecurityGroupId", true),
       ),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      EnableIAMDatabaseAuthentication: Schema_optionalKey(Schema_Boolean),
-      EnableCloudwatchLogsExports: Schema_optionalKey(
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      KmsKeyId: optionalKey(Schema_String),
+      EnableIAMDatabaseAuthentication: optionalKey(Schema_Boolean),
+      EnableCloudwatchLogsExports: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      DBClusterParameterGroupName: Schema_optionalKey(Schema_String),
-      DeletionProtection: Schema_optionalKey(Schema_Boolean),
-      CopyTagsToSnapshot: Schema_optionalKey(Schema_Boolean),
-      ServerlessV2ScalingConfiguration: Schema_optionalKey(
+      DBClusterParameterGroupName: optionalKey(Schema_String),
+      DeletionProtection: optionalKey(Schema_Boolean),
+      CopyTagsToSnapshot: optionalKey(Schema_Boolean),
+      ServerlessV2ScalingConfiguration: optionalKey(
         ServerlessV2ScalingConfiguration,
       ),
-      StorageType: Schema_optionalKey(Schema_String),
-      NetworkType: Schema_optionalKey(Schema_String),
+      StorageType: optionalKey(Schema_String),
+      NetworkType: optionalKey(Schema_String),
     }),
   );
 
@@ -1552,33 +1558,33 @@ export type RestoreDBClusterFromSnapshotMessage =
 
 export const RestoreDBClusterToPointInTimeMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBClusterIdentifier: Schema_String,
-      RestoreType: Schema_optionalKey(Schema_String),
+      RestoreType: optionalKey(Schema_String),
       SourceDBClusterIdentifier: Schema_String,
-      RestoreToTime: Schema_optionalKey(
+      RestoreToTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      UseLatestRestorableTime: Schema_optionalKey(Schema_Boolean),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      DBSubnetGroupName: Schema_optionalKey(Schema_String),
-      OptionGroupName: Schema_optionalKey(Schema_String),
-      VpcSecurityGroupIds: Schema_optionalKey(
+      UseLatestRestorableTime: optionalKey(Schema_Boolean),
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DBSubnetGroupName: optionalKey(Schema_String),
+      OptionGroupName: optionalKey(Schema_String),
+      VpcSecurityGroupIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "VpcSecurityGroupId", true),
       ),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      EnableIAMDatabaseAuthentication: Schema_optionalKey(Schema_Boolean),
-      EnableCloudwatchLogsExports: Schema_optionalKey(
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      KmsKeyId: optionalKey(Schema_String),
+      EnableIAMDatabaseAuthentication: optionalKey(Schema_Boolean),
+      EnableCloudwatchLogsExports: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      DBClusterParameterGroupName: Schema_optionalKey(Schema_String),
-      DeletionProtection: Schema_optionalKey(Schema_Boolean),
-      ServerlessV2ScalingConfiguration: Schema_optionalKey(
+      DBClusterParameterGroupName: optionalKey(Schema_String),
+      DeletionProtection: optionalKey(Schema_Boolean),
+      ServerlessV2ScalingConfiguration: optionalKey(
         ServerlessV2ScalingConfiguration,
       ),
-      StorageType: Schema_optionalKey(Schema_String),
-      NetworkType: Schema_optionalKey(Schema_String),
+      StorageType: optionalKey(Schema_String),
+      NetworkType: optionalKey(Schema_String),
     }),
   );
 
@@ -1586,68 +1592,66 @@ export type RestoreDBClusterToPointInTimeMessage =
   typeof RestoreDBClusterToPointInTimeMessage.Type;
 
 export const CreateDBClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AvailabilityZones: Schema_optionalKey(
+  Struct({
+    AvailabilityZones: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "AvailabilityZone", true),
     ),
-    BackupRetentionPeriod: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
-    CharacterSetName: Schema_optionalKey(Schema_String),
-    CopyTagsToSnapshot: Schema_optionalKey(Schema_Boolean),
-    DatabaseName: Schema_optionalKey(Schema_String),
+    BackupRetentionPeriod: optionalKey(Schema_Number.check(Schema_isFinite())),
+    CharacterSetName: optionalKey(Schema_String),
+    CopyTagsToSnapshot: optionalKey(Schema_Boolean),
+    DatabaseName: optionalKey(Schema_String),
     DBClusterIdentifier: Schema_String,
-    DBClusterParameterGroupName: Schema_optionalKey(Schema_String),
-    VpcSecurityGroupIds: Schema_optionalKey(
+    DBClusterParameterGroupName: optionalKey(Schema_String),
+    VpcSecurityGroupIds: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "VpcSecurityGroupId", true),
     ),
-    DBSubnetGroupName: Schema_optionalKey(Schema_String),
+    DBSubnetGroupName: optionalKey(Schema_String),
     Engine: Schema_String,
-    EngineVersion: Schema_optionalKey(Schema_String),
-    Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    MasterUsername: Schema_optionalKey(Schema_String),
-    MasterUserPassword: Schema_optionalKey(Schema_String),
-    OptionGroupName: Schema_optionalKey(Schema_String),
-    PreferredBackupWindow: Schema_optionalKey(Schema_String),
-    PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-    ReplicationSourceIdentifier: Schema_optionalKey(Schema_String),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
-    StorageEncrypted: Schema_optionalKey(Schema_Boolean),
-    KmsKeyId: Schema_optionalKey(Schema_String),
-    PreSignedUrl: Schema_optionalKey(Schema_String),
-    EnableIAMDatabaseAuthentication: Schema_optionalKey(Schema_Boolean),
-    EnableCloudwatchLogsExports: Schema_optionalKey(
+    EngineVersion: optionalKey(Schema_String),
+    Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+    MasterUsername: optionalKey(Schema_String),
+    MasterUserPassword: optionalKey(Schema_String),
+    OptionGroupName: optionalKey(Schema_String),
+    PreferredBackupWindow: optionalKey(Schema_String),
+    PreferredMaintenanceWindow: optionalKey(Schema_String),
+    ReplicationSourceIdentifier: optionalKey(Schema_String),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    StorageEncrypted: optionalKey(Schema_Boolean),
+    KmsKeyId: optionalKey(Schema_String),
+    PreSignedUrl: optionalKey(Schema_String),
+    EnableIAMDatabaseAuthentication: optionalKey(Schema_Boolean),
+    EnableCloudwatchLogsExports: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "member", true),
     ),
-    DeletionProtection: Schema_optionalKey(Schema_Boolean),
-    ServerlessV2ScalingConfiguration: Schema_optionalKey(
+    DeletionProtection: optionalKey(Schema_Boolean),
+    ServerlessV2ScalingConfiguration: optionalKey(
       ServerlessV2ScalingConfiguration,
     ),
-    GlobalClusterIdentifier: Schema_optionalKey(GlobalClusterIdentifier),
-    StorageType: Schema_optionalKey(Schema_String),
-    NetworkType: Schema_optionalKey(Schema_String),
+    GlobalClusterIdentifier: optionalKey(GlobalClusterIdentifier),
+    StorageType: optionalKey(Schema_String),
+    NetworkType: optionalKey(Schema_String),
   }),
 );
 
 export type CreateDBClusterMessage = typeof CreateDBClusterMessage.Type;
 
 export const CreateGlobalClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     GlobalClusterIdentifier: GlobalClusterIdentifier,
-    SourceDBClusterIdentifier: Schema_optionalKey(Schema_String),
-    Engine: Schema_optionalKey(Schema_String),
-    EngineVersion: Schema_optionalKey(Schema_String),
-    DeletionProtection: Schema_optionalKey(Schema_Boolean),
-    DatabaseName: Schema_optionalKey(Schema_String),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
-    StorageEncrypted: Schema_optionalKey(Schema_Boolean),
+    SourceDBClusterIdentifier: optionalKey(Schema_String),
+    Engine: optionalKey(Schema_String),
+    EngineVersion: optionalKey(Schema_String),
+    DeletionProtection: optionalKey(Schema_Boolean),
+    DatabaseName: optionalKey(Schema_String),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    StorageEncrypted: optionalKey(Schema_Boolean),
   }),
 );
 
 export type CreateGlobalClusterMessage = typeof CreateGlobalClusterMessage.Type;
 
 export const DeleteGlobalClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     GlobalClusterIdentifier: GlobalClusterIdentifier,
   }),
 );
@@ -1657,10 +1661,10 @@ export type DeleteGlobalClusterMessage = typeof DeleteGlobalClusterMessage.Type;
 export const DescribeGlobalClustersMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        GlobalClusterIdentifier: Schema_optionalKey(GlobalClusterIdentifier),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        GlobalClusterIdentifier: optionalKey(GlobalClusterIdentifier),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
 );
@@ -1670,11 +1674,11 @@ export type DescribeGlobalClustersMessage =
 
 export const FailoverGlobalClusterMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       GlobalClusterIdentifier: GlobalClusterIdentifier,
       TargetDbClusterIdentifier: Schema_String,
-      AllowDataLoss: Schema_optionalKey(Schema_Boolean),
-      Switchover: Schema_optionalKey(Schema_Boolean),
+      AllowDataLoss: optionalKey(Schema_Boolean),
+      Switchover: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -1682,12 +1686,12 @@ export type FailoverGlobalClusterMessage =
   typeof FailoverGlobalClusterMessage.Type;
 
 export const ModifyGlobalClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     GlobalClusterIdentifier: GlobalClusterIdentifier,
-    NewGlobalClusterIdentifier: Schema_optionalKey(GlobalClusterIdentifier),
-    DeletionProtection: Schema_optionalKey(Schema_Boolean),
-    EngineVersion: Schema_optionalKey(Schema_String),
-    AllowMajorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
+    NewGlobalClusterIdentifier: optionalKey(GlobalClusterIdentifier),
+    DeletionProtection: optionalKey(Schema_Boolean),
+    EngineVersion: optionalKey(Schema_String),
+    AllowMajorVersionUpgrade: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1695,7 +1699,7 @@ export type ModifyGlobalClusterMessage = typeof ModifyGlobalClusterMessage.Type;
 
 export const RemoveFromGlobalClusterMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       GlobalClusterIdentifier: GlobalClusterIdentifier,
       DbClusterIdentifier: Schema_String,
     }),
@@ -1706,7 +1710,7 @@ export type RemoveFromGlobalClusterMessage =
 
 export const SwitchoverGlobalClusterMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       GlobalClusterIdentifier: GlobalClusterIdentifier,
       TargetDbClusterIdentifier: Schema_String,
     }),
@@ -1718,14 +1722,12 @@ export type SwitchoverGlobalClusterMessage =
 export const DescribeDBClusterEndpointsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        DBClusterIdentifier: Schema_optionalKey(Schema_String),
-        DBClusterEndpointIdentifier: Schema_optionalKey(Schema_String),
-        Filters: Schema_optionalKey(
-          awsXmlList(Schema_Array(Filter), "Filter", true),
-        ),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        DBClusterIdentifier: optionalKey(Schema_String),
+        DBClusterEndpointIdentifier: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -1736,13 +1738,11 @@ export type DescribeDBClusterEndpointsMessage =
 export const DescribeDBClusterParameterGroupsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        DBClusterParameterGroupName: Schema_optionalKey(Schema_String),
-        Filters: Schema_optionalKey(
-          awsXmlList(Schema_Array(Filter), "Filter", true),
-        ),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        DBClusterParameterGroupName: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -1752,14 +1752,12 @@ export type DescribeDBClusterParameterGroupsMessage =
 
 export const DescribeDBClusterParametersMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBClusterParameterGroupName: Schema_String,
-      Source: Schema_optionalKey(Schema_String),
-      Filters: Schema_optionalKey(
-        awsXmlList(Schema_Array(Filter), "Filter", true),
-      ),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+      Source: optionalKey(Schema_String),
+      Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   );
 
@@ -1769,17 +1767,15 @@ export type DescribeDBClusterParametersMessage =
 export const DescribeDBClusterSnapshotsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        DBClusterIdentifier: Schema_optionalKey(Schema_String),
-        DBClusterSnapshotIdentifier: Schema_optionalKey(Schema_String),
-        SnapshotType: Schema_optionalKey(Schema_String),
-        Filters: Schema_optionalKey(
-          awsXmlList(Schema_Array(Filter), "Filter", true),
-        ),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
-        IncludeShared: Schema_optionalKey(Schema_Boolean),
-        IncludePublic: Schema_optionalKey(Schema_Boolean),
+      Struct({
+        DBClusterIdentifier: optionalKey(Schema_String),
+        DBClusterSnapshotIdentifier: optionalKey(Schema_String),
+        SnapshotType: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
+        IncludeShared: optionalKey(Schema_Boolean),
+        IncludePublic: optionalKey(Schema_Boolean),
       }),
     ),
   );
@@ -1789,13 +1785,11 @@ export type DescribeDBClusterSnapshotsMessage =
 
 export const DescribeDBClustersMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBClusterIdentifier: Schema_optionalKey(Schema_String),
-      Filters: Schema_optionalKey(
-        awsXmlList(Schema_Array(Filter), "Filter", true),
-      ),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+    Struct({
+      DBClusterIdentifier: optionalKey(Schema_String),
+      Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   ),
 );
@@ -1805,18 +1799,16 @@ export type DescribeDBClustersMessage = typeof DescribeDBClustersMessage.Type;
 export const DescribeDBEngineVersionsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Engine: Schema_optionalKey(Schema_String),
-        EngineVersion: Schema_optionalKey(Schema_String),
-        DBParameterGroupFamily: Schema_optionalKey(Schema_String),
-        Filters: Schema_optionalKey(
-          awsXmlList(Schema_Array(Filter), "Filter", true),
-        ),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
-        DefaultOnly: Schema_optionalKey(Schema_Boolean),
-        ListSupportedCharacterSets: Schema_optionalKey(Schema_Boolean),
-        ListSupportedTimezones: Schema_optionalKey(Schema_Boolean),
+      Struct({
+        Engine: optionalKey(Schema_String),
+        EngineVersion: optionalKey(Schema_String),
+        DBParameterGroupFamily: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
+        DefaultOnly: optionalKey(Schema_Boolean),
+        ListSupportedCharacterSets: optionalKey(Schema_Boolean),
+        ListSupportedTimezones: optionalKey(Schema_Boolean),
       }),
     ),
 );
@@ -1826,13 +1818,11 @@ export type DescribeDBEngineVersionsMessage =
 
 export const DescribeDBInstancesMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBInstanceIdentifier: Schema_optionalKey(Schema_String),
-      Filters: Schema_optionalKey(
-        awsXmlList(Schema_Array(Filter), "Filter", true),
-      ),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+    Struct({
+      DBInstanceIdentifier: optionalKey(Schema_String),
+      Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   ),
 );
@@ -1842,13 +1832,11 @@ export type DescribeDBInstancesMessage = typeof DescribeDBInstancesMessage.Type;
 export const DescribeDBParameterGroupsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        DBParameterGroupName: Schema_optionalKey(Schema_String),
-        Filters: Schema_optionalKey(
-          awsXmlList(Schema_Array(Filter), "Filter", true),
-        ),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        DBParameterGroupName: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -1858,14 +1846,12 @@ export type DescribeDBParameterGroupsMessage =
 
 export const DescribeDBParametersMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBParameterGroupName: Schema_String,
-      Source: Schema_optionalKey(Schema_String),
-      Filters: Schema_optionalKey(
-        awsXmlList(Schema_Array(Filter), "Filter", true),
-      ),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+      Source: optionalKey(Schema_String),
+      Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
 );
 
@@ -1875,13 +1861,11 @@ export type DescribeDBParametersMessage =
 export const DescribeDBSubnetGroupsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        DBSubnetGroupName: Schema_optionalKey(Schema_String),
-        Filters: Schema_optionalKey(
-          awsXmlList(Schema_Array(Filter), "Filter", true),
-        ),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        DBSubnetGroupName: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
 );
@@ -1891,13 +1875,11 @@ export type DescribeDBSubnetGroupsMessage =
 
 export const DescribeEngineDefaultClusterParametersMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBParameterGroupFamily: Schema_String,
-      Filters: Schema_optionalKey(
-        awsXmlList(Schema_Array(Filter), "Filter", true),
-      ),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+      Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   );
 
@@ -1913,11 +1895,9 @@ export type DescribeEngineDefaultParametersMessage =
 export const DescribeEventCategoriesMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        SourceType: Schema_optionalKey(Schema_String),
-        Filters: Schema_optionalKey(
-          awsXmlList(Schema_Array(Filter), "Filter", true),
-        ),
+      Struct({
+        SourceType: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
       }),
     ),
 );
@@ -1928,13 +1908,11 @@ export type DescribeEventCategoriesMessage =
 export const DescribeEventSubscriptionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        SubscriptionName: Schema_optionalKey(Schema_String),
-        Filters: Schema_optionalKey(
-          awsXmlList(Schema_Array(Filter), "Filter", true),
-        ),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        SubscriptionName: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -1944,17 +1922,15 @@ export type DescribeEventSubscriptionsMessage =
 
 export const DescribeOrderableDBInstanceOptionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Engine: Schema_String,
-      EngineVersion: Schema_optionalKey(Schema_String),
-      DBInstanceClass: Schema_optionalKey(Schema_String),
-      LicenseModel: Schema_optionalKey(Schema_String),
-      Vpc: Schema_optionalKey(Schema_Boolean),
-      Filters: Schema_optionalKey(
-        awsXmlList(Schema_Array(Filter), "Filter", true),
-      ),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      DBInstanceClass: optionalKey(Schema_String),
+      LicenseModel: optionalKey(Schema_String),
+      Vpc: optionalKey(Schema_Boolean),
+      Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   );
 
@@ -1964,13 +1940,11 @@ export type DescribeOrderableDBInstanceOptionsMessage =
 export const DescribePendingMaintenanceActionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ResourceIdentifier: Schema_optionalKey(Schema_String),
-        Filters: Schema_optionalKey(
-          awsXmlList(Schema_Array(Filter), "Filter", true),
-        ),
-        Marker: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+      Struct({
+        ResourceIdentifier: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+        Marker: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
       }),
     ),
   );
@@ -1978,12 +1952,28 @@ export const DescribePendingMaintenanceActionsMessage =
 export type DescribePendingMaintenanceActionsMessage =
   typeof DescribePendingMaintenanceActionsMessage.Type;
 
-export const ListTagsForResourceMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceName: Schema_String,
-    Filters: Schema_optionalKey(
-      awsXmlList(Schema_Array(Filter), "Filter", true),
+export const DescribeServerlessV2PlatformVersionsMessage =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Struct({
+        ServerlessV2PlatformVersion: optionalKey(Schema_String),
+        Engine: optionalKey(Schema_String),
+        Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+        DefaultOnly: optionalKey(Schema_Boolean),
+        IncludeAll: optionalKey(Schema_Boolean),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
+      }),
     ),
+  );
+
+export type DescribeServerlessV2PlatformVersionsMessage =
+  typeof DescribeServerlessV2PlatformVersionsMessage.Type;
+
+export const ListTagsForResourceMessage = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceName: Schema_String,
+    Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
   }),
 );
 
@@ -1991,9 +1981,9 @@ export type ListTagsForResourceMessage = typeof ListTagsForResourceMessage.Type;
 
 export const DBClusterEndpointMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      DBClusterEndpoints: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      DBClusterEndpoints: optionalKey(
         awsXmlList(
           Schema_Array(DBClusterEndpoint),
           "DBClusterEndpointList",
@@ -2008,8 +1998,8 @@ export type DBClusterEndpointMessage = typeof DBClusterEndpointMessage.Type;
 
 export const EventCategoriesMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      EventCategoriesMapList: Schema_optionalKey(
+    Struct({
+      EventCategoriesMapList: optionalKey(
         awsXmlList(
           Schema_Array(EventCategoriesMap),
           "EventCategoriesMap",
@@ -2024,24 +2014,18 @@ export type EventCategoriesMessage = typeof EventCategoriesMessage.Type;
 
 export const DescribeEventsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SourceIdentifier: Schema_optionalKey(Schema_String),
-      SourceType: Schema_optionalKey(SourceType),
-      StartTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      Duration: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      EventCategories: Schema_optionalKey(
+    Struct({
+      SourceIdentifier: optionalKey(Schema_String),
+      SourceType: optionalKey(SourceType),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      Duration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      EventCategories: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "EventCategory", true),
       ),
-      Filters: Schema_optionalKey(
-        awsXmlList(Schema_Array(Filter), "Filter", true),
-      ),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+      Filters: optionalKey(awsXmlList(Schema_Array(Filter), "Filter", true)),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   ),
 );
@@ -2050,15 +2034,15 @@ export type DescribeEventsMessage = typeof DescribeEventsMessage.Type;
 
 export const Event = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SourceIdentifier: Schema_optionalKey(Schema_String),
-      SourceType: Schema_optionalKey(SourceType),
-      Message: Schema_optionalKey(Schema_String),
-      EventCategories: Schema_optionalKey(
+    Struct({
+      SourceIdentifier: optionalKey(Schema_String),
+      SourceType: optionalKey(SourceType),
+      Message: optionalKey(Schema_String),
+      EventCategories: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "EventCategory", true),
       ),
-      Date: Schema_optionalKey(Schema_String.annotate({ format: "date-time" })),
-      SourceArn: Schema_optionalKey(Schema_String),
+      Date: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      SourceArn: optionalKey(Schema_String),
     }).annotate({ identifier: "Event" }),
   ),
 );
@@ -2066,94 +2050,86 @@ export const Event = /* @__PURE__ */ initializeSchema(() =>
 export type Event = typeof Event.Type;
 
 export const ModifyDBClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DBClusterIdentifier: Schema_String,
-    NewDBClusterIdentifier: Schema_optionalKey(Schema_String),
-    ApplyImmediately: Schema_optionalKey(Schema_Boolean),
-    BackupRetentionPeriod: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
-    DBClusterParameterGroupName: Schema_optionalKey(Schema_String),
-    VpcSecurityGroupIds: Schema_optionalKey(
+    NewDBClusterIdentifier: optionalKey(Schema_String),
+    ApplyImmediately: optionalKey(Schema_Boolean),
+    BackupRetentionPeriod: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DBClusterParameterGroupName: optionalKey(Schema_String),
+    VpcSecurityGroupIds: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "VpcSecurityGroupId", true),
     ),
-    Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    MasterUserPassword: Schema_optionalKey(Schema_String),
-    OptionGroupName: Schema_optionalKey(Schema_String),
-    PreferredBackupWindow: Schema_optionalKey(Schema_String),
-    PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-    EnableIAMDatabaseAuthentication: Schema_optionalKey(Schema_Boolean),
-    CloudwatchLogsExportConfiguration: Schema_optionalKey(
+    Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+    MasterUserPassword: optionalKey(Schema_String),
+    OptionGroupName: optionalKey(Schema_String),
+    PreferredBackupWindow: optionalKey(Schema_String),
+    PreferredMaintenanceWindow: optionalKey(Schema_String),
+    EnableIAMDatabaseAuthentication: optionalKey(Schema_Boolean),
+    CloudwatchLogsExportConfiguration: optionalKey(
       CloudwatchLogsExportConfiguration,
     ),
-    EngineVersion: Schema_optionalKey(Schema_String),
-    AllowMajorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-    DBInstanceParameterGroupName: Schema_optionalKey(Schema_String),
-    DeletionProtection: Schema_optionalKey(Schema_Boolean),
-    CopyTagsToSnapshot: Schema_optionalKey(Schema_Boolean),
-    ServerlessV2ScalingConfiguration: Schema_optionalKey(
+    EngineVersion: optionalKey(Schema_String),
+    AllowMajorVersionUpgrade: optionalKey(Schema_Boolean),
+    DBInstanceParameterGroupName: optionalKey(Schema_String),
+    DeletionProtection: optionalKey(Schema_Boolean),
+    CopyTagsToSnapshot: optionalKey(Schema_Boolean),
+    ServerlessV2ScalingConfiguration: optionalKey(
       ServerlessV2ScalingConfiguration,
     ),
-    StorageType: Schema_optionalKey(Schema_String),
-    NetworkType: Schema_optionalKey(Schema_String),
+    StorageType: optionalKey(Schema_String),
+    NetworkType: optionalKey(Schema_String),
   }),
 );
 
 export type ModifyDBClusterMessage = typeof ModifyDBClusterMessage.Type;
 
 export const ModifyDBInstanceMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DBInstanceIdentifier: Schema_String,
-    AllocatedStorage: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
-    DBInstanceClass: Schema_optionalKey(Schema_String),
-    DBSubnetGroupName: Schema_optionalKey(Schema_String),
-    DBSecurityGroups: Schema_optionalKey(
+    AllocatedStorage: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DBInstanceClass: optionalKey(Schema_String),
+    DBSubnetGroupName: optionalKey(Schema_String),
+    DBSecurityGroups: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "DBSecurityGroupName", true),
     ),
-    VpcSecurityGroupIds: Schema_optionalKey(
+    VpcSecurityGroupIds: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "VpcSecurityGroupId", true),
     ),
-    ApplyImmediately: Schema_optionalKey(Schema_Boolean),
-    MasterUserPassword: Schema_optionalKey(Schema_String),
-    DBParameterGroupName: Schema_optionalKey(Schema_String),
-    BackupRetentionPeriod: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
-    PreferredBackupWindow: Schema_optionalKey(Schema_String),
-    PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-    MultiAZ: Schema_optionalKey(Schema_Boolean),
-    EngineVersion: Schema_optionalKey(Schema_String),
-    AllowMajorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-    AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-    LicenseModel: Schema_optionalKey(Schema_String),
-    Iops: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    OptionGroupName: Schema_optionalKey(Schema_String),
-    NewDBInstanceIdentifier: Schema_optionalKey(Schema_String),
-    StorageType: Schema_optionalKey(Schema_String),
-    TdeCredentialArn: Schema_optionalKey(Schema_String),
-    TdeCredentialPassword: Schema_optionalKey(
+    ApplyImmediately: optionalKey(Schema_Boolean),
+    MasterUserPassword: optionalKey(Schema_String),
+    DBParameterGroupName: optionalKey(Schema_String),
+    BackupRetentionPeriod: optionalKey(Schema_Number.check(Schema_isFinite())),
+    PreferredBackupWindow: optionalKey(Schema_String),
+    PreferredMaintenanceWindow: optionalKey(Schema_String),
+    MultiAZ: optionalKey(Schema_Boolean),
+    EngineVersion: optionalKey(Schema_String),
+    AllowMajorVersionUpgrade: optionalKey(Schema_Boolean),
+    AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+    LicenseModel: optionalKey(Schema_String),
+    Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+    OptionGroupName: optionalKey(Schema_String),
+    NewDBInstanceIdentifier: optionalKey(Schema_String),
+    StorageType: optionalKey(Schema_String),
+    TdeCredentialArn: optionalKey(Schema_String),
+    TdeCredentialPassword: optionalKey(
       Schema_String.annotate({ format: "password" }),
     ),
-    CACertificateIdentifier: Schema_optionalKey(Schema_String),
-    Domain: Schema_optionalKey(Schema_String),
-    CopyTagsToSnapshot: Schema_optionalKey(Schema_Boolean),
-    MonitoringInterval: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
-    DBPortNumber: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    PubliclyAccessible: Schema_optionalKey(Schema_Boolean),
-    MonitoringRoleArn: Schema_optionalKey(Schema_String),
-    DomainIAMRoleName: Schema_optionalKey(Schema_String),
-    PromotionTier: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    EnableIAMDatabaseAuthentication: Schema_optionalKey(Schema_Boolean),
-    EnablePerformanceInsights: Schema_optionalKey(Schema_Boolean),
-    PerformanceInsightsKMSKeyId: Schema_optionalKey(Schema_String),
-    CloudwatchLogsExportConfiguration: Schema_optionalKey(
+    CACertificateIdentifier: optionalKey(Schema_String),
+    Domain: optionalKey(Schema_String),
+    CopyTagsToSnapshot: optionalKey(Schema_Boolean),
+    MonitoringInterval: optionalKey(Schema_Number.check(Schema_isFinite())),
+    DBPortNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+    PubliclyAccessible: optionalKey(Schema_Boolean),
+    MonitoringRoleArn: optionalKey(Schema_String),
+    DomainIAMRoleName: optionalKey(Schema_String),
+    PromotionTier: optionalKey(Schema_Number.check(Schema_isFinite())),
+    EnableIAMDatabaseAuthentication: optionalKey(Schema_Boolean),
+    EnablePerformanceInsights: optionalKey(Schema_Boolean),
+    PerformanceInsightsKMSKeyId: optionalKey(Schema_String),
+    CloudwatchLogsExportConfiguration: optionalKey(
       CloudwatchLogsExportConfiguration,
     ),
-    DeletionProtection: Schema_optionalKey(Schema_Boolean),
+    DeletionProtection: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -2162,9 +2138,9 @@ export type ModifyDBInstanceMessage = typeof ModifyDBInstanceMessage.Type;
 export const ResourcePendingMaintenanceActions =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ResourceIdentifier: Schema_optionalKey(Schema_String),
-        PendingMaintenanceActionDetails: Schema_optionalKey(
+      Struct({
+        ResourceIdentifier: optionalKey(Schema_String),
+        PendingMaintenanceActionDetails: optionalKey(
           awsXmlList(
             Schema_Array(PendingMaintenanceAction),
             "PendingMaintenanceAction",
@@ -2180,17 +2156,17 @@ export type ResourcePendingMaintenanceActions =
 
 export const Parameter = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ParameterName: Schema_optionalKey(Schema_String),
-      ParameterValue: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      Source: Schema_optionalKey(Schema_String),
-      ApplyType: Schema_optionalKey(Schema_String),
-      DataType: Schema_optionalKey(Schema_String),
-      AllowedValues: Schema_optionalKey(Schema_String),
-      IsModifiable: Schema_optionalKey(Schema_Boolean),
-      MinimumEngineVersion: Schema_optionalKey(Schema_String),
-      ApplyMethod: Schema_optionalKey(ApplyMethod),
+    Struct({
+      ParameterName: optionalKey(Schema_String),
+      ParameterValue: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      Source: optionalKey(Schema_String),
+      ApplyType: optionalKey(Schema_String),
+      DataType: optionalKey(Schema_String),
+      AllowedValues: optionalKey(Schema_String),
+      IsModifiable: optionalKey(Schema_Boolean),
+      MinimumEngineVersion: optionalKey(Schema_String),
+      ApplyMethod: optionalKey(ApplyMethod),
     }).annotate({ identifier: "Parameter" }),
   ),
 );
@@ -2200,9 +2176,9 @@ export type Parameter = typeof Parameter.Type;
 export const DBClusterSnapshotAttributesResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        DBClusterSnapshotIdentifier: Schema_optionalKey(Schema_String),
-        DBClusterSnapshotAttributes: Schema_optionalKey(
+      Struct({
+        DBClusterSnapshotIdentifier: optionalKey(Schema_String),
+        DBClusterSnapshotAttributes: optionalKey(
           awsXmlList(
             Schema_Array(DBClusterSnapshotAttribute),
             "DBClusterSnapshotAttribute",
@@ -2218,28 +2194,28 @@ export type DBClusterSnapshotAttributesResult =
 
 export const DBEngineVersion = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      DBParameterGroupFamily: Schema_optionalKey(Schema_String),
-      DBEngineDescription: Schema_optionalKey(Schema_String),
-      DBEngineVersionDescription: Schema_optionalKey(Schema_String),
-      DefaultCharacterSet: Schema_optionalKey(CharacterSet),
-      SupportedCharacterSets: Schema_optionalKey(
+    Struct({
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      DBParameterGroupFamily: optionalKey(Schema_String),
+      DBEngineDescription: optionalKey(Schema_String),
+      DBEngineVersionDescription: optionalKey(Schema_String),
+      DefaultCharacterSet: optionalKey(CharacterSet),
+      SupportedCharacterSets: optionalKey(
         awsXmlList(Schema_Array(CharacterSet), "CharacterSet", true),
       ),
-      ValidUpgradeTarget: Schema_optionalKey(
+      ValidUpgradeTarget: optionalKey(
         awsXmlList(Schema_Array(UpgradeTarget), "UpgradeTarget", true),
       ),
-      SupportedTimezones: Schema_optionalKey(
+      SupportedTimezones: optionalKey(
         awsXmlList(Schema_Array(Timezone), "Timezone", true),
       ),
-      ExportableLogTypes: Schema_optionalKey(
+      ExportableLogTypes: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      SupportsLogExportsToCloudwatchLogs: Schema_optionalKey(Schema_Boolean),
-      SupportsReadReplica: Schema_optionalKey(Schema_Boolean),
-      SupportsGlobalDatabases: Schema_optionalKey(Schema_Boolean),
+      SupportsLogExportsToCloudwatchLogs: optionalKey(Schema_Boolean),
+      SupportsReadReplica: optionalKey(Schema_Boolean),
+      SupportsGlobalDatabases: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "DBEngineVersion" }),
   ),
 );
@@ -2248,43 +2224,35 @@ export type DBEngineVersion = typeof DBEngineVersion.Type;
 
 export const OrderableDBInstanceOption = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      DBInstanceClass: Schema_optionalKey(Schema_String),
-      LicenseModel: Schema_optionalKey(Schema_String),
-      AvailabilityZones: Schema_optionalKey(
+    Struct({
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      DBInstanceClass: optionalKey(Schema_String),
+      LicenseModel: optionalKey(Schema_String),
+      AvailabilityZones: optionalKey(
         awsXmlList(Schema_Array(AvailabilityZone), "AvailabilityZone", true),
       ),
-      MultiAZCapable: Schema_optionalKey(Schema_Boolean),
-      ReadReplicaCapable: Schema_optionalKey(Schema_Boolean),
-      Vpc: Schema_optionalKey(Schema_Boolean),
-      SupportsStorageEncryption: Schema_optionalKey(Schema_Boolean),
-      StorageType: Schema_optionalKey(Schema_String),
-      SupportsIops: Schema_optionalKey(Schema_Boolean),
-      SupportsEnhancedMonitoring: Schema_optionalKey(Schema_Boolean),
-      SupportsIAMDatabaseAuthentication: Schema_optionalKey(Schema_Boolean),
-      SupportsPerformanceInsights: Schema_optionalKey(Schema_Boolean),
-      MinStorageSize: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      MaxStorageSize: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      MinIopsPerDbInstance: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      MaxIopsPerDbInstance: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      MinIopsPerGib: Schema_optionalKey(
+      MultiAZCapable: optionalKey(Schema_Boolean),
+      ReadReplicaCapable: optionalKey(Schema_Boolean),
+      Vpc: optionalKey(Schema_Boolean),
+      SupportsStorageEncryption: optionalKey(Schema_Boolean),
+      StorageType: optionalKey(Schema_String),
+      SupportsIops: optionalKey(Schema_Boolean),
+      SupportsEnhancedMonitoring: optionalKey(Schema_Boolean),
+      SupportsIAMDatabaseAuthentication: optionalKey(Schema_Boolean),
+      SupportsPerformanceInsights: optionalKey(Schema_Boolean),
+      MinStorageSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MaxStorageSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MinIopsPerDbInstance: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MaxIopsPerDbInstance: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MinIopsPerGib: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      MaxIopsPerGib: Schema_optionalKey(
+      MaxIopsPerGib: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      SupportsGlobalDatabases: Schema_optionalKey(Schema_Boolean),
-      SupportedNetworkTypes: Schema_optionalKey(
+      SupportsGlobalDatabases: optionalKey(Schema_Boolean),
+      SupportedNetworkTypes: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
     }).annotate({ identifier: "OrderableDBInstanceOption" }),
@@ -2295,35 +2263,48 @@ export type OrderableDBInstanceOption = typeof OrderableDBInstanceOption.Type;
 
 export const Subnet = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SubnetIdentifier: Schema_optionalKey(Schema_String),
-      SubnetAvailabilityZone: Schema_optionalKey(AvailabilityZone),
-      SubnetStatus: Schema_optionalKey(Schema_String),
+    Struct({
+      SubnetIdentifier: optionalKey(Schema_String),
+      SubnetAvailabilityZone: optionalKey(AvailabilityZone),
+      SubnetStatus: optionalKey(Schema_String),
     }).annotate({ identifier: "Subnet" }),
   ),
 );
 
 export type Subnet = typeof Subnet.Type;
 
+export const ServerlessV2PlatformVersionInfo = /* @__PURE__ */ initializeSchema(
+  () =>
+    awsXmlStruct(
+      Struct({
+        ServerlessV2PlatformVersion: optionalKey(Schema_String),
+        ServerlessV2PlatformVersionDescription: optionalKey(Schema_String),
+        Engine: optionalKey(Schema_String),
+        ServerlessV2FeaturesSupport: optionalKey(ServerlessV2FeaturesSupport),
+        Status: optionalKey(Schema_String),
+        IsDefault: optionalKey(Schema_Boolean),
+      }).annotate({ identifier: "ServerlessV2PlatformVersionInfo" }),
+    ),
+);
+
+export type ServerlessV2PlatformVersionInfo =
+  typeof ServerlessV2PlatformVersionInfo.Type;
+
 export const ClusterPendingModifiedValues = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        PendingCloudwatchLogsExports: Schema_optionalKey(
-          PendingCloudwatchLogsExports,
-        ),
-        DBClusterIdentifier: Schema_optionalKey(Schema_String),
-        IAMDatabaseAuthenticationEnabled: Schema_optionalKey(Schema_Boolean),
-        EngineVersion: Schema_optionalKey(Schema_String),
-        BackupRetentionPeriod: Schema_optionalKey(
+      Struct({
+        PendingCloudwatchLogsExports: optionalKey(PendingCloudwatchLogsExports),
+        DBClusterIdentifier: optionalKey(Schema_String),
+        IAMDatabaseAuthenticationEnabled: optionalKey(Schema_Boolean),
+        EngineVersion: optionalKey(Schema_String),
+        BackupRetentionPeriod: optionalKey(
           Schema_Number.check(Schema_isFinite()),
         ),
-        StorageType: Schema_optionalKey(Schema_String),
-        AllocatedStorage: Schema_optionalKey(
-          Schema_Number.check(Schema_isFinite()),
-        ),
-        Iops: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        NetworkType: Schema_optionalKey(Schema_String),
+        StorageType: optionalKey(Schema_String),
+        AllocatedStorage: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+        NetworkType: optionalKey(Schema_String),
       }).annotate({ identifier: "ClusterPendingModifiedValues" }),
     ),
 );
@@ -2333,27 +2314,23 @@ export type ClusterPendingModifiedValues =
 
 export const PendingModifiedValues = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBInstanceClass: Schema_optionalKey(Schema_String),
-      AllocatedStorage: Schema_optionalKey(
+    Struct({
+      DBInstanceClass: optionalKey(Schema_String),
+      AllocatedStorage: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MasterUserPassword: optionalKey(Schema_String),
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+      BackupRetentionPeriod: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      MasterUserPassword: Schema_optionalKey(Schema_String),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      BackupRetentionPeriod: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      MultiAZ: Schema_optionalKey(Schema_Boolean),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      LicenseModel: Schema_optionalKey(Schema_String),
-      Iops: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      DBInstanceIdentifier: Schema_optionalKey(Schema_String),
-      StorageType: Schema_optionalKey(Schema_String),
-      CACertificateIdentifier: Schema_optionalKey(Schema_String),
-      DBSubnetGroupName: Schema_optionalKey(Schema_String),
-      PendingCloudwatchLogsExports: Schema_optionalKey(
-        PendingCloudwatchLogsExports,
-      ),
+      MultiAZ: optionalKey(Schema_Boolean),
+      EngineVersion: optionalKey(Schema_String),
+      LicenseModel: optionalKey(Schema_String),
+      Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DBInstanceIdentifier: optionalKey(Schema_String),
+      StorageType: optionalKey(Schema_String),
+      CACertificateIdentifier: optionalKey(Schema_String),
+      DBSubnetGroupName: optionalKey(Schema_String),
+      PendingCloudwatchLogsExports: optionalKey(PendingCloudwatchLogsExports),
     }).annotate({ identifier: "PendingModifiedValues" }),
   ),
 );
@@ -2362,11 +2339,11 @@ export type PendingModifiedValues = typeof PendingModifiedValues.Type;
 
 export const FailoverState = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Status: Schema_optionalKey(FailoverStatus),
-      FromDbClusterArn: Schema_optionalKey(Schema_String),
-      ToDbClusterArn: Schema_optionalKey(Schema_String),
-      IsDataLossAllowed: Schema_optionalKey(Schema_Boolean),
+    Struct({
+      Status: optionalKey(FailoverStatus),
+      FromDbClusterArn: optionalKey(Schema_String),
+      ToDbClusterArn: optionalKey(Schema_String),
+      IsDataLossAllowed: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "FailoverState" }),
   ),
 );
@@ -2375,15 +2352,13 @@ export type FailoverState = typeof FailoverState.Type;
 
 export const ValidStorageOptions = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      StorageType: Schema_optionalKey(Schema_String),
-      StorageSize: Schema_optionalKey(
+    Struct({
+      StorageType: optionalKey(Schema_String),
+      StorageSize: optionalKey(awsXmlList(Schema_Array(Range), "Range", true)),
+      ProvisionedIops: optionalKey(
         awsXmlList(Schema_Array(Range), "Range", true),
       ),
-      ProvisionedIops: Schema_optionalKey(
-        awsXmlList(Schema_Array(Range), "Range", true),
-      ),
-      IopsToStorageRatio: Schema_optionalKey(
+      IopsToStorageRatio: optionalKey(
         awsXmlList(Schema_Array(DoubleRange), "DoubleRange", true),
       ),
     }).annotate({ identifier: "ValidStorageOptions" }),
@@ -2394,11 +2369,9 @@ export type ValidStorageOptions = typeof ValidStorageOptions.Type;
 
 export const EventsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      Events: Schema_optionalKey(
-        awsXmlList(Schema_Array(Event), "Event", true),
-      ),
+    Struct({
+      Marker: optionalKey(Schema_String),
+      Events: optionalKey(awsXmlList(Schema_Array(Event), "Event", true)),
     }),
   ),
 );
@@ -2408,8 +2381,8 @@ export type EventsMessage = typeof EventsMessage.Type;
 export const ApplyPendingMaintenanceActionResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ResourcePendingMaintenanceActions: Schema_optionalKey(
+      Struct({
+        ResourcePendingMaintenanceActions: optionalKey(
           ResourcePendingMaintenanceActions,
         ),
       }),
@@ -2422,15 +2395,15 @@ export type ApplyPendingMaintenanceActionResult =
 export const PendingMaintenanceActionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        PendingMaintenanceActions: Schema_optionalKey(
+      Struct({
+        PendingMaintenanceActions: optionalKey(
           awsXmlList(
             Schema_Array(ResourcePendingMaintenanceActions),
             "ResourcePendingMaintenanceActions",
             true,
           ),
         ),
-        Marker: Schema_optionalKey(Schema_String),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -2441,11 +2414,11 @@ export type PendingMaintenanceActionsMessage =
 export const DBClusterParameterGroupDetails = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Parameters: Schema_optionalKey(
+      Struct({
+        Parameters: optionalKey(
           awsXmlList(Schema_Array(Parameter), "Parameter", true),
         ),
-        Marker: Schema_optionalKey(Schema_String),
+        Marker: optionalKey(Schema_String),
       }),
     ),
 );
@@ -2459,7 +2432,7 @@ export type DBParameterGroupDetails = typeof DBParameterGroupDetails.Type;
 
 export const ModifyDBClusterParameterGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBClusterParameterGroupName: Schema_String,
       Parameters: awsXmlList(Schema_Array(Parameter), "Parameter", true),
     }),
@@ -2470,7 +2443,7 @@ export type ModifyDBClusterParameterGroupMessage =
 
 export const ModifyDBParameterGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBParameterGroupName: Schema_String,
       Parameters: awsXmlList(Schema_Array(Parameter), "Parameter", true),
     }),
@@ -2481,10 +2454,10 @@ export type ModifyDBParameterGroupMessage =
 
 export const ResetDBClusterParameterGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DBClusterParameterGroupName: Schema_String,
-      ResetAllParameters: Schema_optionalKey(Schema_Boolean),
-      Parameters: Schema_optionalKey(
+      ResetAllParameters: optionalKey(Schema_Boolean),
+      Parameters: optionalKey(
         awsXmlList(Schema_Array(Parameter), "Parameter", true),
       ),
     }),
@@ -2495,10 +2468,10 @@ export type ResetDBClusterParameterGroupMessage =
 
 export const ResetDBParameterGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DBParameterGroupName: Schema_String,
-      ResetAllParameters: Schema_optionalKey(Schema_Boolean),
-      Parameters: Schema_optionalKey(
+      ResetAllParameters: optionalKey(Schema_Boolean),
+      Parameters: optionalKey(
         awsXmlList(Schema_Array(Parameter), "Parameter", true),
       ),
     }),
@@ -2509,10 +2482,10 @@ export type ResetDBParameterGroupMessage =
 
 export const EngineDefaults = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBParameterGroupFamily: Schema_optionalKey(Schema_String),
-      Marker: Schema_optionalKey(Schema_String),
-      Parameters: Schema_optionalKey(
+    Struct({
+      DBParameterGroupFamily: optionalKey(Schema_String),
+      Marker: optionalKey(Schema_String),
+      Parameters: optionalKey(
         awsXmlList(Schema_Array(Parameter), "Parameter", true),
       ),
     }).annotate({ identifier: "EngineDefaults" }),
@@ -2524,8 +2497,8 @@ export type EngineDefaults = typeof EngineDefaults.Type;
 export const DescribeDBClusterSnapshotAttributesResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        DBClusterSnapshotAttributesResult: Schema_optionalKey(
+      Struct({
+        DBClusterSnapshotAttributesResult: optionalKey(
           DBClusterSnapshotAttributesResult,
         ),
       }),
@@ -2543,9 +2516,9 @@ export type ModifyDBClusterSnapshotAttributeResult =
 
 export const DBEngineVersionMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      DBEngineVersions: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      DBEngineVersions: optionalKey(
         awsXmlList(Schema_Array(DBEngineVersion), "DBEngineVersion", true),
       ),
     }),
@@ -2557,15 +2530,15 @@ export type DBEngineVersionMessage = typeof DBEngineVersionMessage.Type;
 export const OrderableDBInstanceOptionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        OrderableDBInstanceOptions: Schema_optionalKey(
+      Struct({
+        OrderableDBInstanceOptions: optionalKey(
           awsXmlList(
             Schema_Array(OrderableDBInstanceOption),
             "OrderableDBInstanceOption",
             true,
           ),
         ),
-        Marker: Schema_optionalKey(Schema_String),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -2575,16 +2548,14 @@ export type OrderableDBInstanceOptionsMessage =
 
 export const DBSubnetGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBSubnetGroupName: Schema_optionalKey(Schema_String),
-      DBSubnetGroupDescription: Schema_optionalKey(Schema_String),
-      VpcId: Schema_optionalKey(Schema_String),
-      SubnetGroupStatus: Schema_optionalKey(Schema_String),
-      Subnets: Schema_optionalKey(
-        awsXmlList(Schema_Array(Subnet), "Subnet", true),
-      ),
-      DBSubnetGroupArn: Schema_optionalKey(Schema_String),
-      SupportedNetworkTypes: Schema_optionalKey(
+    Struct({
+      DBSubnetGroupName: optionalKey(Schema_String),
+      DBSubnetGroupDescription: optionalKey(Schema_String),
+      VpcId: optionalKey(Schema_String),
+      SubnetGroupStatus: optionalKey(Schema_String),
+      Subnets: optionalKey(awsXmlList(Schema_Array(Subnet), "Subnet", true)),
+      DBSubnetGroupArn: optionalKey(Schema_String),
+      SupportedNetworkTypes: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
     }).annotate({ identifier: "DBSubnetGroup" }),
@@ -2593,93 +2564,111 @@ export const DBSubnetGroup = /* @__PURE__ */ initializeSchema(() =>
 
 export type DBSubnetGroup = typeof DBSubnetGroup.Type;
 
+export const ServerlessV2PlatformVersionsMessage =
+  /* @__PURE__ */ initializeSchema(() =>
+    awsXmlStruct(
+      Struct({
+        Marker: optionalKey(Schema_String),
+        ServerlessV2PlatformVersions: optionalKey(
+          awsXmlList(
+            Schema_Array(ServerlessV2PlatformVersionInfo),
+            "member",
+            true,
+          ),
+        ),
+      }),
+    ),
+  );
+
+export type ServerlessV2PlatformVersionsMessage =
+  typeof ServerlessV2PlatformVersionsMessage.Type;
+
 export const DBCluster = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      AllocatedStorage: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      AvailabilityZones: Schema_optionalKey(
+    Struct({
+      AllocatedStorage: optionalKey(Schema_Number.check(Schema_isFinite())),
+      AvailabilityZones: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "AvailabilityZone", true),
       ),
-      BackupRetentionPeriod: Schema_optionalKey(
+      BackupRetentionPeriod: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      CharacterSetName: Schema_optionalKey(Schema_String),
-      DatabaseName: Schema_optionalKey(Schema_String),
-      DBClusterIdentifier: Schema_optionalKey(Schema_String),
-      DBClusterParameterGroup: Schema_optionalKey(Schema_String),
-      DBSubnetGroup: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      PercentProgress: Schema_optionalKey(Schema_String),
-      EarliestRestorableTime: Schema_optionalKey(
+      CharacterSetName: optionalKey(Schema_String),
+      DatabaseName: optionalKey(Schema_String),
+      DBClusterIdentifier: optionalKey(Schema_String),
+      DBClusterParameterGroup: optionalKey(Schema_String),
+      DBSubnetGroup: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      PercentProgress: optionalKey(Schema_String),
+      EarliestRestorableTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      Endpoint: Schema_optionalKey(Schema_String),
-      ReaderEndpoint: Schema_optionalKey(Schema_String),
-      MultiAZ: Schema_optionalKey(Schema_Boolean),
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      LatestRestorableTime: Schema_optionalKey(
+      Endpoint: optionalKey(Schema_String),
+      ReaderEndpoint: optionalKey(Schema_String),
+      MultiAZ: optionalKey(Schema_Boolean),
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      LatestRestorableTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      MasterUsername: Schema_optionalKey(Schema_String),
-      DBClusterOptionGroupMemberships: Schema_optionalKey(
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MasterUsername: optionalKey(Schema_String),
+      DBClusterOptionGroupMemberships: optionalKey(
         awsXmlList(
           Schema_Array(DBClusterOptionGroupStatus),
           "DBClusterOptionGroup",
           true,
         ),
       ),
-      PreferredBackupWindow: Schema_optionalKey(Schema_String),
-      PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-      ReplicationSourceIdentifier: Schema_optionalKey(Schema_String),
-      ReadReplicaIdentifiers: Schema_optionalKey(
+      PreferredBackupWindow: optionalKey(Schema_String),
+      PreferredMaintenanceWindow: optionalKey(Schema_String),
+      ReplicationSourceIdentifier: optionalKey(Schema_String),
+      ReadReplicaIdentifiers: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "ReadReplicaIdentifier", true),
       ),
-      DBClusterMembers: Schema_optionalKey(
+      DBClusterMembers: optionalKey(
         awsXmlList(Schema_Array(DBClusterMember), "DBClusterMember", true),
       ),
-      VpcSecurityGroups: Schema_optionalKey(
+      VpcSecurityGroups: optionalKey(
         awsXmlList(
           Schema_Array(VpcSecurityGroupMembership),
           "VpcSecurityGroupMembership",
           true,
         ),
       ),
-      HostedZoneId: Schema_optionalKey(Schema_String),
-      StorageEncrypted: Schema_optionalKey(Schema_Boolean),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      DbClusterResourceId: Schema_optionalKey(Schema_String),
-      DBClusterArn: Schema_optionalKey(Schema_String),
-      AssociatedRoles: Schema_optionalKey(
+      HostedZoneId: optionalKey(Schema_String),
+      StorageEncrypted: optionalKey(Schema_Boolean),
+      KmsKeyId: optionalKey(Schema_String),
+      DbClusterResourceId: optionalKey(Schema_String),
+      DBClusterArn: optionalKey(Schema_String),
+      AssociatedRoles: optionalKey(
         awsXmlList(Schema_Array(DBClusterRole), "DBClusterRole", true),
       ),
-      IAMDatabaseAuthenticationEnabled: Schema_optionalKey(Schema_Boolean),
-      CloneGroupId: Schema_optionalKey(Schema_String),
-      ClusterCreateTime: Schema_optionalKey(
+      IAMDatabaseAuthenticationEnabled: optionalKey(Schema_Boolean),
+      CloneGroupId: optionalKey(Schema_String),
+      ClusterCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      CopyTagsToSnapshot: Schema_optionalKey(Schema_Boolean),
-      EnabledCloudwatchLogsExports: Schema_optionalKey(
+      CopyTagsToSnapshot: optionalKey(Schema_Boolean),
+      EnabledCloudwatchLogsExports: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      PendingModifiedValues: Schema_optionalKey(ClusterPendingModifiedValues),
-      DeletionProtection: Schema_optionalKey(Schema_Boolean),
-      CrossAccountClone: Schema_optionalKey(Schema_Boolean),
-      AutomaticRestartTime: Schema_optionalKey(
+      PendingModifiedValues: optionalKey(ClusterPendingModifiedValues),
+      DeletionProtection: optionalKey(Schema_Boolean),
+      CrossAccountClone: optionalKey(Schema_Boolean),
+      AutomaticRestartTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      ServerlessV2ScalingConfiguration: Schema_optionalKey(
+      ServerlessV2ScalingConfiguration: optionalKey(
         ServerlessV2ScalingConfigurationInfo,
       ),
-      GlobalClusterIdentifier: Schema_optionalKey(GlobalClusterIdentifier),
-      IOOptimizedNextAllowedModificationTime: Schema_optionalKey(
+      ServerlessV2PlatformVersion: optionalKey(Schema_String),
+      GlobalClusterIdentifier: optionalKey(GlobalClusterIdentifier),
+      IOOptimizedNextAllowedModificationTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      StorageType: Schema_optionalKey(Schema_String),
-      NetworkType: Schema_optionalKey(Schema_String),
+      StorageType: optionalKey(Schema_String),
+      NetworkType: optionalKey(Schema_String),
     }).annotate({ identifier: "DBCluster" }),
   ),
 );
@@ -2688,25 +2677,25 @@ export type DBCluster = typeof DBCluster.Type;
 
 export const GlobalCluster = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      GlobalClusterIdentifier: Schema_optionalKey(GlobalClusterIdentifier),
-      GlobalClusterResourceId: Schema_optionalKey(Schema_String),
-      GlobalClusterArn: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      DatabaseName: Schema_optionalKey(Schema_String),
-      StorageEncrypted: Schema_optionalKey(Schema_Boolean),
-      DeletionProtection: Schema_optionalKey(Schema_Boolean),
-      GlobalClusterMembers: Schema_optionalKey(
+    Struct({
+      GlobalClusterIdentifier: optionalKey(GlobalClusterIdentifier),
+      GlobalClusterResourceId: optionalKey(Schema_String),
+      GlobalClusterArn: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      DatabaseName: optionalKey(Schema_String),
+      StorageEncrypted: optionalKey(Schema_Boolean),
+      DeletionProtection: optionalKey(Schema_Boolean),
+      GlobalClusterMembers: optionalKey(
         awsXmlList(
           Schema_Array(GlobalClusterMember),
           "GlobalClusterMember",
           true,
         ),
       ),
-      FailoverState: Schema_optionalKey(FailoverState),
-      TagList: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      FailoverState: optionalKey(FailoverState),
+      TagList: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }).annotate({ identifier: "GlobalCluster" }),
   ),
 );
@@ -2716,8 +2705,8 @@ export type GlobalCluster = typeof GlobalCluster.Type;
 export const ValidDBInstanceModificationsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        Storage: Schema_optionalKey(
+      Struct({
+        Storage: optionalKey(
           awsXmlList(
             Schema_Array(ValidStorageOptions),
             "ValidStorageOptions",
@@ -2734,8 +2723,8 @@ export type ValidDBInstanceModificationsMessage =
 export const DescribeEngineDefaultClusterParametersResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        EngineDefaults: Schema_optionalKey(EngineDefaults),
+      Struct({
+        EngineDefaults: optionalKey(EngineDefaults),
       }),
     ),
   );
@@ -2751,8 +2740,8 @@ export type DescribeEngineDefaultParametersResult =
 
 export const CreateDBSubnetGroupResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBSubnetGroup: Schema_optionalKey(DBSubnetGroup),
+    Struct({
+      DBSubnetGroup: optionalKey(DBSubnetGroup),
     }),
   ),
 );
@@ -2761,9 +2750,9 @@ export type CreateDBSubnetGroupResult = typeof CreateDBSubnetGroupResult.Type;
 
 export const DBSubnetGroupMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      DBSubnetGroups: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      DBSubnetGroups: optionalKey(
         awsXmlList(Schema_Array(DBSubnetGroup), "DBSubnetGroup", true),
       ),
     }),
@@ -2778,119 +2767,113 @@ export type ModifyDBSubnetGroupResult = typeof ModifyDBSubnetGroupResult.Type;
 
 export const DBInstance = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBInstanceIdentifier: Schema_optionalKey(Schema_String),
-      DBInstanceClass: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
-      DBInstanceStatus: Schema_optionalKey(Schema_String),
-      MasterUsername: Schema_optionalKey(Schema_String),
-      DBName: Schema_optionalKey(Schema_String),
-      Endpoint: Schema_optionalKey(Endpoint),
-      AllocatedStorage: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      InstanceCreateTime: Schema_optionalKey(
+    Struct({
+      DBInstanceIdentifier: optionalKey(Schema_String),
+      DBInstanceClass: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
+      DBInstanceStatus: optionalKey(Schema_String),
+      MasterUsername: optionalKey(Schema_String),
+      DBName: optionalKey(Schema_String),
+      Endpoint: optionalKey(Endpoint),
+      AllocatedStorage: optionalKey(Schema_Number.check(Schema_isFinite())),
+      InstanceCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      PreferredBackupWindow: Schema_optionalKey(Schema_String),
-      BackupRetentionPeriod: Schema_optionalKey(
+      PreferredBackupWindow: optionalKey(Schema_String),
+      BackupRetentionPeriod: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      DBSecurityGroups: Schema_optionalKey(
+      DBSecurityGroups: optionalKey(
         awsXmlList(
           Schema_Array(DBSecurityGroupMembership),
           "DBSecurityGroup",
           true,
         ),
       ),
-      VpcSecurityGroups: Schema_optionalKey(
+      VpcSecurityGroups: optionalKey(
         awsXmlList(
           Schema_Array(VpcSecurityGroupMembership),
           "VpcSecurityGroupMembership",
           true,
         ),
       ),
-      DBParameterGroups: Schema_optionalKey(
+      DBParameterGroups: optionalKey(
         awsXmlList(
           Schema_Array(DBParameterGroupStatus),
           "DBParameterGroup",
           true,
         ),
       ),
-      AvailabilityZone: Schema_optionalKey(Schema_String),
-      DBSubnetGroup: Schema_optionalKey(DBSubnetGroup),
-      PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-      PendingModifiedValues: Schema_optionalKey(PendingModifiedValues),
-      LatestRestorableTime: Schema_optionalKey(
+      AvailabilityZone: optionalKey(Schema_String),
+      DBSubnetGroup: optionalKey(DBSubnetGroup),
+      PreferredMaintenanceWindow: optionalKey(Schema_String),
+      PendingModifiedValues: optionalKey(PendingModifiedValues),
+      LatestRestorableTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      MultiAZ: Schema_optionalKey(Schema_Boolean),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-      ReadReplicaSourceDBInstanceIdentifier: Schema_optionalKey(Schema_String),
-      ReadReplicaDBInstanceIdentifiers: Schema_optionalKey(
+      MultiAZ: optionalKey(Schema_Boolean),
+      EngineVersion: optionalKey(Schema_String),
+      AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+      ReadReplicaSourceDBInstanceIdentifier: optionalKey(Schema_String),
+      ReadReplicaDBInstanceIdentifiers: optionalKey(
         awsXmlList(
           Schema_Array(Schema_String),
           "ReadReplicaDBInstanceIdentifier",
           true,
         ),
       ),
-      ReadReplicaDBClusterIdentifiers: Schema_optionalKey(
+      ReadReplicaDBClusterIdentifiers: optionalKey(
         awsXmlList(
           Schema_Array(Schema_String),
           "ReadReplicaDBClusterIdentifier",
           true,
         ),
       ),
-      LicenseModel: Schema_optionalKey(Schema_String),
-      Iops: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      OptionGroupMemberships: Schema_optionalKey(
+      LicenseModel: optionalKey(Schema_String),
+      Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+      OptionGroupMemberships: optionalKey(
         awsXmlList(
           Schema_Array(OptionGroupMembership),
           "OptionGroupMembership",
           true,
         ),
       ),
-      CharacterSetName: Schema_optionalKey(Schema_String),
-      SecondaryAvailabilityZone: Schema_optionalKey(Schema_String),
-      PubliclyAccessible: Schema_optionalKey(Schema_Boolean),
-      StatusInfos: Schema_optionalKey(
+      CharacterSetName: optionalKey(Schema_String),
+      SecondaryAvailabilityZone: optionalKey(Schema_String),
+      PubliclyAccessible: optionalKey(Schema_Boolean),
+      StatusInfos: optionalKey(
         awsXmlList(
           Schema_Array(DBInstanceStatusInfo),
           "DBInstanceStatusInfo",
           true,
         ),
       ),
-      StorageType: Schema_optionalKey(Schema_String),
-      TdeCredentialArn: Schema_optionalKey(Schema_String),
-      DbInstancePort: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      DBClusterIdentifier: Schema_optionalKey(Schema_String),
-      StorageEncrypted: Schema_optionalKey(Schema_Boolean),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      DbiResourceId: Schema_optionalKey(Schema_String),
-      CACertificateIdentifier: Schema_optionalKey(Schema_String),
-      DomainMemberships: Schema_optionalKey(
+      StorageType: optionalKey(Schema_String),
+      TdeCredentialArn: optionalKey(Schema_String),
+      DbInstancePort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DBClusterIdentifier: optionalKey(Schema_String),
+      StorageEncrypted: optionalKey(Schema_Boolean),
+      KmsKeyId: optionalKey(Schema_String),
+      DbiResourceId: optionalKey(Schema_String),
+      CACertificateIdentifier: optionalKey(Schema_String),
+      DomainMemberships: optionalKey(
         awsXmlList(Schema_Array(DomainMembership), "DomainMembership", true),
       ),
-      CopyTagsToSnapshot: Schema_optionalKey(Schema_Boolean),
-      MonitoringInterval: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      EnhancedMonitoringResourceArn: Schema_optionalKey(Schema_String),
-      MonitoringRoleArn: Schema_optionalKey(Schema_String),
-      PromotionTier: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      DBInstanceArn: Schema_optionalKey(Schema_String),
-      Timezone: Schema_optionalKey(Schema_String),
-      IAMDatabaseAuthenticationEnabled: Schema_optionalKey(Schema_Boolean),
-      PerformanceInsightsEnabled: Schema_optionalKey(Schema_Boolean),
-      PerformanceInsightsKMSKeyId: Schema_optionalKey(Schema_String),
-      EnabledCloudwatchLogsExports: Schema_optionalKey(
+      CopyTagsToSnapshot: optionalKey(Schema_Boolean),
+      MonitoringInterval: optionalKey(Schema_Number.check(Schema_isFinite())),
+      EnhancedMonitoringResourceArn: optionalKey(Schema_String),
+      MonitoringRoleArn: optionalKey(Schema_String),
+      PromotionTier: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DBInstanceArn: optionalKey(Schema_String),
+      Timezone: optionalKey(Schema_String),
+      IAMDatabaseAuthenticationEnabled: optionalKey(Schema_Boolean),
+      PerformanceInsightsEnabled: optionalKey(Schema_Boolean),
+      PerformanceInsightsKMSKeyId: optionalKey(Schema_String),
+      EnabledCloudwatchLogsExports: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      DeletionProtection: Schema_optionalKey(Schema_Boolean),
-      NetworkType: Schema_optionalKey(Schema_String),
+      DeletionProtection: optionalKey(Schema_Boolean),
+      NetworkType: optionalKey(Schema_String),
     }).annotate({ identifier: "DBInstance" }),
   ),
 );
@@ -2899,8 +2882,8 @@ export type DBInstance = typeof DBInstance.Type;
 
 export const CreateDBClusterResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBCluster: Schema_optionalKey(DBCluster),
+    Struct({
+      DBCluster: optionalKey(DBCluster),
     }),
   ),
 );
@@ -2913,9 +2896,9 @@ export type DeleteDBClusterResult = typeof DeleteDBClusterResult.Type;
 
 export const DBClusterMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      DBClusters: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      DBClusters: optionalKey(
         awsXmlList(Schema_Array(DBCluster), "DBCluster", true),
       ),
     }),
@@ -2957,8 +2940,8 @@ export type StopDBClusterResult = typeof StopDBClusterResult.Type;
 
 export const CreateGlobalClusterResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      GlobalCluster: Schema_optionalKey(GlobalCluster),
+    Struct({
+      GlobalCluster: optionalKey(GlobalCluster),
     }),
   ),
 );
@@ -2971,9 +2954,9 @@ export type DeleteGlobalClusterResult = typeof DeleteGlobalClusterResult.Type;
 
 export const GlobalClustersMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      GlobalClusters: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      GlobalClusters: optionalKey(
         awsXmlList(Schema_Array(GlobalCluster), "GlobalClusterMember", true),
       ),
     }),
@@ -3004,8 +2987,8 @@ export type SwitchoverGlobalClusterResult =
 export const DescribeValidDBInstanceModificationsResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ValidDBInstanceModificationsMessage: Schema_optionalKey(
+      Struct({
+        ValidDBInstanceModificationsMessage: optionalKey(
           ValidDBInstanceModificationsMessage,
         ),
       }),
@@ -3017,8 +3000,8 @@ export type DescribeValidDBInstanceModificationsResult =
 
 export const CreateDBInstanceResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DBInstance: Schema_optionalKey(DBInstance),
+    Struct({
+      DBInstance: optionalKey(DBInstance),
     }),
   ),
 );
@@ -3031,9 +3014,9 @@ export type DeleteDBInstanceResult = typeof DeleteDBInstanceResult.Type;
 
 export const DBInstanceMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      DBInstances: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      DBInstances: optionalKey(
         awsXmlList(Schema_Array(DBInstance), "DBInstance", true),
       ),
     }),

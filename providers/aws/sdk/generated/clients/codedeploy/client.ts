@@ -1,9 +1,205 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AddTagsToOnPremisesInstancesInput,
+  AlarmsLimitExceededException,
+  ApplicationAlreadyExistsException,
+  ApplicationDoesNotExistException,
+  ApplicationLimitExceededException,
+  ApplicationNameRequiredException,
+  ArnNotSupportedException,
+  BatchGetApplicationRevisionsInput,
+  BatchGetApplicationRevisionsOutput,
+  BatchGetApplicationsInput,
+  BatchGetApplicationsOutput,
+  BatchGetDeploymentGroupsInput,
+  BatchGetDeploymentGroupsOutput,
+  BatchGetDeploymentInstancesInput,
+  BatchGetDeploymentInstancesOutput,
+  BatchGetDeploymentsInput,
+  BatchGetDeploymentsOutput,
+  BatchGetDeploymentTargetsInput,
+  BatchGetDeploymentTargetsOutput,
+  BatchGetOnPremisesInstancesInput,
+  BatchGetOnPremisesInstancesOutput,
+  BatchLimitExceededException,
+  BucketNameFilterRequiredException,
+  ContinueDeploymentInput,
+  CreateApplicationInput,
+  CreateApplicationOutput,
+  CreateDeploymentConfigInput,
+  CreateDeploymentConfigOutput,
+  CreateDeploymentGroupInput,
+  CreateDeploymentGroupOutput,
+  CreateDeploymentInput,
+  CreateDeploymentOutput,
+  DeleteApplicationInput,
+  DeleteDeploymentConfigInput,
+  DeleteDeploymentGroupInput,
+  DeleteDeploymentGroupOutput,
+  DeleteGitHubAccountTokenInput,
+  DeleteGitHubAccountTokenOutput,
+  DeleteResourcesByExternalIdInput,
+  DeploymentAlreadyCompletedException,
+  DeploymentConfigAlreadyExistsException,
+  DeploymentConfigDoesNotExistException,
+  DeploymentConfigInUseException,
+  DeploymentConfigLimitExceededException,
+  DeploymentConfigNameRequiredException,
+  DeploymentDoesNotExistException,
+  DeploymentGroupAlreadyExistsException,
+  DeploymentGroupDoesNotExistException,
+  DeploymentGroupLimitExceededException,
+  DeploymentGroupNameRequiredException,
+  DeploymentIdRequiredException,
+  DeploymentIsNotInReadyStateException,
+  DeploymentLimitExceededException,
+  DeploymentNotStartedException,
+  DeploymentTargetDoesNotExistException,
+  DeploymentTargetIdRequiredException,
+  DeploymentTargetListSizeExceededException,
+  DeregisterOnPremisesInstanceInput,
+  DescriptionTooLongException,
+  ECSServiceMappingLimitExceededException,
+  GetApplicationInput,
+  GetApplicationOutput,
+  GetApplicationRevisionInput,
+  GetApplicationRevisionOutput,
+  GetDeploymentConfigInput,
+  GetDeploymentConfigOutput,
+  GetDeploymentGroupInput,
+  GetDeploymentGroupOutput,
+  GetDeploymentInput,
+  GetDeploymentInstanceInput,
+  GetDeploymentInstanceOutput,
+  GetDeploymentOutput,
+  GetDeploymentTargetInput,
+  GetDeploymentTargetOutput,
+  GetOnPremisesInstanceInput,
+  GetOnPremisesInstanceOutput,
+  GitHubAccountTokenDoesNotExistException,
+  GitHubAccountTokenNameRequiredException,
+  IamArnRequiredException,
+  IamSessionArnAlreadyRegisteredException,
+  IamUserArnAlreadyRegisteredException,
+  IamUserArnRequiredException,
+  InstanceDoesNotExistException,
+  InstanceIdRequiredException,
+  InstanceLimitExceededException,
+  InstanceNameAlreadyRegisteredException,
+  InstanceNameRequiredException,
+  InstanceNotRegisteredException,
+  InvalidAlarmConfigException,
+  InvalidApplicationNameException,
+  InvalidArnException,
+  InvalidAutoRollbackConfigException,
+  InvalidAutoScalingGroupException,
+  InvalidAutoScalingGroupProcessToSuspendException,
+  InvalidBlueGreenDeploymentConfigurationException,
+  InvalidBucketNameFilterException,
+  InvalidComputePlatformException,
+  InvalidDeployedStateFilterException,
+  InvalidDeploymentConfigNameException,
+  InvalidDeploymentGroupNameException,
+  InvalidDeploymentIdException,
+  InvalidDeploymentInstanceTypeException,
+  InvalidDeploymentStatusException,
+  InvalidDeploymentStyleException,
+  InvalidDeploymentTargetIdException,
+  InvalidDeploymentWaitTypeException,
+  InvalidEC2TagCombinationException,
+  InvalidEC2TagException,
+  InvalidECSServiceException,
+  InvalidExternalIdException,
+  InvalidFileExistsBehaviorException,
+  InvalidGitHubAccountTokenException,
+  InvalidGitHubAccountTokenNameException,
+  InvalidIamSessionArnException,
+  InvalidIamUserArnException,
+  InvalidIgnoreApplicationStopFailuresValueException,
+  InvalidInputException,
+  InvalidInstanceNameException,
+  InvalidInstanceStatusException,
+  InvalidInstanceTypeException,
+  InvalidKeyPrefixFilterException,
+  InvalidLifecycleEventHookExecutionIdException,
+  InvalidLifecycleEventHookExecutionStatusException,
+  InvalidLoadBalancerInfoException,
+  InvalidMinimumHealthyHostValueException,
+  InvalidNextTokenException,
+  InvalidOnPremisesTagCombinationException,
+  InvalidOperationException,
+  InvalidRegistrationStatusException,
+  InvalidRevisionException,
+  InvalidRoleException,
+  InvalidSortByException,
+  InvalidSortOrderException,
+  InvalidTagException,
+  InvalidTagFilterException,
+  InvalidTagsToAddException,
+  InvalidTargetFilterNameException,
+  InvalidTargetGroupPairException,
+  InvalidTargetInstancesException,
+  InvalidTimeRangeException,
+  InvalidTrafficRoutingConfigurationException,
+  InvalidTriggerConfigException,
+  InvalidUpdateOutdatedInstancesOnlyValueException,
+  InvalidZonalDeploymentConfigurationException,
+  LifecycleEventAlreadyCompletedException,
+  LifecycleHookLimitExceededException,
+  ListApplicationRevisionsInput,
+  ListApplicationRevisionsOutput,
+  ListApplicationsInput,
+  ListApplicationsOutput,
+  ListDeploymentConfigsInput,
+  ListDeploymentConfigsOutput,
+  ListDeploymentGroupsInput,
+  ListDeploymentGroupsOutput,
+  ListDeploymentInstancesInput,
+  ListDeploymentInstancesOutput,
+  ListDeploymentsInput,
+  ListDeploymentsOutput,
+  ListDeploymentTargetsInput,
+  ListDeploymentTargetsOutput,
+  ListGitHubAccountTokenNamesInput,
+  ListGitHubAccountTokenNamesOutput,
+  ListOnPremisesInstancesInput,
+  ListOnPremisesInstancesOutput,
+  ListTagsForResourceInput,
+  ListTagsForResourceOutput,
+  MultipleIamArnsProvidedException,
+  OperationNotSupportedException,
+  PutLifecycleEventHookExecutionStatusInput,
+  PutLifecycleEventHookExecutionStatusOutput,
+  RegisterApplicationRevisionInput,
+  RegisterOnPremisesInstanceInput,
+  RemoveTagsFromOnPremisesInstancesInput,
+  ResourceArnRequiredException,
+  ResourceValidationException,
+  RevisionDoesNotExistException,
+  RevisionRequiredException,
+  RoleRequiredException,
+  SkipWaitTimeForInstanceTerminationInput,
+  StopDeploymentInput,
+  StopDeploymentOutput,
+  TagLimitExceededException,
+  TagRequiredException,
+  TagResourceInput,
+  TagSetListLimitExceededException,
+  ThrottlingException,
+  TriggerTargetsLimitExceededException,
+  UnsupportedActionForDeploymentTypeException,
+  UntagResourceInput,
+  UpdateApplicationInput,
+  UpdateDeploymentGroupInput,
+  UpdateDeploymentGroupOutput,
+} from "./schemas.js";
 
 export const codeDeployService: AwsServiceDefinition = {
   service: "com.amazonaws.codedeploy#CodeDeploy_20141006",
@@ -135,667 +331,667 @@ export const codeDeployService: AwsServiceDefinition = {
 const codeDeployErrorInstanceLimitExceededException = {
   name: "InstanceLimitExceededException",
   retryable: null,
-  schema: Schemas.InstanceLimitExceededException,
+  schema: InstanceLimitExceededException,
 };
 
 const codeDeployErrorInstanceNameRequiredException = {
   name: "InstanceNameRequiredException",
   retryable: null,
-  schema: Schemas.InstanceNameRequiredException,
+  schema: InstanceNameRequiredException,
 };
 
 const codeDeployErrorInstanceNotRegisteredException = {
   name: "InstanceNotRegisteredException",
   retryable: null,
-  schema: Schemas.InstanceNotRegisteredException,
+  schema: InstanceNotRegisteredException,
 };
 
 const codeDeployErrorInvalidInstanceNameException = {
   name: "InvalidInstanceNameException",
   retryable: null,
-  schema: Schemas.InvalidInstanceNameException,
+  schema: InvalidInstanceNameException,
 };
 
 const codeDeployErrorInvalidTagException = {
   name: "InvalidTagException",
   retryable: null,
-  schema: Schemas.InvalidTagException,
+  schema: InvalidTagException,
 };
 
 const codeDeployErrorTagLimitExceededException = {
   name: "TagLimitExceededException",
   retryable: null,
-  schema: Schemas.TagLimitExceededException,
+  schema: TagLimitExceededException,
 };
 
 const codeDeployErrorTagRequiredException = {
   name: "TagRequiredException",
   retryable: null,
-  schema: Schemas.TagRequiredException,
+  schema: TagRequiredException,
 };
 
 const codeDeployErrorApplicationDoesNotExistException = {
   name: "ApplicationDoesNotExistException",
   retryable: null,
-  schema: Schemas.ApplicationDoesNotExistException,
+  schema: ApplicationDoesNotExistException,
 };
 
 const codeDeployErrorApplicationNameRequiredException = {
   name: "ApplicationNameRequiredException",
   retryable: null,
-  schema: Schemas.ApplicationNameRequiredException,
+  schema: ApplicationNameRequiredException,
 };
 
 const codeDeployErrorBatchLimitExceededException = {
   name: "BatchLimitExceededException",
   retryable: null,
-  schema: Schemas.BatchLimitExceededException,
+  schema: BatchLimitExceededException,
 };
 
 const codeDeployErrorInvalidApplicationNameException = {
   name: "InvalidApplicationNameException",
   retryable: null,
-  schema: Schemas.InvalidApplicationNameException,
+  schema: InvalidApplicationNameException,
 };
 
 const codeDeployErrorInvalidRevisionException = {
   name: "InvalidRevisionException",
   retryable: null,
-  schema: Schemas.InvalidRevisionException,
+  schema: InvalidRevisionException,
 };
 
 const codeDeployErrorRevisionRequiredException = {
   name: "RevisionRequiredException",
   retryable: null,
-  schema: Schemas.RevisionRequiredException,
+  schema: RevisionRequiredException,
 };
 
 const codeDeployErrorDeploymentConfigDoesNotExistException = {
   name: "DeploymentConfigDoesNotExistException",
   retryable: null,
-  schema: Schemas.DeploymentConfigDoesNotExistException,
+  schema: DeploymentConfigDoesNotExistException,
 };
 
 const codeDeployErrorDeploymentGroupNameRequiredException = {
   name: "DeploymentGroupNameRequiredException",
   retryable: null,
-  schema: Schemas.DeploymentGroupNameRequiredException,
+  schema: DeploymentGroupNameRequiredException,
 };
 
 const codeDeployErrorInvalidDeploymentGroupNameException = {
   name: "InvalidDeploymentGroupNameException",
   retryable: null,
-  schema: Schemas.InvalidDeploymentGroupNameException,
+  schema: InvalidDeploymentGroupNameException,
 };
 
 const codeDeployErrorDeploymentDoesNotExistException = {
   name: "DeploymentDoesNotExistException",
   retryable: null,
-  schema: Schemas.DeploymentDoesNotExistException,
+  schema: DeploymentDoesNotExistException,
 };
 
 const codeDeployErrorDeploymentIdRequiredException = {
   name: "DeploymentIdRequiredException",
   retryable: null,
-  schema: Schemas.DeploymentIdRequiredException,
+  schema: DeploymentIdRequiredException,
 };
 
 const codeDeployErrorInstanceIdRequiredException = {
   name: "InstanceIdRequiredException",
   retryable: null,
-  schema: Schemas.InstanceIdRequiredException,
+  schema: InstanceIdRequiredException,
 };
 
 const codeDeployErrorInvalidComputePlatformException = {
   name: "InvalidComputePlatformException",
   retryable: null,
-  schema: Schemas.InvalidComputePlatformException,
+  schema: InvalidComputePlatformException,
 };
 
 const codeDeployErrorInvalidDeploymentIdException = {
   name: "InvalidDeploymentIdException",
   retryable: null,
-  schema: Schemas.InvalidDeploymentIdException,
+  schema: InvalidDeploymentIdException,
 };
 
 const codeDeployErrorDeploymentNotStartedException = {
   name: "DeploymentNotStartedException",
   retryable: null,
-  schema: Schemas.DeploymentNotStartedException,
+  schema: DeploymentNotStartedException,
 };
 
 const codeDeployErrorDeploymentTargetDoesNotExistException = {
   name: "DeploymentTargetDoesNotExistException",
   retryable: null,
-  schema: Schemas.DeploymentTargetDoesNotExistException,
+  schema: DeploymentTargetDoesNotExistException,
 };
 
 const codeDeployErrorDeploymentTargetIdRequiredException = {
   name: "DeploymentTargetIdRequiredException",
   retryable: null,
-  schema: Schemas.DeploymentTargetIdRequiredException,
+  schema: DeploymentTargetIdRequiredException,
 };
 
 const codeDeployErrorDeploymentTargetListSizeExceededException = {
   name: "DeploymentTargetListSizeExceededException",
   retryable: null,
-  schema: Schemas.DeploymentTargetListSizeExceededException,
+  schema: DeploymentTargetListSizeExceededException,
 };
 
 const codeDeployErrorInstanceDoesNotExistException = {
   name: "InstanceDoesNotExistException",
   retryable: null,
-  schema: Schemas.InstanceDoesNotExistException,
+  schema: InstanceDoesNotExistException,
 };
 
 const codeDeployErrorInvalidDeploymentTargetIdException = {
   name: "InvalidDeploymentTargetIdException",
   retryable: null,
-  schema: Schemas.InvalidDeploymentTargetIdException,
+  schema: InvalidDeploymentTargetIdException,
 };
 
 const codeDeployErrorDeploymentAlreadyCompletedException = {
   name: "DeploymentAlreadyCompletedException",
   retryable: null,
-  schema: Schemas.DeploymentAlreadyCompletedException,
+  schema: DeploymentAlreadyCompletedException,
 };
 
 const codeDeployErrorDeploymentIsNotInReadyStateException = {
   name: "DeploymentIsNotInReadyStateException",
   retryable: null,
-  schema: Schemas.DeploymentIsNotInReadyStateException,
+  schema: DeploymentIsNotInReadyStateException,
 };
 
 const codeDeployErrorInvalidDeploymentStatusException = {
   name: "InvalidDeploymentStatusException",
   retryable: null,
-  schema: Schemas.InvalidDeploymentStatusException,
+  schema: InvalidDeploymentStatusException,
 };
 
 const codeDeployErrorInvalidDeploymentWaitTypeException = {
   name: "InvalidDeploymentWaitTypeException",
   retryable: null,
-  schema: Schemas.InvalidDeploymentWaitTypeException,
+  schema: InvalidDeploymentWaitTypeException,
 };
 
 const codeDeployErrorUnsupportedActionForDeploymentTypeException = {
   name: "UnsupportedActionForDeploymentTypeException",
   retryable: null,
-  schema: Schemas.UnsupportedActionForDeploymentTypeException,
+  schema: UnsupportedActionForDeploymentTypeException,
 };
 
 const codeDeployErrorApplicationAlreadyExistsException = {
   name: "ApplicationAlreadyExistsException",
   retryable: null,
-  schema: Schemas.ApplicationAlreadyExistsException,
+  schema: ApplicationAlreadyExistsException,
 };
 
 const codeDeployErrorApplicationLimitExceededException = {
   name: "ApplicationLimitExceededException",
   retryable: null,
-  schema: Schemas.ApplicationLimitExceededException,
+  schema: ApplicationLimitExceededException,
 };
 
 const codeDeployErrorInvalidTagsToAddException = {
   name: "InvalidTagsToAddException",
   retryable: null,
-  schema: Schemas.InvalidTagsToAddException,
+  schema: InvalidTagsToAddException,
 };
 
 const codeDeployErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const codeDeployErrorAlarmsLimitExceededException = {
   name: "AlarmsLimitExceededException",
   retryable: null,
-  schema: Schemas.AlarmsLimitExceededException,
+  schema: AlarmsLimitExceededException,
 };
 
 const codeDeployErrorDeploymentGroupDoesNotExistException = {
   name: "DeploymentGroupDoesNotExistException",
   retryable: null,
-  schema: Schemas.DeploymentGroupDoesNotExistException,
+  schema: DeploymentGroupDoesNotExistException,
 };
 
 const codeDeployErrorDeploymentLimitExceededException = {
   name: "DeploymentLimitExceededException",
   retryable: null,
-  schema: Schemas.DeploymentLimitExceededException,
+  schema: DeploymentLimitExceededException,
 };
 
 const codeDeployErrorDescriptionTooLongException = {
   name: "DescriptionTooLongException",
   retryable: null,
-  schema: Schemas.DescriptionTooLongException,
+  schema: DescriptionTooLongException,
 };
 
 const codeDeployErrorInvalidAlarmConfigException = {
   name: "InvalidAlarmConfigException",
   retryable: null,
-  schema: Schemas.InvalidAlarmConfigException,
+  schema: InvalidAlarmConfigException,
 };
 
 const codeDeployErrorInvalidAutoRollbackConfigException = {
   name: "InvalidAutoRollbackConfigException",
   retryable: null,
-  schema: Schemas.InvalidAutoRollbackConfigException,
+  schema: InvalidAutoRollbackConfigException,
 };
 
 const codeDeployErrorInvalidAutoScalingGroupException = {
   name: "InvalidAutoScalingGroupException",
   retryable: null,
-  schema: Schemas.InvalidAutoScalingGroupException,
+  schema: InvalidAutoScalingGroupException,
 };
 
 const codeDeployErrorInvalidAutoScalingGroupProcessToSuspendException = {
   name: "InvalidAutoScalingGroupProcessToSuspendException",
   retryable: null,
-  schema: Schemas.InvalidAutoScalingGroupProcessToSuspendException,
+  schema: InvalidAutoScalingGroupProcessToSuspendException,
 };
 
 const codeDeployErrorInvalidDeploymentConfigNameException = {
   name: "InvalidDeploymentConfigNameException",
   retryable: null,
-  schema: Schemas.InvalidDeploymentConfigNameException,
+  schema: InvalidDeploymentConfigNameException,
 };
 
 const codeDeployErrorInvalidECSServiceException = {
   name: "InvalidECSServiceException",
   retryable: null,
-  schema: Schemas.InvalidECSServiceException,
+  schema: InvalidECSServiceException,
 };
 
 const codeDeployErrorInvalidFileExistsBehaviorException = {
   name: "InvalidFileExistsBehaviorException",
   retryable: null,
-  schema: Schemas.InvalidFileExistsBehaviorException,
+  schema: InvalidFileExistsBehaviorException,
 };
 
 const codeDeployErrorInvalidGitHubAccountTokenException = {
   name: "InvalidGitHubAccountTokenException",
   retryable: null,
-  schema: Schemas.InvalidGitHubAccountTokenException,
+  schema: InvalidGitHubAccountTokenException,
 };
 
 const codeDeployErrorInvalidIgnoreApplicationStopFailuresValueException = {
   name: "InvalidIgnoreApplicationStopFailuresValueException",
   retryable: null,
-  schema: Schemas.InvalidIgnoreApplicationStopFailuresValueException,
+  schema: InvalidIgnoreApplicationStopFailuresValueException,
 };
 
 const codeDeployErrorInvalidInputException = {
   name: "InvalidInputException",
   retryable: null,
-  schema: Schemas.InvalidInputException,
+  schema: InvalidInputException,
 };
 
 const codeDeployErrorInvalidLoadBalancerInfoException = {
   name: "InvalidLoadBalancerInfoException",
   retryable: null,
-  schema: Schemas.InvalidLoadBalancerInfoException,
+  schema: InvalidLoadBalancerInfoException,
 };
 
 const codeDeployErrorInvalidRoleException = {
   name: "InvalidRoleException",
   retryable: null,
-  schema: Schemas.InvalidRoleException,
+  schema: InvalidRoleException,
 };
 
 const codeDeployErrorInvalidTargetInstancesException = {
   name: "InvalidTargetInstancesException",
   retryable: null,
-  schema: Schemas.InvalidTargetInstancesException,
+  schema: InvalidTargetInstancesException,
 };
 
 const codeDeployErrorInvalidTrafficRoutingConfigurationException = {
   name: "InvalidTrafficRoutingConfigurationException",
   retryable: null,
-  schema: Schemas.InvalidTrafficRoutingConfigurationException,
+  schema: InvalidTrafficRoutingConfigurationException,
 };
 
 const codeDeployErrorInvalidUpdateOutdatedInstancesOnlyValueException = {
   name: "InvalidUpdateOutdatedInstancesOnlyValueException",
   retryable: null,
-  schema: Schemas.InvalidUpdateOutdatedInstancesOnlyValueException,
+  schema: InvalidUpdateOutdatedInstancesOnlyValueException,
 };
 
 const codeDeployErrorRevisionDoesNotExistException = {
   name: "RevisionDoesNotExistException",
   retryable: null,
-  schema: Schemas.RevisionDoesNotExistException,
+  schema: RevisionDoesNotExistException,
 };
 
 const codeDeployErrorDeploymentConfigAlreadyExistsException = {
   name: "DeploymentConfigAlreadyExistsException",
   retryable: null,
-  schema: Schemas.DeploymentConfigAlreadyExistsException,
+  schema: DeploymentConfigAlreadyExistsException,
 };
 
 const codeDeployErrorDeploymentConfigLimitExceededException = {
   name: "DeploymentConfigLimitExceededException",
   retryable: null,
-  schema: Schemas.DeploymentConfigLimitExceededException,
+  schema: DeploymentConfigLimitExceededException,
 };
 
 const codeDeployErrorDeploymentConfigNameRequiredException = {
   name: "DeploymentConfigNameRequiredException",
   retryable: null,
-  schema: Schemas.DeploymentConfigNameRequiredException,
+  schema: DeploymentConfigNameRequiredException,
 };
 
 const codeDeployErrorInvalidMinimumHealthyHostValueException = {
   name: "InvalidMinimumHealthyHostValueException",
   retryable: null,
-  schema: Schemas.InvalidMinimumHealthyHostValueException,
+  schema: InvalidMinimumHealthyHostValueException,
 };
 
 const codeDeployErrorInvalidZonalDeploymentConfigurationException = {
   name: "InvalidZonalDeploymentConfigurationException",
   retryable: null,
-  schema: Schemas.InvalidZonalDeploymentConfigurationException,
+  schema: InvalidZonalDeploymentConfigurationException,
 };
 
 const codeDeployErrorDeploymentGroupAlreadyExistsException = {
   name: "DeploymentGroupAlreadyExistsException",
   retryable: null,
-  schema: Schemas.DeploymentGroupAlreadyExistsException,
+  schema: DeploymentGroupAlreadyExistsException,
 };
 
 const codeDeployErrorDeploymentGroupLimitExceededException = {
   name: "DeploymentGroupLimitExceededException",
   retryable: null,
-  schema: Schemas.DeploymentGroupLimitExceededException,
+  schema: DeploymentGroupLimitExceededException,
 };
 
 const codeDeployErrorECSServiceMappingLimitExceededException = {
   name: "ECSServiceMappingLimitExceededException",
   retryable: null,
-  schema: Schemas.ECSServiceMappingLimitExceededException,
+  schema: ECSServiceMappingLimitExceededException,
 };
 
 const codeDeployErrorInvalidBlueGreenDeploymentConfigurationException = {
   name: "InvalidBlueGreenDeploymentConfigurationException",
   retryable: null,
-  schema: Schemas.InvalidBlueGreenDeploymentConfigurationException,
+  schema: InvalidBlueGreenDeploymentConfigurationException,
 };
 
 const codeDeployErrorInvalidDeploymentStyleException = {
   name: "InvalidDeploymentStyleException",
   retryable: null,
-  schema: Schemas.InvalidDeploymentStyleException,
+  schema: InvalidDeploymentStyleException,
 };
 
 const codeDeployErrorInvalidEC2TagCombinationException = {
   name: "InvalidEC2TagCombinationException",
   retryable: null,
-  schema: Schemas.InvalidEC2TagCombinationException,
+  schema: InvalidEC2TagCombinationException,
 };
 
 const codeDeployErrorInvalidEC2TagException = {
   name: "InvalidEC2TagException",
   retryable: null,
-  schema: Schemas.InvalidEC2TagException,
+  schema: InvalidEC2TagException,
 };
 
 const codeDeployErrorInvalidOnPremisesTagCombinationException = {
   name: "InvalidOnPremisesTagCombinationException",
   retryable: null,
-  schema: Schemas.InvalidOnPremisesTagCombinationException,
+  schema: InvalidOnPremisesTagCombinationException,
 };
 
 const codeDeployErrorInvalidTargetGroupPairException = {
   name: "InvalidTargetGroupPairException",
   retryable: null,
-  schema: Schemas.InvalidTargetGroupPairException,
+  schema: InvalidTargetGroupPairException,
 };
 
 const codeDeployErrorInvalidTriggerConfigException = {
   name: "InvalidTriggerConfigException",
   retryable: null,
-  schema: Schemas.InvalidTriggerConfigException,
+  schema: InvalidTriggerConfigException,
 };
 
 const codeDeployErrorLifecycleHookLimitExceededException = {
   name: "LifecycleHookLimitExceededException",
   retryable: null,
-  schema: Schemas.LifecycleHookLimitExceededException,
+  schema: LifecycleHookLimitExceededException,
 };
 
 const codeDeployErrorRoleRequiredException = {
   name: "RoleRequiredException",
   retryable: null,
-  schema: Schemas.RoleRequiredException,
+  schema: RoleRequiredException,
 };
 
 const codeDeployErrorTagSetListLimitExceededException = {
   name: "TagSetListLimitExceededException",
   retryable: null,
-  schema: Schemas.TagSetListLimitExceededException,
+  schema: TagSetListLimitExceededException,
 };
 
 const codeDeployErrorTriggerTargetsLimitExceededException = {
   name: "TriggerTargetsLimitExceededException",
   retryable: null,
-  schema: Schemas.TriggerTargetsLimitExceededException,
+  schema: TriggerTargetsLimitExceededException,
 };
 
 const codeDeployErrorDeploymentConfigInUseException = {
   name: "DeploymentConfigInUseException",
   retryable: null,
-  schema: Schemas.DeploymentConfigInUseException,
+  schema: DeploymentConfigInUseException,
 };
 
 const codeDeployErrorInvalidOperationException = {
   name: "InvalidOperationException",
   retryable: null,
-  schema: Schemas.InvalidOperationException,
+  schema: InvalidOperationException,
 };
 
 const codeDeployErrorGitHubAccountTokenDoesNotExistException = {
   name: "GitHubAccountTokenDoesNotExistException",
   retryable: null,
-  schema: Schemas.GitHubAccountTokenDoesNotExistException,
+  schema: GitHubAccountTokenDoesNotExistException,
 };
 
 const codeDeployErrorGitHubAccountTokenNameRequiredException = {
   name: "GitHubAccountTokenNameRequiredException",
   retryable: null,
-  schema: Schemas.GitHubAccountTokenNameRequiredException,
+  schema: GitHubAccountTokenNameRequiredException,
 };
 
 const codeDeployErrorInvalidGitHubAccountTokenNameException = {
   name: "InvalidGitHubAccountTokenNameException",
   retryable: null,
-  schema: Schemas.InvalidGitHubAccountTokenNameException,
+  schema: InvalidGitHubAccountTokenNameException,
 };
 
 const codeDeployErrorOperationNotSupportedException = {
   name: "OperationNotSupportedException",
   retryable: null,
-  schema: Schemas.OperationNotSupportedException,
+  schema: OperationNotSupportedException,
 };
 
 const codeDeployErrorResourceValidationException = {
   name: "ResourceValidationException",
   retryable: null,
-  schema: Schemas.ResourceValidationException,
+  schema: ResourceValidationException,
 };
 
 const codeDeployErrorBucketNameFilterRequiredException = {
   name: "BucketNameFilterRequiredException",
   retryable: null,
-  schema: Schemas.BucketNameFilterRequiredException,
+  schema: BucketNameFilterRequiredException,
 };
 
 const codeDeployErrorInvalidBucketNameFilterException = {
   name: "InvalidBucketNameFilterException",
   retryable: null,
-  schema: Schemas.InvalidBucketNameFilterException,
+  schema: InvalidBucketNameFilterException,
 };
 
 const codeDeployErrorInvalidDeployedStateFilterException = {
   name: "InvalidDeployedStateFilterException",
   retryable: null,
-  schema: Schemas.InvalidDeployedStateFilterException,
+  schema: InvalidDeployedStateFilterException,
 };
 
 const codeDeployErrorInvalidKeyPrefixFilterException = {
   name: "InvalidKeyPrefixFilterException",
   retryable: null,
-  schema: Schemas.InvalidKeyPrefixFilterException,
+  schema: InvalidKeyPrefixFilterException,
 };
 
 const codeDeployErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas.InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const codeDeployErrorInvalidSortByException = {
   name: "InvalidSortByException",
   retryable: null,
-  schema: Schemas.InvalidSortByException,
+  schema: InvalidSortByException,
 };
 
 const codeDeployErrorInvalidSortOrderException = {
   name: "InvalidSortOrderException",
   retryable: null,
-  schema: Schemas.InvalidSortOrderException,
+  schema: InvalidSortOrderException,
 };
 
 const codeDeployErrorInvalidDeploymentInstanceTypeException = {
   name: "InvalidDeploymentInstanceTypeException",
   retryable: null,
-  schema: Schemas.InvalidDeploymentInstanceTypeException,
+  schema: InvalidDeploymentInstanceTypeException,
 };
 
 const codeDeployErrorInvalidInstanceStatusException = {
   name: "InvalidInstanceStatusException",
   retryable: null,
-  schema: Schemas.InvalidInstanceStatusException,
+  schema: InvalidInstanceStatusException,
 };
 
 const codeDeployErrorInvalidInstanceTypeException = {
   name: "InvalidInstanceTypeException",
   retryable: null,
-  schema: Schemas.InvalidInstanceTypeException,
+  schema: InvalidInstanceTypeException,
 };
 
 const codeDeployErrorInvalidTargetFilterNameException = {
   name: "InvalidTargetFilterNameException",
   retryable: null,
-  schema: Schemas.InvalidTargetFilterNameException,
+  schema: InvalidTargetFilterNameException,
 };
 
 const codeDeployErrorInvalidExternalIdException = {
   name: "InvalidExternalIdException",
   retryable: null,
-  schema: Schemas.InvalidExternalIdException,
+  schema: InvalidExternalIdException,
 };
 
 const codeDeployErrorInvalidTimeRangeException = {
   name: "InvalidTimeRangeException",
   retryable: null,
-  schema: Schemas.InvalidTimeRangeException,
+  schema: InvalidTimeRangeException,
 };
 
 const codeDeployErrorInvalidRegistrationStatusException = {
   name: "InvalidRegistrationStatusException",
   retryable: null,
-  schema: Schemas.InvalidRegistrationStatusException,
+  schema: InvalidRegistrationStatusException,
 };
 
 const codeDeployErrorInvalidTagFilterException = {
   name: "InvalidTagFilterException",
   retryable: null,
-  schema: Schemas.InvalidTagFilterException,
+  schema: InvalidTagFilterException,
 };
 
 const codeDeployErrorArnNotSupportedException = {
   name: "ArnNotSupportedException",
   retryable: null,
-  schema: Schemas.ArnNotSupportedException,
+  schema: ArnNotSupportedException,
 };
 
 const codeDeployErrorInvalidArnException = {
   name: "InvalidArnException",
   retryable: null,
-  schema: Schemas.InvalidArnException,
+  schema: InvalidArnException,
 };
 
 const codeDeployErrorResourceArnRequiredException = {
   name: "ResourceArnRequiredException",
   retryable: null,
-  schema: Schemas.ResourceArnRequiredException,
+  schema: ResourceArnRequiredException,
 };
 
 const codeDeployErrorInvalidLifecycleEventHookExecutionIdException = {
   name: "InvalidLifecycleEventHookExecutionIdException",
   retryable: null,
-  schema: Schemas.InvalidLifecycleEventHookExecutionIdException,
+  schema: InvalidLifecycleEventHookExecutionIdException,
 };
 
 const codeDeployErrorInvalidLifecycleEventHookExecutionStatusException = {
   name: "InvalidLifecycleEventHookExecutionStatusException",
   retryable: null,
-  schema: Schemas.InvalidLifecycleEventHookExecutionStatusException,
+  schema: InvalidLifecycleEventHookExecutionStatusException,
 };
 
 const codeDeployErrorLifecycleEventAlreadyCompletedException = {
   name: "LifecycleEventAlreadyCompletedException",
   retryable: null,
-  schema: Schemas.LifecycleEventAlreadyCompletedException,
+  schema: LifecycleEventAlreadyCompletedException,
 };
 
 const codeDeployErrorIamArnRequiredException = {
   name: "IamArnRequiredException",
   retryable: null,
-  schema: Schemas.IamArnRequiredException,
+  schema: IamArnRequiredException,
 };
 
 const codeDeployErrorIamSessionArnAlreadyRegisteredException = {
   name: "IamSessionArnAlreadyRegisteredException",
   retryable: null,
-  schema: Schemas.IamSessionArnAlreadyRegisteredException,
+  schema: IamSessionArnAlreadyRegisteredException,
 };
 
 const codeDeployErrorIamUserArnAlreadyRegisteredException = {
   name: "IamUserArnAlreadyRegisteredException",
   retryable: null,
-  schema: Schemas.IamUserArnAlreadyRegisteredException,
+  schema: IamUserArnAlreadyRegisteredException,
 };
 
 const codeDeployErrorIamUserArnRequiredException = {
   name: "IamUserArnRequiredException",
   retryable: null,
-  schema: Schemas.IamUserArnRequiredException,
+  schema: IamUserArnRequiredException,
 };
 
 const codeDeployErrorInstanceNameAlreadyRegisteredException = {
   name: "InstanceNameAlreadyRegisteredException",
   retryable: null,
-  schema: Schemas.InstanceNameAlreadyRegisteredException,
+  schema: InstanceNameAlreadyRegisteredException,
 };
 
 const codeDeployErrorInvalidIamSessionArnException = {
   name: "InvalidIamSessionArnException",
   retryable: null,
-  schema: Schemas.InvalidIamSessionArnException,
+  schema: InvalidIamSessionArnException,
 };
 
 const codeDeployErrorInvalidIamUserArnException = {
   name: "InvalidIamUserArnException",
   retryable: null,
-  schema: Schemas.InvalidIamUserArnException,
+  schema: InvalidIamUserArnException,
 };
 
 const codeDeployErrorMultipleIamArnsProvidedException = {
   name: "MultipleIamArnsProvidedException",
   retryable: null,
-  schema: Schemas.MultipleIamArnsProvidedException,
+  schema: MultipleIamArnsProvidedException,
 };
 
 const addTagsToOnPremisesInstancesOperation = () =>
@@ -808,13 +1004,13 @@ const addTagsToOnPremisesInstancesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AddTagsToOnPremisesInstancesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AddTagsToOnPremisesInstancesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AddTagsToOnPremisesInstancesInput,
+    input: AddTagsToOnPremisesInstancesInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorInstanceLimitExceededException,
@@ -837,14 +1033,14 @@ const batchGetApplicationRevisionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetApplicationRevisionsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetApplicationRevisionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetApplicationRevisionsInput,
-    output: Schemas.BatchGetApplicationRevisionsOutput,
+    input: BatchGetApplicationRevisionsInput,
+    output: BatchGetApplicationRevisionsOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorApplicationNameRequiredException,
@@ -865,14 +1061,14 @@ const batchGetApplicationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetApplicationsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetApplicationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetApplicationsInput,
-    output: Schemas.BatchGetApplicationsOutput,
+    input: BatchGetApplicationsInput,
+    output: BatchGetApplicationsOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorApplicationNameRequiredException,
@@ -891,14 +1087,14 @@ const batchGetDeploymentGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetDeploymentGroupsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetDeploymentGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetDeploymentGroupsInput,
-    output: Schemas.BatchGetDeploymentGroupsOutput,
+    input: BatchGetDeploymentGroupsInput,
+    output: BatchGetDeploymentGroupsOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorApplicationNameRequiredException,
@@ -920,14 +1116,14 @@ const batchGetDeploymentInstancesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetDeploymentInstancesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetDeploymentInstancesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetDeploymentInstancesInput,
-    output: Schemas.BatchGetDeploymentInstancesOutput,
+    input: BatchGetDeploymentInstancesInput,
+    output: BatchGetDeploymentInstancesOutput,
     errors: [
       codeDeployErrorBatchLimitExceededException,
       codeDeployErrorDeploymentDoesNotExistException,
@@ -949,14 +1145,14 @@ const batchGetDeploymentTargetsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetDeploymentTargetsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetDeploymentTargetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetDeploymentTargetsInput,
-    output: Schemas.BatchGetDeploymentTargetsOutput,
+    input: BatchGetDeploymentTargetsInput,
+    output: BatchGetDeploymentTargetsOutput,
     errors: [
       codeDeployErrorDeploymentDoesNotExistException,
       codeDeployErrorDeploymentIdRequiredException,
@@ -980,14 +1176,14 @@ const batchGetDeploymentsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetDeploymentsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetDeploymentsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetDeploymentsInput,
-    output: Schemas.BatchGetDeploymentsOutput,
+    input: BatchGetDeploymentsInput,
+    output: BatchGetDeploymentsOutput,
     errors: [
       codeDeployErrorBatchLimitExceededException,
       codeDeployErrorDeploymentIdRequiredException,
@@ -1005,14 +1201,14 @@ const batchGetOnPremisesInstancesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetOnPremisesInstancesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetOnPremisesInstancesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetOnPremisesInstancesInput,
-    output: Schemas.BatchGetOnPremisesInstancesOutput,
+    input: BatchGetOnPremisesInstancesInput,
+    output: BatchGetOnPremisesInstancesOutput,
     errors: [
       codeDeployErrorBatchLimitExceededException,
       codeDeployErrorInstanceNameRequiredException,
@@ -1030,13 +1226,13 @@ const continueDeploymentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ContinueDeploymentInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ContinueDeploymentInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ContinueDeploymentInput,
+    input: ContinueDeploymentInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorDeploymentAlreadyCompletedException,
@@ -1060,14 +1256,14 @@ const createApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateApplicationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateApplicationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateApplicationInput,
-    output: Schemas.CreateApplicationOutput,
+    input: CreateApplicationInput,
+    output: CreateApplicationOutput,
     errors: [
       codeDeployErrorApplicationAlreadyExistsException,
       codeDeployErrorApplicationLimitExceededException,
@@ -1089,14 +1285,14 @@ const createDeploymentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateDeploymentInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateDeploymentInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateDeploymentInput,
-    output: Schemas.CreateDeploymentOutput,
+    input: CreateDeploymentInput,
+    output: CreateDeploymentOutput,
     errors: [
       codeDeployErrorAlarmsLimitExceededException,
       codeDeployErrorApplicationDoesNotExistException,
@@ -1141,14 +1337,14 @@ const createDeploymentConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateDeploymentConfigInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateDeploymentConfigInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateDeploymentConfigInput,
-    output: Schemas.CreateDeploymentConfigOutput,
+    input: CreateDeploymentConfigInput,
+    output: CreateDeploymentConfigOutput,
     errors: [
       codeDeployErrorDeploymentConfigAlreadyExistsException,
       codeDeployErrorDeploymentConfigLimitExceededException,
@@ -1171,14 +1367,14 @@ const createDeploymentGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateDeploymentGroupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateDeploymentGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateDeploymentGroupInput,
-    output: Schemas.CreateDeploymentGroupOutput,
+    input: CreateDeploymentGroupInput,
+    output: CreateDeploymentGroupOutput,
     errors: [
       codeDeployErrorAlarmsLimitExceededException,
       codeDeployErrorApplicationDoesNotExistException,
@@ -1227,13 +1423,13 @@ const deleteApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteApplicationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteApplicationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteApplicationInput,
+    input: DeleteApplicationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorApplicationNameRequiredException,
@@ -1252,13 +1448,13 @@ const deleteDeploymentConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDeploymentConfigInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDeploymentConfigInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDeploymentConfigInput,
+    input: DeleteDeploymentConfigInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorDeploymentConfigInUseException,
@@ -1278,14 +1474,14 @@ const deleteDeploymentGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDeploymentGroupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDeploymentGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDeploymentGroupInput,
-    output: Schemas.DeleteDeploymentGroupOutput,
+    input: DeleteDeploymentGroupInput,
+    output: DeleteDeploymentGroupOutput,
     errors: [
       codeDeployErrorApplicationNameRequiredException,
       codeDeployErrorDeploymentGroupNameRequiredException,
@@ -1305,14 +1501,14 @@ const deleteGitHubAccountTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteGitHubAccountTokenInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteGitHubAccountTokenInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteGitHubAccountTokenInput,
-    output: Schemas.DeleteGitHubAccountTokenOutput,
+    input: DeleteGitHubAccountTokenInput,
+    output: DeleteGitHubAccountTokenOutput,
     errors: [
       codeDeployErrorGitHubAccountTokenDoesNotExistException,
       codeDeployErrorGitHubAccountTokenNameRequiredException,
@@ -1332,13 +1528,13 @@ const deleteResourcesByExternalIdOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteResourcesByExternalIdInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResourcesByExternalIdInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteResourcesByExternalIdInput,
+    input: DeleteResourcesByExternalIdInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [],
   }) as const;
@@ -1353,13 +1549,13 @@ const deregisterOnPremisesInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeregisterOnPremisesInstanceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeregisterOnPremisesInstanceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeregisterOnPremisesInstanceInput,
+    input: DeregisterOnPremisesInstanceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorInstanceNameRequiredException,
@@ -1377,14 +1573,14 @@ const getApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetApplicationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetApplicationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetApplicationInput,
-    output: Schemas.GetApplicationOutput,
+    input: GetApplicationInput,
+    output: GetApplicationOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorApplicationNameRequiredException,
@@ -1402,14 +1598,14 @@ const getApplicationRevisionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetApplicationRevisionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetApplicationRevisionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetApplicationRevisionInput,
-    output: Schemas.GetApplicationRevisionOutput,
+    input: GetApplicationRevisionInput,
+    output: GetApplicationRevisionOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorApplicationNameRequiredException,
@@ -1430,14 +1626,14 @@ const getDeploymentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeploymentInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeploymentInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeploymentInput,
-    output: Schemas.GetDeploymentOutput,
+    input: GetDeploymentInput,
+    output: GetDeploymentOutput,
     errors: [
       codeDeployErrorDeploymentDoesNotExistException,
       codeDeployErrorDeploymentIdRequiredException,
@@ -1455,14 +1651,14 @@ const getDeploymentConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeploymentConfigInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeploymentConfigInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeploymentConfigInput,
-    output: Schemas.GetDeploymentConfigOutput,
+    input: GetDeploymentConfigInput,
+    output: GetDeploymentConfigOutput,
     errors: [
       codeDeployErrorDeploymentConfigDoesNotExistException,
       codeDeployErrorDeploymentConfigNameRequiredException,
@@ -1481,14 +1677,14 @@ const getDeploymentGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeploymentGroupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeploymentGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeploymentGroupInput,
-    output: Schemas.GetDeploymentGroupOutput,
+    input: GetDeploymentGroupInput,
+    output: GetDeploymentGroupOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorApplicationNameRequiredException,
@@ -1510,14 +1706,14 @@ const getDeploymentInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeploymentInstanceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeploymentInstanceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeploymentInstanceInput,
-    output: Schemas.GetDeploymentInstanceOutput,
+    input: GetDeploymentInstanceInput,
+    output: GetDeploymentInstanceOutput,
     errors: [
       codeDeployErrorDeploymentDoesNotExistException,
       codeDeployErrorDeploymentIdRequiredException,
@@ -1539,14 +1735,14 @@ const getDeploymentTargetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeploymentTargetInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeploymentTargetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeploymentTargetInput,
-    output: Schemas.GetDeploymentTargetOutput,
+    input: GetDeploymentTargetInput,
+    output: GetDeploymentTargetOutput,
     errors: [
       codeDeployErrorDeploymentDoesNotExistException,
       codeDeployErrorDeploymentIdRequiredException,
@@ -1569,14 +1765,14 @@ const getOnPremisesInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetOnPremisesInstanceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetOnPremisesInstanceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetOnPremisesInstanceInput,
-    output: Schemas.GetOnPremisesInstanceOutput,
+    input: GetOnPremisesInstanceInput,
+    output: GetOnPremisesInstanceOutput,
     errors: [
       codeDeployErrorInstanceNameRequiredException,
       codeDeployErrorInstanceNotRegisteredException,
@@ -1598,14 +1794,14 @@ const listApplicationRevisionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListApplicationRevisionsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListApplicationRevisionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListApplicationRevisionsInput,
-    output: Schemas.ListApplicationRevisionsOutput,
+    input: ListApplicationRevisionsInput,
+    output: ListApplicationRevisionsOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorApplicationNameRequiredException,
@@ -1634,14 +1830,14 @@ const listApplicationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListApplicationsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListApplicationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListApplicationsInput,
-    output: Schemas.ListApplicationsOutput,
+    input: ListApplicationsInput,
+    output: ListApplicationsOutput,
     errors: [codeDeployErrorInvalidNextTokenException],
   }) as const;
 
@@ -1659,14 +1855,14 @@ const listDeploymentConfigsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListDeploymentConfigsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDeploymentConfigsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDeploymentConfigsInput,
-    output: Schemas.ListDeploymentConfigsOutput,
+    input: ListDeploymentConfigsInput,
+    output: ListDeploymentConfigsOutput,
     errors: [codeDeployErrorInvalidNextTokenException],
   }) as const;
 
@@ -1684,14 +1880,14 @@ const listDeploymentGroupsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListDeploymentGroupsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDeploymentGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDeploymentGroupsInput,
-    output: Schemas.ListDeploymentGroupsOutput,
+    input: ListDeploymentGroupsInput,
+    output: ListDeploymentGroupsOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorApplicationNameRequiredException,
@@ -1714,14 +1910,14 @@ const listDeploymentInstancesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListDeploymentInstancesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDeploymentInstancesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDeploymentInstancesInput,
-    output: Schemas.ListDeploymentInstancesOutput,
+    input: ListDeploymentInstancesInput,
+    output: ListDeploymentInstancesOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorDeploymentDoesNotExistException,
@@ -1748,14 +1944,14 @@ const listDeploymentTargetsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListDeploymentTargetsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDeploymentTargetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDeploymentTargetsInput,
-    output: Schemas.ListDeploymentTargetsOutput,
+    input: ListDeploymentTargetsInput,
+    output: ListDeploymentTargetsOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorDeploymentDoesNotExistException,
@@ -1785,14 +1981,14 @@ const listDeploymentsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListDeploymentsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDeploymentsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDeploymentsInput,
-    output: Schemas.ListDeploymentsOutput,
+    input: ListDeploymentsInput,
+    output: ListDeploymentsOutput,
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
       codeDeployErrorApplicationNameRequiredException,
@@ -1818,14 +2014,14 @@ const listGitHubAccountTokenNamesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListGitHubAccountTokenNamesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGitHubAccountTokenNamesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGitHubAccountTokenNamesInput,
-    output: Schemas.ListGitHubAccountTokenNamesOutput,
+    input: ListGitHubAccountTokenNamesInput,
+    output: ListGitHubAccountTokenNamesOutput,
     errors: [
       codeDeployErrorInvalidNextTokenException,
       codeDeployErrorOperationNotSupportedException,
@@ -1843,14 +2039,14 @@ const listOnPremisesInstancesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListOnPremisesInstancesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListOnPremisesInstancesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListOnPremisesInstancesInput,
-    output: Schemas.ListOnPremisesInstancesOutput,
+    input: ListOnPremisesInstancesInput,
+    output: ListOnPremisesInstancesOutput,
     errors: [
       codeDeployErrorInvalidNextTokenException,
       codeDeployErrorInvalidRegistrationStatusException,
@@ -1868,14 +2064,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceInput,
-    output: Schemas.ListTagsForResourceOutput,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceOutput,
     errors: [
       codeDeployErrorArnNotSupportedException,
       codeDeployErrorInvalidArnException,
@@ -1894,14 +2090,14 @@ const putLifecycleEventHookExecutionStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutLifecycleEventHookExecutionStatusInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutLifecycleEventHookExecutionStatusInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutLifecycleEventHookExecutionStatusInput,
-    output: Schemas.PutLifecycleEventHookExecutionStatusOutput,
+    input: PutLifecycleEventHookExecutionStatusInput,
+    output: PutLifecycleEventHookExecutionStatusOutput,
     errors: [
       codeDeployErrorDeploymentDoesNotExistException,
       codeDeployErrorDeploymentIdRequiredException,
@@ -1923,13 +2119,13 @@ const registerApplicationRevisionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RegisterApplicationRevisionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RegisterApplicationRevisionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RegisterApplicationRevisionInput,
+    input: RegisterApplicationRevisionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
@@ -1951,13 +2147,13 @@ const registerOnPremisesInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RegisterOnPremisesInstanceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RegisterOnPremisesInstanceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RegisterOnPremisesInstanceInput,
+    input: RegisterOnPremisesInstanceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorIamArnRequiredException,
@@ -1983,13 +2179,13 @@ const removeTagsFromOnPremisesInstancesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RemoveTagsFromOnPremisesInstancesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RemoveTagsFromOnPremisesInstancesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RemoveTagsFromOnPremisesInstancesInput,
+    input: RemoveTagsFromOnPremisesInstancesInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorInstanceLimitExceededException,
@@ -2012,13 +2208,13 @@ const skipWaitTimeForInstanceTerminationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SkipWaitTimeForInstanceTerminationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: SkipWaitTimeForInstanceTerminationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SkipWaitTimeForInstanceTerminationInput,
+    input: SkipWaitTimeForInstanceTerminationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorDeploymentAlreadyCompletedException,
@@ -2040,14 +2236,14 @@ const stopDeploymentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopDeploymentInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StopDeploymentInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopDeploymentInput,
-    output: Schemas.StopDeploymentOutput,
+    input: StopDeploymentInput,
+    output: StopDeploymentOutput,
     errors: [
       codeDeployErrorDeploymentAlreadyCompletedException,
       codeDeployErrorDeploymentDoesNotExistException,
@@ -2068,13 +2264,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceInput,
+    input: TagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
@@ -2098,13 +2294,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceInput,
+    input: UntagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorApplicationDoesNotExistException,
@@ -2128,13 +2324,13 @@ const updateApplicationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateApplicationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateApplicationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateApplicationInput,
+    input: UpdateApplicationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeDeployErrorApplicationAlreadyExistsException,
@@ -2154,14 +2350,14 @@ const updateDeploymentGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateDeploymentGroupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateDeploymentGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateDeploymentGroupInput,
-    output: Schemas.UpdateDeploymentGroupOutput,
+    input: UpdateDeploymentGroupInput,
+    output: UpdateDeploymentGroupOutput,
     errors: [
       codeDeployErrorAlarmsLimitExceededException,
       codeDeployErrorApplicationDoesNotExistException,
@@ -2200,7 +2396,7 @@ const updateDeploymentGroupOperation = () =>
 
 /** Adds tags to on-premises instances. Success means AWS accepted the request. */
 export const makeAddTagsToOnPremisesInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       addTagsToOnPremisesInstancesOperation(),
     ),
@@ -2208,7 +2404,7 @@ export const makeAddTagsToOnPremisesInstances = () =>
 
 /** Gets information about one or more application revisions. The maximum number of application revisions that can be returned is 25. */
 export const makeBatchGetApplicationRevisions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       batchGetApplicationRevisionsOperation(),
     ),
@@ -2216,19 +2412,19 @@ export const makeBatchGetApplicationRevisions = () =>
 
 /** Gets information about one or more applications. The maximum number of applications that can be returned is 100. */
 export const makeBatchGetApplications = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(batchGetApplicationsOperation()),
   );
 
 /** Gets information about one or more deployment groups. */
 export const makeBatchGetDeploymentGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(batchGetDeploymentGroupsOperation()),
   );
 
 /** This method works, but is deprecated. Use BatchGetDeploymentTargets instead. */
 export const makeBatchGetDeploymentInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       batchGetDeploymentInstancesOperation(),
     ),
@@ -2236,19 +2432,19 @@ export const makeBatchGetDeploymentInstances = () =>
 
 /** Returns an array of one or more targets associated with a deployment. This method works with all compute types and should be used instead of the deprecated BatchGetDeploymentInstances. The maximum number of targets that can be returned is 25. */
 export const makeBatchGetDeploymentTargets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(batchGetDeploymentTargetsOperation()),
   );
 
 /** Gets information about one or more deployments. The maximum number of deployments that can be returned is 25. */
 export const makeBatchGetDeployments = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(batchGetDeploymentsOperation()),
   );
 
 /** Gets information about one or more on-premises instances. The maximum number of on-premises instances that can be returned is 25. */
 export const makeBatchGetOnPremisesInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       batchGetOnPremisesInstancesOperation(),
     ),
@@ -2256,61 +2452,61 @@ export const makeBatchGetOnPremisesInstances = () =>
 
 /** For a blue/green deployment, starts the process of rerouting traffic from instances in the original environment to instances in the replacement environment without waiting for a specified wait time to elapse. (Traffic rerouting, which is achieved by registering instances in the replacement environment with the load balancer, can start as soon as all instances have a status of Ready.) Success means AWS accepted the request. */
 export const makeContinueDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(continueDeploymentOperation()),
   );
 
 /** Creates an application. */
 export const makeCreateApplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(createApplicationOperation()),
   );
 
 /** Deploys an application revision through the specified deployment group. */
 export const makeCreateDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(createDeploymentOperation()),
   );
 
 /** Creates a deployment configuration. */
 export const makeCreateDeploymentConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(createDeploymentConfigOperation()),
   );
 
 /** Creates a deployment group to which application revisions are deployed. */
 export const makeCreateDeploymentGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(createDeploymentGroupOperation()),
   );
 
 /** Deletes an application. Success means AWS accepted the request. */
 export const makeDeleteApplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(deleteApplicationOperation()),
   );
 
 /** Deletes a deployment configuration. Success means AWS accepted the request. */
 export const makeDeleteDeploymentConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(deleteDeploymentConfigOperation()),
   );
 
 /** Deletes a deployment group. */
 export const makeDeleteDeploymentGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(deleteDeploymentGroupOperation()),
   );
 
 /** Deletes a GitHub account connection. */
 export const makeDeleteGitHubAccountToken = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(deleteGitHubAccountTokenOperation()),
   );
 
 /** Deletes resources linked to an external ID. This action only applies if you have configured blue/green deployments through CloudFormation. Success means AWS accepted the request. */
 export const makeDeleteResourcesByExternalId = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       deleteResourcesByExternalIdOperation(),
     ),
@@ -2318,7 +2514,7 @@ export const makeDeleteResourcesByExternalId = () =>
 
 /** Deregisters an on-premises instance. Success means AWS accepted the request. */
 export const makeDeregisterOnPremisesInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       deregisterOnPremisesInstanceOperation(),
     ),
@@ -2326,97 +2522,97 @@ export const makeDeregisterOnPremisesInstance = () =>
 
 /** Gets information about an application. */
 export const makeGetApplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(getApplicationOperation()),
   );
 
 /** Gets information about an application revision. */
 export const makeGetApplicationRevision = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(getApplicationRevisionOperation()),
   );
 
 /** Gets information about a deployment. */
 export const makeGetDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(getDeploymentOperation()),
   );
 
 /** Gets information about a deployment configuration. */
 export const makeGetDeploymentConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(getDeploymentConfigOperation()),
   );
 
 /** Gets information about a deployment group. */
 export const makeGetDeploymentGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(getDeploymentGroupOperation()),
   );
 
 /** Gets information about an instance as part of a deployment. */
 export const makeGetDeploymentInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(getDeploymentInstanceOperation()),
   );
 
 /** Returns information about a deployment target. */
 export const makeGetDeploymentTarget = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(getDeploymentTargetOperation()),
   );
 
 /** Gets information about an on-premises instance. */
 export const makeGetOnPremisesInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(getOnPremisesInstanceOperation()),
   );
 
 /** Lists information about revisions for an application. This call returns one page. Use listApplicationRevisionsPages to read subsequent pages. */
 export const makeListApplicationRevisions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(listApplicationRevisionsOperation()),
   );
 
 /** Lists the applications registered with the user or Amazon Web Services account. This call returns one page. Use listApplicationsPages to read subsequent pages. */
 export const makeListApplications = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(listApplicationsOperation()),
   );
 
 /** Lists the deployment configurations with the user or Amazon Web Services account. This call returns one page. Use listDeploymentConfigsPages to read subsequent pages. */
 export const makeListDeploymentConfigs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(listDeploymentConfigsOperation()),
   );
 
 /** Lists the deployment groups for an application registered with the Amazon Web Services user or Amazon Web Services account. This call returns one page. Use listDeploymentGroupsPages to read subsequent pages. */
 export const makeListDeploymentGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(listDeploymentGroupsOperation()),
   );
 
 /** The newer BatchGetDeploymentTargets should be used instead because it works with all compute types. ListDeploymentInstances throws an exception if it is used with a compute platform other than EC2/On-premises or Lambda. This call returns one page. Use listDeploymentInstancesPages to read subsequent pages. */
 export const makeListDeploymentInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(listDeploymentInstancesOperation()),
   );
 
 /** Returns an array of target IDs that are associated a deployment. */
 export const makeListDeploymentTargets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(listDeploymentTargetsOperation()),
   );
 
 /** Lists the deployments in a deployment group for an application registered with the user or Amazon Web Services account. This call returns one page. Use listDeploymentsPages to read subsequent pages. */
 export const makeListDeployments = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(listDeploymentsOperation()),
   );
 
 /** Lists the names of stored connections to GitHub accounts. */
 export const makeListGitHubAccountTokenNames = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       listGitHubAccountTokenNamesOperation(),
     ),
@@ -2424,19 +2620,19 @@ export const makeListGitHubAccountTokenNames = () =>
 
 /** Gets a list of names for one or more on-premises instances. */
 export const makeListOnPremisesInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(listOnPremisesInstancesOperation()),
   );
 
 /** Returns a list of tags for the resource identified by a specified Amazon Resource Name (ARN). Tags are used to organize and categorize your CodeDeploy resources. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(listTagsForResourceOperation()),
   );
 
 /** Sets the result of a Lambda validation function. The function validates lifecycle hooks during a deployment that uses the Lambda or Amazon ECS compute platform. For Lambda deployments, the available lifecycle hooks are BeforeAllowTraffic and AfterAllowTraffic. For Amazon ECS deployments, the available lifecycle hooks are BeforeInstall, AfterInstall, AfterAllowTestTraffic, BeforeAllowTraffic, and AfterAllowTraffic. Lambda validation functions return Succeeded or Failed. For more information, see AppSpec 'hooks' Section for an Lambda Deployment and AppSpec 'hooks' Section for an Amazon ECS Deployment. */
 export const makePutLifecycleEventHookExecutionStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       putLifecycleEventHookExecutionStatusOperation(),
     ),
@@ -2444,7 +2640,7 @@ export const makePutLifecycleEventHookExecutionStatus = () =>
 
 /** Registers with CodeDeploy a revision for the specified application. Success means AWS accepted the request. */
 export const makeRegisterApplicationRevision = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       registerApplicationRevisionOperation(),
     ),
@@ -2452,13 +2648,13 @@ export const makeRegisterApplicationRevision = () =>
 
 /** Registers an on-premises instance. Success means AWS accepted the request. */
 export const makeRegisterOnPremisesInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(registerOnPremisesInstanceOperation()),
   );
 
 /** Removes one or more tags from one or more on-premises instances. Success means AWS accepted the request. */
 export const makeRemoveTagsFromOnPremisesInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       removeTagsFromOnPremisesInstancesOperation(),
     ),
@@ -2466,217 +2662,212 @@ export const makeRemoveTagsFromOnPremisesInstances = () =>
 
 /** In a blue/green deployment, overrides any specified wait time and starts terminating instances immediately after the traffic routing is complete. Success means AWS accepted the request. */
 export const makeSkipWaitTimeForInstanceTermination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(
       skipWaitTimeForInstanceTerminationOperation(),
     ),
   );
 
-/** Attempts to stop an ongoing deployment. */
+/** Attempts to stop an ongoing deployment, or a deployment that is waiting to start. */
 export const makeStopDeployment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(stopDeploymentOperation()),
   );
 
 /** Associates the list of tags in the input Tags parameter with the resource identified by the ResourceArn input parameter. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(tagResourceOperation()),
   );
 
 /** Disassociates a resource from a list of tags. The resource is identified by the ResourceArn input parameter. The tags are identified by the list of keys in the TagKeys input parameter. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(untagResourceOperation()),
   );
 
 /** Changes the name of an application. Success means AWS accepted the request. */
 export const makeUpdateApplication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(updateApplicationOperation()),
   );
 
 /** Changes information about a deployment group. */
 export const makeUpdateDeploymentGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeDeployService)(updateDeploymentGroupOperation()),
   );
 
 /** The makeCodeDeployClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCodeDeployClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(codeDeployService);
-    const bindOperationPages = aws.bindOperationPages(codeDeployService);
-    const listApplicationRevisionsOperationDefinition =
-      listApplicationRevisionsOperation();
-    const listApplicationsOperationDefinition = listApplicationsOperation();
-    const listDeploymentConfigsOperationDefinition =
-      listDeploymentConfigsOperation();
-    const listDeploymentGroupsOperationDefinition =
-      listDeploymentGroupsOperation();
-    const listDeploymentInstancesOperationDefinition =
-      listDeploymentInstancesOperation();
-    const listDeploymentsOperationDefinition = listDeploymentsOperation();
-    return {
-      /** Adds tags to on-premises instances. Success means AWS accepted the request. */
-      addTagsToOnPremisesInstances: bindOperation(
-        addTagsToOnPremisesInstancesOperation(),
-      ),
-      /** Gets information about one or more application revisions. The maximum number of application revisions that can be returned is 25. */
-      batchGetApplicationRevisions: bindOperation(
-        batchGetApplicationRevisionsOperation(),
-      ),
-      /** Gets information about one or more applications. The maximum number of applications that can be returned is 100. */
-      batchGetApplications: bindOperation(batchGetApplicationsOperation()),
-      /** Gets information about one or more deployment groups. */
-      batchGetDeploymentGroups: bindOperation(
-        batchGetDeploymentGroupsOperation(),
-      ),
-      /** This method works, but is deprecated. Use BatchGetDeploymentTargets instead. */
-      batchGetDeploymentInstances: bindOperation(
-        batchGetDeploymentInstancesOperation(),
-      ),
-      /** Returns an array of one or more targets associated with a deployment. This method works with all compute types and should be used instead of the deprecated BatchGetDeploymentInstances. The maximum number of targets that can be returned is 25. */
-      batchGetDeploymentTargets: bindOperation(
-        batchGetDeploymentTargetsOperation(),
-      ),
-      /** Gets information about one or more deployments. The maximum number of deployments that can be returned is 25. */
-      batchGetDeployments: bindOperation(batchGetDeploymentsOperation()),
-      /** Gets information about one or more on-premises instances. The maximum number of on-premises instances that can be returned is 25. */
-      batchGetOnPremisesInstances: bindOperation(
-        batchGetOnPremisesInstancesOperation(),
-      ),
-      /** For a blue/green deployment, starts the process of rerouting traffic from instances in the original environment to instances in the replacement environment without waiting for a specified wait time to elapse. (Traffic rerouting, which is achieved by registering instances in the replacement environment with the load balancer, can start as soon as all instances have a status of Ready.) Success means AWS accepted the request. */
-      continueDeployment: bindOperation(continueDeploymentOperation()),
-      /** Creates an application. */
-      createApplication: bindOperation(createApplicationOperation()),
-      /** Deploys an application revision through the specified deployment group. */
-      createDeployment: bindOperation(createDeploymentOperation()),
-      /** Creates a deployment configuration. */
-      createDeploymentConfig: bindOperation(createDeploymentConfigOperation()),
-      /** Creates a deployment group to which application revisions are deployed. */
-      createDeploymentGroup: bindOperation(createDeploymentGroupOperation()),
-      /** Deletes an application. Success means AWS accepted the request. */
-      deleteApplication: bindOperation(deleteApplicationOperation()),
-      /** Deletes a deployment configuration. Success means AWS accepted the request. */
-      deleteDeploymentConfig: bindOperation(deleteDeploymentConfigOperation()),
-      /** Deletes a deployment group. */
-      deleteDeploymentGroup: bindOperation(deleteDeploymentGroupOperation()),
-      /** Deletes a GitHub account connection. */
-      deleteGitHubAccountToken: bindOperation(
-        deleteGitHubAccountTokenOperation(),
-      ),
-      /** Deletes resources linked to an external ID. This action only applies if you have configured blue/green deployments through CloudFormation. Success means AWS accepted the request. */
-      deleteResourcesByExternalId: bindOperation(
-        deleteResourcesByExternalIdOperation(),
-      ),
-      /** Deregisters an on-premises instance. Success means AWS accepted the request. */
-      deregisterOnPremisesInstance: bindOperation(
-        deregisterOnPremisesInstanceOperation(),
-      ),
-      /** Gets information about an application. */
-      getApplication: bindOperation(getApplicationOperation()),
-      /** Gets information about an application revision. */
-      getApplicationRevision: bindOperation(getApplicationRevisionOperation()),
-      /** Gets information about a deployment. */
-      getDeployment: bindOperation(getDeploymentOperation()),
-      /** Gets information about a deployment configuration. */
-      getDeploymentConfig: bindOperation(getDeploymentConfigOperation()),
-      /** Gets information about a deployment group. */
-      getDeploymentGroup: bindOperation(getDeploymentGroupOperation()),
-      /** Gets information about an instance as part of a deployment. */
-      getDeploymentInstance: bindOperation(getDeploymentInstanceOperation()),
-      /** Returns information about a deployment target. */
-      getDeploymentTarget: bindOperation(getDeploymentTargetOperation()),
-      /** Gets information about an on-premises instance. */
-      getOnPremisesInstance: bindOperation(getOnPremisesInstanceOperation()),
-      /** Lists information about revisions for an application. This call returns one page. Use listApplicationRevisionsPages to read subsequent pages. */
-      listApplicationRevisions: bindOperation(
-        listApplicationRevisionsOperationDefinition,
-      ),
-      /** Lists the applications registered with the user or Amazon Web Services account. This call returns one page. Use listApplicationsPages to read subsequent pages. */
-      listApplications: bindOperation(listApplicationsOperationDefinition),
-      /** Lists the deployment configurations with the user or Amazon Web Services account. This call returns one page. Use listDeploymentConfigsPages to read subsequent pages. */
-      listDeploymentConfigs: bindOperation(
-        listDeploymentConfigsOperationDefinition,
-      ),
-      /** Lists the deployment groups for an application registered with the Amazon Web Services user or Amazon Web Services account. This call returns one page. Use listDeploymentGroupsPages to read subsequent pages. */
-      listDeploymentGroups: bindOperation(
-        listDeploymentGroupsOperationDefinition,
-      ),
-      /** The newer BatchGetDeploymentTargets should be used instead because it works with all compute types. ListDeploymentInstances throws an exception if it is used with a compute platform other than EC2/On-premises or Lambda. This call returns one page. Use listDeploymentInstancesPages to read subsequent pages. */
-      listDeploymentInstances: bindOperation(
-        listDeploymentInstancesOperationDefinition,
-      ),
-      /** Returns an array of target IDs that are associated a deployment. */
-      listDeploymentTargets: bindOperation(listDeploymentTargetsOperation()),
-      /** Lists the deployments in a deployment group for an application registered with the user or Amazon Web Services account. This call returns one page. Use listDeploymentsPages to read subsequent pages. */
-      listDeployments: bindOperation(listDeploymentsOperationDefinition),
-      /** Lists the names of stored connections to GitHub accounts. */
-      listGitHubAccountTokenNames: bindOperation(
-        listGitHubAccountTokenNamesOperation(),
-      ),
-      /** Gets a list of names for one or more on-premises instances. */
-      listOnPremisesInstances: bindOperation(
-        listOnPremisesInstancesOperation(),
-      ),
-      /** Returns a list of tags for the resource identified by a specified Amazon Resource Name (ARN). Tags are used to organize and categorize your CodeDeploy resources. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Sets the result of a Lambda validation function. The function validates lifecycle hooks during a deployment that uses the Lambda or Amazon ECS compute platform. For Lambda deployments, the available lifecycle hooks are BeforeAllowTraffic and AfterAllowTraffic. For Amazon ECS deployments, the available lifecycle hooks are BeforeInstall, AfterInstall, AfterAllowTestTraffic, BeforeAllowTraffic, and AfterAllowTraffic. Lambda validation functions return Succeeded or Failed. For more information, see AppSpec 'hooks' Section for an Lambda Deployment and AppSpec 'hooks' Section for an Amazon ECS Deployment. */
-      putLifecycleEventHookExecutionStatus: bindOperation(
-        putLifecycleEventHookExecutionStatusOperation(),
-      ),
-      /** Registers with CodeDeploy a revision for the specified application. Success means AWS accepted the request. */
-      registerApplicationRevision: bindOperation(
-        registerApplicationRevisionOperation(),
-      ),
-      /** Registers an on-premises instance. Success means AWS accepted the request. */
-      registerOnPremisesInstance: bindOperation(
-        registerOnPremisesInstanceOperation(),
-      ),
-      /** Removes one or more tags from one or more on-premises instances. Success means AWS accepted the request. */
-      removeTagsFromOnPremisesInstances: bindOperation(
-        removeTagsFromOnPremisesInstancesOperation(),
-      ),
-      /** In a blue/green deployment, overrides any specified wait time and starts terminating instances immediately after the traffic routing is complete. Success means AWS accepted the request. */
-      skipWaitTimeForInstanceTermination: bindOperation(
-        skipWaitTimeForInstanceTerminationOperation(),
-      ),
-      /** Attempts to stop an ongoing deployment. */
-      stopDeployment: bindOperation(stopDeploymentOperation()),
-      /** Associates the list of tags in the input Tags parameter with the resource identified by the ResourceArn input parameter. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Disassociates a resource from a list of tags. The resource is identified by the ResourceArn input parameter. The tags are identified by the list of keys in the TagKeys input parameter. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Changes the name of an application. Success means AWS accepted the request. */
-      updateApplication: bindOperation(updateApplicationOperation()),
-      /** Changes information about a deployment group. */
-      updateDeploymentGroup: bindOperation(updateDeploymentGroupOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listApplicationRevisionsPages: bindOperationPages(
-        listApplicationRevisionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listApplicationsPages: bindOperationPages(
-        listApplicationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDeploymentConfigsPages: bindOperationPages(
-        listDeploymentConfigsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDeploymentGroupsPages: bindOperationPages(
-        listDeploymentGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDeploymentInstancesPages: bindOperationPages(
-        listDeploymentInstancesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDeploymentsPages: bindOperationPages(
-        listDeploymentsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeCodeDeployClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(codeDeployService);
+  const bindOperationPages = aws.bindOperationPages(codeDeployService);
+  const listApplicationRevisionsOperationDefinition =
+    listApplicationRevisionsOperation();
+  const listApplicationsOperationDefinition = listApplicationsOperation();
+  const listDeploymentConfigsOperationDefinition =
+    listDeploymentConfigsOperation();
+  const listDeploymentGroupsOperationDefinition =
+    listDeploymentGroupsOperation();
+  const listDeploymentInstancesOperationDefinition =
+    listDeploymentInstancesOperation();
+  const listDeploymentsOperationDefinition = listDeploymentsOperation();
+  return {
+    /** Adds tags to on-premises instances. Success means AWS accepted the request. */
+    addTagsToOnPremisesInstances: bindOperation(
+      addTagsToOnPremisesInstancesOperation(),
+    ),
+    /** Gets information about one or more application revisions. The maximum number of application revisions that can be returned is 25. */
+    batchGetApplicationRevisions: bindOperation(
+      batchGetApplicationRevisionsOperation(),
+    ),
+    /** Gets information about one or more applications. The maximum number of applications that can be returned is 100. */
+    batchGetApplications: bindOperation(batchGetApplicationsOperation()),
+    /** Gets information about one or more deployment groups. */
+    batchGetDeploymentGroups: bindOperation(
+      batchGetDeploymentGroupsOperation(),
+    ),
+    /** This method works, but is deprecated. Use BatchGetDeploymentTargets instead. */
+    batchGetDeploymentInstances: bindOperation(
+      batchGetDeploymentInstancesOperation(),
+    ),
+    /** Returns an array of one or more targets associated with a deployment. This method works with all compute types and should be used instead of the deprecated BatchGetDeploymentInstances. The maximum number of targets that can be returned is 25. */
+    batchGetDeploymentTargets: bindOperation(
+      batchGetDeploymentTargetsOperation(),
+    ),
+    /** Gets information about one or more deployments. The maximum number of deployments that can be returned is 25. */
+    batchGetDeployments: bindOperation(batchGetDeploymentsOperation()),
+    /** Gets information about one or more on-premises instances. The maximum number of on-premises instances that can be returned is 25. */
+    batchGetOnPremisesInstances: bindOperation(
+      batchGetOnPremisesInstancesOperation(),
+    ),
+    /** For a blue/green deployment, starts the process of rerouting traffic from instances in the original environment to instances in the replacement environment without waiting for a specified wait time to elapse. (Traffic rerouting, which is achieved by registering instances in the replacement environment with the load balancer, can start as soon as all instances have a status of Ready.) Success means AWS accepted the request. */
+    continueDeployment: bindOperation(continueDeploymentOperation()),
+    /** Creates an application. */
+    createApplication: bindOperation(createApplicationOperation()),
+    /** Deploys an application revision through the specified deployment group. */
+    createDeployment: bindOperation(createDeploymentOperation()),
+    /** Creates a deployment configuration. */
+    createDeploymentConfig: bindOperation(createDeploymentConfigOperation()),
+    /** Creates a deployment group to which application revisions are deployed. */
+    createDeploymentGroup: bindOperation(createDeploymentGroupOperation()),
+    /** Deletes an application. Success means AWS accepted the request. */
+    deleteApplication: bindOperation(deleteApplicationOperation()),
+    /** Deletes a deployment configuration. Success means AWS accepted the request. */
+    deleteDeploymentConfig: bindOperation(deleteDeploymentConfigOperation()),
+    /** Deletes a deployment group. */
+    deleteDeploymentGroup: bindOperation(deleteDeploymentGroupOperation()),
+    /** Deletes a GitHub account connection. */
+    deleteGitHubAccountToken: bindOperation(
+      deleteGitHubAccountTokenOperation(),
+    ),
+    /** Deletes resources linked to an external ID. This action only applies if you have configured blue/green deployments through CloudFormation. Success means AWS accepted the request. */
+    deleteResourcesByExternalId: bindOperation(
+      deleteResourcesByExternalIdOperation(),
+    ),
+    /** Deregisters an on-premises instance. Success means AWS accepted the request. */
+    deregisterOnPremisesInstance: bindOperation(
+      deregisterOnPremisesInstanceOperation(),
+    ),
+    /** Gets information about an application. */
+    getApplication: bindOperation(getApplicationOperation()),
+    /** Gets information about an application revision. */
+    getApplicationRevision: bindOperation(getApplicationRevisionOperation()),
+    /** Gets information about a deployment. */
+    getDeployment: bindOperation(getDeploymentOperation()),
+    /** Gets information about a deployment configuration. */
+    getDeploymentConfig: bindOperation(getDeploymentConfigOperation()),
+    /** Gets information about a deployment group. */
+    getDeploymentGroup: bindOperation(getDeploymentGroupOperation()),
+    /** Gets information about an instance as part of a deployment. */
+    getDeploymentInstance: bindOperation(getDeploymentInstanceOperation()),
+    /** Returns information about a deployment target. */
+    getDeploymentTarget: bindOperation(getDeploymentTargetOperation()),
+    /** Gets information about an on-premises instance. */
+    getOnPremisesInstance: bindOperation(getOnPremisesInstanceOperation()),
+    /** Lists information about revisions for an application. This call returns one page. Use listApplicationRevisionsPages to read subsequent pages. */
+    listApplicationRevisions: bindOperation(
+      listApplicationRevisionsOperationDefinition,
+    ),
+    /** Lists the applications registered with the user or Amazon Web Services account. This call returns one page. Use listApplicationsPages to read subsequent pages. */
+    listApplications: bindOperation(listApplicationsOperationDefinition),
+    /** Lists the deployment configurations with the user or Amazon Web Services account. This call returns one page. Use listDeploymentConfigsPages to read subsequent pages. */
+    listDeploymentConfigs: bindOperation(
+      listDeploymentConfigsOperationDefinition,
+    ),
+    /** Lists the deployment groups for an application registered with the Amazon Web Services user or Amazon Web Services account. This call returns one page. Use listDeploymentGroupsPages to read subsequent pages. */
+    listDeploymentGroups: bindOperation(
+      listDeploymentGroupsOperationDefinition,
+    ),
+    /** The newer BatchGetDeploymentTargets should be used instead because it works with all compute types. ListDeploymentInstances throws an exception if it is used with a compute platform other than EC2/On-premises or Lambda. This call returns one page. Use listDeploymentInstancesPages to read subsequent pages. */
+    listDeploymentInstances: bindOperation(
+      listDeploymentInstancesOperationDefinition,
+    ),
+    /** Returns an array of target IDs that are associated a deployment. */
+    listDeploymentTargets: bindOperation(listDeploymentTargetsOperation()),
+    /** Lists the deployments in a deployment group for an application registered with the user or Amazon Web Services account. This call returns one page. Use listDeploymentsPages to read subsequent pages. */
+    listDeployments: bindOperation(listDeploymentsOperationDefinition),
+    /** Lists the names of stored connections to GitHub accounts. */
+    listGitHubAccountTokenNames: bindOperation(
+      listGitHubAccountTokenNamesOperation(),
+    ),
+    /** Gets a list of names for one or more on-premises instances. */
+    listOnPremisesInstances: bindOperation(listOnPremisesInstancesOperation()),
+    /** Returns a list of tags for the resource identified by a specified Amazon Resource Name (ARN). Tags are used to organize and categorize your CodeDeploy resources. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Sets the result of a Lambda validation function. The function validates lifecycle hooks during a deployment that uses the Lambda or Amazon ECS compute platform. For Lambda deployments, the available lifecycle hooks are BeforeAllowTraffic and AfterAllowTraffic. For Amazon ECS deployments, the available lifecycle hooks are BeforeInstall, AfterInstall, AfterAllowTestTraffic, BeforeAllowTraffic, and AfterAllowTraffic. Lambda validation functions return Succeeded or Failed. For more information, see AppSpec 'hooks' Section for an Lambda Deployment and AppSpec 'hooks' Section for an Amazon ECS Deployment. */
+    putLifecycleEventHookExecutionStatus: bindOperation(
+      putLifecycleEventHookExecutionStatusOperation(),
+    ),
+    /** Registers with CodeDeploy a revision for the specified application. Success means AWS accepted the request. */
+    registerApplicationRevision: bindOperation(
+      registerApplicationRevisionOperation(),
+    ),
+    /** Registers an on-premises instance. Success means AWS accepted the request. */
+    registerOnPremisesInstance: bindOperation(
+      registerOnPremisesInstanceOperation(),
+    ),
+    /** Removes one or more tags from one or more on-premises instances. Success means AWS accepted the request. */
+    removeTagsFromOnPremisesInstances: bindOperation(
+      removeTagsFromOnPremisesInstancesOperation(),
+    ),
+    /** In a blue/green deployment, overrides any specified wait time and starts terminating instances immediately after the traffic routing is complete. Success means AWS accepted the request. */
+    skipWaitTimeForInstanceTermination: bindOperation(
+      skipWaitTimeForInstanceTerminationOperation(),
+    ),
+    /** Attempts to stop an ongoing deployment, or a deployment that is waiting to start. */
+    stopDeployment: bindOperation(stopDeploymentOperation()),
+    /** Associates the list of tags in the input Tags parameter with the resource identified by the ResourceArn input parameter. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Disassociates a resource from a list of tags. The resource is identified by the ResourceArn input parameter. The tags are identified by the list of keys in the TagKeys input parameter. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Changes the name of an application. Success means AWS accepted the request. */
+    updateApplication: bindOperation(updateApplicationOperation()),
+    /** Changes information about a deployment group. */
+    updateDeploymentGroup: bindOperation(updateDeploymentGroupOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listApplicationRevisionsPages: bindOperationPages(
+      listApplicationRevisionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listApplicationsPages: bindOperationPages(
+      listApplicationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDeploymentConfigsPages: bindOperationPages(
+      listDeploymentConfigsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDeploymentGroupsPages: bindOperationPages(
+      listDeploymentGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDeploymentInstancesPages: bindOperationPages(
+      listDeploymentInstancesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDeploymentsPages: bindOperationPages(
+      listDeploymentsOperationDefinition,
+    ),
+  };
+});

@@ -4,173 +4,173 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceptPortfolioShareInput as Schemas_AcceptPortfolioShareInput,
-  AssociateBudgetWithResourceInput as Schemas_AssociateBudgetWithResourceInput,
-  AssociatePrincipalWithPortfolioInput as Schemas_AssociatePrincipalWithPortfolioInput,
-  AssociateProductWithPortfolioInput as Schemas_AssociateProductWithPortfolioInput,
-  AssociateServiceActionWithProvisioningArtifactInput as Schemas_AssociateServiceActionWithProvisioningArtifactInput,
-  AssociateTagOptionWithResourceInput as Schemas_AssociateTagOptionWithResourceInput,
-  BatchAssociateServiceActionWithProvisioningArtifactInput as Schemas_BatchAssociateServiceActionWithProvisioningArtifactInput,
-  BatchAssociateServiceActionWithProvisioningArtifactOutput as Schemas_BatchAssociateServiceActionWithProvisioningArtifactOutput,
-  BatchDisassociateServiceActionFromProvisioningArtifactInput as Schemas_BatchDisassociateServiceActionFromProvisioningArtifactInput,
-  BatchDisassociateServiceActionFromProvisioningArtifactOutput as Schemas_BatchDisassociateServiceActionFromProvisioningArtifactOutput,
-  CopyProductInput as Schemas_CopyProductInput,
-  CopyProductOutput as Schemas_CopyProductOutput,
-  CreateConstraintInput as Schemas_CreateConstraintInput,
-  CreateConstraintOutput as Schemas_CreateConstraintOutput,
-  CreatePortfolioInput as Schemas_CreatePortfolioInput,
-  CreatePortfolioOutput as Schemas_CreatePortfolioOutput,
-  CreatePortfolioShareInput as Schemas_CreatePortfolioShareInput,
-  CreatePortfolioShareOutput as Schemas_CreatePortfolioShareOutput,
-  CreateProductInput as Schemas_CreateProductInput,
-  CreateProductOutput as Schemas_CreateProductOutput,
-  CreateProvisionedProductPlanInput as Schemas_CreateProvisionedProductPlanInput,
-  CreateProvisionedProductPlanOutput as Schemas_CreateProvisionedProductPlanOutput,
-  CreateProvisioningArtifactInput as Schemas_CreateProvisioningArtifactInput,
-  CreateProvisioningArtifactOutput as Schemas_CreateProvisioningArtifactOutput,
-  CreateServiceActionInput as Schemas_CreateServiceActionInput,
-  CreateServiceActionOutput as Schemas_CreateServiceActionOutput,
-  CreateTagOptionInput as Schemas_CreateTagOptionInput,
-  CreateTagOptionOutput as Schemas_CreateTagOptionOutput,
-  DeleteConstraintInput as Schemas_DeleteConstraintInput,
-  DeletePortfolioInput as Schemas_DeletePortfolioInput,
-  DeletePortfolioShareInput as Schemas_DeletePortfolioShareInput,
-  DeletePortfolioShareOutput as Schemas_DeletePortfolioShareOutput,
-  DeleteProductInput as Schemas_DeleteProductInput,
-  DeleteProvisionedProductPlanInput as Schemas_DeleteProvisionedProductPlanInput,
-  DeleteProvisioningArtifactInput as Schemas_DeleteProvisioningArtifactInput,
-  DeleteServiceActionInput as Schemas_DeleteServiceActionInput,
-  DeleteTagOptionInput as Schemas_DeleteTagOptionInput,
-  DescribeConstraintInput as Schemas_DescribeConstraintInput,
-  DescribeConstraintOutput as Schemas_DescribeConstraintOutput,
-  DescribeCopyProductStatusInput as Schemas_DescribeCopyProductStatusInput,
-  DescribeCopyProductStatusOutput as Schemas_DescribeCopyProductStatusOutput,
-  DescribePortfolioInput as Schemas_DescribePortfolioInput,
-  DescribePortfolioOutput as Schemas_DescribePortfolioOutput,
-  DescribePortfolioShareStatusInput as Schemas_DescribePortfolioShareStatusInput,
-  DescribePortfolioShareStatusOutput as Schemas_DescribePortfolioShareStatusOutput,
-  DescribePortfolioSharesInput as Schemas_DescribePortfolioSharesInput,
-  DescribePortfolioSharesOutput as Schemas_DescribePortfolioSharesOutput,
-  DescribeProductAsAdminInput as Schemas_DescribeProductAsAdminInput,
-  DescribeProductAsAdminOutput as Schemas_DescribeProductAsAdminOutput,
-  DescribeProductInput as Schemas_DescribeProductInput,
-  DescribeProductOutput as Schemas_DescribeProductOutput,
-  DescribeProductViewInput as Schemas_DescribeProductViewInput,
-  DescribeProductViewOutput as Schemas_DescribeProductViewOutput,
-  DescribeProvisionedProductInput as Schemas_DescribeProvisionedProductInput,
-  DescribeProvisionedProductOutput as Schemas_DescribeProvisionedProductOutput,
-  DescribeProvisionedProductPlanInput as Schemas_DescribeProvisionedProductPlanInput,
-  DescribeProvisionedProductPlanOutput as Schemas_DescribeProvisionedProductPlanOutput,
-  DescribeProvisioningArtifactInput as Schemas_DescribeProvisioningArtifactInput,
-  DescribeProvisioningArtifactOutput as Schemas_DescribeProvisioningArtifactOutput,
-  DescribeProvisioningParametersInput as Schemas_DescribeProvisioningParametersInput,
-  DescribeProvisioningParametersOutput as Schemas_DescribeProvisioningParametersOutput,
-  DescribeRecordInput as Schemas_DescribeRecordInput,
-  DescribeRecordOutput as Schemas_DescribeRecordOutput,
-  DescribeServiceActionExecutionParametersInput as Schemas_DescribeServiceActionExecutionParametersInput,
-  DescribeServiceActionExecutionParametersOutput as Schemas_DescribeServiceActionExecutionParametersOutput,
-  DescribeServiceActionInput as Schemas_DescribeServiceActionInput,
-  DescribeServiceActionOutput as Schemas_DescribeServiceActionOutput,
-  DescribeTagOptionInput as Schemas_DescribeTagOptionInput,
-  DescribeTagOptionOutput as Schemas_DescribeTagOptionOutput,
-  DisableAWSOrganizationsAccessInput as Schemas_DisableAWSOrganizationsAccessInput,
-  DisassociateBudgetFromResourceInput as Schemas_DisassociateBudgetFromResourceInput,
-  DisassociatePrincipalFromPortfolioInput as Schemas_DisassociatePrincipalFromPortfolioInput,
-  DisassociateProductFromPortfolioInput as Schemas_DisassociateProductFromPortfolioInput,
-  DisassociateServiceActionFromProvisioningArtifactInput as Schemas_DisassociateServiceActionFromProvisioningArtifactInput,
-  DisassociateTagOptionFromResourceInput as Schemas_DisassociateTagOptionFromResourceInput,
-  DuplicateResourceException as Schemas_DuplicateResourceException,
-  EnableAWSOrganizationsAccessInput as Schemas_EnableAWSOrganizationsAccessInput,
-  ExecuteProvisionedProductPlanInput as Schemas_ExecuteProvisionedProductPlanInput,
-  ExecuteProvisionedProductPlanOutput as Schemas_ExecuteProvisionedProductPlanOutput,
-  ExecuteProvisionedProductServiceActionInput as Schemas_ExecuteProvisionedProductServiceActionInput,
-  ExecuteProvisionedProductServiceActionOutput as Schemas_ExecuteProvisionedProductServiceActionOutput,
-  GetAWSOrganizationsAccessStatusInput as Schemas_GetAWSOrganizationsAccessStatusInput,
-  GetAWSOrganizationsAccessStatusOutput as Schemas_GetAWSOrganizationsAccessStatusOutput,
-  GetProvisionedProductOutputsInput as Schemas_GetProvisionedProductOutputsInput,
-  GetProvisionedProductOutputsOutput as Schemas_GetProvisionedProductOutputsOutput,
-  ImportAsProvisionedProductInput as Schemas_ImportAsProvisionedProductInput,
-  ImportAsProvisionedProductOutput as Schemas_ImportAsProvisionedProductOutput,
-  InvalidParametersException as Schemas_InvalidParametersException,
-  InvalidStateException as Schemas_InvalidStateException,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListAcceptedPortfolioSharesInput as Schemas_ListAcceptedPortfolioSharesInput,
-  ListAcceptedPortfolioSharesOutput as Schemas_ListAcceptedPortfolioSharesOutput,
-  ListBudgetsForResourceInput as Schemas_ListBudgetsForResourceInput,
-  ListBudgetsForResourceOutput as Schemas_ListBudgetsForResourceOutput,
-  ListConstraintsForPortfolioInput as Schemas_ListConstraintsForPortfolioInput,
-  ListConstraintsForPortfolioOutput as Schemas_ListConstraintsForPortfolioOutput,
-  ListLaunchPathsInput as Schemas_ListLaunchPathsInput,
-  ListLaunchPathsOutput as Schemas_ListLaunchPathsOutput,
-  ListOrganizationPortfolioAccessInput as Schemas_ListOrganizationPortfolioAccessInput,
-  ListOrganizationPortfolioAccessOutput as Schemas_ListOrganizationPortfolioAccessOutput,
-  ListPortfolioAccessInput as Schemas_ListPortfolioAccessInput,
-  ListPortfolioAccessOutput as Schemas_ListPortfolioAccessOutput,
-  ListPortfoliosForProductInput as Schemas_ListPortfoliosForProductInput,
-  ListPortfoliosForProductOutput as Schemas_ListPortfoliosForProductOutput,
-  ListPortfoliosInput as Schemas_ListPortfoliosInput,
-  ListPortfoliosOutput as Schemas_ListPortfoliosOutput,
-  ListPrincipalsForPortfolioInput as Schemas_ListPrincipalsForPortfolioInput,
-  ListPrincipalsForPortfolioOutput as Schemas_ListPrincipalsForPortfolioOutput,
-  ListProvisionedProductPlansInput as Schemas_ListProvisionedProductPlansInput,
-  ListProvisionedProductPlansOutput as Schemas_ListProvisionedProductPlansOutput,
-  ListProvisioningArtifactsForServiceActionInput as Schemas_ListProvisioningArtifactsForServiceActionInput,
-  ListProvisioningArtifactsForServiceActionOutput as Schemas_ListProvisioningArtifactsForServiceActionOutput,
-  ListProvisioningArtifactsInput as Schemas_ListProvisioningArtifactsInput,
-  ListProvisioningArtifactsOutput as Schemas_ListProvisioningArtifactsOutput,
-  ListRecordHistoryInput as Schemas_ListRecordHistoryInput,
-  ListRecordHistoryOutput as Schemas_ListRecordHistoryOutput,
-  ListResourcesForTagOptionInput as Schemas_ListResourcesForTagOptionInput,
-  ListResourcesForTagOptionOutput as Schemas_ListResourcesForTagOptionOutput,
-  ListServiceActionsForProvisioningArtifactInput as Schemas_ListServiceActionsForProvisioningArtifactInput,
-  ListServiceActionsForProvisioningArtifactOutput as Schemas_ListServiceActionsForProvisioningArtifactOutput,
-  ListServiceActionsInput as Schemas_ListServiceActionsInput,
-  ListServiceActionsOutput as Schemas_ListServiceActionsOutput,
-  ListStackInstancesForProvisionedProductInput as Schemas_ListStackInstancesForProvisionedProductInput,
-  ListStackInstancesForProvisionedProductOutput as Schemas_ListStackInstancesForProvisionedProductOutput,
-  ListTagOptionsInput as Schemas_ListTagOptionsInput,
-  ListTagOptionsOutput as Schemas_ListTagOptionsOutput,
-  NotifyProvisionProductEngineWorkflowResultInput as Schemas_NotifyProvisionProductEngineWorkflowResultInput,
-  NotifyTerminateProvisionedProductEngineWorkflowResultInput as Schemas_NotifyTerminateProvisionedProductEngineWorkflowResultInput,
-  NotifyUpdateProvisionedProductEngineWorkflowResultInput as Schemas_NotifyUpdateProvisionedProductEngineWorkflowResultInput,
-  OperationNotSupportedException as Schemas_OperationNotSupportedException,
-  ProvisionProductInput as Schemas_ProvisionProductInput,
-  ProvisionProductOutput as Schemas_ProvisionProductOutput,
-  RejectPortfolioShareInput as Schemas_RejectPortfolioShareInput,
-  ResourceInUseException as Schemas_ResourceInUseException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ScanProvisionedProductsInput as Schemas_ScanProvisionedProductsInput,
-  ScanProvisionedProductsOutput as Schemas_ScanProvisionedProductsOutput,
-  SearchProductsAsAdminInput as Schemas_SearchProductsAsAdminInput,
-  SearchProductsAsAdminOutput as Schemas_SearchProductsAsAdminOutput,
-  SearchProductsInput as Schemas_SearchProductsInput,
-  SearchProductsOutput as Schemas_SearchProductsOutput,
-  SearchProvisionedProductsInput as Schemas_SearchProvisionedProductsInput,
-  SearchProvisionedProductsOutput as Schemas_SearchProvisionedProductsOutput,
-  TagOptionNotMigratedException as Schemas_TagOptionNotMigratedException,
-  TerminateProvisionedProductInput as Schemas_TerminateProvisionedProductInput,
-  TerminateProvisionedProductOutput as Schemas_TerminateProvisionedProductOutput,
-  UpdateConstraintInput as Schemas_UpdateConstraintInput,
-  UpdateConstraintOutput as Schemas_UpdateConstraintOutput,
-  UpdatePortfolioInput as Schemas_UpdatePortfolioInput,
-  UpdatePortfolioOutput as Schemas_UpdatePortfolioOutput,
-  UpdatePortfolioShareInput as Schemas_UpdatePortfolioShareInput,
-  UpdatePortfolioShareOutput as Schemas_UpdatePortfolioShareOutput,
-  UpdateProductInput as Schemas_UpdateProductInput,
-  UpdateProductOutput as Schemas_UpdateProductOutput,
-  UpdateProvisionedProductInput as Schemas_UpdateProvisionedProductInput,
-  UpdateProvisionedProductOutput as Schemas_UpdateProvisionedProductOutput,
-  UpdateProvisionedProductPropertiesInput as Schemas_UpdateProvisionedProductPropertiesInput,
-  UpdateProvisionedProductPropertiesOutput as Schemas_UpdateProvisionedProductPropertiesOutput,
-  UpdateProvisioningArtifactInput as Schemas_UpdateProvisioningArtifactInput,
-  UpdateProvisioningArtifactOutput as Schemas_UpdateProvisioningArtifactOutput,
-  UpdateServiceActionInput as Schemas_UpdateServiceActionInput,
-  UpdateServiceActionOutput as Schemas_UpdateServiceActionOutput,
-  UpdateTagOptionInput as Schemas_UpdateTagOptionInput,
-  UpdateTagOptionOutput as Schemas_UpdateTagOptionOutput,
+  AcceptPortfolioShareInput,
+  AssociateBudgetWithResourceInput,
+  AssociatePrincipalWithPortfolioInput,
+  AssociateProductWithPortfolioInput,
+  AssociateServiceActionWithProvisioningArtifactInput,
+  AssociateTagOptionWithResourceInput,
+  BatchAssociateServiceActionWithProvisioningArtifactInput,
+  BatchAssociateServiceActionWithProvisioningArtifactOutput,
+  BatchDisassociateServiceActionFromProvisioningArtifactInput,
+  BatchDisassociateServiceActionFromProvisioningArtifactOutput,
+  CopyProductInput,
+  CopyProductOutput,
+  CreateConstraintInput,
+  CreateConstraintOutput,
+  CreatePortfolioInput,
+  CreatePortfolioOutput,
+  CreatePortfolioShareInput,
+  CreatePortfolioShareOutput,
+  CreateProductInput,
+  CreateProductOutput,
+  CreateProvisionedProductPlanInput,
+  CreateProvisionedProductPlanOutput,
+  CreateProvisioningArtifactInput,
+  CreateProvisioningArtifactOutput,
+  CreateServiceActionInput,
+  CreateServiceActionOutput,
+  CreateTagOptionInput,
+  CreateTagOptionOutput,
+  DeleteConstraintInput,
+  DeletePortfolioInput,
+  DeletePortfolioShareInput,
+  DeletePortfolioShareOutput,
+  DeleteProductInput,
+  DeleteProvisionedProductPlanInput,
+  DeleteProvisioningArtifactInput,
+  DeleteServiceActionInput,
+  DeleteTagOptionInput,
+  DescribeConstraintInput,
+  DescribeConstraintOutput,
+  DescribeCopyProductStatusInput,
+  DescribeCopyProductStatusOutput,
+  DescribePortfolioInput,
+  DescribePortfolioOutput,
+  DescribePortfolioShareStatusInput,
+  DescribePortfolioShareStatusOutput,
+  DescribePortfolioSharesInput,
+  DescribePortfolioSharesOutput,
+  DescribeProductAsAdminInput,
+  DescribeProductAsAdminOutput,
+  DescribeProductInput,
+  DescribeProductOutput,
+  DescribeProductViewInput,
+  DescribeProductViewOutput,
+  DescribeProvisionedProductInput,
+  DescribeProvisionedProductOutput,
+  DescribeProvisionedProductPlanInput,
+  DescribeProvisionedProductPlanOutput,
+  DescribeProvisioningArtifactInput,
+  DescribeProvisioningArtifactOutput,
+  DescribeProvisioningParametersInput,
+  DescribeProvisioningParametersOutput,
+  DescribeRecordInput,
+  DescribeRecordOutput,
+  DescribeServiceActionExecutionParametersInput,
+  DescribeServiceActionExecutionParametersOutput,
+  DescribeServiceActionInput,
+  DescribeServiceActionOutput,
+  DescribeTagOptionInput,
+  DescribeTagOptionOutput,
+  DisableAWSOrganizationsAccessInput,
+  DisassociateBudgetFromResourceInput,
+  DisassociatePrincipalFromPortfolioInput,
+  DisassociateProductFromPortfolioInput,
+  DisassociateServiceActionFromProvisioningArtifactInput,
+  DisassociateTagOptionFromResourceInput,
+  DuplicateResourceException,
+  EnableAWSOrganizationsAccessInput,
+  ExecuteProvisionedProductPlanInput,
+  ExecuteProvisionedProductPlanOutput,
+  ExecuteProvisionedProductServiceActionInput,
+  ExecuteProvisionedProductServiceActionOutput,
+  GetAWSOrganizationsAccessStatusInput,
+  GetAWSOrganizationsAccessStatusOutput,
+  GetProvisionedProductOutputsInput,
+  GetProvisionedProductOutputsOutput,
+  ImportAsProvisionedProductInput,
+  ImportAsProvisionedProductOutput,
+  InvalidParametersException,
+  InvalidStateException,
+  LimitExceededException,
+  ListAcceptedPortfolioSharesInput,
+  ListAcceptedPortfolioSharesOutput,
+  ListBudgetsForResourceInput,
+  ListBudgetsForResourceOutput,
+  ListConstraintsForPortfolioInput,
+  ListConstraintsForPortfolioOutput,
+  ListLaunchPathsInput,
+  ListLaunchPathsOutput,
+  ListOrganizationPortfolioAccessInput,
+  ListOrganizationPortfolioAccessOutput,
+  ListPortfolioAccessInput,
+  ListPortfolioAccessOutput,
+  ListPortfoliosForProductInput,
+  ListPortfoliosForProductOutput,
+  ListPortfoliosInput,
+  ListPortfoliosOutput,
+  ListPrincipalsForPortfolioInput,
+  ListPrincipalsForPortfolioOutput,
+  ListProvisionedProductPlansInput,
+  ListProvisionedProductPlansOutput,
+  ListProvisioningArtifactsForServiceActionInput,
+  ListProvisioningArtifactsForServiceActionOutput,
+  ListProvisioningArtifactsInput,
+  ListProvisioningArtifactsOutput,
+  ListRecordHistoryInput,
+  ListRecordHistoryOutput,
+  ListResourcesForTagOptionInput,
+  ListResourcesForTagOptionOutput,
+  ListServiceActionsForProvisioningArtifactInput,
+  ListServiceActionsForProvisioningArtifactOutput,
+  ListServiceActionsInput,
+  ListServiceActionsOutput,
+  ListStackInstancesForProvisionedProductInput,
+  ListStackInstancesForProvisionedProductOutput,
+  ListTagOptionsInput,
+  ListTagOptionsOutput,
+  NotifyProvisionProductEngineWorkflowResultInput,
+  NotifyTerminateProvisionedProductEngineWorkflowResultInput,
+  NotifyUpdateProvisionedProductEngineWorkflowResultInput,
+  OperationNotSupportedException,
+  ProvisionProductInput,
+  ProvisionProductOutput,
+  RejectPortfolioShareInput,
+  ResourceInUseException,
+  ResourceNotFoundException,
+  ScanProvisionedProductsInput,
+  ScanProvisionedProductsOutput,
+  SearchProductsAsAdminInput,
+  SearchProductsAsAdminOutput,
+  SearchProductsInput,
+  SearchProductsOutput,
+  SearchProvisionedProductsInput,
+  SearchProvisionedProductsOutput,
+  TagOptionNotMigratedException,
+  TerminateProvisionedProductInput,
+  TerminateProvisionedProductOutput,
+  UpdateConstraintInput,
+  UpdateConstraintOutput,
+  UpdatePortfolioInput,
+  UpdatePortfolioOutput,
+  UpdatePortfolioShareInput,
+  UpdatePortfolioShareOutput,
+  UpdateProductInput,
+  UpdateProductOutput,
+  UpdateProvisionedProductInput,
+  UpdateProvisionedProductOutput,
+  UpdateProvisionedProductPropertiesInput,
+  UpdateProvisionedProductPropertiesOutput,
+  UpdateProvisioningArtifactInput,
+  UpdateProvisioningArtifactOutput,
+  UpdateServiceActionInput,
+  UpdateServiceActionOutput,
+  UpdateTagOptionInput,
+  UpdateTagOptionOutput,
 } from "./schemas.js";
 
 export const serviceCatalogService: AwsServiceDefinition = {
@@ -303,49 +303,49 @@ export const serviceCatalogService: AwsServiceDefinition = {
 const serviceCatalogErrorInvalidParametersException = {
   name: "InvalidParametersException",
   retryable: null,
-  schema: Schemas_InvalidParametersException,
+  schema: InvalidParametersException,
 };
 
 const serviceCatalogErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const serviceCatalogErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const serviceCatalogErrorDuplicateResourceException = {
   name: "DuplicateResourceException",
   retryable: null,
-  schema: Schemas_DuplicateResourceException,
+  schema: DuplicateResourceException,
 };
 
 const serviceCatalogErrorInvalidStateException = {
   name: "InvalidStateException",
   retryable: null,
-  schema: Schemas_InvalidStateException,
+  schema: InvalidStateException,
 };
 
 const serviceCatalogErrorTagOptionNotMigratedException = {
   name: "TagOptionNotMigratedException",
   retryable: null,
-  schema: Schemas_TagOptionNotMigratedException,
+  schema: TagOptionNotMigratedException,
 };
 
 const serviceCatalogErrorOperationNotSupportedException = {
   name: "OperationNotSupportedException",
   retryable: null,
-  schema: Schemas_OperationNotSupportedException,
+  schema: OperationNotSupportedException,
 };
 
 const serviceCatalogErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas_ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const acceptPortfolioShareOperation = () =>
@@ -358,13 +358,13 @@ const acceptPortfolioShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AcceptPortfolioShareInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AcceptPortfolioShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AcceptPortfolioShareInput,
+    input: AcceptPortfolioShareInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -383,13 +383,13 @@ const associateBudgetWithResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AssociateBudgetWithResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateBudgetWithResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AssociateBudgetWithResourceInput,
+    input: AssociateBudgetWithResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorDuplicateResourceException,
@@ -410,13 +410,13 @@ const associatePrincipalWithPortfolioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AssociatePrincipalWithPortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociatePrincipalWithPortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AssociatePrincipalWithPortfolioInput,
+    input: AssociatePrincipalWithPortfolioInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -436,13 +436,13 @@ const associateProductWithPortfolioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AssociateProductWithPortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateProductWithPortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AssociateProductWithPortfolioInput,
+    input: AssociateProductWithPortfolioInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -463,13 +463,13 @@ const associateServiceActionWithProvisioningArtifactOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_AssociateServiceActionWithProvisioningArtifactInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateServiceActionWithProvisioningArtifactInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AssociateServiceActionWithProvisioningArtifactInput,
+    input: AssociateServiceActionWithProvisioningArtifactInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorDuplicateResourceException,
@@ -490,13 +490,13 @@ const associateTagOptionWithResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AssociateTagOptionWithResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateTagOptionWithResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AssociateTagOptionWithResourceInput,
+    input: AssociateTagOptionWithResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorDuplicateResourceException,
@@ -519,15 +519,14 @@ const batchAssociateServiceActionWithProvisioningArtifactOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload:
-        Schemas_BatchAssociateServiceActionWithProvisioningArtifactInput.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: BatchAssociateServiceActionWithProvisioningArtifactInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas_BatchAssociateServiceActionWithProvisioningArtifactInput,
-    output: Schemas_BatchAssociateServiceActionWithProvisioningArtifactOutput,
+    input: BatchAssociateServiceActionWithProvisioningArtifactInput,
+    output: BatchAssociateServiceActionWithProvisioningArtifactOutput,
     errors: [serviceCatalogErrorInvalidParametersException],
   }) as const;
 
@@ -542,16 +541,14 @@ const batchDisassociateServiceActionFromProvisioningArtifactOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload:
-        Schemas_BatchDisassociateServiceActionFromProvisioningArtifactInput.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: BatchDisassociateServiceActionFromProvisioningArtifactInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas_BatchDisassociateServiceActionFromProvisioningArtifactInput,
-    output:
-      Schemas_BatchDisassociateServiceActionFromProvisioningArtifactOutput,
+    input: BatchDisassociateServiceActionFromProvisioningArtifactInput,
+    output: BatchDisassociateServiceActionFromProvisioningArtifactOutput,
     errors: [serviceCatalogErrorInvalidParametersException],
   }) as const;
 
@@ -566,14 +563,14 @@ const copyProductOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CopyProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CopyProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CopyProductInput,
-    output: Schemas_CopyProductOutput,
+    input: CopyProductInput,
+    output: CopyProductOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -591,14 +588,14 @@ const createConstraintOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateConstraintInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateConstraintInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateConstraintInput,
-    output: Schemas_CreateConstraintOutput,
+    input: CreateConstraintInput,
+    output: CreateConstraintOutput,
     errors: [
       serviceCatalogErrorDuplicateResourceException,
       serviceCatalogErrorInvalidParametersException,
@@ -618,14 +615,14 @@ const createPortfolioOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreatePortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreatePortfolioInput,
-    output: Schemas_CreatePortfolioOutput,
+    input: CreatePortfolioInput,
+    output: CreatePortfolioOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorLimitExceededException,
@@ -643,14 +640,14 @@ const createPortfolioShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreatePortfolioShareInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePortfolioShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreatePortfolioShareInput,
-    output: Schemas_CreatePortfolioShareOutput,
+    input: CreatePortfolioShareInput,
+    output: CreatePortfolioShareOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorInvalidStateException,
@@ -671,14 +668,14 @@ const createProductOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateProductInput,
-    output: Schemas_CreateProductOutput,
+    input: CreateProductInput,
+    output: CreateProductOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorLimitExceededException,
@@ -698,14 +695,14 @@ const createProvisionedProductPlanOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateProvisionedProductPlanInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateProvisionedProductPlanInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateProvisionedProductPlanInput,
-    output: Schemas_CreateProvisionedProductPlanOutput,
+    input: CreateProvisionedProductPlanInput,
+    output: CreateProvisionedProductPlanOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorInvalidStateException,
@@ -724,14 +721,14 @@ const createProvisioningArtifactOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateProvisioningArtifactInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateProvisioningArtifactInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateProvisioningArtifactInput,
-    output: Schemas_CreateProvisioningArtifactOutput,
+    input: CreateProvisioningArtifactInput,
+    output: CreateProvisioningArtifactOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorLimitExceededException,
@@ -750,14 +747,14 @@ const createServiceActionOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateServiceActionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateServiceActionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateServiceActionInput,
-    output: Schemas_CreateServiceActionOutput,
+    input: CreateServiceActionInput,
+    output: CreateServiceActionOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorLimitExceededException,
@@ -774,14 +771,14 @@ const createTagOptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateTagOptionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateTagOptionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateTagOptionInput,
-    output: Schemas_CreateTagOptionOutput,
+    input: CreateTagOptionInput,
+    output: CreateTagOptionOutput,
     errors: [
       serviceCatalogErrorDuplicateResourceException,
       serviceCatalogErrorLimitExceededException,
@@ -799,13 +796,13 @@ const deleteConstraintOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteConstraintInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteConstraintInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteConstraintInput,
+    input: DeleteConstraintInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -823,13 +820,13 @@ const deletePortfolioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeletePortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeletePortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeletePortfolioInput,
+    input: DeletePortfolioInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -849,14 +846,14 @@ const deletePortfolioShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeletePortfolioShareInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeletePortfolioShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeletePortfolioShareInput,
-    output: Schemas_DeletePortfolioShareOutput,
+    input: DeletePortfolioShareInput,
+    output: DeletePortfolioShareOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorInvalidStateException,
@@ -875,13 +872,13 @@ const deleteProductOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteProductInput,
+    input: DeleteProductInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -902,13 +899,13 @@ const deleteProvisionedProductPlanOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteProvisionedProductPlanInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteProvisionedProductPlanInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteProvisionedProductPlanInput,
+    input: DeleteProvisionedProductPlanInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -926,13 +923,13 @@ const deleteProvisioningArtifactOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteProvisioningArtifactInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteProvisioningArtifactInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteProvisioningArtifactInput,
+    input: DeleteProvisioningArtifactInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -952,13 +949,13 @@ const deleteServiceActionOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_DeleteServiceActionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteServiceActionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteServiceActionInput,
+    input: DeleteServiceActionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -977,13 +974,13 @@ const deleteTagOptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteTagOptionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteTagOptionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteTagOptionInput,
+    input: DeleteTagOptionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorResourceInUseException,
@@ -1002,14 +999,14 @@ const describeConstraintOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeConstraintInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeConstraintInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeConstraintInput,
-    output: Schemas_DescribeConstraintOutput,
+    input: DescribeConstraintInput,
+    output: DescribeConstraintOutput,
     errors: [serviceCatalogErrorResourceNotFoundException],
   }) as const;
 
@@ -1023,14 +1020,14 @@ const describeCopyProductStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCopyProductStatusInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCopyProductStatusInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCopyProductStatusInput,
-    output: Schemas_DescribeCopyProductStatusOutput,
+    input: DescribeCopyProductStatusInput,
+    output: DescribeCopyProductStatusOutput,
     errors: [serviceCatalogErrorResourceNotFoundException],
   }) as const;
 
@@ -1044,14 +1041,14 @@ const describePortfolioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribePortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribePortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribePortfolioInput,
-    output: Schemas_DescribePortfolioOutput,
+    input: DescribePortfolioInput,
+    output: DescribePortfolioOutput,
     errors: [serviceCatalogErrorResourceNotFoundException],
   }) as const;
 
@@ -1066,14 +1063,14 @@ const describePortfolioShareStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribePortfolioShareStatusInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribePortfolioShareStatusInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribePortfolioShareStatusInput,
-    output: Schemas_DescribePortfolioShareStatusOutput,
+    input: DescribePortfolioShareStatusInput,
+    output: DescribePortfolioShareStatusOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorOperationNotSupportedException,
@@ -1095,14 +1092,14 @@ const describePortfolioSharesOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_DescribePortfolioSharesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribePortfolioSharesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribePortfolioSharesInput,
-    output: Schemas_DescribePortfolioSharesOutput,
+    input: DescribePortfolioSharesInput,
+    output: DescribePortfolioSharesOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1119,14 +1116,14 @@ const describeProductOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeProductInput,
-    output: Schemas_DescribeProductOutput,
+    input: DescribeProductInput,
+    output: DescribeProductOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1143,14 +1140,14 @@ const describeProductAsAdminOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeProductAsAdminInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeProductAsAdminInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeProductAsAdminInput,
-    output: Schemas_DescribeProductAsAdminOutput,
+    input: DescribeProductAsAdminInput,
+    output: DescribeProductAsAdminOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1167,14 +1164,14 @@ const describeProductViewOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeProductViewInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeProductViewInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeProductViewInput,
-    output: Schemas_DescribeProductViewOutput,
+    input: DescribeProductViewInput,
+    output: DescribeProductViewOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1191,14 +1188,14 @@ const describeProvisionedProductOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeProvisionedProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeProvisionedProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeProvisionedProductInput,
-    output: Schemas_DescribeProvisionedProductOutput,
+    input: DescribeProvisionedProductInput,
+    output: DescribeProvisionedProductOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1216,14 +1213,14 @@ const describeProvisionedProductPlanOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeProvisionedProductPlanInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeProvisionedProductPlanInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeProvisionedProductPlanInput,
-    output: Schemas_DescribeProvisionedProductPlanOutput,
+    input: DescribeProvisionedProductPlanInput,
+    output: DescribeProvisionedProductPlanOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1241,14 +1238,14 @@ const describeProvisioningArtifactOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeProvisioningArtifactInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeProvisioningArtifactInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeProvisioningArtifactInput,
-    output: Schemas_DescribeProvisioningArtifactOutput,
+    input: DescribeProvisioningArtifactInput,
+    output: DescribeProvisioningArtifactOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1266,14 +1263,14 @@ const describeProvisioningParametersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeProvisioningParametersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeProvisioningParametersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeProvisioningParametersInput,
-    output: Schemas_DescribeProvisioningParametersOutput,
+    input: DescribeProvisioningParametersInput,
+    output: DescribeProvisioningParametersOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1290,14 +1287,14 @@ const describeRecordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeRecordInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeRecordInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeRecordInput,
-    output: Schemas_DescribeRecordOutput,
+    input: DescribeRecordInput,
+    output: DescribeRecordOutput,
     errors: [serviceCatalogErrorResourceNotFoundException],
   }) as const;
 
@@ -1311,14 +1308,14 @@ const describeServiceActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeServiceActionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeServiceActionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeServiceActionInput,
-    output: Schemas_DescribeServiceActionOutput,
+    input: DescribeServiceActionInput,
+    output: DescribeServiceActionOutput,
     errors: [serviceCatalogErrorResourceNotFoundException],
   }) as const;
 
@@ -1333,14 +1330,14 @@ const describeServiceActionExecutionParametersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeServiceActionExecutionParametersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeServiceActionExecutionParametersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeServiceActionExecutionParametersInput,
-    output: Schemas_DescribeServiceActionExecutionParametersOutput,
+    input: DescribeServiceActionExecutionParametersInput,
+    output: DescribeServiceActionExecutionParametersOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1357,14 +1354,14 @@ const describeTagOptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeTagOptionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeTagOptionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeTagOptionInput,
-    output: Schemas_DescribeTagOptionOutput,
+    input: DescribeTagOptionInput,
+    output: DescribeTagOptionOutput,
     errors: [
       serviceCatalogErrorResourceNotFoundException,
       serviceCatalogErrorTagOptionNotMigratedException,
@@ -1382,13 +1379,13 @@ const disableAWSOrganizationsAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisableAWSOrganizationsAccessInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DisableAWSOrganizationsAccessInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisableAWSOrganizationsAccessInput,
+    input: DisableAWSOrganizationsAccessInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidStateException,
@@ -1408,13 +1405,13 @@ const disassociateBudgetFromResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisassociateBudgetFromResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateBudgetFromResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisassociateBudgetFromResourceInput,
+    input: DisassociateBudgetFromResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [serviceCatalogErrorResourceNotFoundException],
   }) as const;
@@ -1430,13 +1427,13 @@ const disassociatePrincipalFromPortfolioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisassociatePrincipalFromPortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociatePrincipalFromPortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisassociatePrincipalFromPortfolioInput,
+    input: DisassociatePrincipalFromPortfolioInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -1455,13 +1452,13 @@ const disassociateProductFromPortfolioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisassociateProductFromPortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateProductFromPortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisassociateProductFromPortfolioInput,
+    input: DisassociateProductFromPortfolioInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -1482,14 +1479,13 @@ const disassociateServiceActionFromProvisioningArtifactOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload:
-        Schemas_DisassociateServiceActionFromProvisioningArtifactInput.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: DisassociateServiceActionFromProvisioningArtifactInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas_DisassociateServiceActionFromProvisioningArtifactInput,
+    input: DisassociateServiceActionFromProvisioningArtifactInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -1508,13 +1504,13 @@ const disassociateTagOptionFromResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DisassociateTagOptionFromResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateTagOptionFromResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DisassociateTagOptionFromResourceInput,
+    input: DisassociateTagOptionFromResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorResourceNotFoundException,
@@ -1533,13 +1529,13 @@ const enableAWSOrganizationsAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_EnableAWSOrganizationsAccessInput.pipe(
-        HttpApiSchema_asJson({
+      payload: EnableAWSOrganizationsAccessInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_EnableAWSOrganizationsAccessInput,
+    input: EnableAWSOrganizationsAccessInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidStateException,
@@ -1560,14 +1556,14 @@ const executeProvisionedProductPlanOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_ExecuteProvisionedProductPlanInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ExecuteProvisionedProductPlanInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ExecuteProvisionedProductPlanInput,
-    output: Schemas_ExecuteProvisionedProductPlanOutput,
+    input: ExecuteProvisionedProductPlanInput,
+    output: ExecuteProvisionedProductPlanOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorInvalidStateException,
@@ -1587,14 +1583,14 @@ const executeProvisionedProductServiceActionOperation = () =>
     },
     idempotencyTokens: ["ExecuteToken"],
     requestFields: {
-      payload: Schemas_ExecuteProvisionedProductServiceActionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ExecuteProvisionedProductServiceActionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ExecuteProvisionedProductServiceActionInput,
-    output: Schemas_ExecuteProvisionedProductServiceActionOutput,
+    input: ExecuteProvisionedProductServiceActionInput,
+    output: ExecuteProvisionedProductServiceActionOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorInvalidStateException,
@@ -1613,14 +1609,14 @@ const getAWSOrganizationsAccessStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetAWSOrganizationsAccessStatusInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAWSOrganizationsAccessStatusInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAWSOrganizationsAccessStatusInput,
-    output: Schemas_GetAWSOrganizationsAccessStatusOutput,
+    input: GetAWSOrganizationsAccessStatusInput,
+    output: GetAWSOrganizationsAccessStatusOutput,
     errors: [
       serviceCatalogErrorOperationNotSupportedException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1642,14 +1638,14 @@ const getProvisionedProductOutputsOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_GetProvisionedProductOutputsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetProvisionedProductOutputsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetProvisionedProductOutputsInput,
-    output: Schemas_GetProvisionedProductOutputsOutput,
+    input: GetProvisionedProductOutputsInput,
+    output: GetProvisionedProductOutputsOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1667,14 +1663,14 @@ const importAsProvisionedProductOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_ImportAsProvisionedProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ImportAsProvisionedProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ImportAsProvisionedProductInput,
-    output: Schemas_ImportAsProvisionedProductOutput,
+    input: ImportAsProvisionedProductInput,
+    output: ImportAsProvisionedProductOutput,
     errors: [
       serviceCatalogErrorDuplicateResourceException,
       serviceCatalogErrorInvalidParametersException,
@@ -1697,14 +1693,14 @@ const listAcceptedPortfolioSharesOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListAcceptedPortfolioSharesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAcceptedPortfolioSharesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAcceptedPortfolioSharesInput,
-    output: Schemas_ListAcceptedPortfolioSharesOutput,
+    input: ListAcceptedPortfolioSharesInput,
+    output: ListAcceptedPortfolioSharesOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorOperationNotSupportedException,
@@ -1725,14 +1721,14 @@ const listBudgetsForResourceOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListBudgetsForResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBudgetsForResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListBudgetsForResourceInput,
-    output: Schemas_ListBudgetsForResourceOutput,
+    input: ListBudgetsForResourceInput,
+    output: ListBudgetsForResourceOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1753,14 +1749,14 @@ const listConstraintsForPortfolioOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListConstraintsForPortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListConstraintsForPortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListConstraintsForPortfolioInput,
-    output: Schemas_ListConstraintsForPortfolioOutput,
+    input: ListConstraintsForPortfolioInput,
+    output: ListConstraintsForPortfolioOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1781,14 +1777,14 @@ const listLaunchPathsOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListLaunchPathsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLaunchPathsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLaunchPathsInput,
-    output: Schemas_ListLaunchPathsOutput,
+    input: ListLaunchPathsInput,
+    output: ListLaunchPathsOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1810,14 +1806,14 @@ const listOrganizationPortfolioAccessOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListOrganizationPortfolioAccessInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListOrganizationPortfolioAccessInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListOrganizationPortfolioAccessInput,
-    output: Schemas_ListOrganizationPortfolioAccessOutput,
+    input: ListOrganizationPortfolioAccessInput,
+    output: ListOrganizationPortfolioAccessOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorOperationNotSupportedException,
@@ -1839,14 +1835,14 @@ const listPortfolioAccessOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListPortfolioAccessInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPortfolioAccessInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListPortfolioAccessInput,
-    output: Schemas_ListPortfolioAccessOutput,
+    input: ListPortfolioAccessInput,
+    output: ListPortfolioAccessOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1867,14 +1863,14 @@ const listPortfoliosOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListPortfoliosInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPortfoliosInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListPortfoliosInput,
-    output: Schemas_ListPortfoliosOutput,
+    input: ListPortfoliosInput,
+    output: ListPortfoliosOutput,
     errors: [serviceCatalogErrorInvalidParametersException],
   }) as const;
 
@@ -1892,14 +1888,14 @@ const listPortfoliosForProductOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListPortfoliosForProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPortfoliosForProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListPortfoliosForProductInput,
-    output: Schemas_ListPortfoliosForProductOutput,
+    input: ListPortfoliosForProductInput,
+    output: ListPortfoliosForProductOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1920,14 +1916,14 @@ const listPrincipalsForPortfolioOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListPrincipalsForPortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPrincipalsForPortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListPrincipalsForPortfolioInput,
-    output: Schemas_ListPrincipalsForPortfolioOutput,
+    input: ListPrincipalsForPortfolioInput,
+    output: ListPrincipalsForPortfolioOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1943,15 +1939,19 @@ const listProvisionedProductPlansOperation = () =>
       "x-amz-target": "AWS242ServiceCatalogService.ListProvisionedProductPlans",
       "content-type": "application/x-amz-json-1.1",
     },
+    pagination: {
+      inputToken: "PageToken",
+      outputToken: "NextPageToken",
+    },
     requestFields: {
-      payload: Schemas_ListProvisionedProductPlansInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListProvisionedProductPlansInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListProvisionedProductPlansInput,
-    output: Schemas_ListProvisionedProductPlansOutput,
+    input: ListProvisionedProductPlansInput,
+    output: ListProvisionedProductPlansOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1968,14 +1968,14 @@ const listProvisioningArtifactsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListProvisioningArtifactsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListProvisioningArtifactsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListProvisioningArtifactsInput,
-    output: Schemas_ListProvisioningArtifactsOutput,
+    input: ListProvisioningArtifactsInput,
+    output: ListProvisioningArtifactsOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -1997,14 +1997,14 @@ const listProvisioningArtifactsForServiceActionOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListProvisioningArtifactsForServiceActionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListProvisioningArtifactsForServiceActionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListProvisioningArtifactsForServiceActionInput,
-    output: Schemas_ListProvisioningArtifactsForServiceActionOutput,
+    input: ListProvisioningArtifactsForServiceActionInput,
+    output: ListProvisioningArtifactsForServiceActionOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2020,15 +2020,19 @@ const listRecordHistoryOperation = () =>
       "x-amz-target": "AWS242ServiceCatalogService.ListRecordHistory",
       "content-type": "application/x-amz-json-1.1",
     },
+    pagination: {
+      inputToken: "PageToken",
+      outputToken: "NextPageToken",
+    },
     requestFields: {
-      payload: Schemas_ListRecordHistoryInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRecordHistoryInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListRecordHistoryInput,
-    output: Schemas_ListRecordHistoryOutput,
+    input: ListRecordHistoryInput,
+    output: ListRecordHistoryOutput,
     errors: [serviceCatalogErrorInvalidParametersException],
   }) as const;
 
@@ -2046,14 +2050,14 @@ const listResourcesForTagOptionOperation = () =>
       outputToken: "PageToken",
     },
     requestFields: {
-      payload: Schemas_ListResourcesForTagOptionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListResourcesForTagOptionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListResourcesForTagOptionInput,
-    output: Schemas_ListResourcesForTagOptionOutput,
+    input: ListResourcesForTagOptionInput,
+    output: ListResourcesForTagOptionOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2075,14 +2079,14 @@ const listServiceActionsOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListServiceActionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListServiceActionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListServiceActionsInput,
-    output: Schemas_ListServiceActionsOutput,
+    input: ListServiceActionsInput,
+    output: ListServiceActionsOutput,
     errors: [serviceCatalogErrorInvalidParametersException],
   }) as const;
 
@@ -2101,14 +2105,14 @@ const listServiceActionsForProvisioningArtifactOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_ListServiceActionsForProvisioningArtifactInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListServiceActionsForProvisioningArtifactInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListServiceActionsForProvisioningArtifactInput,
-    output: Schemas_ListServiceActionsForProvisioningArtifactOutput,
+    input: ListServiceActionsForProvisioningArtifactInput,
+    output: ListServiceActionsForProvisioningArtifactOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2125,15 +2129,19 @@ const listStackInstancesForProvisionedProductOperation = () =>
         "AWS242ServiceCatalogService.ListStackInstancesForProvisionedProduct",
       "content-type": "application/x-amz-json-1.1",
     },
+    pagination: {
+      inputToken: "PageToken",
+      outputToken: "NextPageToken",
+    },
     requestFields: {
-      payload: Schemas_ListStackInstancesForProvisionedProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListStackInstancesForProvisionedProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListStackInstancesForProvisionedProductInput,
-    output: Schemas_ListStackInstancesForProvisionedProductOutput,
+    input: ListStackInstancesForProvisionedProductInput,
+    output: ListStackInstancesForProvisionedProductOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2154,14 +2162,14 @@ const listTagOptionsOperation = () =>
       outputToken: "PageToken",
     },
     requestFields: {
-      payload: Schemas_ListTagOptionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagOptionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagOptionsInput,
-    output: Schemas_ListTagOptionsOutput,
+    input: ListTagOptionsInput,
+    output: ListTagOptionsOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorTagOptionNotMigratedException,
@@ -2180,13 +2188,13 @@ const notifyProvisionProductEngineWorkflowResultOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_NotifyProvisionProductEngineWorkflowResultInput.pipe(
-        HttpApiSchema_asJson({
+      payload: NotifyProvisionProductEngineWorkflowResultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_NotifyProvisionProductEngineWorkflowResultInput,
+    input: NotifyProvisionProductEngineWorkflowResultInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -2206,14 +2214,13 @@ const notifyTerminateProvisionedProductEngineWorkflowResultOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload:
-        Schemas_NotifyTerminateProvisionedProductEngineWorkflowResultInput.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: NotifyTerminateProvisionedProductEngineWorkflowResultInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas_NotifyTerminateProvisionedProductEngineWorkflowResultInput,
+    input: NotifyTerminateProvisionedProductEngineWorkflowResultInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -2233,14 +2240,13 @@ const notifyUpdateProvisionedProductEngineWorkflowResultOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload:
-        Schemas_NotifyUpdateProvisionedProductEngineWorkflowResultInput.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: NotifyUpdateProvisionedProductEngineWorkflowResultInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas_NotifyUpdateProvisionedProductEngineWorkflowResultInput,
+    input: NotifyUpdateProvisionedProductEngineWorkflowResultInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceCatalogErrorInvalidParametersException,
@@ -2259,14 +2265,14 @@ const provisionProductOperation = () =>
     },
     idempotencyTokens: ["ProvisionToken"],
     requestFields: {
-      payload: Schemas_ProvisionProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ProvisionProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ProvisionProductInput,
-    output: Schemas_ProvisionProductOutput,
+    input: ProvisionProductInput,
+    output: ProvisionProductOutput,
     errors: [
       serviceCatalogErrorDuplicateResourceException,
       serviceCatalogErrorInvalidParametersException,
@@ -2284,13 +2290,13 @@ const rejectPortfolioShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RejectPortfolioShareInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RejectPortfolioShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RejectPortfolioShareInput,
+    input: RejectPortfolioShareInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [serviceCatalogErrorResourceNotFoundException],
   }) as const;
@@ -2304,15 +2310,19 @@ const scanProvisionedProductsOperation = () =>
       "x-amz-target": "AWS242ServiceCatalogService.ScanProvisionedProducts",
       "content-type": "application/x-amz-json-1.1",
     },
+    pagination: {
+      inputToken: "PageToken",
+      outputToken: "NextPageToken",
+    },
     requestFields: {
-      payload: Schemas_ScanProvisionedProductsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ScanProvisionedProductsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ScanProvisionedProductsInput,
-    output: Schemas_ScanProvisionedProductsOutput,
+    input: ScanProvisionedProductsInput,
+    output: ScanProvisionedProductsOutput,
     errors: [serviceCatalogErrorInvalidParametersException],
   }) as const;
 
@@ -2330,14 +2340,14 @@ const searchProductsOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_SearchProductsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SearchProductsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SearchProductsInput,
-    output: Schemas_SearchProductsOutput,
+    input: SearchProductsInput,
+    output: SearchProductsOutput,
     errors: [serviceCatalogErrorInvalidParametersException],
   }) as const;
 
@@ -2355,14 +2365,14 @@ const searchProductsAsAdminOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_SearchProductsAsAdminInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SearchProductsAsAdminInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SearchProductsAsAdminInput,
-    output: Schemas_SearchProductsAsAdminOutput,
+    input: SearchProductsAsAdminInput,
+    output: SearchProductsAsAdminOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2383,14 +2393,14 @@ const searchProvisionedProductsOperation = () =>
       outputToken: "NextPageToken",
     },
     requestFields: {
-      payload: Schemas_SearchProvisionedProductsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SearchProvisionedProductsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SearchProvisionedProductsInput,
-    output: Schemas_SearchProvisionedProductsOutput,
+    input: SearchProvisionedProductsInput,
+    output: SearchProvisionedProductsOutput,
     errors: [serviceCatalogErrorInvalidParametersException],
   }) as const;
 
@@ -2405,14 +2415,14 @@ const terminateProvisionedProductOperation = () =>
     },
     idempotencyTokens: ["TerminateToken"],
     requestFields: {
-      payload: Schemas_TerminateProvisionedProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: TerminateProvisionedProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TerminateProvisionedProductInput,
-    output: Schemas_TerminateProvisionedProductOutput,
+    input: TerminateProvisionedProductInput,
+    output: TerminateProvisionedProductOutput,
     errors: [serviceCatalogErrorResourceNotFoundException],
   }) as const;
 
@@ -2426,14 +2436,14 @@ const updateConstraintOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateConstraintInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateConstraintInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateConstraintInput,
-    output: Schemas_UpdateConstraintOutput,
+    input: UpdateConstraintInput,
+    output: UpdateConstraintOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2450,14 +2460,14 @@ const updatePortfolioOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdatePortfolioInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdatePortfolioInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdatePortfolioInput,
-    output: Schemas_UpdatePortfolioOutput,
+    input: UpdatePortfolioInput,
+    output: UpdatePortfolioOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorLimitExceededException,
@@ -2476,14 +2486,14 @@ const updatePortfolioShareOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdatePortfolioShareInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdatePortfolioShareInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdatePortfolioShareInput,
-    output: Schemas_UpdatePortfolioShareOutput,
+    input: UpdatePortfolioShareInput,
+    output: UpdatePortfolioShareOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorInvalidStateException,
@@ -2502,14 +2512,14 @@ const updateProductOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateProductInput,
-    output: Schemas_UpdateProductOutput,
+    input: UpdateProductInput,
+    output: UpdateProductOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2528,14 +2538,14 @@ const updateProvisionedProductOperation = () =>
     },
     idempotencyTokens: ["UpdateToken"],
     requestFields: {
-      payload: Schemas_UpdateProvisionedProductInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateProvisionedProductInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateProvisionedProductInput,
-    output: Schemas_UpdateProvisionedProductOutput,
+    input: UpdateProvisionedProductInput,
+    output: UpdateProvisionedProductOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2554,14 +2564,14 @@ const updateProvisionedProductPropertiesOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_UpdateProvisionedProductPropertiesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateProvisionedProductPropertiesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateProvisionedProductPropertiesInput,
-    output: Schemas_UpdateProvisionedProductPropertiesOutput,
+    input: UpdateProvisionedProductPropertiesInput,
+    output: UpdateProvisionedProductPropertiesOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorInvalidStateException,
@@ -2579,14 +2589,14 @@ const updateProvisioningArtifactOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateProvisioningArtifactInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateProvisioningArtifactInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateProvisioningArtifactInput,
-    output: Schemas_UpdateProvisioningArtifactOutput,
+    input: UpdateProvisioningArtifactInput,
+    output: UpdateProvisioningArtifactOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2603,14 +2613,14 @@ const updateServiceActionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateServiceActionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateServiceActionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateServiceActionInput,
-    output: Schemas_UpdateServiceActionOutput,
+    input: UpdateServiceActionInput,
+    output: UpdateServiceActionOutput,
     errors: [
       serviceCatalogErrorInvalidParametersException,
       serviceCatalogErrorResourceNotFoundException,
@@ -2627,14 +2637,14 @@ const updateTagOptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateTagOptionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateTagOptionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateTagOptionInput,
-    output: Schemas_UpdateTagOptionOutput,
+    input: UpdateTagOptionInput,
+    output: UpdateTagOptionOutput,
     errors: [
       serviceCatalogErrorDuplicateResourceException,
       serviceCatalogErrorInvalidParametersException,
@@ -2645,13 +2655,13 @@ const updateTagOptionOperation = () =>
 
 /** Accepts an offer to share the specified portfolio. Success means AWS accepted the request. */
 export const makeAcceptPortfolioShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(acceptPortfolioShareOperation()),
   );
 
 /** Associates the specified budget with the specified resource. Success means AWS accepted the request. */
 export const makeAssociateBudgetWithResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       associateBudgetWithResourceOperation(),
     ),
@@ -2659,7 +2669,7 @@ export const makeAssociateBudgetWithResource = () =>
 
 /** Associates the specified principal ARN with the specified portfolio. Success means AWS accepted the request. */
 export const makeAssociatePrincipalWithPortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       associatePrincipalWithPortfolioOperation(),
     ),
@@ -2667,7 +2677,7 @@ export const makeAssociatePrincipalWithPortfolio = () =>
 
 /** Associates the specified product with the specified portfolio. Success means AWS accepted the request. */
 export const makeAssociateProductWithPortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       associateProductWithPortfolioOperation(),
     ),
@@ -2675,7 +2685,7 @@ export const makeAssociateProductWithPortfolio = () =>
 
 /** Associates a self-service action with a provisioning artifact. Success means AWS accepted the request. */
 export const makeAssociateServiceActionWithProvisioningArtifact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       associateServiceActionWithProvisioningArtifactOperation(),
     ),
@@ -2683,7 +2693,7 @@ export const makeAssociateServiceActionWithProvisioningArtifact = () =>
 
 /** Associate the specified TagOption with the specified portfolio or product. Success means AWS accepted the request. */
 export const makeAssociateTagOptionWithResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       associateTagOptionWithResourceOperation(),
     ),
@@ -2691,7 +2701,7 @@ export const makeAssociateTagOptionWithResource = () =>
 
 /** Associates multiple self-service actions with provisioning artifacts. */
 export const makeBatchAssociateServiceActionWithProvisioningArtifact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       batchAssociateServiceActionWithProvisioningArtifactOperation(),
     ),
@@ -2699,7 +2709,7 @@ export const makeBatchAssociateServiceActionWithProvisioningArtifact = () =>
 
 /** Disassociates a batch of self-service actions from the specified provisioning artifact. */
 export const makeBatchDisassociateServiceActionFromProvisioningArtifact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       batchDisassociateServiceActionFromProvisioningArtifactOperation(),
     ),
@@ -2707,37 +2717,37 @@ export const makeBatchDisassociateServiceActionFromProvisioningArtifact = () =>
 
 /** Copies the specified source product to the specified target product or a new product. */
 export const makeCopyProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(copyProductOperation()),
   );
 
 /** Creates a constraint. */
 export const makeCreateConstraint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(createConstraintOperation()),
   );
 
 /** Creates a portfolio. */
 export const makeCreatePortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(createPortfolioOperation()),
   );
 
 /** Shares the specified portfolio with the specified account or organization node. Shares to an organization node can only be created by the management account of an organization or by a delegated administrator. You can share portfolios to an organization, an organizational unit, or a specific account. */
 export const makeCreatePortfolioShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(createPortfolioShareOperation()),
   );
 
 /** Creates a product. */
 export const makeCreateProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(createProductOperation()),
   );
 
 /** Creates a plan. */
 export const makeCreateProvisionedProductPlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       createProvisionedProductPlanOperation(),
     ),
@@ -2745,7 +2755,7 @@ export const makeCreateProvisionedProductPlan = () =>
 
 /** Creates a provisioning artifact (also known as a version) for the specified product. */
 export const makeCreateProvisioningArtifact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       createProvisioningArtifactOperation(),
     ),
@@ -2753,43 +2763,43 @@ export const makeCreateProvisioningArtifact = () =>
 
 /** Creates a self-service action. */
 export const makeCreateServiceAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(createServiceActionOperation()),
   );
 
 /** Creates a TagOption. */
 export const makeCreateTagOption = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(createTagOptionOperation()),
   );
 
 /** Deletes the specified constraint. Success means AWS accepted the request. */
 export const makeDeleteConstraint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(deleteConstraintOperation()),
   );
 
 /** Deletes the specified portfolio. Success means AWS accepted the request. */
 export const makeDeletePortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(deletePortfolioOperation()),
   );
 
 /** Stops sharing the specified portfolio with the specified account or organization node. Shares to an organization node can only be deleted by the management account of an organization or by a delegated administrator. */
 export const makeDeletePortfolioShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(deletePortfolioShareOperation()),
   );
 
 /** Deletes the specified product. Success means AWS accepted the request. */
 export const makeDeleteProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(deleteProductOperation()),
   );
 
 /** Deletes the specified plan. Success means AWS accepted the request. */
 export const makeDeleteProvisionedProductPlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       deleteProvisionedProductPlanOperation(),
     ),
@@ -2797,7 +2807,7 @@ export const makeDeleteProvisionedProductPlan = () =>
 
 /** Deletes the specified provisioning artifact (also known as a version) for the specified product. Success means AWS accepted the request. */
 export const makeDeleteProvisioningArtifact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       deleteProvisioningArtifactOperation(),
     ),
@@ -2805,25 +2815,25 @@ export const makeDeleteProvisioningArtifact = () =>
 
 /** Deletes a self-service action. Success means AWS accepted the request. */
 export const makeDeleteServiceAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(deleteServiceActionOperation()),
   );
 
 /** Deletes the specified TagOption. Success means AWS accepted the request. */
 export const makeDeleteTagOption = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(deleteTagOptionOperation()),
   );
 
 /** Gets information about the specified constraint. */
 export const makeDescribeConstraint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(describeConstraintOperation()),
   );
 
 /** Gets the status of the specified copy product operation. */
 export const makeDescribeCopyProductStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       describeCopyProductStatusOperation(),
     ),
@@ -2831,13 +2841,13 @@ export const makeDescribeCopyProductStatus = () =>
 
 /** Gets information about the specified portfolio. */
 export const makeDescribePortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(describePortfolioOperation()),
   );
 
 /** Gets the status of the specified portfolio share operation. This API can only be called by the management account in the organization or by a delegated admin. */
 export const makeDescribePortfolioShareStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       describePortfolioShareStatusOperation(),
     ),
@@ -2845,7 +2855,7 @@ export const makeDescribePortfolioShareStatus = () =>
 
 /** Returns a summary of each of the portfolio shares that were created for the specified portfolio. This call returns one page. Use describePortfolioSharesPages to read subsequent pages. */
 export const makeDescribePortfolioShares = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       describePortfolioSharesOperation(),
     ),
@@ -2853,25 +2863,25 @@ export const makeDescribePortfolioShares = () =>
 
 /** Gets information about the specified product. */
 export const makeDescribeProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(describeProductOperation()),
   );
 
 /** Gets information about the specified product. This operation is run with administrator access. */
 export const makeDescribeProductAsAdmin = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(describeProductAsAdminOperation()),
   );
 
 /** Gets information about the specified product. */
 export const makeDescribeProductView = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(describeProductViewOperation()),
   );
 
 /** Gets information about the specified provisioned product. */
 export const makeDescribeProvisionedProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       describeProvisionedProductOperation(),
     ),
@@ -2879,7 +2889,7 @@ export const makeDescribeProvisionedProduct = () =>
 
 /** Gets information about the resource changes for the specified plan. */
 export const makeDescribeProvisionedProductPlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       describeProvisionedProductPlanOperation(),
     ),
@@ -2887,7 +2897,7 @@ export const makeDescribeProvisionedProductPlan = () =>
 
 /** Gets information about the specified provisioning artifact (also known as a version) for the specified product. */
 export const makeDescribeProvisioningArtifact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       describeProvisioningArtifactOperation(),
     ),
@@ -2895,7 +2905,7 @@ export const makeDescribeProvisioningArtifact = () =>
 
 /** Gets information about the configuration required to provision the specified product using the specified provisioning artifact. */
 export const makeDescribeProvisioningParameters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       describeProvisioningParametersOperation(),
     ),
@@ -2903,19 +2913,19 @@ export const makeDescribeProvisioningParameters = () =>
 
 /** Gets information about the specified request operation. */
 export const makeDescribeRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(describeRecordOperation()),
   );
 
 /** Describes a self-service action. */
 export const makeDescribeServiceAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(describeServiceActionOperation()),
   );
 
 /** Finds the default parameters for a specific self-service action on a specific provisioned product and returns a map of the results to the user. */
 export const makeDescribeServiceActionExecutionParameters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       describeServiceActionExecutionParametersOperation(),
     ),
@@ -2923,13 +2933,13 @@ export const makeDescribeServiceActionExecutionParameters = () =>
 
 /** Gets information about the specified TagOption. */
 export const makeDescribeTagOption = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(describeTagOptionOperation()),
   );
 
 /** Disable portfolio sharing through the Organizations service. This command will not delete your current shares, but prevents you from creating new shares throughout your organization. Current shares are not kept in sync with your organization structure if the structure changes after calling this API. Only the management account in the organization can call this API. Success means AWS accepted the request. */
 export const makeDisableAWSOrganizationsAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       disableAWSOrganizationsAccessOperation(),
     ),
@@ -2937,7 +2947,7 @@ export const makeDisableAWSOrganizationsAccess = () =>
 
 /** Disassociates the specified budget from the specified resource. Success means AWS accepted the request. */
 export const makeDisassociateBudgetFromResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       disassociateBudgetFromResourceOperation(),
     ),
@@ -2945,7 +2955,7 @@ export const makeDisassociateBudgetFromResource = () =>
 
 /** Disassociates a previously associated principal ARN from a specified portfolio. Success means AWS accepted the request. */
 export const makeDisassociatePrincipalFromPortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       disassociatePrincipalFromPortfolioOperation(),
     ),
@@ -2953,7 +2963,7 @@ export const makeDisassociatePrincipalFromPortfolio = () =>
 
 /** Disassociates the specified product from the specified portfolio. Success means AWS accepted the request. */
 export const makeDisassociateProductFromPortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       disassociateProductFromPortfolioOperation(),
     ),
@@ -2961,7 +2971,7 @@ export const makeDisassociateProductFromPortfolio = () =>
 
 /** Disassociates the specified self-service action association from the specified provisioning artifact. Success means AWS accepted the request. */
 export const makeDisassociateServiceActionFromProvisioningArtifact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       disassociateServiceActionFromProvisioningArtifactOperation(),
     ),
@@ -2969,7 +2979,7 @@ export const makeDisassociateServiceActionFromProvisioningArtifact = () =>
 
 /** Disassociates the specified TagOption from the specified resource. Success means AWS accepted the request. */
 export const makeDisassociateTagOptionFromResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       disassociateTagOptionFromResourceOperation(),
     ),
@@ -2977,7 +2987,7 @@ export const makeDisassociateTagOptionFromResource = () =>
 
 /** Enable portfolio sharing feature through Organizations. This API will allow Service Catalog to receive updates on your organization in order to sync your shares with the current structure. This API can only be called by the management account in the organization. Success means AWS accepted the request. */
 export const makeEnableAWSOrganizationsAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       enableAWSOrganizationsAccessOperation(),
     ),
@@ -2985,7 +2995,7 @@ export const makeEnableAWSOrganizationsAccess = () =>
 
 /** Provisions or modifies a product based on the resource changes for the specified plan. */
 export const makeExecuteProvisionedProductPlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       executeProvisionedProductPlanOperation(),
     ),
@@ -2993,7 +3003,7 @@ export const makeExecuteProvisionedProductPlan = () =>
 
 /** Executes a self-service action against a provisioned product. */
 export const makeExecuteProvisionedProductServiceAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       executeProvisionedProductServiceActionOperation(),
     ),
@@ -3001,7 +3011,7 @@ export const makeExecuteProvisionedProductServiceAction = () =>
 
 /** Get the Access Status for Organizations portfolio share feature. This API can only be called by the management account in the organization or by a delegated admin. */
 export const makeGetAWSOrganizationsAccessStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       getAWSOrganizationsAccessStatusOperation(),
     ),
@@ -3009,7 +3019,7 @@ export const makeGetAWSOrganizationsAccessStatus = () =>
 
 /** This API takes either a ProvisonedProductId or a ProvisionedProductName, along with a list of one or more output keys, and responds with the key/value pairs of those outputs. This call returns one page. Use getProvisionedProductOutputsPages to read subsequent pages. */
 export const makeGetProvisionedProductOutputs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       getProvisionedProductOutputsOperation(),
     ),
@@ -3017,7 +3027,7 @@ export const makeGetProvisionedProductOutputs = () =>
 
 /** Requests the import of a resource as an Service Catalog provisioned product that is associated to an Service Catalog product and provisioning artifact. Once imported, all supported governance actions are supported on the provisioned product. */
 export const makeImportAsProvisionedProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       importAsProvisionedProductOperation(),
     ),
@@ -3025,7 +3035,7 @@ export const makeImportAsProvisionedProduct = () =>
 
 /** Lists all imported portfolios for which account-to-account shares were accepted by this account. By specifying the PortfolioShareType, you can list portfolios for which organizational shares were accepted by this account. This call returns one page. Use listAcceptedPortfolioSharesPages to read subsequent pages. */
 export const makeListAcceptedPortfolioShares = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listAcceptedPortfolioSharesOperation(),
     ),
@@ -3033,13 +3043,13 @@ export const makeListAcceptedPortfolioShares = () =>
 
 /** Lists all the budgets associated to the specified resource. This call returns one page. Use listBudgetsForResourcePages to read subsequent pages. */
 export const makeListBudgetsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(listBudgetsForResourceOperation()),
   );
 
 /** Lists the constraints for the specified portfolio and product. This call returns one page. Use listConstraintsForPortfolioPages to read subsequent pages. */
 export const makeListConstraintsForPortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listConstraintsForPortfolioOperation(),
     ),
@@ -3047,13 +3057,13 @@ export const makeListConstraintsForPortfolio = () =>
 
 /** Lists the paths to the specified product. A path describes how the user gets access to a specified product and is necessary when provisioning a product. A path also determines the constraints that are put on a product. A path is dependent on a specific product, porfolio, and principal. This call returns one page. Use listLaunchPathsPages to read subsequent pages. */
 export const makeListLaunchPaths = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(listLaunchPathsOperation()),
   );
 
 /** Lists the organization nodes that have access to the specified portfolio. This API can only be called by the management account in the organization or by a delegated admin. This call returns one page. Use listOrganizationPortfolioAccessPages to read subsequent pages. */
 export const makeListOrganizationPortfolioAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listOrganizationPortfolioAccessOperation(),
     ),
@@ -3061,19 +3071,19 @@ export const makeListOrganizationPortfolioAccess = () =>
 
 /** Lists the account IDs that have access to the specified portfolio. This call returns one page. Use listPortfolioAccessPages to read subsequent pages. */
 export const makeListPortfolioAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(listPortfolioAccessOperation()),
   );
 
 /** Lists all portfolios in the catalog. This call returns one page. Use listPortfoliosPages to read subsequent pages. */
 export const makeListPortfolios = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(listPortfoliosOperation()),
   );
 
 /** Lists all portfolios that the specified product is associated with. This call returns one page. Use listPortfoliosForProductPages to read subsequent pages. */
 export const makeListPortfoliosForProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listPortfoliosForProductOperation(),
     ),
@@ -3081,15 +3091,15 @@ export const makeListPortfoliosForProduct = () =>
 
 /** Lists all PrincipalARNs and corresponding PrincipalTypes associated with the specified portfolio. This call returns one page. Use listPrincipalsForPortfolioPages to read subsequent pages. */
 export const makeListPrincipalsForPortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listPrincipalsForPortfolioOperation(),
     ),
   );
 
-/** Lists the plans for the specified provisioned product or all plans to which the user has access. */
+/** Lists the plans for the specified provisioned product or all plans to which the user has access. This call returns one page. Use listProvisionedProductPlansPages to read subsequent pages. */
 export const makeListProvisionedProductPlans = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listProvisionedProductPlansOperation(),
     ),
@@ -3097,7 +3107,7 @@ export const makeListProvisionedProductPlans = () =>
 
 /** Lists all provisioning artifacts (also known as versions) for the specified product. */
 export const makeListProvisioningArtifacts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listProvisioningArtifactsOperation(),
     ),
@@ -3105,21 +3115,21 @@ export const makeListProvisioningArtifacts = () =>
 
 /** Lists all provisioning artifacts (also known as versions) for the specified self-service action. This call returns one page. Use listProvisioningArtifactsForServiceActionPages to read subsequent pages. */
 export const makeListProvisioningArtifactsForServiceAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listProvisioningArtifactsForServiceActionOperation(),
     ),
   );
 
-/** Lists the specified requests or all performed requests. */
+/** Lists the specified requests or all performed requests. This call returns one page. Use listRecordHistoryPages to read subsequent pages. */
 export const makeListRecordHistory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(listRecordHistoryOperation()),
   );
 
 /** Lists the resources associated with the specified TagOption. This call returns one page. Use listResourcesForTagOptionPages to read subsequent pages. */
 export const makeListResourcesForTagOption = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listResourcesForTagOptionOperation(),
     ),
@@ -3127,21 +3137,21 @@ export const makeListResourcesForTagOption = () =>
 
 /** Lists all self-service actions. This call returns one page. Use listServiceActionsPages to read subsequent pages. */
 export const makeListServiceActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(listServiceActionsOperation()),
   );
 
 /** Returns a paginated list of self-service actions associated with the specified Product ID and Provisioning Artifact ID. This call returns one page. Use listServiceActionsForProvisioningArtifactPages to read subsequent pages. */
 export const makeListServiceActionsForProvisioningArtifact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listServiceActionsForProvisioningArtifactOperation(),
     ),
   );
 
-/** Returns summary information about stack instances that are associated with the specified CFN_STACKSET type provisioned product. You can filter for stack instances that are associated with a specific Amazon Web Services account name or Region. */
+/** Returns summary information about stack instances that are associated with the specified CFN_STACKSET type provisioned product. You can filter for stack instances that are associated with a specific Amazon Web Services account name or Region. This call returns one page. Use listStackInstancesForProvisionedProductPages to read subsequent pages. */
 export const makeListStackInstancesForProvisionedProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       listStackInstancesForProvisionedProductOperation(),
     ),
@@ -3149,13 +3159,13 @@ export const makeListStackInstancesForProvisionedProduct = () =>
 
 /** Lists the specified TagOptions or all TagOptions. This call returns one page. Use listTagOptionsPages to read subsequent pages. */
 export const makeListTagOptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(listTagOptionsOperation()),
   );
 
 /** Notifies the result of the provisioning engine execution. Success means AWS accepted the request. */
 export const makeNotifyProvisionProductEngineWorkflowResult = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       notifyProvisionProductEngineWorkflowResultOperation(),
     ),
@@ -3163,7 +3173,7 @@ export const makeNotifyProvisionProductEngineWorkflowResult = () =>
 
 /** Notifies the result of the terminate engine execution. Success means AWS accepted the request. */
 export const makeNotifyTerminateProvisionedProductEngineWorkflowResult = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       notifyTerminateProvisionedProductEngineWorkflowResultOperation(),
     ),
@@ -3171,7 +3181,7 @@ export const makeNotifyTerminateProvisionedProductEngineWorkflowResult = () =>
 
 /** Notifies the result of the update engine execution. Success means AWS accepted the request. */
 export const makeNotifyUpdateProvisionedProductEngineWorkflowResult = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       notifyUpdateProvisionedProductEngineWorkflowResultOperation(),
     ),
@@ -3179,19 +3189,19 @@ export const makeNotifyUpdateProvisionedProductEngineWorkflowResult = () =>
 
 /** Provisions the specified product. */
 export const makeProvisionProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(provisionProductOperation()),
   );
 
 /** Rejects an offer to share the specified portfolio. Success means AWS accepted the request. */
 export const makeRejectPortfolioShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(rejectPortfolioShareOperation()),
   );
 
-/** Lists the provisioned products that are available (not terminated). */
+/** Lists the provisioned products that are available (not terminated). This call returns one page. Use scanProvisionedProductsPages to read subsequent pages. */
 export const makeScanProvisionedProducts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       scanProvisionedProductsOperation(),
     ),
@@ -3199,19 +3209,19 @@ export const makeScanProvisionedProducts = () =>
 
 /** Gets information about the products to which the caller has access. This call returns one page. Use searchProductsPages to read subsequent pages. */
 export const makeSearchProducts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(searchProductsOperation()),
   );
 
 /** Gets information about the products for the specified portfolio or all products. This call returns one page. Use searchProductsAsAdminPages to read subsequent pages. */
 export const makeSearchProductsAsAdmin = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(searchProductsAsAdminOperation()),
   );
 
 /** Gets information about the provisioned products that meet the specified criteria. This call returns one page. Use searchProvisionedProductsPages to read subsequent pages. */
 export const makeSearchProvisionedProducts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       searchProvisionedProductsOperation(),
     ),
@@ -3219,7 +3229,7 @@ export const makeSearchProvisionedProducts = () =>
 
 /** Terminates the specified provisioned product. */
 export const makeTerminateProvisionedProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       terminateProvisionedProductOperation(),
     ),
@@ -3227,31 +3237,31 @@ export const makeTerminateProvisionedProduct = () =>
 
 /** Updates the specified constraint. */
 export const makeUpdateConstraint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(updateConstraintOperation()),
   );
 
 /** Updates the specified portfolio. */
 export const makeUpdatePortfolio = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(updatePortfolioOperation()),
   );
 
 /** Updates the specified portfolio share. You can use this API to enable or disable TagOptions sharing or Principal sharing for an existing portfolio share. */
 export const makeUpdatePortfolioShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(updatePortfolioShareOperation()),
   );
 
 /** Updates the specified product. */
 export const makeUpdateProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(updateProductOperation()),
   );
 
 /** Requests updates to the configuration of the specified provisioned product. */
 export const makeUpdateProvisionedProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       updateProvisionedProductOperation(),
     ),
@@ -3259,7 +3269,7 @@ export const makeUpdateProvisionedProduct = () =>
 
 /** Requests updates to the properties of the specified provisioned product. */
 export const makeUpdateProvisionedProductProperties = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       updateProvisionedProductPropertiesOperation(),
     ),
@@ -3267,7 +3277,7 @@ export const makeUpdateProvisionedProductProperties = () =>
 
 /** Updates the specified provisioning artifact (also known as a version) for the specified product. */
 export const makeUpdateProvisioningArtifact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(
       updateProvisioningArtifactOperation(),
     ),
@@ -3275,18 +3285,18 @@ export const makeUpdateProvisioningArtifact = () =>
 
 /** Updates a self-service action. */
 export const makeUpdateServiceAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(updateServiceActionOperation()),
   );
 
 /** Updates the specified TagOption. */
 export const makeUpdateTagOption = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceCatalogService)(updateTagOptionOperation()),
   );
 
 /** The makeServiceCatalogClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeServiceCatalogClient = /* @__PURE__ */ FxEffect_map(
+export const makeServiceCatalogClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(serviceCatalogService);
@@ -3311,14 +3321,21 @@ export const makeServiceCatalogClient = /* @__PURE__ */ FxEffect_map(
       listPortfoliosForProductOperation();
     const listPrincipalsForPortfolioOperationDefinition =
       listPrincipalsForPortfolioOperation();
+    const listProvisionedProductPlansOperationDefinition =
+      listProvisionedProductPlansOperation();
     const listProvisioningArtifactsForServiceActionOperationDefinition =
       listProvisioningArtifactsForServiceActionOperation();
+    const listRecordHistoryOperationDefinition = listRecordHistoryOperation();
     const listResourcesForTagOptionOperationDefinition =
       listResourcesForTagOptionOperation();
     const listServiceActionsOperationDefinition = listServiceActionsOperation();
     const listServiceActionsForProvisioningArtifactOperationDefinition =
       listServiceActionsForProvisioningArtifactOperation();
+    const listStackInstancesForProvisionedProductOperationDefinition =
+      listStackInstancesForProvisionedProductOperation();
     const listTagOptionsOperationDefinition = listTagOptionsOperation();
+    const scanProvisionedProductsOperationDefinition =
+      scanProvisionedProductsOperation();
     const searchProductsOperationDefinition = searchProductsOperation();
     const searchProductsAsAdminOperationDefinition =
       searchProductsAsAdminOperation();
@@ -3525,9 +3542,9 @@ export const makeServiceCatalogClient = /* @__PURE__ */ FxEffect_map(
       listPrincipalsForPortfolio: bindOperation(
         listPrincipalsForPortfolioOperationDefinition,
       ),
-      /** Lists the plans for the specified provisioned product or all plans to which the user has access. */
+      /** Lists the plans for the specified provisioned product or all plans to which the user has access. This call returns one page. Use listProvisionedProductPlansPages to read subsequent pages. */
       listProvisionedProductPlans: bindOperation(
-        listProvisionedProductPlansOperation(),
+        listProvisionedProductPlansOperationDefinition,
       ),
       /** Lists all provisioning artifacts (also known as versions) for the specified product. */
       listProvisioningArtifacts: bindOperation(
@@ -3537,8 +3554,8 @@ export const makeServiceCatalogClient = /* @__PURE__ */ FxEffect_map(
       listProvisioningArtifactsForServiceAction: bindOperation(
         listProvisioningArtifactsForServiceActionOperationDefinition,
       ),
-      /** Lists the specified requests or all performed requests. */
-      listRecordHistory: bindOperation(listRecordHistoryOperation()),
+      /** Lists the specified requests or all performed requests. This call returns one page. Use listRecordHistoryPages to read subsequent pages. */
+      listRecordHistory: bindOperation(listRecordHistoryOperationDefinition),
       /** Lists the resources associated with the specified TagOption. This call returns one page. Use listResourcesForTagOptionPages to read subsequent pages. */
       listResourcesForTagOption: bindOperation(
         listResourcesForTagOptionOperationDefinition,
@@ -3549,9 +3566,9 @@ export const makeServiceCatalogClient = /* @__PURE__ */ FxEffect_map(
       listServiceActionsForProvisioningArtifact: bindOperation(
         listServiceActionsForProvisioningArtifactOperationDefinition,
       ),
-      /** Returns summary information about stack instances that are associated with the specified CFN_STACKSET type provisioned product. You can filter for stack instances that are associated with a specific Amazon Web Services account name or Region. */
+      /** Returns summary information about stack instances that are associated with the specified CFN_STACKSET type provisioned product. You can filter for stack instances that are associated with a specific Amazon Web Services account name or Region. This call returns one page. Use listStackInstancesForProvisionedProductPages to read subsequent pages. */
       listStackInstancesForProvisionedProduct: bindOperation(
-        listStackInstancesForProvisionedProductOperation(),
+        listStackInstancesForProvisionedProductOperationDefinition,
       ),
       /** Lists the specified TagOptions or all TagOptions. This call returns one page. Use listTagOptionsPages to read subsequent pages. */
       listTagOptions: bindOperation(listTagOptionsOperationDefinition),
@@ -3571,9 +3588,9 @@ export const makeServiceCatalogClient = /* @__PURE__ */ FxEffect_map(
       provisionProduct: bindOperation(provisionProductOperation()),
       /** Rejects an offer to share the specified portfolio. Success means AWS accepted the request. */
       rejectPortfolioShare: bindOperation(rejectPortfolioShareOperation()),
-      /** Lists the provisioned products that are available (not terminated). */
+      /** Lists the provisioned products that are available (not terminated). This call returns one page. Use scanProvisionedProductsPages to read subsequent pages. */
       scanProvisionedProducts: bindOperation(
-        scanProvisionedProductsOperation(),
+        scanProvisionedProductsOperationDefinition,
       ),
       /** Gets information about the products to which the caller has access. This call returns one page. Use searchProductsPages to read subsequent pages. */
       searchProducts: bindOperation(searchProductsOperationDefinition),
@@ -3658,8 +3675,16 @@ export const makeServiceCatalogClient = /* @__PURE__ */ FxEffect_map(
         listPrincipalsForPortfolioOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listProvisionedProductPlansPages: bindOperationPages(
+        listProvisionedProductPlansOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listProvisioningArtifactsForServiceActionPages: bindOperationPages(
         listProvisioningArtifactsForServiceActionOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listRecordHistoryPages: bindOperationPages(
+        listRecordHistoryOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listResourcesForTagOptionPages: bindOperationPages(
@@ -3674,8 +3699,16 @@ export const makeServiceCatalogClient = /* @__PURE__ */ FxEffect_map(
         listServiceActionsForProvisioningArtifactOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listStackInstancesForProvisionedProductPages: bindOperationPages(
+        listStackInstancesForProvisionedProductOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listTagOptionsPages: bindOperationPages(
         listTagOptionsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      scanProvisionedProductsPages: bindOperationPages(
+        scanProvisionedProductsOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       searchProductsPages: bindOperationPages(

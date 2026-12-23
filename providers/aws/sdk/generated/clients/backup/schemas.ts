@@ -3,16 +3,36 @@
 
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\-_]{2,50}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\-_]{2,50}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[\\da-z]{1}[\\da-z-]{1,48}[\\da-z]{1}(?<!-s3alias)(?<!-ext-s3alias)$",
       "u",
@@ -21,13 +41,13 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp("^(arn:aws[a-z-]*:[a-z-\\d]+:[a-z-\\d]+:).+$", "u"),
   ),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws[a-z-]*:backup:[a-z-\\d]+:\\d{12}:accesspoint\\/)[\\da-z]{1}[\\da-z-]{1,48}[\\da-z]{1}(?<!-s3alias)(?<!-ext-s3alias)$",
       "u",
@@ -36,42 +56,44 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z][_a-zA-Z0-9]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z][_a-zA-Z0-9]*$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("\\S", "u")),
+  isPattern(new globalThis.RegExp("\\S", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9_]{1,200}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_]{1,200}$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^(arn:aws[a-z-]*:[a-z-\\d]+:).+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^(arn:aws[a-z-]*:[a-z-\\d]+:).+$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\-_\\.]{1,50}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\-_\\.]{1,50}$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^(\\*|[a-zA-Z0-9\\-_]{2,50})$", "u")),
+  isPattern(new globalThis.RegExp("^(\\*|[a-zA-Z0-9\\-_]{2,50})$", "u")),
+);
+
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-z0-9]+([.\\-][a-z0-9]+)*$", "u")),
 );
 
 export const AssociateBackupVaultMpaApprovalTeamInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      MpaApprovalTeamArn: Schema.String,
-      RequesterComment: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.annotate({ format: "password" })),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      MpaApprovalTeamArn: Schema_String,
+      RequesterComment: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
       ),
     }),
   );
@@ -81,11 +103,11 @@ export type AssociateBackupVaultMpaApprovalTeamInput =
 
 export const InvalidParameterValueException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Code: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      Message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      Type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      Context: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      Code: optionalKey(optionalRestJsonMember(Schema_String)),
+      Message: optionalKey(optionalRestJsonMember(Schema_String)),
+      Type: optionalKey(optionalRestJsonMember(Schema_String)),
+      Context: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -111,15 +133,11 @@ export type ServiceUnavailableException =
   typeof ServiceUnavailableException.Type;
 
 export const CancelLegalHoldInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    LegalHoldId: Schema.String,
-    CancelDescription: Schema.String,
-    RetainRecordInDays: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+  Struct({
+    LegalHoldId: Schema_String,
+    CancelDescription: Schema_String,
+    RetainRecordInDays: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
 );
@@ -132,13 +150,13 @@ export type InvalidResourceStateException =
   typeof InvalidResourceStateException.Type;
 
 export const AlreadyExistsException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Code: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Message: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreatorRequestId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Arn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Type: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Context: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    Code: optionalKey(optionalRestJsonMember(Schema_String)),
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    Type: optionalKey(optionalRestJsonMember(Schema_String)),
+    Context: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -154,14 +172,12 @@ export type LimitExceededException = typeof LimitExceededException.Type;
 
 export const CreateBackupSelectionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SelectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      SelectionId: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -172,16 +188,14 @@ export type CreateBackupSelectionResponseContent =
 
 export const CreateBackupVaultResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    Struct({
+      BackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -192,49 +206,45 @@ export type CreateBackupVaultResponseContent =
 
 export const CreateFrameworkResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      FrameworkName: Schema.optionalKey(
+    Struct({
+      FrameworkName: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(256).annotate({
-              expected: "a string with at most 256 code points",
-            }),
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_5,
           ),
         ),
       ),
-      FrameworkArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      FrameworkArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
 export type CreateFrameworkResponseContent =
   typeof CreateFrameworkResponseContent.Type;
 
+export const CreateLocalBackupVaultResponseContent =
+  CreateBackupVaultResponseContent;
+
+export type CreateLocalBackupVaultResponseContent =
+  typeof CreateLocalBackupVaultResponseContent.Type;
+
 export const CreateReportPlanResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ReportPlanName: Schema.optionalKey(
+    Struct({
+      ReportPlanName: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(256).annotate({
-              expected: "a string with at most 256 code points",
-            }),
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_5,
           ),
         ),
       ),
-      ReportPlanArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationTime: Schema.optionalKey(
+      ReportPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -245,12 +255,12 @@ export type CreateReportPlanResponseContent =
 
 export const CreateRestoreTestingPlanResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CreationTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      CreationTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      RestoreTestingPlanArn: Schema.String,
-      RestoreTestingPlanName: Schema.String,
+      RestoreTestingPlanArn: Schema_String,
+      RestoreTestingPlanName: Schema_String,
     }),
   );
 
@@ -259,13 +269,13 @@ export type CreateRestoreTestingPlanResponseContent =
 
 export const CreateRestoreTestingSelectionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CreationTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      CreationTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      RestoreTestingPlanArn: Schema.String,
-      RestoreTestingPlanName: Schema.String,
-      RestoreTestingSelectionName: Schema.String,
+      RestoreTestingPlanArn: Schema_String,
+      RestoreTestingPlanName: Schema_String,
+      RestoreTestingSelectionName: Schema_String,
     }),
   );
 
@@ -274,18 +284,16 @@ export type CreateRestoreTestingSelectionResponseContent =
 
 export const CreateTieringConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TieringConfigurationArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      TieringConfigurationArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      TieringConfigurationName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      TieringConfigurationName: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      CreationTime: Schema.optionalKey(
+      CreationTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -296,8 +304,8 @@ export type CreateTieringConfigurationResponseContent =
 
 export const DeleteBackupAccessPointInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AccessPointArn: Schema.String.check(schemaPattern_4),
+    Struct({
+      AccessPointArn: Schema_String.check(schemaPattern_4),
     }),
 );
 
@@ -305,8 +313,8 @@ export type DeleteBackupAccessPointInput =
   typeof DeleteBackupAccessPointInput.Type;
 
 export const DeleteBackupPlanInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanId: Schema.String,
+  Struct({
+    BackupPlanId: Schema_String,
   }),
 );
 
@@ -314,17 +322,15 @@ export type DeleteBackupPlanInput = typeof DeleteBackupPlanInput.Type;
 
 export const DeleteBackupPlanResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupPlanArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      DeletionDate: Schema.optionalKey(
+    Struct({
+      BackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      DeletionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      VersionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      VersionId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -332,17 +338,17 @@ export type DeleteBackupPlanResponseContent =
   typeof DeleteBackupPlanResponseContent.Type;
 
 export const DeleteBackupSelectionInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanId: Schema.String,
-    SelectionId: Schema.String,
+  Struct({
+    BackupPlanId: Schema_String,
+    SelectionId: Schema_String,
   }),
 );
 
 export type DeleteBackupSelectionInput = typeof DeleteBackupSelectionInput.Type;
 
 export const DeleteBackupVaultInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupVaultName: Schema.String,
+  Struct({
+    BackupVaultName: Schema_String,
   }),
 );
 
@@ -350,8 +356,8 @@ export type DeleteBackupVaultInput = typeof DeleteBackupVaultInput.Type;
 
 export const DeleteBackupVaultAccessPolicyInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
     }),
   );
 
@@ -371,14 +377,10 @@ export type DeleteBackupVaultNotificationsInput =
   typeof DeleteBackupVaultNotificationsInput.Type;
 
 export const DeleteFrameworkInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FrameworkName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+  Struct({
+    FrameworkName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_5,
     ),
   }),
@@ -387,23 +389,19 @@ export const DeleteFrameworkInput = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteFrameworkInput = typeof DeleteFrameworkInput.Type;
 
 export const DeleteRecoveryPointInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupVaultName: Schema.String.check(schemaPattern),
-    RecoveryPointArn: Schema.String,
+  Struct({
+    BackupVaultName: Schema_String.check(schemaPattern),
+    RecoveryPointArn: Schema_String,
   }),
 );
 
 export type DeleteRecoveryPointInput = typeof DeleteRecoveryPointInput.Type;
 
 export const DeleteReportPlanInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReportPlanName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+  Struct({
+    ReportPlanName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_5,
     ),
   }),
@@ -413,8 +411,8 @@ export type DeleteReportPlanInput = typeof DeleteReportPlanInput.Type;
 
 export const DeleteRestoreTestingPlanInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RestoreTestingPlanName: Schema.String,
+    Struct({
+      RestoreTestingPlanName: Schema_String,
     }),
 );
 
@@ -423,9 +421,9 @@ export type DeleteRestoreTestingPlanInput =
 
 export const DeleteRestoreTestingSelectionInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RestoreTestingPlanName: Schema.String,
-      RestoreTestingSelectionName: Schema.String,
+    Struct({
+      RestoreTestingPlanName: Schema_String,
+      RestoreTestingSelectionName: Schema_String,
     }),
   );
 
@@ -434,8 +432,8 @@ export type DeleteRestoreTestingSelectionInput =
 
 export const DeleteTieringConfigurationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TieringConfigurationName: Schema.String.check(schemaPattern_7),
+    Struct({
+      TieringConfigurationName: Schema_String.check(schemaPattern_7),
     }),
 );
 
@@ -448,8 +446,8 @@ export type DescribeBackupAccessPointInput =
   typeof DescribeBackupAccessPointInput.Type;
 
 export const DescribeBackupJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupJobId: Schema.String,
+  Struct({
+    BackupJobId: Schema_String,
   }),
 );
 
@@ -460,19 +458,17 @@ export const DependencyFailureException = InvalidParameterValueException;
 export type DependencyFailureException = typeof DependencyFailureException.Type;
 
 export const DescribeBackupVaultInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupVaultName: Schema.String,
-    BackupVaultAccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
+  Struct({
+    BackupVaultName: Schema_String,
+    BackupVaultAccountId: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type DescribeBackupVaultInput = typeof DescribeBackupVaultInput.Type;
 
 export const DescribeCopyJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CopyJobId: Schema.String,
+  Struct({
+    CopyJobId: Schema_String,
   }),
 );
 
@@ -483,7 +479,7 @@ export const DescribeFrameworkInput = DeleteFrameworkInput;
 export type DescribeFrameworkInput = typeof DescribeFrameworkInput.Type;
 
 export const DescribeGlobalSettingsInput = /* @__PURE__ */ initializeSchema(
-  () => Schema.Record(Schema.String, Schema.Never),
+  () => Schema_Record(Schema_String, Never),
 );
 
 export type DescribeGlobalSettingsInput =
@@ -491,8 +487,8 @@ export type DescribeGlobalSettingsInput =
 
 export const DescribeProtectedResourceInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ResourceArn: Schema.String,
+    Struct({
+      ResourceArn: Schema_String,
     }),
 );
 
@@ -501,44 +497,30 @@ export type DescribeProtectedResourceInput =
 
 export const DescribeProtectedResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ResourceType: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    Struct({
+      ResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ResourceType: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
       ),
-      LastBackupTime: Schema.optionalKey(
+      LastBackupTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ResourceName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      LastBackupVaultArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      ResourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+      LastBackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      LastRecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      LatestRestoreExecutionTimeMinutes: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      LastRecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      LatestRestoreExecutionTimeMinutes: Schema.optionalKey(
+      LatestRestoreJobCreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      LatestRestoreJobCreationDate: Schema.optionalKey(
+      LatestRestoreRecoveryPointCreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      LatestRestoreRecoveryPointCreationDate: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -548,11 +530,11 @@ export type DescribeProtectedResourceResponseContent =
   typeof DescribeProtectedResourceResponseContent.Type;
 
 export const DescribeRecoveryPointInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupVaultName: Schema.String.check(schemaPattern),
-    RecoveryPointArn: Schema.String,
-    BackupVaultAccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    BackupVaultName: Schema_String.check(schemaPattern),
+    RecoveryPointArn: Schema_String,
+    BackupVaultAccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
   }),
 );
@@ -565,8 +547,8 @@ export type DescribeRegionSettingsInput =
   typeof DescribeRegionSettingsInput.Type;
 
 export const DescribeReportJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReportJobId: Schema.String,
+  Struct({
+    ReportJobId: Schema_String,
   }),
 );
 
@@ -577,16 +559,16 @@ export const DescribeReportPlanInput = DeleteReportPlanInput;
 export type DescribeReportPlanInput = typeof DescribeReportPlanInput.Type;
 
 export const DescribeRestoreJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RestoreJobId: Schema.String,
+  Struct({
+    RestoreJobId: Schema_String,
   }),
 );
 
 export type DescribeRestoreJobInput = typeof DescribeRestoreJobInput.Type;
 
 export const DescribeScanJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ScanJobId: Schema.String,
+  Struct({
+    ScanJobId: Schema_String,
   }),
 );
 
@@ -594,10 +576,10 @@ export type DescribeScanJobInput = typeof DescribeScanJobInput.Type;
 
 export const DisassociateBackupVaultMpaApprovalTeamInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      RequesterComment: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.annotate({ format: "password" })),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      RequesterComment: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
       ),
     }),
   );
@@ -623,9 +605,9 @@ export type ExportBackupPlanTemplateInput =
 
 export const ExportBackupPlanTemplateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupPlanTemplateJson: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      BackupPlanTemplateJson: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
     }),
   );
@@ -634,17 +616,17 @@ export type ExportBackupPlanTemplateResponseContent =
   typeof ExportBackupPlanTemplateResponseContent.Type;
 
 export const GetBackupPlanInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanId: Schema.String,
-    VersionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    MaxScheduledRunsPreview: Schema.optionalKey(
+  Struct({
+    BackupPlanId: Schema_String,
+    VersionId: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxScheduledRunsPreview: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+        Schema_Number.annotate({ default: 0 }).check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
@@ -656,8 +638,8 @@ export const GetBackupPlanInput = /* @__PURE__ */ initializeSchema(() =>
 export type GetBackupPlanInput = typeof GetBackupPlanInput.Type;
 
 export const GetBackupPlanFromJSONInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanTemplateJson: Schema.String,
+  Struct({
+    BackupPlanTemplateJson: Schema_String,
   }),
 );
 
@@ -665,8 +647,8 @@ export type GetBackupPlanFromJSONInput = typeof GetBackupPlanFromJSONInput.Type;
 
 export const GetBackupPlanFromTemplateInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupPlanTemplateId: Schema.String,
+    Struct({
+      BackupPlanTemplateId: Schema_String,
     }),
 );
 
@@ -685,12 +667,12 @@ export type GetBackupVaultAccessPolicyInput =
 
 export const GetBackupVaultAccessPolicyResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    Struct({
+      BackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      Policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Policy: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -704,8 +686,8 @@ export type GetBackupVaultNotificationsInput =
   typeof GetBackupVaultNotificationsInput.Type;
 
 export const GetLegalHoldInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    LegalHoldId: Schema.String,
+  Struct({
+    LegalHoldId: Schema_String,
   }),
 );
 
@@ -727,12 +709,10 @@ export type GetRestoreJobMetadataInput = typeof GetRestoreJobMetadataInput.Type;
 
 export const GetRestoreTestingInferredMetadataInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultAccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      BackupVaultName: Schema.String,
-      RecoveryPointArn: Schema.String,
+    Struct({
+      BackupVaultAccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupVaultName: Schema_String,
+      RecoveryPointArn: Schema_String,
     }),
   );
 
@@ -755,10 +735,10 @@ export type Unit = typeof Unit.Type;
 
 export const GetSupportedResourceTypesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceTypes: Schema.optionalKey(
+    Struct({
+      ResourceTypes: optionalKey(
         optionalRestJsonMember(
-          Schema.Array(Schema.String.check(schemaPattern_10)),
+          Schema_Array(Schema_String.check(schemaPattern_10)),
         ),
       ),
     }),
@@ -774,21 +754,21 @@ export type GetTieringConfigurationInput =
 
 export const ListBackupAccessPointsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      MaxResults: Schema.optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 100 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.annotate({ default: 100 }).check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -797,22 +777,22 @@ export type ListBackupAccessPointsRequest =
 
 export const ListBackupAccessPointsByRecoveryPointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MaxResults: Schema.optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 100 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.annotate({ default: 100 }).check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RecoveryPointArn: Schema.String.check(schemaPattern_3),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      RecoveryPointArn: Schema_String.check(schemaPattern_3),
     }),
   );
 
@@ -821,22 +801,22 @@ export type ListBackupAccessPointsByRecoveryPointRequest =
 
 export const ListBackupAccessPointsByResourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MaxResults: Schema.optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 100 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.annotate({ default: 100 }).check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ResourceArn: Schema.String.check(schemaPattern_8),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      ResourceArn: Schema_String.check(schemaPattern_8),
     }),
   );
 
@@ -845,16 +825,16 @@ export type ListBackupAccessPointsByResourceRequest =
 
 export const ListBackupPlanTemplatesInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      MaxResults: Schema.optionalKey(
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
@@ -868,17 +848,17 @@ export type ListBackupPlanTemplatesInput =
 
 export const ListBackupPlanVersionsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupPlanId: Schema.String,
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      MaxResults: Schema.optionalKey(
+    Struct({
+      BackupPlanId: Schema_String,
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
@@ -891,22 +871,22 @@ export type ListBackupPlanVersionsInput =
   typeof ListBackupPlanVersionsInput.Type;
 
 export const ListBackupPlansInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    MaxResults: Schema.optionalKey(
+  Struct({
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    IncludeDeleted: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
+    IncludeDeleted: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }),
 );
 
@@ -917,21 +897,21 @@ export const ListBackupSelectionsInput = ListBackupPlanVersionsInput;
 export type ListBackupSelectionsInput = typeof ListBackupSelectionsInput.Type;
 
 export const ListFrameworksInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MaxResults: Schema.optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -948,20 +928,20 @@ export type ListProtectedResourcesInput =
 
 export const ListProtectedResourcesByBackupVaultInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      BackupVaultAccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      BackupVaultAccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      MaxResults: Schema.optionalKey(
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
@@ -975,46 +955,42 @@ export type ListProtectedResourcesByBackupVaultInput =
 
 export const ListRecoveryPointsByBackupVaultInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      BackupVaultAccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      BackupVaultAccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      MaxResults: Schema.optionalKey(
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
       ),
-      ByResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ByResourceType: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+      ByResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ByResourceType: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
       ),
-      ByBackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ByCreatedBefore: Schema.optionalKey(
+      ByBackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+      ByCreatedBefore: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ByCreatedAfter: Schema.optionalKey(
+      ByCreatedAfter: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ByParentRecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      ByParentRecoveryPointArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
     }),
   );
@@ -1024,17 +1000,17 @@ export type ListRecoveryPointsByBackupVaultInput =
 
 export const ListRecoveryPointsByLegalHoldInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LegalHoldId: Schema.String,
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      MaxResults: Schema.optionalKey(
+    Struct({
+      LegalHoldId: Schema_String,
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
@@ -1048,24 +1024,24 @@ export type ListRecoveryPointsByLegalHoldInput =
 
 export const ListRecoveryPointsByResourceInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceArn: Schema.String,
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      MaxResults: Schema.optionalKey(
+    Struct({
+      ResourceArn: Schema_String,
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
       ),
-      ManagedByAWSBackupOnly: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      ManagedByAWSBackupOnly: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
     }),
   );
@@ -1074,49 +1050,41 @@ export type ListRecoveryPointsByResourceInput =
   typeof ListRecoveryPointsByResourceInput.Type;
 
 export const ListReportJobsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ByReportPlanName: Schema.optionalKey(
+  Struct({
+    ByReportPlanName: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_5,
         ),
       ),
     ),
-    ByCreationBefore: Schema.optionalKey(
+    ByCreationBefore: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByCreationAfter: Schema.optionalKey(
+    ByCreationAfter: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByStatus: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    MaxResults: Schema.optionalKey(
+    ByStatus: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -1128,17 +1096,17 @@ export type ListReportPlansInput = typeof ListReportPlansInput.Type;
 
 export const ListRestoreAccessBackupVaultsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      MaxResults: Schema.optionalKey(
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
@@ -1157,22 +1125,22 @@ export type ListRestoreTestingPlansInput =
 
 export const ListRestoreTestingSelectionsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MaxResults: Schema.optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RestoreTestingPlanName: Schema.String,
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      RestoreTestingPlanName: Schema_String,
     }),
   );
 
@@ -1180,17 +1148,17 @@ export type ListRestoreTestingSelectionsInput =
   typeof ListRestoreTestingSelectionsInput.Type;
 
 export const ListTagsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceArn: Schema.String,
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    MaxResults: Schema.optionalKey(
+  Struct({
+    ResourceArn: Schema_String,
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -1208,9 +1176,9 @@ export type ListTieringConfigurationsInput =
 
 export const PutBackupVaultAccessPolicyInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      Policy: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      Policy: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -1219,28 +1187,16 @@ export type PutBackupVaultAccessPolicyInput =
 
 export const PutBackupVaultLockConfigurationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      MinRetentionDays: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      MinRetentionDays: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      MaxRetentionDays: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+      MaxRetentionDays: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ChangeableForDays: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+      ChangeableForDays: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }),
   );
@@ -1250,11 +1206,11 @@ export type PutBackupVaultLockConfigurationInput =
 
 export const RevokeRestoreAccessBackupVaultInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      RestoreAccessBackupVaultArn: Schema.String,
-      RequesterComment: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.annotate({ format: "password" })),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      RestoreAccessBackupVaultArn: Schema_String,
+      RequesterComment: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
       ),
     }),
   );
@@ -1264,20 +1220,16 @@ export type RevokeRestoreAccessBackupVaultInput =
 
 export const StartBackupJobResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      BackupJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+      RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      IsParent: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      IsParent: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
     }),
 );
@@ -1287,17 +1239,15 @@ export type StartBackupJobResponseContent =
 
 export const StartCopyJobResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CopyJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      CopyJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      IsParent: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      IsParent: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
     }),
 );
@@ -1306,17 +1256,13 @@ export type StartCopyJobResponseContent =
   typeof StartCopyJobResponseContent.Type;
 
 export const StartReportJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReportPlanName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+  Struct({
+    ReportPlanName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_5,
     ),
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -1324,8 +1270,8 @@ export type StartReportJobInput = typeof StartReportJobInput.Type;
 
 export const StartReportJobResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ReportJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      ReportJobId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -1334,8 +1280,8 @@ export type StartReportJobResponseContent =
 
 export const StartRestoreJobResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RestoreJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      RestoreJobId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -1344,11 +1290,11 @@ export type StartRestoreJobResponseContent =
 
 export const StartScanJobResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CreationDate: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      CreationDate: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      ScanJobId: Schema.String,
+      ScanJobId: Schema_String,
     }),
 );
 
@@ -1360,9 +1306,9 @@ export const StopBackupJobInput = DescribeBackupJobInput;
 export type StopBackupJobInput = typeof StopBackupJobInput.Type;
 
 export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceArn: Schema.String,
-    TagKeyList: Schema.Array(Schema.String).annotate({ format: "password" }),
+  Struct({
+    ResourceArn: Schema_String,
+    TagKeyList: Schema_Array(Schema_String).annotate({ format: "password" }),
   }),
 );
 
@@ -1370,26 +1316,20 @@ export type UntagResourceInput = typeof UntagResourceInput.Type;
 
 export const UpdateFrameworkResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      FrameworkName: Schema.optionalKey(
+    Struct({
+      FrameworkName: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(256).annotate({
-              expected: "a string with at most 256 code points",
-            }),
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_5,
           ),
         ),
       ),
-      FrameworkArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationTime: Schema.optionalKey(
+      FrameworkArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -1405,14 +1345,14 @@ export type UpdateReportPlanResponseContent =
 
 export const UpdateRestoreTestingPlanResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CreationTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      CreationTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      RestoreTestingPlanArn: Schema.String,
-      RestoreTestingPlanName: Schema.String,
-      UpdateTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      RestoreTestingPlanArn: Schema_String,
+      RestoreTestingPlanName: Schema_String,
+      UpdateTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
     }),
   );
@@ -1422,15 +1362,15 @@ export type UpdateRestoreTestingPlanResponseContent =
 
 export const UpdateRestoreTestingSelectionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CreationTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      CreationTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      RestoreTestingPlanArn: Schema.String,
-      RestoreTestingPlanName: Schema.String,
-      RestoreTestingSelectionName: Schema.String,
-      UpdateTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      RestoreTestingPlanArn: Schema_String,
+      RestoreTestingPlanName: Schema_String,
+      RestoreTestingSelectionName: Schema_String,
+      UpdateTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
     }),
   );
@@ -1440,25 +1380,21 @@ export type UpdateRestoreTestingSelectionResponseContent =
 
 export const UpdateTieringConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TieringConfigurationArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      TieringConfigurationArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      TieringConfigurationName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_7)),
+      TieringConfigurationName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
       ),
-      CreationTime: Schema.optionalKey(
+      CreationTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      LastUpdatedTime: Schema.optionalKey(
+      LastUpdatedTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -1468,23 +1404,10 @@ export type UpdateTieringConfigurationResponseContent =
   typeof UpdateTieringConfigurationResponseContent.Type;
 
 export const AccessPointMetadataMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-  )
+  Schema_Record(Schema_String, Schema_String.check(isMinLength(1)))
     .annotate({ format: "password" })
     .check(
-      Schema.isPropertyNames(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ),
-      ).annotate({
+      isPropertyNames(Schema_String.check(isMinLength(1))).annotate({
         identifier: "AccessPointMetadataMap",
         expected: "an object with property names matching the schema",
       }),
@@ -1494,34 +1417,20 @@ export const AccessPointMetadataMap = /* @__PURE__ */ initializeSchema(() =>
 export type AccessPointMetadataMap = typeof AccessPointMetadataMap.Type;
 
 export const TagMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.String.check(
-      Schema.isMinCodePoints(0).annotate({
-        expected: "a string with at least 0 code points",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
-    ),
+  Schema_Record(
+    Schema_String,
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   )
     .annotate({ format: "password" })
     .check(
-      Schema.isMinProperties(0).annotate({
+      isMinProperties(0).annotate({
         expected: "a value with at least 0 entries",
       }),
-      Schema.isMaxProperties(200).annotate({
+      isMaxProperties(200).annotate({
         expected: "a value with at most 200 entries",
       }),
-      Schema.isPropertyNames(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(128).annotate({
-            expected: "a string with at most 128 code points",
-          }),
-        ),
+      isPropertyNames(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ).annotate({
         identifier: "TagMap",
         expected: "an object with property names matching the schema",
@@ -1532,16 +1441,16 @@ export const TagMap = /* @__PURE__ */ initializeSchema(() =>
 export type TagMap = typeof TagMap.Type;
 
 export const AccessPointStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AccessPointStatus" }),
+  Schema_String.annotate({ identifier: "AccessPointStatus" }),
 );
 
 export type AccessPointStatus = typeof AccessPointStatus.Type;
 
 export const Tags = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String)
+  Schema_Record(Schema_String, Schema_String)
     .annotate({ format: "password" })
     .check(
-      Schema.isPropertyNames(Schema.String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "Tags",
         expected: "an object with property names matching the schema",
       }),
@@ -1551,8 +1460,8 @@ export const Tags = /* @__PURE__ */ initializeSchema(() =>
 export type Tags = typeof Tags.Type;
 
 export const StringMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "stringMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1562,61 +1471,53 @@ export const StringMap = /* @__PURE__ */ initializeSchema(() =>
 export type StringMap = typeof StringMap.Type;
 
 export const LegalHoldStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "LegalHoldStatus" }),
+  Schema_String.annotate({ identifier: "LegalHoldStatus" }),
 );
 
 export type LegalHoldStatus = typeof LegalHoldStatus.Type;
 
 export const VaultState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "VaultState" }),
+  Schema_String.annotate({ identifier: "VaultState" }),
 );
 
 export type VaultState = typeof VaultState.Type;
 
 export const ReportDeliveryChannel = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    S3BucketName: Schema.String,
-    S3KeyPrefix: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Formats: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
+  Struct({
+    S3BucketName: Schema_String,
+    S3KeyPrefix: optionalKey(optionalRestJsonMember(Schema_String)),
+    Formats: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "ReportDeliveryChannel" }),
 );
 
 export type ReportDeliveryChannel = typeof ReportDeliveryChannel.Type;
 
 export const ReportSetting = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReportTemplate: Schema.String,
-    FrameworkArns: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    ReportTemplate: Schema_String,
+    FrameworkArns: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    NumberOfFrameworks: Schema.optionalKey(
+    NumberOfFrameworks: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    Accounts: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    Accounts: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    OrganizationUnits: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    OrganizationUnits: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    Regions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
+    Regions: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "ReportSetting" }),
 );
 
 export type ReportSetting = typeof ReportSetting.Type;
 
 export const SensitiveStringMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String)
+  Schema_Record(Schema_String, Schema_String)
     .annotate({ format: "password" })
     .check(
-      Schema.isPropertyNames(Schema.String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "SensitiveStringMap",
         expected: "an object with property names matching the schema",
       }),
@@ -1626,33 +1527,29 @@ export const SensitiveStringMap = /* @__PURE__ */ initializeSchema(() =>
 export type SensitiveStringMap = typeof SensitiveStringMap.Type;
 
 export const BackupJobState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "BackupJobState" }),
+  Schema_String.annotate({ identifier: "BackupJobState" }),
 );
 
 export type BackupJobState = typeof BackupJobState.Type;
 
 export const RecoveryPointCreator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupPlanArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupPlanName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupPlanVersion: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    BackupRuleId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupRuleName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupRuleCron: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupRuleTimezone: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
+  Struct({
+    BackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupPlanName: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupPlanVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupRuleId: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupRuleName: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupRuleCron: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupRuleTimezone: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "RecoveryPointCreator" }),
 );
 
 export type RecoveryPointCreator = typeof RecoveryPointCreator.Type;
 
 export const BackupOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String.check(schemaPattern_10)).check(
-    Schema.isPropertyNames(Schema.String.check(schemaPattern_10)).annotate({
+  Schema_Record(Schema_String, Schema_String.check(schemaPattern_10)).check(
+    isPropertyNames(Schema_String.check(schemaPattern_10)).annotate({
       identifier: "BackupOptions",
       expected: "an object with property names matching the schema",
     }),
@@ -1662,13 +1559,8 @@ export const BackupOptions = /* @__PURE__ */ initializeSchema(() =>
 export type BackupOptions = typeof BackupOptions.Type;
 
 export const BackupJobChildJobsInState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.Number.check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_Number.check(Schema_isFinite())).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "BackupJobChildJobsInState",
       expected: "an object with property names matching the schema",
     }),
@@ -1678,20 +1570,20 @@ export const BackupJobChildJobsInState = /* @__PURE__ */ initializeSchema(() =>
 export type BackupJobChildJobsInState = typeof BackupJobChildJobsInState.Type;
 
 export const VaultType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "VaultType" }),
+  Schema_String.annotate({ identifier: "VaultType" }),
 );
 
 export type VaultType = typeof VaultType.Type;
 
 export const EncryptionKeyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "EncryptionKeyType" }),
+  Schema_String.annotate({ identifier: "EncryptionKeyType" }),
 );
 
 export type EncryptionKeyType = typeof EncryptionKeyType.Type;
 
 export const GlobalSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "GlobalSettings",
       expected: "an object with property names matching the schema",
     }),
@@ -1701,25 +1593,21 @@ export const GlobalSettings = /* @__PURE__ */ initializeSchema(() =>
 export type GlobalSettings = typeof GlobalSettings.Type;
 
 export const RecoveryPointStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "RecoveryPointStatus" }),
+  Schema_String.annotate({ identifier: "RecoveryPointStatus" }),
 );
 
 export type RecoveryPointStatus = typeof RecoveryPointStatus.Type;
 
 export const CalculatedLifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MoveToColdStorageAt: Schema.optionalKey(
+  Struct({
+    MoveToColdStorageAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    DeleteAt: Schema.optionalKey(
+    DeleteAt: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "CalculatedLifecycle" }),
@@ -1728,24 +1616,24 @@ export const CalculatedLifecycle = /* @__PURE__ */ initializeSchema(() =>
 export type CalculatedLifecycle = typeof CalculatedLifecycle.Type;
 
 export const StorageClass = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "StorageClass" }),
+  Schema_String.annotate({ identifier: "StorageClass" }),
 );
 
 export type StorageClass = typeof StorageClass.Type;
 
 export const IndexStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "IndexStatus" }),
+  Schema_String.annotate({ identifier: "IndexStatus" }),
 );
 
 export type IndexStatus = typeof IndexStatus.Type;
 
 export const ResourceTypeOptInPreference = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Record(
-      Schema.String,
-      Schema.Boolean.annotate({ default: false }),
+    Schema_Record(
+      Schema_String,
+      Schema_Boolean.annotate({ default: false }),
     ).check(
-      Schema.isPropertyNames(Schema.String.check(schemaPattern_10)).annotate({
+      isPropertyNames(Schema_String.check(schemaPattern_10)).annotate({
         identifier: "ResourceTypeOptInPreference",
         expected: "an object with property names matching the schema",
       }),
@@ -1757,11 +1645,11 @@ export type ResourceTypeOptInPreference =
 
 export const ResourceTypeManagementPreference =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Record(
-      Schema.String,
-      Schema.Boolean.annotate({ default: false }),
+    Schema_Record(
+      Schema_String,
+      Schema_Boolean.annotate({ default: false }),
     ).check(
-      Schema.isPropertyNames(Schema.String.check(schemaPattern_10)).annotate({
+      isPropertyNames(Schema_String.check(schemaPattern_10)).annotate({
         identifier: "ResourceTypeManagementPreference",
         expected: "an object with property names matching the schema",
       }),
@@ -1771,80 +1659,113 @@ export const ResourceTypeManagementPreference =
 export type ResourceTypeManagementPreference =
   typeof ResourceTypeManagementPreference.Type;
 
+export const ResourceTypeOptInIncremental = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_Record(
+      Schema_String,
+      Schema_Boolean.annotate({ default: false }),
+    ).check(
+      isPropertyNames(Schema_String.check(schemaPattern_10)).annotate({
+        identifier: "ResourceTypeOptInIncremental",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+);
+
+export type ResourceTypeOptInIncremental =
+  typeof ResourceTypeOptInIncremental.Type;
+
 export const RestoreJobStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "RestoreJobStatus" }),
+  Schema_String.annotate({ identifier: "RestoreJobStatus" }),
 );
 
 export type RestoreJobStatus = typeof RestoreJobStatus.Type;
 
 export const RestoreJobCreator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RestoreTestingPlanArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
+  Struct({
+    RestoreTestingPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "RestoreJobCreator" }),
 );
 
 export type RestoreJobCreator = typeof RestoreJobCreator.Type;
 
 export const RestoreValidationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "RestoreValidationStatus" }),
+  Schema_String.annotate({ identifier: "RestoreValidationStatus" }),
 );
 
 export type RestoreValidationStatus = typeof RestoreValidationStatus.Type;
 
 export const RestoreDeletionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "RestoreDeletionStatus" }),
+  Schema_String.annotate({ identifier: "RestoreDeletionStatus" }),
 );
 
 export type RestoreDeletionStatus = typeof RestoreDeletionStatus.Type;
 
 export const ScanJobCreator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanArn: Schema.String,
-    BackupPlanId: Schema.String,
-    BackupPlanVersion: Schema.String,
-    BackupRuleId: Schema.String,
+  Struct({
+    BackupPlanArn: Schema_String,
+    BackupPlanId: Schema_String,
+    BackupPlanVersion: Schema_String,
+    BackupRuleId: Schema_String,
   }).annotate({ identifier: "ScanJobCreator" }),
 );
 
 export type ScanJobCreator = typeof ScanJobCreator.Type;
 
 export const MalwareScanner = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "MalwareScanner" }),
+  Schema_String.annotate({ identifier: "MalwareScanner" }),
 );
 
 export type MalwareScanner = typeof MalwareScanner.Type;
 
 export const ScanResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ScanResourceType" }),
+  Schema_String.annotate({ identifier: "ScanResourceType" }),
 );
 
 export type ScanResourceType = typeof ScanResourceType.Type;
 
 export const ScanMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ScanMode" }),
+  Schema_String.annotate({ identifier: "ScanMode" }),
 );
 
 export type ScanMode = typeof ScanMode.Type;
 
 export const ScanState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ScanState" }),
+  Schema_String.annotate({ identifier: "ScanState" }),
 );
 
 export type ScanState = typeof ScanState.Type;
 
 export const BackupVaultEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "BackupVaultEvent" }),
+  Schema_String.annotate({ identifier: "BackupVaultEvent" }),
 );
 
 export type BackupVaultEvent = typeof BackupVaultEvent.Type;
 
+export const ReportsInS3Configuration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BucketName: Schema_String.check(
+      isMinCodePoints(3),
+      isMaxCodePoints(63),
+      schemaPattern_12,
+    ),
+    KeyPrefix: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(200)),
+      ),
+    ),
+    ExpectedBucketOwner: Schema_String.check(schemaPattern_9),
+    ResourceTypes: Schema_Array(Schema_String.check(schemaPattern_10)),
+  }).annotate({ identifier: "ReportsInS3Configuration" }),
+);
+
+export type ReportsInS3Configuration = typeof ReportsInS3Configuration.Type;
+
 export const Metadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String)
+  Schema_Record(Schema_String, Schema_String)
     .annotate({ format: "password" })
     .check(
-      Schema.isPropertyNames(Schema.String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "Metadata",
         expected: "an object with property names matching the schema",
       }),
@@ -1854,25 +1775,23 @@ export const Metadata = /* @__PURE__ */ initializeSchema(() =>
 export type Metadata = typeof Metadata.Type;
 
 export const BackupJobStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "BackupJobStatus" }),
+  Schema_String.annotate({ identifier: "BackupJobStatus" }),
 );
 
 export type BackupJobStatus = typeof BackupJobStatus.Type;
 
 export const AggregationPeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AggregationPeriod" }),
+  Schema_String.annotate({ identifier: "AggregationPeriod" }),
 );
 
 export type AggregationPeriod = typeof AggregationPeriod.Type;
 
 export const BackupPlanTemplatesListMember = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupPlanTemplateId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      BackupPlanTemplateName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      BackupPlanTemplateId: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlanTemplateName: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
     }).annotate({ identifier: "BackupPlanTemplatesListMember" }),
 );
@@ -1881,121 +1800,101 @@ export type BackupPlanTemplatesListMember =
   typeof BackupPlanTemplatesListMember.Type;
 
 export const BackupSelectionsListMember = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SelectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    SelectionName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+  Struct({
+    SelectionId: optionalKey(optionalRestJsonMember(Schema_String)),
+    SelectionName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    BackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationDate: Schema.optionalKey(
+    BackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    CreatorRequestId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "BackupSelectionsListMember" }),
 );
 
 export type BackupSelectionsListMember = typeof BackupSelectionsListMember.Type;
 
 export const CopyJobStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "CopyJobStatus" }),
+  Schema_String.annotate({ identifier: "CopyJobStatus" }),
 );
 
 export type CopyJobStatus = typeof CopyJobStatus.Type;
 
 export const CopyJobState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "CopyJobState" }),
+  Schema_String.annotate({ identifier: "CopyJobState" }),
 );
 
 export type CopyJobState = typeof CopyJobState.Type;
 
 export const Framework = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FrameworkName: Schema.optionalKey(
+  Struct({
+    FrameworkName: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_5,
         ),
       ),
     ),
-    FrameworkArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    FrameworkDescription: Schema.optionalKey(
+    FrameworkArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    FrameworkDescription: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
           schemaPattern_6,
         ),
       ),
     ),
-    NumberOfControls: Schema.optionalKey(
+    NumberOfControls: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    CreationTime: Schema.optionalKey(
+    CreationTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    DeploymentStatus: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    DeploymentStatus: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Framework" }),
 );
 
 export type Framework = typeof Framework.Type;
 
 export const ProtectedResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+  Struct({
+    ResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    LastBackupTime: Schema.optionalKey(
+    LastBackupTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ResourceName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    LastBackupVaultArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    LastRecoveryPointArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
+    ResourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    LastBackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    LastRecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ProtectedResource" }),
 );
 
 export type ProtectedResource = typeof ProtectedResource.Type;
 
 export const RecoveryPointMember = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RecoveryPointArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+  Struct({
+    RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    BackupVaultName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    BackupVaultName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }).annotate({ identifier: "RecoveryPointMember" }),
 );
@@ -2003,41 +1902,35 @@ export const RecoveryPointMember = /* @__PURE__ */ initializeSchema(() =>
 export type RecoveryPointMember = typeof RecoveryPointMember.Type;
 
 export const RestoreJobState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "RestoreJobState" }),
+  Schema_String.annotate({ identifier: "RestoreJobState" }),
 );
 
 export type RestoreJobState = typeof RestoreJobState.Type;
 
 export const RestoreTestingPlanForList = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CreationTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    CreationTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    LastExecutionTime: Schema.optionalKey(
+    LastExecutionTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    LastUpdateTime: Schema.optionalKey(
+    LastUpdateTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    RestoreTestingPlanArn: Schema.String,
-    RestoreTestingPlanName: Schema.String,
-    ScheduleExpression: Schema.String,
-    ScheduleExpressionTimezone: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    RestoreTestingPlanArn: Schema_String,
+    RestoreTestingPlanName: Schema_String,
+    ScheduleExpression: Schema_String,
+    ScheduleExpressionTimezone: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    StartWindowHours: Schema.optionalKey(
+    StartWindowHours: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "RestoreTestingPlanForList" }),
@@ -2047,19 +1940,17 @@ export type RestoreTestingPlanForList = typeof RestoreTestingPlanForList.Type;
 
 export const RestoreTestingSelectionForList = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CreationTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      CreationTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      IamRoleArn: Schema.String,
-      ProtectedResourceType: Schema.String,
-      RestoreTestingPlanName: Schema.String,
-      RestoreTestingSelectionName: Schema.String,
-      ValidationWindowHours: Schema.optionalKey(
+      IamRoleArn: Schema_String,
+      ProtectedResourceType: Schema_String,
+      RestoreTestingPlanName: Schema_String,
+      RestoreTestingSelectionName: Schema_String,
+      ValidationWindowHours: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "RestoreTestingSelectionForList" }),
@@ -2069,41 +1960,37 @@ export type RestoreTestingSelectionForList =
   typeof RestoreTestingSelectionForList.Type;
 
 export const ScanResultStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ScanResultStatus" }),
+  Schema_String.annotate({ identifier: "ScanResultStatus" }),
 );
 
 export type ScanResultStatus = typeof ScanResultStatus.Type;
 
 export const ScanJobStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ScanJobStatus" }),
+  Schema_String.annotate({ identifier: "ScanJobStatus" }),
 );
 
 export type ScanJobStatus = typeof ScanJobStatus.Type;
 
 export const TieringConfigurationsListMember = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TieringConfigurationArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      TieringConfigurationArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      TieringConfigurationName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_7)),
+      TieringConfigurationName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
       ),
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_11)),
+      BackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
       ),
-      CreationTime: Schema.optionalKey(
+      CreationTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      LastUpdatedTime: Schema.optionalKey(
+      LastUpdatedTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "TieringConfigurationsListMember" }),
@@ -2113,27 +2000,27 @@ export type TieringConfigurationsListMember =
   typeof TieringConfigurationsListMember.Type;
 
 export const Index = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "Index" }),
+  Schema_String.annotate({ identifier: "Index" }),
 );
 
 export type Index = typeof Index.Type;
 
 export const ControlInputParameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ParameterName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ParameterValue: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    ParameterName: optionalKey(optionalRestJsonMember(Schema_String)),
+    ParameterValue: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ControlInputParameter" }),
 );
 
 export type ControlInputParameter = typeof ControlInputParameter.Type;
 
 export const DateRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FromDate: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    FromDate: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    ToDate: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    ToDate: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "DateRange" }),
 );
@@ -2141,43 +2028,38 @@ export const DateRange = /* @__PURE__ */ initializeSchema(() =>
 export type DateRange = typeof DateRange.Type;
 
 export const ResourceSelection = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Resources: Schema.Array(Schema.String),
-    TieringDownSettingsInDays: Schema.Number.check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-      Schema.isGreaterThanOrEqualTo(60).annotate({
+  Struct({
+    Resources: Schema_Array(Schema_String),
+    TieringDownSettingsInDays: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(60).annotate({
         expected: "a value greater than or equal to 60",
       }),
-      Schema.isLessThanOrEqualTo(36500).annotate({
+      isLessThanOrEqualTo(36500).annotate({
         expected: "a value less than or equal to 36500",
       }),
     ),
-    ResourceType: Schema.String.check(schemaPattern_10),
+    ResourceType: Schema_String.check(schemaPattern_10),
   }).annotate({ identifier: "ResourceSelection" }),
 );
 
 export type ResourceSelection = typeof ResourceSelection.Type;
 
 export const LifecycleDeleteAfterEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "LifecycleDeleteAfterEvent" }),
+  Schema_String.annotate({ identifier: "LifecycleDeleteAfterEvent" }),
 );
 
 export type LifecycleDeleteAfterEvent = typeof LifecycleDeleteAfterEvent.Type;
 
 export const MpaSessionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "MpaSessionStatus" }),
+  Schema_String.annotate({ identifier: "MpaSessionStatus" }),
 );
 
 export type MpaSessionStatus = typeof MpaSessionStatus.Type;
 
 export const CopyJobChildJobsInState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.Number.check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
-    ),
-  ).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_Number.check(Schema_isFinite())).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "CopyJobChildJobsInState",
       expected: "an object with property names matching the schema",
     }),
@@ -2187,39 +2069,37 @@ export const CopyJobChildJobsInState = /* @__PURE__ */ initializeSchema(() =>
 export type CopyJobChildJobsInState = typeof CopyJobChildJobsInState.Type;
 
 export const ScanJobState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ScanJobState" }),
+  Schema_String.annotate({ identifier: "ScanJobState" }),
 );
 
 export type ScanJobState = typeof ScanJobState.Type;
 
 export const ScanFinding = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ScanFinding" }),
+  Schema_String.annotate({ identifier: "ScanFinding" }),
 );
 
 export type ScanFinding = typeof ScanFinding.Type;
 
 export const ReportDestination = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    S3BucketName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    S3Keys: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
+  Struct({
+    S3BucketName: optionalKey(optionalRestJsonMember(Schema_String)),
+    S3Keys: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "ReportDestination" }),
 );
 
 export type ReportDestination = typeof ReportDestination.Type;
 
 export const RuleExecutionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "RuleExecutionType" }),
+  Schema_String.annotate({ identifier: "RuleExecutionType" }),
 );
 
 export type RuleExecutionType = typeof RuleExecutionType.Type;
 
 export const IndexAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceTypes: Schema.optionalKey(
+  Struct({
+    ResourceTypes: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(Schema.String.check(schemaPattern_10)),
+        Schema_Array(Schema_String.check(schemaPattern_10)),
       ),
     ),
   }).annotate({ identifier: "IndexAction" }),
@@ -2227,16 +2107,26 @@ export const IndexAction = /* @__PURE__ */ initializeSchema(() =>
 
 export type IndexAction = typeof IndexAction.Type;
 
+export const LocalBackupConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BackupToLocalVaultOnly: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    DeleteAfterDays: Schema_Number.check(Schema_isFinite()),
+    DeleteAfterNextBackup: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  }).annotate({ identifier: "LocalBackupConfiguration" }),
+);
+
+export type LocalBackupConfiguration = typeof LocalBackupConfiguration.Type;
+
 export const ConditionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ConditionType" }),
+  Schema_String.annotate({ identifier: "ConditionType" }),
 );
 
 export type ConditionType = typeof ConditionType.Type;
 
 export const ConditionParameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConditionKey: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ConditionValue: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    ConditionKey: optionalKey(optionalRestJsonMember(Schema_String)),
+    ConditionValue: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ConditionParameter" }),
 );
 
@@ -2244,7 +2134,7 @@ export type ConditionParameter = typeof ConditionParameter.Type;
 
 export const RestoreTestingRecoveryPointSelectionAlgorithm =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.annotate({
+    Schema_String.annotate({
       identifier: "RestoreTestingRecoveryPointSelectionAlgorithm",
     }),
   );
@@ -2254,56 +2144,45 @@ export type RestoreTestingRecoveryPointSelectionAlgorithm =
 
 export const RestoreTestingRecoveryPointType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.annotate({ identifier: "RestoreTestingRecoveryPointType" }),
+    Schema_String.annotate({ identifier: "RestoreTestingRecoveryPointType" }),
 );
 
 export type RestoreTestingRecoveryPointType =
   typeof RestoreTestingRecoveryPointType.Type;
 
 export const KeyValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Key: Schema.String,
-    Value: Schema.String,
+  Struct({
+    Key: Schema_String,
+    Value: Schema_String,
   }).annotate({ identifier: "KeyValue" }),
 );
 
 export type KeyValue = typeof KeyValue.Type;
 
 export const MpaRevokeSessionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "MpaRevokeSessionStatus" }),
+  Schema_String.annotate({ identifier: "MpaRevokeSessionStatus" }),
 );
 
 export type MpaRevokeSessionStatus = typeof MpaRevokeSessionStatus.Type;
 
 export const CreateBackupAccessPointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AccessPointMetadata: Schema.optionalKey(
+    Struct({
+      AccessPointMetadata: optionalKey(
         optionalRestJsonMember(AccessPointMetadataMap),
       ),
-      AccessPointPolicy: Schema.optionalKey(
+      AccessPointPolicy: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(200000).annotate({
-              expected: "a string with at most 200000 code points",
-            }),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(200000)),
         ),
       ),
-      Name: Schema.String.check(
-        Schema.isMinCodePoints(3).annotate({
-          expected: "a string with at least 3 code points",
-        }),
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
+      Name: Schema_String.check(
+        isMinCodePoints(3),
+        isMaxCodePoints(50),
         schemaPattern_2,
       ),
-      RecoveryPointArn: Schema.String.check(schemaPattern_3),
-      Tags: Schema.optionalKey(optionalRestJsonMember(TagMap)),
+      RecoveryPointArn: Schema_String.check(schemaPattern_3),
+      Tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
 );
 
@@ -2312,8 +2191,8 @@ export type CreateBackupAccessPointRequest =
 
 export const CreateBackupAccessPointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccessPointArn: Schema.String.check(schemaPattern_4),
+    Struct({
+      AccessPointArn: Schema_String.check(schemaPattern_4),
       Status: AccessPointStatus,
     }),
   );
@@ -2323,30 +2202,26 @@ export type CreateBackupAccessPointResponseContent =
 
 export const DescribeBackupAccessPointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccessPointArn: Schema.String.check(schemaPattern_4),
-      AccessPointMetadata: Schema.optionalKey(
+    Struct({
+      AccessPointArn: Schema_String.check(schemaPattern_4),
+      AccessPointMetadata: optionalKey(
         optionalRestJsonMember(AccessPointMetadataMap),
       ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupVaultName: Schema.String.check(schemaPattern),
-      CreationTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupVaultName: Schema_String.check(schemaPattern),
+      CreationTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      Name: Schema.String.check(
-        Schema.isMinCodePoints(3).annotate({
-          expected: "a string with at least 3 code points",
-        }),
-        Schema.isMaxCodePoints(50).annotate({
-          expected: "a string with at most 50 code points",
-        }),
+      Name: Schema_String.check(
+        isMinCodePoints(3),
+        isMaxCodePoints(50),
         schemaPattern_2,
       ),
-      RecoveryPointArn: Schema.String.check(schemaPattern_3),
-      ResourceArn: Schema.String.check(schemaPattern_8),
-      ResourceType: Schema.String,
+      RecoveryPointArn: Schema_String.check(schemaPattern_3),
+      ResourceArn: Schema_String.check(schemaPattern_8),
+      ResourceType: Schema_String,
       Status: AccessPointStatus,
-      StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2354,61 +2229,63 @@ export type DescribeBackupAccessPointResponseContent =
   typeof DescribeBackupAccessPointResponseContent.Type;
 
 export const ListAccessPointsMember = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccessPointArn: Schema.String.check(schemaPattern_4),
+  Struct({
+    AccessPointArn: Schema_String.check(schemaPattern_4),
     AccessPointMetadata: AccessPointMetadataMap,
-    BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupVaultName: Schema.String.check(schemaPattern),
-    CreationTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupVaultName: Schema_String.check(schemaPattern),
+    CreationTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    Name: Schema.String.check(
-      Schema.isMinCodePoints(3).annotate({
-        expected: "a string with at least 3 code points",
-      }),
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
+    Name: Schema_String.check(
+      isMinCodePoints(3),
+      isMaxCodePoints(50),
       schemaPattern_2,
     ),
-    RecoveryPointArn: Schema.String.check(schemaPattern_3),
-    ResourceArn: Schema.String.check(schemaPattern_8),
-    ResourceType: Schema.String,
+    RecoveryPointArn: Schema_String.check(schemaPattern_3),
+    ResourceArn: Schema_String.check(schemaPattern_8),
+    ResourceType: Schema_String,
     Status: AccessPointStatus,
-    StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ListAccessPointsMember" }),
 );
 
 export type ListAccessPointsMember = typeof ListAccessPointsMember.Type;
 
 export const CreateBackupVaultInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupVaultName: Schema.String.check(schemaPattern),
-    BackupVaultTags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-    EncryptionKeyArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreatorRequestId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    BackupVaultName: Schema_String.check(schemaPattern),
+    BackupVaultTags: optionalKey(optionalRestJsonMember(Tags)),
+    EncryptionKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type CreateBackupVaultInput = typeof CreateBackupVaultInput.Type;
 
+export const CreateLocalBackupVaultInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ApplianceArn: Schema_String,
+      BackupVaultName: Schema_String.check(schemaPattern),
+      BackupVaultTags: optionalKey(optionalRestJsonMember(Tags)),
+      EncryptionKeyArn: Schema_String,
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+);
+
+export type CreateLocalBackupVaultInput =
+  typeof CreateLocalBackupVaultInput.Type;
+
 export const CreateLogicallyAirGappedBackupVaultInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      BackupVaultTags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-      CreatorRequestId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      MinRetentionDays: Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-      MaxRetentionDays: Schema.Number.check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-      EncryptionKeyArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      BackupVaultTags: optionalKey(optionalRestJsonMember(Tags)),
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+      MinRetentionDays: Schema_Number.check(Schema_isFinite()),
+      MaxRetentionDays: Schema_Number.check(Schema_isFinite()),
+      EncryptionKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2417,17 +2294,15 @@ export type CreateLogicallyAirGappedBackupVaultInput =
 
 export const CreateRestoreAccessBackupVaultInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SourceBackupVaultArn: Schema.String,
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    Struct({
+      SourceBackupVaultArn: Schema_String,
+      BackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BackupVaultTags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-      CreatorRequestId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      RequesterComment: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.annotate({ format: "password" })),
+      BackupVaultTags: optionalKey(optionalRestJsonMember(Tags)),
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+      RequesterComment: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
       ),
     }),
   );
@@ -2436,17 +2311,17 @@ export type CreateRestoreAccessBackupVaultInput =
   typeof CreateRestoreAccessBackupVaultInput.Type;
 
 export const ListTagsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+  Struct({
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
 export type ListTagsResponseContent = typeof ListTagsResponseContent.Type;
 
 export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceArn: Schema.String,
+  Struct({
+    ResourceArn: Schema_String,
     Tags: Tags,
   }),
 );
@@ -2455,7 +2330,7 @@ export type TagResourceInput = typeof TagResourceInput.Type;
 
 export const GetRestoreTestingInferredMetadataResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       InferredMetadata: StringMap,
     }),
   );
@@ -2464,47 +2339,36 @@ export type GetRestoreTestingInferredMetadataResponseContent =
   typeof GetRestoreTestingInferredMetadataResponseContent.Type;
 
 export const ControlScope = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ComplianceResourceIds: Schema.optionalKey(
+  Struct({
+    ComplianceResourceIds: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(Schema.String).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
-        ),
+        Schema_Array(Schema_String).check(isMinLength(1), isMaxLength(100)),
       ),
     ),
-    ComplianceResourceTypes: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ComplianceResourceTypes: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    Tags: Schema.optionalKey(optionalRestJsonMember(StringMap)),
+    Tags: optionalKey(optionalRestJsonMember(StringMap)),
   }).annotate({ identifier: "ControlScope" }),
 );
 
 export type ControlScope = typeof ControlScope.Type;
 
 export const LegalHold = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Title: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Status: Schema.optionalKey(optionalRestJsonMember(LegalHoldStatus)),
-    Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    LegalHoldId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    LegalHoldArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationDate: Schema.optionalKey(
+  Struct({
+    Title: optionalKey(optionalRestJsonMember(Schema_String)),
+    Status: optionalKey(optionalRestJsonMember(LegalHoldStatus)),
+    Description: optionalKey(optionalRestJsonMember(Schema_String)),
+    LegalHoldId: optionalKey(optionalRestJsonMember(Schema_String)),
+    LegalHoldArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    CancellationDate: Schema.optionalKey(
+    CancellationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "LegalHold" }),
@@ -2514,19 +2378,17 @@ export type LegalHold = typeof LegalHold.Type;
 
 export const CreateLogicallyAirGappedBackupVaultResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    Struct({
+      BackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      VaultState: Schema.optionalKey(optionalRestJsonMember(VaultState)),
+      VaultState: optionalKey(optionalRestJsonMember(VaultState)),
     }),
   );
 
@@ -2535,19 +2397,17 @@ export type CreateLogicallyAirGappedBackupVaultResponseContent =
 
 export const CreateRestoreAccessBackupVaultResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RestoreAccessBackupVaultArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      RestoreAccessBackupVaultArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      VaultState: Schema.optionalKey(optionalRestJsonMember(VaultState)),
-      RestoreAccessBackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+      VaultState: optionalKey(optionalRestJsonMember(VaultState)),
+      RestoreAccessBackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      CreationDate: Schema.optionalKey(
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -2557,125 +2417,95 @@ export type CreateRestoreAccessBackupVaultResponseContent =
   typeof CreateRestoreAccessBackupVaultResponseContent.Type;
 
 export const CreateReportPlanInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReportPlanName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+  Struct({
+    ReportPlanName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_5,
     ),
-    ReportPlanDescription: Schema.optionalKey(
+    ReportPlanDescription: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
           schemaPattern_6,
         ),
       ),
     ),
     ReportDeliveryChannel: ReportDeliveryChannel,
     ReportSetting: ReportSetting,
-    ReportPlanTags: Schema.optionalKey(optionalRestJsonMember(StringMap)),
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    ReportPlanTags: optionalKey(optionalRestJsonMember(StringMap)),
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type CreateReportPlanInput = typeof CreateReportPlanInput.Type;
 
 export const UpdateReportPlanInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReportPlanName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+  Struct({
+    ReportPlanName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_5,
     ),
-    ReportPlanDescription: Schema.optionalKey(
+    ReportPlanDescription: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
           schemaPattern_6,
         ),
       ),
     ),
-    ReportDeliveryChannel: Schema.optionalKey(
+    ReportDeliveryChannel: optionalKey(
       optionalRestJsonMember(ReportDeliveryChannel),
     ),
-    ReportSetting: Schema.optionalKey(optionalRestJsonMember(ReportSetting)),
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    ReportSetting: optionalKey(optionalRestJsonMember(ReportSetting)),
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type UpdateReportPlanInput = typeof UpdateReportPlanInput.Type;
 
 export const ReportPlan = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReportPlanArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ReportPlanName: Schema.optionalKey(
+  Struct({
+    ReportPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ReportPlanName: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_5,
         ),
       ),
     ),
-    ReportPlanDescription: Schema.optionalKey(
+    ReportPlanDescription: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
           schemaPattern_6,
         ),
       ),
     ),
-    ReportSetting: Schema.optionalKey(optionalRestJsonMember(ReportSetting)),
-    ReportDeliveryChannel: Schema.optionalKey(
+    ReportSetting: optionalKey(optionalRestJsonMember(ReportSetting)),
+    ReportDeliveryChannel: optionalKey(
       optionalRestJsonMember(ReportDeliveryChannel),
     ),
-    DeploymentStatus: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationTime: Schema.optionalKey(
+    DeploymentStatus: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    LastAttemptedExecutionTime: Schema.optionalKey(
+    LastAttemptedExecutionTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    LastSuccessfulExecutionTime: Schema.optionalKey(
+    LastSuccessfulExecutionTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "ReportPlan" }),
@@ -2684,95 +2514,85 @@ export const ReportPlan = /* @__PURE__ */ initializeSchema(() =>
 export type ReportPlan = typeof ReportPlan.Type;
 
 export const ListBackupJobsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    MaxResults: Schema.optionalKey(
+  Struct({
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    ByResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ByState: Schema.optionalKey(optionalRestJsonMember(BackupJobState)),
-    ByBackupVaultName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    ByResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByState: optionalKey(optionalRestJsonMember(BackupJobState)),
+    ByBackupVaultName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    ByCreatedBefore: Schema.optionalKey(
+    ByCreatedBefore: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByCreatedAfter: Schema.optionalKey(
+    ByCreatedAfter: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    ByResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    ByAccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+    ByAccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    ByCompleteAfter: Schema.optionalKey(
+    ByCompleteAfter: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByCompleteBefore: Schema.optionalKey(
+    ByCompleteBefore: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByParentJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ByMessageCategory: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
+    ByParentJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByMessageCategory: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListBackupJobsInput = typeof ListBackupJobsInput.Type;
 
 export const AdvancedBackupSetting = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+  Struct({
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    BackupOptions: Schema.optionalKey(optionalRestJsonMember(BackupOptions)),
+    BackupOptions: optionalKey(optionalRestJsonMember(BackupOptions)),
   }).annotate({ identifier: "AdvancedBackupSetting" }),
 );
 
 export type AdvancedBackupSetting = typeof AdvancedBackupSetting.Type;
 
 export const ListBackupVaultsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ByVaultType: Schema.optionalKey(optionalRestJsonMember(VaultType)),
-    ByShared: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    ByVaultType: optionalKey(optionalRestJsonMember(VaultType)),
+    ByShared: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    MaxResults: Schema.optionalKey(
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -2784,54 +2604,39 @@ export const ListBackupVaultsInput = /* @__PURE__ */ initializeSchema(() =>
 export type ListBackupVaultsInput = typeof ListBackupVaultsInput.Type;
 
 export const BackupVaultListMember = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupVaultName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+  Struct({
+    BackupVaultName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    VaultType: Schema.optionalKey(optionalRestJsonMember(VaultType)),
-    VaultState: Schema.optionalKey(optionalRestJsonMember(VaultState)),
-    CreationDate: Schema.optionalKey(
+    BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    VaultType: optionalKey(optionalRestJsonMember(VaultType)),
+    VaultState: optionalKey(optionalRestJsonMember(VaultState)),
+    CreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    EncryptionKeyArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreatorRequestId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    NumberOfRecoveryPoints: Schema.optionalKey(
+    EncryptionKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    NumberOfRecoveryPoints: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    Locked: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-    MinRetentionDays: Schema.optionalKey(
+    Locked: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    MinRetentionDays: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    MaxRetentionDays: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    LockDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    MaxRetentionDays: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    LockDate: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    EncryptionKeyType: Schema.optionalKey(
-      optionalRestJsonMember(EncryptionKeyType),
-    ),
+    EncryptionKeyType: optionalKey(optionalRestJsonMember(EncryptionKeyType)),
+    ApplianceArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "BackupVaultListMember" }),
 );
 
@@ -2839,15 +2644,11 @@ export type BackupVaultListMember = typeof BackupVaultListMember.Type;
 
 export const DescribeGlobalSettingsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      GlobalSettings: Schema.optionalKey(
-        optionalRestJsonMember(GlobalSettings),
-      ),
-      LastUpdateTime: Schema.optionalKey(
+    Struct({
+      GlobalSettings: optionalKey(optionalRestJsonMember(GlobalSettings)),
+      LastUpdateTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }),
@@ -2857,8 +2658,8 @@ export type DescribeGlobalSettingsResponseContent =
   typeof DescribeGlobalSettingsResponseContent.Type;
 
 export const UpdateGlobalSettingsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GlobalSettings: Schema.optionalKey(optionalRestJsonMember(GlobalSettings)),
+  Struct({
+    GlobalSettings: optionalKey(optionalRestJsonMember(GlobalSettings)),
   }),
 );
 
@@ -2866,45 +2667,29 @@ export type UpdateGlobalSettingsInput = typeof UpdateGlobalSettingsInput.Type;
 
 export const GetRecoveryPointIndexDetailsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      SourceResourceArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      IndexCreationDate: Schema.optionalKey(
+    Struct({
+      RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      SourceResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      IndexCreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      IndexDeletionDate: Schema.optionalKey(
+      IndexDeletionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      IndexCompletionDate: Schema.optionalKey(
+      IndexCompletionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      IndexStatus: Schema.optionalKey(optionalRestJsonMember(IndexStatus)),
-      IndexStatusMessage: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      TotalItemsIndexed: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+      IndexStatus: optionalKey(optionalRestJsonMember(IndexStatus)),
+      IndexStatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      TotalItemsIndexed: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }),
   );
@@ -2914,42 +2699,36 @@ export type GetRecoveryPointIndexDetailsResponseContent =
 
 export const ListIndexedRecoveryPointsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      MaxResults: Schema.optionalKey(
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
       ),
-      SourceResourceArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      CreatedBefore: Schema.optionalKey(
+      SourceResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreatedBefore: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      CreatedAfter: Schema.optionalKey(
+      CreatedAfter: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ResourceType: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+      ResourceType: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
       ),
-      IndexStatus: Schema.optionalKey(optionalRestJsonMember(IndexStatus)),
+      IndexStatus: optionalKey(optionalRestJsonMember(IndexStatus)),
     }),
 );
 
@@ -2957,34 +2736,26 @@ export type ListIndexedRecoveryPointsInput =
   typeof ListIndexedRecoveryPointsInput.Type;
 
 export const IndexedRecoveryPoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RecoveryPointArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    SourceResourceArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupCreationDate: Schema.optionalKey(
+  Struct({
+    RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    SourceResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupCreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    IndexCreationDate: Schema.optionalKey(
+    IndexCreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    IndexStatus: Schema.optionalKey(optionalRestJsonMember(IndexStatus)),
-    IndexStatusMessage: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    IndexStatus: optionalKey(optionalRestJsonMember(IndexStatus)),
+    IndexStatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "IndexedRecoveryPoint" }),
 );
 
@@ -2992,12 +2763,15 @@ export type IndexedRecoveryPoint = typeof IndexedRecoveryPoint.Type;
 
 export const DescribeRegionSettingsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceTypeOptInPreference: Schema.optionalKey(
+    Struct({
+      ResourceTypeOptInPreference: optionalKey(
         optionalRestJsonMember(ResourceTypeOptInPreference),
       ),
-      ResourceTypeManagementPreference: Schema.optionalKey(
+      ResourceTypeManagementPreference: optionalKey(
         optionalRestJsonMember(ResourceTypeManagementPreference),
+      ),
+      ResourceTypeOptInIncremental: optionalKey(
+        optionalRestJsonMember(ResourceTypeOptInIncremental),
       ),
     }),
   );
@@ -3010,60 +2784,50 @@ export const UpdateRegionSettingsInput = DescribeRegionSettingsResponseContent;
 export type UpdateRegionSettingsInput = typeof UpdateRegionSettingsInput.Type;
 
 export const ListRestoreJobsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    MaxResults: Schema.optionalKey(
+  Struct({
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    ByAccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+    ByAccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    ByResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    ByResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    ByCreatedBefore: Schema.optionalKey(
+    ByCreatedBefore: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByCreatedAfter: Schema.optionalKey(
+    ByCreatedAfter: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByStatus: Schema.optionalKey(optionalRestJsonMember(RestoreJobStatus)),
-    ByCompleteBefore: Schema.optionalKey(
+    ByStatus: optionalKey(optionalRestJsonMember(RestoreJobStatus)),
+    ByCompleteBefore: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByCompleteAfter: Schema.optionalKey(
+    ByCompleteAfter: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByRestoreTestingPlanArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    ByParentJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    ByRestoreTestingPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByParentJobId: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -3071,32 +2835,28 @@ export type ListRestoreJobsInput = typeof ListRestoreJobsInput.Type;
 
 export const ListRestoreJobsByProtectedResourceInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceArn: Schema.String,
-      ByStatus: Schema.optionalKey(optionalRestJsonMember(RestoreJobStatus)),
-      ByRecoveryPointCreationDateAfter: Schema.optionalKey(
+    Struct({
+      ResourceArn: Schema_String,
+      ByStatus: optionalKey(optionalRestJsonMember(RestoreJobStatus)),
+      ByRecoveryPointCreationDateAfter: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ByRecoveryPointCreationDateBefore: Schema.optionalKey(
+      ByRecoveryPointCreationDateBefore: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      MaxResults: Schema.optionalKey(
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
@@ -3110,11 +2870,11 @@ export type ListRestoreJobsByProtectedResourceInput =
 
 export const PutRestoreValidationResultInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RestoreJobId: Schema.String,
+    Struct({
+      RestoreJobId: Schema_String,
       ValidationStatus: RestoreValidationStatus,
-      ValidationStatusMessage: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      ValidationStatusMessage: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
     }),
 );
@@ -3124,80 +2884,58 @@ export type PutRestoreValidationResultInput =
 
 export const DescribeRestoreJobResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+    Struct({
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
       ),
-      RestoreJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      SourceResourceArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+      RestoreJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+      RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      SourceResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      CompletionDate: Schema.optionalKey(
+      CompletionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      Status: Schema.optionalKey(optionalRestJsonMember(RestoreJobStatus)),
-      StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      PercentDone: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupSizeInBytes: Schema.optionalKey(
+      Status: optionalKey(optionalRestJsonMember(RestoreJobStatus)),
+      StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      PercentDone: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupSizeInBytes: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ExpectedCompletionTimeMinutes: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      CreatedResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ResourceType: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+      ),
+      RecoveryPointCreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ExpectedCompletionTimeMinutes: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      CreatedResourceArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      ResourceType: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
-      ),
-      RecoveryPointCreationDate: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      CreatedBy: Schema.optionalKey(optionalRestJsonMember(RestoreJobCreator)),
-      ValidationStatus: Schema.optionalKey(
+      CreatedBy: optionalKey(optionalRestJsonMember(RestoreJobCreator)),
+      ValidationStatus: optionalKey(
         optionalRestJsonMember(RestoreValidationStatus),
       ),
-      ValidationStatusMessage: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      ValidationStatusMessage: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      DeletionStatus: Schema.optionalKey(
+      DeletionStatus: optionalKey(
         optionalRestJsonMember(RestoreDeletionStatus),
       ),
-      DeletionStatusMessage: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      DeletionStatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      IsParent: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      IsParent: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-      ),
-      ParentJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      ParentJobId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3205,78 +2943,54 @@ export type DescribeRestoreJobResponseContent =
   typeof DescribeRestoreJobResponseContent.Type;
 
 export const RestoreJobsListMember = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    RestoreJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    RecoveryPointArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    SourceResourceArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationDate: Schema.optionalKey(
+    RestoreJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    SourceResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    CompletionDate: Schema.optionalKey(
+    CompletionDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Status: Schema.optionalKey(optionalRestJsonMember(RestoreJobStatus)),
-    StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    PercentDone: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupSizeInBytes: Schema.optionalKey(
+    Status: optionalKey(optionalRestJsonMember(RestoreJobStatus)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    PercentDone: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupSizeInBytes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ExpectedCompletionTimeMinutes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    CreatedResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+    ),
+    RecoveryPointCreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ExpectedCompletionTimeMinutes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    IsParent: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    CreatedResourceArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
-    ),
-    RecoveryPointCreationDate: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    IsParent: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-    ),
-    ParentJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreatedBy: Schema.optionalKey(optionalRestJsonMember(RestoreJobCreator)),
-    ValidationStatus: Schema.optionalKey(
+    ParentJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreatedBy: optionalKey(optionalRestJsonMember(RestoreJobCreator)),
+    ValidationStatus: optionalKey(
       optionalRestJsonMember(RestoreValidationStatus),
     ),
-    ValidationStatusMessage: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    DeletionStatus: Schema.optionalKey(
-      optionalRestJsonMember(RestoreDeletionStatus),
-    ),
-    DeletionStatusMessage: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
+    ValidationStatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    DeletionStatus: optionalKey(optionalRestJsonMember(RestoreDeletionStatus)),
+    DeletionStatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "RestoreJobsListMember" }),
 );
 
@@ -3284,11 +2998,11 @@ export type RestoreJobsListMember = typeof RestoreJobsListMember.Type;
 
 export const GetPITRMalwareScanResultsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RecoveryPointArn: Schema.String,
-      BackupVaultName: Schema.String,
-      ScanEndTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      RecoveryPointArn: Schema_String,
+      BackupVaultName: Schema_String,
+      ScanEndTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
       MalwareScanner: MalwareScanner,
     }),
@@ -3298,47 +3012,45 @@ export type GetPITRMalwareScanResultsInput =
   typeof GetPITRMalwareScanResultsInput.Type;
 
 export const ScanSetting = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MalwareScanner: Schema.optionalKey(optionalRestJsonMember(MalwareScanner)),
-    ResourceTypes: Schema.optionalKey(
+  Struct({
+    MalwareScanner: optionalKey(optionalRestJsonMember(MalwareScanner)),
+    ResourceTypes: optionalKey(
       optionalRestJsonMember(
-        Schema.Array(Schema.String.check(schemaPattern_10)),
+        Schema_Array(Schema_String.check(schemaPattern_10)),
       ),
     ),
-    ScannerRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    ScannerRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ScanSetting" }),
 );
 
 export type ScanSetting = typeof ScanSetting.Type;
 
 export const StartScanJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupVaultName: Schema.String,
-    ContinuousScanEndTime: Schema.optionalKey(
+  Struct({
+    BackupVaultName: Schema_String,
+    ContinuousScanEndTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    IamRoleArn: Schema.String,
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    IamRoleArn: Schema_String,
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
     MalwareScanner: MalwareScanner,
-    RecoveryPointArn: Schema.String,
-    ScanBaseRecoveryPointArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    RecoveryPointArn: Schema_String,
+    ScanBaseRecoveryPointArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
     ScanMode: ScanMode,
-    ScannerRoleArn: Schema.String,
+    ScannerRoleArn: Schema_String,
   }),
 );
 
 export type StartScanJobInput = typeof StartScanJobInput.Type;
 
 export const ScanAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MalwareScanner: Schema.optionalKey(optionalRestJsonMember(MalwareScanner)),
-    ScanMode: Schema.optionalKey(optionalRestJsonMember(ScanMode)),
+  Struct({
+    MalwareScanner: optionalKey(optionalRestJsonMember(MalwareScanner)),
+    ScanMode: optionalKey(optionalRestJsonMember(ScanMode)),
   }).annotate({ identifier: "ScanAction" }),
 );
 
@@ -3346,14 +3058,17 @@ export type ScanAction = typeof ScanAction.Type;
 
 export const GetBackupVaultNotificationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    Struct({
+      BackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      SNSTopicArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupVaultEvents: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(BackupVaultEvent)),
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      SNSTopicArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupVaultEvents: optionalKey(
+        optionalRestJsonMember(Schema_Array(BackupVaultEvent)),
+      ),
+      ReportsInS3: optionalKey(
+        optionalRestJsonMember(ReportsInS3Configuration),
       ),
     }),
   );
@@ -3363,10 +3078,13 @@ export type GetBackupVaultNotificationsResponseContent =
 
 export const PutBackupVaultNotificationsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      SNSTopicArn: Schema.String,
-      BackupVaultEvents: Schema.Array(BackupVaultEvent),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      SNSTopicArn: Schema_String,
+      BackupVaultEvents: Schema_Array(BackupVaultEvent),
+      ReportsInS3: optionalKey(
+        optionalRestJsonMember(ReportsInS3Configuration),
+      ),
     }),
   );
 
@@ -3375,14 +3093,12 @@ export type PutBackupVaultNotificationsInput =
 
 export const GetRecoveryPointRestoreMetadataResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      RestoreMetadata: Schema.optionalKey(optionalRestJsonMember(Metadata)),
-      ResourceType: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    Struct({
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      RestoreMetadata: optionalKey(optionalRestJsonMember(Metadata)),
+      ResourceType: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
       ),
     }),
   );
@@ -3392,9 +3108,9 @@ export type GetRecoveryPointRestoreMetadataResponseContent =
 
 export const GetRestoreJobMetadataResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RestoreJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      Metadata: Schema.optionalKey(optionalRestJsonMember(Metadata)),
+    Struct({
+      RestoreJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+      Metadata: optionalKey(optionalRestJsonMember(Metadata)),
     }),
   );
 
@@ -3402,16 +3118,16 @@ export type GetRestoreJobMetadataResponseContent =
   typeof GetRestoreJobMetadataResponseContent.Type;
 
 export const StartRestoreJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RecoveryPointArn: Schema.String,
+  Struct({
+    RecoveryPointArn: Schema_String,
     Metadata: Metadata,
-    IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    CopySourceTagsToRestoredResource: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    CopySourceTagsToRestoredResource: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }),
 );
@@ -3419,35 +3135,29 @@ export const StartRestoreJobInput = /* @__PURE__ */ initializeSchema(() =>
 export type StartRestoreJobInput = typeof StartRestoreJobInput.Type;
 
 export const BackupJobSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Region: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    Region: optionalKey(optionalRestJsonMember(Schema_String)),
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    State: Schema.optionalKey(optionalRestJsonMember(BackupJobStatus)),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    State: optionalKey(optionalRestJsonMember(BackupJobStatus)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    MessageCategory: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Count: Schema.optionalKey(
+    MessageCategory: optionalKey(optionalRestJsonMember(Schema_String)),
+    Count: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    StartTime: Schema.optionalKey(
+    StartTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    EndTime: Schema.optionalKey(
+    EndTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "BackupJobSummary" }),
@@ -3457,34 +3167,30 @@ export type BackupJobSummary = typeof BackupJobSummary.Type;
 
 export const ListBackupJobSummariesInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+    Struct({
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
       ),
-      State: Schema.optionalKey(optionalRestJsonMember(BackupJobStatus)),
-      ResourceType: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+      State: optionalKey(optionalRestJsonMember(BackupJobStatus)),
+      ResourceType: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
       ),
-      MessageCategory: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      AggregationPeriod: Schema.optionalKey(
-        optionalRestJsonMember(AggregationPeriod),
-      ),
-      MaxResults: Schema.optionalKey(
+      MessageCategory: optionalKey(optionalRestJsonMember(Schema_String)),
+      AggregationPeriod: optionalKey(optionalRestJsonMember(AggregationPeriod)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -3493,10 +3199,10 @@ export type ListBackupJobSummariesInput =
 
 export const ListBackupPlanTemplatesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupPlanTemplatesList: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(BackupPlanTemplatesListMember)),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlanTemplatesList: optionalKey(
+        optionalRestJsonMember(Schema_Array(BackupPlanTemplatesListMember)),
       ),
     }),
   );
@@ -3506,10 +3212,10 @@ export type ListBackupPlanTemplatesResponseContent =
 
 export const ListBackupSelectionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupSelectionsList: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(BackupSelectionsListMember)),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupSelectionsList: optionalKey(
+        optionalRestJsonMember(Schema_Array(BackupSelectionsListMember)),
       ),
     }),
   );
@@ -3518,67 +3224,59 @@ export type ListBackupSelectionsResponseContent =
   typeof ListBackupSelectionsResponseContent.Type;
 
 export const ListCopyJobSummariesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    State: Schema.optionalKey(optionalRestJsonMember(CopyJobStatus)),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    State: optionalKey(optionalRestJsonMember(CopyJobStatus)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    MessageCategory: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    AggregationPeriod: Schema.optionalKey(
-      optionalRestJsonMember(AggregationPeriod),
-    ),
-    MaxResults: Schema.optionalKey(
+    MessageCategory: optionalKey(optionalRestJsonMember(Schema_String)),
+    AggregationPeriod: optionalKey(optionalRestJsonMember(AggregationPeriod)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListCopyJobSummariesInput = typeof ListCopyJobSummariesInput.Type;
 
 export const CopyJobSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Region: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    Region: optionalKey(optionalRestJsonMember(Schema_String)),
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    State: Schema.optionalKey(optionalRestJsonMember(CopyJobStatus)),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    State: optionalKey(optionalRestJsonMember(CopyJobStatus)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    MessageCategory: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Count: Schema.optionalKey(
+    MessageCategory: optionalKey(optionalRestJsonMember(Schema_String)),
+    Count: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    StartTime: Schema.optionalKey(
+    StartTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    EndTime: Schema.optionalKey(
+    EndTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "CopyJobSummary" }),
@@ -3587,66 +3285,54 @@ export const CopyJobSummary = /* @__PURE__ */ initializeSchema(() =>
 export type CopyJobSummary = typeof CopyJobSummary.Type;
 
 export const ListCopyJobsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    MaxResults: Schema.optionalKey(
+  Struct({
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    ByResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ByState: Schema.optionalKey(optionalRestJsonMember(CopyJobState)),
-    ByCreatedBefore: Schema.optionalKey(
+    ByResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByState: optionalKey(optionalRestJsonMember(CopyJobState)),
+    ByCreatedBefore: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByCreatedAfter: Schema.optionalKey(
+    ByCreatedAfter: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    ByResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    ByDestinationVaultArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    ByDestinationVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByAccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    ByAccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
-    ),
-    ByCompleteBefore: Schema.optionalKey(
+    ByCompleteBefore: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByCompleteAfter: Schema.optionalKey(
+    ByCompleteAfter: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByParentJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ByMessageCategory: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    BySourceRecoveryPointArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    ByParentJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByMessageCategory: optionalKey(optionalRestJsonMember(Schema_String)),
+    BySourceRecoveryPointArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
   }),
 );
@@ -3655,11 +3341,9 @@ export type ListCopyJobsInput = typeof ListCopyJobsInput.Type;
 
 export const ListFrameworksResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Frameworks: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Framework)),
-      ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      Frameworks: optionalKey(optionalRestJsonMember(Schema_Array(Framework))),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -3668,11 +3352,11 @@ export type ListFrameworksResponseContent =
 
 export const ListProtectedResourcesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Results: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ProtectedResource)),
+    Struct({
+      Results: optionalKey(
+        optionalRestJsonMember(Schema_Array(ProtectedResource)),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3687,11 +3371,11 @@ export type ListProtectedResourcesByBackupVaultResponseContent =
 
 export const ListRecoveryPointsByLegalHoldResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RecoveryPoints: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(RecoveryPointMember)),
+    Struct({
+      RecoveryPoints: optionalKey(
+        optionalRestJsonMember(Schema_Array(RecoveryPointMember)),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3700,31 +3384,29 @@ export type ListRecoveryPointsByLegalHoldResponseContent =
 
 export const ListRestoreJobSummariesInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+    Struct({
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
       ),
-      State: Schema.optionalKey(optionalRestJsonMember(RestoreJobState)),
-      ResourceType: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+      State: optionalKey(optionalRestJsonMember(RestoreJobState)),
+      ResourceType: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
       ),
-      AggregationPeriod: Schema.optionalKey(
-        optionalRestJsonMember(AggregationPeriod),
-      ),
-      MaxResults: Schema.optionalKey(
+      AggregationPeriod: optionalKey(optionalRestJsonMember(AggregationPeriod)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-            Schema.isGreaterThanOrEqualTo(1).annotate({
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema.isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -3732,34 +3414,28 @@ export type ListRestoreJobSummariesInput =
   typeof ListRestoreJobSummariesInput.Type;
 
 export const RestoreJobSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Region: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    Region: optionalKey(optionalRestJsonMember(Schema_String)),
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    State: Schema.optionalKey(optionalRestJsonMember(RestoreJobState)),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    State: optionalKey(optionalRestJsonMember(RestoreJobState)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    Count: Schema.optionalKey(
+    Count: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    StartTime: Schema.optionalKey(
+    StartTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    EndTime: Schema.optionalKey(
+    EndTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "RestoreJobSummary" }),
@@ -3769,9 +3445,9 @@ export type RestoreJobSummary = typeof RestoreJobSummary.Type;
 
 export const ListRestoreTestingPlansResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RestoreTestingPlans: Schema.Array(RestoreTestingPlanForList),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      RestoreTestingPlans: Schema_Array(RestoreTestingPlanForList),
     }),
   );
 
@@ -3780,9 +3456,9 @@ export type ListRestoreTestingPlansResponseContent =
 
 export const ListRestoreTestingSelectionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RestoreTestingSelections: Schema.Array(RestoreTestingSelectionForList),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      RestoreTestingSelections: Schema_Array(RestoreTestingSelectionForList),
     }),
   );
 
@@ -3790,60 +3466,46 @@ export type ListRestoreTestingSelectionsResponseContent =
   typeof ListRestoreTestingSelectionsResponseContent.Type;
 
 export const ListScanJobsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ByAccountId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ByBackupVaultName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    ByCompleteAfter: Schema.optionalKey(
+  Struct({
+    ByAccountId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByBackupVaultName: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByCompleteAfter: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByCompleteBefore: Schema.optionalKey(
+    ByCompleteBefore: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ByMalwareScanner: Schema.optionalKey(
-      optionalRestJsonMember(MalwareScanner),
-    ),
-    ByRecoveryPointArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    ByResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ByResourceType: Schema.optionalKey(
-      optionalRestJsonMember(ScanResourceType),
-    ),
-    ByScanResultStatus: Schema.optionalKey(
-      optionalRestJsonMember(ScanResultStatus),
-    ),
-    ByState: Schema.optionalKey(optionalRestJsonMember(ScanState)),
-    MaxResults: Schema.optionalKey(
+    ByMalwareScanner: optionalKey(optionalRestJsonMember(MalwareScanner)),
+    ByRecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ByResourceType: optionalKey(optionalRestJsonMember(ScanResourceType)),
+    ByScanResultStatus: optionalKey(optionalRestJsonMember(ScanResultStatus)),
+    ByState: optionalKey(optionalRestJsonMember(ScanState)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListScanJobsInput = typeof ListScanJobsInput.Type;
 
 export const ScanResultInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ScanResultStatus: ScanResultStatus,
   }).annotate({ identifier: "ScanResultInfo" }),
 );
@@ -3851,75 +3513,63 @@ export const ScanResultInfo = /* @__PURE__ */ initializeSchema(() =>
 export type ScanResultInfo = typeof ScanResultInfo.Type;
 
 export const ListScanJobSummariesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    MalwareScanner: Schema.optionalKey(optionalRestJsonMember(MalwareScanner)),
-    ScanResultStatus: Schema.optionalKey(
-      optionalRestJsonMember(ScanResultStatus),
-    ),
-    State: Schema.optionalKey(optionalRestJsonMember(ScanJobStatus)),
-    AggregationPeriod: Schema.optionalKey(
-      optionalRestJsonMember(AggregationPeriod),
-    ),
-    MaxResults: Schema.optionalKey(
+    MalwareScanner: optionalKey(optionalRestJsonMember(MalwareScanner)),
+    ScanResultStatus: optionalKey(optionalRestJsonMember(ScanResultStatus)),
+    State: optionalKey(optionalRestJsonMember(ScanJobStatus)),
+    AggregationPeriod: optionalKey(optionalRestJsonMember(AggregationPeriod)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListScanJobSummariesInput = typeof ListScanJobSummariesInput.Type;
 
 export const ScanJobSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Region: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    Region: optionalKey(optionalRestJsonMember(Schema_String)),
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    State: Schema.optionalKey(optionalRestJsonMember(ScanJobStatus)),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    State: optionalKey(optionalRestJsonMember(ScanJobStatus)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    Count: Schema.optionalKey(
+    Count: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    StartTime: Schema.optionalKey(
+    StartTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    EndTime: Schema.optionalKey(
+    EndTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    MalwareScanner: Schema.optionalKey(optionalRestJsonMember(MalwareScanner)),
-    ScanResultStatus: Schema.optionalKey(
-      optionalRestJsonMember(ScanResultStatus),
-    ),
+    MalwareScanner: optionalKey(optionalRestJsonMember(MalwareScanner)),
+    ScanResultStatus: optionalKey(optionalRestJsonMember(ScanResultStatus)),
   }).annotate({ identifier: "ScanJobSummary" }),
 );
 
@@ -3927,11 +3577,11 @@ export type ScanJobSummary = typeof ScanJobSummary.Type;
 
 export const ListTieringConfigurationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TieringConfigurations: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(TieringConfigurationsListMember)),
+    Struct({
+      TieringConfigurations: optionalKey(
+        optionalRestJsonMember(Schema_Array(TieringConfigurationsListMember)),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3940,10 +3590,10 @@ export type ListTieringConfigurationsResponseContent =
 
 export const UpdateRecoveryPointIndexSettingsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      RecoveryPointArn: Schema.String,
-      IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      RecoveryPointArn: Schema_String,
+      IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
       Index: Index,
     }),
   );
@@ -3953,15 +3603,13 @@ export type UpdateRecoveryPointIndexSettingsInput =
 
 export const UpdateRecoveryPointIndexSettingsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    Struct({
+      BackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      IndexStatus: Schema.optionalKey(optionalRestJsonMember(IndexStatus)),
-      Index: Schema.optionalKey(optionalRestJsonMember(Index)),
+      RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      IndexStatus: optionalKey(optionalRestJsonMember(IndexStatus)),
+      Index: optionalKey(optionalRestJsonMember(Index)),
     }),
   );
 
@@ -3969,14 +3617,14 @@ export type UpdateRecoveryPointIndexSettingsResponseContent =
   typeof UpdateRecoveryPointIndexSettingsResponseContent.Type;
 
 export const RecoveryPointSelection = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VaultNames: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    VaultNames: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    ResourceIdentifiers: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+    ResourceIdentifiers: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    DateRange: Schema.optionalKey(optionalRestJsonMember(DateRange)),
+    DateRange: optionalKey(optionalRestJsonMember(DateRange)),
   }).annotate({ identifier: "RecoveryPointSelection" }),
 );
 
@@ -3984,10 +3632,10 @@ export type RecoveryPointSelection = typeof RecoveryPointSelection.Type;
 
 export const TieringConfigurationInputForCreate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TieringConfigurationName: Schema.String.check(schemaPattern_7),
-      BackupVaultName: Schema.String.check(schemaPattern_11),
-      ResourceSelection: Schema.Array(ResourceSelection),
+    Struct({
+      TieringConfigurationName: Schema_String.check(schemaPattern_7),
+      BackupVaultName: Schema_String.check(schemaPattern_11),
+      ResourceSelection: Schema_Array(ResourceSelection),
     }).annotate({ identifier: "TieringConfigurationInputForCreate" }),
   );
 
@@ -3995,26 +3643,20 @@ export type TieringConfigurationInputForCreate =
   typeof TieringConfigurationInputForCreate.Type;
 
 export const TieringConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TieringConfigurationName: Schema.String.check(schemaPattern_7),
-    TieringConfigurationArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    BackupVaultName: Schema.String.check(schemaPattern_11),
-    ResourceSelection: Schema.Array(ResourceSelection),
-    CreatorRequestId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationTime: Schema.optionalKey(
+  Struct({
+    TieringConfigurationName: Schema_String.check(schemaPattern_7),
+    TieringConfigurationArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupVaultName: Schema_String.check(schemaPattern_11),
+    ResourceSelection: Schema_Array(ResourceSelection),
+    CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    LastUpdatedTime: Schema.optionalKey(
+    LastUpdatedTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "TieringConfiguration" }),
@@ -4024,9 +3666,9 @@ export type TieringConfiguration = typeof TieringConfiguration.Type;
 
 export const TieringConfigurationInputForUpdate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceSelection: Schema.Array(ResourceSelection),
-      BackupVaultName: Schema.String.check(schemaPattern_11),
+    Struct({
+      ResourceSelection: Schema_Array(ResourceSelection),
+      BackupVaultName: Schema_String.check(schemaPattern_11),
     }).annotate({ identifier: "TieringConfigurationInputForUpdate" }),
   );
 
@@ -4034,25 +3676,17 @@ export type TieringConfigurationInputForUpdate =
   typeof TieringConfigurationInputForUpdate.Type;
 
 export const Lifecycle = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MoveToColdStorageAfterDays: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+  Struct({
+    MoveToColdStorageAfterDays: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    DeleteAfterDays: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    DeleteAfterDays: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    OptInToArchiveForSupportedResources: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
+    OptInToArchiveForSupportedResources: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
     ),
-    DeleteAfterEvent: Schema.optionalKey(
+    DeleteAfterEvent: optionalKey(
       optionalRestJsonMember(LifecycleDeleteAfterEvent),
     ),
   }).annotate({ identifier: "Lifecycle" }),
@@ -4062,22 +3696,18 @@ export type Lifecycle = typeof Lifecycle.Type;
 
 export const LatestMpaApprovalTeamUpdate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      MpaSessionArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      Status: Schema.optionalKey(optionalRestJsonMember(MpaSessionStatus)),
-      StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      InitiationDate: Schema.optionalKey(
+    Struct({
+      MpaSessionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Status: optionalKey(optionalRestJsonMember(MpaSessionStatus)),
+      StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      InitiationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ExpiryDate: Schema.optionalKey(
+      ExpiryDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "LatestMpaApprovalTeamUpdate" }),
@@ -4087,35 +3717,27 @@ export type LatestMpaApprovalTeamUpdate =
   typeof LatestMpaApprovalTeamUpdate.Type;
 
 export const ScanResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MalwareScanner: Schema.optionalKey(optionalRestJsonMember(MalwareScanner)),
-    ScanJobState: Schema.optionalKey(optionalRestJsonMember(ScanJobState)),
-    LastScanTimestamp: Schema.optionalKey(
+  Struct({
+    MalwareScanner: optionalKey(optionalRestJsonMember(MalwareScanner)),
+    ScanJobState: optionalKey(optionalRestJsonMember(ScanJobState)),
+    LastScanTimestamp: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Findings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ScanFinding)),
-    ),
+    Findings: optionalKey(optionalRestJsonMember(Schema_Array(ScanFinding))),
   }).annotate({ identifier: "ScanResult" }),
 );
 
 export type ScanResult = typeof ScanResult.Type;
 
 export const AggregatedScanResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FailedScan: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-    Findings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ScanFinding)),
-    ),
-    LastComputed: Schema.optionalKey(
+  Struct({
+    FailedScan: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Findings: optionalKey(optionalRestJsonMember(Schema_Array(ScanFinding))),
+    LastComputed: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "AggregatedScanResult" }),
@@ -4124,29 +3746,23 @@ export const AggregatedScanResult = /* @__PURE__ */ initializeSchema(() =>
 export type AggregatedScanResult = typeof AggregatedScanResult.Type;
 
 export const ReportJob = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReportJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ReportPlanArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ReportTemplate: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationTime: Schema.optionalKey(
+  Struct({
+    ReportJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ReportPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ReportTemplate: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    CompletionTime: Schema.optionalKey(
+    CompletionTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Status: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ReportDestination: Schema.optionalKey(
-      optionalRestJsonMember(ReportDestination),
-    ),
+    Status: optionalKey(optionalRestJsonMember(Schema_String)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    ReportDestination: optionalKey(optionalRestJsonMember(ReportDestination)),
   }).annotate({ identifier: "ReportJob" }),
 );
 
@@ -4154,18 +3770,14 @@ export type ReportJob = typeof ReportJob.Type;
 
 export const ScheduledPlanExecutionMember = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ExecutionTime: Schema.optionalKey(
+    Struct({
+      ExecutionTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      RuleId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RuleExecutionType: Schema.optionalKey(
-        optionalRestJsonMember(RuleExecutionType),
-      ),
+      RuleId: optionalKey(optionalRestJsonMember(Schema_String)),
+      RuleExecutionType: optionalKey(optionalRestJsonMember(RuleExecutionType)),
     }).annotate({ identifier: "ScheduledPlanExecutionMember" }),
 );
 
@@ -4173,28 +3785,28 @@ export type ScheduledPlanExecutionMember =
   typeof ScheduledPlanExecutionMember.Type;
 
 export const Condition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ConditionType: ConditionType,
-    ConditionKey: Schema.String,
-    ConditionValue: Schema.String,
+    ConditionKey: Schema_String,
+    ConditionValue: Schema_String,
   }).annotate({ identifier: "Condition" }),
 );
 
 export type Condition = typeof Condition.Type;
 
 export const Conditions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    StringEquals: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ConditionParameter)),
+  Struct({
+    StringEquals: optionalKey(
+      optionalRestJsonMember(Schema_Array(ConditionParameter)),
     ),
-    StringNotEquals: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ConditionParameter)),
+    StringNotEquals: optionalKey(
+      optionalRestJsonMember(Schema_Array(ConditionParameter)),
     ),
-    StringLike: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ConditionParameter)),
+    StringLike: optionalKey(
+      optionalRestJsonMember(Schema_Array(ConditionParameter)),
     ),
-    StringNotLike: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ConditionParameter)),
+    StringNotLike: optionalKey(
+      optionalRestJsonMember(Schema_Array(ConditionParameter)),
     ),
   }).annotate({ identifier: "Conditions" }),
 );
@@ -4203,24 +3815,22 @@ export type Conditions = typeof Conditions.Type;
 
 export const RestoreTestingRecoveryPointSelection =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Algorithm: Schema.optionalKey(
+    Struct({
+      Algorithm: optionalKey(
         optionalRestJsonMember(RestoreTestingRecoveryPointSelectionAlgorithm),
       ),
-      ExcludeVaults: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+      ExcludeVaults: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      IncludeVaults: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+      IncludeVaults: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      RecoveryPointTypes: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(RestoreTestingRecoveryPointType)),
+      RecoveryPointTypes: optionalKey(
+        optionalRestJsonMember(Schema_Array(RestoreTestingRecoveryPointType)),
       ),
-      SelectionWindowDays: Schema.optionalKey(
+      SelectionWindowDays: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "RestoreTestingRecoveryPointSelection" }),
@@ -4231,12 +3841,10 @@ export type RestoreTestingRecoveryPointSelection =
 
 export const ProtectedResourceConditions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      StringEquals: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(KeyValue)),
-      ),
-      StringNotEquals: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(KeyValue)),
+    Struct({
+      StringEquals: optionalKey(optionalRestJsonMember(Schema_Array(KeyValue))),
+      StringNotEquals: optionalKey(
+        optionalRestJsonMember(Schema_Array(KeyValue)),
       ),
     }).annotate({ identifier: "ProtectedResourceConditions" }),
 );
@@ -4245,22 +3853,18 @@ export type ProtectedResourceConditions =
   typeof ProtectedResourceConditions.Type;
 
 export const LatestRevokeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MpaSessionArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Status: Schema.optionalKey(optionalRestJsonMember(MpaRevokeSessionStatus)),
-    StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    InitiationDate: Schema.optionalKey(
+  Struct({
+    MpaSessionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    Status: optionalKey(optionalRestJsonMember(MpaRevokeSessionStatus)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    InitiationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ExpiryDate: Schema.optionalKey(
+    ExpiryDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "LatestRevokeRequest" }),
@@ -4270,9 +3874,9 @@ export type LatestRevokeRequest = typeof LatestRevokeRequest.Type;
 
 export const ListBackupAccessPointsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupAccessPoints: Schema.Array(ListAccessPointsMember),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      BackupAccessPoints: Schema_Array(ListAccessPointsMember),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4292,12 +3896,12 @@ export type ListBackupAccessPointsByResourceResponseContent =
   typeof ListBackupAccessPointsByResourceResponseContent.Type;
 
 export const FrameworkControl = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ControlName: Schema.String,
-    ControlInputParameters: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ControlInputParameter)),
+  Struct({
+    ControlName: Schema_String,
+    ControlInputParameters: optionalKey(
+      optionalRestJsonMember(Schema_Array(ControlInputParameter)),
     ),
-    ControlScope: Schema.optionalKey(optionalRestJsonMember(ControlScope)),
+    ControlScope: optionalKey(optionalRestJsonMember(ControlScope)),
   }).annotate({ identifier: "FrameworkControl" }),
 );
 
@@ -4305,11 +3909,9 @@ export type FrameworkControl = typeof FrameworkControl.Type;
 
 export const ListLegalHoldsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      LegalHolds: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(LegalHold)),
-      ),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      LegalHolds: optionalKey(optionalRestJsonMember(Schema_Array(LegalHold))),
     }),
 );
 
@@ -4318,8 +3920,8 @@ export type ListLegalHoldsResponseContent =
 
 export const DescribeReportPlanResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ReportPlan: Schema.optionalKey(optionalRestJsonMember(ReportPlan)),
+    Struct({
+      ReportPlan: optionalKey(optionalRestJsonMember(ReportPlan)),
     }),
   );
 
@@ -4328,11 +3930,11 @@ export type DescribeReportPlanResponseContent =
 
 export const ListReportPlansResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ReportPlans: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ReportPlan)),
+    Struct({
+      ReportPlans: optionalKey(
+        optionalRestJsonMember(Schema_Array(ReportPlan)),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -4341,19 +3943,17 @@ export type ListReportPlansResponseContent =
 
 export const CreateBackupPlanResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupPlanArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      BackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      VersionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      AdvancedBackupSettings: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AdvancedBackupSetting)),
+      VersionId: optionalKey(optionalRestJsonMember(Schema_String)),
+      AdvancedBackupSettings: optionalKey(
+        optionalRestJsonMember(Schema_Array(AdvancedBackupSetting)),
       ),
     }),
 );
@@ -4362,35 +3962,29 @@ export type CreateBackupPlanResponseContent =
   typeof CreateBackupPlanResponseContent.Type;
 
 export const BackupPlansListMember = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationDate: Schema.optionalKey(
+  Struct({
+    BackupPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    DeletionDate: Schema.optionalKey(
+    DeletionDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    VersionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupPlanName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreatorRequestId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    LastExecutionDate: Schema.optionalKey(
+    VersionId: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupPlanName: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    LastExecutionDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    AdvancedBackupSettings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(AdvancedBackupSetting)),
+    AdvancedBackupSettings: optionalKey(
+      optionalRestJsonMember(Schema_Array(AdvancedBackupSetting)),
     ),
   }).annotate({ identifier: "BackupPlansListMember" }),
 );
@@ -4399,11 +3993,11 @@ export type BackupPlansListMember = typeof BackupPlansListMember.Type;
 
 export const ListBackupVaultsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupVaultList: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(BackupVaultListMember)),
+    Struct({
+      BackupVaultList: optionalKey(
+        optionalRestJsonMember(Schema_Array(BackupVaultListMember)),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -4412,11 +4006,11 @@ export type ListBackupVaultsResponseContent =
 
 export const ListIndexedRecoveryPointsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IndexedRecoveryPoints: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(IndexedRecoveryPoint)),
+    Struct({
+      IndexedRecoveryPoints: optionalKey(
+        optionalRestJsonMember(Schema_Array(IndexedRecoveryPoint)),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4425,11 +4019,11 @@ export type ListIndexedRecoveryPointsResponseContent =
 
 export const ListRestoreJobsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RestoreJobs: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(RestoreJobsListMember)),
+    Struct({
+      RestoreJobs: optionalKey(
+        optionalRestJsonMember(Schema_Array(RestoreJobsListMember)),
       ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -4444,22 +4038,20 @@ export type ListRestoreJobsByProtectedResourceResponseContent =
 
 export const UpdateBackupPlanResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupPlanArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      BackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      VersionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      AdvancedBackupSettings: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AdvancedBackupSetting)),
+      VersionId: optionalKey(optionalRestJsonMember(Schema_String)),
+      AdvancedBackupSettings: optionalKey(
+        optionalRestJsonMember(Schema_Array(AdvancedBackupSetting)),
       ),
-      ScanSettings: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ScanSetting)),
+      ScanSettings: optionalKey(
+        optionalRestJsonMember(Schema_Array(ScanSetting)),
       ),
     }),
 );
@@ -4469,14 +4061,12 @@ export type UpdateBackupPlanResponseContent =
 
 export const ListBackupJobSummariesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupJobSummaries: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(BackupJobSummary)),
+    Struct({
+      BackupJobSummaries: optionalKey(
+        optionalRestJsonMember(Schema_Array(BackupJobSummary)),
       ),
-      AggregationPeriod: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      AggregationPeriod: optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4485,14 +4075,12 @@ export type ListBackupJobSummariesResponseContent =
 
 export const ListCopyJobSummariesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CopyJobSummaries: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(CopyJobSummary)),
+    Struct({
+      CopyJobSummaries: optionalKey(
+        optionalRestJsonMember(Schema_Array(CopyJobSummary)),
       ),
-      AggregationPeriod: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      AggregationPeriod: optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4501,14 +4089,12 @@ export type ListCopyJobSummariesResponseContent =
 
 export const ListRestoreJobSummariesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RestoreJobSummaries: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(RestoreJobSummary)),
+    Struct({
+      RestoreJobSummaries: optionalKey(
+        optionalRestJsonMember(Schema_Array(RestoreJobSummary)),
       ),
-      AggregationPeriod: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      AggregationPeriod: optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4517,51 +4103,45 @@ export type ListRestoreJobSummariesResponseContent =
 
 export const DescribeScanJobResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AccountId: Schema.String,
-      BackupVaultArn: Schema.String,
-      BackupVaultName: Schema.String,
-      CompletionDate: Schema.optionalKey(
+    Struct({
+      AccountId: Schema_String,
+      BackupVaultArn: Schema_String,
+      BackupVaultName: Schema_String,
+      CompletionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ContinuousScanEndTime: Schema.optionalKey(
+      ContinuousScanEndTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ContinuousScanStartTime: Schema.optionalKey(
+      ContinuousScanStartTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
       CreatedBy: ScanJobCreator,
-      CreationDate: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      CreationDate: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      IamRoleArn: Schema.String,
+      IamRoleArn: Schema_String,
       MalwareScanner: MalwareScanner,
-      RecoveryPointArn: Schema.String,
-      ResourceArn: Schema.String,
-      ResourceName: Schema.String,
+      RecoveryPointArn: Schema_String,
+      ResourceArn: Schema_String,
+      ResourceName: Schema_String,
       ResourceType: ScanResourceType,
-      ScanBaseRecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      ScanBaseRecoveryPointArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      ScanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ScanJobId: Schema.String,
+      ScanId: optionalKey(optionalRestJsonMember(Schema_String)),
+      ScanJobId: Schema_String,
       ScanMode: ScanMode,
-      ScanResult: Schema.optionalKey(optionalRestJsonMember(ScanResultInfo)),
-      ScannerRoleArn: Schema.String,
+      ScanResult: optionalKey(optionalRestJsonMember(ScanResultInfo)),
+      ScannerRoleArn: Schema_String,
       State: ScanState,
-      StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -4570,20 +4150,18 @@ export type DescribeScanJobResponseContent =
 
 export const GetPITRMalwareScanResultsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ScanEndTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      ScanEndTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
       ScanResult: ScanResultInfo,
-      LastScanJobTime: Schema.optionalKey(
+      LastScanJobTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ScanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ScanMode: Schema.optionalKey(optionalRestJsonMember(ScanMode)),
+      ScanId: optionalKey(optionalRestJsonMember(Schema_String)),
+      ScanMode: optionalKey(optionalRestJsonMember(ScanMode)),
     }),
   );
 
@@ -4591,51 +4169,45 @@ export type GetPITRMalwareScanResultsResponseContent =
   typeof GetPITRMalwareScanResultsResponseContent.Type;
 
 export const ScanJob = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.String,
-    BackupVaultArn: Schema.String,
-    BackupVaultName: Schema.String,
-    CompletionDate: Schema.optionalKey(
+  Struct({
+    AccountId: Schema_String,
+    BackupVaultArn: Schema_String,
+    BackupVaultName: Schema_String,
+    CompletionDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ContinuousScanEndTime: Schema.optionalKey(
+    ContinuousScanEndTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ContinuousScanStartTime: Schema.optionalKey(
+    ContinuousScanStartTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
     CreatedBy: ScanJobCreator,
-    CreationDate: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    CreationDate: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    IamRoleArn: Schema.String,
+    IamRoleArn: Schema_String,
     MalwareScanner: MalwareScanner,
-    RecoveryPointArn: Schema.String,
-    ResourceArn: Schema.String,
-    ResourceName: Schema.String,
+    RecoveryPointArn: Schema_String,
+    ResourceArn: Schema_String,
+    ResourceName: Schema_String,
     ResourceType: ScanResourceType,
-    ScanBaseRecoveryPointArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    ScanBaseRecoveryPointArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    ScanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ScanJobId: Schema.String,
+    ScanId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ScanJobId: Schema_String,
     ScanMode: ScanMode,
-    ScanResult: Schema.optionalKey(optionalRestJsonMember(ScanResultInfo)),
-    ScannerRoleArn: Schema.String,
-    State: Schema.optionalKey(optionalRestJsonMember(ScanState)),
-    StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    ScanResult: optionalKey(optionalRestJsonMember(ScanResultInfo)),
+    ScannerRoleArn: Schema_String,
+    State: optionalKey(optionalRestJsonMember(ScanState)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ScanJob" }),
 );
 
@@ -4643,14 +4215,12 @@ export type ScanJob = typeof ScanJob.Type;
 
 export const ListScanJobSummariesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ScanJobSummaries: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ScanJobSummary)),
+    Struct({
+      ScanJobSummaries: optionalKey(
+        optionalRestJsonMember(Schema_Array(ScanJobSummary)),
       ),
-      AggregationPeriod: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+      AggregationPeriod: optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4658,14 +4228,14 @@ export type ListScanJobSummariesResponseContent =
   typeof ListScanJobSummariesResponseContent.Type;
 
 export const CreateLegalHoldInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Title: Schema.String,
-    Description: Schema.String,
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    RecoveryPointSelection: Schema.optionalKey(
+  Struct({
+    Title: Schema_String,
+    Description: Schema_String,
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    RecoveryPointSelection: optionalKey(
       optionalRestJsonMember(RecoveryPointSelection),
     ),
-    Tags: Schema.optionalKey(optionalRestJsonMember(Tags)),
+    Tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
@@ -4673,20 +4243,18 @@ export type CreateLegalHoldInput = typeof CreateLegalHoldInput.Type;
 
 export const CreateLegalHoldResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Title: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      Status: Schema.optionalKey(optionalRestJsonMember(LegalHoldStatus)),
-      Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      LegalHoldId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      LegalHoldArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      Title: optionalKey(optionalRestJsonMember(Schema_String)),
+      Status: optionalKey(optionalRestJsonMember(LegalHoldStatus)),
+      Description: optionalKey(optionalRestJsonMember(Schema_String)),
+      LegalHoldId: optionalKey(optionalRestJsonMember(Schema_String)),
+      LegalHoldArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      RecoveryPointSelection: Schema.optionalKey(
+      RecoveryPointSelection: optionalKey(
         optionalRestJsonMember(RecoveryPointSelection),
       ),
     }),
@@ -4697,37 +4265,29 @@ export type CreateLegalHoldResponseContent =
 
 export const GetLegalHoldResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Title: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      Status: Schema.optionalKey(optionalRestJsonMember(LegalHoldStatus)),
-      Description: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CancelDescription: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      LegalHoldId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      LegalHoldArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      Title: optionalKey(optionalRestJsonMember(Schema_String)),
+      Status: optionalKey(optionalRestJsonMember(LegalHoldStatus)),
+      Description: optionalKey(optionalRestJsonMember(Schema_String)),
+      CancelDescription: optionalKey(optionalRestJsonMember(Schema_String)),
+      LegalHoldId: optionalKey(optionalRestJsonMember(Schema_String)),
+      LegalHoldArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      CancellationDate: Schema.optionalKey(
+      CancellationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      RetainRecordUntil: Schema.optionalKey(
+      RetainRecordUntil: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      RecoveryPointSelection: Schema.optionalKey(
+      RecoveryPointSelection: optionalKey(
         optionalRestJsonMember(RecoveryPointSelection),
       ),
     }),
@@ -4738,14 +4298,10 @@ export type GetLegalHoldResponseContent =
 
 export const CreateTieringConfigurationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       TieringConfiguration: TieringConfigurationInputForCreate,
-      TieringConfigurationTags: Schema.optionalKey(
-        optionalRestJsonMember(Tags),
-      ),
-      CreatorRequestId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+      TieringConfigurationTags: optionalKey(optionalRestJsonMember(Tags)),
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -4754,8 +4310,8 @@ export type CreateTieringConfigurationInput =
 
 export const GetTieringConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TieringConfiguration: Schema.optionalKey(
+    Struct({
+      TieringConfiguration: optionalKey(
         optionalRestJsonMember(TieringConfiguration),
       ),
     }),
@@ -4766,8 +4322,8 @@ export type GetTieringConfigurationResponseContent =
 
 export const UpdateTieringConfigurationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TieringConfigurationName: Schema.String.check(schemaPattern_7),
+    Struct({
+      TieringConfigurationName: Schema_String.check(schemaPattern_7),
       TieringConfiguration: TieringConfigurationInputForUpdate,
     }),
 );
@@ -4777,109 +4333,78 @@ export type UpdateTieringConfigurationInput =
 
 export const DescribeBackupJobResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+    Struct({
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
       ),
-      BackupJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+      BackupJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      RecoveryPointLifecycle: Schema.optionalKey(
-        optionalRestJsonMember(Lifecycle),
+      RecoveryPointLifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      VaultType: optionalKey(optionalRestJsonMember(Schema_String)),
+      VaultLockState: optionalKey(optionalRestJsonMember(Schema_String)),
+      RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      EncryptionKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      IsEncrypted: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      VaultType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      VaultLockState: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      EncryptionKeyArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      IsEncrypted: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-      ),
-      ResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+      ResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      CompletionDate: Schema.optionalKey(
+      CompletionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      State: Schema.optionalKey(optionalRestJsonMember(BackupJobState)),
-      StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      PercentDone: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupSizeInBytes: Schema.optionalKey(
+      State: optionalKey(optionalRestJsonMember(BackupJobState)),
+      StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      PercentDone: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupSizeInBytes: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreatedBy: optionalKey(optionalRestJsonMember(RecoveryPointCreator)),
+      ResourceType: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+      ),
+      BytesTransferred: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      ExpectedCompletionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreatedBy: Schema.optionalKey(
-        optionalRestJsonMember(RecoveryPointCreator),
-      ),
-      ResourceType: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
-      ),
-      BytesTransferred: Schema.optionalKey(
+      StartBy: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ExpectedCompletionDate: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+      BackupOptions: optionalKey(optionalRestJsonMember(BackupOptions)),
+      BackupType: optionalKey(optionalRestJsonMember(Schema_String)),
+      ParentJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+      IsParent: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      StartBy: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+      NumberOfChildJobs: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      BackupOptions: Schema.optionalKey(optionalRestJsonMember(BackupOptions)),
-      BackupType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ParentJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      IsParent: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-      ),
-      NumberOfChildJobs: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      ChildJobsInState: Schema.optionalKey(
+      ChildJobsInState: optionalKey(
         optionalRestJsonMember(BackupJobChildJobsInState),
       ),
-      ResourceName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      InitiationDate: Schema.optionalKey(
+      ResourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+      InitiationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      MessageCategory: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+      MessageCategory: optionalKey(optionalRestJsonMember(Schema_String)),
+      JobStatusCode: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4887,45 +4412,37 @@ export type DescribeBackupJobResponseContent =
   typeof DescribeBackupJobResponseContent.Type;
 
 export const StartBackupJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupVaultName: Schema.String.check(schemaPattern),
-    LogicallyAirGappedBackupVaultArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+  Struct({
+    BackupVaultName: Schema_String.check(schemaPattern),
+    LogicallyAirGappedBackupVaultArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    ResourceArn: Schema.String,
-    IamRoleArn: Schema.String,
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    StartWindowMinutes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    ResourceArn: Schema_String,
+    IamRoleArn: Schema_String,
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    StartWindowMinutes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CompleteWindowMinutes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    CompleteWindowMinutes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Lifecycle: Schema.optionalKey(optionalRestJsonMember(Lifecycle)),
-    RecoveryPointTags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-    BackupOptions: Schema.optionalKey(optionalRestJsonMember(BackupOptions)),
-    Index: Schema.optionalKey(optionalRestJsonMember(Index)),
+    Lifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
+    RecoveryPointTags: optionalKey(optionalRestJsonMember(Tags)),
+    BackupOptions: optionalKey(optionalRestJsonMember(BackupOptions)),
+    Index: optionalKey(optionalRestJsonMember(Index)),
   }),
 );
 
 export type StartBackupJobInput = typeof StartBackupJobInput.Type;
 
 export const StartCopyJobInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RecoveryPointArn: Schema.String,
-    SourceBackupVaultName: Schema.String.check(schemaPattern),
-    DestinationBackupVaultArn: Schema.String,
-    IamRoleArn: Schema.String,
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Lifecycle: Schema.optionalKey(optionalRestJsonMember(Lifecycle)),
+  Struct({
+    RecoveryPointArn: Schema_String,
+    SourceBackupVaultName: Schema_String.check(schemaPattern),
+    DestinationBackupVaultArn: Schema_String,
+    IamRoleArn: Schema_String,
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Lifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
   }),
 );
 
@@ -4933,10 +4450,10 @@ export type StartCopyJobInput = typeof StartCopyJobInput.Type;
 
 export const UpdateRecoveryPointLifecycleInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.String.check(schemaPattern),
-      RecoveryPointArn: Schema.String,
-      Lifecycle: Schema.optionalKey(optionalRestJsonMember(Lifecycle)),
+    Struct({
+      BackupVaultName: Schema_String.check(schemaPattern),
+      RecoveryPointArn: Schema_String,
+      Lifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
     }),
   );
 
@@ -4945,13 +4462,11 @@ export type UpdateRecoveryPointLifecycleInput =
 
 export const UpdateRecoveryPointLifecycleResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      Lifecycle: Schema.optionalKey(optionalRestJsonMember(Lifecycle)),
-      CalculatedLifecycle: Schema.optionalKey(
+    Struct({
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Lifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
+      CalculatedLifecycle: optionalKey(
         optionalRestJsonMember(CalculatedLifecycle),
       ),
     }),
@@ -4961,186 +4476,146 @@ export type UpdateRecoveryPointLifecycleResponseContent =
   typeof UpdateRecoveryPointLifecycleResponseContent.Type;
 
 export const CopyJob = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    CopyJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    SourceBackupVaultArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    CopyJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    SourceBackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    SourceRecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    DestinationBackupVaultArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    SourceRecoveryPointArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    DestinationVaultType: optionalKey(optionalRestJsonMember(Schema_String)),
+    DestinationVaultLockState: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    DestinationBackupVaultArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    DestinationRecoveryPointArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    DestinationVaultType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    DestinationEncryptionKeyArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    DestinationVaultLockState: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    DestinationRecoveryPointArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    DestinationEncryptionKeyArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    DestinationRecoveryPointLifecycle: Schema.optionalKey(
+    DestinationRecoveryPointLifecycle: optionalKey(
       optionalRestJsonMember(Lifecycle),
     ),
-    ResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationDate: Schema.optionalKey(
+    ResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    CompletionDate: Schema.optionalKey(
+    CompletionDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    State: Schema.optionalKey(optionalRestJsonMember(CopyJobState)),
-    StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupSizeInBytes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    State: optionalKey(optionalRestJsonMember(CopyJobState)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupSizeInBytes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreatedBy: Schema.optionalKey(optionalRestJsonMember(RecoveryPointCreator)),
-    CreatedByBackupJobId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreatedBy: optionalKey(optionalRestJsonMember(RecoveryPointCreator)),
+    CreatedByBackupJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
+    ParentJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    IsParent: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    ParentJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    IsParent: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    CompositeMemberIdentifier: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    CompositeMemberIdentifier: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    NumberOfChildJobs: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NumberOfChildJobs: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    ChildJobsInState: Schema.optionalKey(
+    ChildJobsInState: optionalKey(
       optionalRestJsonMember(CopyJobChildJobsInState),
     ),
-    ResourceName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    MessageCategory: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    ResourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    MessageCategory: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CopyJob" }),
 );
 
 export type CopyJob = typeof CopyJob.Type;
 
 export const BackupJob = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_9)),
+  Struct({
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
     ),
-    BackupJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupVaultName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    BackupJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupVaultName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    VaultType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    VaultLockState: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    RecoveryPointArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    RecoveryPointLifecycle: Schema.optionalKey(
-      optionalRestJsonMember(Lifecycle),
+    BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    VaultType: optionalKey(optionalRestJsonMember(Schema_String)),
+    VaultLockState: optionalKey(optionalRestJsonMember(Schema_String)),
+    RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    RecoveryPointLifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
+    EncryptionKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    IsEncrypted: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    EncryptionKeyArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    IsEncrypted: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-    ),
-    ResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationDate: Schema.optionalKey(
+    ResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    CompletionDate: Schema.optionalKey(
+    CompletionDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    State: Schema.optionalKey(optionalRestJsonMember(BackupJobState)),
-    StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    PercentDone: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupSizeInBytes: Schema.optionalKey(
+    State: optionalKey(optionalRestJsonMember(BackupJobState)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    PercentDone: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupSizeInBytes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreatedBy: optionalKey(optionalRestJsonMember(RecoveryPointCreator)),
+    ExpectedCompletionDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreatedBy: Schema.optionalKey(optionalRestJsonMember(RecoveryPointCreator)),
-    ExpectedCompletionDate: Schema.optionalKey(
+    StartBy: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    StartBy: Schema.optionalKey(
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+    ),
+    BytesTransferred: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    BackupOptions: optionalKey(optionalRestJsonMember(BackupOptions)),
+    BackupType: optionalKey(optionalRestJsonMember(Schema_String)),
+    ParentJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    IsParent: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
+    ),
+    ResourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    InitiationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
-    ),
-    BytesTransferred: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    BackupOptions: Schema.optionalKey(optionalRestJsonMember(BackupOptions)),
-    BackupType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ParentJobId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    IsParent: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-    ),
-    ResourceName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    InitiationDate: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-    ),
-    MessageCategory: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    MessageCategory: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "BackupJob" }),
 );
 
 export type BackupJob = typeof BackupJob.Type;
 
 export const CopyAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Lifecycle: Schema.optionalKey(optionalRestJsonMember(Lifecycle)),
-    DestinationBackupVaultArn: Schema.String,
+  Struct({
+    Lifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
+    DestinationBackupVaultArn: Schema_String,
   }).annotate({ identifier: "CopyAction" }),
 );
 
@@ -5148,68 +4623,43 @@ export type CopyAction = typeof CopyAction.Type;
 
 export const DescribeBackupVaultResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      VaultType: Schema.optionalKey(optionalRestJsonMember(VaultType)),
-      VaultState: Schema.optionalKey(optionalRestJsonMember(VaultState)),
-      EncryptionKeyArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      BackupVaultName: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      VaultType: optionalKey(optionalRestJsonMember(VaultType)),
+      VaultState: optionalKey(optionalRestJsonMember(VaultState)),
+      EncryptionKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      CreatorRequestId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      NumberOfRecoveryPoints: Schema.optionalKey(
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+      NumberOfRecoveryPoints: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
       ),
-      Locked: Schema.optionalKey(optionalRestJsonMember(Schema.Boolean)),
-      MinRetentionDays: Schema.optionalKey(
+      Locked: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      MinRetentionDays: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      MaxRetentionDays: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      LockDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      MaxRetentionDays: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      LockDate: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
-      SourceBackupVaultArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      MpaApprovalTeamArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      MpaSessionArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      LatestMpaApprovalTeamUpdate: Schema.optionalKey(
+      SourceBackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      MpaApprovalTeamArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      MpaSessionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      LatestMpaApprovalTeamUpdate: optionalKey(
         optionalRestJsonMember(LatestMpaApprovalTeamUpdate),
       ),
-      EncryptionKeyType: Schema.optionalKey(
-        optionalRestJsonMember(EncryptionKeyType),
-      ),
+      EncryptionKeyType: optionalKey(optionalRestJsonMember(EncryptionKeyType)),
+      ApplianceArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -5218,101 +4668,70 @@ export type DescribeBackupVaultResponseContent =
 
 export const DescribeRecoveryPointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupVaultName: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      BackupVaultName: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+      BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      SourceBackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ResourceType: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
       ),
-      BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      SourceBackupVaultArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      ResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ResourceType: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
-      ),
-      CreatedBy: Schema.optionalKey(
-        optionalRestJsonMember(RecoveryPointCreator),
-      ),
-      IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      Status: Schema.optionalKey(optionalRestJsonMember(RecoveryPointStatus)),
-      StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+      CreatedBy: optionalKey(optionalRestJsonMember(RecoveryPointCreator)),
+      IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Status: optionalKey(optionalRestJsonMember(RecoveryPointStatus)),
+      StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      InitiationDate: Schema.optionalKey(
+      InitiationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      CompletionDate: Schema.optionalKey(
+      CompletionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      BackupSizeInBytes: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
+      BackupSizeInBytes: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      CalculatedLifecycle: Schema.optionalKey(
+      CalculatedLifecycle: optionalKey(
         optionalRestJsonMember(CalculatedLifecycle),
       ),
-      Lifecycle: Schema.optionalKey(optionalRestJsonMember(Lifecycle)),
-      EncryptionKeyArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      Lifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
+      EncryptionKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      IsEncrypted: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      IsEncrypted: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-      ),
-      StorageClass: Schema.optionalKey(optionalRestJsonMember(StorageClass)),
-      LastRestoreTime: Schema.optionalKey(
+      StorageClass: optionalKey(optionalRestJsonMember(StorageClass)),
+      LastRestoreTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ParentRecoveryPointArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      ParentRecoveryPointArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      CompositeMemberIdentifier: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      CompositeMemberIdentifier: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      IsParent: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+      IsParent: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      ResourceName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      VaultType: Schema.optionalKey(optionalRestJsonMember(VaultType)),
-      IndexStatus: Schema.optionalKey(optionalRestJsonMember(IndexStatus)),
-      IndexStatusMessage: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      EncryptionKeyType: Schema.optionalKey(
-        optionalRestJsonMember(EncryptionKeyType),
-      ),
-      ScanResults: Schema.optionalKey(
+      ResourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+      VaultType: optionalKey(optionalRestJsonMember(VaultType)),
+      IndexStatus: optionalKey(optionalRestJsonMember(IndexStatus)),
+      IndexStatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      EncryptionKeyType: optionalKey(optionalRestJsonMember(EncryptionKeyType)),
+      ScanResults: optionalKey(
         optionalRestJsonMember(
-          Schema.Array(ScanResult).check(
-            Schema.isMinLength(0).annotate({
-              expected: "a value with a length of at least 0",
-            }),
-            Schema.isMaxLength(5).annotate({
-              expected: "a value with a length of at most 5",
-            }),
-          ),
+          Schema_Array(ScanResult).check(isMinLength(0), isMaxLength(5)),
         ),
       ),
     }),
@@ -5322,85 +4741,65 @@ export type DescribeRecoveryPointResponseContent =
   typeof DescribeRecoveryPointResponseContent.Type;
 
 export const RecoveryPointByBackupVault = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RecoveryPointArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupVaultName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+  Struct({
+    RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupVaultName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    BackupVaultArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    SourceBackupVaultArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    BackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    SourceBackupVaultArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    ResourceArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    ResourceType: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern_10)),
-    ),
-    CreatedBy: Schema.optionalKey(optionalRestJsonMember(RecoveryPointCreator)),
-    IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Status: Schema.optionalKey(optionalRestJsonMember(RecoveryPointStatus)),
-    StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationDate: Schema.optionalKey(
+    CreatedBy: optionalKey(optionalRestJsonMember(RecoveryPointCreator)),
+    IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    Status: optionalKey(optionalRestJsonMember(RecoveryPointStatus)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    InitiationDate: Schema.optionalKey(
+    InitiationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    CompletionDate: Schema.optionalKey(
+    CompletionDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    BackupSizeInBytes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    BackupSizeInBytes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CalculatedLifecycle: Schema.optionalKey(
+    CalculatedLifecycle: optionalKey(
       optionalRestJsonMember(CalculatedLifecycle),
     ),
-    Lifecycle: Schema.optionalKey(optionalRestJsonMember(Lifecycle)),
-    EncryptionKeyArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    IsEncrypted: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    Lifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
+    EncryptionKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    IsEncrypted: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    LastRestoreTime: Schema.optionalKey(
+    LastRestoreTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ParentRecoveryPointArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    ParentRecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CompositeMemberIdentifier: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    CompositeMemberIdentifier: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    IsParent: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    IsParent: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
-    ),
-    ResourceName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    VaultType: Schema.optionalKey(optionalRestJsonMember(VaultType)),
-    IndexStatus: Schema.optionalKey(optionalRestJsonMember(IndexStatus)),
-    IndexStatusMessage: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    EncryptionKeyType: Schema.optionalKey(
-      optionalRestJsonMember(EncryptionKeyType),
-    ),
-    AggregatedScanResult: Schema.optionalKey(
+    ResourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    VaultType: optionalKey(optionalRestJsonMember(VaultType)),
+    IndexStatus: optionalKey(optionalRestJsonMember(IndexStatus)),
+    IndexStatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    EncryptionKeyType: optionalKey(optionalRestJsonMember(EncryptionKeyType)),
+    AggregatedScanResult: optionalKey(
       optionalRestJsonMember(AggregatedScanResult),
     ),
   }).annotate({ identifier: "RecoveryPointByBackupVault" }),
@@ -5409,44 +4808,32 @@ export const RecoveryPointByBackupVault = /* @__PURE__ */ initializeSchema(() =>
 export type RecoveryPointByBackupVault = typeof RecoveryPointByBackupVault.Type;
 
 export const RecoveryPointByResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RecoveryPointArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CreationDate: Schema.optionalKey(
+  Struct({
+    RecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationDate: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Status: Schema.optionalKey(optionalRestJsonMember(RecoveryPointStatus)),
-    StatusMessage: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    EncryptionKeyArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    BackupSizeBytes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    Status: optionalKey(optionalRestJsonMember(RecoveryPointStatus)),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    EncryptionKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    BackupSizeBytes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    BackupVaultName: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    BackupVaultName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    IsParent: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean.annotate({ default: false })),
+    IsParent: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    ParentRecoveryPointArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    ResourceName: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    VaultType: Schema.optionalKey(optionalRestJsonMember(VaultType)),
-    IndexStatus: Schema.optionalKey(optionalRestJsonMember(IndexStatus)),
-    IndexStatusMessage: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    EncryptionKeyType: Schema.optionalKey(
-      optionalRestJsonMember(EncryptionKeyType),
-    ),
-    AggregatedScanResult: Schema.optionalKey(
+    ParentRecoveryPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    VaultType: optionalKey(optionalRestJsonMember(VaultType)),
+    IndexStatus: optionalKey(optionalRestJsonMember(IndexStatus)),
+    IndexStatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    EncryptionKeyType: optionalKey(optionalRestJsonMember(EncryptionKeyType)),
+    AggregatedScanResult: optionalKey(
       optionalRestJsonMember(AggregatedScanResult),
     ),
   }).annotate({ identifier: "RecoveryPointByResource" }),
@@ -5456,8 +4843,8 @@ export type RecoveryPointByResource = typeof RecoveryPointByResource.Type;
 
 export const DescribeReportJobResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ReportJob: Schema.optionalKey(optionalRestJsonMember(ReportJob)),
+    Struct({
+      ReportJob: optionalKey(optionalRestJsonMember(ReportJob)),
     }),
   );
 
@@ -5466,11 +4853,9 @@ export type DescribeReportJobResponseContent =
 
 export const ListReportJobsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ReportJobs: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ReportJob)),
-      ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      ReportJobs: optionalKey(optionalRestJsonMember(Schema_Array(ReportJob))),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -5478,19 +4863,15 @@ export type ListReportJobsResponseContent =
   typeof ListReportJobsResponseContent.Type;
 
 export const BackupSelection = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SelectionName: Schema.String.check(schemaPattern_10),
-    IamRoleArn: Schema.String,
-    Resources: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
+  Struct({
+    SelectionName: Schema_String.check(schemaPattern_10),
+    IamRoleArn: Schema_String,
+    Resources: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    ListOfTags: optionalKey(optionalRestJsonMember(Schema_Array(Condition))),
+    NotResources: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    ListOfTags: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Condition)),
-    ),
-    NotResources: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(Schema.String)),
-    ),
-    Conditions: Schema.optionalKey(optionalRestJsonMember(Conditions)),
+    Conditions: optionalKey(optionalRestJsonMember(Conditions)),
   }).annotate({ identifier: "BackupSelection" }),
 );
 
@@ -5498,18 +4879,16 @@ export type BackupSelection = typeof BackupSelection.Type;
 
 export const RestoreTestingPlanForCreate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       RecoveryPointSelection: RestoreTestingRecoveryPointSelection,
-      RestoreTestingPlanName: Schema.String,
-      ScheduleExpression: Schema.String,
-      ScheduleExpressionTimezone: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      RestoreTestingPlanName: Schema_String,
+      ScheduleExpression: Schema_String,
+      ScheduleExpressionTimezone: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      StartWindowHours: Schema.optionalKey(
+      StartWindowHours: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "RestoreTestingPlanForCreate" }),
@@ -5519,37 +4898,31 @@ export type RestoreTestingPlanForCreate =
   typeof RestoreTestingPlanForCreate.Type;
 
 export const RestoreTestingPlanForGet = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CreationTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    CreationTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    CreatorRequestId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    LastExecutionTime: Schema.optionalKey(
+    CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    LastExecutionTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    LastUpdateTime: Schema.optionalKey(
+    LastUpdateTime: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
     RecoveryPointSelection: RestoreTestingRecoveryPointSelection,
-    RestoreTestingPlanArn: Schema.String,
-    RestoreTestingPlanName: Schema.String,
-    ScheduleExpression: Schema.String,
-    ScheduleExpressionTimezone: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    RestoreTestingPlanArn: Schema_String,
+    RestoreTestingPlanName: Schema_String,
+    ScheduleExpression: Schema_String,
+    ScheduleExpressionTimezone: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    StartWindowHours: Schema.optionalKey(
+    StartWindowHours: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.annotate({ default: 0 }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "RestoreTestingPlanForGet" }),
@@ -5559,21 +4932,17 @@ export type RestoreTestingPlanForGet = typeof RestoreTestingPlanForGet.Type;
 
 export const RestoreTestingPlanForUpdate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RecoveryPointSelection: Schema.optionalKey(
+    Struct({
+      RecoveryPointSelection: optionalKey(
         optionalRestJsonMember(RestoreTestingRecoveryPointSelection),
       ),
-      ScheduleExpression: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      ScheduleExpression: optionalKey(optionalRestJsonMember(Schema_String)),
+      ScheduleExpressionTimezone: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      ScheduleExpressionTimezone: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      StartWindowHours: Schema.optionalKey(
+      StartWindowHours: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "RestoreTestingPlanForUpdate" }),
@@ -5584,24 +4953,22 @@ export type RestoreTestingPlanForUpdate =
 
 export const RestoreTestingSelectionForCreate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IamRoleArn: Schema.String,
-      ProtectedResourceArns: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      IamRoleArn: Schema_String,
+      ProtectedResourceArns: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      ProtectedResourceConditions: Schema.optionalKey(
+      ProtectedResourceConditions: optionalKey(
         optionalRestJsonMember(ProtectedResourceConditions),
       ),
-      ProtectedResourceType: Schema.String,
-      RestoreMetadataOverrides: Schema.optionalKey(
+      ProtectedResourceType: Schema_String,
+      RestoreMetadataOverrides: optionalKey(
         optionalRestJsonMember(SensitiveStringMap),
       ),
-      RestoreTestingSelectionName: Schema.String,
-      ValidationWindowHours: Schema.optionalKey(
+      RestoreTestingSelectionName: Schema_String,
+      ValidationWindowHours: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "RestoreTestingSelectionForCreate" }),
@@ -5612,31 +4979,27 @@ export type RestoreTestingSelectionForCreate =
 
 export const RestoreTestingSelectionForGet = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CreationTime: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+    Struct({
+      CreationTime: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
-      CreatorRequestId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+      IamRoleArn: Schema_String,
+      ProtectedResourceArns: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      IamRoleArn: Schema.String,
-      ProtectedResourceArns: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
-      ),
-      ProtectedResourceConditions: Schema.optionalKey(
+      ProtectedResourceConditions: optionalKey(
         optionalRestJsonMember(ProtectedResourceConditions),
       ),
-      ProtectedResourceType: Schema.String,
-      RestoreMetadataOverrides: Schema.optionalKey(
+      ProtectedResourceType: Schema_String,
+      RestoreMetadataOverrides: optionalKey(
         optionalRestJsonMember(SensitiveStringMap),
       ),
-      RestoreTestingPlanName: Schema.String,
-      RestoreTestingSelectionName: Schema.String,
-      ValidationWindowHours: Schema.optionalKey(
+      RestoreTestingPlanName: Schema_String,
+      RestoreTestingSelectionName: Schema_String,
+      ValidationWindowHours: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "RestoreTestingSelectionForGet" }),
@@ -5647,22 +5010,20 @@ export type RestoreTestingSelectionForGet =
 
 export const RestoreTestingSelectionForUpdate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IamRoleArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ProtectedResourceArns: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(Schema.String)),
+    Struct({
+      IamRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ProtectedResourceArns: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      ProtectedResourceConditions: Schema.optionalKey(
+      ProtectedResourceConditions: optionalKey(
         optionalRestJsonMember(ProtectedResourceConditions),
       ),
-      RestoreMetadataOverrides: Schema.optionalKey(
+      RestoreMetadataOverrides: optionalKey(
         optionalRestJsonMember(SensitiveStringMap),
       ),
-      ValidationWindowHours: Schema.optionalKey(
+      ValidationWindowHours: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ default: 0 }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
         ),
       ),
     }).annotate({ identifier: "RestoreTestingSelectionForUpdate" }),
@@ -5673,26 +5034,22 @@ export type RestoreTestingSelectionForUpdate =
 
 export const RestoreAccessBackupVaultListMember =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RestoreAccessBackupVaultArn: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
+    Struct({
+      RestoreAccessBackupVaultArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
       ),
-      CreationDate: Schema.optionalKey(
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      ApprovalDate: Schema.optionalKey(
+      ApprovalDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      VaultState: Schema.optionalKey(optionalRestJsonMember(VaultState)),
-      LatestRevokeRequest: Schema.optionalKey(
+      VaultState: optionalKey(optionalRestJsonMember(VaultState)),
+      LatestRevokeRequest: optionalKey(
         optionalRestJsonMember(LatestRevokeRequest),
       ),
     }).annotate({ identifier: "RestoreAccessBackupVaultListMember" }),
@@ -5702,32 +5059,24 @@ export type RestoreAccessBackupVaultListMember =
   typeof RestoreAccessBackupVaultListMember.Type;
 
 export const CreateFrameworkInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FrameworkName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+  Struct({
+    FrameworkName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_5,
     ),
-    FrameworkDescription: Schema.optionalKey(
+    FrameworkDescription: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
           schemaPattern_6,
         ),
       ),
     ),
-    FrameworkControls: Schema.Array(FrameworkControl),
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    FrameworkTags: Schema.optionalKey(optionalRestJsonMember(StringMap)),
+    FrameworkControls: Schema_Array(FrameworkControl),
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    FrameworkTags: optionalKey(optionalRestJsonMember(StringMap)),
   }),
 );
 
@@ -5735,53 +5084,37 @@ export type CreateFrameworkInput = typeof CreateFrameworkInput.Type;
 
 export const DescribeFrameworkResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      FrameworkName: Schema.optionalKey(
+    Struct({
+      FrameworkName: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(256).annotate({
-              expected: "a string with at most 256 code points",
-            }),
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_5,
           ),
         ),
       ),
-      FrameworkArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      FrameworkDescription: Schema.optionalKey(
+      FrameworkArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      FrameworkDescription: optionalKey(
         optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinCodePoints(0).annotate({
-              expected: "a string with at least 0 code points",
-            }),
-            Schema.isMaxCodePoints(1024).annotate({
-              expected: "a string with at most 1024 code points",
-            }),
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(1024),
             schemaPattern_6,
           ),
         ),
       ),
-      FrameworkControls: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(FrameworkControl)),
+      FrameworkControls: optionalKey(
+        optionalRestJsonMember(Schema_Array(FrameworkControl)),
       ),
-      CreationTime: Schema.optionalKey(
+      CreationTime: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      DeploymentStatus: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      FrameworkStatus: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      IdempotencyToken: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+      DeploymentStatus: optionalKey(optionalRestJsonMember(Schema_String)),
+      FrameworkStatus: optionalKey(optionalRestJsonMember(Schema_String)),
+      IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -5789,33 +5122,25 @@ export type DescribeFrameworkResponseContent =
   typeof DescribeFrameworkResponseContent.Type;
 
 export const UpdateFrameworkInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FrameworkName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(256).annotate({
-        expected: "a string with at most 256 code points",
-      }),
+  Struct({
+    FrameworkName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_5,
     ),
-    FrameworkDescription: Schema.optionalKey(
+    FrameworkDescription: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
           schemaPattern_6,
         ),
       ),
     ),
-    FrameworkControls: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(FrameworkControl)),
+    FrameworkControls: optionalKey(
+      optionalRestJsonMember(Schema_Array(FrameworkControl)),
     ),
-    IdempotencyToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    IdempotencyToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -5823,10 +5148,10 @@ export type UpdateFrameworkInput = typeof UpdateFrameworkInput.Type;
 
 export const ListBackupPlanVersionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupPlanVersionsList: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(BackupPlansListMember)),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlanVersionsList: optionalKey(
+        optionalRestJsonMember(Schema_Array(BackupPlansListMember)),
       ),
     }),
   );
@@ -5836,10 +5161,10 @@ export type ListBackupPlanVersionsResponseContent =
 
 export const ListBackupPlansResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupPlansList: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(BackupPlansListMember)),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlansList: optionalKey(
+        optionalRestJsonMember(Schema_Array(BackupPlansListMember)),
       ),
     }),
 );
@@ -5849,9 +5174,9 @@ export type ListBackupPlansResponseContent =
 
 export const ListScanJobsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      ScanJobs: Schema.Array(ScanJob),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      ScanJobs: Schema_Array(ScanJob),
     }),
 );
 
@@ -5860,8 +5185,8 @@ export type ListScanJobsResponseContent =
 
 export const DescribeCopyJobResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CopyJob: Schema.optionalKey(optionalRestJsonMember(CopyJob)),
+    Struct({
+      CopyJob: optionalKey(optionalRestJsonMember(CopyJob)),
     }),
 );
 
@@ -5870,11 +5195,9 @@ export type DescribeCopyJobResponseContent =
 
 export const ListCopyJobsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CopyJobs: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(CopyJob)),
-      ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      CopyJobs: optionalKey(optionalRestJsonMember(Schema_Array(CopyJob))),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -5883,11 +5206,9 @@ export type ListCopyJobsResponseContent =
 
 export const ListBackupJobsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupJobs: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(BackupJob)),
-      ),
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    Struct({
+      BackupJobs: optionalKey(optionalRestJsonMember(Schema_Array(BackupJob))),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -5895,45 +5216,32 @@ export type ListBackupJobsResponseContent =
   typeof ListBackupJobsResponseContent.Type;
 
 export const BackupRuleInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RuleName: Schema.String.check(schemaPattern_10),
-    TargetBackupVaultName: Schema.String.check(schemaPattern),
-    TargetLogicallyAirGappedBackupVaultArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+  Struct({
+    RuleName: Schema_String.check(schemaPattern_10),
+    TargetBackupVaultName: Schema_String.check(schemaPattern),
+    TargetLogicallyAirGappedBackupVaultArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    ScheduleExpression: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    ScheduleExpression: optionalKey(optionalRestJsonMember(Schema_String)),
+    StartWindowMinutes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    StartWindowMinutes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    CompletionWindowMinutes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CompletionWindowMinutes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    Lifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
+    RecoveryPointTags: optionalKey(optionalRestJsonMember(Tags)),
+    CopyActions: optionalKey(optionalRestJsonMember(Schema_Array(CopyAction))),
+    EnableContinuousBackup: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    ScheduleExpressionTimezone: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    Lifecycle: Schema.optionalKey(optionalRestJsonMember(Lifecycle)),
-    RecoveryPointTags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-    CopyActions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(CopyAction)),
+    IndexActions: optionalKey(
+      optionalRestJsonMember(Schema_Array(IndexAction)),
     ),
-    EnableContinuousBackup: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    ScheduleExpressionTimezone: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    IndexActions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(IndexAction)),
-    ),
-    ScanActions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ScanAction)),
+    ScanActions: optionalKey(optionalRestJsonMember(Schema_Array(ScanAction))),
+    LocalBackupConfiguration: optionalKey(
+      optionalRestJsonMember(LocalBackupConfiguration),
     ),
   }).annotate({ identifier: "BackupRuleInput" }),
 );
@@ -5941,46 +5249,33 @@ export const BackupRuleInput = /* @__PURE__ */ initializeSchema(() =>
 export type BackupRuleInput = typeof BackupRuleInput.Type;
 
 export const BackupRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RuleName: Schema.String.check(schemaPattern_10),
-    TargetBackupVaultName: Schema.String.check(schemaPattern),
-    TargetLogicallyAirGappedBackupVaultArn: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+  Struct({
+    RuleName: Schema_String.check(schemaPattern_10),
+    TargetBackupVaultName: Schema_String.check(schemaPattern),
+    TargetLogicallyAirGappedBackupVaultArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    ScheduleExpression: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
+    ScheduleExpression: optionalKey(optionalRestJsonMember(Schema_String)),
+    StartWindowMinutes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    StartWindowMinutes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    CompletionWindowMinutes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    CompletionWindowMinutes: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
+    Lifecycle: optionalKey(optionalRestJsonMember(Lifecycle)),
+    RecoveryPointTags: optionalKey(optionalRestJsonMember(Tags)),
+    RuleId: optionalKey(optionalRestJsonMember(Schema_String)),
+    CopyActions: optionalKey(optionalRestJsonMember(Schema_Array(CopyAction))),
+    EnableContinuousBackup: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    ScheduleExpressionTimezone: optionalKey(
+      optionalRestJsonMember(Schema_String),
     ),
-    Lifecycle: Schema.optionalKey(optionalRestJsonMember(Lifecycle)),
-    RecoveryPointTags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-    RuleId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    CopyActions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(CopyAction)),
+    IndexActions: optionalKey(
+      optionalRestJsonMember(Schema_Array(IndexAction)),
     ),
-    EnableContinuousBackup: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Boolean),
-    ),
-    ScheduleExpressionTimezone: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String),
-    ),
-    IndexActions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(IndexAction)),
-    ),
-    ScanActions: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ScanAction)),
+    ScanActions: optionalKey(optionalRestJsonMember(Schema_Array(ScanAction))),
+    LocalBackupConfiguration: optionalKey(
+      optionalRestJsonMember(LocalBackupConfiguration),
     ),
   }).annotate({ identifier: "BackupRule" }),
 );
@@ -5989,10 +5284,10 @@ export type BackupRule = typeof BackupRule.Type;
 
 export const ListRecoveryPointsByBackupVaultResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RecoveryPoints: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(RecoveryPointByBackupVault)),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      RecoveryPoints: optionalKey(
+        optionalRestJsonMember(Schema_Array(RecoveryPointByBackupVault)),
       ),
     }),
   );
@@ -6002,10 +5297,10 @@ export type ListRecoveryPointsByBackupVaultResponseContent =
 
 export const ListRecoveryPointsByResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RecoveryPoints: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(RecoveryPointByResource)),
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      RecoveryPoints: optionalKey(
+        optionalRestJsonMember(Schema_Array(RecoveryPointByResource)),
       ),
     }),
   );
@@ -6014,10 +5309,10 @@ export type ListRecoveryPointsByResourceResponseContent =
   typeof ListRecoveryPointsByResourceResponseContent.Type;
 
 export const CreateBackupSelectionInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanId: Schema.String,
+  Struct({
+    BackupPlanId: Schema_String,
     BackupSelection: BackupSelection,
-    CreatorRequestId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -6025,22 +5320,16 @@ export type CreateBackupSelectionInput = typeof CreateBackupSelectionInput.Type;
 
 export const GetBackupSelectionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupSelection: Schema.optionalKey(
-        optionalRestJsonMember(BackupSelection),
-      ),
-      SelectionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      BackupSelection: optionalKey(optionalRestJsonMember(BackupSelection)),
+      SelectionId: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      CreatorRequestId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -6049,12 +5338,10 @@ export type GetBackupSelectionResponseContent =
 
 export const CreateRestoreTestingPlanInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CreatorRequestId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
+    Struct({
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
       RestoreTestingPlan: RestoreTestingPlanForCreate,
-      Tags: Schema.optionalKey(optionalRestJsonMember(SensitiveStringMap)),
+      Tags: optionalKey(optionalRestJsonMember(SensitiveStringMap)),
     }),
 );
 
@@ -6063,7 +5350,7 @@ export type CreateRestoreTestingPlanInput =
 
 export const GetRestoreTestingPlanResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       RestoreTestingPlan: RestoreTestingPlanForGet,
     }),
   );
@@ -6073,9 +5360,9 @@ export type GetRestoreTestingPlanResponseContent =
 
 export const UpdateRestoreTestingPlanInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       RestoreTestingPlan: RestoreTestingPlanForUpdate,
-      RestoreTestingPlanName: Schema.String,
+      RestoreTestingPlanName: Schema_String,
     }),
 );
 
@@ -6084,11 +5371,9 @@ export type UpdateRestoreTestingPlanInput =
 
 export const CreateRestoreTestingSelectionInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CreatorRequestId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      RestoreTestingPlanName: Schema.String,
+    Struct({
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+      RestoreTestingPlanName: Schema_String,
       RestoreTestingSelection: RestoreTestingSelectionForCreate,
     }),
   );
@@ -6098,7 +5383,7 @@ export type CreateRestoreTestingSelectionInput =
 
 export const GetRestoreTestingSelectionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       RestoreTestingSelection: RestoreTestingSelectionForGet,
     }),
   );
@@ -6108,10 +5393,10 @@ export type GetRestoreTestingSelectionResponseContent =
 
 export const UpdateRestoreTestingSelectionInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RestoreTestingPlanName: Schema.String,
+    Struct({
+      RestoreTestingPlanName: Schema_String,
       RestoreTestingSelection: RestoreTestingSelectionForUpdate,
-      RestoreTestingSelectionName: Schema.String,
+      RestoreTestingSelectionName: Schema_String,
     }),
   );
 
@@ -6120,11 +5405,11 @@ export type UpdateRestoreTestingSelectionInput =
 
 export const ListRestoreAccessBackupVaultsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      RestoreAccessBackupVaults: Schema.optionalKey(
+    Struct({
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      RestoreAccessBackupVaults: optionalKey(
         optionalRestJsonMember(
-          Schema.Array(RestoreAccessBackupVaultListMember),
+          Schema_Array(RestoreAccessBackupVaultListMember),
         ),
       ),
     }),
@@ -6134,14 +5419,14 @@ export type ListRestoreAccessBackupVaultsResponseContent =
   typeof ListRestoreAccessBackupVaultsResponseContent.Type;
 
 export const BackupPlanInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanName: Schema.String,
-    Rules: Schema.Array(BackupRuleInput),
-    AdvancedBackupSettings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(AdvancedBackupSetting)),
+  Struct({
+    BackupPlanName: Schema_String,
+    Rules: Schema_Array(BackupRuleInput),
+    AdvancedBackupSettings: optionalKey(
+      optionalRestJsonMember(Schema_Array(AdvancedBackupSetting)),
     ),
-    ScanSettings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ScanSetting)),
+    ScanSettings: optionalKey(
+      optionalRestJsonMember(Schema_Array(ScanSetting)),
     ),
   }).annotate({ identifier: "BackupPlanInput" }),
 );
@@ -6149,14 +5434,14 @@ export const BackupPlanInput = /* @__PURE__ */ initializeSchema(() =>
 export type BackupPlanInput = typeof BackupPlanInput.Type;
 
 export const BackupPlan = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanName: Schema.String,
-    Rules: Schema.Array(BackupRule),
-    AdvancedBackupSettings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(AdvancedBackupSetting)),
+  Struct({
+    BackupPlanName: Schema_String,
+    Rules: Schema_Array(BackupRule),
+    AdvancedBackupSettings: optionalKey(
+      optionalRestJsonMember(Schema_Array(AdvancedBackupSetting)),
     ),
-    ScanSettings: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ScanSetting)),
+    ScanSettings: optionalKey(
+      optionalRestJsonMember(Schema_Array(ScanSetting)),
     ),
   }).annotate({ identifier: "BackupPlan" }),
 );
@@ -6164,18 +5449,18 @@ export const BackupPlan = /* @__PURE__ */ initializeSchema(() =>
 export type BackupPlan = typeof BackupPlan.Type;
 
 export const CreateBackupPlanInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     BackupPlan: BackupPlanInput,
-    BackupPlanTags: Schema.optionalKey(optionalRestJsonMember(Tags)),
-    CreatorRequestId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+    BackupPlanTags: optionalKey(optionalRestJsonMember(Tags)),
+    CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type CreateBackupPlanInput = typeof CreateBackupPlanInput.Type;
 
 export const UpdateBackupPlanInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupPlanId: Schema.String,
+  Struct({
+    BackupPlanId: Schema_String,
     BackupPlan: BackupPlanInput,
   }),
 );
@@ -6184,40 +5469,32 @@ export type UpdateBackupPlanInput = typeof UpdateBackupPlanInput.Type;
 
 export const GetBackupPlanResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      BackupPlan: Schema.optionalKey(optionalRestJsonMember(BackupPlan)),
-      BackupPlanId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      BackupPlanArn: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      VersionId: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-      CreatorRequestId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String),
-      ),
-      CreationDate: Schema.optionalKey(
+    Struct({
+      BackupPlan: optionalKey(optionalRestJsonMember(BackupPlan)),
+      BackupPlanId: optionalKey(optionalRestJsonMember(Schema_String)),
+      BackupPlanArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      VersionId: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreatorRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      DeletionDate: Schema.optionalKey(
+      DeletionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      LastExecutionDate: Schema.optionalKey(
+      LastExecutionDate: optionalKey(
         optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      AdvancedBackupSettings: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(AdvancedBackupSetting)),
+      AdvancedBackupSettings: optionalKey(
+        optionalRestJsonMember(Schema_Array(AdvancedBackupSetting)),
       ),
-      ScheduledRunsPreview: Schema.optionalKey(
-        optionalRestJsonMember(Schema.Array(ScheduledPlanExecutionMember)),
+      ScheduledRunsPreview: optionalKey(
+        optionalRestJsonMember(Schema_Array(ScheduledPlanExecutionMember)),
       ),
     }),
 );
@@ -6227,8 +5504,8 @@ export type GetBackupPlanResponseContent =
 
 export const GetBackupPlanFromJSONResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupPlan: Schema.optionalKey(optionalRestJsonMember(BackupPlan)),
+    Struct({
+      BackupPlan: optionalKey(optionalRestJsonMember(BackupPlan)),
     }),
   );
 
@@ -6237,10 +5514,8 @@ export type GetBackupPlanFromJSONResponseContent =
 
 export const GetBackupPlanFromTemplateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BackupPlanDocument: Schema.optionalKey(
-        optionalRestJsonMember(BackupPlan),
-      ),
+    Struct({
+      BackupPlanDocument: optionalKey(optionalRestJsonMember(BackupPlan)),
     }),
   );
 

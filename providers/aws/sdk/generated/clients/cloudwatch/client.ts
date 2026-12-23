@@ -1,9 +1,127 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AssociateDatasetKmsKeyInput,
+  ConcurrentModificationException,
+  ConflictException,
+  CreateResourceMetricsConfigurationInput,
+  CreateResourceMetricsConfigurationOutput,
+  DashboardInvalidInputError,
+  DashboardNotFoundError,
+  DeleteAlarmMuteRuleInput,
+  DeleteAlarmsInput,
+  DeleteAnomalyDetectorInput,
+  DeleteDashboardsInput,
+  DeleteInsightRulesInput,
+  DeleteInsightRulesOutput,
+  DeleteMetricDataQueryDefinitionInput,
+  DeleteMetricStreamInput,
+  DeleteResourceMetricsConfigurationInput,
+  DescribeAlarmContributorsInput,
+  DescribeAlarmContributorsOutput,
+  DescribeAlarmHistoryInput,
+  DescribeAlarmHistoryOutput,
+  DescribeAlarmsForMetricInput,
+  DescribeAlarmsForMetricOutput,
+  DescribeAlarmsInput,
+  DescribeAlarmsOutput,
+  DescribeAnomalyDetectorsInput,
+  DescribeAnomalyDetectorsOutput,
+  DescribeInsightRulesInput,
+  DescribeInsightRulesOutput,
+  DisableAlarmActionsInput,
+  DisableInsightRulesInput,
+  DisableInsightRulesOutput,
+  DisassociateDatasetKmsKeyInput,
+  EnableAlarmActionsInput,
+  EnableInsightRulesInput,
+  EnableInsightRulesOutput,
+  GetAlarmMuteRuleInput,
+  GetAlarmMuteRuleOutput,
+  GetDashboardInput,
+  GetDashboardOutput,
+  GetDatasetInput,
+  GetDatasetOutput,
+  GetInsightRuleReportInput,
+  GetInsightRuleReportOutput,
+  GetMetricDataInput,
+  GetMetricDataOutput,
+  GetMetricDataQueryDefinitionInput,
+  GetMetricDataQueryDefinitionOutput,
+  GetMetricStatisticsInput,
+  GetMetricStatisticsOutput,
+  GetMetricStreamInput,
+  GetMetricStreamOutput,
+  GetMetricWidgetImageInput,
+  GetMetricWidgetImageOutput,
+  GetOTelEnrichmentInput,
+  GetOTelEnrichmentOutput,
+  GetResourceMetricsConfigurationInput,
+  GetResourceMetricsConfigurationOutput,
+  InternalServiceFault,
+  InvalidFormatFault,
+  InvalidNextToken,
+  InvalidParameterCombinationException,
+  InvalidParameterValueException,
+  KmsAccessDeniedException,
+  KmsKeyDisabledException,
+  KmsKeyNotFoundException,
+  LimitExceededException,
+  LimitExceededFault,
+  ListAlarmMuteRulesInput,
+  ListAlarmMuteRulesOutput,
+  ListDashboardsInput,
+  ListDashboardsOutput,
+  ListManagedInsightRulesInput,
+  ListManagedInsightRulesOutput,
+  ListMetricDataQueryDefinitionsInput,
+  ListMetricDataQueryDefinitionsOutput,
+  ListMetricStreamsInput,
+  ListMetricStreamsOutput,
+  ListMetricsInput,
+  ListMetricsOutput,
+  ListTagsForResourceInput,
+  ListTagsForResourceOutput,
+  MissingRequiredParameterException,
+  PutAlarmMuteRuleInput,
+  PutAnomalyDetectorInput,
+  PutAnomalyDetectorOutput,
+  PutCompositeAlarmInput,
+  PutDashboardInput,
+  PutDashboardOutput,
+  PutInsightRuleInput,
+  PutLogAlarmInput,
+  PutManagedInsightRulesInput,
+  PutManagedInsightRulesOutput,
+  PutMetricAlarmInput,
+  PutMetricDataInput,
+  PutMetricDataQueryDefinitionInput,
+  PutMetricDataQueryDefinitionOutput,
+  PutMetricStreamInput,
+  PutMetricStreamOutput,
+  ResourceConflict,
+  ResourceNotFound,
+  ResourceNotFoundException,
+  SetAlarmStateInput,
+  StartMetricStreamsInput,
+  StartOTelEnrichmentInput,
+  StartOTelEnrichmentOutput,
+  StopMetricStreamsInput,
+  StopOTelEnrichmentInput,
+  TagResourceInput,
+  UntagResourceInput,
+  UpdateOTelEnrichmentInput,
+  UpdateOTelEnrichmentOutput,
+  UpdateResourceMetricsConfigurationInput,
+  UpdateResourceMetricsConfigurationOutput,
+  ValidationException,
+} from "./schemas.js";
 
 export const cloudWatchService: AwsServiceDefinition = {
   service: "com.amazonaws.cloudwatch#GraniteServiceVersion20100801",
@@ -144,130 +262,130 @@ export const cloudWatchService: AwsServiceDefinition = {
 const cloudWatchErrorKmsAccessDeniedException = {
   name: "KmsAccessDeniedException",
   retryable: null,
-  schema: Schemas.KmsAccessDeniedException,
+  schema: KmsAccessDeniedException,
 };
 
 const cloudWatchErrorKmsKeyDisabledException = {
   name: "KmsKeyDisabledException",
   retryable: null,
-  schema: Schemas.KmsKeyDisabledException,
+  schema: KmsKeyDisabledException,
 };
 
 const cloudWatchErrorKmsKeyNotFoundException = {
   name: "KmsKeyNotFoundException",
   retryable: null,
-  schema: Schemas.KmsKeyNotFoundException,
+  schema: KmsKeyNotFoundException,
 };
 
 const cloudWatchErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   code: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const cloudWatchErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const cloudWatchErrorResourceNotFound = {
   name: "ResourceNotFound",
   code: "ResourceNotFound",
   retryable: null,
-  schema: Schemas.ResourceNotFound,
+  schema: ResourceNotFound,
 };
 
 const cloudWatchErrorResourceConflict = {
   name: "ResourceConflict",
   code: "ResourceConflict",
   retryable: null,
-  schema: Schemas.ResourceConflict,
+  schema: ResourceConflict,
 };
 
 const cloudWatchErrorInvalidParameterCombinationException = {
   name: "InvalidParameterCombinationException",
   code: "InvalidParameterCombination",
   retryable: null,
-  schema: Schemas.InvalidParameterCombinationException,
+  schema: InvalidParameterCombinationException,
 };
 
 const cloudWatchErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   code: "InvalidParameterValue",
   retryable: null,
-  schema: Schemas.InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const cloudWatchErrorMissingRequiredParameterException = {
   name: "MissingRequiredParameterException",
   code: "MissingParameter",
   retryable: null,
-  schema: Schemas.MissingRequiredParameterException,
+  schema: MissingRequiredParameterException,
 };
 
 const cloudWatchErrorInternalServiceFault = {
   name: "InternalServiceFault",
   code: "InternalServiceError",
   retryable: null,
-  schema: Schemas.InternalServiceFault,
+  schema: InternalServiceFault,
 };
 
 const cloudWatchErrorInvalidNextToken = {
   name: "InvalidNextToken",
   code: "InvalidNextToken",
   retryable: null,
-  schema: Schemas.InvalidNextToken,
+  schema: InvalidNextToken,
 };
 
 const cloudWatchErrorLimitExceededException = {
   name: "LimitExceededException",
   code: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const cloudWatchErrorDashboardNotFoundError = {
   name: "DashboardNotFoundError",
   code: "ResourceNotFound",
   retryable: null,
-  schema: Schemas.DashboardNotFoundError,
+  schema: DashboardNotFoundError,
 };
 
 const cloudWatchErrorLimitExceededFault = {
   name: "LimitExceededFault",
   code: "LimitExceeded",
   retryable: null,
-  schema: Schemas.LimitExceededFault,
+  schema: LimitExceededFault,
 };
 
 const cloudWatchErrorDashboardInvalidInputError = {
   name: "DashboardInvalidInputError",
   code: "InvalidParameterInput",
   retryable: null,
-  schema: Schemas.DashboardInvalidInputError,
+  schema: DashboardInvalidInputError,
 };
 
 const cloudWatchErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   code: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas.ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const cloudWatchErrorInvalidFormatFault = {
   name: "InvalidFormatFault",
   code: "InvalidFormat",
   retryable: null,
-  schema: Schemas.InvalidFormatFault,
+  schema: InvalidFormatFault,
 };
 
 const cloudWatchErrorValidationException = {
   name: "ValidationException",
   code: "ValidationError",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const associateDatasetKmsKeyOperation = () =>
@@ -280,13 +398,13 @@ const associateDatasetKmsKeyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.AssociateDatasetKmsKeyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateDatasetKmsKeyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.AssociateDatasetKmsKeyInput,
+    input: AssociateDatasetKmsKeyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorKmsAccessDeniedException,
@@ -308,14 +426,14 @@ const createResourceMetricsConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.CreateResourceMetricsConfigurationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateResourceMetricsConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.CreateResourceMetricsConfigurationInput,
-    output: Schemas.CreateResourceMetricsConfigurationOutput,
+    input: CreateResourceMetricsConfigurationInput,
+    output: CreateResourceMetricsConfigurationOutput,
     errors: [
       cloudWatchErrorResourceNotFoundException,
       cloudWatchErrorConflictException,
@@ -332,13 +450,13 @@ const deleteAlarmMuteRuleOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteAlarmMuteRuleInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAlarmMuteRuleInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteAlarmMuteRuleInput,
+    input: DeleteAlarmMuteRuleInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [],
   }) as const;
@@ -353,13 +471,13 @@ const deleteAlarmsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteAlarmsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAlarmsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteAlarmsInput,
+    input: DeleteAlarmsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [cloudWatchErrorResourceNotFound, cloudWatchErrorResourceConflict],
   }) as const;
@@ -374,13 +492,13 @@ const deleteAnomalyDetectorOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteAnomalyDetectorInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAnomalyDetectorInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteAnomalyDetectorInput,
+    input: DeleteAnomalyDetectorInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidParameterCombinationException,
@@ -401,13 +519,13 @@ const deleteDashboardsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteDashboardsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDashboardsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteDashboardsInput,
+    input: DeleteDashboardsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidParameterValueException,
@@ -426,18 +544,40 @@ const deleteInsightRulesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteInsightRulesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteInsightRulesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteInsightRulesInput,
-    output: Schemas.DeleteInsightRulesOutput,
+    input: DeleteInsightRulesInput,
+    output: DeleteInsightRulesOutput,
     errors: [
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorMissingRequiredParameterException,
     ],
+  }) as const;
+
+const deleteMetricDataQueryDefinitionOperation = () =>
+  ({
+    name: "DeleteMetricDataQueryDefinition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "GraniteServiceVersion20100801.DeleteMetricDataQueryDefinition",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: DeleteMetricDataQueryDefinitionInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: DeleteMetricDataQueryDefinitionInput,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [],
   }) as const;
 
 const deleteMetricStreamOperation = () =>
@@ -450,13 +590,13 @@ const deleteMetricStreamOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteMetricStreamInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteMetricStreamInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteMetricStreamInput,
+    input: DeleteMetricStreamInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidParameterValueException,
@@ -476,13 +616,13 @@ const deleteResourceMetricsConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DeleteResourceMetricsConfigurationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResourceMetricsConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DeleteResourceMetricsConfigurationInput,
+    input: DeleteResourceMetricsConfigurationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [cloudWatchErrorResourceNotFoundException],
   }) as const;
@@ -497,14 +637,14 @@ const describeAlarmContributorsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeAlarmContributorsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAlarmContributorsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeAlarmContributorsInput,
-    output: Schemas.DescribeAlarmContributorsOutput,
+    input: DescribeAlarmContributorsInput,
+    output: DescribeAlarmContributorsOutput,
     errors: [
       cloudWatchErrorInvalidNextToken,
       cloudWatchErrorResourceNotFoundException,
@@ -525,14 +665,14 @@ const describeAlarmHistoryOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeAlarmHistoryInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAlarmHistoryInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeAlarmHistoryInput,
-    output: Schemas.DescribeAlarmHistoryOutput,
+    input: DescribeAlarmHistoryInput,
+    output: DescribeAlarmHistoryOutput,
     errors: [cloudWatchErrorInvalidNextToken],
   }) as const;
 
@@ -550,14 +690,14 @@ const describeAlarmsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeAlarmsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAlarmsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeAlarmsInput,
-    output: Schemas.DescribeAlarmsOutput,
+    input: DescribeAlarmsInput,
+    output: DescribeAlarmsOutput,
     errors: [cloudWatchErrorInvalidNextToken],
   }) as const;
 
@@ -571,14 +711,14 @@ const describeAlarmsForMetricOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DescribeAlarmsForMetricInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAlarmsForMetricInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeAlarmsForMetricInput,
-    output: Schemas.DescribeAlarmsForMetricOutput,
+    input: DescribeAlarmsForMetricInput,
+    output: DescribeAlarmsForMetricOutput,
     errors: [],
   }) as const;
 
@@ -596,14 +736,14 @@ const describeAnomalyDetectorsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeAnomalyDetectorsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAnomalyDetectorsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeAnomalyDetectorsInput,
-    output: Schemas.DescribeAnomalyDetectorsOutput,
+    input: DescribeAnomalyDetectorsInput,
+    output: DescribeAnomalyDetectorsOutput,
     errors: [
       cloudWatchErrorInvalidNextToken,
       cloudWatchErrorInvalidParameterCombinationException,
@@ -626,14 +766,14 @@ const describeInsightRulesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeInsightRulesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeInsightRulesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DescribeInsightRulesInput,
-    output: Schemas.DescribeInsightRulesOutput,
+    input: DescribeInsightRulesInput,
+    output: DescribeInsightRulesOutput,
     errors: [cloudWatchErrorInvalidNextToken],
   }) as const;
 
@@ -647,13 +787,13 @@ const disableAlarmActionsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DisableAlarmActionsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DisableAlarmActionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DisableAlarmActionsInput,
+    input: DisableAlarmActionsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [],
   }) as const;
@@ -668,14 +808,14 @@ const disableInsightRulesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DisableInsightRulesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DisableInsightRulesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DisableInsightRulesInput,
-    output: Schemas.DisableInsightRulesOutput,
+    input: DisableInsightRulesInput,
+    output: DisableInsightRulesOutput,
     errors: [
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorMissingRequiredParameterException,
@@ -692,13 +832,13 @@ const disassociateDatasetKmsKeyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.DisassociateDatasetKmsKeyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateDatasetKmsKeyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.DisassociateDatasetKmsKeyInput,
+    input: DisassociateDatasetKmsKeyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorResourceNotFoundException,
@@ -716,13 +856,13 @@ const enableAlarmActionsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.EnableAlarmActionsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: EnableAlarmActionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.EnableAlarmActionsInput,
+    input: EnableAlarmActionsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [],
   }) as const;
@@ -737,14 +877,14 @@ const enableInsightRulesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.EnableInsightRulesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: EnableInsightRulesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.EnableInsightRulesInput,
-    output: Schemas.EnableInsightRulesOutput,
+    input: EnableInsightRulesInput,
+    output: EnableInsightRulesOutput,
     errors: [
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorLimitExceededException,
@@ -762,14 +902,14 @@ const getAlarmMuteRuleOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetAlarmMuteRuleInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetAlarmMuteRuleInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetAlarmMuteRuleInput,
-    output: Schemas.GetAlarmMuteRuleOutput,
+    input: GetAlarmMuteRuleInput,
+    output: GetAlarmMuteRuleOutput,
     errors: [cloudWatchErrorResourceNotFoundException],
   }) as const;
 
@@ -783,14 +923,14 @@ const getDashboardOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetDashboardInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDashboardInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetDashboardInput,
-    output: Schemas.GetDashboardOutput,
+    input: GetDashboardInput,
+    output: GetDashboardOutput,
     errors: [
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorDashboardNotFoundError,
@@ -808,14 +948,14 @@ const getDatasetOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetDatasetInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDatasetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetDatasetInput,
-    output: Schemas.GetDatasetOutput,
+    input: GetDatasetInput,
+    output: GetDatasetOutput,
     errors: [cloudWatchErrorResourceNotFoundException],
   }) as const;
 
@@ -829,14 +969,14 @@ const getInsightRuleReportOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetInsightRuleReportInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetInsightRuleReportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetInsightRuleReportInput,
-    output: Schemas.GetInsightRuleReportOutput,
+    input: GetInsightRuleReportInput,
+    output: GetInsightRuleReportOutput,
     errors: [
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorMissingRequiredParameterException,
@@ -858,15 +998,37 @@ const getMetricDataOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.GetMetricDataInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetMetricDataInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetMetricDataInput,
-    output: Schemas.GetMetricDataOutput,
+    input: GetMetricDataInput,
+    output: GetMetricDataOutput,
     errors: [cloudWatchErrorInvalidNextToken],
+  }) as const;
+
+const getMetricDataQueryDefinitionOperation = () =>
+  ({
+    name: "GetMetricDataQueryDefinition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "GraniteServiceVersion20100801.GetMetricDataQueryDefinition",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetMetricDataQueryDefinitionInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetMetricDataQueryDefinitionInput,
+    output: GetMetricDataQueryDefinitionOutput,
+    errors: [cloudWatchErrorResourceNotFoundException],
   }) as const;
 
 const getMetricStatisticsOperation = () =>
@@ -879,14 +1041,14 @@ const getMetricStatisticsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetMetricStatisticsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetMetricStatisticsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetMetricStatisticsInput,
-    output: Schemas.GetMetricStatisticsOutput,
+    input: GetMetricStatisticsInput,
+    output: GetMetricStatisticsOutput,
     errors: [
       cloudWatchErrorInvalidParameterCombinationException,
       cloudWatchErrorInvalidParameterValueException,
@@ -905,14 +1067,14 @@ const getMetricStreamOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetMetricStreamInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetMetricStreamInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetMetricStreamInput,
-    output: Schemas.GetMetricStreamOutput,
+    input: GetMetricStreamInput,
+    output: GetMetricStreamOutput,
     errors: [
       cloudWatchErrorInvalidParameterCombinationException,
       cloudWatchErrorInvalidParameterValueException,
@@ -932,14 +1094,14 @@ const getMetricWidgetImageOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetMetricWidgetImageInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetMetricWidgetImageInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetMetricWidgetImageInput,
-    output: Schemas.GetMetricWidgetImageOutput,
+    input: GetMetricWidgetImageInput,
+    output: GetMetricWidgetImageOutput,
     errors: [],
   }) as const;
 
@@ -953,14 +1115,14 @@ const getOTelEnrichmentOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetOTelEnrichmentInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetOTelEnrichmentInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetOTelEnrichmentInput,
-    output: Schemas.GetOTelEnrichmentOutput,
+    input: GetOTelEnrichmentInput,
+    output: GetOTelEnrichmentOutput,
     errors: [],
   }) as const;
 
@@ -975,14 +1137,14 @@ const getResourceMetricsConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.GetResourceMetricsConfigurationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResourceMetricsConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.GetResourceMetricsConfigurationInput,
-    output: Schemas.GetResourceMetricsConfigurationOutput,
+    input: GetResourceMetricsConfigurationInput,
+    output: GetResourceMetricsConfigurationOutput,
     errors: [cloudWatchErrorResourceNotFoundException],
   }) as const;
 
@@ -1000,14 +1162,14 @@ const listAlarmMuteRulesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListAlarmMuteRulesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAlarmMuteRulesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListAlarmMuteRulesInput,
-    output: Schemas.ListAlarmMuteRulesOutput,
+    input: ListAlarmMuteRulesInput,
+    output: ListAlarmMuteRulesOutput,
     errors: [
       cloudWatchErrorInvalidNextToken,
       cloudWatchErrorResourceNotFoundException,
@@ -1028,14 +1190,14 @@ const listDashboardsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListDashboardsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDashboardsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListDashboardsInput,
-    output: Schemas.ListDashboardsOutput,
+    input: ListDashboardsInput,
+    output: ListDashboardsOutput,
     errors: [
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorInternalServiceFault,
@@ -1056,19 +1218,45 @@ const listManagedInsightRulesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListManagedInsightRulesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListManagedInsightRulesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListManagedInsightRulesInput,
-    output: Schemas.ListManagedInsightRulesOutput,
+    input: ListManagedInsightRulesInput,
+    output: ListManagedInsightRulesOutput,
     errors: [
       cloudWatchErrorInvalidNextToken,
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorMissingRequiredParameterException,
     ],
+  }) as const;
+
+const listMetricDataQueryDefinitionsOperation = () =>
+  ({
+    name: "ListMetricDataQueryDefinitions",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "GraniteServiceVersion20100801.ListMetricDataQueryDefinitions",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListMetricDataQueryDefinitionsInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListMetricDataQueryDefinitionsInput,
+    output: ListMetricDataQueryDefinitionsOutput,
+    errors: [],
   }) as const;
 
 const listMetricStreamsOperation = () =>
@@ -1085,14 +1273,14 @@ const listMetricStreamsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListMetricStreamsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListMetricStreamsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListMetricStreamsInput,
-    output: Schemas.ListMetricStreamsOutput,
+    input: ListMetricStreamsInput,
+    output: ListMetricStreamsOutput,
     errors: [
       cloudWatchErrorInvalidNextToken,
       cloudWatchErrorInvalidParameterValueException,
@@ -1115,14 +1303,14 @@ const listMetricsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListMetricsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListMetricsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListMetricsInput,
-    output: Schemas.ListMetricsOutput,
+    input: ListMetricsInput,
+    output: ListMetricsOutput,
     errors: [
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorInternalServiceFault,
@@ -1139,14 +1327,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceInput,
-    output: Schemas.ListTagsForResourceOutput,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceOutput,
     errors: [
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorResourceNotFoundException,
@@ -1164,13 +1352,13 @@ const putAlarmMuteRuleOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutAlarmMuteRuleInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutAlarmMuteRuleInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutAlarmMuteRuleInput,
+    input: PutAlarmMuteRuleInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [cloudWatchErrorLimitExceededFault],
   }) as const;
@@ -1185,14 +1373,14 @@ const putAnomalyDetectorOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutAnomalyDetectorInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutAnomalyDetectorInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutAnomalyDetectorInput,
-    output: Schemas.PutAnomalyDetectorOutput,
+    input: PutAnomalyDetectorInput,
+    output: PutAnomalyDetectorOutput,
     errors: [
       cloudWatchErrorInvalidParameterCombinationException,
       cloudWatchErrorInvalidParameterValueException,
@@ -1212,13 +1400,13 @@ const putCompositeAlarmOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutCompositeAlarmInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutCompositeAlarmInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutCompositeAlarmInput,
+    input: PutCompositeAlarmInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [cloudWatchErrorLimitExceededFault],
   }) as const;
@@ -1233,14 +1421,14 @@ const putDashboardOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutDashboardInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutDashboardInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutDashboardInput,
-    output: Schemas.PutDashboardOutput,
+    input: PutDashboardInput,
+    output: PutDashboardOutput,
     errors: [
       cloudWatchErrorDashboardInvalidInputError,
       cloudWatchErrorConflictException,
@@ -1258,13 +1446,13 @@ const putInsightRuleOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutInsightRuleInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutInsightRuleInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutInsightRuleInput,
+    input: PutInsightRuleInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidParameterValueException,
@@ -1283,13 +1471,13 @@ const putLogAlarmOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutLogAlarmInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutLogAlarmInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutLogAlarmInput,
+    input: PutLogAlarmInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorLimitExceededFault,
@@ -1307,14 +1495,14 @@ const putManagedInsightRulesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutManagedInsightRulesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutManagedInsightRulesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutManagedInsightRulesInput,
-    output: Schemas.PutManagedInsightRulesOutput,
+    input: PutManagedInsightRulesInput,
+    output: PutManagedInsightRulesOutput,
     errors: [
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorMissingRequiredParameterException,
@@ -1331,13 +1519,13 @@ const putMetricAlarmOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutMetricAlarmInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutMetricAlarmInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutMetricAlarmInput,
+    input: PutMetricAlarmInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [cloudWatchErrorLimitExceededFault],
   }) as const;
@@ -1352,19 +1540,45 @@ const putMetricDataOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutMetricDataInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutMetricDataInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutMetricDataInput,
+    input: PutMetricDataInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidParameterCombinationException,
       cloudWatchErrorInvalidParameterValueException,
       cloudWatchErrorMissingRequiredParameterException,
       cloudWatchErrorInternalServiceFault,
+    ],
+  }) as const;
+
+const putMetricDataQueryDefinitionOperation = () =>
+  ({
+    name: "PutMetricDataQueryDefinition",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "GraniteServiceVersion20100801.PutMetricDataQueryDefinition",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: PutMetricDataQueryDefinitionInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: PutMetricDataQueryDefinitionInput,
+    output: PutMetricDataQueryDefinitionOutput,
+    errors: [
+      cloudWatchErrorLimitExceededException,
+      cloudWatchErrorResourceNotFoundException,
+      cloudWatchErrorConflictException,
     ],
   }) as const;
 
@@ -1378,14 +1592,14 @@ const putMetricStreamOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.PutMetricStreamInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutMetricStreamInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.PutMetricStreamInput,
-    output: Schemas.PutMetricStreamOutput,
+    input: PutMetricStreamInput,
+    output: PutMetricStreamOutput,
     errors: [
       cloudWatchErrorInvalidParameterCombinationException,
       cloudWatchErrorInvalidParameterValueException,
@@ -1405,13 +1619,13 @@ const setAlarmStateOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.SetAlarmStateInput.pipe(
-        HttpApiSchema.asJson({
+      payload: SetAlarmStateInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.SetAlarmStateInput,
+    input: SetAlarmStateInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidFormatFault,
@@ -1429,13 +1643,13 @@ const startMetricStreamsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.StartMetricStreamsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartMetricStreamsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.StartMetricStreamsInput,
+    input: StartMetricStreamsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidParameterValueException,
@@ -1454,14 +1668,14 @@ const startOTelEnrichmentOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.StartOTelEnrichmentInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartOTelEnrichmentInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.StartOTelEnrichmentInput,
-    output: Schemas.StartOTelEnrichmentOutput,
+    input: StartOTelEnrichmentInput,
+    output: StartOTelEnrichmentOutput,
     errors: [cloudWatchErrorValidationException],
   }) as const;
 
@@ -1475,13 +1689,13 @@ const stopMetricStreamsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.StopMetricStreamsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StopMetricStreamsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.StopMetricStreamsInput,
+    input: StopMetricStreamsInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidParameterValueException,
@@ -1500,13 +1714,13 @@ const stopOTelEnrichmentOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.StopOTelEnrichmentInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StopOTelEnrichmentInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.StopOTelEnrichmentInput,
+    input: StopOTelEnrichmentInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [],
   }) as const;
@@ -1521,13 +1735,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.TagResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.TagResourceInput,
+    input: TagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidParameterValueException,
@@ -1548,13 +1762,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UntagResourceInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UntagResourceInput,
+    input: UntagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       cloudWatchErrorInvalidParameterValueException,
@@ -1575,14 +1789,14 @@ const updateOTelEnrichmentOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateOTelEnrichmentInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateOTelEnrichmentInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateOTelEnrichmentInput,
-    output: Schemas.UpdateOTelEnrichmentOutput,
+    input: UpdateOTelEnrichmentInput,
+    output: UpdateOTelEnrichmentOutput,
     errors: [
       cloudWatchErrorValidationException,
       cloudWatchErrorResourceNotFoundException,
@@ -1600,26 +1814,26 @@ const updateResourceMetricsConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas.UpdateResourceMetricsConfigurationInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateResourceMetricsConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas.UpdateResourceMetricsConfigurationInput,
-    output: Schemas.UpdateResourceMetricsConfigurationOutput,
+    input: UpdateResourceMetricsConfigurationInput,
+    output: UpdateResourceMetricsConfigurationOutput,
     errors: [cloudWatchErrorResourceNotFoundException],
   }) as const;
 
 /** Associates an Amazon Web Services Key Management Service (Amazon Web Services KMS) customer managed key with the specified dataset. After this operation completes, all data published to the dataset is encrypted at rest using the specified KMS key. Callers must have kms:Decrypt permission on the key to read the encrypted data. Success means AWS accepted the request. */
 export const makeAssociateDatasetKmsKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(associateDatasetKmsKeyOperation()),
   );
 
 /** Creates a resource metrics configuration for an Amazon Web Services resource. After you create a configuration, Amazon CloudWatch collects detailed metrics for that resource. */
 export const makeCreateResourceMetricsConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(
       createResourceMetricsConfigurationOperation(),
     ),
@@ -1627,43 +1841,51 @@ export const makeCreateResourceMetricsConfiguration = () =>
 
 /** Deletes a specific alarm mute rule. Success means AWS accepted the request. */
 export const makeDeleteAlarmMuteRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(deleteAlarmMuteRuleOperation()),
   );
 
 /** Deletes the specified alarms. You can delete up to 100 alarms in one operation. However, this total can include no more than one composite alarm. For example, you could delete 99 metric alarms and one composite alarms with one operation, but you can't delete two composite alarms with one operation. Log alarms cannot be batch deleted. Success means AWS accepted the request. */
 export const makeDeleteAlarms = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(deleteAlarmsOperation()),
   );
 
 /** Deletes the specified anomaly detection model from your account. For more information about how to delete an anomaly detection model, see Deleting an anomaly detection model in the CloudWatch User Guide. Success means AWS accepted the request. */
 export const makeDeleteAnomalyDetector = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(deleteAnomalyDetectorOperation()),
   );
 
 /** Deletes all dashboards that you specify. You can specify up to 100 dashboards to delete. If there is an error during this call, the operation attempts to delete as many dashboards as possible. Success means AWS accepted the request. */
 export const makeDeleteDashboards = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(deleteDashboardsOperation()),
   );
 
 /** Permanently deletes the specified Contributor Insights rules. */
 export const makeDeleteInsightRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(deleteInsightRulesOperation()),
+  );
+
+/** Deletes a metric data query definition. Success means AWS accepted the request. */
+export const makeDeleteMetricDataQueryDefinition = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cloudWatchService)(
+      deleteMetricDataQueryDefinitionOperation(),
+    ),
   );
 
 /** Permanently deletes the metric stream that you specify. Success means AWS accepted the request. */
 export const makeDeleteMetricStream = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(deleteMetricStreamOperation()),
   );
 
 /** Deletes the resource metrics configuration for an Amazon Web Services resource. After you delete the configuration, Amazon CloudWatch stops collecting detailed metrics for the resource. Metric data that Amazon CloudWatch already collected for the resource is not deleted. Success means AWS accepted the request. */
 export const makeDeleteResourceMetricsConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(
       deleteResourceMetricsConfigurationOperation(),
     ),
@@ -1671,127 +1893,135 @@ export const makeDeleteResourceMetricsConfiguration = () =>
 
 /** Returns the information of the current alarm contributors that are in ALARM state. This operation returns details about the individual time series that contribute to the alarm's state. */
 export const makeDescribeAlarmContributors = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(describeAlarmContributorsOperation()),
   );
 
 /** Retrieves the history for the specified alarm. You can filter the results by date range or item type. If an alarm name is not specified, the histories for either all metric alarms or all composite alarms are returned. This call returns one page. Use describeAlarmHistoryPages to read subsequent pages. */
 export const makeDescribeAlarmHistory = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(describeAlarmHistoryOperation()),
   );
 
 /** Retrieves the specified alarms. You can filter the results by specifying a prefix for the alarm name, the alarm state, or a prefix for any action. This call returns one page. Use describeAlarmsPages to read subsequent pages. */
 export const makeDescribeAlarms = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(describeAlarmsOperation()),
   );
 
 /** Retrieves the alarms for the specified metric. To filter the results, specify a statistic, period, or unit. */
 export const makeDescribeAlarmsForMetric = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(describeAlarmsForMetricOperation()),
   );
 
 /** Lists the anomaly detection models that you have created in your account. For single metric anomaly detectors, you can list all of the models in your account or filter the results to only the models that are related to a certain namespace, metric name, or metric dimension. For metric math anomaly detectors, you can list them by adding METRIC_MATH to the AnomalyDetectorTypes array. This will return all metric math anomaly detectors in your account. This call returns one page. Use describeAnomalyDetectorsPages to read subsequent pages. */
 export const makeDescribeAnomalyDetectors = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(describeAnomalyDetectorsOperation()),
   );
 
 /** Returns a list of all the Contributor Insights rules in your account. This call returns one page. Use describeInsightRulesPages to read subsequent pages. */
 export const makeDescribeInsightRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(describeInsightRulesOperation()),
   );
 
 /** Disables the actions for the specified alarms. When an alarm's actions are disabled, the alarm actions do not execute when the alarm state changes. Success means AWS accepted the request. */
 export const makeDisableAlarmActions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(disableAlarmActionsOperation()),
   );
 
 /** Disables the specified Contributor Insights rules. When rules are disabled, they do not analyze log groups and do not incur costs. */
 export const makeDisableInsightRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(disableInsightRulesOperation()),
   );
 
 /** Removes the customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key association from the specified dataset. After this operation completes, data that you publish to the dataset is encrypted at rest using an Amazon Web Services owned key managed by Amazon CloudWatch. Success means AWS accepted the request. */
 export const makeDisassociateDatasetKmsKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(disassociateDatasetKmsKeyOperation()),
   );
 
 /** Enables the actions for the specified alarms. Success means AWS accepted the request. */
 export const makeEnableAlarmActions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(enableAlarmActionsOperation()),
   );
 
 /** Enables the specified Contributor Insights rules. When rules are enabled, they immediately begin analyzing log data. */
 export const makeEnableInsightRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(enableInsightRulesOperation()),
   );
 
 /** Retrieves details for a specific alarm mute rule. */
 export const makeGetAlarmMuteRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(getAlarmMuteRuleOperation()),
   );
 
 /** Displays the details of the dashboard that you specify. */
 export const makeGetDashboard = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(getDashboardOperation()),
   );
 
 /** Returns information about the specified dataset. This includes its identifier, Amazon Resource Name (ARN), and any customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that is currently associated with it. */
 export const makeGetDataset = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(getDatasetOperation()),
   );
 
 /** This operation returns the time series data collected by a Contributor Insights rule. The data includes the identity and number of contributors to the log group. */
 export const makeGetInsightRuleReport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(getInsightRuleReportOperation()),
   );
 
 /** You can use the GetMetricData API to retrieve CloudWatch metric values. The operation can also include a CloudWatch Metrics Insights query, and one or more metric math functions. This call returns one page. Use getMetricDataPages to read subsequent pages. */
 export const makeGetMetricData = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(getMetricDataOperation()),
+  );
+
+/** Returns a metric data query definition, including its expression. */
+export const makeGetMetricDataQueryDefinition = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cloudWatchService)(
+      getMetricDataQueryDefinitionOperation(),
+    ),
   );
 
 /** Gets statistics for the specified metric. */
 export const makeGetMetricStatistics = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(getMetricStatisticsOperation()),
   );
 
 /** Returns information about the metric stream that you specify. */
 export const makeGetMetricStream = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(getMetricStreamOperation()),
   );
 
 /** You can use the GetMetricWidgetImage API to retrieve a snapshot graph of one or more Amazon CloudWatch metrics as a bitmap image. You can then embed this image into your services and products, such as wiki pages, reports, and documents. You could also retrieve images regularly, such as every minute, and create your own custom live dashboard. */
 export const makeGetMetricWidgetImage = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(getMetricWidgetImageOperation()),
   );
 
 /** Returns the current status of vended metric enrichment for the account, including whether CloudWatch vended metrics are enriched with resource ARN and resource tag labels and queryable using PromQL. For the list of supported resources, see Supported Amazon Web Services infrastructure metrics. */
 export const makeGetOTelEnrichment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(getOTelEnrichmentOperation()),
   );
 
 /** Retrieves the current resource metrics configuration for an Amazon Web Services resource. The response includes the resource ARN, any metric selections, and the times at which the configuration was created and last updated. */
 export const makeGetResourceMetricsConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(
       getResourceMetricsConfigurationOperation(),
     ),
@@ -1799,345 +2029,374 @@ export const makeGetResourceMetricsConfiguration = () =>
 
 /** Lists alarm mute rules in your Amazon Web Services account and region. This call returns one page. Use listAlarmMuteRulesPages to read subsequent pages. */
 export const makeListAlarmMuteRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(listAlarmMuteRulesOperation()),
   );
 
 /** Returns a list of the dashboards for your account. If you include DashboardNamePrefix, only those dashboards with names starting with the prefix are listed. Otherwise, all dashboards in your account are listed. This call returns one page. Use listDashboardsPages to read subsequent pages. */
 export const makeListDashboards = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(listDashboardsOperation()),
   );
 
 /** Returns a list that contains the number of managed Contributor Insights rules in your account. This call returns one page. Use listManagedInsightRulesPages to read subsequent pages. */
 export const makeListManagedInsightRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(listManagedInsightRulesOperation()),
+  );
+
+/** Lists the metric data query definitions in your account and Region. This call returns one page. Use listMetricDataQueryDefinitionsPages to read subsequent pages. */
+export const makeListMetricDataQueryDefinitions = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cloudWatchService)(
+      listMetricDataQueryDefinitionsOperation(),
+    ),
   );
 
 /** Returns a list of metric streams in this account. This call returns one page. Use listMetricStreamsPages to read subsequent pages. */
 export const makeListMetricStreams = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(listMetricStreamsOperation()),
   );
 
 /** List the specified metrics. You can use the returned metrics with GetMetricData or GetMetricStatistics to get statistical data. This call returns one page. Use listMetricsPages to read subsequent pages. */
 export const makeListMetrics = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(listMetricsOperation()),
   );
 
 /** Displays the tags associated with a CloudWatch resource. Currently, alarms, dashboards, metric streams and Contributor Insights rules support tagging. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(listTagsForResourceOperation()),
   );
 
 /** Creates or updates an alarm mute rule. Success means AWS accepted the request. */
 export const makePutAlarmMuteRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putAlarmMuteRuleOperation()),
   );
 
 /** Creates an anomaly detection model for a CloudWatch metric. You can use the model to display a band of expected normal values when the metric is graphed. */
 export const makePutAnomalyDetector = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putAnomalyDetectorOperation()),
   );
 
 /** Creates or updates a composite alarm. When you create a composite alarm, you specify a rule expression for the alarm that takes into account the alarm states of other alarms that you have created. The composite alarm goes into ALARM state only if all conditions of the rule are met. Success means AWS accepted the request. */
 export const makePutCompositeAlarm = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putCompositeAlarmOperation()),
   );
 
 /** Creates a dashboard if it does not already exist, or updates an existing dashboard. If you update a dashboard, the entire contents are replaced with what you specify here. */
 export const makePutDashboard = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putDashboardOperation()),
   );
 
 /** Creates a Contributor Insights rule. Rules evaluate log events in a CloudWatch Logs log group, enabling you to find contributor data for the log events in that log group. For more information, see Using Contributor Insights to Analyze High-Cardinality Data. Success means AWS accepted the request. */
 export const makePutInsightRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putInsightRuleOperation()),
   );
 
 /** Creates or updates a log alarm. A log alarm evaluates the results of a CloudWatch Logs scheduled query against the configured threshold and comparison operator to determine its state. Success means AWS accepted the request. */
 export const makePutLogAlarm = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putLogAlarmOperation()),
   );
 
 /** Creates a managed Contributor Insights rule for a specified Amazon Web Services resource. When you enable a managed rule, you create a Contributor Insights rule that collects data from Amazon Web Services services. You cannot edit these rules with PutInsightRule. The rules can be enabled, disabled, and deleted using EnableInsightRules, DisableInsightRules, and DeleteInsightRules. If a previously created managed rule is currently disabled, a subsequent call to this API will re-enable it. Use ListManagedInsightRules to describe all available rules. */
 export const makePutManagedInsightRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putManagedInsightRulesOperation()),
   );
 
 /** Creates or updates an alarm and associates it with the specified metric, metric math expression, anomaly detection model, Metrics Insights query, or PromQL query. For more information about using a Metrics Insights query for an alarm, see Create alarms on Metrics Insights queries. Success means AWS accepted the request. */
 export const makePutMetricAlarm = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putMetricAlarmOperation()),
   );
 
 /** Publishes metric data to Amazon CloudWatch. CloudWatch associates the data with the specified metric. If the specified metric does not exist, CloudWatch creates the metric. When CloudWatch creates a metric, it can take up to fifteen minutes for the metric to appear in calls to ListMetrics. Success means AWS accepted the request. */
 export const makePutMetricData = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putMetricDataOperation()),
+  );
+
+/** Creates or updates a metric data query definition. */
+export const makePutMetricDataQueryDefinition = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cloudWatchService)(
+      putMetricDataQueryDefinitionOperation(),
+    ),
   );
 
 /** Creates or updates a metric stream. Metric streams can automatically stream CloudWatch metrics to Amazon Web Services destinations, including Amazon S3, and to many third-party solutions. */
 export const makePutMetricStream = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(putMetricStreamOperation()),
   );
 
 /** Temporarily sets the state of an alarm for testing purposes. When the updated state differs from the previous value, the action configured for the appropriate state is invoked. For example, if your alarm is configured to send an Amazon SNS message when an alarm is triggered, temporarily changing the alarm state to ALARM sends an SNS message. Success means AWS accepted the request. */
 export const makeSetAlarmState = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(setAlarmStateOperation()),
   );
 
 /** Starts the streaming of metrics for one or more of your metric streams. Success means AWS accepted the request. */
 export const makeStartMetricStreams = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(startMetricStreamsOperation()),
   );
 
-/** Enables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. Once enabled, metrics that contain a resource identifier dimension (for example, EC2 CPUUtilization with an InstanceId dimension) are enriched with resource ARN and resource tag labels and become queryable using PromQL. */
+/** Enables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. Once enabled, metrics that contain a resource identifier dimension (for example, EC2 CPUUtilization with an InstanceId dimension) are enriched with resource ARN labels and, optionally, resource tag labels, and become queryable using PromQL. */
 export const makeStartOTelEnrichment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(startOTelEnrichmentOperation()),
   );
 
 /** Stops the streaming of metrics for one or more of your metric streams. Success means AWS accepted the request. */
 export const makeStopMetricStreams = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(stopMetricStreamsOperation()),
   );
 
 /** Disables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. After disabling, these metrics are no longer enriched with resource ARN and resource tag labels, and cannot be queried using PromQL. Success means AWS accepted the request. */
 export const makeStopOTelEnrichment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(stopOTelEnrichmentOperation()),
   );
 
 /** Assigns one or more tags (key-value pairs) to the specified CloudWatch resource. Currently, the only CloudWatch resources that can be tagged are alarms, dashboards, metric streams and Contributor Insights rules. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(tagResourceOperation()),
   );
 
 /** Removes one or more tags from the specified resource. Currently, alarms, dashboards, metric streams and Contributor Insights rules support tagging. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(untagResourceOperation()),
   );
 
 /** Replaces the filters that determine which CloudWatch vended metrics are enriched with resource ARN and resource tag labels for the account. Enrichment must already be running for the account. If it is not, this operation returns a ResourceNotFoundException. To start enrichment, use StartOTelEnrichment. */
 export const makeUpdateOTelEnrichment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(updateOTelEnrichmentOperation()),
   );
 
 /** Updates the resource metrics configuration for an Amazon Web Services resource. The MetricSelections value that you provide replaces any existing metric selections for the resource; it is not merged with them. */
 export const makeUpdateResourceMetricsConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchService)(
       updateResourceMetricsConfigurationOperation(),
     ),
   );
 
 /** The makeCloudWatchClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCloudWatchClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(cloudWatchService);
-    const bindOperationPages = aws.bindOperationPages(cloudWatchService);
-    const describeAlarmHistoryOperationDefinition =
-      describeAlarmHistoryOperation();
-    const describeAlarmsOperationDefinition = describeAlarmsOperation();
-    const describeAnomalyDetectorsOperationDefinition =
-      describeAnomalyDetectorsOperation();
-    const describeInsightRulesOperationDefinition =
-      describeInsightRulesOperation();
-    const getMetricDataOperationDefinition = getMetricDataOperation();
-    const listAlarmMuteRulesOperationDefinition = listAlarmMuteRulesOperation();
-    const listDashboardsOperationDefinition = listDashboardsOperation();
-    const listManagedInsightRulesOperationDefinition =
-      listManagedInsightRulesOperation();
-    const listMetricStreamsOperationDefinition = listMetricStreamsOperation();
-    const listMetricsOperationDefinition = listMetricsOperation();
-    return {
-      /** Associates an Amazon Web Services Key Management Service (Amazon Web Services KMS) customer managed key with the specified dataset. After this operation completes, all data published to the dataset is encrypted at rest using the specified KMS key. Callers must have kms:Decrypt permission on the key to read the encrypted data. Success means AWS accepted the request. */
-      associateDatasetKmsKey: bindOperation(associateDatasetKmsKeyOperation()),
-      /** Creates a resource metrics configuration for an Amazon Web Services resource. After you create a configuration, Amazon CloudWatch collects detailed metrics for that resource. */
-      createResourceMetricsConfiguration: bindOperation(
-        createResourceMetricsConfigurationOperation(),
-      ),
-      /** Deletes a specific alarm mute rule. Success means AWS accepted the request. */
-      deleteAlarmMuteRule: bindOperation(deleteAlarmMuteRuleOperation()),
-      /** Deletes the specified alarms. You can delete up to 100 alarms in one operation. However, this total can include no more than one composite alarm. For example, you could delete 99 metric alarms and one composite alarms with one operation, but you can't delete two composite alarms with one operation. Log alarms cannot be batch deleted. Success means AWS accepted the request. */
-      deleteAlarms: bindOperation(deleteAlarmsOperation()),
-      /** Deletes the specified anomaly detection model from your account. For more information about how to delete an anomaly detection model, see Deleting an anomaly detection model in the CloudWatch User Guide. Success means AWS accepted the request. */
-      deleteAnomalyDetector: bindOperation(deleteAnomalyDetectorOperation()),
-      /** Deletes all dashboards that you specify. You can specify up to 100 dashboards to delete. If there is an error during this call, the operation attempts to delete as many dashboards as possible. Success means AWS accepted the request. */
-      deleteDashboards: bindOperation(deleteDashboardsOperation()),
-      /** Permanently deletes the specified Contributor Insights rules. */
-      deleteInsightRules: bindOperation(deleteInsightRulesOperation()),
-      /** Permanently deletes the metric stream that you specify. Success means AWS accepted the request. */
-      deleteMetricStream: bindOperation(deleteMetricStreamOperation()),
-      /** Deletes the resource metrics configuration for an Amazon Web Services resource. After you delete the configuration, Amazon CloudWatch stops collecting detailed metrics for the resource. Metric data that Amazon CloudWatch already collected for the resource is not deleted. Success means AWS accepted the request. */
-      deleteResourceMetricsConfiguration: bindOperation(
-        deleteResourceMetricsConfigurationOperation(),
-      ),
-      /** Returns the information of the current alarm contributors that are in ALARM state. This operation returns details about the individual time series that contribute to the alarm's state. */
-      describeAlarmContributors: bindOperation(
-        describeAlarmContributorsOperation(),
-      ),
-      /** Retrieves the history for the specified alarm. You can filter the results by date range or item type. If an alarm name is not specified, the histories for either all metric alarms or all composite alarms are returned. This call returns one page. Use describeAlarmHistoryPages to read subsequent pages. */
-      describeAlarmHistory: bindOperation(
-        describeAlarmHistoryOperationDefinition,
-      ),
-      /** Retrieves the specified alarms. You can filter the results by specifying a prefix for the alarm name, the alarm state, or a prefix for any action. This call returns one page. Use describeAlarmsPages to read subsequent pages. */
-      describeAlarms: bindOperation(describeAlarmsOperationDefinition),
-      /** Retrieves the alarms for the specified metric. To filter the results, specify a statistic, period, or unit. */
-      describeAlarmsForMetric: bindOperation(
-        describeAlarmsForMetricOperation(),
-      ),
-      /** Lists the anomaly detection models that you have created in your account. For single metric anomaly detectors, you can list all of the models in your account or filter the results to only the models that are related to a certain namespace, metric name, or metric dimension. For metric math anomaly detectors, you can list them by adding METRIC_MATH to the AnomalyDetectorTypes array. This will return all metric math anomaly detectors in your account. This call returns one page. Use describeAnomalyDetectorsPages to read subsequent pages. */
-      describeAnomalyDetectors: bindOperation(
-        describeAnomalyDetectorsOperationDefinition,
-      ),
-      /** Returns a list of all the Contributor Insights rules in your account. This call returns one page. Use describeInsightRulesPages to read subsequent pages. */
-      describeInsightRules: bindOperation(
-        describeInsightRulesOperationDefinition,
-      ),
-      /** Disables the actions for the specified alarms. When an alarm's actions are disabled, the alarm actions do not execute when the alarm state changes. Success means AWS accepted the request. */
-      disableAlarmActions: bindOperation(disableAlarmActionsOperation()),
-      /** Disables the specified Contributor Insights rules. When rules are disabled, they do not analyze log groups and do not incur costs. */
-      disableInsightRules: bindOperation(disableInsightRulesOperation()),
-      /** Removes the customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key association from the specified dataset. After this operation completes, data that you publish to the dataset is encrypted at rest using an Amazon Web Services owned key managed by Amazon CloudWatch. Success means AWS accepted the request. */
-      disassociateDatasetKmsKey: bindOperation(
-        disassociateDatasetKmsKeyOperation(),
-      ),
-      /** Enables the actions for the specified alarms. Success means AWS accepted the request. */
-      enableAlarmActions: bindOperation(enableAlarmActionsOperation()),
-      /** Enables the specified Contributor Insights rules. When rules are enabled, they immediately begin analyzing log data. */
-      enableInsightRules: bindOperation(enableInsightRulesOperation()),
-      /** Retrieves details for a specific alarm mute rule. */
-      getAlarmMuteRule: bindOperation(getAlarmMuteRuleOperation()),
-      /** Displays the details of the dashboard that you specify. */
-      getDashboard: bindOperation(getDashboardOperation()),
-      /** Returns information about the specified dataset. This includes its identifier, Amazon Resource Name (ARN), and any customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that is currently associated with it. */
-      getDataset: bindOperation(getDatasetOperation()),
-      /** This operation returns the time series data collected by a Contributor Insights rule. The data includes the identity and number of contributors to the log group. */
-      getInsightRuleReport: bindOperation(getInsightRuleReportOperation()),
-      /** You can use the GetMetricData API to retrieve CloudWatch metric values. The operation can also include a CloudWatch Metrics Insights query, and one or more metric math functions. This call returns one page. Use getMetricDataPages to read subsequent pages. */
-      getMetricData: bindOperation(getMetricDataOperationDefinition),
-      /** Gets statistics for the specified metric. */
-      getMetricStatistics: bindOperation(getMetricStatisticsOperation()),
-      /** Returns information about the metric stream that you specify. */
-      getMetricStream: bindOperation(getMetricStreamOperation()),
-      /** You can use the GetMetricWidgetImage API to retrieve a snapshot graph of one or more Amazon CloudWatch metrics as a bitmap image. You can then embed this image into your services and products, such as wiki pages, reports, and documents. You could also retrieve images regularly, such as every minute, and create your own custom live dashboard. */
-      getMetricWidgetImage: bindOperation(getMetricWidgetImageOperation()),
-      /** Returns the current status of vended metric enrichment for the account, including whether CloudWatch vended metrics are enriched with resource ARN and resource tag labels and queryable using PromQL. For the list of supported resources, see Supported Amazon Web Services infrastructure metrics. */
-      getOTelEnrichment: bindOperation(getOTelEnrichmentOperation()),
-      /** Retrieves the current resource metrics configuration for an Amazon Web Services resource. The response includes the resource ARN, any metric selections, and the times at which the configuration was created and last updated. */
-      getResourceMetricsConfiguration: bindOperation(
-        getResourceMetricsConfigurationOperation(),
-      ),
-      /** Lists alarm mute rules in your Amazon Web Services account and region. This call returns one page. Use listAlarmMuteRulesPages to read subsequent pages. */
-      listAlarmMuteRules: bindOperation(listAlarmMuteRulesOperationDefinition),
-      /** Returns a list of the dashboards for your account. If you include DashboardNamePrefix, only those dashboards with names starting with the prefix are listed. Otherwise, all dashboards in your account are listed. This call returns one page. Use listDashboardsPages to read subsequent pages. */
-      listDashboards: bindOperation(listDashboardsOperationDefinition),
-      /** Returns a list that contains the number of managed Contributor Insights rules in your account. This call returns one page. Use listManagedInsightRulesPages to read subsequent pages. */
-      listManagedInsightRules: bindOperation(
-        listManagedInsightRulesOperationDefinition,
-      ),
-      /** Returns a list of metric streams in this account. This call returns one page. Use listMetricStreamsPages to read subsequent pages. */
-      listMetricStreams: bindOperation(listMetricStreamsOperationDefinition),
-      /** List the specified metrics. You can use the returned metrics with GetMetricData or GetMetricStatistics to get statistical data. This call returns one page. Use listMetricsPages to read subsequent pages. */
-      listMetrics: bindOperation(listMetricsOperationDefinition),
-      /** Displays the tags associated with a CloudWatch resource. Currently, alarms, dashboards, metric streams and Contributor Insights rules support tagging. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Creates or updates an alarm mute rule. Success means AWS accepted the request. */
-      putAlarmMuteRule: bindOperation(putAlarmMuteRuleOperation()),
-      /** Creates an anomaly detection model for a CloudWatch metric. You can use the model to display a band of expected normal values when the metric is graphed. */
-      putAnomalyDetector: bindOperation(putAnomalyDetectorOperation()),
-      /** Creates or updates a composite alarm. When you create a composite alarm, you specify a rule expression for the alarm that takes into account the alarm states of other alarms that you have created. The composite alarm goes into ALARM state only if all conditions of the rule are met. Success means AWS accepted the request. */
-      putCompositeAlarm: bindOperation(putCompositeAlarmOperation()),
-      /** Creates a dashboard if it does not already exist, or updates an existing dashboard. If you update a dashboard, the entire contents are replaced with what you specify here. */
-      putDashboard: bindOperation(putDashboardOperation()),
-      /** Creates a Contributor Insights rule. Rules evaluate log events in a CloudWatch Logs log group, enabling you to find contributor data for the log events in that log group. For more information, see Using Contributor Insights to Analyze High-Cardinality Data. Success means AWS accepted the request. */
-      putInsightRule: bindOperation(putInsightRuleOperation()),
-      /** Creates or updates a log alarm. A log alarm evaluates the results of a CloudWatch Logs scheduled query against the configured threshold and comparison operator to determine its state. Success means AWS accepted the request. */
-      putLogAlarm: bindOperation(putLogAlarmOperation()),
-      /** Creates a managed Contributor Insights rule for a specified Amazon Web Services resource. When you enable a managed rule, you create a Contributor Insights rule that collects data from Amazon Web Services services. You cannot edit these rules with PutInsightRule. The rules can be enabled, disabled, and deleted using EnableInsightRules, DisableInsightRules, and DeleteInsightRules. If a previously created managed rule is currently disabled, a subsequent call to this API will re-enable it. Use ListManagedInsightRules to describe all available rules. */
-      putManagedInsightRules: bindOperation(putManagedInsightRulesOperation()),
-      /** Creates or updates an alarm and associates it with the specified metric, metric math expression, anomaly detection model, Metrics Insights query, or PromQL query. For more information about using a Metrics Insights query for an alarm, see Create alarms on Metrics Insights queries. Success means AWS accepted the request. */
-      putMetricAlarm: bindOperation(putMetricAlarmOperation()),
-      /** Publishes metric data to Amazon CloudWatch. CloudWatch associates the data with the specified metric. If the specified metric does not exist, CloudWatch creates the metric. When CloudWatch creates a metric, it can take up to fifteen minutes for the metric to appear in calls to ListMetrics. Success means AWS accepted the request. */
-      putMetricData: bindOperation(putMetricDataOperation()),
-      /** Creates or updates a metric stream. Metric streams can automatically stream CloudWatch metrics to Amazon Web Services destinations, including Amazon S3, and to many third-party solutions. */
-      putMetricStream: bindOperation(putMetricStreamOperation()),
-      /** Temporarily sets the state of an alarm for testing purposes. When the updated state differs from the previous value, the action configured for the appropriate state is invoked. For example, if your alarm is configured to send an Amazon SNS message when an alarm is triggered, temporarily changing the alarm state to ALARM sends an SNS message. Success means AWS accepted the request. */
-      setAlarmState: bindOperation(setAlarmStateOperation()),
-      /** Starts the streaming of metrics for one or more of your metric streams. Success means AWS accepted the request. */
-      startMetricStreams: bindOperation(startMetricStreamsOperation()),
-      /** Enables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. Once enabled, metrics that contain a resource identifier dimension (for example, EC2 CPUUtilization with an InstanceId dimension) are enriched with resource ARN and resource tag labels and become queryable using PromQL. */
-      startOTelEnrichment: bindOperation(startOTelEnrichmentOperation()),
-      /** Stops the streaming of metrics for one or more of your metric streams. Success means AWS accepted the request. */
-      stopMetricStreams: bindOperation(stopMetricStreamsOperation()),
-      /** Disables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. After disabling, these metrics are no longer enriched with resource ARN and resource tag labels, and cannot be queried using PromQL. Success means AWS accepted the request. */
-      stopOTelEnrichment: bindOperation(stopOTelEnrichmentOperation()),
-      /** Assigns one or more tags (key-value pairs) to the specified CloudWatch resource. Currently, the only CloudWatch resources that can be tagged are alarms, dashboards, metric streams and Contributor Insights rules. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes one or more tags from the specified resource. Currently, alarms, dashboards, metric streams and Contributor Insights rules support tagging. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Replaces the filters that determine which CloudWatch vended metrics are enriched with resource ARN and resource tag labels for the account. Enrichment must already be running for the account. If it is not, this operation returns a ResourceNotFoundException. To start enrichment, use StartOTelEnrichment. */
-      updateOTelEnrichment: bindOperation(updateOTelEnrichmentOperation()),
-      /** Updates the resource metrics configuration for an Amazon Web Services resource. The MetricSelections value that you provide replaces any existing metric selections for the resource; it is not merged with them. */
-      updateResourceMetricsConfiguration: bindOperation(
-        updateResourceMetricsConfigurationOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeAlarmHistoryPages: bindOperationPages(
-        describeAlarmHistoryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeAlarmsPages: bindOperationPages(
-        describeAlarmsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeAnomalyDetectorsPages: bindOperationPages(
-        describeAnomalyDetectorsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeInsightRulesPages: bindOperationPages(
-        describeInsightRulesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getMetricDataPages: bindOperationPages(getMetricDataOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAlarmMuteRulesPages: bindOperationPages(
-        listAlarmMuteRulesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDashboardsPages: bindOperationPages(
-        listDashboardsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listManagedInsightRulesPages: bindOperationPages(
-        listManagedInsightRulesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMetricStreamsPages: bindOperationPages(
-        listMetricStreamsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMetricsPages: bindOperationPages(listMetricsOperationDefinition),
-    };
-  },
-);
+export const makeCloudWatchClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(cloudWatchService);
+  const bindOperationPages = aws.bindOperationPages(cloudWatchService);
+  const describeAlarmHistoryOperationDefinition =
+    describeAlarmHistoryOperation();
+  const describeAlarmsOperationDefinition = describeAlarmsOperation();
+  const describeAnomalyDetectorsOperationDefinition =
+    describeAnomalyDetectorsOperation();
+  const describeInsightRulesOperationDefinition =
+    describeInsightRulesOperation();
+  const getMetricDataOperationDefinition = getMetricDataOperation();
+  const listAlarmMuteRulesOperationDefinition = listAlarmMuteRulesOperation();
+  const listDashboardsOperationDefinition = listDashboardsOperation();
+  const listManagedInsightRulesOperationDefinition =
+    listManagedInsightRulesOperation();
+  const listMetricDataQueryDefinitionsOperationDefinition =
+    listMetricDataQueryDefinitionsOperation();
+  const listMetricStreamsOperationDefinition = listMetricStreamsOperation();
+  const listMetricsOperationDefinition = listMetricsOperation();
+  return {
+    /** Associates an Amazon Web Services Key Management Service (Amazon Web Services KMS) customer managed key with the specified dataset. After this operation completes, all data published to the dataset is encrypted at rest using the specified KMS key. Callers must have kms:Decrypt permission on the key to read the encrypted data. Success means AWS accepted the request. */
+    associateDatasetKmsKey: bindOperation(associateDatasetKmsKeyOperation()),
+    /** Creates a resource metrics configuration for an Amazon Web Services resource. After you create a configuration, Amazon CloudWatch collects detailed metrics for that resource. */
+    createResourceMetricsConfiguration: bindOperation(
+      createResourceMetricsConfigurationOperation(),
+    ),
+    /** Deletes a specific alarm mute rule. Success means AWS accepted the request. */
+    deleteAlarmMuteRule: bindOperation(deleteAlarmMuteRuleOperation()),
+    /** Deletes the specified alarms. You can delete up to 100 alarms in one operation. However, this total can include no more than one composite alarm. For example, you could delete 99 metric alarms and one composite alarms with one operation, but you can't delete two composite alarms with one operation. Log alarms cannot be batch deleted. Success means AWS accepted the request. */
+    deleteAlarms: bindOperation(deleteAlarmsOperation()),
+    /** Deletes the specified anomaly detection model from your account. For more information about how to delete an anomaly detection model, see Deleting an anomaly detection model in the CloudWatch User Guide. Success means AWS accepted the request. */
+    deleteAnomalyDetector: bindOperation(deleteAnomalyDetectorOperation()),
+    /** Deletes all dashboards that you specify. You can specify up to 100 dashboards to delete. If there is an error during this call, the operation attempts to delete as many dashboards as possible. Success means AWS accepted the request. */
+    deleteDashboards: bindOperation(deleteDashboardsOperation()),
+    /** Permanently deletes the specified Contributor Insights rules. */
+    deleteInsightRules: bindOperation(deleteInsightRulesOperation()),
+    /** Deletes a metric data query definition. Success means AWS accepted the request. */
+    deleteMetricDataQueryDefinition: bindOperation(
+      deleteMetricDataQueryDefinitionOperation(),
+    ),
+    /** Permanently deletes the metric stream that you specify. Success means AWS accepted the request. */
+    deleteMetricStream: bindOperation(deleteMetricStreamOperation()),
+    /** Deletes the resource metrics configuration for an Amazon Web Services resource. After you delete the configuration, Amazon CloudWatch stops collecting detailed metrics for the resource. Metric data that Amazon CloudWatch already collected for the resource is not deleted. Success means AWS accepted the request. */
+    deleteResourceMetricsConfiguration: bindOperation(
+      deleteResourceMetricsConfigurationOperation(),
+    ),
+    /** Returns the information of the current alarm contributors that are in ALARM state. This operation returns details about the individual time series that contribute to the alarm's state. */
+    describeAlarmContributors: bindOperation(
+      describeAlarmContributorsOperation(),
+    ),
+    /** Retrieves the history for the specified alarm. You can filter the results by date range or item type. If an alarm name is not specified, the histories for either all metric alarms or all composite alarms are returned. This call returns one page. Use describeAlarmHistoryPages to read subsequent pages. */
+    describeAlarmHistory: bindOperation(
+      describeAlarmHistoryOperationDefinition,
+    ),
+    /** Retrieves the specified alarms. You can filter the results by specifying a prefix for the alarm name, the alarm state, or a prefix for any action. This call returns one page. Use describeAlarmsPages to read subsequent pages. */
+    describeAlarms: bindOperation(describeAlarmsOperationDefinition),
+    /** Retrieves the alarms for the specified metric. To filter the results, specify a statistic, period, or unit. */
+    describeAlarmsForMetric: bindOperation(describeAlarmsForMetricOperation()),
+    /** Lists the anomaly detection models that you have created in your account. For single metric anomaly detectors, you can list all of the models in your account or filter the results to only the models that are related to a certain namespace, metric name, or metric dimension. For metric math anomaly detectors, you can list them by adding METRIC_MATH to the AnomalyDetectorTypes array. This will return all metric math anomaly detectors in your account. This call returns one page. Use describeAnomalyDetectorsPages to read subsequent pages. */
+    describeAnomalyDetectors: bindOperation(
+      describeAnomalyDetectorsOperationDefinition,
+    ),
+    /** Returns a list of all the Contributor Insights rules in your account. This call returns one page. Use describeInsightRulesPages to read subsequent pages. */
+    describeInsightRules: bindOperation(
+      describeInsightRulesOperationDefinition,
+    ),
+    /** Disables the actions for the specified alarms. When an alarm's actions are disabled, the alarm actions do not execute when the alarm state changes. Success means AWS accepted the request. */
+    disableAlarmActions: bindOperation(disableAlarmActionsOperation()),
+    /** Disables the specified Contributor Insights rules. When rules are disabled, they do not analyze log groups and do not incur costs. */
+    disableInsightRules: bindOperation(disableInsightRulesOperation()),
+    /** Removes the customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key association from the specified dataset. After this operation completes, data that you publish to the dataset is encrypted at rest using an Amazon Web Services owned key managed by Amazon CloudWatch. Success means AWS accepted the request. */
+    disassociateDatasetKmsKey: bindOperation(
+      disassociateDatasetKmsKeyOperation(),
+    ),
+    /** Enables the actions for the specified alarms. Success means AWS accepted the request. */
+    enableAlarmActions: bindOperation(enableAlarmActionsOperation()),
+    /** Enables the specified Contributor Insights rules. When rules are enabled, they immediately begin analyzing log data. */
+    enableInsightRules: bindOperation(enableInsightRulesOperation()),
+    /** Retrieves details for a specific alarm mute rule. */
+    getAlarmMuteRule: bindOperation(getAlarmMuteRuleOperation()),
+    /** Displays the details of the dashboard that you specify. */
+    getDashboard: bindOperation(getDashboardOperation()),
+    /** Returns information about the specified dataset. This includes its identifier, Amazon Resource Name (ARN), and any customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that is currently associated with it. */
+    getDataset: bindOperation(getDatasetOperation()),
+    /** This operation returns the time series data collected by a Contributor Insights rule. The data includes the identity and number of contributors to the log group. */
+    getInsightRuleReport: bindOperation(getInsightRuleReportOperation()),
+    /** You can use the GetMetricData API to retrieve CloudWatch metric values. The operation can also include a CloudWatch Metrics Insights query, and one or more metric math functions. This call returns one page. Use getMetricDataPages to read subsequent pages. */
+    getMetricData: bindOperation(getMetricDataOperationDefinition),
+    /** Returns a metric data query definition, including its expression. */
+    getMetricDataQueryDefinition: bindOperation(
+      getMetricDataQueryDefinitionOperation(),
+    ),
+    /** Gets statistics for the specified metric. */
+    getMetricStatistics: bindOperation(getMetricStatisticsOperation()),
+    /** Returns information about the metric stream that you specify. */
+    getMetricStream: bindOperation(getMetricStreamOperation()),
+    /** You can use the GetMetricWidgetImage API to retrieve a snapshot graph of one or more Amazon CloudWatch metrics as a bitmap image. You can then embed this image into your services and products, such as wiki pages, reports, and documents. You could also retrieve images regularly, such as every minute, and create your own custom live dashboard. */
+    getMetricWidgetImage: bindOperation(getMetricWidgetImageOperation()),
+    /** Returns the current status of vended metric enrichment for the account, including whether CloudWatch vended metrics are enriched with resource ARN and resource tag labels and queryable using PromQL. For the list of supported resources, see Supported Amazon Web Services infrastructure metrics. */
+    getOTelEnrichment: bindOperation(getOTelEnrichmentOperation()),
+    /** Retrieves the current resource metrics configuration for an Amazon Web Services resource. The response includes the resource ARN, any metric selections, and the times at which the configuration was created and last updated. */
+    getResourceMetricsConfiguration: bindOperation(
+      getResourceMetricsConfigurationOperation(),
+    ),
+    /** Lists alarm mute rules in your Amazon Web Services account and region. This call returns one page. Use listAlarmMuteRulesPages to read subsequent pages. */
+    listAlarmMuteRules: bindOperation(listAlarmMuteRulesOperationDefinition),
+    /** Returns a list of the dashboards for your account. If you include DashboardNamePrefix, only those dashboards with names starting with the prefix are listed. Otherwise, all dashboards in your account are listed. This call returns one page. Use listDashboardsPages to read subsequent pages. */
+    listDashboards: bindOperation(listDashboardsOperationDefinition),
+    /** Returns a list that contains the number of managed Contributor Insights rules in your account. This call returns one page. Use listManagedInsightRulesPages to read subsequent pages. */
+    listManagedInsightRules: bindOperation(
+      listManagedInsightRulesOperationDefinition,
+    ),
+    /** Lists the metric data query definitions in your account and Region. This call returns one page. Use listMetricDataQueryDefinitionsPages to read subsequent pages. */
+    listMetricDataQueryDefinitions: bindOperation(
+      listMetricDataQueryDefinitionsOperationDefinition,
+    ),
+    /** Returns a list of metric streams in this account. This call returns one page. Use listMetricStreamsPages to read subsequent pages. */
+    listMetricStreams: bindOperation(listMetricStreamsOperationDefinition),
+    /** List the specified metrics. You can use the returned metrics with GetMetricData or GetMetricStatistics to get statistical data. This call returns one page. Use listMetricsPages to read subsequent pages. */
+    listMetrics: bindOperation(listMetricsOperationDefinition),
+    /** Displays the tags associated with a CloudWatch resource. Currently, alarms, dashboards, metric streams and Contributor Insights rules support tagging. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Creates or updates an alarm mute rule. Success means AWS accepted the request. */
+    putAlarmMuteRule: bindOperation(putAlarmMuteRuleOperation()),
+    /** Creates an anomaly detection model for a CloudWatch metric. You can use the model to display a band of expected normal values when the metric is graphed. */
+    putAnomalyDetector: bindOperation(putAnomalyDetectorOperation()),
+    /** Creates or updates a composite alarm. When you create a composite alarm, you specify a rule expression for the alarm that takes into account the alarm states of other alarms that you have created. The composite alarm goes into ALARM state only if all conditions of the rule are met. Success means AWS accepted the request. */
+    putCompositeAlarm: bindOperation(putCompositeAlarmOperation()),
+    /** Creates a dashboard if it does not already exist, or updates an existing dashboard. If you update a dashboard, the entire contents are replaced with what you specify here. */
+    putDashboard: bindOperation(putDashboardOperation()),
+    /** Creates a Contributor Insights rule. Rules evaluate log events in a CloudWatch Logs log group, enabling you to find contributor data for the log events in that log group. For more information, see Using Contributor Insights to Analyze High-Cardinality Data. Success means AWS accepted the request. */
+    putInsightRule: bindOperation(putInsightRuleOperation()),
+    /** Creates or updates a log alarm. A log alarm evaluates the results of a CloudWatch Logs scheduled query against the configured threshold and comparison operator to determine its state. Success means AWS accepted the request. */
+    putLogAlarm: bindOperation(putLogAlarmOperation()),
+    /** Creates a managed Contributor Insights rule for a specified Amazon Web Services resource. When you enable a managed rule, you create a Contributor Insights rule that collects data from Amazon Web Services services. You cannot edit these rules with PutInsightRule. The rules can be enabled, disabled, and deleted using EnableInsightRules, DisableInsightRules, and DeleteInsightRules. If a previously created managed rule is currently disabled, a subsequent call to this API will re-enable it. Use ListManagedInsightRules to describe all available rules. */
+    putManagedInsightRules: bindOperation(putManagedInsightRulesOperation()),
+    /** Creates or updates an alarm and associates it with the specified metric, metric math expression, anomaly detection model, Metrics Insights query, or PromQL query. For more information about using a Metrics Insights query for an alarm, see Create alarms on Metrics Insights queries. Success means AWS accepted the request. */
+    putMetricAlarm: bindOperation(putMetricAlarmOperation()),
+    /** Publishes metric data to Amazon CloudWatch. CloudWatch associates the data with the specified metric. If the specified metric does not exist, CloudWatch creates the metric. When CloudWatch creates a metric, it can take up to fifteen minutes for the metric to appear in calls to ListMetrics. Success means AWS accepted the request. */
+    putMetricData: bindOperation(putMetricDataOperation()),
+    /** Creates or updates a metric data query definition. */
+    putMetricDataQueryDefinition: bindOperation(
+      putMetricDataQueryDefinitionOperation(),
+    ),
+    /** Creates or updates a metric stream. Metric streams can automatically stream CloudWatch metrics to Amazon Web Services destinations, including Amazon S3, and to many third-party solutions. */
+    putMetricStream: bindOperation(putMetricStreamOperation()),
+    /** Temporarily sets the state of an alarm for testing purposes. When the updated state differs from the previous value, the action configured for the appropriate state is invoked. For example, if your alarm is configured to send an Amazon SNS message when an alarm is triggered, temporarily changing the alarm state to ALARM sends an SNS message. Success means AWS accepted the request. */
+    setAlarmState: bindOperation(setAlarmStateOperation()),
+    /** Starts the streaming of metrics for one or more of your metric streams. Success means AWS accepted the request. */
+    startMetricStreams: bindOperation(startMetricStreamsOperation()),
+    /** Enables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. Once enabled, metrics that contain a resource identifier dimension (for example, EC2 CPUUtilization with an InstanceId dimension) are enriched with resource ARN labels and, optionally, resource tag labels, and become queryable using PromQL. */
+    startOTelEnrichment: bindOperation(startOTelEnrichmentOperation()),
+    /** Stops the streaming of metrics for one or more of your metric streams. Success means AWS accepted the request. */
+    stopMetricStreams: bindOperation(stopMetricStreamsOperation()),
+    /** Disables enrichment and PromQL access for CloudWatch vended metrics for supported Amazon Web Services resources in the account. After disabling, these metrics are no longer enriched with resource ARN and resource tag labels, and cannot be queried using PromQL. Success means AWS accepted the request. */
+    stopOTelEnrichment: bindOperation(stopOTelEnrichmentOperation()),
+    /** Assigns one or more tags (key-value pairs) to the specified CloudWatch resource. Currently, the only CloudWatch resources that can be tagged are alarms, dashboards, metric streams and Contributor Insights rules. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes one or more tags from the specified resource. Currently, alarms, dashboards, metric streams and Contributor Insights rules support tagging. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Replaces the filters that determine which CloudWatch vended metrics are enriched with resource ARN and resource tag labels for the account. Enrichment must already be running for the account. If it is not, this operation returns a ResourceNotFoundException. To start enrichment, use StartOTelEnrichment. */
+    updateOTelEnrichment: bindOperation(updateOTelEnrichmentOperation()),
+    /** Updates the resource metrics configuration for an Amazon Web Services resource. The MetricSelections value that you provide replaces any existing metric selections for the resource; it is not merged with them. */
+    updateResourceMetricsConfiguration: bindOperation(
+      updateResourceMetricsConfigurationOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeAlarmHistoryPages: bindOperationPages(
+      describeAlarmHistoryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeAlarmsPages: bindOperationPages(describeAlarmsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeAnomalyDetectorsPages: bindOperationPages(
+      describeAnomalyDetectorsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeInsightRulesPages: bindOperationPages(
+      describeInsightRulesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getMetricDataPages: bindOperationPages(getMetricDataOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAlarmMuteRulesPages: bindOperationPages(
+      listAlarmMuteRulesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDashboardsPages: bindOperationPages(listDashboardsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listManagedInsightRulesPages: bindOperationPages(
+      listManagedInsightRulesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMetricDataQueryDefinitionsPages: bindOperationPages(
+      listMetricDataQueryDefinitionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMetricStreamsPages: bindOperationPages(
+      listMetricStreamsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMetricsPages: bindOperationPages(listMetricsOperationDefinition),
+  };
+});

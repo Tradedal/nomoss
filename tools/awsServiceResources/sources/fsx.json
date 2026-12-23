@@ -2,8 +2,8 @@
   "serviceName": "FSx",
   "smithy": {
     "specification": "refs/aws-api-models/models/fsx/service/2018-03-01/fsx-2018-03-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "c7dd4110f0f6305854a623faee00d84bf41ed74039b2b373e5057831440906b9",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "7d86ade5430ff1f0f331b6658cdb6f8de4d6a09ea9bd9a1ab19096d170f241e2",
     "serviceId": "com.amazonaws.fsx#AWSSimbaAPIService_v20180301",
     "corrections": [
       {
@@ -69,6 +69,71 @@
         "path": ["shapes", "com.amazonaws.fsx#VolumePath", "traits", "smithy.api#pattern"],
         "expected": "^[A-za-z0-9\\_\\.\\:\\-\\/]*$",
         "value": "^[A-za-z0-9_\\.:\\-\\/]*$"
+      },
+      {
+        "id": "clusterpeerfiltervalue-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.fsx#ClusterPeerFilterValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "snapmirrorpolicyfiltervalue-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.fsx#SnapmirrorPolicyFilterValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "snapmirrorrelationshipfiltervalue-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.fsx#SnapmirrorRelationshipFilterValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "snapshotpolicyfiltervalue-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.fsx#SnapshotPolicyFilterValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
+      },
+      {
+        "id": "storagevirtualmachinepeerfiltervalue-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.fsx#StorageVirtualMachinePeerFilterValue",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$",
+        "value": "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-_]*$"
       }
     ]
   }

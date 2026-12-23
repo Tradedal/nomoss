@@ -4,128 +4,128 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceleratorNotDisabledException as Schemas_AcceleratorNotDisabledException,
-  AcceleratorNotFoundException as Schemas_AcceleratorNotFoundException,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AddCustomRoutingEndpointsRequest as Schemas_AddCustomRoutingEndpointsRequest,
-  AddCustomRoutingEndpointsResponse as Schemas_AddCustomRoutingEndpointsResponse,
-  AddEndpointsRequest as Schemas_AddEndpointsRequest,
-  AddEndpointsResponse as Schemas_AddEndpointsResponse,
-  AdvertiseByoipCidrRequest as Schemas_AdvertiseByoipCidrRequest,
-  AdvertiseByoipCidrResponse as Schemas_AdvertiseByoipCidrResponse,
-  AllowCustomRoutingTrafficRequest as Schemas_AllowCustomRoutingTrafficRequest,
-  AssociatedEndpointGroupFoundException as Schemas_AssociatedEndpointGroupFoundException,
-  AssociatedListenerFoundException as Schemas_AssociatedListenerFoundException,
-  AttachmentNotFoundException as Schemas_AttachmentNotFoundException,
-  ByoipCidrNotFoundException as Schemas_ByoipCidrNotFoundException,
-  ConflictException as Schemas_ConflictException,
-  CreateAcceleratorRequest as Schemas_CreateAcceleratorRequest,
-  CreateAcceleratorResponse as Schemas_CreateAcceleratorResponse,
-  CreateCrossAccountAttachmentRequest as Schemas_CreateCrossAccountAttachmentRequest,
-  CreateCrossAccountAttachmentResponse as Schemas_CreateCrossAccountAttachmentResponse,
-  CreateCustomRoutingAcceleratorRequest as Schemas_CreateCustomRoutingAcceleratorRequest,
-  CreateCustomRoutingAcceleratorResponse as Schemas_CreateCustomRoutingAcceleratorResponse,
-  CreateCustomRoutingEndpointGroupRequest as Schemas_CreateCustomRoutingEndpointGroupRequest,
-  CreateCustomRoutingEndpointGroupResponse as Schemas_CreateCustomRoutingEndpointGroupResponse,
-  CreateCustomRoutingListenerRequest as Schemas_CreateCustomRoutingListenerRequest,
-  CreateCustomRoutingListenerResponse as Schemas_CreateCustomRoutingListenerResponse,
-  CreateEndpointGroupRequest as Schemas_CreateEndpointGroupRequest,
-  CreateEndpointGroupResponse as Schemas_CreateEndpointGroupResponse,
-  CreateListenerRequest as Schemas_CreateListenerRequest,
-  CreateListenerResponse as Schemas_CreateListenerResponse,
-  DeleteAcceleratorRequest as Schemas_DeleteAcceleratorRequest,
-  DeleteCrossAccountAttachmentRequest as Schemas_DeleteCrossAccountAttachmentRequest,
-  DeleteCustomRoutingAcceleratorRequest as Schemas_DeleteCustomRoutingAcceleratorRequest,
-  DeleteCustomRoutingEndpointGroupRequest as Schemas_DeleteCustomRoutingEndpointGroupRequest,
-  DeleteCustomRoutingListenerRequest as Schemas_DeleteCustomRoutingListenerRequest,
-  DeleteEndpointGroupRequest as Schemas_DeleteEndpointGroupRequest,
-  DeleteListenerRequest as Schemas_DeleteListenerRequest,
-  DenyCustomRoutingTrafficRequest as Schemas_DenyCustomRoutingTrafficRequest,
-  DeprovisionByoipCidrRequest as Schemas_DeprovisionByoipCidrRequest,
-  DeprovisionByoipCidrResponse as Schemas_DeprovisionByoipCidrResponse,
-  DescribeAcceleratorAttributesRequest as Schemas_DescribeAcceleratorAttributesRequest,
-  DescribeAcceleratorAttributesResponse as Schemas_DescribeAcceleratorAttributesResponse,
-  DescribeAcceleratorRequest as Schemas_DescribeAcceleratorRequest,
-  DescribeAcceleratorResponse as Schemas_DescribeAcceleratorResponse,
-  DescribeCrossAccountAttachmentRequest as Schemas_DescribeCrossAccountAttachmentRequest,
-  DescribeCrossAccountAttachmentResponse as Schemas_DescribeCrossAccountAttachmentResponse,
-  DescribeCustomRoutingAcceleratorAttributesRequest as Schemas_DescribeCustomRoutingAcceleratorAttributesRequest,
-  DescribeCustomRoutingAcceleratorAttributesResponse as Schemas_DescribeCustomRoutingAcceleratorAttributesResponse,
-  DescribeCustomRoutingAcceleratorRequest as Schemas_DescribeCustomRoutingAcceleratorRequest,
-  DescribeCustomRoutingAcceleratorResponse as Schemas_DescribeCustomRoutingAcceleratorResponse,
-  DescribeCustomRoutingEndpointGroupRequest as Schemas_DescribeCustomRoutingEndpointGroupRequest,
-  DescribeCustomRoutingEndpointGroupResponse as Schemas_DescribeCustomRoutingEndpointGroupResponse,
-  DescribeCustomRoutingListenerRequest as Schemas_DescribeCustomRoutingListenerRequest,
-  DescribeCustomRoutingListenerResponse as Schemas_DescribeCustomRoutingListenerResponse,
-  DescribeEndpointGroupRequest as Schemas_DescribeEndpointGroupRequest,
-  DescribeEndpointGroupResponse as Schemas_DescribeEndpointGroupResponse,
-  DescribeListenerRequest as Schemas_DescribeListenerRequest,
-  DescribeListenerResponse as Schemas_DescribeListenerResponse,
-  EndpointAlreadyExistsException as Schemas_EndpointAlreadyExistsException,
-  EndpointGroupAlreadyExistsException as Schemas_EndpointGroupAlreadyExistsException,
-  EndpointGroupNotFoundException as Schemas_EndpointGroupNotFoundException,
-  EndpointNotFoundException as Schemas_EndpointNotFoundException,
-  IncorrectCidrStateException as Schemas_IncorrectCidrStateException,
-  InternalServiceErrorException as Schemas_InternalServiceErrorException,
-  InvalidArgumentException as Schemas_InvalidArgumentException,
-  InvalidNextTokenException as Schemas_InvalidNextTokenException,
-  InvalidPortRangeException as Schemas_InvalidPortRangeException,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListAcceleratorsRequest as Schemas_ListAcceleratorsRequest,
-  ListAcceleratorsResponse as Schemas_ListAcceleratorsResponse,
-  ListByoipCidrsRequest as Schemas_ListByoipCidrsRequest,
-  ListByoipCidrsResponse as Schemas_ListByoipCidrsResponse,
-  ListCrossAccountAttachmentsRequest as Schemas_ListCrossAccountAttachmentsRequest,
-  ListCrossAccountAttachmentsResponse as Schemas_ListCrossAccountAttachmentsResponse,
-  ListCrossAccountResourceAccountsRequest as Schemas_ListCrossAccountResourceAccountsRequest,
-  ListCrossAccountResourceAccountsResponse as Schemas_ListCrossAccountResourceAccountsResponse,
-  ListCrossAccountResourcesRequest as Schemas_ListCrossAccountResourcesRequest,
-  ListCrossAccountResourcesResponse as Schemas_ListCrossAccountResourcesResponse,
-  ListCustomRoutingAcceleratorsRequest as Schemas_ListCustomRoutingAcceleratorsRequest,
-  ListCustomRoutingAcceleratorsResponse as Schemas_ListCustomRoutingAcceleratorsResponse,
-  ListCustomRoutingEndpointGroupsRequest as Schemas_ListCustomRoutingEndpointGroupsRequest,
-  ListCustomRoutingEndpointGroupsResponse as Schemas_ListCustomRoutingEndpointGroupsResponse,
-  ListCustomRoutingListenersRequest as Schemas_ListCustomRoutingListenersRequest,
-  ListCustomRoutingListenersResponse as Schemas_ListCustomRoutingListenersResponse,
-  ListCustomRoutingPortMappingsByDestinationRequest as Schemas_ListCustomRoutingPortMappingsByDestinationRequest,
-  ListCustomRoutingPortMappingsByDestinationResponse as Schemas_ListCustomRoutingPortMappingsByDestinationResponse,
-  ListCustomRoutingPortMappingsRequest as Schemas_ListCustomRoutingPortMappingsRequest,
-  ListCustomRoutingPortMappingsResponse as Schemas_ListCustomRoutingPortMappingsResponse,
-  ListEndpointGroupsRequest as Schemas_ListEndpointGroupsRequest,
-  ListEndpointGroupsResponse as Schemas_ListEndpointGroupsResponse,
-  ListenerNotFoundException as Schemas_ListenerNotFoundException,
-  ListListenersRequest as Schemas_ListListenersRequest,
-  ListListenersResponse as Schemas_ListListenersResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ProvisionByoipCidrRequest as Schemas_ProvisionByoipCidrRequest,
-  ProvisionByoipCidrResponse as Schemas_ProvisionByoipCidrResponse,
-  RemoveCustomRoutingEndpointsRequest as Schemas_RemoveCustomRoutingEndpointsRequest,
-  RemoveEndpointsRequest as Schemas_RemoveEndpointsRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TransactionInProgressException as Schemas_TransactionInProgressException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAcceleratorAttributesRequest as Schemas_UpdateAcceleratorAttributesRequest,
-  UpdateAcceleratorAttributesResponse as Schemas_UpdateAcceleratorAttributesResponse,
-  UpdateAcceleratorRequest as Schemas_UpdateAcceleratorRequest,
-  UpdateAcceleratorResponse as Schemas_UpdateAcceleratorResponse,
-  UpdateCrossAccountAttachmentRequest as Schemas_UpdateCrossAccountAttachmentRequest,
-  UpdateCrossAccountAttachmentResponse as Schemas_UpdateCrossAccountAttachmentResponse,
-  UpdateCustomRoutingAcceleratorAttributesRequest as Schemas_UpdateCustomRoutingAcceleratorAttributesRequest,
-  UpdateCustomRoutingAcceleratorAttributesResponse as Schemas_UpdateCustomRoutingAcceleratorAttributesResponse,
-  UpdateCustomRoutingAcceleratorRequest as Schemas_UpdateCustomRoutingAcceleratorRequest,
-  UpdateCustomRoutingAcceleratorResponse as Schemas_UpdateCustomRoutingAcceleratorResponse,
-  UpdateCustomRoutingListenerRequest as Schemas_UpdateCustomRoutingListenerRequest,
-  UpdateCustomRoutingListenerResponse as Schemas_UpdateCustomRoutingListenerResponse,
-  UpdateEndpointGroupRequest as Schemas_UpdateEndpointGroupRequest,
-  UpdateEndpointGroupResponse as Schemas_UpdateEndpointGroupResponse,
-  UpdateListenerRequest as Schemas_UpdateListenerRequest,
-  UpdateListenerResponse as Schemas_UpdateListenerResponse,
-  WithdrawByoipCidrRequest as Schemas_WithdrawByoipCidrRequest,
-  WithdrawByoipCidrResponse as Schemas_WithdrawByoipCidrResponse,
+  AcceleratorNotDisabledException,
+  AcceleratorNotFoundException,
+  AccessDeniedException,
+  AddCustomRoutingEndpointsRequest,
+  AddCustomRoutingEndpointsResponse,
+  AddEndpointsRequest,
+  AddEndpointsResponse,
+  AdvertiseByoipCidrRequest,
+  AdvertiseByoipCidrResponse,
+  AllowCustomRoutingTrafficRequest,
+  AssociatedEndpointGroupFoundException,
+  AssociatedListenerFoundException,
+  AttachmentNotFoundException,
+  ByoipCidrNotFoundException,
+  ConflictException,
+  CreateAcceleratorRequest,
+  CreateAcceleratorResponse,
+  CreateCrossAccountAttachmentRequest,
+  CreateCrossAccountAttachmentResponse,
+  CreateCustomRoutingAcceleratorRequest,
+  CreateCustomRoutingAcceleratorResponse,
+  CreateCustomRoutingEndpointGroupRequest,
+  CreateCustomRoutingEndpointGroupResponse,
+  CreateCustomRoutingListenerRequest,
+  CreateCustomRoutingListenerResponse,
+  CreateEndpointGroupRequest,
+  CreateEndpointGroupResponse,
+  CreateListenerRequest,
+  CreateListenerResponse,
+  DeleteAcceleratorRequest,
+  DeleteCrossAccountAttachmentRequest,
+  DeleteCustomRoutingAcceleratorRequest,
+  DeleteCustomRoutingEndpointGroupRequest,
+  DeleteCustomRoutingListenerRequest,
+  DeleteEndpointGroupRequest,
+  DeleteListenerRequest,
+  DenyCustomRoutingTrafficRequest,
+  DeprovisionByoipCidrRequest,
+  DeprovisionByoipCidrResponse,
+  DescribeAcceleratorAttributesRequest,
+  DescribeAcceleratorAttributesResponse,
+  DescribeAcceleratorRequest,
+  DescribeAcceleratorResponse,
+  DescribeCrossAccountAttachmentRequest,
+  DescribeCrossAccountAttachmentResponse,
+  DescribeCustomRoutingAcceleratorAttributesRequest,
+  DescribeCustomRoutingAcceleratorAttributesResponse,
+  DescribeCustomRoutingAcceleratorRequest,
+  DescribeCustomRoutingAcceleratorResponse,
+  DescribeCustomRoutingEndpointGroupRequest,
+  DescribeCustomRoutingEndpointGroupResponse,
+  DescribeCustomRoutingListenerRequest,
+  DescribeCustomRoutingListenerResponse,
+  DescribeEndpointGroupRequest,
+  DescribeEndpointGroupResponse,
+  DescribeListenerRequest,
+  DescribeListenerResponse,
+  EndpointAlreadyExistsException,
+  EndpointGroupAlreadyExistsException,
+  EndpointGroupNotFoundException,
+  EndpointNotFoundException,
+  IncorrectCidrStateException,
+  InternalServiceErrorException,
+  InvalidArgumentException,
+  InvalidNextTokenException,
+  InvalidPortRangeException,
+  LimitExceededException,
+  ListAcceleratorsRequest,
+  ListAcceleratorsResponse,
+  ListByoipCidrsRequest,
+  ListByoipCidrsResponse,
+  ListCrossAccountAttachmentsRequest,
+  ListCrossAccountAttachmentsResponse,
+  ListCrossAccountResourceAccountsRequest,
+  ListCrossAccountResourceAccountsResponse,
+  ListCrossAccountResourcesRequest,
+  ListCrossAccountResourcesResponse,
+  ListCustomRoutingAcceleratorsRequest,
+  ListCustomRoutingAcceleratorsResponse,
+  ListCustomRoutingEndpointGroupsRequest,
+  ListCustomRoutingEndpointGroupsResponse,
+  ListCustomRoutingListenersRequest,
+  ListCustomRoutingListenersResponse,
+  ListCustomRoutingPortMappingsByDestinationRequest,
+  ListCustomRoutingPortMappingsByDestinationResponse,
+  ListCustomRoutingPortMappingsRequest,
+  ListCustomRoutingPortMappingsResponse,
+  ListEndpointGroupsRequest,
+  ListEndpointGroupsResponse,
+  ListenerNotFoundException,
+  ListListenersRequest,
+  ListListenersResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ProvisionByoipCidrRequest,
+  ProvisionByoipCidrResponse,
+  RemoveCustomRoutingEndpointsRequest,
+  RemoveEndpointsRequest,
+  TagResourceRequest,
+  TransactionInProgressException,
+  UntagResourceRequest,
+  UpdateAcceleratorAttributesRequest,
+  UpdateAcceleratorAttributesResponse,
+  UpdateAcceleratorRequest,
+  UpdateAcceleratorResponse,
+  UpdateCrossAccountAttachmentRequest,
+  UpdateCrossAccountAttachmentResponse,
+  UpdateCustomRoutingAcceleratorAttributesRequest,
+  UpdateCustomRoutingAcceleratorAttributesResponse,
+  UpdateCustomRoutingAcceleratorRequest,
+  UpdateCustomRoutingAcceleratorResponse,
+  UpdateCustomRoutingListenerRequest,
+  UpdateCustomRoutingListenerResponse,
+  UpdateEndpointGroupRequest,
+  UpdateEndpointGroupResponse,
+  UpdateListenerRequest,
+  UpdateListenerResponse,
+  WithdrawByoipCidrRequest,
+  WithdrawByoipCidrResponse,
 } from "./schemas.js";
 
 export const globalAcceleratorService: AwsServiceDefinition = {
@@ -258,121 +258,121 @@ export const globalAcceleratorService: AwsServiceDefinition = {
 const globalAcceleratorErrorEndpointAlreadyExistsException = {
   name: "EndpointAlreadyExistsException",
   retryable: null,
-  schema: Schemas_EndpointAlreadyExistsException,
+  schema: EndpointAlreadyExistsException,
 };
 
 const globalAcceleratorErrorInvalidArgumentException = {
   name: "InvalidArgumentException",
   retryable: null,
-  schema: Schemas_InvalidArgumentException,
+  schema: InvalidArgumentException,
 };
 
 const globalAcceleratorErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const globalAcceleratorErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const globalAcceleratorErrorEndpointGroupNotFoundException = {
   name: "EndpointGroupNotFoundException",
   retryable: null,
-  schema: Schemas_EndpointGroupNotFoundException,
+  schema: EndpointGroupNotFoundException,
 };
 
 const globalAcceleratorErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const globalAcceleratorErrorInternalServiceErrorException = {
   name: "InternalServiceErrorException",
   retryable: null,
-  schema: Schemas_InternalServiceErrorException,
+  schema: InternalServiceErrorException,
 };
 
 const globalAcceleratorErrorTransactionInProgressException = {
   name: "TransactionInProgressException",
   retryable: null,
-  schema: Schemas_TransactionInProgressException,
+  schema: TransactionInProgressException,
 };
 
 const globalAcceleratorErrorByoipCidrNotFoundException = {
   name: "ByoipCidrNotFoundException",
   retryable: null,
-  schema: Schemas_ByoipCidrNotFoundException,
+  schema: ByoipCidrNotFoundException,
 };
 
 const globalAcceleratorErrorIncorrectCidrStateException = {
   name: "IncorrectCidrStateException",
   retryable: null,
-  schema: Schemas_IncorrectCidrStateException,
+  schema: IncorrectCidrStateException,
 };
 
 const globalAcceleratorErrorEndpointGroupAlreadyExistsException = {
   name: "EndpointGroupAlreadyExistsException",
   retryable: null,
-  schema: Schemas_EndpointGroupAlreadyExistsException,
+  schema: EndpointGroupAlreadyExistsException,
 };
 
 const globalAcceleratorErrorInvalidPortRangeException = {
   name: "InvalidPortRangeException",
   retryable: null,
-  schema: Schemas_InvalidPortRangeException,
+  schema: InvalidPortRangeException,
 };
 
 const globalAcceleratorErrorAcceleratorNotFoundException = {
   name: "AcceleratorNotFoundException",
   retryable: null,
-  schema: Schemas_AcceleratorNotFoundException,
+  schema: AcceleratorNotFoundException,
 };
 
 const globalAcceleratorErrorListenerNotFoundException = {
   name: "ListenerNotFoundException",
   retryable: null,
-  schema: Schemas_ListenerNotFoundException,
+  schema: ListenerNotFoundException,
 };
 
 const globalAcceleratorErrorAcceleratorNotDisabledException = {
   name: "AcceleratorNotDisabledException",
   retryable: null,
-  schema: Schemas_AcceleratorNotDisabledException,
+  schema: AcceleratorNotDisabledException,
 };
 
 const globalAcceleratorErrorAssociatedListenerFoundException = {
   name: "AssociatedListenerFoundException",
   retryable: null,
-  schema: Schemas_AssociatedListenerFoundException,
+  schema: AssociatedListenerFoundException,
 };
 
 const globalAcceleratorErrorAttachmentNotFoundException = {
   name: "AttachmentNotFoundException",
   retryable: null,
-  schema: Schemas_AttachmentNotFoundException,
+  schema: AttachmentNotFoundException,
 };
 
 const globalAcceleratorErrorAssociatedEndpointGroupFoundException = {
   name: "AssociatedEndpointGroupFoundException",
   retryable: null,
-  schema: Schemas_AssociatedEndpointGroupFoundException,
+  schema: AssociatedEndpointGroupFoundException,
 };
 
 const globalAcceleratorErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas_InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const globalAcceleratorErrorEndpointNotFoundException = {
   name: "EndpointNotFoundException",
   retryable: null,
-  schema: Schemas_EndpointNotFoundException,
+  schema: EndpointNotFoundException,
 };
 
 const addCustomRoutingEndpointsOperation = () =>
@@ -385,14 +385,14 @@ const addCustomRoutingEndpointsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddCustomRoutingEndpointsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddCustomRoutingEndpointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddCustomRoutingEndpointsRequest,
-    output: Schemas_AddCustomRoutingEndpointsResponse,
+    input: AddCustomRoutingEndpointsRequest,
+    output: AddCustomRoutingEndpointsResponse,
     errors: [
       globalAcceleratorErrorEndpointAlreadyExistsException,
       globalAcceleratorErrorInvalidArgumentException,
@@ -414,14 +414,14 @@ const addEndpointsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AddEndpointsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AddEndpointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AddEndpointsRequest,
-    output: Schemas_AddEndpointsResponse,
+    input: AddEndpointsRequest,
+    output: AddEndpointsResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -442,14 +442,14 @@ const advertiseByoipCidrOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AdvertiseByoipCidrRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AdvertiseByoipCidrRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AdvertiseByoipCidrRequest,
-    output: Schemas_AdvertiseByoipCidrResponse,
+    input: AdvertiseByoipCidrRequest,
+    output: AdvertiseByoipCidrResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -469,13 +469,13 @@ const allowCustomRoutingTrafficOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AllowCustomRoutingTrafficRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AllowCustomRoutingTrafficRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AllowCustomRoutingTrafficRequest,
+    input: AllowCustomRoutingTrafficRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
@@ -495,14 +495,14 @@ const createAcceleratorOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateAcceleratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAcceleratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateAcceleratorRequest,
-    output: Schemas_CreateAcceleratorResponse,
+    input: CreateAcceleratorRequest,
+    output: CreateAcceleratorResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -524,14 +524,14 @@ const createCrossAccountAttachmentOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateCrossAccountAttachmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCrossAccountAttachmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCrossAccountAttachmentRequest,
-    output: Schemas_CreateCrossAccountAttachmentResponse,
+    input: CreateCrossAccountAttachmentRequest,
+    output: CreateCrossAccountAttachmentResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -553,14 +553,14 @@ const createCustomRoutingAcceleratorOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateCustomRoutingAcceleratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCustomRoutingAcceleratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCustomRoutingAcceleratorRequest,
-    output: Schemas_CreateCustomRoutingAcceleratorResponse,
+    input: CreateCustomRoutingAcceleratorRequest,
+    output: CreateCustomRoutingAcceleratorResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -582,14 +582,14 @@ const createCustomRoutingEndpointGroupOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateCustomRoutingEndpointGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCustomRoutingEndpointGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCustomRoutingEndpointGroupRequest,
-    output: Schemas_CreateCustomRoutingEndpointGroupResponse,
+    input: CreateCustomRoutingEndpointGroupRequest,
+    output: CreateCustomRoutingEndpointGroupResponse,
     errors: [
       globalAcceleratorErrorEndpointGroupAlreadyExistsException,
       globalAcceleratorErrorInvalidArgumentException,
@@ -613,14 +613,14 @@ const createCustomRoutingListenerOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateCustomRoutingListenerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCustomRoutingListenerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateCustomRoutingListenerRequest,
-    output: Schemas_CreateCustomRoutingListenerResponse,
+    input: CreateCustomRoutingListenerRequest,
+    output: CreateCustomRoutingListenerResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidPortRangeException,
@@ -641,14 +641,14 @@ const createEndpointGroupOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateEndpointGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateEndpointGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateEndpointGroupRequest,
-    output: Schemas_CreateEndpointGroupResponse,
+    input: CreateEndpointGroupRequest,
+    output: CreateEndpointGroupResponse,
     errors: [
       globalAcceleratorErrorEndpointGroupAlreadyExistsException,
       globalAcceleratorErrorInvalidArgumentException,
@@ -671,14 +671,14 @@ const createListenerOperation = () =>
     },
     idempotencyTokens: ["IdempotencyToken"],
     requestFields: {
-      payload: Schemas_CreateListenerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateListenerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateListenerRequest,
-    output: Schemas_CreateListenerResponse,
+    input: CreateListenerRequest,
+    output: CreateListenerResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidPortRangeException,
@@ -698,13 +698,13 @@ const deleteAcceleratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteAcceleratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAcceleratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteAcceleratorRequest,
+    input: DeleteAcceleratorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorAcceleratorNotDisabledException,
@@ -727,13 +727,13 @@ const deleteCrossAccountAttachmentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteCrossAccountAttachmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCrossAccountAttachmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteCrossAccountAttachmentRequest,
+    input: DeleteCrossAccountAttachmentRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
@@ -755,13 +755,13 @@ const deleteCustomRoutingAcceleratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteCustomRoutingAcceleratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCustomRoutingAcceleratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteCustomRoutingAcceleratorRequest,
+    input: DeleteCustomRoutingAcceleratorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorAcceleratorNotDisabledException,
@@ -784,13 +784,13 @@ const deleteCustomRoutingEndpointGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteCustomRoutingEndpointGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCustomRoutingEndpointGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteCustomRoutingEndpointGroupRequest,
+    input: DeleteCustomRoutingEndpointGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
@@ -809,13 +809,13 @@ const deleteCustomRoutingListenerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteCustomRoutingListenerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCustomRoutingListenerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteCustomRoutingListenerRequest,
+    input: DeleteCustomRoutingListenerRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorAssociatedEndpointGroupFoundException,
@@ -835,13 +835,13 @@ const deleteEndpointGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteEndpointGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteEndpointGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteEndpointGroupRequest,
+    input: DeleteEndpointGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
@@ -860,13 +860,13 @@ const deleteListenerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteListenerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteListenerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteListenerRequest,
+    input: DeleteListenerRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorAssociatedEndpointGroupFoundException,
@@ -886,13 +886,13 @@ const denyCustomRoutingTrafficOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DenyCustomRoutingTrafficRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DenyCustomRoutingTrafficRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DenyCustomRoutingTrafficRequest,
+    input: DenyCustomRoutingTrafficRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
@@ -911,14 +911,14 @@ const deprovisionByoipCidrOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeprovisionByoipCidrRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeprovisionByoipCidrRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeprovisionByoipCidrRequest,
-    output: Schemas_DeprovisionByoipCidrResponse,
+    input: DeprovisionByoipCidrRequest,
+    output: DeprovisionByoipCidrResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -938,14 +938,14 @@ const describeAcceleratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeAcceleratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeAcceleratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeAcceleratorRequest,
-    output: Schemas_DescribeAcceleratorResponse,
+    input: DescribeAcceleratorRequest,
+    output: DescribeAcceleratorResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAcceleratorNotFoundException,
@@ -964,14 +964,14 @@ const describeAcceleratorAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeAcceleratorAttributesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeAcceleratorAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeAcceleratorAttributesRequest,
-    output: Schemas_DescribeAcceleratorAttributesResponse,
+    input: DescribeAcceleratorAttributesRequest,
+    output: DescribeAcceleratorAttributesResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAcceleratorNotFoundException,
@@ -990,14 +990,14 @@ const describeCrossAccountAttachmentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCrossAccountAttachmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCrossAccountAttachmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCrossAccountAttachmentRequest,
-    output: Schemas_DescribeCrossAccountAttachmentResponse,
+    input: DescribeCrossAccountAttachmentRequest,
+    output: DescribeCrossAccountAttachmentResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -1017,14 +1017,14 @@ const describeCustomRoutingAcceleratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCustomRoutingAcceleratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCustomRoutingAcceleratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCustomRoutingAcceleratorRequest,
-    output: Schemas_DescribeCustomRoutingAcceleratorResponse,
+    input: DescribeCustomRoutingAcceleratorRequest,
+    output: DescribeCustomRoutingAcceleratorResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAcceleratorNotFoundException,
@@ -1043,14 +1043,14 @@ const describeCustomRoutingAcceleratorAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCustomRoutingAcceleratorAttributesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCustomRoutingAcceleratorAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCustomRoutingAcceleratorAttributesRequest,
-    output: Schemas_DescribeCustomRoutingAcceleratorAttributesResponse,
+    input: DescribeCustomRoutingAcceleratorAttributesRequest,
+    output: DescribeCustomRoutingAcceleratorAttributesResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAcceleratorNotFoundException,
@@ -1069,14 +1069,14 @@ const describeCustomRoutingEndpointGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCustomRoutingEndpointGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCustomRoutingEndpointGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCustomRoutingEndpointGroupRequest,
-    output: Schemas_DescribeCustomRoutingEndpointGroupResponse,
+    input: DescribeCustomRoutingEndpointGroupRequest,
+    output: DescribeCustomRoutingEndpointGroupResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorEndpointGroupNotFoundException,
@@ -1095,14 +1095,14 @@ const describeCustomRoutingListenerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeCustomRoutingListenerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeCustomRoutingListenerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeCustomRoutingListenerRequest,
-    output: Schemas_DescribeCustomRoutingListenerResponse,
+    input: DescribeCustomRoutingListenerRequest,
+    output: DescribeCustomRoutingListenerResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorListenerNotFoundException,
@@ -1120,14 +1120,14 @@ const describeEndpointGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeEndpointGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeEndpointGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeEndpointGroupRequest,
-    output: Schemas_DescribeEndpointGroupResponse,
+    input: DescribeEndpointGroupRequest,
+    output: DescribeEndpointGroupResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorEndpointGroupNotFoundException,
@@ -1145,14 +1145,14 @@ const describeListenerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeListenerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeListenerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeListenerRequest,
-    output: Schemas_DescribeListenerResponse,
+    input: DescribeListenerRequest,
+    output: DescribeListenerResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorListenerNotFoundException,
@@ -1174,14 +1174,14 @@ const listAcceleratorsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAcceleratorsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAcceleratorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAcceleratorsRequest,
-    output: Schemas_ListAcceleratorsResponse,
+    input: ListAcceleratorsRequest,
+    output: ListAcceleratorsResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1203,14 +1203,14 @@ const listByoipCidrsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListByoipCidrsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListByoipCidrsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListByoipCidrsRequest,
-    output: Schemas_ListByoipCidrsResponse,
+    input: ListByoipCidrsRequest,
+    output: ListByoipCidrsResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1233,14 +1233,14 @@ const listCrossAccountAttachmentsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCrossAccountAttachmentsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCrossAccountAttachmentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCrossAccountAttachmentsRequest,
-    output: Schemas_ListCrossAccountAttachmentsResponse,
+    input: ListCrossAccountAttachmentsRequest,
+    output: ListCrossAccountAttachmentsResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1260,14 +1260,14 @@ const listCrossAccountResourceAccountsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListCrossAccountResourceAccountsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCrossAccountResourceAccountsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCrossAccountResourceAccountsRequest,
-    output: Schemas_ListCrossAccountResourceAccountsResponse,
+    input: ListCrossAccountResourceAccountsRequest,
+    output: ListCrossAccountResourceAccountsResponse,
     errors: [
       globalAcceleratorErrorAccessDeniedException,
       globalAcceleratorErrorInternalServiceErrorException,
@@ -1288,14 +1288,14 @@ const listCrossAccountResourcesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCrossAccountResourcesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCrossAccountResourcesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCrossAccountResourcesRequest,
-    output: Schemas_ListCrossAccountResourcesResponse,
+    input: ListCrossAccountResourcesRequest,
+    output: ListCrossAccountResourcesResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1320,14 +1320,14 @@ const listCustomRoutingAcceleratorsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCustomRoutingAcceleratorsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCustomRoutingAcceleratorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCustomRoutingAcceleratorsRequest,
-    output: Schemas_ListCustomRoutingAcceleratorsResponse,
+    input: ListCustomRoutingAcceleratorsRequest,
+    output: ListCustomRoutingAcceleratorsResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1350,14 +1350,14 @@ const listCustomRoutingEndpointGroupsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCustomRoutingEndpointGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCustomRoutingEndpointGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCustomRoutingEndpointGroupsRequest,
-    output: Schemas_ListCustomRoutingEndpointGroupsResponse,
+    input: ListCustomRoutingEndpointGroupsRequest,
+    output: ListCustomRoutingEndpointGroupsResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1380,14 +1380,14 @@ const listCustomRoutingListenersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCustomRoutingListenersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCustomRoutingListenersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCustomRoutingListenersRequest,
-    output: Schemas_ListCustomRoutingListenersResponse,
+    input: ListCustomRoutingListenersRequest,
+    output: ListCustomRoutingListenersResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1411,14 +1411,14 @@ const listCustomRoutingPortMappingsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCustomRoutingPortMappingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCustomRoutingPortMappingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCustomRoutingPortMappingsRequest,
-    output: Schemas_ListCustomRoutingPortMappingsResponse,
+    input: ListCustomRoutingPortMappingsRequest,
+    output: ListCustomRoutingPortMappingsResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1443,14 +1443,14 @@ const listCustomRoutingPortMappingsByDestinationOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListCustomRoutingPortMappingsByDestinationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCustomRoutingPortMappingsByDestinationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListCustomRoutingPortMappingsByDestinationRequest,
-    output: Schemas_ListCustomRoutingPortMappingsByDestinationResponse,
+    input: ListCustomRoutingPortMappingsByDestinationRequest,
+    output: ListCustomRoutingPortMappingsByDestinationResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1473,14 +1473,14 @@ const listEndpointGroupsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListEndpointGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEndpointGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListEndpointGroupsRequest,
-    output: Schemas_ListEndpointGroupsResponse,
+    input: ListEndpointGroupsRequest,
+    output: ListEndpointGroupsResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1503,14 +1503,14 @@ const listListenersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListListenersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListListenersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListListenersRequest,
-    output: Schemas_ListListenersResponse,
+    input: ListListenersRequest,
+    output: ListListenersResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidNextTokenException,
@@ -1529,14 +1529,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAcceleratorNotFoundException,
@@ -1557,14 +1557,14 @@ const provisionByoipCidrOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ProvisionByoipCidrRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ProvisionByoipCidrRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ProvisionByoipCidrRequest,
-    output: Schemas_ProvisionByoipCidrResponse,
+    input: ProvisionByoipCidrRequest,
+    output: ProvisionByoipCidrResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -1585,13 +1585,13 @@ const removeCustomRoutingEndpointsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RemoveCustomRoutingEndpointsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveCustomRoutingEndpointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RemoveCustomRoutingEndpointsRequest,
+    input: RemoveCustomRoutingEndpointsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
@@ -1613,13 +1613,13 @@ const removeEndpointsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RemoveEndpointsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveEndpointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RemoveEndpointsRequest,
+    input: RemoveEndpointsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
@@ -1640,13 +1640,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
@@ -1665,13 +1665,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
@@ -1690,14 +1690,14 @@ const updateAcceleratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateAcceleratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAcceleratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateAcceleratorRequest,
-    output: Schemas_UpdateAcceleratorResponse,
+    input: UpdateAcceleratorRequest,
+    output: UpdateAcceleratorResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -1718,14 +1718,14 @@ const updateAcceleratorAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateAcceleratorAttributesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAcceleratorAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateAcceleratorAttributesRequest,
-    output: Schemas_UpdateAcceleratorAttributesResponse,
+    input: UpdateAcceleratorAttributesRequest,
+    output: UpdateAcceleratorAttributesResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -1746,14 +1746,14 @@ const updateCrossAccountAttachmentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateCrossAccountAttachmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateCrossAccountAttachmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateCrossAccountAttachmentRequest,
-    output: Schemas_UpdateCrossAccountAttachmentResponse,
+    input: UpdateCrossAccountAttachmentRequest,
+    output: UpdateCrossAccountAttachmentResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -1775,14 +1775,14 @@ const updateCustomRoutingAcceleratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateCustomRoutingAcceleratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateCustomRoutingAcceleratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateCustomRoutingAcceleratorRequest,
-    output: Schemas_UpdateCustomRoutingAcceleratorResponse,
+    input: UpdateCustomRoutingAcceleratorRequest,
+    output: UpdateCustomRoutingAcceleratorResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAcceleratorNotFoundException,
@@ -1803,14 +1803,14 @@ const updateCustomRoutingAcceleratorAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateCustomRoutingAcceleratorAttributesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateCustomRoutingAcceleratorAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateCustomRoutingAcceleratorAttributesRequest,
-    output: Schemas_UpdateCustomRoutingAcceleratorAttributesResponse,
+    input: UpdateCustomRoutingAcceleratorAttributesRequest,
+    output: UpdateCustomRoutingAcceleratorAttributesResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -1830,14 +1830,14 @@ const updateCustomRoutingListenerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateCustomRoutingListenerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateCustomRoutingListenerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateCustomRoutingListenerRequest,
-    output: Schemas_UpdateCustomRoutingListenerResponse,
+    input: UpdateCustomRoutingListenerRequest,
+    output: UpdateCustomRoutingListenerResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidPortRangeException,
@@ -1857,14 +1857,14 @@ const updateEndpointGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateEndpointGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateEndpointGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateEndpointGroupRequest,
-    output: Schemas_UpdateEndpointGroupResponse,
+    input: UpdateEndpointGroupRequest,
+    output: UpdateEndpointGroupResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -1884,14 +1884,14 @@ const updateListenerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateListenerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateListenerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateListenerRequest,
-    output: Schemas_UpdateListenerResponse,
+    input: UpdateListenerRequest,
+    output: UpdateListenerResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorInvalidPortRangeException,
@@ -1911,14 +1911,14 @@ const withdrawByoipCidrOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_WithdrawByoipCidrRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: WithdrawByoipCidrRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_WithdrawByoipCidrRequest,
-    output: Schemas_WithdrawByoipCidrResponse,
+    input: WithdrawByoipCidrRequest,
+    output: WithdrawByoipCidrResponse,
     errors: [
       globalAcceleratorErrorInvalidArgumentException,
       globalAcceleratorErrorAccessDeniedException,
@@ -1930,7 +1930,7 @@ const withdrawByoipCidrOperation = () =>
 
 /** Associate a virtual private cloud (VPC) subnet endpoint with your custom routing accelerator. */
 export const makeAddCustomRoutingEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       addCustomRoutingEndpointsOperation(),
     ),
@@ -1938,19 +1938,19 @@ export const makeAddCustomRoutingEndpoints = () =>
 
 /** Add endpoints to an endpoint group. The AddEndpoints API operation is the recommended option for adding endpoints. The alternative options are to add endpoints when you create an endpoint group (with the CreateEndpointGroup API) or when you update an endpoint group (with the UpdateEndpointGroup API). */
 export const makeAddEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(addEndpointsOperation()),
   );
 
 /** Advertises an IPv4 address range that is provisioned for use with your Amazon Web Services resources through bring your own IP addresses (BYOIP). It can take a few minutes before traffic to the specified addresses starts routing to Amazon Web Services because of propagation delays. */
 export const makeAdvertiseByoipCidr = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(advertiseByoipCidrOperation()),
   );
 
 /** Specify the Amazon EC2 instance (destination) IP addresses and ports for a VPC subnet endpoint that can receive traffic for a custom routing accelerator. You can allow traffic to all destinations in the subnet endpoint, or allow traffic to a specified list of destination IP addresses and ports in the subnet. Note that you cannot specify IP addresses or ports outside of the range that you configured for the endpoint group. Success means AWS accepted the request. */
 export const makeAllowCustomRoutingTraffic = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       allowCustomRoutingTrafficOperation(),
     ),
@@ -1958,13 +1958,13 @@ export const makeAllowCustomRoutingTraffic = () =>
 
 /** Create an accelerator. An accelerator includes one or more listeners that process inbound connections and direct traffic to one or more endpoint groups, each of which includes endpoints, such as Network Load Balancers. */
 export const makeCreateAccelerator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(createAcceleratorOperation()),
   );
 
 /** Create a cross-account attachment in Global Accelerator. You create a cross-account attachment to specify the principals who have permission to work with resources in accelerators in their own account. You specify, in the same attachment, the resources that are shared. */
 export const makeCreateCrossAccountAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       createCrossAccountAttachmentOperation(),
     ),
@@ -1972,7 +1972,7 @@ export const makeCreateCrossAccountAttachment = () =>
 
 /** Create a custom routing accelerator. A custom routing accelerator directs traffic to one of possibly thousands of Amazon EC2 instance destinations running in a single or multiple virtual private clouds (VPC) subnet endpoints. */
 export const makeCreateCustomRoutingAccelerator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       createCustomRoutingAcceleratorOperation(),
     ),
@@ -1980,7 +1980,7 @@ export const makeCreateCustomRoutingAccelerator = () =>
 
 /** Create an endpoint group for the specified listener for a custom routing accelerator. An endpoint group is a collection of endpoints in one Amazon Web Services Region. */
 export const makeCreateCustomRoutingEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       createCustomRoutingEndpointGroupOperation(),
     ),
@@ -1988,7 +1988,7 @@ export const makeCreateCustomRoutingEndpointGroup = () =>
 
 /** Create a listener to process inbound connections from clients to a custom routing accelerator. Connections arrive to assigned static IP addresses on the port range that you specify. */
 export const makeCreateCustomRoutingListener = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       createCustomRoutingListenerOperation(),
     ),
@@ -1996,25 +1996,25 @@ export const makeCreateCustomRoutingListener = () =>
 
 /** Create an endpoint group for the specified listener. An endpoint group is a collection of endpoints in one Amazon Web Services Region. A resource must be valid and active when you add it as an endpoint. */
 export const makeCreateEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(createEndpointGroupOperation()),
   );
 
 /** Create a listener to process inbound connections from clients to an accelerator. Connections arrive to assigned static IP addresses on a port, port range, or list of port ranges that you specify. */
 export const makeCreateListener = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(createListenerOperation()),
   );
 
 /** Delete an accelerator. Before you can delete an accelerator, you must disable it and remove all dependent resources (listeners and endpoint groups). To disable the accelerator, update the accelerator to set Enabled to false. Success means AWS accepted the request. */
 export const makeDeleteAccelerator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(deleteAcceleratorOperation()),
   );
 
 /** Delete a cross-account attachment. When you delete an attachment, Global Accelerator revokes the permission to use the resources in the attachment from all principals in the list of principals. Global Accelerator revokes the permission for specific resources. Success means AWS accepted the request. */
 export const makeDeleteCrossAccountAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       deleteCrossAccountAttachmentOperation(),
     ),
@@ -2022,7 +2022,7 @@ export const makeDeleteCrossAccountAttachment = () =>
 
 /** Delete a custom routing accelerator. Before you can delete an accelerator, you must disable it and remove all dependent resources (listeners and endpoint groups). To disable the accelerator, update the accelerator to set Enabled to false. Success means AWS accepted the request. */
 export const makeDeleteCustomRoutingAccelerator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       deleteCustomRoutingAcceleratorOperation(),
     ),
@@ -2030,7 +2030,7 @@ export const makeDeleteCustomRoutingAccelerator = () =>
 
 /** Delete an endpoint group from a listener for a custom routing accelerator. Success means AWS accepted the request. */
 export const makeDeleteCustomRoutingEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       deleteCustomRoutingEndpointGroupOperation(),
     ),
@@ -2038,7 +2038,7 @@ export const makeDeleteCustomRoutingEndpointGroup = () =>
 
 /** Delete a listener for a custom routing accelerator. Success means AWS accepted the request. */
 export const makeDeleteCustomRoutingListener = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       deleteCustomRoutingListenerOperation(),
     ),
@@ -2046,19 +2046,19 @@ export const makeDeleteCustomRoutingListener = () =>
 
 /** Delete an endpoint group from a listener. Success means AWS accepted the request. */
 export const makeDeleteEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(deleteEndpointGroupOperation()),
   );
 
 /** Delete a listener from an accelerator. Success means AWS accepted the request. */
 export const makeDeleteListener = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(deleteListenerOperation()),
   );
 
 /** Specify the Amazon EC2 instance (destination) IP addresses and ports for a VPC subnet endpoint that cannot receive traffic for a custom routing accelerator. You can deny traffic to all destinations in the VPC endpoint, or deny traffic to a specified list of destination IP addresses and ports. Note that you cannot specify IP addresses or ports outside of the range that you configured for the endpoint group. Success means AWS accepted the request. */
 export const makeDenyCustomRoutingTraffic = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       denyCustomRoutingTrafficOperation(),
     ),
@@ -2066,7 +2066,7 @@ export const makeDenyCustomRoutingTraffic = () =>
 
 /** Releases the specified address range that you provisioned to use with your Amazon Web Services resources through bring your own IP addresses (BYOIP) and deletes the corresponding address pool. */
 export const makeDeprovisionByoipCidr = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       deprovisionByoipCidrOperation(),
     ),
@@ -2074,13 +2074,13 @@ export const makeDeprovisionByoipCidr = () =>
 
 /** Describe an accelerator. */
 export const makeDescribeAccelerator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(describeAcceleratorOperation()),
   );
 
 /** Describe the attributes of an accelerator. */
 export const makeDescribeAcceleratorAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       describeAcceleratorAttributesOperation(),
     ),
@@ -2088,7 +2088,7 @@ export const makeDescribeAcceleratorAttributes = () =>
 
 /** Gets configuration information about a cross-account attachment. */
 export const makeDescribeCrossAccountAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       describeCrossAccountAttachmentOperation(),
     ),
@@ -2096,7 +2096,7 @@ export const makeDescribeCrossAccountAttachment = () =>
 
 /** Describe a custom routing accelerator. */
 export const makeDescribeCustomRoutingAccelerator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       describeCustomRoutingAcceleratorOperation(),
     ),
@@ -2104,7 +2104,7 @@ export const makeDescribeCustomRoutingAccelerator = () =>
 
 /** Describe the attributes of a custom routing accelerator. */
 export const makeDescribeCustomRoutingAcceleratorAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       describeCustomRoutingAcceleratorAttributesOperation(),
     ),
@@ -2112,7 +2112,7 @@ export const makeDescribeCustomRoutingAcceleratorAttributes = () =>
 
 /** Describe an endpoint group for a custom routing accelerator. */
 export const makeDescribeCustomRoutingEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       describeCustomRoutingEndpointGroupOperation(),
     ),
@@ -2120,7 +2120,7 @@ export const makeDescribeCustomRoutingEndpointGroup = () =>
 
 /** The description of a listener for a custom routing accelerator. */
 export const makeDescribeCustomRoutingListener = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       describeCustomRoutingListenerOperation(),
     ),
@@ -2128,7 +2128,7 @@ export const makeDescribeCustomRoutingListener = () =>
 
 /** Describe an endpoint group. */
 export const makeDescribeEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       describeEndpointGroupOperation(),
     ),
@@ -2136,25 +2136,25 @@ export const makeDescribeEndpointGroup = () =>
 
 /** Describe a listener. */
 export const makeDescribeListener = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(describeListenerOperation()),
   );
 
 /** List the accelerators for an Amazon Web Services account. This call returns one page. Use listAcceleratorsPages to read subsequent pages. */
 export const makeListAccelerators = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(listAcceleratorsOperation()),
   );
 
 /** Lists the IP address ranges that were specified in calls to ProvisionByoipCidr, including the current state and a history of state changes. This call returns one page. Use listByoipCidrsPages to read subsequent pages. */
 export const makeListByoipCidrs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(listByoipCidrsOperation()),
   );
 
 /** List the cross-account attachments that have been created in Global Accelerator. This call returns one page. Use listCrossAccountAttachmentsPages to read subsequent pages. */
 export const makeListCrossAccountAttachments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       listCrossAccountAttachmentsOperation(),
     ),
@@ -2162,7 +2162,7 @@ export const makeListCrossAccountAttachments = () =>
 
 /** List the accounts that have cross-account resources. */
 export const makeListCrossAccountResourceAccounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       listCrossAccountResourceAccountsOperation(),
     ),
@@ -2170,7 +2170,7 @@ export const makeListCrossAccountResourceAccounts = () =>
 
 /** List the cross-account resources available to work with. This call returns one page. Use listCrossAccountResourcesPages to read subsequent pages. */
 export const makeListCrossAccountResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       listCrossAccountResourcesOperation(),
     ),
@@ -2178,7 +2178,7 @@ export const makeListCrossAccountResources = () =>
 
 /** List the custom routing accelerators for an Amazon Web Services account. This call returns one page. Use listCustomRoutingAcceleratorsPages to read subsequent pages. */
 export const makeListCustomRoutingAccelerators = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       listCustomRoutingAcceleratorsOperation(),
     ),
@@ -2186,7 +2186,7 @@ export const makeListCustomRoutingAccelerators = () =>
 
 /** List the endpoint groups that are associated with a listener for a custom routing accelerator. This call returns one page. Use listCustomRoutingEndpointGroupsPages to read subsequent pages. */
 export const makeListCustomRoutingEndpointGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       listCustomRoutingEndpointGroupsOperation(),
     ),
@@ -2194,15 +2194,15 @@ export const makeListCustomRoutingEndpointGroups = () =>
 
 /** List the listeners for a custom routing accelerator. This call returns one page. Use listCustomRoutingListenersPages to read subsequent pages. */
 export const makeListCustomRoutingListeners = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       listCustomRoutingListenersOperation(),
     ),
   );
 
-/** Provides a complete mapping from the public accelerator IP address and port to destination EC2 instance IP addresses and ports in the virtual public cloud (VPC) subnet endpoint for a custom routing accelerator. For each subnet endpoint that you add, Global Accelerator creates a new static port mapping for the accelerator. The port mappings don't change after Global Accelerator generates them, so you can retrieve and cache the full mapping on your servers. This call returns one page. Use listCustomRoutingPortMappingsPages to read subsequent pages. */
+/** Provides a complete mapping from the public accelerator IP address and port to destination EC2 instance IP addresses and ports in the virtual private cloud (VPC) subnet endpoint for a custom routing accelerator. For each subnet endpoint that you add, Global Accelerator creates a new static port mapping for the accelerator. The port mappings don't change after Global Accelerator generates them, so you can retrieve and cache the full mapping on your servers. This call returns one page. Use listCustomRoutingPortMappingsPages to read subsequent pages. */
 export const makeListCustomRoutingPortMappings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       listCustomRoutingPortMappingsOperation(),
     ),
@@ -2210,7 +2210,7 @@ export const makeListCustomRoutingPortMappings = () =>
 
 /** List the port mappings for a specific EC2 instance (destination) in a VPC subnet endpoint. The response is the mappings for one destination IP address. This is useful when your subnet endpoint has mappings that span multiple custom routing accelerators in your account, or for scenarios where you only want to list the port mappings for a specific destination instance. This call returns one page. Use listCustomRoutingPortMappingsByDestinationPages to read subsequent pages. */
 export const makeListCustomRoutingPortMappingsByDestination = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       listCustomRoutingPortMappingsByDestinationOperation(),
     ),
@@ -2218,31 +2218,31 @@ export const makeListCustomRoutingPortMappingsByDestination = () =>
 
 /** List the endpoint groups that are associated with a listener. This call returns one page. Use listEndpointGroupsPages to read subsequent pages. */
 export const makeListEndpointGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(listEndpointGroupsOperation()),
   );
 
 /** List the listeners for an accelerator. This call returns one page. Use listListenersPages to read subsequent pages. */
 export const makeListListeners = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(listListenersOperation()),
   );
 
 /** List all tags for an accelerator. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(listTagsForResourceOperation()),
   );
 
 /** Provisions an IP address range to use with your Amazon Web Services resources through bring your own IP addresses (BYOIP) and creates a corresponding address pool. After the address range is provisioned, it is ready to be advertised using AdvertiseByoipCidr. */
 export const makeProvisionByoipCidr = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(provisionByoipCidrOperation()),
   );
 
 /** Remove endpoints from a custom routing accelerator. Success means AWS accepted the request. */
 export const makeRemoveCustomRoutingEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       removeCustomRoutingEndpointsOperation(),
     ),
@@ -2250,31 +2250,31 @@ export const makeRemoveCustomRoutingEndpoints = () =>
 
 /** Remove endpoints from an endpoint group. Success means AWS accepted the request. */
 export const makeRemoveEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(removeEndpointsOperation()),
   );
 
 /** Add tags to an accelerator resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(tagResourceOperation()),
   );
 
 /** Remove tags from a Global Accelerator resource. When you specify a tag key, the action removes both that key and its associated value. The operation succeeds even if you attempt to remove tags from an accelerator that was already removed. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(untagResourceOperation()),
   );
 
 /** Update an accelerator to make changes, such as the following: */
 export const makeUpdateAccelerator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(updateAcceleratorOperation()),
   );
 
 /** Update the attributes for an accelerator. */
 export const makeUpdateAcceleratorAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       updateAcceleratorAttributesOperation(),
     ),
@@ -2282,7 +2282,7 @@ export const makeUpdateAcceleratorAttributes = () =>
 
 /** Update a cross-account attachment to add or remove principals or resources. When you update an attachment to remove a principal (account ID or accelerator) or a resource, Global Accelerator revokes the permission for specific resources. */
 export const makeUpdateCrossAccountAttachment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       updateCrossAccountAttachmentOperation(),
     ),
@@ -2290,7 +2290,7 @@ export const makeUpdateCrossAccountAttachment = () =>
 
 /** Update a custom routing accelerator. */
 export const makeUpdateCustomRoutingAccelerator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       updateCustomRoutingAcceleratorOperation(),
     ),
@@ -2298,7 +2298,7 @@ export const makeUpdateCustomRoutingAccelerator = () =>
 
 /** Update the attributes for a custom routing accelerator. */
 export const makeUpdateCustomRoutingAcceleratorAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       updateCustomRoutingAcceleratorAttributesOperation(),
     ),
@@ -2306,7 +2306,7 @@ export const makeUpdateCustomRoutingAcceleratorAttributes = () =>
 
 /** Update a listener for a custom routing accelerator. */
 export const makeUpdateCustomRoutingListener = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(
       updateCustomRoutingListenerOperation(),
     ),
@@ -2314,24 +2314,24 @@ export const makeUpdateCustomRoutingListener = () =>
 
 /** Update an endpoint group. A resource must be valid and active when you add it as an endpoint. */
 export const makeUpdateEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(updateEndpointGroupOperation()),
   );
 
 /** Update a listener. */
 export const makeUpdateListener = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(updateListenerOperation()),
   );
 
 /** Stops advertising an address range that is provisioned as an address pool. You can perform this operation at most once every 10 seconds, even if you specify different address ranges each time. */
 export const makeWithdrawByoipCidr = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(globalAcceleratorService)(withdrawByoipCidrOperation()),
   );
 
 /** The makeGlobalAcceleratorClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeGlobalAcceleratorClient = /* @__PURE__ */ FxEffect_map(
+export const makeGlobalAcceleratorClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(globalAcceleratorService);
@@ -2475,7 +2475,7 @@ export const makeGlobalAcceleratorClient = /* @__PURE__ */ FxEffect_map(
       listCustomRoutingListeners: bindOperation(
         listCustomRoutingListenersOperationDefinition,
       ),
-      /** Provides a complete mapping from the public accelerator IP address and port to destination EC2 instance IP addresses and ports in the virtual public cloud (VPC) subnet endpoint for a custom routing accelerator. For each subnet endpoint that you add, Global Accelerator creates a new static port mapping for the accelerator. The port mappings don't change after Global Accelerator generates them, so you can retrieve and cache the full mapping on your servers. This call returns one page. Use listCustomRoutingPortMappingsPages to read subsequent pages. */
+      /** Provides a complete mapping from the public accelerator IP address and port to destination EC2 instance IP addresses and ports in the virtual private cloud (VPC) subnet endpoint for a custom routing accelerator. For each subnet endpoint that you add, Global Accelerator creates a new static port mapping for the accelerator. The port mappings don't change after Global Accelerator generates them, so you can retrieve and cache the full mapping on your servers. This call returns one page. Use listCustomRoutingPortMappingsPages to read subsequent pages. */
       listCustomRoutingPortMappings: bindOperation(
         listCustomRoutingPortMappingsOperationDefinition,
       ),

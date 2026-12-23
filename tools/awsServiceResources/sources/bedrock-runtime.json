@@ -2,8 +2,8 @@
   "serviceName": "BedrockRuntime",
   "smithy": {
     "specification": "refs/aws-api-models/models/bedrock-runtime/service/2023-09-30/bedrock-runtime-2023-09-30.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "d3507d1a16239fd0a7dc10b5711adc57fbc246f6ce99c771d791a460a854e77c",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "20750c03ff63c794aa066265b1f9ee8e6207462461e51e3d6e8f91661d16b86a",
     "serviceId": "com.amazonaws.bedrockruntime#AmazonBedrockFrontendService"
   }
 }

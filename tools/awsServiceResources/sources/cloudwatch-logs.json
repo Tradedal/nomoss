@@ -2,8 +2,8 @@
   "serviceName": "CloudWatchLogs",
   "smithy": {
     "specification": "refs/aws-api-models/models/cloudwatch-logs/service/2014-03-28/cloudwatch-logs-2014-03-28.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "3bd560d800e8b7e8a59d5fabe7862a1498f76090af5441354fa67aad3e06819b",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "38088c05d2f4399980b2a66563931733acda18272d4385e835a44ff516c0c45a",
     "serviceId": "com.amazonaws.cloudwatchlogs#Logs_20140328",
     "corrections": [
       {

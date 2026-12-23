@@ -28,16 +28,22 @@
   "exports": {
     ".": "./index.ts",
     "./rest-xml-codecs": "./awsRestXmlCodecs.ts",
+    "./abuse-signal": "./generated/clients/abuse-signal/client.ts",
+    "./abuse-signal/schemas": "./generated/clients/abuse-signal/schemas.ts",
     "./accessanalyzer": "./generated/clients/accessanalyzer/client.ts",
     "./accessanalyzer/schemas": "./generated/clients/accessanalyzer/schemas.ts",
     "./account": "./generated/clients/account/client.ts",
     "./account/schemas": "./generated/clients/account/schemas.ts",
     "./account-access": "./generated/clients/account-access/client.ts",
     "./account-access/schemas": "./generated/clients/account-access/schemas.ts",
+    "./account-access-runtime": "./generated/clients/account-access-runtime/client.ts",
+    "./account-access-runtime/schemas": "./generated/clients/account-access-runtime/schemas.ts",
     "./acm": "./generated/clients/acm/client.ts",
     "./acm/schemas": "./generated/clients/acm/schemas.ts",
     "./acm-pca": "./generated/clients/acm-pca/client.ts",
     "./acm-pca/schemas": "./generated/clients/acm-pca/schemas.ts",
+    "./agent-discovery": "./generated/clients/agent-discovery/client.ts",
+    "./agent-discovery/schemas": "./generated/clients/agent-discovery/schemas.ts",
     "./agent-registry": "./generated/clients/agent-registry/client.ts",
     "./agent-registry/schemas": "./generated/clients/agent-registry/schemas.ts",
     "./agent-registry-control": "./generated/clients/agent-registry-control/client.ts",
@@ -50,6 +56,8 @@
     "./amplify/schemas": "./generated/clients/amplify/schemas.ts",
     "./amplifybackend": "./generated/clients/amplifybackend/client.ts",
     "./amplifybackend/schemas": "./generated/clients/amplifybackend/schemas.ts",
+    "./amplifygen3": "./generated/clients/amplifygen3/client.ts",
+    "./amplifygen3/schemas": "./generated/clients/amplifygen3/schemas.ts",
     "./amplifyuibuilder": "./generated/clients/amplifyuibuilder/client.ts",
     "./amplifyuibuilder/schemas": "./generated/clients/amplifyuibuilder/schemas.ts",
     "./apigateway": "./generated/clients/apigateway/client.ts",
@@ -58,10 +66,14 @@
     "./apigatewaymanagementapi/schemas": "./generated/clients/apigatewaymanagementapi/schemas.ts",
     "./apigatewayv2": "./generated/clients/apigatewayv2/client.ts",
     "./apigatewayv2/schemas": "./generated/clients/apigatewayv2/schemas.ts",
+    "./apiportal": "./generated/clients/apiportal/client.ts",
+    "./apiportal/schemas": "./generated/clients/apiportal/schemas.ts",
     "./app-mesh": "./generated/clients/app-mesh/client.ts",
     "./app-mesh/schemas": "./generated/clients/app-mesh/schemas.ts",
     "./appconfig": "./generated/clients/appconfig/client.ts",
     "./appconfig/schemas": "./generated/clients/appconfig/schemas.ts",
+    "./appconfigcloudextension": "./generated/clients/appconfigcloudextension/client.ts",
+    "./appconfigcloudextension/schemas": "./generated/clients/appconfigcloudextension/schemas.ts",
     "./appconfigdata": "./generated/clients/appconfigdata/client.ts",
     "./appconfigdata/schemas": "./generated/clients/appconfigdata/schemas.ts",
     "./appfabric": "./generated/clients/appfabric/client.ts",
@@ -80,6 +92,8 @@
     "./application-signals/schemas": "./generated/clients/application-signals/schemas.ts",
     "./applicationcostprofiler": "./generated/clients/applicationcostprofiler/client.ts",
     "./applicationcostprofiler/schemas": "./generated/clients/applicationcostprofiler/schemas.ts",
+    "./appmonetization": "./generated/clients/appmonetization/client.ts",
+    "./appmonetization/schemas": "./generated/clients/appmonetization/schemas.ts",
     "./apprunner": "./generated/clients/apprunner/client.ts",
     "./apprunner/schemas": "./generated/clients/apprunner/schemas.ts",
     "./appstream": "./generated/clients/appstream/client.ts",
@@ -106,6 +120,8 @@
     "./b2bi/schemas": "./generated/clients/b2bi/schemas.ts",
     "./backup": "./generated/clients/backup/client.ts",
     "./backup/schemas": "./generated/clients/backup/schemas.ts",
+    "./backup-external": "./generated/clients/backup-external/client.ts",
+    "./backup-external/schemas": "./generated/clients/backup-external/schemas.ts",
     "./backup-gateway": "./generated/clients/backup-gateway/client.ts",
     "./backup-gateway/schemas": "./generated/clients/backup-gateway/schemas.ts",
     "./backupsearch": "./generated/clients/backupsearch/client.ts",
@@ -168,6 +184,8 @@
     "./cloudcontrol/schemas": "./generated/clients/cloudcontrol/schemas.ts",
     "./clouddirectory": "./generated/clients/clouddirectory/client.ts",
     "./clouddirectory/schemas": "./generated/clients/clouddirectory/schemas.ts",
+    "./cloudextensions": "./generated/clients/cloudextensions/client.ts",
+    "./cloudextensions/schemas": "./generated/clients/cloudextensions/schemas.ts",
     "./cloudformation": "./generated/clients/cloudformation/client.ts",
     "./cloudformation/schemas": "./generated/clients/cloudformation/schemas.ts",
     "./cloudfront": "./generated/clients/cloudfront/client.ts",
@@ -195,6 +213,10 @@
     "./cloudwatch-logs/schemas": "./generated/clients/cloudwatch-logs/schemas.ts",
     "./cloudwatchomni": "./generated/clients/cloudwatchomni/client.ts",
     "./cloudwatchomni/schemas": "./generated/clients/cloudwatchomni/schemas.ts",
+    "./coda": "./generated/clients/coda/client.ts",
+    "./coda/schemas": "./generated/clients/coda/schemas.ts",
+    "./coda-access": "./generated/clients/coda-access/client.ts",
+    "./coda-access/schemas": "./generated/clients/coda-access/schemas.ts",
     "./codeartifact": "./generated/clients/codeartifact/client.ts",
     "./codeartifact/schemas": "./generated/clients/codeartifact/schemas.ts",
     "./codebuild": "./generated/clients/codebuild/client.ts",
@@ -249,6 +271,8 @@
     "./connecthealth/schemas": "./generated/clients/connecthealth/schemas.ts",
     "./connectparticipant": "./generated/clients/connectparticipant/client.ts",
     "./connectparticipant/schemas": "./generated/clients/connectparticipant/schemas.ts",
+    "./connectscheduling": "./generated/clients/connectscheduling/client.ts",
+    "./connectscheduling/schemas": "./generated/clients/connectscheduling/schemas.ts",
     "./continuum": "./generated/clients/continuum/client.ts",
     "./continuum/schemas": "./generated/clients/continuum/schemas.ts",
     "./controlcatalog": "./generated/clients/controlcatalog/client.ts",
@@ -261,6 +285,10 @@
     "./cost-explorer/schemas": "./generated/clients/cost-explorer/schemas.ts",
     "./cost-optimization-hub": "./generated/clients/cost-optimization-hub/client.ts",
     "./cost-optimization-hub/schemas": "./generated/clients/cost-optimization-hub/schemas.ts",
+    "./credentialbroker": "./generated/clients/credentialbroker/client.ts",
+    "./credentialbroker/schemas": "./generated/clients/credentialbroker/schemas.ts",
+    "./credentialbroker-control": "./generated/clients/credentialbroker-control/client.ts",
+    "./credentialbroker-control/schemas": "./generated/clients/credentialbroker-control/schemas.ts",
     "./customer-profiles": "./generated/clients/customer-profiles/client.ts",
     "./customer-profiles/schemas": "./generated/clients/customer-profiles/schemas.ts",
     "./data-pipeline": "./generated/clients/data-pipeline/client.ts",
@@ -335,6 +363,8 @@
     "./elasticache/schemas": "./generated/clients/elasticache/schemas.ts",
     "./elasticsearch-service": "./generated/clients/elasticsearch-service/client.ts",
     "./elasticsearch-service/schemas": "./generated/clients/elasticsearch-service/schemas.ts",
+    "./elb-proxy": "./generated/clients/elb-proxy/client.ts",
+    "./elb-proxy/schemas": "./generated/clients/elb-proxy/schemas.ts",
     "./elementalinference": "./generated/clients/elementalinference/client.ts",
     "./elementalinference/schemas": "./generated/clients/elementalinference/schemas.ts",
     "./emr": "./generated/clients/emr/client.ts",
@@ -507,8 +537,6 @@
     "./lightsail/schemas": "./generated/clients/lightsail/schemas.ts",
     "./location": "./generated/clients/location/client.ts",
     "./location/schemas": "./generated/clients/location/schemas.ts",
-    "./lookoutequipment": "./generated/clients/lookoutequipment/client.ts",
-    "./lookoutequipment/schemas": "./generated/clients/lookoutequipment/schemas.ts",
     "./m2": "./generated/clients/m2/client.ts",
     "./m2/schemas": "./generated/clients/m2/schemas.ts",
     "./machine-learning": "./generated/clients/machine-learning/client.ts",
@@ -613,6 +641,8 @@
     "./omics/schemas": "./generated/clients/omics/schemas.ts",
     "./opensearch": "./generated/clients/opensearch/client.ts",
     "./opensearch/schemas": "./generated/clients/opensearch/schemas.ts",
+    "./opensearchmemory": "./generated/clients/opensearchmemory/client.ts",
+    "./opensearchmemory/schemas": "./generated/clients/opensearchmemory/schemas.ts",
     "./opensearchserverless": "./generated/clients/opensearchserverless/client.ts",
     "./opensearchserverless/schemas": "./generated/clients/opensearchserverless/schemas.ts",
     "./organizations": "./generated/clients/organizations/client.ts",
@@ -623,10 +653,14 @@
     "./outposts/schemas": "./generated/clients/outposts/schemas.ts",
     "./partnercentral-account": "./generated/clients/partnercentral-account/client.ts",
     "./partnercentral-account/schemas": "./generated/clients/partnercentral-account/schemas.ts",
+    "./partnercentral-analytics": "./generated/clients/partnercentral-analytics/client.ts",
+    "./partnercentral-analytics/schemas": "./generated/clients/partnercentral-analytics/schemas.ts",
     "./partnercentral-benefits": "./generated/clients/partnercentral-benefits/client.ts",
     "./partnercentral-benefits/schemas": "./generated/clients/partnercentral-benefits/schemas.ts",
     "./partnercentral-channel": "./generated/clients/partnercentral-channel/client.ts",
     "./partnercentral-channel/schemas": "./generated/clients/partnercentral-channel/schemas.ts",
+    "./partnercentral-marketing": "./generated/clients/partnercentral-marketing/client.ts",
+    "./partnercentral-marketing/schemas": "./generated/clients/partnercentral-marketing/schemas.ts",
     "./partnercentral-revenue-measurement": "./generated/clients/partnercentral-revenue-measurement/client.ts",
     "./partnercentral-revenue-measurement/schemas": "./generated/clients/partnercentral-revenue-measurement/schemas.ts",
     "./partnercentral-selling": "./generated/clients/partnercentral-selling/client.ts",
@@ -635,6 +669,8 @@
     "./payment-cryptography/schemas": "./generated/clients/payment-cryptography/schemas.ts",
     "./payment-cryptography-data": "./generated/clients/payment-cryptography-data/client.ts",
     "./payment-cryptography-data/schemas": "./generated/clients/payment-cryptography-data/schemas.ts",
+    "./payments": "./generated/clients/payments/client.ts",
+    "./payments/schemas": "./generated/clients/payments/schemas.ts",
     "./pca-connector-ad": "./generated/clients/pca-connector-ad/client.ts",
     "./pca-connector-ad/schemas": "./generated/clients/pca-connector-ad/schemas.ts",
     "./pca-connector-scep": "./generated/clients/pca-connector-scep/client.ts",
@@ -665,8 +701,6 @@
     "./pricing/schemas": "./generated/clients/pricing/schemas.ts",
     "./pricing-plan-manager": "./generated/clients/pricing-plan-manager/client.ts",
     "./pricing-plan-manager/schemas": "./generated/clients/pricing-plan-manager/schemas.ts",
-    "./proton": "./generated/clients/proton/client.ts",
-    "./proton/schemas": "./generated/clients/proton/schemas.ts",
     "./qapps": "./generated/clients/qapps/client.ts",
     "./qapps/schemas": "./generated/clients/qapps/schemas.ts",
     "./qbusiness": "./generated/clients/qbusiness/client.ts",
@@ -748,8 +782,12 @@
     "./sagemaker-edge/schemas": "./generated/clients/sagemaker-edge/schemas.ts",
     "./sagemaker-featurestore-runtime": "./generated/clients/sagemaker-featurestore-runtime/client.ts",
     "./sagemaker-featurestore-runtime/schemas": "./generated/clients/sagemaker-featurestore-runtime/schemas.ts",
+    "./sagemaker-gateway-runtime": "./generated/clients/sagemaker-gateway-runtime/client.ts",
+    "./sagemaker-gateway-runtime/schemas": "./generated/clients/sagemaker-gateway-runtime/schemas.ts",
     "./sagemaker-geospatial": "./generated/clients/sagemaker-geospatial/client.ts",
     "./sagemaker-geospatial/schemas": "./generated/clients/sagemaker-geospatial/schemas.ts",
+    "./sagemaker-inference-router-runtime": "./generated/clients/sagemaker-inference-router-runtime/client.ts",
+    "./sagemaker-inference-router-runtime/schemas": "./generated/clients/sagemaker-inference-router-runtime/schemas.ts",
     "./sagemaker-metrics": "./generated/clients/sagemaker-metrics/client.ts",
     "./sagemaker-metrics/schemas": "./generated/clients/sagemaker-metrics/schemas.ts",
     "./sagemaker-runtime": "./generated/clients/sagemaker-runtime/client.ts",
@@ -828,6 +866,8 @@
     "./sso-admin/schemas": "./generated/clients/sso-admin/schemas.ts",
     "./sso-oidc": "./generated/clients/sso-oidc/client.ts",
     "./sso-oidc/schemas": "./generated/clients/sso-oidc/schemas.ts",
+    "./startups": "./generated/clients/startups/client.ts",
+    "./startups/schemas": "./generated/clients/startups/schemas.ts",
     "./storage-gateway": "./generated/clients/storage-gateway/client.ts",
     "./storage-gateway/schemas": "./generated/clients/storage-gateway/schemas.ts",
     "./sts": "./generated/clients/sts/client.ts",
@@ -928,6 +968,14 @@
         "types": "./awsRestXmlCodecs.ts",
         "default": "./dist/awsRestXmlCodecs.js"
       },
+      "./abuse-signal": {
+        "types": "./generated/clients/abuse-signal/client.ts",
+        "default": "./dist/generated/clients/abuse-signal/client.js"
+      },
+      "./abuse-signal/schemas": {
+        "types": "./generated/clients/abuse-signal/schemas.ts",
+        "default": "./dist/generated/clients/abuse-signal/schemas.js"
+      },
       "./accessanalyzer": {
         "types": "./generated/clients/accessanalyzer/client.ts",
         "default": "./dist/generated/clients/accessanalyzer/client.js"
@@ -952,6 +1000,14 @@
         "types": "./generated/clients/account-access/schemas.ts",
         "default": "./dist/generated/clients/account-access/schemas.js"
       },
+      "./account-access-runtime": {
+        "types": "./generated/clients/account-access-runtime/client.ts",
+        "default": "./dist/generated/clients/account-access-runtime/client.js"
+      },
+      "./account-access-runtime/schemas": {
+        "types": "./generated/clients/account-access-runtime/schemas.ts",
+        "default": "./dist/generated/clients/account-access-runtime/schemas.js"
+      },
       "./acm": {
         "types": "./generated/clients/acm/client.ts",
         "default": "./dist/generated/clients/acm/client.js"
@@ -967,6 +1023,14 @@
       "./acm-pca/schemas": {
         "types": "./generated/clients/acm-pca/schemas.ts",
         "default": "./dist/generated/clients/acm-pca/schemas.js"
+      },
+      "./agent-discovery": {
+        "types": "./generated/clients/agent-discovery/client.ts",
+        "default": "./dist/generated/clients/agent-discovery/client.js"
+      },
+      "./agent-discovery/schemas": {
+        "types": "./generated/clients/agent-discovery/schemas.ts",
+        "default": "./dist/generated/clients/agent-discovery/schemas.js"
       },
       "./agent-registry": {
         "types": "./generated/clients/agent-registry/client.ts",
@@ -1016,6 +1080,14 @@
         "types": "./generated/clients/amplifybackend/schemas.ts",
         "default": "./dist/generated/clients/amplifybackend/schemas.js"
       },
+      "./amplifygen3": {
+        "types": "./generated/clients/amplifygen3/client.ts",
+        "default": "./dist/generated/clients/amplifygen3/client.js"
+      },
+      "./amplifygen3/schemas": {
+        "types": "./generated/clients/amplifygen3/schemas.ts",
+        "default": "./dist/generated/clients/amplifygen3/schemas.js"
+      },
       "./amplifyuibuilder": {
         "types": "./generated/clients/amplifyuibuilder/client.ts",
         "default": "./dist/generated/clients/amplifyuibuilder/client.js"
@@ -1048,6 +1120,14 @@
         "types": "./generated/clients/apigatewayv2/schemas.ts",
         "default": "./dist/generated/clients/apigatewayv2/schemas.js"
       },
+      "./apiportal": {
+        "types": "./generated/clients/apiportal/client.ts",
+        "default": "./dist/generated/clients/apiportal/client.js"
+      },
+      "./apiportal/schemas": {
+        "types": "./generated/clients/apiportal/schemas.ts",
+        "default": "./dist/generated/clients/apiportal/schemas.js"
+      },
       "./app-mesh": {
         "types": "./generated/clients/app-mesh/client.ts",
         "default": "./dist/generated/clients/app-mesh/client.js"
@@ -1063,6 +1143,14 @@
       "./appconfig/schemas": {
         "types": "./generated/clients/appconfig/schemas.ts",
         "default": "./dist/generated/clients/appconfig/schemas.js"
+      },
+      "./appconfigcloudextension": {
+        "types": "./generated/clients/appconfigcloudextension/client.ts",
+        "default": "./dist/generated/clients/appconfigcloudextension/client.js"
+      },
+      "./appconfigcloudextension/schemas": {
+        "types": "./generated/clients/appconfigcloudextension/schemas.ts",
+        "default": "./dist/generated/clients/appconfigcloudextension/schemas.js"
       },
       "./appconfigdata": {
         "types": "./generated/clients/appconfigdata/client.ts",
@@ -1135,6 +1223,14 @@
       "./applicationcostprofiler/schemas": {
         "types": "./generated/clients/applicationcostprofiler/schemas.ts",
         "default": "./dist/generated/clients/applicationcostprofiler/schemas.js"
+      },
+      "./appmonetization": {
+        "types": "./generated/clients/appmonetization/client.ts",
+        "default": "./dist/generated/clients/appmonetization/client.js"
+      },
+      "./appmonetization/schemas": {
+        "types": "./generated/clients/appmonetization/schemas.ts",
+        "default": "./dist/generated/clients/appmonetization/schemas.js"
       },
       "./apprunner": {
         "types": "./generated/clients/apprunner/client.ts",
@@ -1239,6 +1335,14 @@
       "./backup/schemas": {
         "types": "./generated/clients/backup/schemas.ts",
         "default": "./dist/generated/clients/backup/schemas.js"
+      },
+      "./backup-external": {
+        "types": "./generated/clients/backup-external/client.ts",
+        "default": "./dist/generated/clients/backup-external/client.js"
+      },
+      "./backup-external/schemas": {
+        "types": "./generated/clients/backup-external/schemas.ts",
+        "default": "./dist/generated/clients/backup-external/schemas.js"
       },
       "./backup-gateway": {
         "types": "./generated/clients/backup-gateway/client.ts",
@@ -1488,6 +1592,14 @@
         "types": "./generated/clients/clouddirectory/schemas.ts",
         "default": "./dist/generated/clients/clouddirectory/schemas.js"
       },
+      "./cloudextensions": {
+        "types": "./generated/clients/cloudextensions/client.ts",
+        "default": "./dist/generated/clients/cloudextensions/client.js"
+      },
+      "./cloudextensions/schemas": {
+        "types": "./generated/clients/cloudextensions/schemas.ts",
+        "default": "./dist/generated/clients/cloudextensions/schemas.js"
+      },
       "./cloudformation": {
         "types": "./generated/clients/cloudformation/client.ts",
         "default": "./dist/generated/clients/cloudformation/client.js"
@@ -1595,6 +1707,22 @@
       "./cloudwatchomni/schemas": {
         "types": "./generated/clients/cloudwatchomni/schemas.ts",
         "default": "./dist/generated/clients/cloudwatchomni/schemas.js"
+      },
+      "./coda": {
+        "types": "./generated/clients/coda/client.ts",
+        "default": "./dist/generated/clients/coda/client.js"
+      },
+      "./coda/schemas": {
+        "types": "./generated/clients/coda/schemas.ts",
+        "default": "./dist/generated/clients/coda/schemas.js"
+      },
+      "./coda-access": {
+        "types": "./generated/clients/coda-access/client.ts",
+        "default": "./dist/generated/clients/coda-access/client.js"
+      },
+      "./coda-access/schemas": {
+        "types": "./generated/clients/coda-access/schemas.ts",
+        "default": "./dist/generated/clients/coda-access/schemas.js"
       },
       "./codeartifact": {
         "types": "./generated/clients/codeartifact/client.ts",
@@ -1812,6 +1940,14 @@
         "types": "./generated/clients/connectparticipant/schemas.ts",
         "default": "./dist/generated/clients/connectparticipant/schemas.js"
       },
+      "./connectscheduling": {
+        "types": "./generated/clients/connectscheduling/client.ts",
+        "default": "./dist/generated/clients/connectscheduling/client.js"
+      },
+      "./connectscheduling/schemas": {
+        "types": "./generated/clients/connectscheduling/schemas.ts",
+        "default": "./dist/generated/clients/connectscheduling/schemas.js"
+      },
       "./continuum": {
         "types": "./generated/clients/continuum/client.ts",
         "default": "./dist/generated/clients/continuum/client.js"
@@ -1859,6 +1995,22 @@
       "./cost-optimization-hub/schemas": {
         "types": "./generated/clients/cost-optimization-hub/schemas.ts",
         "default": "./dist/generated/clients/cost-optimization-hub/schemas.js"
+      },
+      "./credentialbroker": {
+        "types": "./generated/clients/credentialbroker/client.ts",
+        "default": "./dist/generated/clients/credentialbroker/client.js"
+      },
+      "./credentialbroker/schemas": {
+        "types": "./generated/clients/credentialbroker/schemas.ts",
+        "default": "./dist/generated/clients/credentialbroker/schemas.js"
+      },
+      "./credentialbroker-control": {
+        "types": "./generated/clients/credentialbroker-control/client.ts",
+        "default": "./dist/generated/clients/credentialbroker-control/client.js"
+      },
+      "./credentialbroker-control/schemas": {
+        "types": "./generated/clients/credentialbroker-control/schemas.ts",
+        "default": "./dist/generated/clients/credentialbroker-control/schemas.js"
       },
       "./customer-profiles": {
         "types": "./generated/clients/customer-profiles/client.ts",
@@ -2155,6 +2307,14 @@
       "./elasticsearch-service/schemas": {
         "types": "./generated/clients/elasticsearch-service/schemas.ts",
         "default": "./dist/generated/clients/elasticsearch-service/schemas.js"
+      },
+      "./elb-proxy": {
+        "types": "./generated/clients/elb-proxy/client.ts",
+        "default": "./dist/generated/clients/elb-proxy/client.js"
+      },
+      "./elb-proxy/schemas": {
+        "types": "./generated/clients/elb-proxy/schemas.ts",
+        "default": "./dist/generated/clients/elb-proxy/schemas.js"
       },
       "./elementalinference": {
         "types": "./generated/clients/elementalinference/client.ts",
@@ -2844,14 +3004,6 @@
         "types": "./generated/clients/location/schemas.ts",
         "default": "./dist/generated/clients/location/schemas.js"
       },
-      "./lookoutequipment": {
-        "types": "./generated/clients/lookoutequipment/client.ts",
-        "default": "./dist/generated/clients/lookoutequipment/client.js"
-      },
-      "./lookoutequipment/schemas": {
-        "types": "./generated/clients/lookoutequipment/schemas.ts",
-        "default": "./dist/generated/clients/lookoutequipment/schemas.js"
-      },
       "./m2": {
         "types": "./generated/clients/m2/client.ts",
         "default": "./dist/generated/clients/m2/client.js"
@@ -3268,6 +3420,14 @@
         "types": "./generated/clients/opensearch/schemas.ts",
         "default": "./dist/generated/clients/opensearch/schemas.js"
       },
+      "./opensearchmemory": {
+        "types": "./generated/clients/opensearchmemory/client.ts",
+        "default": "./dist/generated/clients/opensearchmemory/client.js"
+      },
+      "./opensearchmemory/schemas": {
+        "types": "./generated/clients/opensearchmemory/schemas.ts",
+        "default": "./dist/generated/clients/opensearchmemory/schemas.js"
+      },
       "./opensearchserverless": {
         "types": "./generated/clients/opensearchserverless/client.ts",
         "default": "./dist/generated/clients/opensearchserverless/client.js"
@@ -3308,6 +3468,14 @@
         "types": "./generated/clients/partnercentral-account/schemas.ts",
         "default": "./dist/generated/clients/partnercentral-account/schemas.js"
       },
+      "./partnercentral-analytics": {
+        "types": "./generated/clients/partnercentral-analytics/client.ts",
+        "default": "./dist/generated/clients/partnercentral-analytics/client.js"
+      },
+      "./partnercentral-analytics/schemas": {
+        "types": "./generated/clients/partnercentral-analytics/schemas.ts",
+        "default": "./dist/generated/clients/partnercentral-analytics/schemas.js"
+      },
       "./partnercentral-benefits": {
         "types": "./generated/clients/partnercentral-benefits/client.ts",
         "default": "./dist/generated/clients/partnercentral-benefits/client.js"
@@ -3323,6 +3491,14 @@
       "./partnercentral-channel/schemas": {
         "types": "./generated/clients/partnercentral-channel/schemas.ts",
         "default": "./dist/generated/clients/partnercentral-channel/schemas.js"
+      },
+      "./partnercentral-marketing": {
+        "types": "./generated/clients/partnercentral-marketing/client.ts",
+        "default": "./dist/generated/clients/partnercentral-marketing/client.js"
+      },
+      "./partnercentral-marketing/schemas": {
+        "types": "./generated/clients/partnercentral-marketing/schemas.ts",
+        "default": "./dist/generated/clients/partnercentral-marketing/schemas.js"
       },
       "./partnercentral-revenue-measurement": {
         "types": "./generated/clients/partnercentral-revenue-measurement/client.ts",
@@ -3355,6 +3531,14 @@
       "./payment-cryptography-data/schemas": {
         "types": "./generated/clients/payment-cryptography-data/schemas.ts",
         "default": "./dist/generated/clients/payment-cryptography-data/schemas.js"
+      },
+      "./payments": {
+        "types": "./generated/clients/payments/client.ts",
+        "default": "./dist/generated/clients/payments/client.js"
+      },
+      "./payments/schemas": {
+        "types": "./generated/clients/payments/schemas.ts",
+        "default": "./dist/generated/clients/payments/schemas.js"
       },
       "./pca-connector-ad": {
         "types": "./generated/clients/pca-connector-ad/client.ts",
@@ -3475,14 +3659,6 @@
       "./pricing-plan-manager/schemas": {
         "types": "./generated/clients/pricing-plan-manager/schemas.ts",
         "default": "./dist/generated/clients/pricing-plan-manager/schemas.js"
-      },
-      "./proton": {
-        "types": "./generated/clients/proton/client.ts",
-        "default": "./dist/generated/clients/proton/client.js"
-      },
-      "./proton/schemas": {
-        "types": "./generated/clients/proton/schemas.ts",
-        "default": "./dist/generated/clients/proton/schemas.js"
       },
       "./qapps": {
         "types": "./generated/clients/qapps/client.ts",
@@ -3808,6 +3984,14 @@
         "types": "./generated/clients/sagemaker-featurestore-runtime/schemas.ts",
         "default": "./dist/generated/clients/sagemaker-featurestore-runtime/schemas.js"
       },
+      "./sagemaker-gateway-runtime": {
+        "types": "./generated/clients/sagemaker-gateway-runtime/client.ts",
+        "default": "./dist/generated/clients/sagemaker-gateway-runtime/client.js"
+      },
+      "./sagemaker-gateway-runtime/schemas": {
+        "types": "./generated/clients/sagemaker-gateway-runtime/schemas.ts",
+        "default": "./dist/generated/clients/sagemaker-gateway-runtime/schemas.js"
+      },
       "./sagemaker-geospatial": {
         "types": "./generated/clients/sagemaker-geospatial/client.ts",
         "default": "./dist/generated/clients/sagemaker-geospatial/client.js"
@@ -3815,6 +3999,14 @@
       "./sagemaker-geospatial/schemas": {
         "types": "./generated/clients/sagemaker-geospatial/schemas.ts",
         "default": "./dist/generated/clients/sagemaker-geospatial/schemas.js"
+      },
+      "./sagemaker-inference-router-runtime": {
+        "types": "./generated/clients/sagemaker-inference-router-runtime/client.ts",
+        "default": "./dist/generated/clients/sagemaker-inference-router-runtime/client.js"
+      },
+      "./sagemaker-inference-router-runtime/schemas": {
+        "types": "./generated/clients/sagemaker-inference-router-runtime/schemas.ts",
+        "default": "./dist/generated/clients/sagemaker-inference-router-runtime/schemas.js"
       },
       "./sagemaker-metrics": {
         "types": "./generated/clients/sagemaker-metrics/client.ts",
@@ -4127,6 +4319,14 @@
       "./sso-oidc/schemas": {
         "types": "./generated/clients/sso-oidc/schemas.ts",
         "default": "./dist/generated/clients/sso-oidc/schemas.js"
+      },
+      "./startups": {
+        "types": "./generated/clients/startups/client.ts",
+        "default": "./dist/generated/clients/startups/client.js"
+      },
+      "./startups/schemas": {
+        "types": "./generated/clients/startups/schemas.ts",
+        "default": "./dist/generated/clients/startups/schemas.js"
       },
       "./storage-gateway": {
         "types": "./generated/clients/storage-gateway/client.ts",

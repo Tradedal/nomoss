@@ -4,31 +4,25 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMinLength,
+  isUnique,
+  optionalKey,
   Array as Schema_Array,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMinLength as Schema_isMinLength,
-  isUnique as Schema_isUnique,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 export const DeleteKeyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    KvsARN: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-    ),
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    KvsARN: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     IfMatch: Schema_String,
   }),
 );
@@ -36,7 +30,7 @@ export const DeleteKeyRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteKeyRequest = typeof DeleteKeyRequest.Type;
 
 export const DeleteKeyResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ItemCount: Schema_Number.check(Schema_isFinite()),
     TotalSizeInBytes: Schema_Number.check(Schema_isFinite()),
   }),
@@ -45,8 +39,8 @@ export const DeleteKeyResponseContent = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteKeyResponseContent = typeof DeleteKeyResponseContent.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -75,11 +69,8 @@ export type ValidationException = typeof ValidationException.Type;
 
 export const DescribeKeyValueStoreRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      KvsARN: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
-      ),
+    Struct({
+      KvsARN: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
     }),
 );
 
@@ -88,23 +79,20 @@ export type DescribeKeyValueStoreRequest =
 
 export const DescribeKeyValueStoreResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ItemCount: Schema_Number.check(Schema_isFinite()),
       TotalSizeInBytes: Schema_Number.check(Schema_isFinite()),
-      KvsARN: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
-      ),
+      KvsARN: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
       Created: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
-      LastModified: Schema_optionalKey(
+      LastModified: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      Status: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      FailureReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      Status: optionalKey(optionalRestJsonMember(Schema_String)),
+      FailureReason: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -112,26 +100,17 @@ export type DescribeKeyValueStoreResponseContent =
   typeof DescribeKeyValueStoreResponseContent.Type;
 
 export const GetKeyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    KvsARN: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-    ),
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    KvsARN: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
   }),
 );
 
 export type GetKeyRequest = typeof GetKeyRequest.Type;
 
 export const GetKeyResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     Value: Schema_String.annotate({ format: "password" }),
     ItemCount: Schema_Number.check(Schema_isFinite()),
     TotalSizeInBytes: Schema_Number.check(Schema_isFinite()),
@@ -141,20 +120,17 @@ export const GetKeyResponseContent = /* @__PURE__ */ initializeSchema(() =>
 export type GetKeyResponseContent = typeof GetKeyResponseContent.Type;
 
 export const ListKeysRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    KvsARN: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-    ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    KvsARN: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 10 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
@@ -166,16 +142,10 @@ export const ListKeysRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListKeysRequest = typeof ListKeysRequest.Type;
 
 export const PutKeyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     Value: Schema_String.annotate({ format: "password" }),
-    KvsARN: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-    ),
+    KvsARN: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
     IfMatch: Schema_String,
   }),
 );
@@ -191,11 +161,8 @@ export const UpdateKeysResponseContent = DeleteKeyResponseContent;
 export type UpdateKeysResponseContent = typeof UpdateKeysResponseContent.Type;
 
 export const ListKeysResponseListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     Value: Schema_String.annotate({ format: "password" }),
   }).annotate({ identifier: "ListKeysResponseListItem" }),
 );
@@ -203,11 +170,8 @@ export const ListKeysResponseListItem = /* @__PURE__ */ initializeSchema(() =>
 export type ListKeysResponseListItem = typeof ListKeysResponseListItem.Type;
 
 export const PutKeyRequestListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     Value: Schema_String.annotate({ format: "password" }),
   }).annotate({ identifier: "PutKeyRequestListItem" }),
 );
@@ -215,20 +179,17 @@ export const PutKeyRequestListItem = /* @__PURE__ */ initializeSchema(() =>
 export type PutKeyRequestListItem = typeof PutKeyRequestListItem.Type;
 
 export const DeleteKeyRequestListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
   }).annotate({ identifier: "DeleteKeyRequestListItem" }),
 );
 
 export type DeleteKeyRequestListItem = typeof DeleteKeyRequestListItem.Type;
 
 export const ListKeysResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Items: Schema_optionalKey(
+  Struct({
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Items: optionalKey(
       optionalRestJsonMember(Schema_Array(ListKeysResponseListItem)),
     ),
   }),
@@ -237,27 +198,20 @@ export const ListKeysResponseContent = /* @__PURE__ */ initializeSchema(() =>
 export type ListKeysResponseContent = typeof ListKeysResponseContent.Type;
 
 export const UpdateKeysRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    KvsARN: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-    ),
+  Struct({
+    KvsARN: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
     IfMatch: Schema_String,
-    Puts: Schema_optionalKey(
+    Puts: optionalKey(
       optionalRestJsonMember(
         Schema_Array(PutKeyRequestListItem).check(
-          Schema_isUnique().annotate({
-            expected: "an array with unique items",
-          }),
+          isUnique().annotate({ expected: "an array with unique items" }),
         ),
       ),
     ),
-    Deletes: Schema_optionalKey(
+    Deletes: optionalKey(
       optionalRestJsonMember(
         Schema_Array(DeleteKeyRequestListItem).check(
-          Schema_isUnique().annotate({
-            expected: "an array with unique items",
-          }),
+          isUnique().annotate({ expected: "an array with unique items" }),
         ),
       ),
     ),

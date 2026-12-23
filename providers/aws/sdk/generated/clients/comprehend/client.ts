@@ -4,186 +4,186 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  BatchDetectDominantLanguageRequest as Schemas_BatchDetectDominantLanguageRequest,
-  BatchDetectDominantLanguageResponse as Schemas_BatchDetectDominantLanguageResponse,
-  BatchDetectEntitiesRequest as Schemas_BatchDetectEntitiesRequest,
-  BatchDetectEntitiesResponse as Schemas_BatchDetectEntitiesResponse,
-  BatchDetectKeyPhrasesRequest as Schemas_BatchDetectKeyPhrasesRequest,
-  BatchDetectKeyPhrasesResponse as Schemas_BatchDetectKeyPhrasesResponse,
-  BatchDetectSentimentRequest as Schemas_BatchDetectSentimentRequest,
-  BatchDetectSentimentResponse as Schemas_BatchDetectSentimentResponse,
-  BatchDetectSyntaxRequest as Schemas_BatchDetectSyntaxRequest,
-  BatchDetectSyntaxResponse as Schemas_BatchDetectSyntaxResponse,
-  BatchDetectTargetedSentimentRequest as Schemas_BatchDetectTargetedSentimentRequest,
-  BatchDetectTargetedSentimentResponse as Schemas_BatchDetectTargetedSentimentResponse,
-  BatchSizeLimitExceededException as Schemas_BatchSizeLimitExceededException,
-  ClassifyDocumentRequest as Schemas_ClassifyDocumentRequest,
-  ClassifyDocumentResponse as Schemas_ClassifyDocumentResponse,
-  ConcurrentModificationException as Schemas_ConcurrentModificationException,
-  ContainsPiiEntitiesRequest as Schemas_ContainsPiiEntitiesRequest,
-  ContainsPiiEntitiesResponse as Schemas_ContainsPiiEntitiesResponse,
-  CreateDatasetRequest as Schemas_CreateDatasetRequest,
-  CreateDatasetResponse as Schemas_CreateDatasetResponse,
-  CreateDocumentClassifierRequest as Schemas_CreateDocumentClassifierRequest,
-  CreateDocumentClassifierResponse as Schemas_CreateDocumentClassifierResponse,
-  CreateEndpointRequest as Schemas_CreateEndpointRequest,
-  CreateEndpointResponse as Schemas_CreateEndpointResponse,
-  CreateEntityRecognizerRequest as Schemas_CreateEntityRecognizerRequest,
-  CreateEntityRecognizerResponse as Schemas_CreateEntityRecognizerResponse,
-  CreateFlywheelRequest as Schemas_CreateFlywheelRequest,
-  CreateFlywheelResponse as Schemas_CreateFlywheelResponse,
-  DeleteDocumentClassifierRequest as Schemas_DeleteDocumentClassifierRequest,
-  DeleteEndpointRequest as Schemas_DeleteEndpointRequest,
-  DeleteEntityRecognizerRequest as Schemas_DeleteEntityRecognizerRequest,
-  DeleteFlywheelRequest as Schemas_DeleteFlywheelRequest,
-  DeleteResourcePolicyRequest as Schemas_DeleteResourcePolicyRequest,
-  DescribeDatasetRequest as Schemas_DescribeDatasetRequest,
-  DescribeDatasetResponse as Schemas_DescribeDatasetResponse,
-  DescribeDocumentClassificationJobRequest as Schemas_DescribeDocumentClassificationJobRequest,
-  DescribeDocumentClassificationJobResponse as Schemas_DescribeDocumentClassificationJobResponse,
-  DescribeDocumentClassifierRequest as Schemas_DescribeDocumentClassifierRequest,
-  DescribeDocumentClassifierResponse as Schemas_DescribeDocumentClassifierResponse,
-  DescribeDominantLanguageDetectionJobRequest as Schemas_DescribeDominantLanguageDetectionJobRequest,
-  DescribeDominantLanguageDetectionJobResponse as Schemas_DescribeDominantLanguageDetectionJobResponse,
-  DescribeEndpointRequest as Schemas_DescribeEndpointRequest,
-  DescribeEndpointResponse as Schemas_DescribeEndpointResponse,
-  DescribeEntitiesDetectionJobRequest as Schemas_DescribeEntitiesDetectionJobRequest,
-  DescribeEntitiesDetectionJobResponse as Schemas_DescribeEntitiesDetectionJobResponse,
-  DescribeEntityRecognizerRequest as Schemas_DescribeEntityRecognizerRequest,
-  DescribeEntityRecognizerResponse as Schemas_DescribeEntityRecognizerResponse,
-  DescribeEventsDetectionJobRequest as Schemas_DescribeEventsDetectionJobRequest,
-  DescribeEventsDetectionJobResponse as Schemas_DescribeEventsDetectionJobResponse,
-  DescribeFlywheelIterationRequest as Schemas_DescribeFlywheelIterationRequest,
-  DescribeFlywheelIterationResponse as Schemas_DescribeFlywheelIterationResponse,
-  DescribeFlywheelRequest as Schemas_DescribeFlywheelRequest,
-  DescribeFlywheelResponse as Schemas_DescribeFlywheelResponse,
-  DescribeKeyPhrasesDetectionJobRequest as Schemas_DescribeKeyPhrasesDetectionJobRequest,
-  DescribeKeyPhrasesDetectionJobResponse as Schemas_DescribeKeyPhrasesDetectionJobResponse,
-  DescribePiiEntitiesDetectionJobRequest as Schemas_DescribePiiEntitiesDetectionJobRequest,
-  DescribePiiEntitiesDetectionJobResponse as Schemas_DescribePiiEntitiesDetectionJobResponse,
-  DescribeResourcePolicyRequest as Schemas_DescribeResourcePolicyRequest,
-  DescribeResourcePolicyResponse as Schemas_DescribeResourcePolicyResponse,
-  DescribeSentimentDetectionJobRequest as Schemas_DescribeSentimentDetectionJobRequest,
-  DescribeSentimentDetectionJobResponse as Schemas_DescribeSentimentDetectionJobResponse,
-  DescribeTargetedSentimentDetectionJobRequest as Schemas_DescribeTargetedSentimentDetectionJobRequest,
-  DescribeTargetedSentimentDetectionJobResponse as Schemas_DescribeTargetedSentimentDetectionJobResponse,
-  DescribeTopicsDetectionJobRequest as Schemas_DescribeTopicsDetectionJobRequest,
-  DescribeTopicsDetectionJobResponse as Schemas_DescribeTopicsDetectionJobResponse,
-  DetectDominantLanguageRequest as Schemas_DetectDominantLanguageRequest,
-  DetectDominantLanguageResponse as Schemas_DetectDominantLanguageResponse,
-  DetectEntitiesRequest as Schemas_DetectEntitiesRequest,
-  DetectEntitiesResponse as Schemas_DetectEntitiesResponse,
-  DetectKeyPhrasesRequest as Schemas_DetectKeyPhrasesRequest,
-  DetectKeyPhrasesResponse as Schemas_DetectKeyPhrasesResponse,
-  DetectPiiEntitiesRequest as Schemas_DetectPiiEntitiesRequest,
-  DetectPiiEntitiesResponse as Schemas_DetectPiiEntitiesResponse,
-  DetectSentimentRequest as Schemas_DetectSentimentRequest,
-  DetectSentimentResponse as Schemas_DetectSentimentResponse,
-  DetectSyntaxRequest as Schemas_DetectSyntaxRequest,
-  DetectSyntaxResponse as Schemas_DetectSyntaxResponse,
-  DetectTargetedSentimentRequest as Schemas_DetectTargetedSentimentRequest,
-  DetectTargetedSentimentResponse as Schemas_DetectTargetedSentimentResponse,
-  DetectToxicContentRequest as Schemas_DetectToxicContentRequest,
-  DetectToxicContentResponse as Schemas_DetectToxicContentResponse,
-  ImportModelRequest as Schemas_ImportModelRequest,
-  ImportModelResponse as Schemas_ImportModelResponse,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidFilterException as Schemas_InvalidFilterException,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  JobNotFoundException as Schemas_JobNotFoundException,
-  KmsKeyValidationException as Schemas_KmsKeyValidationException,
-  ListDatasetsRequest as Schemas_ListDatasetsRequest,
-  ListDatasetsResponse as Schemas_ListDatasetsResponse,
-  ListDocumentClassificationJobsRequest as Schemas_ListDocumentClassificationJobsRequest,
-  ListDocumentClassificationJobsResponse as Schemas_ListDocumentClassificationJobsResponse,
-  ListDocumentClassifierSummariesRequest as Schemas_ListDocumentClassifierSummariesRequest,
-  ListDocumentClassifierSummariesResponse as Schemas_ListDocumentClassifierSummariesResponse,
-  ListDocumentClassifiersRequest as Schemas_ListDocumentClassifiersRequest,
-  ListDocumentClassifiersResponse as Schemas_ListDocumentClassifiersResponse,
-  ListDominantLanguageDetectionJobsRequest as Schemas_ListDominantLanguageDetectionJobsRequest,
-  ListDominantLanguageDetectionJobsResponse as Schemas_ListDominantLanguageDetectionJobsResponse,
-  ListEndpointsRequest as Schemas_ListEndpointsRequest,
-  ListEndpointsResponse as Schemas_ListEndpointsResponse,
-  ListEntitiesDetectionJobsRequest as Schemas_ListEntitiesDetectionJobsRequest,
-  ListEntitiesDetectionJobsResponse as Schemas_ListEntitiesDetectionJobsResponse,
-  ListEntityRecognizerSummariesRequest as Schemas_ListEntityRecognizerSummariesRequest,
-  ListEntityRecognizerSummariesResponse as Schemas_ListEntityRecognizerSummariesResponse,
-  ListEntityRecognizersRequest as Schemas_ListEntityRecognizersRequest,
-  ListEntityRecognizersResponse as Schemas_ListEntityRecognizersResponse,
-  ListEventsDetectionJobsRequest as Schemas_ListEventsDetectionJobsRequest,
-  ListEventsDetectionJobsResponse as Schemas_ListEventsDetectionJobsResponse,
-  ListFlywheelIterationHistoryRequest as Schemas_ListFlywheelIterationHistoryRequest,
-  ListFlywheelIterationHistoryResponse as Schemas_ListFlywheelIterationHistoryResponse,
-  ListFlywheelsRequest as Schemas_ListFlywheelsRequest,
-  ListFlywheelsResponse as Schemas_ListFlywheelsResponse,
-  ListKeyPhrasesDetectionJobsRequest as Schemas_ListKeyPhrasesDetectionJobsRequest,
-  ListKeyPhrasesDetectionJobsResponse as Schemas_ListKeyPhrasesDetectionJobsResponse,
-  ListPiiEntitiesDetectionJobsRequest as Schemas_ListPiiEntitiesDetectionJobsRequest,
-  ListPiiEntitiesDetectionJobsResponse as Schemas_ListPiiEntitiesDetectionJobsResponse,
-  ListSentimentDetectionJobsRequest as Schemas_ListSentimentDetectionJobsRequest,
-  ListSentimentDetectionJobsResponse as Schemas_ListSentimentDetectionJobsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ListTargetedSentimentDetectionJobsRequest as Schemas_ListTargetedSentimentDetectionJobsRequest,
-  ListTargetedSentimentDetectionJobsResponse as Schemas_ListTargetedSentimentDetectionJobsResponse,
-  ListTopicsDetectionJobsRequest as Schemas_ListTopicsDetectionJobsRequest,
-  ListTopicsDetectionJobsResponse as Schemas_ListTopicsDetectionJobsResponse,
-  PutResourcePolicyRequest as Schemas_PutResourcePolicyRequest,
-  PutResourcePolicyResponse as Schemas_PutResourcePolicyResponse,
-  ResourceInUseException as Schemas_ResourceInUseException,
-  ResourceLimitExceededException as Schemas_ResourceLimitExceededException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResourceUnavailableException as Schemas_ResourceUnavailableException,
-  StartDocumentClassificationJobRequest as Schemas_StartDocumentClassificationJobRequest,
-  StartDocumentClassificationJobResponse as Schemas_StartDocumentClassificationJobResponse,
-  StartDominantLanguageDetectionJobRequest as Schemas_StartDominantLanguageDetectionJobRequest,
-  StartDominantLanguageDetectionJobResponse as Schemas_StartDominantLanguageDetectionJobResponse,
-  StartEntitiesDetectionJobRequest as Schemas_StartEntitiesDetectionJobRequest,
-  StartEntitiesDetectionJobResponse as Schemas_StartEntitiesDetectionJobResponse,
-  StartEventsDetectionJobRequest as Schemas_StartEventsDetectionJobRequest,
-  StartEventsDetectionJobResponse as Schemas_StartEventsDetectionJobResponse,
-  StartFlywheelIterationRequest as Schemas_StartFlywheelIterationRequest,
-  StartFlywheelIterationResponse as Schemas_StartFlywheelIterationResponse,
-  StartKeyPhrasesDetectionJobRequest as Schemas_StartKeyPhrasesDetectionJobRequest,
-  StartKeyPhrasesDetectionJobResponse as Schemas_StartKeyPhrasesDetectionJobResponse,
-  StartPiiEntitiesDetectionJobRequest as Schemas_StartPiiEntitiesDetectionJobRequest,
-  StartPiiEntitiesDetectionJobResponse as Schemas_StartPiiEntitiesDetectionJobResponse,
-  StartSentimentDetectionJobRequest as Schemas_StartSentimentDetectionJobRequest,
-  StartSentimentDetectionJobResponse as Schemas_StartSentimentDetectionJobResponse,
-  StartTargetedSentimentDetectionJobRequest as Schemas_StartTargetedSentimentDetectionJobRequest,
-  StartTargetedSentimentDetectionJobResponse as Schemas_StartTargetedSentimentDetectionJobResponse,
-  StartTopicsDetectionJobRequest as Schemas_StartTopicsDetectionJobRequest,
-  StartTopicsDetectionJobResponse as Schemas_StartTopicsDetectionJobResponse,
-  StopDominantLanguageDetectionJobRequest as Schemas_StopDominantLanguageDetectionJobRequest,
-  StopDominantLanguageDetectionJobResponse as Schemas_StopDominantLanguageDetectionJobResponse,
-  StopEntitiesDetectionJobRequest as Schemas_StopEntitiesDetectionJobRequest,
-  StopEntitiesDetectionJobResponse as Schemas_StopEntitiesDetectionJobResponse,
-  StopEventsDetectionJobRequest as Schemas_StopEventsDetectionJobRequest,
-  StopEventsDetectionJobResponse as Schemas_StopEventsDetectionJobResponse,
-  StopKeyPhrasesDetectionJobRequest as Schemas_StopKeyPhrasesDetectionJobRequest,
-  StopKeyPhrasesDetectionJobResponse as Schemas_StopKeyPhrasesDetectionJobResponse,
-  StopPiiEntitiesDetectionJobRequest as Schemas_StopPiiEntitiesDetectionJobRequest,
-  StopPiiEntitiesDetectionJobResponse as Schemas_StopPiiEntitiesDetectionJobResponse,
-  StopSentimentDetectionJobRequest as Schemas_StopSentimentDetectionJobRequest,
-  StopSentimentDetectionJobResponse as Schemas_StopSentimentDetectionJobResponse,
-  StopTargetedSentimentDetectionJobRequest as Schemas_StopTargetedSentimentDetectionJobRequest,
-  StopTargetedSentimentDetectionJobResponse as Schemas_StopTargetedSentimentDetectionJobResponse,
-  StopTrainingDocumentClassifierRequest as Schemas_StopTrainingDocumentClassifierRequest,
-  StopTrainingEntityRecognizerRequest as Schemas_StopTrainingEntityRecognizerRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TextSizeLimitExceededException as Schemas_TextSizeLimitExceededException,
-  TooManyRequestsException as Schemas_TooManyRequestsException,
-  TooManyTagKeysException as Schemas_TooManyTagKeysException,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  UnsupportedLanguageException as Schemas_UnsupportedLanguageException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateEndpointRequest as Schemas_UpdateEndpointRequest,
-  UpdateEndpointResponse as Schemas_UpdateEndpointResponse,
-  UpdateFlywheelRequest as Schemas_UpdateFlywheelRequest,
-  UpdateFlywheelResponse as Schemas_UpdateFlywheelResponse,
+  BatchDetectDominantLanguageRequest,
+  BatchDetectDominantLanguageResponse,
+  BatchDetectEntitiesRequest,
+  BatchDetectEntitiesResponse,
+  BatchDetectKeyPhrasesRequest,
+  BatchDetectKeyPhrasesResponse,
+  BatchDetectSentimentRequest,
+  BatchDetectSentimentResponse,
+  BatchDetectSyntaxRequest,
+  BatchDetectSyntaxResponse,
+  BatchDetectTargetedSentimentRequest,
+  BatchDetectTargetedSentimentResponse,
+  BatchSizeLimitExceededException,
+  ClassifyDocumentRequest,
+  ClassifyDocumentResponse,
+  ConcurrentModificationException,
+  ContainsPiiEntitiesRequest,
+  ContainsPiiEntitiesResponse,
+  CreateDatasetRequest,
+  CreateDatasetResponse,
+  CreateDocumentClassifierRequest,
+  CreateDocumentClassifierResponse,
+  CreateEndpointRequest,
+  CreateEndpointResponse,
+  CreateEntityRecognizerRequest,
+  CreateEntityRecognizerResponse,
+  CreateFlywheelRequest,
+  CreateFlywheelResponse,
+  DeleteDocumentClassifierRequest,
+  DeleteEndpointRequest,
+  DeleteEntityRecognizerRequest,
+  DeleteFlywheelRequest,
+  DeleteResourcePolicyRequest,
+  DescribeDatasetRequest,
+  DescribeDatasetResponse,
+  DescribeDocumentClassificationJobRequest,
+  DescribeDocumentClassificationJobResponse,
+  DescribeDocumentClassifierRequest,
+  DescribeDocumentClassifierResponse,
+  DescribeDominantLanguageDetectionJobRequest,
+  DescribeDominantLanguageDetectionJobResponse,
+  DescribeEndpointRequest,
+  DescribeEndpointResponse,
+  DescribeEntitiesDetectionJobRequest,
+  DescribeEntitiesDetectionJobResponse,
+  DescribeEntityRecognizerRequest,
+  DescribeEntityRecognizerResponse,
+  DescribeEventsDetectionJobRequest,
+  DescribeEventsDetectionJobResponse,
+  DescribeFlywheelIterationRequest,
+  DescribeFlywheelIterationResponse,
+  DescribeFlywheelRequest,
+  DescribeFlywheelResponse,
+  DescribeKeyPhrasesDetectionJobRequest,
+  DescribeKeyPhrasesDetectionJobResponse,
+  DescribePiiEntitiesDetectionJobRequest,
+  DescribePiiEntitiesDetectionJobResponse,
+  DescribeResourcePolicyRequest,
+  DescribeResourcePolicyResponse,
+  DescribeSentimentDetectionJobRequest,
+  DescribeSentimentDetectionJobResponse,
+  DescribeTargetedSentimentDetectionJobRequest,
+  DescribeTargetedSentimentDetectionJobResponse,
+  DescribeTopicsDetectionJobRequest,
+  DescribeTopicsDetectionJobResponse,
+  DetectDominantLanguageRequest,
+  DetectDominantLanguageResponse,
+  DetectEntitiesRequest,
+  DetectEntitiesResponse,
+  DetectKeyPhrasesRequest,
+  DetectKeyPhrasesResponse,
+  DetectPiiEntitiesRequest,
+  DetectPiiEntitiesResponse,
+  DetectSentimentRequest,
+  DetectSentimentResponse,
+  DetectSyntaxRequest,
+  DetectSyntaxResponse,
+  DetectTargetedSentimentRequest,
+  DetectTargetedSentimentResponse,
+  DetectToxicContentRequest,
+  DetectToxicContentResponse,
+  ImportModelRequest,
+  ImportModelResponse,
+  InternalServerException,
+  InvalidFilterException,
+  InvalidRequestException,
+  JobNotFoundException,
+  KmsKeyValidationException,
+  ListDatasetsRequest,
+  ListDatasetsResponse,
+  ListDocumentClassificationJobsRequest,
+  ListDocumentClassificationJobsResponse,
+  ListDocumentClassifierSummariesRequest,
+  ListDocumentClassifierSummariesResponse,
+  ListDocumentClassifiersRequest,
+  ListDocumentClassifiersResponse,
+  ListDominantLanguageDetectionJobsRequest,
+  ListDominantLanguageDetectionJobsResponse,
+  ListEndpointsRequest,
+  ListEndpointsResponse,
+  ListEntitiesDetectionJobsRequest,
+  ListEntitiesDetectionJobsResponse,
+  ListEntityRecognizerSummariesRequest,
+  ListEntityRecognizerSummariesResponse,
+  ListEntityRecognizersRequest,
+  ListEntityRecognizersResponse,
+  ListEventsDetectionJobsRequest,
+  ListEventsDetectionJobsResponse,
+  ListFlywheelIterationHistoryRequest,
+  ListFlywheelIterationHistoryResponse,
+  ListFlywheelsRequest,
+  ListFlywheelsResponse,
+  ListKeyPhrasesDetectionJobsRequest,
+  ListKeyPhrasesDetectionJobsResponse,
+  ListPiiEntitiesDetectionJobsRequest,
+  ListPiiEntitiesDetectionJobsResponse,
+  ListSentimentDetectionJobsRequest,
+  ListSentimentDetectionJobsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListTargetedSentimentDetectionJobsRequest,
+  ListTargetedSentimentDetectionJobsResponse,
+  ListTopicsDetectionJobsRequest,
+  ListTopicsDetectionJobsResponse,
+  PutResourcePolicyRequest,
+  PutResourcePolicyResponse,
+  ResourceInUseException,
+  ResourceLimitExceededException,
+  ResourceNotFoundException,
+  ResourceUnavailableException,
+  StartDocumentClassificationJobRequest,
+  StartDocumentClassificationJobResponse,
+  StartDominantLanguageDetectionJobRequest,
+  StartDominantLanguageDetectionJobResponse,
+  StartEntitiesDetectionJobRequest,
+  StartEntitiesDetectionJobResponse,
+  StartEventsDetectionJobRequest,
+  StartEventsDetectionJobResponse,
+  StartFlywheelIterationRequest,
+  StartFlywheelIterationResponse,
+  StartKeyPhrasesDetectionJobRequest,
+  StartKeyPhrasesDetectionJobResponse,
+  StartPiiEntitiesDetectionJobRequest,
+  StartPiiEntitiesDetectionJobResponse,
+  StartSentimentDetectionJobRequest,
+  StartSentimentDetectionJobResponse,
+  StartTargetedSentimentDetectionJobRequest,
+  StartTargetedSentimentDetectionJobResponse,
+  StartTopicsDetectionJobRequest,
+  StartTopicsDetectionJobResponse,
+  StopDominantLanguageDetectionJobRequest,
+  StopDominantLanguageDetectionJobResponse,
+  StopEntitiesDetectionJobRequest,
+  StopEntitiesDetectionJobResponse,
+  StopEventsDetectionJobRequest,
+  StopEventsDetectionJobResponse,
+  StopKeyPhrasesDetectionJobRequest,
+  StopKeyPhrasesDetectionJobResponse,
+  StopPiiEntitiesDetectionJobRequest,
+  StopPiiEntitiesDetectionJobResponse,
+  StopSentimentDetectionJobRequest,
+  StopSentimentDetectionJobResponse,
+  StopTargetedSentimentDetectionJobRequest,
+  StopTargetedSentimentDetectionJobResponse,
+  StopTrainingDocumentClassifierRequest,
+  StopTrainingEntityRecognizerRequest,
+  TagResourceRequest,
+  TextSizeLimitExceededException,
+  TooManyRequestsException,
+  TooManyTagKeysException,
+  TooManyTagsException,
+  UnsupportedLanguageException,
+  UntagResourceRequest,
+  UpdateEndpointRequest,
+  UpdateEndpointResponse,
+  UpdateFlywheelRequest,
+  UpdateFlywheelResponse,
 } from "./schemas.js";
 
 export const comprehendService: AwsServiceDefinition = {
@@ -316,97 +316,97 @@ export const comprehendService: AwsServiceDefinition = {
 const comprehendErrorBatchSizeLimitExceededException = {
   name: "BatchSizeLimitExceededException",
   retryable: null,
-  schema: Schemas_BatchSizeLimitExceededException,
+  schema: BatchSizeLimitExceededException,
 };
 
 const comprehendErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const comprehendErrorTextSizeLimitExceededException = {
   name: "TextSizeLimitExceededException",
   retryable: null,
-  schema: Schemas_TextSizeLimitExceededException,
+  schema: TextSizeLimitExceededException,
 };
 
 const comprehendErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const comprehendErrorUnsupportedLanguageException = {
   name: "UnsupportedLanguageException",
   retryable: null,
-  schema: Schemas_UnsupportedLanguageException,
+  schema: UnsupportedLanguageException,
 };
 
 const comprehendErrorResourceUnavailableException = {
   name: "ResourceUnavailableException",
   retryable: null,
-  schema: Schemas_ResourceUnavailableException,
+  schema: ResourceUnavailableException,
 };
 
 const comprehendErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas_ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const comprehendErrorResourceLimitExceededException = {
   name: "ResourceLimitExceededException",
   retryable: null,
-  schema: Schemas_ResourceLimitExceededException,
+  schema: ResourceLimitExceededException,
 };
 
 const comprehendErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const comprehendErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const comprehendErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas_TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const comprehendErrorKmsKeyValidationException = {
   name: "KmsKeyValidationException",
   retryable: null,
-  schema: Schemas_KmsKeyValidationException,
+  schema: KmsKeyValidationException,
 };
 
 const comprehendErrorJobNotFoundException = {
   name: "JobNotFoundException",
   retryable: null,
-  schema: Schemas_JobNotFoundException,
+  schema: JobNotFoundException,
 };
 
 const comprehendErrorInvalidFilterException = {
   name: "InvalidFilterException",
   retryable: null,
-  schema: Schemas_InvalidFilterException,
+  schema: InvalidFilterException,
 };
 
 const comprehendErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas_ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const comprehendErrorTooManyTagKeysException = {
   name: "TooManyTagKeysException",
   retryable: null,
-  schema: Schemas_TooManyTagKeysException,
+  schema: TooManyTagKeysException,
 };
 
 const batchDetectDominantLanguageOperation = () =>
@@ -419,14 +419,14 @@ const batchDetectDominantLanguageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_BatchDetectDominantLanguageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchDetectDominantLanguageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_BatchDetectDominantLanguageRequest,
-    output: Schemas_BatchDetectDominantLanguageResponse,
+    input: BatchDetectDominantLanguageRequest,
+    output: BatchDetectDominantLanguageResponse,
     errors: [
       comprehendErrorBatchSizeLimitExceededException,
       comprehendErrorInvalidRequestException,
@@ -445,14 +445,14 @@ const batchDetectEntitiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_BatchDetectEntitiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchDetectEntitiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_BatchDetectEntitiesRequest,
-    output: Schemas_BatchDetectEntitiesResponse,
+    input: BatchDetectEntitiesRequest,
+    output: BatchDetectEntitiesResponse,
     errors: [
       comprehendErrorBatchSizeLimitExceededException,
       comprehendErrorInvalidRequestException,
@@ -472,14 +472,14 @@ const batchDetectKeyPhrasesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_BatchDetectKeyPhrasesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchDetectKeyPhrasesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_BatchDetectKeyPhrasesRequest,
-    output: Schemas_BatchDetectKeyPhrasesResponse,
+    input: BatchDetectKeyPhrasesRequest,
+    output: BatchDetectKeyPhrasesResponse,
     errors: [
       comprehendErrorBatchSizeLimitExceededException,
       comprehendErrorInvalidRequestException,
@@ -499,14 +499,14 @@ const batchDetectSentimentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_BatchDetectSentimentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchDetectSentimentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_BatchDetectSentimentRequest,
-    output: Schemas_BatchDetectSentimentResponse,
+    input: BatchDetectSentimentRequest,
+    output: BatchDetectSentimentResponse,
     errors: [
       comprehendErrorBatchSizeLimitExceededException,
       comprehendErrorInvalidRequestException,
@@ -526,14 +526,14 @@ const batchDetectSyntaxOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_BatchDetectSyntaxRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchDetectSyntaxRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_BatchDetectSyntaxRequest,
-    output: Schemas_BatchDetectSyntaxResponse,
+    input: BatchDetectSyntaxRequest,
+    output: BatchDetectSyntaxResponse,
     errors: [
       comprehendErrorBatchSizeLimitExceededException,
       comprehendErrorInvalidRequestException,
@@ -553,14 +553,14 @@ const batchDetectTargetedSentimentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_BatchDetectTargetedSentimentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchDetectTargetedSentimentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_BatchDetectTargetedSentimentRequest,
-    output: Schemas_BatchDetectTargetedSentimentResponse,
+    input: BatchDetectTargetedSentimentRequest,
+    output: BatchDetectTargetedSentimentResponse,
     errors: [
       comprehendErrorBatchSizeLimitExceededException,
       comprehendErrorInvalidRequestException,
@@ -580,14 +580,14 @@ const classifyDocumentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ClassifyDocumentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ClassifyDocumentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ClassifyDocumentRequest,
-    output: Schemas_ClassifyDocumentResponse,
+    input: ClassifyDocumentRequest,
+    output: ClassifyDocumentResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -606,14 +606,14 @@ const containsPiiEntitiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ContainsPiiEntitiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ContainsPiiEntitiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ContainsPiiEntitiesRequest,
-    output: Schemas_ContainsPiiEntitiesResponse,
+    input: ContainsPiiEntitiesRequest,
+    output: ContainsPiiEntitiesResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -633,14 +633,14 @@ const createDatasetOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_CreateDatasetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateDatasetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateDatasetRequest,
-    output: Schemas_CreateDatasetResponse,
+    input: CreateDatasetRequest,
+    output: CreateDatasetResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceInUseException,
@@ -663,14 +663,14 @@ const createDocumentClassifierOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_CreateDocumentClassifierRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateDocumentClassifierRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateDocumentClassifierRequest,
-    output: Schemas_CreateDocumentClassifierResponse,
+    input: CreateDocumentClassifierRequest,
+    output: CreateDocumentClassifierResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -694,14 +694,14 @@ const createEndpointOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_CreateEndpointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateEndpointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateEndpointRequest,
-    output: Schemas_CreateEndpointResponse,
+    input: CreateEndpointRequest,
+    output: CreateEndpointResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceInUseException,
@@ -725,14 +725,14 @@ const createEntityRecognizerOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_CreateEntityRecognizerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateEntityRecognizerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateEntityRecognizerRequest,
-    output: Schemas_CreateEntityRecognizerResponse,
+    input: CreateEntityRecognizerRequest,
+    output: CreateEntityRecognizerResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -756,14 +756,14 @@ const createFlywheelOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_CreateFlywheelRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateFlywheelRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateFlywheelRequest,
-    output: Schemas_CreateFlywheelResponse,
+    input: CreateFlywheelRequest,
+    output: CreateFlywheelResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -788,13 +788,13 @@ const deleteDocumentClassifierOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteDocumentClassifierRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteDocumentClassifierRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteDocumentClassifierRequest,
+    input: DeleteDocumentClassifierRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       comprehendErrorInvalidRequestException,
@@ -816,13 +816,13 @@ const deleteEndpointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteEndpointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteEndpointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteEndpointRequest,
+    input: DeleteEndpointRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       comprehendErrorInvalidRequestException,
@@ -843,13 +843,13 @@ const deleteEntityRecognizerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteEntityRecognizerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteEntityRecognizerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteEntityRecognizerRequest,
+    input: DeleteEntityRecognizerRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       comprehendErrorInvalidRequestException,
@@ -871,13 +871,13 @@ const deleteFlywheelOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteFlywheelRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteFlywheelRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteFlywheelRequest,
+    input: DeleteFlywheelRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       comprehendErrorInvalidRequestException,
@@ -899,13 +899,13 @@ const deleteResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteResourcePolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteResourcePolicyRequest,
+    input: DeleteResourcePolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       comprehendErrorInvalidRequestException,
@@ -924,14 +924,14 @@ const describeDatasetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeDatasetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeDatasetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeDatasetRequest,
-    output: Schemas_DescribeDatasetResponse,
+    input: DescribeDatasetRequest,
+    output: DescribeDatasetResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceNotFoundException,
@@ -950,14 +950,14 @@ const describeDocumentClassificationJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeDocumentClassificationJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeDocumentClassificationJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeDocumentClassificationJobRequest,
-    output: Schemas_DescribeDocumentClassificationJobResponse,
+    input: DescribeDocumentClassificationJobRequest,
+    output: DescribeDocumentClassificationJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -976,14 +976,14 @@ const describeDocumentClassifierOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeDocumentClassifierRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeDocumentClassifierRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeDocumentClassifierRequest,
-    output: Schemas_DescribeDocumentClassifierResponse,
+    input: DescribeDocumentClassifierRequest,
+    output: DescribeDocumentClassifierResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceNotFoundException,
@@ -1003,14 +1003,14 @@ const describeDominantLanguageDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeDominantLanguageDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeDominantLanguageDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeDominantLanguageDetectionJobRequest,
-    output: Schemas_DescribeDominantLanguageDetectionJobResponse,
+    input: DescribeDominantLanguageDetectionJobRequest,
+    output: DescribeDominantLanguageDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -1029,14 +1029,14 @@ const describeEndpointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeEndpointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeEndpointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeEndpointRequest,
-    output: Schemas_DescribeEndpointResponse,
+    input: DescribeEndpointRequest,
+    output: DescribeEndpointResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceNotFoundException,
@@ -1055,14 +1055,14 @@ const describeEntitiesDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeEntitiesDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeEntitiesDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeEntitiesDetectionJobRequest,
-    output: Schemas_DescribeEntitiesDetectionJobResponse,
+    input: DescribeEntitiesDetectionJobRequest,
+    output: DescribeEntitiesDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -1081,14 +1081,14 @@ const describeEntityRecognizerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeEntityRecognizerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeEntityRecognizerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeEntityRecognizerRequest,
-    output: Schemas_DescribeEntityRecognizerResponse,
+    input: DescribeEntityRecognizerRequest,
+    output: DescribeEntityRecognizerResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceNotFoundException,
@@ -1107,14 +1107,14 @@ const describeEventsDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeEventsDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeEventsDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeEventsDetectionJobRequest,
-    output: Schemas_DescribeEventsDetectionJobResponse,
+    input: DescribeEventsDetectionJobRequest,
+    output: DescribeEventsDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -1133,14 +1133,14 @@ const describeFlywheelOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeFlywheelRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFlywheelRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFlywheelRequest,
-    output: Schemas_DescribeFlywheelResponse,
+    input: DescribeFlywheelRequest,
+    output: DescribeFlywheelResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceNotFoundException,
@@ -1159,14 +1159,14 @@ const describeFlywheelIterationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeFlywheelIterationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFlywheelIterationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFlywheelIterationRequest,
-    output: Schemas_DescribeFlywheelIterationResponse,
+    input: DescribeFlywheelIterationRequest,
+    output: DescribeFlywheelIterationResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceNotFoundException,
@@ -1185,14 +1185,14 @@ const describeKeyPhrasesDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeKeyPhrasesDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeKeyPhrasesDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeKeyPhrasesDetectionJobRequest,
-    output: Schemas_DescribeKeyPhrasesDetectionJobResponse,
+    input: DescribeKeyPhrasesDetectionJobRequest,
+    output: DescribeKeyPhrasesDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -1211,14 +1211,14 @@ const describePiiEntitiesDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribePiiEntitiesDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribePiiEntitiesDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribePiiEntitiesDetectionJobRequest,
-    output: Schemas_DescribePiiEntitiesDetectionJobResponse,
+    input: DescribePiiEntitiesDetectionJobRequest,
+    output: DescribePiiEntitiesDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -1237,14 +1237,14 @@ const describeResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeResourcePolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeResourcePolicyRequest,
-    output: Schemas_DescribeResourcePolicyResponse,
+    input: DescribeResourcePolicyRequest,
+    output: DescribeResourcePolicyResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceNotFoundException,
@@ -1262,14 +1262,14 @@ const describeSentimentDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeSentimentDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeSentimentDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeSentimentDetectionJobRequest,
-    output: Schemas_DescribeSentimentDetectionJobResponse,
+    input: DescribeSentimentDetectionJobRequest,
+    output: DescribeSentimentDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -1289,14 +1289,14 @@ const describeTargetedSentimentDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeTargetedSentimentDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeTargetedSentimentDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeTargetedSentimentDetectionJobRequest,
-    output: Schemas_DescribeTargetedSentimentDetectionJobResponse,
+    input: DescribeTargetedSentimentDetectionJobRequest,
+    output: DescribeTargetedSentimentDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -1315,14 +1315,14 @@ const describeTopicsDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeTopicsDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeTopicsDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeTopicsDetectionJobRequest,
-    output: Schemas_DescribeTopicsDetectionJobResponse,
+    input: DescribeTopicsDetectionJobRequest,
+    output: DescribeTopicsDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -1341,14 +1341,14 @@ const detectDominantLanguageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetectDominantLanguageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetectDominantLanguageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetectDominantLanguageRequest,
-    output: Schemas_DetectDominantLanguageResponse,
+    input: DetectDominantLanguageRequest,
+    output: DetectDominantLanguageResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -1366,14 +1366,14 @@ const detectEntitiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetectEntitiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetectEntitiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetectEntitiesRequest,
-    output: Schemas_DetectEntitiesResponse,
+    input: DetectEntitiesRequest,
+    output: DetectEntitiesResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -1393,14 +1393,14 @@ const detectKeyPhrasesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetectKeyPhrasesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetectKeyPhrasesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetectKeyPhrasesRequest,
-    output: Schemas_DetectKeyPhrasesResponse,
+    input: DetectKeyPhrasesRequest,
+    output: DetectKeyPhrasesResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -1419,14 +1419,14 @@ const detectPiiEntitiesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetectPiiEntitiesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetectPiiEntitiesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetectPiiEntitiesRequest,
-    output: Schemas_DetectPiiEntitiesResponse,
+    input: DetectPiiEntitiesRequest,
+    output: DetectPiiEntitiesResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -1445,14 +1445,14 @@ const detectSentimentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetectSentimentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetectSentimentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetectSentimentRequest,
-    output: Schemas_DetectSentimentResponse,
+    input: DetectSentimentRequest,
+    output: DetectSentimentResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -1471,14 +1471,14 @@ const detectSyntaxOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetectSyntaxRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetectSyntaxRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetectSyntaxRequest,
-    output: Schemas_DetectSyntaxResponse,
+    input: DetectSyntaxRequest,
+    output: DetectSyntaxResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -1497,14 +1497,14 @@ const detectTargetedSentimentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetectTargetedSentimentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetectTargetedSentimentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetectTargetedSentimentRequest,
-    output: Schemas_DetectTargetedSentimentResponse,
+    input: DetectTargetedSentimentRequest,
+    output: DetectTargetedSentimentResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -1523,14 +1523,14 @@ const detectToxicContentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DetectToxicContentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DetectToxicContentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DetectToxicContentRequest,
-    output: Schemas_DetectToxicContentResponse,
+    input: DetectToxicContentRequest,
+    output: DetectToxicContentResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTextSizeLimitExceededException,
@@ -1549,14 +1549,14 @@ const importModelOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ImportModelRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ImportModelRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ImportModelRequest,
-    output: Schemas_ImportModelResponse,
+    input: ImportModelRequest,
+    output: ImportModelResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -1584,14 +1584,14 @@ const listDatasetsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListDatasetsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListDatasetsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListDatasetsRequest,
-    output: Schemas_ListDatasetsResponse,
+    input: ListDatasetsRequest,
+    output: ListDatasetsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1615,14 +1615,14 @@ const listDocumentClassificationJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListDocumentClassificationJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListDocumentClassificationJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListDocumentClassificationJobsRequest,
-    output: Schemas_ListDocumentClassificationJobsResponse,
+    input: ListDocumentClassificationJobsRequest,
+    output: ListDocumentClassificationJobsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1645,14 +1645,14 @@ const listDocumentClassifierSummariesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListDocumentClassifierSummariesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListDocumentClassifierSummariesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListDocumentClassifierSummariesRequest,
-    output: Schemas_ListDocumentClassifierSummariesResponse,
+    input: ListDocumentClassifierSummariesRequest,
+    output: ListDocumentClassifierSummariesResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTooManyRequestsException,
@@ -1674,14 +1674,14 @@ const listDocumentClassifiersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListDocumentClassifiersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListDocumentClassifiersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListDocumentClassifiersRequest,
-    output: Schemas_ListDocumentClassifiersResponse,
+    input: ListDocumentClassifiersRequest,
+    output: ListDocumentClassifiersResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1704,14 +1704,14 @@ const listDominantLanguageDetectionJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListDominantLanguageDetectionJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListDominantLanguageDetectionJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListDominantLanguageDetectionJobsRequest,
-    output: Schemas_ListDominantLanguageDetectionJobsResponse,
+    input: ListDominantLanguageDetectionJobsRequest,
+    output: ListDominantLanguageDetectionJobsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1734,14 +1734,14 @@ const listEndpointsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListEndpointsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEndpointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListEndpointsRequest,
-    output: Schemas_ListEndpointsResponse,
+    input: ListEndpointsRequest,
+    output: ListEndpointsResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTooManyRequestsException,
@@ -1763,14 +1763,14 @@ const listEntitiesDetectionJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListEntitiesDetectionJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEntitiesDetectionJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListEntitiesDetectionJobsRequest,
-    output: Schemas_ListEntitiesDetectionJobsResponse,
+    input: ListEntitiesDetectionJobsRequest,
+    output: ListEntitiesDetectionJobsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1793,14 +1793,14 @@ const listEntityRecognizerSummariesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListEntityRecognizerSummariesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEntityRecognizerSummariesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListEntityRecognizerSummariesRequest,
-    output: Schemas_ListEntityRecognizerSummariesResponse,
+    input: ListEntityRecognizerSummariesRequest,
+    output: ListEntityRecognizerSummariesResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorTooManyRequestsException,
@@ -1822,14 +1822,14 @@ const listEntityRecognizersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListEntityRecognizersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEntityRecognizersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListEntityRecognizersRequest,
-    output: Schemas_ListEntityRecognizersResponse,
+    input: ListEntityRecognizersRequest,
+    output: ListEntityRecognizersResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1852,14 +1852,14 @@ const listEventsDetectionJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListEventsDetectionJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEventsDetectionJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListEventsDetectionJobsRequest,
-    output: Schemas_ListEventsDetectionJobsResponse,
+    input: ListEventsDetectionJobsRequest,
+    output: ListEventsDetectionJobsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1882,14 +1882,14 @@ const listFlywheelIterationHistoryOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListFlywheelIterationHistoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListFlywheelIterationHistoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListFlywheelIterationHistoryRequest,
-    output: Schemas_ListFlywheelIterationHistoryResponse,
+    input: ListFlywheelIterationHistoryRequest,
+    output: ListFlywheelIterationHistoryResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1913,14 +1913,14 @@ const listFlywheelsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListFlywheelsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListFlywheelsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListFlywheelsRequest,
-    output: Schemas_ListFlywheelsResponse,
+    input: ListFlywheelsRequest,
+    output: ListFlywheelsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1943,14 +1943,14 @@ const listKeyPhrasesDetectionJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListKeyPhrasesDetectionJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListKeyPhrasesDetectionJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListKeyPhrasesDetectionJobsRequest,
-    output: Schemas_ListKeyPhrasesDetectionJobsResponse,
+    input: ListKeyPhrasesDetectionJobsRequest,
+    output: ListKeyPhrasesDetectionJobsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -1973,14 +1973,14 @@ const listPiiEntitiesDetectionJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListPiiEntitiesDetectionJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPiiEntitiesDetectionJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListPiiEntitiesDetectionJobsRequest,
-    output: Schemas_ListPiiEntitiesDetectionJobsResponse,
+    input: ListPiiEntitiesDetectionJobsRequest,
+    output: ListPiiEntitiesDetectionJobsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -2003,14 +2003,14 @@ const listSentimentDetectionJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListSentimentDetectionJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSentimentDetectionJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListSentimentDetectionJobsRequest,
-    output: Schemas_ListSentimentDetectionJobsResponse,
+    input: ListSentimentDetectionJobsRequest,
+    output: ListSentimentDetectionJobsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -2029,14 +2029,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceNotFoundException,
@@ -2058,14 +2058,14 @@ const listTargetedSentimentDetectionJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListTargetedSentimentDetectionJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTargetedSentimentDetectionJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTargetedSentimentDetectionJobsRequest,
-    output: Schemas_ListTargetedSentimentDetectionJobsResponse,
+    input: ListTargetedSentimentDetectionJobsRequest,
+    output: ListTargetedSentimentDetectionJobsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -2088,14 +2088,14 @@ const listTopicsDetectionJobsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListTopicsDetectionJobsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTopicsDetectionJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTopicsDetectionJobsRequest,
-    output: Schemas_ListTopicsDetectionJobsResponse,
+    input: ListTopicsDetectionJobsRequest,
+    output: ListTopicsDetectionJobsResponse,
     errors: [
       comprehendErrorInvalidFilterException,
       comprehendErrorInvalidRequestException,
@@ -2114,14 +2114,14 @@ const putResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutResourcePolicyRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutResourcePolicyRequest,
-    output: Schemas_PutResourcePolicyResponse,
+    input: PutResourcePolicyRequest,
+    output: PutResourcePolicyResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceNotFoundException,
@@ -2140,14 +2140,14 @@ const startDocumentClassificationJobOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_StartDocumentClassificationJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartDocumentClassificationJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartDocumentClassificationJobRequest,
-    output: Schemas_StartDocumentClassificationJobResponse,
+    input: StartDocumentClassificationJobRequest,
+    output: StartDocumentClassificationJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2171,14 +2171,14 @@ const startDominantLanguageDetectionJobOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_StartDominantLanguageDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartDominantLanguageDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartDominantLanguageDetectionJobRequest,
-    output: Schemas_StartDominantLanguageDetectionJobResponse,
+    input: StartDominantLanguageDetectionJobRequest,
+    output: StartDominantLanguageDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2200,14 +2200,14 @@ const startEntitiesDetectionJobOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_StartEntitiesDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartEntitiesDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartEntitiesDetectionJobRequest,
-    output: Schemas_StartEntitiesDetectionJobResponse,
+    input: StartEntitiesDetectionJobRequest,
+    output: StartEntitiesDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2231,14 +2231,14 @@ const startEventsDetectionJobOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_StartEventsDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartEventsDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartEventsDetectionJobRequest,
-    output: Schemas_StartEventsDetectionJobResponse,
+    input: StartEventsDetectionJobRequest,
+    output: StartEventsDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2259,14 +2259,14 @@ const startFlywheelIterationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartFlywheelIterationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartFlywheelIterationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartFlywheelIterationRequest,
-    output: Schemas_StartFlywheelIterationResponse,
+    input: StartFlywheelIterationRequest,
+    output: StartFlywheelIterationResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceInUseException,
@@ -2287,14 +2287,14 @@ const startKeyPhrasesDetectionJobOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_StartKeyPhrasesDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartKeyPhrasesDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartKeyPhrasesDetectionJobRequest,
-    output: Schemas_StartKeyPhrasesDetectionJobResponse,
+    input: StartKeyPhrasesDetectionJobRequest,
+    output: StartKeyPhrasesDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2316,14 +2316,14 @@ const startPiiEntitiesDetectionJobOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_StartPiiEntitiesDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartPiiEntitiesDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartPiiEntitiesDetectionJobRequest,
-    output: Schemas_StartPiiEntitiesDetectionJobResponse,
+    input: StartPiiEntitiesDetectionJobRequest,
+    output: StartPiiEntitiesDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2345,14 +2345,14 @@ const startSentimentDetectionJobOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_StartSentimentDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartSentimentDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartSentimentDetectionJobRequest,
-    output: Schemas_StartSentimentDetectionJobResponse,
+    input: StartSentimentDetectionJobRequest,
+    output: StartSentimentDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2374,14 +2374,14 @@ const startTargetedSentimentDetectionJobOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_StartTargetedSentimentDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartTargetedSentimentDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartTargetedSentimentDetectionJobRequest,
-    output: Schemas_StartTargetedSentimentDetectionJobResponse,
+    input: StartTargetedSentimentDetectionJobRequest,
+    output: StartTargetedSentimentDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2403,14 +2403,14 @@ const startTopicsDetectionJobOperation = () =>
     },
     idempotencyTokens: ["ClientRequestToken"],
     requestFields: {
-      payload: Schemas_StartTopicsDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartTopicsDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartTopicsDetectionJobRequest,
-    output: Schemas_StartTopicsDetectionJobResponse,
+    input: StartTopicsDetectionJobRequest,
+    output: StartTopicsDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2431,14 +2431,14 @@ const stopDominantLanguageDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopDominantLanguageDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopDominantLanguageDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopDominantLanguageDetectionJobRequest,
-    output: Schemas_StopDominantLanguageDetectionJobResponse,
+    input: StopDominantLanguageDetectionJobRequest,
+    output: StopDominantLanguageDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -2456,14 +2456,14 @@ const stopEntitiesDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopEntitiesDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopEntitiesDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopEntitiesDetectionJobRequest,
-    output: Schemas_StopEntitiesDetectionJobResponse,
+    input: StopEntitiesDetectionJobRequest,
+    output: StopEntitiesDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -2481,14 +2481,14 @@ const stopEventsDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopEventsDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopEventsDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopEventsDetectionJobRequest,
-    output: Schemas_StopEventsDetectionJobResponse,
+    input: StopEventsDetectionJobRequest,
+    output: StopEventsDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -2506,14 +2506,14 @@ const stopKeyPhrasesDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopKeyPhrasesDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopKeyPhrasesDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopKeyPhrasesDetectionJobRequest,
-    output: Schemas_StopKeyPhrasesDetectionJobResponse,
+    input: StopKeyPhrasesDetectionJobRequest,
+    output: StopKeyPhrasesDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -2531,14 +2531,14 @@ const stopPiiEntitiesDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopPiiEntitiesDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopPiiEntitiesDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopPiiEntitiesDetectionJobRequest,
-    output: Schemas_StopPiiEntitiesDetectionJobResponse,
+    input: StopPiiEntitiesDetectionJobRequest,
+    output: StopPiiEntitiesDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -2556,14 +2556,14 @@ const stopSentimentDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopSentimentDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopSentimentDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopSentimentDetectionJobRequest,
-    output: Schemas_StopSentimentDetectionJobResponse,
+    input: StopSentimentDetectionJobRequest,
+    output: StopSentimentDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -2581,14 +2581,14 @@ const stopTargetedSentimentDetectionJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopTargetedSentimentDetectionJobRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopTargetedSentimentDetectionJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopTargetedSentimentDetectionJobRequest,
-    output: Schemas_StopTargetedSentimentDetectionJobResponse,
+    input: StopTargetedSentimentDetectionJobRequest,
+    output: StopTargetedSentimentDetectionJobResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorJobNotFoundException,
@@ -2606,13 +2606,13 @@ const stopTrainingDocumentClassifierOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopTrainingDocumentClassifierRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopTrainingDocumentClassifierRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopTrainingDocumentClassifierRequest,
+    input: StopTrainingDocumentClassifierRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       comprehendErrorInvalidRequestException,
@@ -2632,13 +2632,13 @@ const stopTrainingEntityRecognizerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopTrainingEntityRecognizerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StopTrainingEntityRecognizerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopTrainingEntityRecognizerRequest,
+    input: StopTrainingEntityRecognizerRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       comprehendErrorInvalidRequestException,
@@ -2658,13 +2658,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       comprehendErrorConcurrentModificationException,
@@ -2685,13 +2685,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       comprehendErrorConcurrentModificationException,
@@ -2712,14 +2712,14 @@ const updateEndpointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateEndpointRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateEndpointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateEndpointRequest,
-    output: Schemas_UpdateEndpointResponse,
+    input: UpdateEndpointRequest,
+    output: UpdateEndpointResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorResourceInUseException,
@@ -2741,14 +2741,14 @@ const updateFlywheelOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateFlywheelRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateFlywheelRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateFlywheelRequest,
-    output: Schemas_UpdateFlywheelResponse,
+    input: UpdateFlywheelRequest,
+    output: UpdateFlywheelResponse,
     errors: [
       comprehendErrorInvalidRequestException,
       comprehendErrorKmsKeyValidationException,
@@ -2760,7 +2760,7 @@ const updateFlywheelOperation = () =>
 
 /** Determines the dominant language of the input text for a batch of documents. For a list of languages that Amazon Comprehend can detect, see Amazon Comprehend Supported Languages. */
 export const makeBatchDetectDominantLanguage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       batchDetectDominantLanguageOperation(),
     ),
@@ -2768,31 +2768,31 @@ export const makeBatchDetectDominantLanguage = () =>
 
 /** Inspects the text of a batch of documents for named entities and returns information about them. For more information about named entities, see Entities in the Comprehend Developer Guide. */
 export const makeBatchDetectEntities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(batchDetectEntitiesOperation()),
   );
 
 /** Detects the key noun phrases found in a batch of documents. */
 export const makeBatchDetectKeyPhrases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(batchDetectKeyPhrasesOperation()),
   );
 
 /** Inspects a batch of documents and returns an inference of the prevailing sentiment, POSITIVE, NEUTRAL, MIXED, or NEGATIVE, in each one. */
 export const makeBatchDetectSentiment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(batchDetectSentimentOperation()),
   );
 
 /** Inspects the text of a batch of documents for the syntax and part of speech of the words in the document and returns information about them. For more information, see Syntax in the Comprehend Developer Guide. */
 export const makeBatchDetectSyntax = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(batchDetectSyntaxOperation()),
   );
 
 /** Inspects a batch of documents and returns a sentiment analysis for each entity identified in the documents. */
 export const makeBatchDetectTargetedSentiment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       batchDetectTargetedSentimentOperation(),
     ),
@@ -2800,85 +2800,85 @@ export const makeBatchDetectTargetedSentiment = () =>
 
 /** Creates a classification request to analyze a single document in real-time. ClassifyDocument supports the following model types: */
 export const makeClassifyDocument = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(classifyDocumentOperation()),
   );
 
 /** Analyzes input text for the presence of personally identifiable information (PII) and returns the labels of identified PII entity types such as name, address, bank account number, or phone number. */
 export const makeContainsPiiEntities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(containsPiiEntitiesOperation()),
   );
 
 /** Creates a dataset to upload training or test data for a model associated with a flywheel. For more information about datasets, see Flywheel overview in the Amazon Comprehend Developer Guide. */
 export const makeCreateDataset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(createDatasetOperation()),
   );
 
 /** Creates a new document classifier that you can use to categorize documents. To create a classifier, you provide a set of training documents that are labeled with the categories that you want to use. For more information, see Training classifier models in the Comprehend Developer Guide. */
 export const makeCreateDocumentClassifier = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(createDocumentClassifierOperation()),
   );
 
 /** Creates a model-specific endpoint for synchronous inference for a previously trained custom model For information about endpoints, see Managing endpoints. */
 export const makeCreateEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(createEndpointOperation()),
   );
 
 /** Creates an entity recognizer using submitted files. After your CreateEntityRecognizer request is submitted, you can check job status using the DescribeEntityRecognizer API. */
 export const makeCreateEntityRecognizer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(createEntityRecognizerOperation()),
   );
 
 /** A flywheel is an Amazon Web Services resource that orchestrates the ongoing training of a model for custom classification or custom entity recognition. You can create a flywheel to start with an existing trained model, or Comprehend can create and train a new model. */
 export const makeCreateFlywheel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(createFlywheelOperation()),
   );
 
 /** Deletes a previously created document classifier Success means AWS accepted the request. */
 export const makeDeleteDocumentClassifier = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(deleteDocumentClassifierOperation()),
   );
 
 /** Deletes a model-specific endpoint for a previously-trained custom model. All endpoints must be deleted in order for the model to be deleted. For information about endpoints, see Managing endpoints. Success means AWS accepted the request. */
 export const makeDeleteEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(deleteEndpointOperation()),
   );
 
 /** Deletes an entity recognizer. Success means AWS accepted the request. */
 export const makeDeleteEntityRecognizer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(deleteEntityRecognizerOperation()),
   );
 
 /** Deletes a flywheel. When you delete the flywheel, Amazon Comprehend does not delete the data lake or the model associated with the flywheel. Success means AWS accepted the request. */
 export const makeDeleteFlywheel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(deleteFlywheelOperation()),
   );
 
 /** Deletes a resource-based policy that is attached to a custom model. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(deleteResourcePolicyOperation()),
   );
 
 /** Returns information about the dataset that you specify. For more information about datasets, see Flywheel overview in the Amazon Comprehend Developer Guide. */
 export const makeDescribeDataset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(describeDatasetOperation()),
   );
 
 /** Gets the properties associated with a document classification job. Use this operation to get the status of a classification job. */
 export const makeDescribeDocumentClassificationJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       describeDocumentClassificationJobOperation(),
     ),
@@ -2886,13 +2886,13 @@ export const makeDescribeDocumentClassificationJob = () =>
 
 /** Gets the properties associated with a document classifier. */
 export const makeDescribeDocumentClassifier = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(describeDocumentClassifierOperation()),
   );
 
 /** Gets the properties associated with a dominant language detection job. Use this operation to get the status of a detection job. */
 export const makeDescribeDominantLanguageDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       describeDominantLanguageDetectionJobOperation(),
     ),
@@ -2900,13 +2900,13 @@ export const makeDescribeDominantLanguageDetectionJob = () =>
 
 /** Gets the properties associated with a specific endpoint. Use this operation to get the status of an endpoint. For information about endpoints, see Managing endpoints. */
 export const makeDescribeEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(describeEndpointOperation()),
   );
 
 /** Gets the properties associated with an entities detection job. Use this operation to get the status of a detection job. */
 export const makeDescribeEntitiesDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       describeEntitiesDetectionJobOperation(),
     ),
@@ -2914,31 +2914,31 @@ export const makeDescribeEntitiesDetectionJob = () =>
 
 /** Provides details about an entity recognizer including status, S3 buckets containing training data, recognizer metadata, metrics, and so on. */
 export const makeDescribeEntityRecognizer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(describeEntityRecognizerOperation()),
   );
 
 /** Gets the status and details of an events detection job. */
 export const makeDescribeEventsDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(describeEventsDetectionJobOperation()),
   );
 
 /** Provides configuration information about the flywheel. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. */
 export const makeDescribeFlywheel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(describeFlywheelOperation()),
   );
 
 /** Retrieve the configuration properties of a flywheel iteration. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. */
 export const makeDescribeFlywheelIteration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(describeFlywheelIterationOperation()),
   );
 
 /** Gets the properties associated with a key phrases detection job. Use this operation to get the status of a detection job. */
 export const makeDescribeKeyPhrasesDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       describeKeyPhrasesDetectionJobOperation(),
     ),
@@ -2946,7 +2946,7 @@ export const makeDescribeKeyPhrasesDetectionJob = () =>
 
 /** Gets the properties associated with a PII entities detection job. For example, you can use this operation to get the job status. */
 export const makeDescribePiiEntitiesDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       describePiiEntitiesDetectionJobOperation(),
     ),
@@ -2954,13 +2954,13 @@ export const makeDescribePiiEntitiesDetectionJob = () =>
 
 /** Gets the details of a resource-based policy that is attached to a custom model, including the JSON body of the policy. */
 export const makeDescribeResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(describeResourcePolicyOperation()),
   );
 
 /** Gets the properties associated with a sentiment detection job. Use this operation to get the status of a detection job. */
 export const makeDescribeSentimentDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       describeSentimentDetectionJobOperation(),
     ),
@@ -2968,7 +2968,7 @@ export const makeDescribeSentimentDetectionJob = () =>
 
 /** Gets the properties associated with a targeted sentiment detection job. Use this operation to get the status of the job. */
 export const makeDescribeTargetedSentimentDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       describeTargetedSentimentDetectionJobOperation(),
     ),
@@ -2976,73 +2976,73 @@ export const makeDescribeTargetedSentimentDetectionJob = () =>
 
 /** Gets the properties associated with a topic detection job. Use this operation to get the status of a detection job. */
 export const makeDescribeTopicsDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(describeTopicsDetectionJobOperation()),
   );
 
 /** Determines the dominant language of the input text. For a list of languages that Amazon Comprehend can detect, see Amazon Comprehend Supported Languages. */
 export const makeDetectDominantLanguage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(detectDominantLanguageOperation()),
   );
 
 /** Detects named entities in input text when you use the pre-trained model. Detects custom entities if you have a custom entity recognition model. */
 export const makeDetectEntities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(detectEntitiesOperation()),
   );
 
 /** Detects the key noun phrases found in the text. */
 export const makeDetectKeyPhrases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(detectKeyPhrasesOperation()),
   );
 
 /** Inspects the input text for entities that contain personally identifiable information (PII) and returns information about them. */
 export const makeDetectPiiEntities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(detectPiiEntitiesOperation()),
   );
 
 /** Inspects text and returns an inference of the prevailing sentiment (POSITIVE, NEUTRAL, MIXED, or NEGATIVE). */
 export const makeDetectSentiment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(detectSentimentOperation()),
   );
 
 /** Inspects text for syntax and the part of speech of words in the document. For more information, see Syntax in the Comprehend Developer Guide. */
 export const makeDetectSyntax = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(detectSyntaxOperation()),
   );
 
 /** Inspects the input text and returns a sentiment analysis for each entity identified in the text. */
 export const makeDetectTargetedSentiment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(detectTargetedSentimentOperation()),
   );
 
 /** Performs toxicity analysis on the list of text strings that you provide as input. The API response contains a results list that matches the size of the input list. For more information about toxicity detection, see Toxicity detection in the Amazon Comprehend Developer Guide. */
 export const makeDetectToxicContent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(detectToxicContentOperation()),
   );
 
 /** Creates a new custom model that replicates a source custom model that you import. The source model can be in your Amazon Web Services account or another one. */
 export const makeImportModel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(importModelOperation()),
   );
 
 /** List the datasets that you have configured in this Region. For more information about datasets, see Flywheel overview in the Amazon Comprehend Developer Guide. This call returns one page. Use listDatasetsPages to read subsequent pages. */
 export const makeListDatasets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listDatasetsOperation()),
   );
 
 /** Gets a list of the documentation classification jobs that you have submitted. This call returns one page. Use listDocumentClassificationJobsPages to read subsequent pages. */
 export const makeListDocumentClassificationJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       listDocumentClassificationJobsOperation(),
     ),
@@ -3050,7 +3050,7 @@ export const makeListDocumentClassificationJobs = () =>
 
 /** Gets a list of summaries of the document classifiers that you have created This call returns one page. Use listDocumentClassifierSummariesPages to read subsequent pages. */
 export const makeListDocumentClassifierSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       listDocumentClassifierSummariesOperation(),
     ),
@@ -3058,13 +3058,13 @@ export const makeListDocumentClassifierSummaries = () =>
 
 /** Gets a list of the document classifiers that you have created. This call returns one page. Use listDocumentClassifiersPages to read subsequent pages. */
 export const makeListDocumentClassifiers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listDocumentClassifiersOperation()),
   );
 
 /** Gets a list of the dominant language detection jobs that you have submitted. This call returns one page. Use listDominantLanguageDetectionJobsPages to read subsequent pages. */
 export const makeListDominantLanguageDetectionJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       listDominantLanguageDetectionJobsOperation(),
     ),
@@ -3072,19 +3072,19 @@ export const makeListDominantLanguageDetectionJobs = () =>
 
 /** Gets a list of all existing endpoints that you've created. For information about endpoints, see Managing endpoints. This call returns one page. Use listEndpointsPages to read subsequent pages. */
 export const makeListEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listEndpointsOperation()),
   );
 
 /** Gets a list of the entity detection jobs that you have submitted. This call returns one page. Use listEntitiesDetectionJobsPages to read subsequent pages. */
 export const makeListEntitiesDetectionJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listEntitiesDetectionJobsOperation()),
   );
 
 /** Gets a list of summaries for the entity recognizers that you have created. This call returns one page. Use listEntityRecognizerSummariesPages to read subsequent pages. */
 export const makeListEntityRecognizerSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       listEntityRecognizerSummariesOperation(),
     ),
@@ -3092,19 +3092,19 @@ export const makeListEntityRecognizerSummaries = () =>
 
 /** Gets a list of the properties of all entity recognizers that you created, including recognizers currently in training. Allows you to filter the list of recognizers based on criteria such as status and submission time. This call returns up to 500 entity recognizers in the list, with a default number of 100 recognizers in the list. This call returns one page. Use listEntityRecognizersPages to read subsequent pages. */
 export const makeListEntityRecognizers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listEntityRecognizersOperation()),
   );
 
 /** Gets a list of the events detection jobs that you have submitted. This call returns one page. Use listEventsDetectionJobsPages to read subsequent pages. */
 export const makeListEventsDetectionJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listEventsDetectionJobsOperation()),
   );
 
 /** Information about the history of a flywheel iteration. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. This call returns one page. Use listFlywheelIterationHistoryPages to read subsequent pages. */
 export const makeListFlywheelIterationHistory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       listFlywheelIterationHistoryOperation(),
     ),
@@ -3112,13 +3112,13 @@ export const makeListFlywheelIterationHistory = () =>
 
 /** Gets a list of the flywheels that you have created. This call returns one page. Use listFlywheelsPages to read subsequent pages. */
 export const makeListFlywheels = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listFlywheelsOperation()),
   );
 
 /** Get a list of key phrase detection jobs that you have submitted. This call returns one page. Use listKeyPhrasesDetectionJobsPages to read subsequent pages. */
 export const makeListKeyPhrasesDetectionJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       listKeyPhrasesDetectionJobsOperation(),
     ),
@@ -3126,7 +3126,7 @@ export const makeListKeyPhrasesDetectionJobs = () =>
 
 /** Gets a list of the PII entity detection jobs that you have submitted. This call returns one page. Use listPiiEntitiesDetectionJobsPages to read subsequent pages. */
 export const makeListPiiEntitiesDetectionJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       listPiiEntitiesDetectionJobsOperation(),
     ),
@@ -3134,19 +3134,19 @@ export const makeListPiiEntitiesDetectionJobs = () =>
 
 /** Gets a list of sentiment detection jobs that you have submitted. This call returns one page. Use listSentimentDetectionJobsPages to read subsequent pages. */
 export const makeListSentimentDetectionJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listSentimentDetectionJobsOperation()),
   );
 
 /** Lists all tags associated with a given Amazon Comprehend resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listTagsForResourceOperation()),
   );
 
 /** Gets a list of targeted sentiment detection jobs that you have submitted. This call returns one page. Use listTargetedSentimentDetectionJobsPages to read subsequent pages. */
 export const makeListTargetedSentimentDetectionJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       listTargetedSentimentDetectionJobsOperation(),
     ),
@@ -3154,19 +3154,19 @@ export const makeListTargetedSentimentDetectionJobs = () =>
 
 /** Gets a list of the topic detection jobs that you have submitted. This call returns one page. Use listTopicsDetectionJobsPages to read subsequent pages. */
 export const makeListTopicsDetectionJobs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(listTopicsDetectionJobsOperation()),
   );
 
 /** Attaches a resource-based policy to a custom model. You can use this policy to authorize an entity in another Amazon Web Services account to import the custom model, which replicates it in Amazon Comprehend in their account. */
 export const makePutResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(putResourcePolicyOperation()),
   );
 
 /** Starts an asynchronous document classification job using a custom classification model. Use the DescribeDocumentClassificationJob operation to track the progress of the job. */
 export const makeStartDocumentClassificationJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       startDocumentClassificationJobOperation(),
     ),
@@ -3174,7 +3174,7 @@ export const makeStartDocumentClassificationJob = () =>
 
 /** Starts an asynchronous dominant language detection job for a collection of documents. Use the operation to track the status of a job. */
 export const makeStartDominantLanguageDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       startDominantLanguageDetectionJobOperation(),
     ),
@@ -3182,25 +3182,25 @@ export const makeStartDominantLanguageDetectionJob = () =>
 
 /** Starts an asynchronous entity detection job for a collection of documents. Use the operation to track the status of a job. */
 export const makeStartEntitiesDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(startEntitiesDetectionJobOperation()),
   );
 
 /** Starts an asynchronous event detection job for a collection of documents. */
 export const makeStartEventsDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(startEventsDetectionJobOperation()),
   );
 
 /** Start the flywheel iteration.This operation uses any new datasets to train a new model version. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. */
 export const makeStartFlywheelIteration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(startFlywheelIterationOperation()),
   );
 
 /** Starts an asynchronous key phrase detection job for a collection of documents. Use the operation to track the status of a job. */
 export const makeStartKeyPhrasesDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       startKeyPhrasesDetectionJobOperation(),
     ),
@@ -3208,7 +3208,7 @@ export const makeStartKeyPhrasesDetectionJob = () =>
 
 /** Starts an asynchronous PII entity detection job for a collection of documents. */
 export const makeStartPiiEntitiesDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       startPiiEntitiesDetectionJobOperation(),
     ),
@@ -3216,13 +3216,13 @@ export const makeStartPiiEntitiesDetectionJob = () =>
 
 /** Starts an asynchronous sentiment detection job for a collection of documents. Use the operation to track the status of a job. */
 export const makeStartSentimentDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(startSentimentDetectionJobOperation()),
   );
 
 /** Starts an asynchronous targeted sentiment detection job for a collection of documents. Use the DescribeTargetedSentimentDetectionJob operation to track the status of a job. */
 export const makeStartTargetedSentimentDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       startTargetedSentimentDetectionJobOperation(),
     ),
@@ -3230,13 +3230,13 @@ export const makeStartTargetedSentimentDetectionJob = () =>
 
 /** Starts an asynchronous topic detection job. Use the DescribeTopicDetectionJob operation to track the status of a job. */
 export const makeStartTopicsDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(startTopicsDetectionJobOperation()),
   );
 
 /** Stops a dominant language detection job in progress. */
 export const makeStopDominantLanguageDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       stopDominantLanguageDetectionJobOperation(),
     ),
@@ -3244,25 +3244,25 @@ export const makeStopDominantLanguageDetectionJob = () =>
 
 /** Stops an entities detection job in progress. */
 export const makeStopEntitiesDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(stopEntitiesDetectionJobOperation()),
   );
 
 /** Stops an events detection job in progress. */
 export const makeStopEventsDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(stopEventsDetectionJobOperation()),
   );
 
 /** Stops a key phrases detection job in progress. */
 export const makeStopKeyPhrasesDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(stopKeyPhrasesDetectionJobOperation()),
   );
 
 /** Stops a PII entities detection job in progress. */
 export const makeStopPiiEntitiesDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       stopPiiEntitiesDetectionJobOperation(),
     ),
@@ -3270,13 +3270,13 @@ export const makeStopPiiEntitiesDetectionJob = () =>
 
 /** Stops a sentiment detection job in progress. */
 export const makeStopSentimentDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(stopSentimentDetectionJobOperation()),
   );
 
 /** Stops a targeted sentiment detection job in progress. */
 export const makeStopTargetedSentimentDetectionJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       stopTargetedSentimentDetectionJobOperation(),
     ),
@@ -3284,7 +3284,7 @@ export const makeStopTargetedSentimentDetectionJob = () =>
 
 /** Stops a document classifier training job while in progress. Success means AWS accepted the request. */
 export const makeStopTrainingDocumentClassifier = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       stopTrainingDocumentClassifierOperation(),
     ),
@@ -3292,7 +3292,7 @@ export const makeStopTrainingDocumentClassifier = () =>
 
 /** Stops an entity recognizer training job while in progress. Success means AWS accepted the request. */
 export const makeStopTrainingEntityRecognizer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(
       stopTrainingEntityRecognizerOperation(),
     ),
@@ -3300,394 +3300,385 @@ export const makeStopTrainingEntityRecognizer = () =>
 
 /** Associates a specific tag with an Amazon Comprehend resource. A tag is a key-value pair that adds as a metadata to a resource used by Amazon Comprehend. For example, a tag with "Sales" as the key might be added to a resource to indicate its use by the sales department. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(tagResourceOperation()),
   );
 
 /** Removes a specific tag associated with an Amazon Comprehend resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(untagResourceOperation()),
   );
 
 /** Updates information about the specified endpoint. For information about endpoints, see Managing endpoints. */
 export const makeUpdateEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(updateEndpointOperation()),
   );
 
 /** Update the configuration information for an existing flywheel. */
 export const makeUpdateFlywheel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(comprehendService)(updateFlywheelOperation()),
   );
 
 /** The makeComprehendClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeComprehendClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(comprehendService);
-    const bindOperationPages = aws.bindOperationPages(comprehendService);
-    const listDatasetsOperationDefinition = listDatasetsOperation();
-    const listDocumentClassificationJobsOperationDefinition =
-      listDocumentClassificationJobsOperation();
-    const listDocumentClassifierSummariesOperationDefinition =
-      listDocumentClassifierSummariesOperation();
-    const listDocumentClassifiersOperationDefinition =
-      listDocumentClassifiersOperation();
-    const listDominantLanguageDetectionJobsOperationDefinition =
-      listDominantLanguageDetectionJobsOperation();
-    const listEndpointsOperationDefinition = listEndpointsOperation();
-    const listEntitiesDetectionJobsOperationDefinition =
-      listEntitiesDetectionJobsOperation();
-    const listEntityRecognizerSummariesOperationDefinition =
-      listEntityRecognizerSummariesOperation();
-    const listEntityRecognizersOperationDefinition =
-      listEntityRecognizersOperation();
-    const listEventsDetectionJobsOperationDefinition =
-      listEventsDetectionJobsOperation();
-    const listFlywheelIterationHistoryOperationDefinition =
-      listFlywheelIterationHistoryOperation();
-    const listFlywheelsOperationDefinition = listFlywheelsOperation();
-    const listKeyPhrasesDetectionJobsOperationDefinition =
-      listKeyPhrasesDetectionJobsOperation();
-    const listPiiEntitiesDetectionJobsOperationDefinition =
-      listPiiEntitiesDetectionJobsOperation();
-    const listSentimentDetectionJobsOperationDefinition =
-      listSentimentDetectionJobsOperation();
-    const listTargetedSentimentDetectionJobsOperationDefinition =
-      listTargetedSentimentDetectionJobsOperation();
-    const listTopicsDetectionJobsOperationDefinition =
-      listTopicsDetectionJobsOperation();
-    return {
-      /** Determines the dominant language of the input text for a batch of documents. For a list of languages that Amazon Comprehend can detect, see Amazon Comprehend Supported Languages. */
-      batchDetectDominantLanguage: bindOperation(
-        batchDetectDominantLanguageOperation(),
-      ),
-      /** Inspects the text of a batch of documents for named entities and returns information about them. For more information about named entities, see Entities in the Comprehend Developer Guide. */
-      batchDetectEntities: bindOperation(batchDetectEntitiesOperation()),
-      /** Detects the key noun phrases found in a batch of documents. */
-      batchDetectKeyPhrases: bindOperation(batchDetectKeyPhrasesOperation()),
-      /** Inspects a batch of documents and returns an inference of the prevailing sentiment, POSITIVE, NEUTRAL, MIXED, or NEGATIVE, in each one. */
-      batchDetectSentiment: bindOperation(batchDetectSentimentOperation()),
-      /** Inspects the text of a batch of documents for the syntax and part of speech of the words in the document and returns information about them. For more information, see Syntax in the Comprehend Developer Guide. */
-      batchDetectSyntax: bindOperation(batchDetectSyntaxOperation()),
-      /** Inspects a batch of documents and returns a sentiment analysis for each entity identified in the documents. */
-      batchDetectTargetedSentiment: bindOperation(
-        batchDetectTargetedSentimentOperation(),
-      ),
-      /** Creates a classification request to analyze a single document in real-time. ClassifyDocument supports the following model types: */
-      classifyDocument: bindOperation(classifyDocumentOperation()),
-      /** Analyzes input text for the presence of personally identifiable information (PII) and returns the labels of identified PII entity types such as name, address, bank account number, or phone number. */
-      containsPiiEntities: bindOperation(containsPiiEntitiesOperation()),
-      /** Creates a dataset to upload training or test data for a model associated with a flywheel. For more information about datasets, see Flywheel overview in the Amazon Comprehend Developer Guide. */
-      createDataset: bindOperation(createDatasetOperation()),
-      /** Creates a new document classifier that you can use to categorize documents. To create a classifier, you provide a set of training documents that are labeled with the categories that you want to use. For more information, see Training classifier models in the Comprehend Developer Guide. */
-      createDocumentClassifier: bindOperation(
-        createDocumentClassifierOperation(),
-      ),
-      /** Creates a model-specific endpoint for synchronous inference for a previously trained custom model For information about endpoints, see Managing endpoints. */
-      createEndpoint: bindOperation(createEndpointOperation()),
-      /** Creates an entity recognizer using submitted files. After your CreateEntityRecognizer request is submitted, you can check job status using the DescribeEntityRecognizer API. */
-      createEntityRecognizer: bindOperation(createEntityRecognizerOperation()),
-      /** A flywheel is an Amazon Web Services resource that orchestrates the ongoing training of a model for custom classification or custom entity recognition. You can create a flywheel to start with an existing trained model, or Comprehend can create and train a new model. */
-      createFlywheel: bindOperation(createFlywheelOperation()),
-      /** Deletes a previously created document classifier Success means AWS accepted the request. */
-      deleteDocumentClassifier: bindOperation(
-        deleteDocumentClassifierOperation(),
-      ),
-      /** Deletes a model-specific endpoint for a previously-trained custom model. All endpoints must be deleted in order for the model to be deleted. For information about endpoints, see Managing endpoints. Success means AWS accepted the request. */
-      deleteEndpoint: bindOperation(deleteEndpointOperation()),
-      /** Deletes an entity recognizer. Success means AWS accepted the request. */
-      deleteEntityRecognizer: bindOperation(deleteEntityRecognizerOperation()),
-      /** Deletes a flywheel. When you delete the flywheel, Amazon Comprehend does not delete the data lake or the model associated with the flywheel. Success means AWS accepted the request. */
-      deleteFlywheel: bindOperation(deleteFlywheelOperation()),
-      /** Deletes a resource-based policy that is attached to a custom model. Success means AWS accepted the request. */
-      deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
-      /** Returns information about the dataset that you specify. For more information about datasets, see Flywheel overview in the Amazon Comprehend Developer Guide. */
-      describeDataset: bindOperation(describeDatasetOperation()),
-      /** Gets the properties associated with a document classification job. Use this operation to get the status of a classification job. */
-      describeDocumentClassificationJob: bindOperation(
-        describeDocumentClassificationJobOperation(),
-      ),
-      /** Gets the properties associated with a document classifier. */
-      describeDocumentClassifier: bindOperation(
-        describeDocumentClassifierOperation(),
-      ),
-      /** Gets the properties associated with a dominant language detection job. Use this operation to get the status of a detection job. */
-      describeDominantLanguageDetectionJob: bindOperation(
-        describeDominantLanguageDetectionJobOperation(),
-      ),
-      /** Gets the properties associated with a specific endpoint. Use this operation to get the status of an endpoint. For information about endpoints, see Managing endpoints. */
-      describeEndpoint: bindOperation(describeEndpointOperation()),
-      /** Gets the properties associated with an entities detection job. Use this operation to get the status of a detection job. */
-      describeEntitiesDetectionJob: bindOperation(
-        describeEntitiesDetectionJobOperation(),
-      ),
-      /** Provides details about an entity recognizer including status, S3 buckets containing training data, recognizer metadata, metrics, and so on. */
-      describeEntityRecognizer: bindOperation(
-        describeEntityRecognizerOperation(),
-      ),
-      /** Gets the status and details of an events detection job. */
-      describeEventsDetectionJob: bindOperation(
-        describeEventsDetectionJobOperation(),
-      ),
-      /** Provides configuration information about the flywheel. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. */
-      describeFlywheel: bindOperation(describeFlywheelOperation()),
-      /** Retrieve the configuration properties of a flywheel iteration. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. */
-      describeFlywheelIteration: bindOperation(
-        describeFlywheelIterationOperation(),
-      ),
-      /** Gets the properties associated with a key phrases detection job. Use this operation to get the status of a detection job. */
-      describeKeyPhrasesDetectionJob: bindOperation(
-        describeKeyPhrasesDetectionJobOperation(),
-      ),
-      /** Gets the properties associated with a PII entities detection job. For example, you can use this operation to get the job status. */
-      describePiiEntitiesDetectionJob: bindOperation(
-        describePiiEntitiesDetectionJobOperation(),
-      ),
-      /** Gets the details of a resource-based policy that is attached to a custom model, including the JSON body of the policy. */
-      describeResourcePolicy: bindOperation(describeResourcePolicyOperation()),
-      /** Gets the properties associated with a sentiment detection job. Use this operation to get the status of a detection job. */
-      describeSentimentDetectionJob: bindOperation(
-        describeSentimentDetectionJobOperation(),
-      ),
-      /** Gets the properties associated with a targeted sentiment detection job. Use this operation to get the status of the job. */
-      describeTargetedSentimentDetectionJob: bindOperation(
-        describeTargetedSentimentDetectionJobOperation(),
-      ),
-      /** Gets the properties associated with a topic detection job. Use this operation to get the status of a detection job. */
-      describeTopicsDetectionJob: bindOperation(
-        describeTopicsDetectionJobOperation(),
-      ),
-      /** Determines the dominant language of the input text. For a list of languages that Amazon Comprehend can detect, see Amazon Comprehend Supported Languages. */
-      detectDominantLanguage: bindOperation(detectDominantLanguageOperation()),
-      /** Detects named entities in input text when you use the pre-trained model. Detects custom entities if you have a custom entity recognition model. */
-      detectEntities: bindOperation(detectEntitiesOperation()),
-      /** Detects the key noun phrases found in the text. */
-      detectKeyPhrases: bindOperation(detectKeyPhrasesOperation()),
-      /** Inspects the input text for entities that contain personally identifiable information (PII) and returns information about them. */
-      detectPiiEntities: bindOperation(detectPiiEntitiesOperation()),
-      /** Inspects text and returns an inference of the prevailing sentiment (POSITIVE, NEUTRAL, MIXED, or NEGATIVE). */
-      detectSentiment: bindOperation(detectSentimentOperation()),
-      /** Inspects text for syntax and the part of speech of words in the document. For more information, see Syntax in the Comprehend Developer Guide. */
-      detectSyntax: bindOperation(detectSyntaxOperation()),
-      /** Inspects the input text and returns a sentiment analysis for each entity identified in the text. */
-      detectTargetedSentiment: bindOperation(
-        detectTargetedSentimentOperation(),
-      ),
-      /** Performs toxicity analysis on the list of text strings that you provide as input. The API response contains a results list that matches the size of the input list. For more information about toxicity detection, see Toxicity detection in the Amazon Comprehend Developer Guide. */
-      detectToxicContent: bindOperation(detectToxicContentOperation()),
-      /** Creates a new custom model that replicates a source custom model that you import. The source model can be in your Amazon Web Services account or another one. */
-      importModel: bindOperation(importModelOperation()),
-      /** List the datasets that you have configured in this Region. For more information about datasets, see Flywheel overview in the Amazon Comprehend Developer Guide. This call returns one page. Use listDatasetsPages to read subsequent pages. */
-      listDatasets: bindOperation(listDatasetsOperationDefinition),
-      /** Gets a list of the documentation classification jobs that you have submitted. This call returns one page. Use listDocumentClassificationJobsPages to read subsequent pages. */
-      listDocumentClassificationJobs: bindOperation(
-        listDocumentClassificationJobsOperationDefinition,
-      ),
-      /** Gets a list of summaries of the document classifiers that you have created This call returns one page. Use listDocumentClassifierSummariesPages to read subsequent pages. */
-      listDocumentClassifierSummaries: bindOperation(
-        listDocumentClassifierSummariesOperationDefinition,
-      ),
-      /** Gets a list of the document classifiers that you have created. This call returns one page. Use listDocumentClassifiersPages to read subsequent pages. */
-      listDocumentClassifiers: bindOperation(
-        listDocumentClassifiersOperationDefinition,
-      ),
-      /** Gets a list of the dominant language detection jobs that you have submitted. This call returns one page. Use listDominantLanguageDetectionJobsPages to read subsequent pages. */
-      listDominantLanguageDetectionJobs: bindOperation(
-        listDominantLanguageDetectionJobsOperationDefinition,
-      ),
-      /** Gets a list of all existing endpoints that you've created. For information about endpoints, see Managing endpoints. This call returns one page. Use listEndpointsPages to read subsequent pages. */
-      listEndpoints: bindOperation(listEndpointsOperationDefinition),
-      /** Gets a list of the entity detection jobs that you have submitted. This call returns one page. Use listEntitiesDetectionJobsPages to read subsequent pages. */
-      listEntitiesDetectionJobs: bindOperation(
-        listEntitiesDetectionJobsOperationDefinition,
-      ),
-      /** Gets a list of summaries for the entity recognizers that you have created. This call returns one page. Use listEntityRecognizerSummariesPages to read subsequent pages. */
-      listEntityRecognizerSummaries: bindOperation(
-        listEntityRecognizerSummariesOperationDefinition,
-      ),
-      /** Gets a list of the properties of all entity recognizers that you created, including recognizers currently in training. Allows you to filter the list of recognizers based on criteria such as status and submission time. This call returns up to 500 entity recognizers in the list, with a default number of 100 recognizers in the list. This call returns one page. Use listEntityRecognizersPages to read subsequent pages. */
-      listEntityRecognizers: bindOperation(
-        listEntityRecognizersOperationDefinition,
-      ),
-      /** Gets a list of the events detection jobs that you have submitted. This call returns one page. Use listEventsDetectionJobsPages to read subsequent pages. */
-      listEventsDetectionJobs: bindOperation(
-        listEventsDetectionJobsOperationDefinition,
-      ),
-      /** Information about the history of a flywheel iteration. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. This call returns one page. Use listFlywheelIterationHistoryPages to read subsequent pages. */
-      listFlywheelIterationHistory: bindOperation(
-        listFlywheelIterationHistoryOperationDefinition,
-      ),
-      /** Gets a list of the flywheels that you have created. This call returns one page. Use listFlywheelsPages to read subsequent pages. */
-      listFlywheels: bindOperation(listFlywheelsOperationDefinition),
-      /** Get a list of key phrase detection jobs that you have submitted. This call returns one page. Use listKeyPhrasesDetectionJobsPages to read subsequent pages. */
-      listKeyPhrasesDetectionJobs: bindOperation(
-        listKeyPhrasesDetectionJobsOperationDefinition,
-      ),
-      /** Gets a list of the PII entity detection jobs that you have submitted. This call returns one page. Use listPiiEntitiesDetectionJobsPages to read subsequent pages. */
-      listPiiEntitiesDetectionJobs: bindOperation(
-        listPiiEntitiesDetectionJobsOperationDefinition,
-      ),
-      /** Gets a list of sentiment detection jobs that you have submitted. This call returns one page. Use listSentimentDetectionJobsPages to read subsequent pages. */
-      listSentimentDetectionJobs: bindOperation(
-        listSentimentDetectionJobsOperationDefinition,
-      ),
-      /** Lists all tags associated with a given Amazon Comprehend resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Gets a list of targeted sentiment detection jobs that you have submitted. This call returns one page. Use listTargetedSentimentDetectionJobsPages to read subsequent pages. */
-      listTargetedSentimentDetectionJobs: bindOperation(
-        listTargetedSentimentDetectionJobsOperationDefinition,
-      ),
-      /** Gets a list of the topic detection jobs that you have submitted. This call returns one page. Use listTopicsDetectionJobsPages to read subsequent pages. */
-      listTopicsDetectionJobs: bindOperation(
-        listTopicsDetectionJobsOperationDefinition,
-      ),
-      /** Attaches a resource-based policy to a custom model. You can use this policy to authorize an entity in another Amazon Web Services account to import the custom model, which replicates it in Amazon Comprehend in their account. */
-      putResourcePolicy: bindOperation(putResourcePolicyOperation()),
-      /** Starts an asynchronous document classification job using a custom classification model. Use the DescribeDocumentClassificationJob operation to track the progress of the job. */
-      startDocumentClassificationJob: bindOperation(
-        startDocumentClassificationJobOperation(),
-      ),
-      /** Starts an asynchronous dominant language detection job for a collection of documents. Use the operation to track the status of a job. */
-      startDominantLanguageDetectionJob: bindOperation(
-        startDominantLanguageDetectionJobOperation(),
-      ),
-      /** Starts an asynchronous entity detection job for a collection of documents. Use the operation to track the status of a job. */
-      startEntitiesDetectionJob: bindOperation(
-        startEntitiesDetectionJobOperation(),
-      ),
-      /** Starts an asynchronous event detection job for a collection of documents. */
-      startEventsDetectionJob: bindOperation(
-        startEventsDetectionJobOperation(),
-      ),
-      /** Start the flywheel iteration.This operation uses any new datasets to train a new model version. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. */
-      startFlywheelIteration: bindOperation(startFlywheelIterationOperation()),
-      /** Starts an asynchronous key phrase detection job for a collection of documents. Use the operation to track the status of a job. */
-      startKeyPhrasesDetectionJob: bindOperation(
-        startKeyPhrasesDetectionJobOperation(),
-      ),
-      /** Starts an asynchronous PII entity detection job for a collection of documents. */
-      startPiiEntitiesDetectionJob: bindOperation(
-        startPiiEntitiesDetectionJobOperation(),
-      ),
-      /** Starts an asynchronous sentiment detection job for a collection of documents. Use the operation to track the status of a job. */
-      startSentimentDetectionJob: bindOperation(
-        startSentimentDetectionJobOperation(),
-      ),
-      /** Starts an asynchronous targeted sentiment detection job for a collection of documents. Use the DescribeTargetedSentimentDetectionJob operation to track the status of a job. */
-      startTargetedSentimentDetectionJob: bindOperation(
-        startTargetedSentimentDetectionJobOperation(),
-      ),
-      /** Starts an asynchronous topic detection job. Use the DescribeTopicDetectionJob operation to track the status of a job. */
-      startTopicsDetectionJob: bindOperation(
-        startTopicsDetectionJobOperation(),
-      ),
-      /** Stops a dominant language detection job in progress. */
-      stopDominantLanguageDetectionJob: bindOperation(
-        stopDominantLanguageDetectionJobOperation(),
-      ),
-      /** Stops an entities detection job in progress. */
-      stopEntitiesDetectionJob: bindOperation(
-        stopEntitiesDetectionJobOperation(),
-      ),
-      /** Stops an events detection job in progress. */
-      stopEventsDetectionJob: bindOperation(stopEventsDetectionJobOperation()),
-      /** Stops a key phrases detection job in progress. */
-      stopKeyPhrasesDetectionJob: bindOperation(
-        stopKeyPhrasesDetectionJobOperation(),
-      ),
-      /** Stops a PII entities detection job in progress. */
-      stopPiiEntitiesDetectionJob: bindOperation(
-        stopPiiEntitiesDetectionJobOperation(),
-      ),
-      /** Stops a sentiment detection job in progress. */
-      stopSentimentDetectionJob: bindOperation(
-        stopSentimentDetectionJobOperation(),
-      ),
-      /** Stops a targeted sentiment detection job in progress. */
-      stopTargetedSentimentDetectionJob: bindOperation(
-        stopTargetedSentimentDetectionJobOperation(),
-      ),
-      /** Stops a document classifier training job while in progress. Success means AWS accepted the request. */
-      stopTrainingDocumentClassifier: bindOperation(
-        stopTrainingDocumentClassifierOperation(),
-      ),
-      /** Stops an entity recognizer training job while in progress. Success means AWS accepted the request. */
-      stopTrainingEntityRecognizer: bindOperation(
-        stopTrainingEntityRecognizerOperation(),
-      ),
-      /** Associates a specific tag with an Amazon Comprehend resource. A tag is a key-value pair that adds as a metadata to a resource used by Amazon Comprehend. For example, a tag with "Sales" as the key might be added to a resource to indicate its use by the sales department. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes a specific tag associated with an Amazon Comprehend resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates information about the specified endpoint. For information about endpoints, see Managing endpoints. */
-      updateEndpoint: bindOperation(updateEndpointOperation()),
-      /** Update the configuration information for an existing flywheel. */
-      updateFlywheel: bindOperation(updateFlywheelOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDatasetsPages: bindOperationPages(listDatasetsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDocumentClassificationJobsPages: bindOperationPages(
-        listDocumentClassificationJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDocumentClassifierSummariesPages: bindOperationPages(
-        listDocumentClassifierSummariesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDocumentClassifiersPages: bindOperationPages(
-        listDocumentClassifiersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDominantLanguageDetectionJobsPages: bindOperationPages(
-        listDominantLanguageDetectionJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEndpointsPages: bindOperationPages(listEndpointsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEntitiesDetectionJobsPages: bindOperationPages(
-        listEntitiesDetectionJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEntityRecognizerSummariesPages: bindOperationPages(
-        listEntityRecognizerSummariesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEntityRecognizersPages: bindOperationPages(
-        listEntityRecognizersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEventsDetectionJobsPages: bindOperationPages(
-        listEventsDetectionJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFlywheelIterationHistoryPages: bindOperationPages(
-        listFlywheelIterationHistoryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFlywheelsPages: bindOperationPages(listFlywheelsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listKeyPhrasesDetectionJobsPages: bindOperationPages(
-        listKeyPhrasesDetectionJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPiiEntitiesDetectionJobsPages: bindOperationPages(
-        listPiiEntitiesDetectionJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSentimentDetectionJobsPages: bindOperationPages(
-        listSentimentDetectionJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTargetedSentimentDetectionJobsPages: bindOperationPages(
-        listTargetedSentimentDetectionJobsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTopicsDetectionJobsPages: bindOperationPages(
-        listTopicsDetectionJobsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeComprehendClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(comprehendService);
+  const bindOperationPages = aws.bindOperationPages(comprehendService);
+  const listDatasetsOperationDefinition = listDatasetsOperation();
+  const listDocumentClassificationJobsOperationDefinition =
+    listDocumentClassificationJobsOperation();
+  const listDocumentClassifierSummariesOperationDefinition =
+    listDocumentClassifierSummariesOperation();
+  const listDocumentClassifiersOperationDefinition =
+    listDocumentClassifiersOperation();
+  const listDominantLanguageDetectionJobsOperationDefinition =
+    listDominantLanguageDetectionJobsOperation();
+  const listEndpointsOperationDefinition = listEndpointsOperation();
+  const listEntitiesDetectionJobsOperationDefinition =
+    listEntitiesDetectionJobsOperation();
+  const listEntityRecognizerSummariesOperationDefinition =
+    listEntityRecognizerSummariesOperation();
+  const listEntityRecognizersOperationDefinition =
+    listEntityRecognizersOperation();
+  const listEventsDetectionJobsOperationDefinition =
+    listEventsDetectionJobsOperation();
+  const listFlywheelIterationHistoryOperationDefinition =
+    listFlywheelIterationHistoryOperation();
+  const listFlywheelsOperationDefinition = listFlywheelsOperation();
+  const listKeyPhrasesDetectionJobsOperationDefinition =
+    listKeyPhrasesDetectionJobsOperation();
+  const listPiiEntitiesDetectionJobsOperationDefinition =
+    listPiiEntitiesDetectionJobsOperation();
+  const listSentimentDetectionJobsOperationDefinition =
+    listSentimentDetectionJobsOperation();
+  const listTargetedSentimentDetectionJobsOperationDefinition =
+    listTargetedSentimentDetectionJobsOperation();
+  const listTopicsDetectionJobsOperationDefinition =
+    listTopicsDetectionJobsOperation();
+  return {
+    /** Determines the dominant language of the input text for a batch of documents. For a list of languages that Amazon Comprehend can detect, see Amazon Comprehend Supported Languages. */
+    batchDetectDominantLanguage: bindOperation(
+      batchDetectDominantLanguageOperation(),
+    ),
+    /** Inspects the text of a batch of documents for named entities and returns information about them. For more information about named entities, see Entities in the Comprehend Developer Guide. */
+    batchDetectEntities: bindOperation(batchDetectEntitiesOperation()),
+    /** Detects the key noun phrases found in a batch of documents. */
+    batchDetectKeyPhrases: bindOperation(batchDetectKeyPhrasesOperation()),
+    /** Inspects a batch of documents and returns an inference of the prevailing sentiment, POSITIVE, NEUTRAL, MIXED, or NEGATIVE, in each one. */
+    batchDetectSentiment: bindOperation(batchDetectSentimentOperation()),
+    /** Inspects the text of a batch of documents for the syntax and part of speech of the words in the document and returns information about them. For more information, see Syntax in the Comprehend Developer Guide. */
+    batchDetectSyntax: bindOperation(batchDetectSyntaxOperation()),
+    /** Inspects a batch of documents and returns a sentiment analysis for each entity identified in the documents. */
+    batchDetectTargetedSentiment: bindOperation(
+      batchDetectTargetedSentimentOperation(),
+    ),
+    /** Creates a classification request to analyze a single document in real-time. ClassifyDocument supports the following model types: */
+    classifyDocument: bindOperation(classifyDocumentOperation()),
+    /** Analyzes input text for the presence of personally identifiable information (PII) and returns the labels of identified PII entity types such as name, address, bank account number, or phone number. */
+    containsPiiEntities: bindOperation(containsPiiEntitiesOperation()),
+    /** Creates a dataset to upload training or test data for a model associated with a flywheel. For more information about datasets, see Flywheel overview in the Amazon Comprehend Developer Guide. */
+    createDataset: bindOperation(createDatasetOperation()),
+    /** Creates a new document classifier that you can use to categorize documents. To create a classifier, you provide a set of training documents that are labeled with the categories that you want to use. For more information, see Training classifier models in the Comprehend Developer Guide. */
+    createDocumentClassifier: bindOperation(
+      createDocumentClassifierOperation(),
+    ),
+    /** Creates a model-specific endpoint for synchronous inference for a previously trained custom model For information about endpoints, see Managing endpoints. */
+    createEndpoint: bindOperation(createEndpointOperation()),
+    /** Creates an entity recognizer using submitted files. After your CreateEntityRecognizer request is submitted, you can check job status using the DescribeEntityRecognizer API. */
+    createEntityRecognizer: bindOperation(createEntityRecognizerOperation()),
+    /** A flywheel is an Amazon Web Services resource that orchestrates the ongoing training of a model for custom classification or custom entity recognition. You can create a flywheel to start with an existing trained model, or Comprehend can create and train a new model. */
+    createFlywheel: bindOperation(createFlywheelOperation()),
+    /** Deletes a previously created document classifier Success means AWS accepted the request. */
+    deleteDocumentClassifier: bindOperation(
+      deleteDocumentClassifierOperation(),
+    ),
+    /** Deletes a model-specific endpoint for a previously-trained custom model. All endpoints must be deleted in order for the model to be deleted. For information about endpoints, see Managing endpoints. Success means AWS accepted the request. */
+    deleteEndpoint: bindOperation(deleteEndpointOperation()),
+    /** Deletes an entity recognizer. Success means AWS accepted the request. */
+    deleteEntityRecognizer: bindOperation(deleteEntityRecognizerOperation()),
+    /** Deletes a flywheel. When you delete the flywheel, Amazon Comprehend does not delete the data lake or the model associated with the flywheel. Success means AWS accepted the request. */
+    deleteFlywheel: bindOperation(deleteFlywheelOperation()),
+    /** Deletes a resource-based policy that is attached to a custom model. Success means AWS accepted the request. */
+    deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
+    /** Returns information about the dataset that you specify. For more information about datasets, see Flywheel overview in the Amazon Comprehend Developer Guide. */
+    describeDataset: bindOperation(describeDatasetOperation()),
+    /** Gets the properties associated with a document classification job. Use this operation to get the status of a classification job. */
+    describeDocumentClassificationJob: bindOperation(
+      describeDocumentClassificationJobOperation(),
+    ),
+    /** Gets the properties associated with a document classifier. */
+    describeDocumentClassifier: bindOperation(
+      describeDocumentClassifierOperation(),
+    ),
+    /** Gets the properties associated with a dominant language detection job. Use this operation to get the status of a detection job. */
+    describeDominantLanguageDetectionJob: bindOperation(
+      describeDominantLanguageDetectionJobOperation(),
+    ),
+    /** Gets the properties associated with a specific endpoint. Use this operation to get the status of an endpoint. For information about endpoints, see Managing endpoints. */
+    describeEndpoint: bindOperation(describeEndpointOperation()),
+    /** Gets the properties associated with an entities detection job. Use this operation to get the status of a detection job. */
+    describeEntitiesDetectionJob: bindOperation(
+      describeEntitiesDetectionJobOperation(),
+    ),
+    /** Provides details about an entity recognizer including status, S3 buckets containing training data, recognizer metadata, metrics, and so on. */
+    describeEntityRecognizer: bindOperation(
+      describeEntityRecognizerOperation(),
+    ),
+    /** Gets the status and details of an events detection job. */
+    describeEventsDetectionJob: bindOperation(
+      describeEventsDetectionJobOperation(),
+    ),
+    /** Provides configuration information about the flywheel. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. */
+    describeFlywheel: bindOperation(describeFlywheelOperation()),
+    /** Retrieve the configuration properties of a flywheel iteration. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. */
+    describeFlywheelIteration: bindOperation(
+      describeFlywheelIterationOperation(),
+    ),
+    /** Gets the properties associated with a key phrases detection job. Use this operation to get the status of a detection job. */
+    describeKeyPhrasesDetectionJob: bindOperation(
+      describeKeyPhrasesDetectionJobOperation(),
+    ),
+    /** Gets the properties associated with a PII entities detection job. For example, you can use this operation to get the job status. */
+    describePiiEntitiesDetectionJob: bindOperation(
+      describePiiEntitiesDetectionJobOperation(),
+    ),
+    /** Gets the details of a resource-based policy that is attached to a custom model, including the JSON body of the policy. */
+    describeResourcePolicy: bindOperation(describeResourcePolicyOperation()),
+    /** Gets the properties associated with a sentiment detection job. Use this operation to get the status of a detection job. */
+    describeSentimentDetectionJob: bindOperation(
+      describeSentimentDetectionJobOperation(),
+    ),
+    /** Gets the properties associated with a targeted sentiment detection job. Use this operation to get the status of the job. */
+    describeTargetedSentimentDetectionJob: bindOperation(
+      describeTargetedSentimentDetectionJobOperation(),
+    ),
+    /** Gets the properties associated with a topic detection job. Use this operation to get the status of a detection job. */
+    describeTopicsDetectionJob: bindOperation(
+      describeTopicsDetectionJobOperation(),
+    ),
+    /** Determines the dominant language of the input text. For a list of languages that Amazon Comprehend can detect, see Amazon Comprehend Supported Languages. */
+    detectDominantLanguage: bindOperation(detectDominantLanguageOperation()),
+    /** Detects named entities in input text when you use the pre-trained model. Detects custom entities if you have a custom entity recognition model. */
+    detectEntities: bindOperation(detectEntitiesOperation()),
+    /** Detects the key noun phrases found in the text. */
+    detectKeyPhrases: bindOperation(detectKeyPhrasesOperation()),
+    /** Inspects the input text for entities that contain personally identifiable information (PII) and returns information about them. */
+    detectPiiEntities: bindOperation(detectPiiEntitiesOperation()),
+    /** Inspects text and returns an inference of the prevailing sentiment (POSITIVE, NEUTRAL, MIXED, or NEGATIVE). */
+    detectSentiment: bindOperation(detectSentimentOperation()),
+    /** Inspects text for syntax and the part of speech of words in the document. For more information, see Syntax in the Comprehend Developer Guide. */
+    detectSyntax: bindOperation(detectSyntaxOperation()),
+    /** Inspects the input text and returns a sentiment analysis for each entity identified in the text. */
+    detectTargetedSentiment: bindOperation(detectTargetedSentimentOperation()),
+    /** Performs toxicity analysis on the list of text strings that you provide as input. The API response contains a results list that matches the size of the input list. For more information about toxicity detection, see Toxicity detection in the Amazon Comprehend Developer Guide. */
+    detectToxicContent: bindOperation(detectToxicContentOperation()),
+    /** Creates a new custom model that replicates a source custom model that you import. The source model can be in your Amazon Web Services account or another one. */
+    importModel: bindOperation(importModelOperation()),
+    /** List the datasets that you have configured in this Region. For more information about datasets, see Flywheel overview in the Amazon Comprehend Developer Guide. This call returns one page. Use listDatasetsPages to read subsequent pages. */
+    listDatasets: bindOperation(listDatasetsOperationDefinition),
+    /** Gets a list of the documentation classification jobs that you have submitted. This call returns one page. Use listDocumentClassificationJobsPages to read subsequent pages. */
+    listDocumentClassificationJobs: bindOperation(
+      listDocumentClassificationJobsOperationDefinition,
+    ),
+    /** Gets a list of summaries of the document classifiers that you have created This call returns one page. Use listDocumentClassifierSummariesPages to read subsequent pages. */
+    listDocumentClassifierSummaries: bindOperation(
+      listDocumentClassifierSummariesOperationDefinition,
+    ),
+    /** Gets a list of the document classifiers that you have created. This call returns one page. Use listDocumentClassifiersPages to read subsequent pages. */
+    listDocumentClassifiers: bindOperation(
+      listDocumentClassifiersOperationDefinition,
+    ),
+    /** Gets a list of the dominant language detection jobs that you have submitted. This call returns one page. Use listDominantLanguageDetectionJobsPages to read subsequent pages. */
+    listDominantLanguageDetectionJobs: bindOperation(
+      listDominantLanguageDetectionJobsOperationDefinition,
+    ),
+    /** Gets a list of all existing endpoints that you've created. For information about endpoints, see Managing endpoints. This call returns one page. Use listEndpointsPages to read subsequent pages. */
+    listEndpoints: bindOperation(listEndpointsOperationDefinition),
+    /** Gets a list of the entity detection jobs that you have submitted. This call returns one page. Use listEntitiesDetectionJobsPages to read subsequent pages. */
+    listEntitiesDetectionJobs: bindOperation(
+      listEntitiesDetectionJobsOperationDefinition,
+    ),
+    /** Gets a list of summaries for the entity recognizers that you have created. This call returns one page. Use listEntityRecognizerSummariesPages to read subsequent pages. */
+    listEntityRecognizerSummaries: bindOperation(
+      listEntityRecognizerSummariesOperationDefinition,
+    ),
+    /** Gets a list of the properties of all entity recognizers that you created, including recognizers currently in training. Allows you to filter the list of recognizers based on criteria such as status and submission time. This call returns up to 500 entity recognizers in the list, with a default number of 100 recognizers in the list. This call returns one page. Use listEntityRecognizersPages to read subsequent pages. */
+    listEntityRecognizers: bindOperation(
+      listEntityRecognizersOperationDefinition,
+    ),
+    /** Gets a list of the events detection jobs that you have submitted. This call returns one page. Use listEventsDetectionJobsPages to read subsequent pages. */
+    listEventsDetectionJobs: bindOperation(
+      listEventsDetectionJobsOperationDefinition,
+    ),
+    /** Information about the history of a flywheel iteration. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. This call returns one page. Use listFlywheelIterationHistoryPages to read subsequent pages. */
+    listFlywheelIterationHistory: bindOperation(
+      listFlywheelIterationHistoryOperationDefinition,
+    ),
+    /** Gets a list of the flywheels that you have created. This call returns one page. Use listFlywheelsPages to read subsequent pages. */
+    listFlywheels: bindOperation(listFlywheelsOperationDefinition),
+    /** Get a list of key phrase detection jobs that you have submitted. This call returns one page. Use listKeyPhrasesDetectionJobsPages to read subsequent pages. */
+    listKeyPhrasesDetectionJobs: bindOperation(
+      listKeyPhrasesDetectionJobsOperationDefinition,
+    ),
+    /** Gets a list of the PII entity detection jobs that you have submitted. This call returns one page. Use listPiiEntitiesDetectionJobsPages to read subsequent pages. */
+    listPiiEntitiesDetectionJobs: bindOperation(
+      listPiiEntitiesDetectionJobsOperationDefinition,
+    ),
+    /** Gets a list of sentiment detection jobs that you have submitted. This call returns one page. Use listSentimentDetectionJobsPages to read subsequent pages. */
+    listSentimentDetectionJobs: bindOperation(
+      listSentimentDetectionJobsOperationDefinition,
+    ),
+    /** Lists all tags associated with a given Amazon Comprehend resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Gets a list of targeted sentiment detection jobs that you have submitted. This call returns one page. Use listTargetedSentimentDetectionJobsPages to read subsequent pages. */
+    listTargetedSentimentDetectionJobs: bindOperation(
+      listTargetedSentimentDetectionJobsOperationDefinition,
+    ),
+    /** Gets a list of the topic detection jobs that you have submitted. This call returns one page. Use listTopicsDetectionJobsPages to read subsequent pages. */
+    listTopicsDetectionJobs: bindOperation(
+      listTopicsDetectionJobsOperationDefinition,
+    ),
+    /** Attaches a resource-based policy to a custom model. You can use this policy to authorize an entity in another Amazon Web Services account to import the custom model, which replicates it in Amazon Comprehend in their account. */
+    putResourcePolicy: bindOperation(putResourcePolicyOperation()),
+    /** Starts an asynchronous document classification job using a custom classification model. Use the DescribeDocumentClassificationJob operation to track the progress of the job. */
+    startDocumentClassificationJob: bindOperation(
+      startDocumentClassificationJobOperation(),
+    ),
+    /** Starts an asynchronous dominant language detection job for a collection of documents. Use the operation to track the status of a job. */
+    startDominantLanguageDetectionJob: bindOperation(
+      startDominantLanguageDetectionJobOperation(),
+    ),
+    /** Starts an asynchronous entity detection job for a collection of documents. Use the operation to track the status of a job. */
+    startEntitiesDetectionJob: bindOperation(
+      startEntitiesDetectionJobOperation(),
+    ),
+    /** Starts an asynchronous event detection job for a collection of documents. */
+    startEventsDetectionJob: bindOperation(startEventsDetectionJobOperation()),
+    /** Start the flywheel iteration.This operation uses any new datasets to train a new model version. For more information about flywheels, see Flywheel overview in the Amazon Comprehend Developer Guide. */
+    startFlywheelIteration: bindOperation(startFlywheelIterationOperation()),
+    /** Starts an asynchronous key phrase detection job for a collection of documents. Use the operation to track the status of a job. */
+    startKeyPhrasesDetectionJob: bindOperation(
+      startKeyPhrasesDetectionJobOperation(),
+    ),
+    /** Starts an asynchronous PII entity detection job for a collection of documents. */
+    startPiiEntitiesDetectionJob: bindOperation(
+      startPiiEntitiesDetectionJobOperation(),
+    ),
+    /** Starts an asynchronous sentiment detection job for a collection of documents. Use the operation to track the status of a job. */
+    startSentimentDetectionJob: bindOperation(
+      startSentimentDetectionJobOperation(),
+    ),
+    /** Starts an asynchronous targeted sentiment detection job for a collection of documents. Use the DescribeTargetedSentimentDetectionJob operation to track the status of a job. */
+    startTargetedSentimentDetectionJob: bindOperation(
+      startTargetedSentimentDetectionJobOperation(),
+    ),
+    /** Starts an asynchronous topic detection job. Use the DescribeTopicDetectionJob operation to track the status of a job. */
+    startTopicsDetectionJob: bindOperation(startTopicsDetectionJobOperation()),
+    /** Stops a dominant language detection job in progress. */
+    stopDominantLanguageDetectionJob: bindOperation(
+      stopDominantLanguageDetectionJobOperation(),
+    ),
+    /** Stops an entities detection job in progress. */
+    stopEntitiesDetectionJob: bindOperation(
+      stopEntitiesDetectionJobOperation(),
+    ),
+    /** Stops an events detection job in progress. */
+    stopEventsDetectionJob: bindOperation(stopEventsDetectionJobOperation()),
+    /** Stops a key phrases detection job in progress. */
+    stopKeyPhrasesDetectionJob: bindOperation(
+      stopKeyPhrasesDetectionJobOperation(),
+    ),
+    /** Stops a PII entities detection job in progress. */
+    stopPiiEntitiesDetectionJob: bindOperation(
+      stopPiiEntitiesDetectionJobOperation(),
+    ),
+    /** Stops a sentiment detection job in progress. */
+    stopSentimentDetectionJob: bindOperation(
+      stopSentimentDetectionJobOperation(),
+    ),
+    /** Stops a targeted sentiment detection job in progress. */
+    stopTargetedSentimentDetectionJob: bindOperation(
+      stopTargetedSentimentDetectionJobOperation(),
+    ),
+    /** Stops a document classifier training job while in progress. Success means AWS accepted the request. */
+    stopTrainingDocumentClassifier: bindOperation(
+      stopTrainingDocumentClassifierOperation(),
+    ),
+    /** Stops an entity recognizer training job while in progress. Success means AWS accepted the request. */
+    stopTrainingEntityRecognizer: bindOperation(
+      stopTrainingEntityRecognizerOperation(),
+    ),
+    /** Associates a specific tag with an Amazon Comprehend resource. A tag is a key-value pair that adds as a metadata to a resource used by Amazon Comprehend. For example, a tag with "Sales" as the key might be added to a resource to indicate its use by the sales department. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes a specific tag associated with an Amazon Comprehend resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates information about the specified endpoint. For information about endpoints, see Managing endpoints. */
+    updateEndpoint: bindOperation(updateEndpointOperation()),
+    /** Update the configuration information for an existing flywheel. */
+    updateFlywheel: bindOperation(updateFlywheelOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDatasetsPages: bindOperationPages(listDatasetsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDocumentClassificationJobsPages: bindOperationPages(
+      listDocumentClassificationJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDocumentClassifierSummariesPages: bindOperationPages(
+      listDocumentClassifierSummariesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDocumentClassifiersPages: bindOperationPages(
+      listDocumentClassifiersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDominantLanguageDetectionJobsPages: bindOperationPages(
+      listDominantLanguageDetectionJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEndpointsPages: bindOperationPages(listEndpointsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEntitiesDetectionJobsPages: bindOperationPages(
+      listEntitiesDetectionJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEntityRecognizerSummariesPages: bindOperationPages(
+      listEntityRecognizerSummariesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEntityRecognizersPages: bindOperationPages(
+      listEntityRecognizersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEventsDetectionJobsPages: bindOperationPages(
+      listEventsDetectionJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFlywheelIterationHistoryPages: bindOperationPages(
+      listFlywheelIterationHistoryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFlywheelsPages: bindOperationPages(listFlywheelsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listKeyPhrasesDetectionJobsPages: bindOperationPages(
+      listKeyPhrasesDetectionJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPiiEntitiesDetectionJobsPages: bindOperationPages(
+      listPiiEntitiesDetectionJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSentimentDetectionJobsPages: bindOperationPages(
+      listSentimentDetectionJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTargetedSentimentDetectionJobsPages: bindOperationPages(
+      listTargetedSentimentDetectionJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTopicsDetectionJobsPages: bindOperationPages(
+      listTopicsDetectionJobsOperationDefinition,
+    ),
+  };
+});

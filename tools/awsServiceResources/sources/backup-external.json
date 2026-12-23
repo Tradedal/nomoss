@@ -1,0 +1,9 @@
+{
+  "serviceName": "BackupExternal",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "7625f6f3a41ac57ad196b3211651cd1cbbeccd6d57e7c045914ced81caaf4445",
+    "serviceId": "com.amazonaws.backupexternal#BackupExternal"
+  }
+}

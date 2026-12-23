@@ -2,8 +2,8 @@
   "serviceName": "DirectoryService",
   "smithy": {
     "specification": "refs/aws-api-models/models/directory-service/service/2015-04-16/directory-service-2015-04-16.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "21d22eb0a14525a243757df93ba254846082ebfdbe601e11f9a71bc17f4d8cfa",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "8b9061ad7ee151d402f2d28e301fa44472164d7d12be36571b95c6416843495c",
     "serviceId": "com.amazonaws.directoryservice#DirectoryService_20150416",
     "corrections": [
       {

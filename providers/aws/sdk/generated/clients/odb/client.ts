@@ -4,163 +4,177 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceptMarketplaceRegistrationInput as Schemas_AcceptMarketplaceRegistrationInput,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateIamRoleToResourceInput as Schemas_AssociateIamRoleToResourceInput,
-  AssociateVirtualMachinesToExadbVmClusterInput as Schemas_AssociateVirtualMachinesToExadbVmClusterInput,
-  AssociateVirtualMachinesToExadbVmClusterOutput as Schemas_AssociateVirtualMachinesToExadbVmClusterOutput,
-  ConflictException as Schemas_ConflictException,
-  CreateAutonomousDatabaseBackupInput as Schemas_CreateAutonomousDatabaseBackupInput,
-  CreateAutonomousDatabaseBackupOutput as Schemas_CreateAutonomousDatabaseBackupOutput,
-  CreateAutonomousDatabaseInput as Schemas_CreateAutonomousDatabaseInput,
-  CreateAutonomousDatabaseOutput as Schemas_CreateAutonomousDatabaseOutput,
-  CreateAutonomousDatabaseWalletInput as Schemas_CreateAutonomousDatabaseWalletInput,
-  CreateAutonomousDatabaseWalletOutput as Schemas_CreateAutonomousDatabaseWalletOutput,
-  CreateCloudAutonomousVmClusterInput as Schemas_CreateCloudAutonomousVmClusterInput,
-  CreateCloudAutonomousVmClusterOutput as Schemas_CreateCloudAutonomousVmClusterOutput,
-  CreateCloudExadataInfrastructureInput as Schemas_CreateCloudExadataInfrastructureInput,
-  CreateCloudExadataInfrastructureOutput as Schemas_CreateCloudExadataInfrastructureOutput,
-  CreateCloudVmClusterInput as Schemas_CreateCloudVmClusterInput,
-  CreateCloudVmClusterOutput as Schemas_CreateCloudVmClusterOutput,
-  CreateExadbVmClusterInput as Schemas_CreateExadbVmClusterInput,
-  CreateExadbVmClusterOutput as Schemas_CreateExadbVmClusterOutput,
-  CreateExascaleDbStorageVaultInput as Schemas_CreateExascaleDbStorageVaultInput,
-  CreateExascaleDbStorageVaultOutput as Schemas_CreateExascaleDbStorageVaultOutput,
-  CreateOdbNetworkInput as Schemas_CreateOdbNetworkInput,
-  CreateOdbNetworkOutput as Schemas_CreateOdbNetworkOutput,
-  CreateOdbPeeringConnectionInput as Schemas_CreateOdbPeeringConnectionInput,
-  CreateOdbPeeringConnectionOutput as Schemas_CreateOdbPeeringConnectionOutput,
-  DeleteAutonomousDatabaseBackupInput as Schemas_DeleteAutonomousDatabaseBackupInput,
-  DeleteAutonomousDatabaseInput as Schemas_DeleteAutonomousDatabaseInput,
-  DeleteCloudAutonomousVmClusterInput as Schemas_DeleteCloudAutonomousVmClusterInput,
-  DeleteCloudExadataInfrastructureInput as Schemas_DeleteCloudExadataInfrastructureInput,
-  DeleteCloudVmClusterInput as Schemas_DeleteCloudVmClusterInput,
-  DeleteExadbVmClusterInput as Schemas_DeleteExadbVmClusterInput,
-  DeleteExascaleDbStorageVaultInput as Schemas_DeleteExascaleDbStorageVaultInput,
-  DeleteOdbNetworkInput as Schemas_DeleteOdbNetworkInput,
-  DeleteOdbPeeringConnectionInput as Schemas_DeleteOdbPeeringConnectionInput,
-  DisassociateIamRoleFromResourceInput as Schemas_DisassociateIamRoleFromResourceInput,
-  DisassociateVirtualMachinesFromExadbVmClusterInput as Schemas_DisassociateVirtualMachinesFromExadbVmClusterInput,
-  DisassociateVirtualMachinesFromExadbVmClusterOutput as Schemas_DisassociateVirtualMachinesFromExadbVmClusterOutput,
-  FailoverAutonomousDatabaseInput as Schemas_FailoverAutonomousDatabaseInput,
-  FailoverAutonomousDatabaseOutput as Schemas_FailoverAutonomousDatabaseOutput,
-  GetAutonomousDatabaseBackupInput as Schemas_GetAutonomousDatabaseBackupInput,
-  GetAutonomousDatabaseBackupOutput as Schemas_GetAutonomousDatabaseBackupOutput,
-  GetAutonomousDatabaseInput as Schemas_GetAutonomousDatabaseInput,
-  GetAutonomousDatabaseOutput as Schemas_GetAutonomousDatabaseOutput,
-  GetAutonomousDatabaseWalletDetailsInput as Schemas_GetAutonomousDatabaseWalletDetailsInput,
-  GetAutonomousDatabaseWalletDetailsOutput as Schemas_GetAutonomousDatabaseWalletDetailsOutput,
-  GetCloudAutonomousVmClusterInput as Schemas_GetCloudAutonomousVmClusterInput,
-  GetCloudAutonomousVmClusterOutput as Schemas_GetCloudAutonomousVmClusterOutput,
-  GetCloudExadataInfrastructureInput as Schemas_GetCloudExadataInfrastructureInput,
-  GetCloudExadataInfrastructureOutput as Schemas_GetCloudExadataInfrastructureOutput,
-  GetCloudExadataInfrastructureUnallocatedResourcesInput as Schemas_GetCloudExadataInfrastructureUnallocatedResourcesInput,
-  GetCloudExadataInfrastructureUnallocatedResourcesOutput as Schemas_GetCloudExadataInfrastructureUnallocatedResourcesOutput,
-  GetCloudVmClusterInput as Schemas_GetCloudVmClusterInput,
-  GetCloudVmClusterOutput as Schemas_GetCloudVmClusterOutput,
-  GetDbNodeInput as Schemas_GetDbNodeInput,
-  GetDbNodeOutput as Schemas_GetDbNodeOutput,
-  GetDbServerInput as Schemas_GetDbServerInput,
-  GetDbServerOutput as Schemas_GetDbServerOutput,
-  GetExadbVmClusterInput as Schemas_GetExadbVmClusterInput,
-  GetExadbVmClusterOutput as Schemas_GetExadbVmClusterOutput,
-  GetExascaleDbStorageVaultInput as Schemas_GetExascaleDbStorageVaultInput,
-  GetExascaleDbStorageVaultOutput as Schemas_GetExascaleDbStorageVaultOutput,
-  GetOciOnboardingStatusInput as Schemas_GetOciOnboardingStatusInput,
-  GetOciOnboardingStatusOutput as Schemas_GetOciOnboardingStatusOutput,
-  GetOdbNetworkInput as Schemas_GetOdbNetworkInput,
-  GetOdbNetworkOutput as Schemas_GetOdbNetworkOutput,
-  GetOdbPeeringConnectionInput as Schemas_GetOdbPeeringConnectionInput,
-  GetOdbPeeringConnectionOutput as Schemas_GetOdbPeeringConnectionOutput,
-  InitializeServiceInput as Schemas_InitializeServiceInput,
-  InternalServerException as Schemas_InternalServerException,
-  ListAutonomousDatabaseBackupsInput as Schemas_ListAutonomousDatabaseBackupsInput,
-  ListAutonomousDatabaseBackupsOutput as Schemas_ListAutonomousDatabaseBackupsOutput,
-  ListAutonomousDatabaseCharacterSetsInput as Schemas_ListAutonomousDatabaseCharacterSetsInput,
-  ListAutonomousDatabaseCharacterSetsOutput as Schemas_ListAutonomousDatabaseCharacterSetsOutput,
-  ListAutonomousDatabaseClonesInput as Schemas_ListAutonomousDatabaseClonesInput,
-  ListAutonomousDatabaseClonesOutput as Schemas_ListAutonomousDatabaseClonesOutput,
-  ListAutonomousDatabasePeersInput as Schemas_ListAutonomousDatabasePeersInput,
-  ListAutonomousDatabasePeersOutput as Schemas_ListAutonomousDatabasePeersOutput,
-  ListAutonomousDatabasesInput as Schemas_ListAutonomousDatabasesInput,
-  ListAutonomousDatabasesOutput as Schemas_ListAutonomousDatabasesOutput,
-  ListAutonomousDatabaseVersionsInput as Schemas_ListAutonomousDatabaseVersionsInput,
-  ListAutonomousDatabaseVersionsOutput as Schemas_ListAutonomousDatabaseVersionsOutput,
-  ListAutonomousVirtualMachinesInput as Schemas_ListAutonomousVirtualMachinesInput,
-  ListAutonomousVirtualMachinesOutput as Schemas_ListAutonomousVirtualMachinesOutput,
-  ListCloudAutonomousVmClustersInput as Schemas_ListCloudAutonomousVmClustersInput,
-  ListCloudAutonomousVmClustersOutput as Schemas_ListCloudAutonomousVmClustersOutput,
-  ListCloudExadataInfrastructuresInput as Schemas_ListCloudExadataInfrastructuresInput,
-  ListCloudExadataInfrastructuresOutput as Schemas_ListCloudExadataInfrastructuresOutput,
-  ListCloudVmClustersInput as Schemas_ListCloudVmClustersInput,
-  ListCloudVmClustersOutput as Schemas_ListCloudVmClustersOutput,
-  ListDbNodesInput as Schemas_ListDbNodesInput,
-  ListDbNodesOutput as Schemas_ListDbNodesOutput,
-  ListDbServersInput as Schemas_ListDbServersInput,
-  ListDbServersOutput as Schemas_ListDbServersOutput,
-  ListDbSystemShapesInput as Schemas_ListDbSystemShapesInput,
-  ListDbSystemShapesOutput as Schemas_ListDbSystemShapesOutput,
-  ListExadbVmClustersInput as Schemas_ListExadbVmClustersInput,
-  ListExadbVmClustersOutput as Schemas_ListExadbVmClustersOutput,
-  ListExascaleDbStorageVaultsInput as Schemas_ListExascaleDbStorageVaultsInput,
-  ListExascaleDbStorageVaultsOutput as Schemas_ListExascaleDbStorageVaultsOutput,
-  ListFlexComponentsInput as Schemas_ListFlexComponentsInput,
-  ListFlexComponentsOutput as Schemas_ListFlexComponentsOutput,
-  ListGiMinorVersionsInput as Schemas_ListGiMinorVersionsInput,
-  ListGiMinorVersionsOutput as Schemas_ListGiMinorVersionsOutput,
-  ListGiVersionsInput as Schemas_ListGiVersionsInput,
-  ListGiVersionsOutput as Schemas_ListGiVersionsOutput,
-  ListOdbNetworksInput as Schemas_ListOdbNetworksInput,
-  ListOdbNetworksOutput as Schemas_ListOdbNetworksOutput,
-  ListOdbPeeringConnectionsInput as Schemas_ListOdbPeeringConnectionsInput,
-  ListOdbPeeringConnectionsOutput as Schemas_ListOdbPeeringConnectionsOutput,
-  ListSystemVersionsInput as Schemas_ListSystemVersionsInput,
-  ListSystemVersionsOutput as Schemas_ListSystemVersionsOutput,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  RebootAutonomousDatabaseInput as Schemas_RebootAutonomousDatabaseInput,
-  RebootAutonomousDatabaseOutput as Schemas_RebootAutonomousDatabaseOutput,
-  RebootDbNodeInput as Schemas_RebootDbNodeInput,
-  RebootDbNodeOutput as Schemas_RebootDbNodeOutput,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RestoreAutonomousDatabaseInput as Schemas_RestoreAutonomousDatabaseInput,
-  RestoreAutonomousDatabaseOutput as Schemas_RestoreAutonomousDatabaseOutput,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  ShrinkAutonomousDatabaseInput as Schemas_ShrinkAutonomousDatabaseInput,
-  ShrinkAutonomousDatabaseOutput as Schemas_ShrinkAutonomousDatabaseOutput,
-  StartAutonomousDatabaseInput as Schemas_StartAutonomousDatabaseInput,
-  StartAutonomousDatabaseOutput as Schemas_StartAutonomousDatabaseOutput,
-  StartDbNodeInput as Schemas_StartDbNodeInput,
-  StartDbNodeOutput as Schemas_StartDbNodeOutput,
-  StopAutonomousDatabaseInput as Schemas_StopAutonomousDatabaseInput,
-  StopAutonomousDatabaseOutput as Schemas_StopAutonomousDatabaseOutput,
-  StopDbNodeInput as Schemas_StopDbNodeInput,
-  StopDbNodeOutput as Schemas_StopDbNodeOutput,
-  SwitchoverAutonomousDatabaseInput as Schemas_SwitchoverAutonomousDatabaseInput,
-  SwitchoverAutonomousDatabaseOutput as Schemas_SwitchoverAutonomousDatabaseOutput,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAutonomousDatabaseBackupInput as Schemas_UpdateAutonomousDatabaseBackupInput,
-  UpdateAutonomousDatabaseBackupOutput as Schemas_UpdateAutonomousDatabaseBackupOutput,
-  UpdateAutonomousDatabaseInput as Schemas_UpdateAutonomousDatabaseInput,
-  UpdateAutonomousDatabaseOutput as Schemas_UpdateAutonomousDatabaseOutput,
-  UpdateCloudExadataInfrastructureInput as Schemas_UpdateCloudExadataInfrastructureInput,
-  UpdateCloudExadataInfrastructureOutput as Schemas_UpdateCloudExadataInfrastructureOutput,
-  UpdateExadbVmClusterInput as Schemas_UpdateExadbVmClusterInput,
-  UpdateExadbVmClusterOutput as Schemas_UpdateExadbVmClusterOutput,
-  UpdateExascaleCloudExadataInfrastructureInput as Schemas_UpdateExascaleCloudExadataInfrastructureInput,
-  UpdateExascaleCloudExadataInfrastructureOutput as Schemas_UpdateExascaleCloudExadataInfrastructureOutput,
-  UpdateExascaleDbStorageVaultInput as Schemas_UpdateExascaleDbStorageVaultInput,
-  UpdateExascaleDbStorageVaultOutput as Schemas_UpdateExascaleDbStorageVaultOutput,
-  UpdateOdbNetworkInput as Schemas_UpdateOdbNetworkInput,
-  UpdateOdbNetworkOutput as Schemas_UpdateOdbNetworkOutput,
-  UpdateOdbPeeringConnectionInput as Schemas_UpdateOdbPeeringConnectionInput,
-  UpdateOdbPeeringConnectionOutput as Schemas_UpdateOdbPeeringConnectionOutput,
-  ValidationException as Schemas_ValidationException,
+  AcceptMarketplaceRegistrationInput,
+  AccessDeniedException,
+  AssociateIamRoleToResourceInput,
+  AssociateVirtualMachinesToCloudVmClusterInput,
+  AssociateVirtualMachinesToCloudVmClusterOutput,
+  AssociateVirtualMachinesToExadbVmClusterInput,
+  AssociateVirtualMachinesToExadbVmClusterOutput,
+  ConflictException,
+  CreateAutonomousDatabaseBackupInput,
+  CreateAutonomousDatabaseBackupOutput,
+  CreateAutonomousDatabaseInput,
+  CreateAutonomousDatabaseOutput,
+  CreateAutonomousDatabaseWalletInput,
+  CreateAutonomousDatabaseWalletOutput,
+  CreateCloudAutonomousVmClusterInput,
+  CreateCloudAutonomousVmClusterOutput,
+  CreateCloudExadataInfrastructureInput,
+  CreateCloudExadataInfrastructureOutput,
+  CreateCloudVmClusterInput,
+  CreateCloudVmClusterOutput,
+  CreateExadbVmClusterInput,
+  CreateExadbVmClusterOutput,
+  CreateExascaleDbStorageVaultInput,
+  CreateExascaleDbStorageVaultOutput,
+  CreateOdbNetworkInput,
+  CreateOdbNetworkOutput,
+  CreateOdbPeeringConnectionInput,
+  CreateOdbPeeringConnectionOutput,
+  DeleteAutonomousDatabaseBackupInput,
+  DeleteAutonomousDatabaseInput,
+  DeleteCloudAutonomousVmClusterInput,
+  DeleteCloudExadataInfrastructureInput,
+  DeleteCloudVmClusterInput,
+  DeleteExadbVmClusterInput,
+  DeleteExascaleDbStorageVaultInput,
+  DeleteOdbNetworkInput,
+  DeleteOdbPeeringConnectionInput,
+  DisassociateIamRoleFromResourceInput,
+  DisassociateVirtualMachinesFromCloudVmClusterInput,
+  DisassociateVirtualMachinesFromCloudVmClusterOutput,
+  DisassociateVirtualMachinesFromExadbVmClusterInput,
+  DisassociateVirtualMachinesFromExadbVmClusterOutput,
+  FailoverAutonomousDatabaseInput,
+  FailoverAutonomousDatabaseOutput,
+  GetAutonomousDatabaseBackupInput,
+  GetAutonomousDatabaseBackupOutput,
+  GetAutonomousDatabaseInput,
+  GetAutonomousDatabaseOutput,
+  GetAutonomousDatabaseWalletDetailsInput,
+  GetAutonomousDatabaseWalletDetailsOutput,
+  GetCloudAutonomousVmClusterInput,
+  GetCloudAutonomousVmClusterOutput,
+  GetCloudExadataInfrastructureInput,
+  GetCloudExadataInfrastructureOutput,
+  GetCloudExadataInfrastructureUnallocatedResourcesInput,
+  GetCloudExadataInfrastructureUnallocatedResourcesOutput,
+  GetCloudVmClusterInput,
+  GetCloudVmClusterOutput,
+  GetDbNodeInput,
+  GetDbNodeOutput,
+  GetDbServerInput,
+  GetDbServerOutput,
+  GetExadbVmClusterInput,
+  GetExadbVmClusterOutput,
+  GetExascaleDbStorageVaultInput,
+  GetExascaleDbStorageVaultOutput,
+  GetOciOnboardingStatusInput,
+  GetOciOnboardingStatusOutput,
+  GetOdbNetworkInput,
+  GetOdbNetworkOutput,
+  GetOdbPeeringConnectionInput,
+  GetOdbPeeringConnectionOutput,
+  InitializeServiceInput,
+  InternalServerException,
+  ListAutonomousDatabaseBackupsInput,
+  ListAutonomousDatabaseBackupsOutput,
+  ListAutonomousDatabaseCharacterSetsInput,
+  ListAutonomousDatabaseCharacterSetsOutput,
+  ListAutonomousDatabaseClonesInput,
+  ListAutonomousDatabaseClonesOutput,
+  ListAutonomousDatabasePeersInput,
+  ListAutonomousDatabasePeersOutput,
+  ListAutonomousDatabaseRefreshableClonesInput,
+  ListAutonomousDatabaseRefreshableClonesOutput,
+  ListAutonomousDatabasesInput,
+  ListAutonomousDatabasesOutput,
+  ListAutonomousDatabaseVersionsInput,
+  ListAutonomousDatabaseVersionsOutput,
+  ListAutonomousVirtualMachinesInput,
+  ListAutonomousVirtualMachinesOutput,
+  ListCloudAutonomousVmClustersInput,
+  ListCloudAutonomousVmClustersOutput,
+  ListCloudExadataInfrastructuresInput,
+  ListCloudExadataInfrastructuresOutput,
+  ListCloudVmClustersInput,
+  ListCloudVmClustersOutput,
+  ListDbNodesInput,
+  ListDbNodesOutput,
+  ListDbServersInput,
+  ListDbServersOutput,
+  ListDbSystemShapesInput,
+  ListDbSystemShapesOutput,
+  ListExadbVmClustersInput,
+  ListExadbVmClustersOutput,
+  ListExascaleDbStorageVaultsInput,
+  ListExascaleDbStorageVaultsOutput,
+  ListFlexComponentsInput,
+  ListFlexComponentsOutput,
+  ListGiMinorVersionsInput,
+  ListGiMinorVersionsOutput,
+  ListGiVersionsInput,
+  ListGiVersionsOutput,
+  ListOdbNetworksInput,
+  ListOdbNetworksOutput,
+  ListOdbPeeringConnectionsInput,
+  ListOdbPeeringConnectionsOutput,
+  ListSystemVersionsInput,
+  ListSystemVersionsOutput,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  RebootAutonomousDatabaseInput,
+  RebootAutonomousDatabaseOutput,
+  RebootDbNodeInput,
+  RebootDbNodeOutput,
+  ResourceNotFoundException,
+  RestoreAutonomousDatabaseInput,
+  RestoreAutonomousDatabaseOutput,
+  ServiceQuotaExceededException,
+  ShrinkAutonomousDatabaseInput,
+  ShrinkAutonomousDatabaseOutput,
+  StartAutonomousDatabaseInput,
+  StartAutonomousDatabaseOutput,
+  StartAutonomousDatabaseRefreshInput,
+  StartAutonomousDatabaseRefreshOutput,
+  StartDbNodeInput,
+  StartDbNodeOutput,
+  StopAutonomousDatabaseInput,
+  StopAutonomousDatabaseOutput,
+  StopDbNodeInput,
+  StopDbNodeOutput,
+  SwitchoverAutonomousDatabaseInput,
+  SwitchoverAutonomousDatabaseOutput,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateAutonomousDatabaseBackupInput,
+  UpdateAutonomousDatabaseBackupOutput,
+  UpdateAutonomousDatabaseInput,
+  UpdateAutonomousDatabaseOutput,
+  UpdateCloudAutonomousVmClusterInput,
+  UpdateCloudAutonomousVmClusterOutput,
+  UpdateCloudExadataInfrastructureInput,
+  UpdateCloudExadataInfrastructureOutput,
+  UpdateCloudExadataInfrastructureStorageCapacityInput,
+  UpdateCloudExadataInfrastructureStorageCapacityOutput,
+  UpdateCloudVmClusterInput,
+  UpdateCloudVmClusterOutput,
+  UpdateExadbVmClusterInput,
+  UpdateExadbVmClusterOutput,
+  UpdateExascaleCloudExadataInfrastructureInput,
+  UpdateExascaleCloudExadataInfrastructureOutput,
+  UpdateExascaleDbStorageVaultInput,
+  UpdateExascaleDbStorageVaultOutput,
+  UpdateOdbNetworkInput,
+  UpdateOdbNetworkOutput,
+  UpdateOdbPeeringConnectionInput,
+  UpdateOdbPeeringConnectionOutput,
+  ValidationException,
 } from "./schemas.js";
 
 export const odbService: AwsServiceDefinition = {
@@ -293,43 +307,43 @@ export const odbService: AwsServiceDefinition = {
 const odbErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const odbErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const odbErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const odbErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const odbErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const odbErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const odbErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const acceptMarketplaceRegistrationOperation = () =>
@@ -342,13 +356,13 @@ const acceptMarketplaceRegistrationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_AcceptMarketplaceRegistrationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AcceptMarketplaceRegistrationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AcceptMarketplaceRegistrationInput,
+    input: AcceptMarketplaceRegistrationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -369,14 +383,42 @@ const associateIamRoleToResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_AssociateIamRoleToResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateIamRoleToResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AssociateIamRoleToResourceInput,
+    input: AssociateIamRoleToResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      odbErrorValidationException,
+      odbErrorAccessDeniedException,
+      odbErrorResourceNotFoundException,
+      odbErrorConflictException,
+      odbErrorThrottlingException,
+      odbErrorInternalServerException,
+    ],
+  }) as const;
+
+const associateVirtualMachinesToCloudVmClusterOperation = () =>
+  ({
+    name: "AssociateVirtualMachinesToCloudVmCluster",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Odb.AssociateVirtualMachinesToCloudVmCluster",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: AssociateVirtualMachinesToCloudVmClusterInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: AssociateVirtualMachinesToCloudVmClusterInput,
+    output: AssociateVirtualMachinesToCloudVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -397,14 +439,14 @@ const associateVirtualMachinesToExadbVmClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_AssociateVirtualMachinesToExadbVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateVirtualMachinesToExadbVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AssociateVirtualMachinesToExadbVmClusterInput,
-    output: Schemas_AssociateVirtualMachinesToExadbVmClusterOutput,
+    input: AssociateVirtualMachinesToExadbVmClusterInput,
+    output: AssociateVirtualMachinesToExadbVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorServiceQuotaExceededException,
@@ -427,14 +469,14 @@ const createAutonomousDatabaseOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateAutonomousDatabaseInput,
-    output: Schemas_CreateAutonomousDatabaseOutput,
+    input: CreateAutonomousDatabaseInput,
+    output: CreateAutonomousDatabaseOutput,
     errors: [
       odbErrorValidationException,
       odbErrorServiceQuotaExceededException,
@@ -457,14 +499,14 @@ const createAutonomousDatabaseBackupOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateAutonomousDatabaseBackupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAutonomousDatabaseBackupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateAutonomousDatabaseBackupInput,
-    output: Schemas_CreateAutonomousDatabaseBackupOutput,
+    input: CreateAutonomousDatabaseBackupInput,
+    output: CreateAutonomousDatabaseBackupOutput,
     errors: [
       odbErrorValidationException,
       odbErrorServiceQuotaExceededException,
@@ -487,14 +529,14 @@ const createAutonomousDatabaseWalletOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateAutonomousDatabaseWalletInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAutonomousDatabaseWalletInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateAutonomousDatabaseWalletInput,
-    output: Schemas_CreateAutonomousDatabaseWalletOutput,
+    input: CreateAutonomousDatabaseWalletInput,
+    output: CreateAutonomousDatabaseWalletOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -515,14 +557,14 @@ const createCloudAutonomousVmClusterOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateCloudAutonomousVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCloudAutonomousVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateCloudAutonomousVmClusterInput,
-    output: Schemas_CreateCloudAutonomousVmClusterOutput,
+    input: CreateCloudAutonomousVmClusterInput,
+    output: CreateCloudAutonomousVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorServiceQuotaExceededException,
@@ -545,14 +587,14 @@ const createCloudExadataInfrastructureOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateCloudExadataInfrastructureInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCloudExadataInfrastructureInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateCloudExadataInfrastructureInput,
-    output: Schemas_CreateCloudExadataInfrastructureOutput,
+    input: CreateCloudExadataInfrastructureInput,
+    output: CreateCloudExadataInfrastructureOutput,
     errors: [
       odbErrorValidationException,
       odbErrorServiceQuotaExceededException,
@@ -574,14 +616,14 @@ const createCloudVmClusterOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateCloudVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateCloudVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateCloudVmClusterInput,
-    output: Schemas_CreateCloudVmClusterOutput,
+    input: CreateCloudVmClusterInput,
+    output: CreateCloudVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorServiceQuotaExceededException,
@@ -604,14 +646,14 @@ const createExadbVmClusterOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateExadbVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateExadbVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateExadbVmClusterInput,
-    output: Schemas_CreateExadbVmClusterOutput,
+    input: CreateExadbVmClusterInput,
+    output: CreateExadbVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorServiceQuotaExceededException,
@@ -634,14 +676,14 @@ const createExascaleDbStorageVaultOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateExascaleDbStorageVaultInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateExascaleDbStorageVaultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateExascaleDbStorageVaultInput,
-    output: Schemas_CreateExascaleDbStorageVaultOutput,
+    input: CreateExascaleDbStorageVaultInput,
+    output: CreateExascaleDbStorageVaultOutput,
     errors: [
       odbErrorValidationException,
       odbErrorServiceQuotaExceededException,
@@ -664,14 +706,14 @@ const createOdbNetworkOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateOdbNetworkInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateOdbNetworkInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateOdbNetworkInput,
-    output: Schemas_CreateOdbNetworkOutput,
+    input: CreateOdbNetworkInput,
+    output: CreateOdbNetworkOutput,
     errors: [
       odbErrorValidationException,
       odbErrorServiceQuotaExceededException,
@@ -693,14 +735,14 @@ const createOdbPeeringConnectionOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateOdbPeeringConnectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateOdbPeeringConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateOdbPeeringConnectionInput,
-    output: Schemas_CreateOdbPeeringConnectionOutput,
+    input: CreateOdbPeeringConnectionInput,
+    output: CreateOdbPeeringConnectionOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -721,13 +763,13 @@ const deleteAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteAutonomousDatabaseInput,
+    input: DeleteAutonomousDatabaseInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -749,13 +791,13 @@ const deleteAutonomousDatabaseBackupOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteAutonomousDatabaseBackupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAutonomousDatabaseBackupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteAutonomousDatabaseBackupInput,
+    input: DeleteAutonomousDatabaseBackupInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -777,13 +819,13 @@ const deleteCloudAutonomousVmClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteCloudAutonomousVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCloudAutonomousVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteCloudAutonomousVmClusterInput,
+    input: DeleteCloudAutonomousVmClusterInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -804,13 +846,13 @@ const deleteCloudExadataInfrastructureOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteCloudExadataInfrastructureInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCloudExadataInfrastructureInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteCloudExadataInfrastructureInput,
+    input: DeleteCloudExadataInfrastructureInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -832,13 +874,13 @@ const deleteCloudVmClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteCloudVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteCloudVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteCloudVmClusterInput,
+    input: DeleteCloudVmClusterInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -859,13 +901,13 @@ const deleteExadbVmClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteExadbVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteExadbVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteExadbVmClusterInput,
+    input: DeleteExadbVmClusterInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -887,13 +929,13 @@ const deleteExascaleDbStorageVaultOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteExascaleDbStorageVaultInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteExascaleDbStorageVaultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteExascaleDbStorageVaultInput,
+    input: DeleteExascaleDbStorageVaultInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -915,13 +957,13 @@ const deleteOdbNetworkOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteOdbNetworkInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteOdbNetworkInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteOdbNetworkInput,
+    input: DeleteOdbNetworkInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -942,13 +984,13 @@ const deleteOdbPeeringConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteOdbPeeringConnectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteOdbPeeringConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteOdbPeeringConnectionInput,
+    input: DeleteOdbPeeringConnectionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -969,14 +1011,42 @@ const disassociateIamRoleFromResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DisassociateIamRoleFromResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateIamRoleFromResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DisassociateIamRoleFromResourceInput,
+    input: DisassociateIamRoleFromResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      odbErrorValidationException,
+      odbErrorAccessDeniedException,
+      odbErrorResourceNotFoundException,
+      odbErrorConflictException,
+      odbErrorThrottlingException,
+      odbErrorInternalServerException,
+    ],
+  }) as const;
+
+const disassociateVirtualMachinesFromCloudVmClusterOperation = () =>
+  ({
+    name: "DisassociateVirtualMachinesFromCloudVmCluster",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Odb.DisassociateVirtualMachinesFromCloudVmCluster",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: DisassociateVirtualMachinesFromCloudVmClusterInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: DisassociateVirtualMachinesFromCloudVmClusterInput,
+    output: DisassociateVirtualMachinesFromCloudVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -997,14 +1067,14 @@ const disassociateVirtualMachinesFromExadbVmClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DisassociateVirtualMachinesFromExadbVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateVirtualMachinesFromExadbVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DisassociateVirtualMachinesFromExadbVmClusterInput,
-    output: Schemas_DisassociateVirtualMachinesFromExadbVmClusterOutput,
+    input: DisassociateVirtualMachinesFromExadbVmClusterInput,
+    output: DisassociateVirtualMachinesFromExadbVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1025,14 +1095,14 @@ const failoverAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_FailoverAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: FailoverAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_FailoverAutonomousDatabaseInput,
-    output: Schemas_FailoverAutonomousDatabaseOutput,
+    input: FailoverAutonomousDatabaseInput,
+    output: FailoverAutonomousDatabaseOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1053,14 +1123,14 @@ const getAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAutonomousDatabaseInput,
-    output: Schemas_GetAutonomousDatabaseOutput,
+    input: GetAutonomousDatabaseInput,
+    output: GetAutonomousDatabaseOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1080,14 +1150,14 @@ const getAutonomousDatabaseBackupOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAutonomousDatabaseBackupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAutonomousDatabaseBackupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAutonomousDatabaseBackupInput,
-    output: Schemas_GetAutonomousDatabaseBackupOutput,
+    input: GetAutonomousDatabaseBackupInput,
+    output: GetAutonomousDatabaseBackupOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1107,14 +1177,14 @@ const getAutonomousDatabaseWalletDetailsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAutonomousDatabaseWalletDetailsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAutonomousDatabaseWalletDetailsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAutonomousDatabaseWalletDetailsInput,
-    output: Schemas_GetAutonomousDatabaseWalletDetailsOutput,
+    input: GetAutonomousDatabaseWalletDetailsInput,
+    output: GetAutonomousDatabaseWalletDetailsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1134,14 +1204,14 @@ const getCloudAutonomousVmClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetCloudAutonomousVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCloudAutonomousVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetCloudAutonomousVmClusterInput,
-    output: Schemas_GetCloudAutonomousVmClusterOutput,
+    input: GetCloudAutonomousVmClusterInput,
+    output: GetCloudAutonomousVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1161,14 +1231,14 @@ const getCloudExadataInfrastructureOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetCloudExadataInfrastructureInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCloudExadataInfrastructureInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetCloudExadataInfrastructureInput,
-    output: Schemas_GetCloudExadataInfrastructureOutput,
+    input: GetCloudExadataInfrastructureInput,
+    output: GetCloudExadataInfrastructureOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1188,15 +1258,14 @@ const getCloudExadataInfrastructureUnallocatedResourcesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload:
-        Schemas_GetCloudExadataInfrastructureUnallocatedResourcesInput.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.0",
-          }),
-        ),
+      payload: GetCloudExadataInfrastructureUnallocatedResourcesInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
     },
-    input: Schemas_GetCloudExadataInfrastructureUnallocatedResourcesInput,
-    output: Schemas_GetCloudExadataInfrastructureUnallocatedResourcesOutput,
+    input: GetCloudExadataInfrastructureUnallocatedResourcesInput,
+    output: GetCloudExadataInfrastructureUnallocatedResourcesOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1216,14 +1285,14 @@ const getCloudVmClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetCloudVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCloudVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetCloudVmClusterInput,
-    output: Schemas_GetCloudVmClusterOutput,
+    input: GetCloudVmClusterInput,
+    output: GetCloudVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1243,14 +1312,14 @@ const getDbNodeOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetDbNodeInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDbNodeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetDbNodeInput,
-    output: Schemas_GetDbNodeOutput,
+    input: GetDbNodeInput,
+    output: GetDbNodeOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1270,14 +1339,14 @@ const getDbServerOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetDbServerInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDbServerInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetDbServerInput,
-    output: Schemas_GetDbServerOutput,
+    input: GetDbServerInput,
+    output: GetDbServerOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1297,14 +1366,14 @@ const getExadbVmClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetExadbVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetExadbVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetExadbVmClusterInput,
-    output: Schemas_GetExadbVmClusterOutput,
+    input: GetExadbVmClusterInput,
+    output: GetExadbVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1324,14 +1393,14 @@ const getExascaleDbStorageVaultOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetExascaleDbStorageVaultInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetExascaleDbStorageVaultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetExascaleDbStorageVaultInput,
-    output: Schemas_GetExascaleDbStorageVaultOutput,
+    input: GetExascaleDbStorageVaultInput,
+    output: GetExascaleDbStorageVaultOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1351,14 +1420,14 @@ const getOciOnboardingStatusOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetOciOnboardingStatusInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetOciOnboardingStatusInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetOciOnboardingStatusInput,
-    output: Schemas_GetOciOnboardingStatusOutput,
+    input: GetOciOnboardingStatusInput,
+    output: GetOciOnboardingStatusOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1377,14 +1446,14 @@ const getOdbNetworkOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetOdbNetworkInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetOdbNetworkInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetOdbNetworkInput,
-    output: Schemas_GetOdbNetworkOutput,
+    input: GetOdbNetworkInput,
+    output: GetOdbNetworkOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1404,14 +1473,14 @@ const getOdbPeeringConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetOdbPeeringConnectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetOdbPeeringConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetOdbPeeringConnectionInput,
-    output: Schemas_GetOdbPeeringConnectionOutput,
+    input: GetOdbPeeringConnectionInput,
+    output: GetOdbPeeringConnectionOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1431,13 +1500,13 @@ const initializeServiceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_InitializeServiceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: InitializeServiceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_InitializeServiceInput,
+    input: InitializeServiceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorValidationException,
@@ -1461,14 +1530,14 @@ const listAutonomousDatabaseBackupsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutonomousDatabaseBackupsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutonomousDatabaseBackupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutonomousDatabaseBackupsInput,
-    output: Schemas_ListAutonomousDatabaseBackupsOutput,
+    input: ListAutonomousDatabaseBackupsInput,
+    output: ListAutonomousDatabaseBackupsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1492,14 +1561,14 @@ const listAutonomousDatabaseCharacterSetsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutonomousDatabaseCharacterSetsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutonomousDatabaseCharacterSetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutonomousDatabaseCharacterSetsInput,
-    output: Schemas_ListAutonomousDatabaseCharacterSetsOutput,
+    input: ListAutonomousDatabaseCharacterSetsInput,
+    output: ListAutonomousDatabaseCharacterSetsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1522,14 +1591,14 @@ const listAutonomousDatabaseClonesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutonomousDatabaseClonesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutonomousDatabaseClonesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutonomousDatabaseClonesInput,
-    output: Schemas_ListAutonomousDatabaseClonesOutput,
+    input: ListAutonomousDatabaseClonesInput,
+    output: ListAutonomousDatabaseClonesOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1553,14 +1622,45 @@ const listAutonomousDatabasePeersOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutonomousDatabasePeersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutonomousDatabasePeersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutonomousDatabasePeersInput,
-    output: Schemas_ListAutonomousDatabasePeersOutput,
+    input: ListAutonomousDatabasePeersInput,
+    output: ListAutonomousDatabasePeersOutput,
+    errors: [
+      odbErrorValidationException,
+      odbErrorAccessDeniedException,
+      odbErrorResourceNotFoundException,
+      odbErrorThrottlingException,
+      odbErrorInternalServerException,
+    ],
+  }) as const;
+
+const listAutonomousDatabaseRefreshableClonesOperation = () =>
+  ({
+    name: "ListAutonomousDatabaseRefreshableClones",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Odb.ListAutonomousDatabaseRefreshableClones",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    requestFields: {
+      payload: ListAutonomousDatabaseRefreshableClonesInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListAutonomousDatabaseRefreshableClonesInput,
+    output: ListAutonomousDatabaseRefreshableClonesOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1584,14 +1684,14 @@ const listAutonomousDatabaseVersionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutonomousDatabaseVersionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutonomousDatabaseVersionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutonomousDatabaseVersionsInput,
-    output: Schemas_ListAutonomousDatabaseVersionsOutput,
+    input: ListAutonomousDatabaseVersionsInput,
+    output: ListAutonomousDatabaseVersionsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1614,14 +1714,14 @@ const listAutonomousDatabasesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutonomousDatabasesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutonomousDatabasesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutonomousDatabasesInput,
-    output: Schemas_ListAutonomousDatabasesOutput,
+    input: ListAutonomousDatabasesInput,
+    output: ListAutonomousDatabasesOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1644,14 +1744,14 @@ const listAutonomousVirtualMachinesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAutonomousVirtualMachinesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAutonomousVirtualMachinesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAutonomousVirtualMachinesInput,
-    output: Schemas_ListAutonomousVirtualMachinesOutput,
+    input: ListAutonomousVirtualMachinesInput,
+    output: ListAutonomousVirtualMachinesOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1675,14 +1775,14 @@ const listCloudAutonomousVmClustersOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListCloudAutonomousVmClustersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCloudAutonomousVmClustersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListCloudAutonomousVmClustersInput,
-    output: Schemas_ListCloudAutonomousVmClustersOutput,
+    input: ListCloudAutonomousVmClustersInput,
+    output: ListCloudAutonomousVmClustersOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1706,14 +1806,14 @@ const listCloudExadataInfrastructuresOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListCloudExadataInfrastructuresInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCloudExadataInfrastructuresInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListCloudExadataInfrastructuresInput,
-    output: Schemas_ListCloudExadataInfrastructuresOutput,
+    input: ListCloudExadataInfrastructuresInput,
+    output: ListCloudExadataInfrastructuresOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1736,14 +1836,14 @@ const listCloudVmClustersOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListCloudVmClustersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListCloudVmClustersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListCloudVmClustersInput,
-    output: Schemas_ListCloudVmClustersOutput,
+    input: ListCloudVmClustersInput,
+    output: ListCloudVmClustersOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1767,14 +1867,14 @@ const listDbNodesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListDbNodesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListDbNodesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListDbNodesInput,
-    output: Schemas_ListDbNodesOutput,
+    input: ListDbNodesInput,
+    output: ListDbNodesOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1798,14 +1898,14 @@ const listDbServersOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListDbServersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListDbServersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListDbServersInput,
-    output: Schemas_ListDbServersOutput,
+    input: ListDbServersInput,
+    output: ListDbServersOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1829,14 +1929,14 @@ const listDbSystemShapesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListDbSystemShapesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListDbSystemShapesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListDbSystemShapesInput,
-    output: Schemas_ListDbSystemShapesOutput,
+    input: ListDbSystemShapesInput,
+    output: ListDbSystemShapesOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1859,14 +1959,14 @@ const listExadbVmClustersOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListExadbVmClustersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListExadbVmClustersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListExadbVmClustersInput,
-    output: Schemas_ListExadbVmClustersOutput,
+    input: ListExadbVmClustersInput,
+    output: ListExadbVmClustersOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1890,14 +1990,14 @@ const listExascaleDbStorageVaultsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListExascaleDbStorageVaultsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListExascaleDbStorageVaultsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListExascaleDbStorageVaultsInput,
-    output: Schemas_ListExascaleDbStorageVaultsOutput,
+    input: ListExascaleDbStorageVaultsInput,
+    output: ListExascaleDbStorageVaultsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1921,14 +2021,14 @@ const listFlexComponentsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListFlexComponentsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListFlexComponentsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListFlexComponentsInput,
-    output: Schemas_ListFlexComponentsOutput,
+    input: ListFlexComponentsInput,
+    output: ListFlexComponentsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1951,14 +2051,14 @@ const listGiMinorVersionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListGiMinorVersionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListGiMinorVersionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListGiMinorVersionsInput,
-    output: Schemas_ListGiMinorVersionsOutput,
+    input: ListGiMinorVersionsInput,
+    output: ListGiMinorVersionsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -1981,14 +2081,14 @@ const listGiVersionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListGiVersionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListGiVersionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListGiVersionsInput,
-    output: Schemas_ListGiVersionsOutput,
+    input: ListGiVersionsInput,
+    output: ListGiVersionsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2011,14 +2111,14 @@ const listOdbNetworksOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListOdbNetworksInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListOdbNetworksInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListOdbNetworksInput,
-    output: Schemas_ListOdbNetworksOutput,
+    input: ListOdbNetworksInput,
+    output: ListOdbNetworksOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2041,14 +2141,14 @@ const listOdbPeeringConnectionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListOdbPeeringConnectionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListOdbPeeringConnectionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListOdbPeeringConnectionsInput,
-    output: Schemas_ListOdbPeeringConnectionsOutput,
+    input: ListOdbPeeringConnectionsInput,
+    output: ListOdbPeeringConnectionsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2072,14 +2172,14 @@ const listSystemVersionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListSystemVersionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListSystemVersionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListSystemVersionsInput,
-    output: Schemas_ListSystemVersionsOutput,
+    input: ListSystemVersionsInput,
+    output: ListSystemVersionsOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2099,14 +2199,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [odbErrorResourceNotFoundException],
   }) as const;
 
@@ -2120,14 +2220,14 @@ const rebootAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_RebootAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RebootAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RebootAutonomousDatabaseInput,
-    output: Schemas_RebootAutonomousDatabaseOutput,
+    input: RebootAutonomousDatabaseInput,
+    output: RebootAutonomousDatabaseOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2148,14 +2248,14 @@ const rebootDbNodeOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_RebootDbNodeInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RebootDbNodeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RebootDbNodeInput,
-    output: Schemas_RebootDbNodeOutput,
+    input: RebootDbNodeInput,
+    output: RebootDbNodeOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2175,14 +2275,14 @@ const restoreAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_RestoreAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RestoreAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RestoreAutonomousDatabaseInput,
-    output: Schemas_RestoreAutonomousDatabaseOutput,
+    input: RestoreAutonomousDatabaseInput,
+    output: RestoreAutonomousDatabaseOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2203,14 +2303,14 @@ const shrinkAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ShrinkAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ShrinkAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ShrinkAutonomousDatabaseInput,
-    output: Schemas_ShrinkAutonomousDatabaseOutput,
+    input: ShrinkAutonomousDatabaseInput,
+    output: ShrinkAutonomousDatabaseOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2231,14 +2331,42 @@ const startAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StartAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartAutonomousDatabaseInput,
-    output: Schemas_StartAutonomousDatabaseOutput,
+    input: StartAutonomousDatabaseInput,
+    output: StartAutonomousDatabaseOutput,
+    errors: [
+      odbErrorValidationException,
+      odbErrorAccessDeniedException,
+      odbErrorResourceNotFoundException,
+      odbErrorConflictException,
+      odbErrorThrottlingException,
+      odbErrorInternalServerException,
+    ],
+  }) as const;
+
+const startAutonomousDatabaseRefreshOperation = () =>
+  ({
+    name: "StartAutonomousDatabaseRefresh",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Odb.StartAutonomousDatabaseRefresh",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: StartAutonomousDatabaseRefreshInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: StartAutonomousDatabaseRefreshInput,
+    output: StartAutonomousDatabaseRefreshOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2259,14 +2387,14 @@ const startDbNodeOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StartDbNodeInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartDbNodeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartDbNodeInput,
-    output: Schemas_StartDbNodeOutput,
+    input: StartDbNodeInput,
+    output: StartDbNodeOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2286,14 +2414,14 @@ const stopAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StopAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StopAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StopAutonomousDatabaseInput,
-    output: Schemas_StopAutonomousDatabaseOutput,
+    input: StopAutonomousDatabaseInput,
+    output: StopAutonomousDatabaseOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2314,14 +2442,14 @@ const stopDbNodeOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StopDbNodeInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StopDbNodeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StopDbNodeInput,
-    output: Schemas_StopDbNodeOutput,
+    input: StopDbNodeInput,
+    output: StopDbNodeOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2341,14 +2469,14 @@ const switchoverAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_SwitchoverAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SwitchoverAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_SwitchoverAutonomousDatabaseInput,
-    output: Schemas_SwitchoverAutonomousDatabaseOutput,
+    input: SwitchoverAutonomousDatabaseInput,
+    output: SwitchoverAutonomousDatabaseOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2369,13 +2497,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       odbErrorServiceQuotaExceededException,
@@ -2393,13 +2521,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [odbErrorResourceNotFoundException],
   }) as const;
@@ -2414,14 +2542,14 @@ const updateAutonomousDatabaseOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateAutonomousDatabaseInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAutonomousDatabaseInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateAutonomousDatabaseInput,
-    output: Schemas_UpdateAutonomousDatabaseOutput,
+    input: UpdateAutonomousDatabaseInput,
+    output: UpdateAutonomousDatabaseOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2442,14 +2570,42 @@ const updateAutonomousDatabaseBackupOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateAutonomousDatabaseBackupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAutonomousDatabaseBackupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateAutonomousDatabaseBackupInput,
-    output: Schemas_UpdateAutonomousDatabaseBackupOutput,
+    input: UpdateAutonomousDatabaseBackupInput,
+    output: UpdateAutonomousDatabaseBackupOutput,
+    errors: [
+      odbErrorValidationException,
+      odbErrorAccessDeniedException,
+      odbErrorResourceNotFoundException,
+      odbErrorConflictException,
+      odbErrorThrottlingException,
+      odbErrorInternalServerException,
+    ],
+  }) as const;
+
+const updateCloudAutonomousVmClusterOperation = () =>
+  ({
+    name: "UpdateCloudAutonomousVmCluster",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Odb.UpdateCloudAutonomousVmCluster",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: UpdateCloudAutonomousVmClusterInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: UpdateCloudAutonomousVmClusterInput,
+    output: UpdateCloudAutonomousVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2470,14 +2626,70 @@ const updateCloudExadataInfrastructureOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateCloudExadataInfrastructureInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateCloudExadataInfrastructureInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateCloudExadataInfrastructureInput,
-    output: Schemas_UpdateCloudExadataInfrastructureOutput,
+    input: UpdateCloudExadataInfrastructureInput,
+    output: UpdateCloudExadataInfrastructureOutput,
+    errors: [
+      odbErrorValidationException,
+      odbErrorAccessDeniedException,
+      odbErrorResourceNotFoundException,
+      odbErrorConflictException,
+      odbErrorThrottlingException,
+      odbErrorInternalServerException,
+    ],
+  }) as const;
+
+const updateCloudExadataInfrastructureStorageCapacityOperation = () =>
+  ({
+    name: "UpdateCloudExadataInfrastructureStorageCapacity",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Odb.UpdateCloudExadataInfrastructureStorageCapacity",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: UpdateCloudExadataInfrastructureStorageCapacityInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: UpdateCloudExadataInfrastructureStorageCapacityInput,
+    output: UpdateCloudExadataInfrastructureStorageCapacityOutput,
+    errors: [
+      odbErrorValidationException,
+      odbErrorAccessDeniedException,
+      odbErrorResourceNotFoundException,
+      odbErrorConflictException,
+      odbErrorThrottlingException,
+      odbErrorInternalServerException,
+    ],
+  }) as const;
+
+const updateCloudVmClusterOperation = () =>
+  ({
+    name: "UpdateCloudVmCluster",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Odb.UpdateCloudVmCluster",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: UpdateCloudVmClusterInput.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: UpdateCloudVmClusterInput,
+    output: UpdateCloudVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2498,14 +2710,14 @@ const updateExadbVmClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateExadbVmClusterInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateExadbVmClusterInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateExadbVmClusterInput,
-    output: Schemas_UpdateExadbVmClusterOutput,
+    input: UpdateExadbVmClusterInput,
+    output: UpdateExadbVmClusterOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2526,14 +2738,14 @@ const updateExascaleCloudExadataInfrastructureOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateExascaleCloudExadataInfrastructureInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateExascaleCloudExadataInfrastructureInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateExascaleCloudExadataInfrastructureInput,
-    output: Schemas_UpdateExascaleCloudExadataInfrastructureOutput,
+    input: UpdateExascaleCloudExadataInfrastructureInput,
+    output: UpdateExascaleCloudExadataInfrastructureOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2554,14 +2766,14 @@ const updateExascaleDbStorageVaultOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateExascaleDbStorageVaultInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateExascaleDbStorageVaultInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateExascaleDbStorageVaultInput,
-    output: Schemas_UpdateExascaleDbStorageVaultOutput,
+    input: UpdateExascaleDbStorageVaultInput,
+    output: UpdateExascaleDbStorageVaultOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2582,14 +2794,14 @@ const updateOdbNetworkOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateOdbNetworkInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateOdbNetworkInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateOdbNetworkInput,
-    output: Schemas_UpdateOdbNetworkOutput,
+    input: UpdateOdbNetworkInput,
+    output: UpdateOdbNetworkOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2610,14 +2822,14 @@ const updateOdbPeeringConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateOdbPeeringConnectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateOdbPeeringConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateOdbPeeringConnectionInput,
-    output: Schemas_UpdateOdbPeeringConnectionOutput,
+    input: UpdateOdbPeeringConnectionInput,
+    output: UpdateOdbPeeringConnectionOutput,
     errors: [
       odbErrorValidationException,
       odbErrorAccessDeniedException,
@@ -2630,19 +2842,27 @@ const updateOdbPeeringConnectionOperation = () =>
 
 /** Registers the Amazon Web Services Marketplace token for your Amazon Web Services account to activate your Oracle Database@Amazon Web Services subscription. Success means AWS accepted the request. */
 export const makeAcceptMarketplaceRegistration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(acceptMarketplaceRegistrationOperation()),
   );
 
 /** Associates an Amazon Web Services Identity and Access Management (IAM) service role with a specified resource to enable Amazon Web Services service integration. Success means AWS accepted the request. */
 export const makeAssociateIamRoleToResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(associateIamRoleToResourceOperation()),
+  );
+
+/** Adds virtual machines to the specified VM cluster. */
+export const makeAssociateVirtualMachinesToCloudVmCluster = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(odbService)(
+      associateVirtualMachinesToCloudVmClusterOperation(),
+    ),
   );
 
 /** Adds virtual machines to the specified Exascale VM cluster. */
 export const makeAssociateVirtualMachinesToExadbVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(
       associateVirtualMachinesToExadbVmClusterOperation(),
     ),
@@ -2650,127 +2870,135 @@ export const makeAssociateVirtualMachinesToExadbVmCluster = () =>
 
 /** Creates a new Autonomous Database. */
 export const makeCreateAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createAutonomousDatabaseOperation()),
   );
 
 /** Creates a new backup of the specified Autonomous Database. */
 export const makeCreateAutonomousDatabaseBackup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createAutonomousDatabaseBackupOperation()),
   );
 
 /** Creates a new wallet for the specified Autonomous Database. */
 export const makeCreateAutonomousDatabaseWallet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createAutonomousDatabaseWalletOperation()),
   );
 
 /** Creates a new Autonomous VM cluster in the specified Exadata infrastructure. */
 export const makeCreateCloudAutonomousVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createCloudAutonomousVmClusterOperation()),
   );
 
 /** Creates an Exadata infrastructure. */
 export const makeCreateCloudExadataInfrastructure = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createCloudExadataInfrastructureOperation()),
   );
 
 /** Creates a VM cluster on the specified Exadata infrastructure. */
 export const makeCreateCloudVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createCloudVmClusterOperation()),
   );
 
 /** Creates an Exascale VM cluster. */
 export const makeCreateExadbVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createExadbVmClusterOperation()),
   );
 
 /** Creates an Exascale storage vault. */
 export const makeCreateExascaleDbStorageVault = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createExascaleDbStorageVaultOperation()),
   );
 
 /** Creates an ODB network. */
 export const makeCreateOdbNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createOdbNetworkOperation()),
   );
 
 /** Creates a peering connection between an ODB network and a VPC. */
 export const makeCreateOdbPeeringConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(createOdbPeeringConnectionOperation()),
   );
 
 /** Deletes the specified Autonomous Database. Success means AWS accepted the request. */
 export const makeDeleteAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(deleteAutonomousDatabaseOperation()),
   );
 
 /** Deletes the specified Autonomous Database backup. Success means AWS accepted the request. */
 export const makeDeleteAutonomousDatabaseBackup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(deleteAutonomousDatabaseBackupOperation()),
   );
 
 /** Deletes an Autonomous VM cluster. Success means AWS accepted the request. */
 export const makeDeleteCloudAutonomousVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(deleteCloudAutonomousVmClusterOperation()),
   );
 
 /** Deletes the specified Exadata infrastructure. Before you use this operation, make sure to delete all of the VM clusters that are hosted on this Exadata infrastructure. Success means AWS accepted the request. */
 export const makeDeleteCloudExadataInfrastructure = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(deleteCloudExadataInfrastructureOperation()),
   );
 
 /** Deletes the specified VM cluster. Success means AWS accepted the request. */
 export const makeDeleteCloudVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(deleteCloudVmClusterOperation()),
   );
 
 /** Deletes the specified Exascale VM cluster. Success means AWS accepted the request. */
 export const makeDeleteExadbVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(deleteExadbVmClusterOperation()),
   );
 
 /** Deletes the specified Exascale storage vault. Success means AWS accepted the request. */
 export const makeDeleteExascaleDbStorageVault = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(deleteExascaleDbStorageVaultOperation()),
   );
 
 /** Deletes the specified ODB network. Success means AWS accepted the request. */
 export const makeDeleteOdbNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(deleteOdbNetworkOperation()),
   );
 
 /** Deletes an ODB peering connection. Success means AWS accepted the request. */
 export const makeDeleteOdbPeeringConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(deleteOdbPeeringConnectionOperation()),
   );
 
 /** Disassociates an Amazon Web Services Identity and Access Management (IAM) service role from a specified resource to disable Amazon Web Services service integration. Success means AWS accepted the request. */
 export const makeDisassociateIamRoleFromResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(disassociateIamRoleFromResourceOperation()),
+  );
+
+/** Removes virtual machines from the specified VM cluster. */
+export const makeDisassociateVirtualMachinesFromCloudVmCluster = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(odbService)(
+      disassociateVirtualMachinesFromCloudVmClusterOperation(),
+    ),
   );
 
 /** Removes virtual machines from the specified Exascale VM cluster. */
 export const makeDisassociateVirtualMachinesFromExadbVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(
       disassociateVirtualMachinesFromExadbVmClusterOperation(),
     ),
@@ -2778,25 +3006,25 @@ export const makeDisassociateVirtualMachinesFromExadbVmCluster = () =>
 
 /** Initiates a failover of the specified Autonomous Database to a standby peer database. */
 export const makeFailoverAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(failoverAutonomousDatabaseOperation()),
   );
 
 /** Gets information about a specific Autonomous Database. */
 export const makeGetAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getAutonomousDatabaseOperation()),
   );
 
 /** Gets information about a specific Autonomous Database backup. */
 export const makeGetAutonomousDatabaseBackup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getAutonomousDatabaseBackupOperation()),
   );
 
 /** Gets the wallet details for the specified Autonomous Database. */
 export const makeGetAutonomousDatabaseWalletDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(
       getAutonomousDatabaseWalletDetailsOperation(),
     ),
@@ -2804,19 +3032,19 @@ export const makeGetAutonomousDatabaseWalletDetails = () =>
 
 /** Gets information about a specific Autonomous VM cluster. */
 export const makeGetCloudAutonomousVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getCloudAutonomousVmClusterOperation()),
   );
 
 /** Returns information about the specified Exadata infrastructure. */
 export const makeGetCloudExadataInfrastructure = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getCloudExadataInfrastructureOperation()),
   );
 
 /** Retrieves information about unallocated resources in a specified Cloud Exadata Infrastructure. */
 export const makeGetCloudExadataInfrastructureUnallocatedResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(
       getCloudExadataInfrastructureUnallocatedResourcesOperation(),
     ),
@@ -2824,67 +3052,67 @@ export const makeGetCloudExadataInfrastructureUnallocatedResources = () =>
 
 /** Returns information about the specified VM cluster. */
 export const makeGetCloudVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getCloudVmClusterOperation()),
   );
 
 /** Returns information about the specified DB node. */
 export const makeGetDbNode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getDbNodeOperation()),
   );
 
 /** Returns information about the specified database server. */
 export const makeGetDbServer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getDbServerOperation()),
   );
 
 /** Returns information about the specified Exascale VM cluster. */
 export const makeGetExadbVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getExadbVmClusterOperation()),
   );
 
 /** Returns information about the specified Exascale storage vault. */
 export const makeGetExascaleDbStorageVault = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getExascaleDbStorageVaultOperation()),
   );
 
 /** Returns the tenancy activation link and onboarding status for your Amazon Web Services account. */
 export const makeGetOciOnboardingStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getOciOnboardingStatusOperation()),
   );
 
 /** Returns information about the specified ODB network. */
 export const makeGetOdbNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getOdbNetworkOperation()),
   );
 
 /** Retrieves information about an ODB peering connection. */
 export const makeGetOdbPeeringConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(getOdbPeeringConnectionOperation()),
   );
 
 /** Initializes the ODB service for the first time in an account. Success means AWS accepted the request. */
 export const makeInitializeService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(initializeServiceOperation()),
   );
 
 /** Lists the backups of the specified Autonomous Database. This call returns one page. Use listAutonomousDatabaseBackupsPages to read subsequent pages. */
 export const makeListAutonomousDatabaseBackups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listAutonomousDatabaseBackupsOperation()),
   );
 
 /** Lists the available character sets for Autonomous Databases. This call returns one page. Use listAutonomousDatabaseCharacterSetsPages to read subsequent pages. */
 export const makeListAutonomousDatabaseCharacterSets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(
       listAutonomousDatabaseCharacterSetsOperation(),
     ),
@@ -2892,217 +3120,251 @@ export const makeListAutonomousDatabaseCharacterSets = () =>
 
 /** Lists the clones of the specified Autonomous Database. This call returns one page. Use listAutonomousDatabaseClonesPages to read subsequent pages. */
 export const makeListAutonomousDatabaseClones = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listAutonomousDatabaseClonesOperation()),
   );
 
 /** Lists the peer databases of the specified Autonomous Database. This call returns one page. Use listAutonomousDatabasePeersPages to read subsequent pages. */
 export const makeListAutonomousDatabasePeers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listAutonomousDatabasePeersOperation()),
+  );
+
+/** Lists the refreshable clones of the specified Autonomous Database. This call returns one page. Use listAutonomousDatabaseRefreshableClonesPages to read subsequent pages. */
+export const makeListAutonomousDatabaseRefreshableClones = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(odbService)(
+      listAutonomousDatabaseRefreshableClonesOperation(),
+    ),
   );
 
 /** Lists the available Oracle Database software versions for Autonomous Databases. This call returns one page. Use listAutonomousDatabaseVersionsPages to read subsequent pages. */
 export const makeListAutonomousDatabaseVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listAutonomousDatabaseVersionsOperation()),
   );
 
 /** Returns information about the Autonomous Databases owned by your Amazon Web Services account in the current Amazon Web Services Region. This call returns one page. Use listAutonomousDatabasesPages to read subsequent pages. */
 export const makeListAutonomousDatabases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listAutonomousDatabasesOperation()),
   );
 
 /** Lists all Autonomous VMs in an Autonomous VM cluster. This call returns one page. Use listAutonomousVirtualMachinesPages to read subsequent pages. */
 export const makeListAutonomousVirtualMachines = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listAutonomousVirtualMachinesOperation()),
   );
 
 /** Lists all Autonomous VM clusters in a specified Cloud Exadata infrastructure. This call returns one page. Use listCloudAutonomousVmClustersPages to read subsequent pages. */
 export const makeListCloudAutonomousVmClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listCloudAutonomousVmClustersOperation()),
   );
 
 /** Returns information about the Exadata infrastructures owned by your Amazon Web Services account. This call returns one page. Use listCloudExadataInfrastructuresPages to read subsequent pages. */
 export const makeListCloudExadataInfrastructures = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listCloudExadataInfrastructuresOperation()),
   );
 
 /** Returns information about the VM clusters owned by your Amazon Web Services account or only the ones on the specified Exadata infrastructure. This call returns one page. Use listCloudVmClustersPages to read subsequent pages. */
 export const makeListCloudVmClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listCloudVmClustersOperation()),
   );
 
 /** Returns information about the DB nodes for the specified VM cluster. This call returns one page. Use listDbNodesPages to read subsequent pages. */
 export const makeListDbNodes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listDbNodesOperation()),
   );
 
 /** Returns information about the database servers that belong to the specified Exadata infrastructure. This call returns one page. Use listDbServersPages to read subsequent pages. */
 export const makeListDbServers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listDbServersOperation()),
   );
 
 /** Returns information about the shapes that are available for an Exadata infrastructure. This call returns one page. Use listDbSystemShapesPages to read subsequent pages. */
 export const makeListDbSystemShapes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listDbSystemShapesOperation()),
   );
 
 /** Returns information about the Exascale VM clusters owned by your Amazon Web Services account. This call returns one page. Use listExadbVmClustersPages to read subsequent pages. */
 export const makeListExadbVmClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listExadbVmClustersOperation()),
   );
 
 /** Returns information about the Exascale storage vaults owned by your Amazon Web Services account. This call returns one page. Use listExascaleDbStorageVaultsPages to read subsequent pages. */
 export const makeListExascaleDbStorageVaults = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listExascaleDbStorageVaultsOperation()),
   );
 
 /** Returns information about the flex components that are available for an Exadata infrastructure. This call returns one page. Use listFlexComponentsPages to read subsequent pages. */
 export const makeListFlexComponents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listFlexComponentsOperation()),
   );
 
 /** Returns a list of the Oracle Grid Infrastructure (GI) minor versions for the specified major version. This call returns one page. Use listGiMinorVersionsPages to read subsequent pages. */
 export const makeListGiMinorVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listGiMinorVersionsOperation()),
   );
 
 /** Returns information about Oracle Grid Infrastructure (GI) software versions that are available for a VM cluster for the specified shape. This call returns one page. Use listGiVersionsPages to read subsequent pages. */
 export const makeListGiVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listGiVersionsOperation()),
   );
 
 /** Returns information about the ODB networks owned by your Amazon Web Services account. This call returns one page. Use listOdbNetworksPages to read subsequent pages. */
 export const makeListOdbNetworks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listOdbNetworksOperation()),
   );
 
 /** Lists all ODB peering connections or those associated with a specific ODB network. This call returns one page. Use listOdbPeeringConnectionsPages to read subsequent pages. */
 export const makeListOdbPeeringConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listOdbPeeringConnectionsOperation()),
   );
 
 /** Returns information about the system versions that are available for a VM cluster for the specified giVersion and shape. This call returns one page. Use listSystemVersionsPages to read subsequent pages. */
 export const makeListSystemVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listSystemVersionsOperation()),
   );
 
 /** Returns information about the tags applied to this resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(listTagsForResourceOperation()),
   );
 
 /** Reboots the specified Autonomous Database. */
 export const makeRebootAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(rebootAutonomousDatabaseOperation()),
   );
 
 /** Reboots the specified DB node in a VM cluster. */
 export const makeRebootDbNode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(rebootDbNodeOperation()),
   );
 
 /** Restores the specified Autonomous Database to a point in time. */
 export const makeRestoreAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(restoreAutonomousDatabaseOperation()),
   );
 
 /** Shrinks the storage of the specified Autonomous Database to reclaim unused space. */
 export const makeShrinkAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(shrinkAutonomousDatabaseOperation()),
   );
 
 /** Starts the specified Autonomous Database. */
 export const makeStartAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(startAutonomousDatabaseOperation()),
+  );
+
+/** Starts a refresh of the specified refreshable clone Autonomous Database with data from its source database. The refresh runs asynchronously. To track its progress, check the refreshableStatus of the Autonomous Database. */
+export const makeStartAutonomousDatabaseRefresh = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(odbService)(startAutonomousDatabaseRefreshOperation()),
   );
 
 /** Starts the specified DB node in a VM cluster. */
 export const makeStartDbNode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(startDbNodeOperation()),
   );
 
 /** Stops the specified Autonomous Database. */
 export const makeStopAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(stopAutonomousDatabaseOperation()),
   );
 
 /** Stops the specified DB node in a VM cluster. */
 export const makeStopDbNode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(stopDbNodeOperation()),
   );
 
 /** Performs a switchover of the specified Autonomous Database to a standby peer database. */
 export const makeSwitchoverAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(switchoverAutonomousDatabaseOperation()),
   );
 
 /** Applies tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(tagResourceOperation()),
   );
 
 /** Removes tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(untagResourceOperation()),
   );
 
 /** Updates the properties of an Autonomous Database. */
 export const makeUpdateAutonomousDatabase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(updateAutonomousDatabaseOperation()),
   );
 
 /** Updates the properties of an Autonomous Database backup. */
 export const makeUpdateAutonomousDatabaseBackup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(updateAutonomousDatabaseBackupOperation()),
+  );
+
+/** Updates the properties of the specified Autonomous VM cluster. */
+export const makeUpdateCloudAutonomousVmCluster = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(odbService)(updateCloudAutonomousVmClusterOperation()),
   );
 
 /** Updates the properties of an Exadata infrastructure resource. */
 export const makeUpdateCloudExadataInfrastructure = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(updateCloudExadataInfrastructureOperation()),
+  );
+
+/** Adds storage capacity to the specified Exadata infrastructure. */
+export const makeUpdateCloudExadataInfrastructureStorageCapacity = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(odbService)(
+      updateCloudExadataInfrastructureStorageCapacityOperation(),
+    ),
+  );
+
+/** Updates the properties of the specified VM cluster. */
+export const makeUpdateCloudVmCluster = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(odbService)(updateCloudVmClusterOperation()),
   );
 
 /** Updates the specified Exascale VM cluster. */
 export const makeUpdateExadbVmCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(updateExadbVmClusterOperation()),
   );
 
 /** Configures or updates the Exascale storage on an Exadata infrastructure. After you configure Exascale storage, you can create Exascale storage vaults on the infrastructure and VM clusters that use Exascale storage. */
 export const makeUpdateExascaleCloudExadataInfrastructure = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(
       updateExascaleCloudExadataInfrastructureOperation(),
     ),
@@ -3110,24 +3372,24 @@ export const makeUpdateExascaleCloudExadataInfrastructure = () =>
 
 /** Updates the specified Exascale storage vault. */
 export const makeUpdateExascaleDbStorageVault = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(updateExascaleDbStorageVaultOperation()),
   );
 
 /** Updates properties of a specified ODB network. */
 export const makeUpdateOdbNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(updateOdbNetworkOperation()),
   );
 
 /** Modifies the settings of an Oracle Database@Amazon Web Services peering connection. You can update the display name and add or remove CIDR blocks from the peering connection. */
 export const makeUpdateOdbPeeringConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(odbService)(updateOdbPeeringConnectionOperation()),
   );
 
 /** The makeodbClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeodbClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makeodbClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(odbService);
   const bindOperationPages = aws.bindOperationPages(odbService);
   const listAutonomousDatabaseBackupsOperationDefinition =
@@ -3138,6 +3400,8 @@ export const makeodbClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     listAutonomousDatabaseClonesOperation();
   const listAutonomousDatabasePeersOperationDefinition =
     listAutonomousDatabasePeersOperation();
+  const listAutonomousDatabaseRefreshableClonesOperationDefinition =
+    listAutonomousDatabaseRefreshableClonesOperation();
   const listAutonomousDatabaseVersionsOperationDefinition =
     listAutonomousDatabaseVersionsOperation();
   const listAutonomousDatabasesOperationDefinition =
@@ -3170,6 +3434,10 @@ export const makeodbClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     /** Associates an Amazon Web Services Identity and Access Management (IAM) service role with a specified resource to enable Amazon Web Services service integration. Success means AWS accepted the request. */
     associateIamRoleToResource: bindOperation(
       associateIamRoleToResourceOperation(),
+    ),
+    /** Adds virtual machines to the specified VM cluster. */
+    associateVirtualMachinesToCloudVmCluster: bindOperation(
+      associateVirtualMachinesToCloudVmClusterOperation(),
     ),
     /** Adds virtual machines to the specified Exascale VM cluster. */
     associateVirtualMachinesToExadbVmCluster: bindOperation(
@@ -3243,6 +3511,10 @@ export const makeodbClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     disassociateIamRoleFromResource: bindOperation(
       disassociateIamRoleFromResourceOperation(),
     ),
+    /** Removes virtual machines from the specified VM cluster. */
+    disassociateVirtualMachinesFromCloudVmCluster: bindOperation(
+      disassociateVirtualMachinesFromCloudVmClusterOperation(),
+    ),
     /** Removes virtual machines from the specified Exascale VM cluster. */
     disassociateVirtualMachinesFromExadbVmCluster: bindOperation(
       disassociateVirtualMachinesFromExadbVmClusterOperation(),
@@ -3308,6 +3580,10 @@ export const makeodbClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     /** Lists the peer databases of the specified Autonomous Database. This call returns one page. Use listAutonomousDatabasePeersPages to read subsequent pages. */
     listAutonomousDatabasePeers: bindOperation(
       listAutonomousDatabasePeersOperationDefinition,
+    ),
+    /** Lists the refreshable clones of the specified Autonomous Database. This call returns one page. Use listAutonomousDatabaseRefreshableClonesPages to read subsequent pages. */
+    listAutonomousDatabaseRefreshableClones: bindOperation(
+      listAutonomousDatabaseRefreshableClonesOperationDefinition,
     ),
     /** Lists the available Oracle Database software versions for Autonomous Databases. This call returns one page. Use listAutonomousDatabaseVersionsPages to read subsequent pages. */
     listAutonomousDatabaseVersions: bindOperation(
@@ -3375,6 +3651,10 @@ export const makeodbClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     ),
     /** Starts the specified Autonomous Database. */
     startAutonomousDatabase: bindOperation(startAutonomousDatabaseOperation()),
+    /** Starts a refresh of the specified refreshable clone Autonomous Database with data from its source database. The refresh runs asynchronously. To track its progress, check the refreshableStatus of the Autonomous Database. */
+    startAutonomousDatabaseRefresh: bindOperation(
+      startAutonomousDatabaseRefreshOperation(),
+    ),
     /** Starts the specified DB node in a VM cluster. */
     startDbNode: bindOperation(startDbNodeOperation()),
     /** Stops the specified Autonomous Database. */
@@ -3397,10 +3677,20 @@ export const makeodbClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     updateAutonomousDatabaseBackup: bindOperation(
       updateAutonomousDatabaseBackupOperation(),
     ),
+    /** Updates the properties of the specified Autonomous VM cluster. */
+    updateCloudAutonomousVmCluster: bindOperation(
+      updateCloudAutonomousVmClusterOperation(),
+    ),
     /** Updates the properties of an Exadata infrastructure resource. */
     updateCloudExadataInfrastructure: bindOperation(
       updateCloudExadataInfrastructureOperation(),
     ),
+    /** Adds storage capacity to the specified Exadata infrastructure. */
+    updateCloudExadataInfrastructureStorageCapacity: bindOperation(
+      updateCloudExadataInfrastructureStorageCapacityOperation(),
+    ),
+    /** Updates the properties of the specified VM cluster. */
+    updateCloudVmCluster: bindOperation(updateCloudVmClusterOperation()),
     /** Updates the specified Exascale VM cluster. */
     updateExadbVmCluster: bindOperation(updateExadbVmClusterOperation()),
     /** Configures or updates the Exascale storage on an Exadata infrastructure. After you configure Exascale storage, you can create Exascale storage vaults on the infrastructure and VM clusters that use Exascale storage. */
@@ -3432,6 +3722,10 @@ export const makeodbClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listAutonomousDatabasePeersPages: bindOperationPages(
       listAutonomousDatabasePeersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAutonomousDatabaseRefreshableClonesPages: bindOperationPages(
+      listAutonomousDatabaseRefreshableClonesOperationDefinition,
     ),
     /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
     listAutonomousDatabaseVersionsPages: bindOperationPages(

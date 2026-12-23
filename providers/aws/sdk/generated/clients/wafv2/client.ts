@@ -1,9 +1,146 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AssociateWebACLRequest,
+  CheckCapacityRequest,
+  CheckCapacityResponse,
+  CreateAPIKeyRequest,
+  CreateAPIKeyResponse,
+  CreateIPSetRequest,
+  CreateIPSetResponse,
+  CreateRegexPatternSetRequest,
+  CreateRegexPatternSetResponse,
+  CreateRuleGroupRequest,
+  CreateRuleGroupResponse,
+  CreateWebACLRequest,
+  CreateWebACLResponse,
+  DeleteAPIKeyRequest,
+  DeleteFirewallManagerRuleGroupsRequest,
+  DeleteFirewallManagerRuleGroupsResponse,
+  DeleteIPSetRequest,
+  DeleteLoggingConfigurationRequest,
+  DeletePermissionPolicyRequest,
+  DeleteRegexPatternSetRequest,
+  DeleteRuleGroupRequest,
+  DeleteWebACLRequest,
+  DescribeAllManagedProductsRequest,
+  DescribeAllManagedProductsResponse,
+  DescribeManagedProductsByVendorRequest,
+  DescribeManagedProductsByVendorResponse,
+  DescribeManagedRuleGroupRequest,
+  DescribeManagedRuleGroupResponse,
+  DisassociateWebACLRequest,
+  GenerateMobileSdkReleaseUrlRequest,
+  GenerateMobileSdkReleaseUrlResponse,
+  GetDecryptedAPIKeyRequest,
+  GetDecryptedAPIKeyResponse,
+  GetEventActorRequest,
+  GetEventActorResponse,
+  GetEventRequest,
+  GetEventResponse,
+  GetIPSetRequest,
+  GetIPSetResponse,
+  GetLoggingConfigurationRequest,
+  GetLoggingConfigurationResponse,
+  GetManagedRuleSetRequest,
+  GetManagedRuleSetResponse,
+  GetMobileSdkReleaseRequest,
+  GetMobileSdkReleaseResponse,
+  GetPermissionPolicyRequest,
+  GetPermissionPolicyResponse,
+  GetRateBasedStatementManagedKeysRequest,
+  GetRateBasedStatementManagedKeysResponse,
+  GetRegexPatternSetRequest,
+  GetRegexPatternSetResponse,
+  GetRevenueStatisticsRequest,
+  GetRevenueStatisticsResponse,
+  GetRevenueStatisticsSummaryRequest,
+  GetRevenueStatisticsSummaryResponse,
+  GetRevenueStatisticsTimeSeriesRequest,
+  GetRevenueStatisticsTimeSeriesResponse,
+  GetRuleGroupRequest,
+  GetRuleGroupResponse,
+  GetSampledRequestsRequest,
+  GetSampledRequestsResponse,
+  GetTopPathStatisticsByTrafficRequest,
+  GetTopPathStatisticsByTrafficResponse,
+  GetWebACLForResourceRequest,
+  GetWebACLForResourceResponse,
+  GetWebACLRequest,
+  GetWebACLResponse,
+  ListAPIKeysRequest,
+  ListAPIKeysResponse,
+  ListAvailableManagedRuleGroupsRequest,
+  ListAvailableManagedRuleGroupsResponse,
+  ListAvailableManagedRuleGroupVersionsRequest,
+  ListAvailableManagedRuleGroupVersionsResponse,
+  ListEventActorsRequest,
+  ListEventActorsResponse,
+  ListEventsByWebACLRequest,
+  ListEventsByWebACLResponse,
+  ListEventsRequest,
+  ListEventsResponse,
+  ListIPSetsRequest,
+  ListIPSetsResponse,
+  ListLoggingConfigurationsRequest,
+  ListLoggingConfigurationsResponse,
+  ListManagedRuleSetsRequest,
+  ListManagedRuleSetsResponse,
+  ListMobileSdkReleasesRequest,
+  ListMobileSdkReleasesResponse,
+  ListRegexPatternSetsRequest,
+  ListRegexPatternSetsResponse,
+  ListResourcesForWebACLRequest,
+  ListResourcesForWebACLResponse,
+  ListRuleGroupsRequest,
+  ListRuleGroupsResponse,
+  ListSettlementRecordsRequest,
+  ListSettlementRecordsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListWebACLsRequest,
+  ListWebACLsResponse,
+  PutLoggingConfigurationRequest,
+  PutLoggingConfigurationResponse,
+  PutManagedRuleSetVersionsRequest,
+  PutManagedRuleSetVersionsResponse,
+  PutPermissionPolicyRequest,
+  TagResourceRequest,
+  UntagResourceRequest,
+  UpdateIPSetRequest,
+  UpdateIPSetResponse,
+  UpdateManagedRuleSetVersionExpiryDateRequest,
+  UpdateManagedRuleSetVersionExpiryDateResponse,
+  UpdateRegexPatternSetRequest,
+  UpdateRegexPatternSetResponse,
+  UpdateRuleGroupRequest,
+  UpdateRuleGroupResponse,
+  UpdateWebACLRequest,
+  UpdateWebACLResponse,
+  WAFAssociatedItemException,
+  WAFConfigurationWarningException,
+  WAFDuplicateItemException,
+  WAFExpiredManagedRuleGroupVersionException,
+  WAFFeatureNotIncludedInPricingPlanException,
+  WAFInternalErrorException,
+  WAFInvalidOperationException,
+  WAFInvalidParameterException,
+  WAFInvalidPermissionPolicyException,
+  WAFInvalidResourceException,
+  WAFLimitsExceededException,
+  WAFLogDestinationPermissionIssueException,
+  WAFNonexistentItemException,
+  WAFOptimisticLockException,
+  WAFServiceLinkedRoleErrorException,
+  WAFSubscriptionNotFoundException,
+  WAFTagOperationException,
+  WAFTagOperationInternalErrorException,
+  WAFUnavailableEntityException,
+  WAFUnsupportedAggregateKeyTypeException,
+} from "./schemas.js";
 
 export const wafv2Service: AwsServiceDefinition = {
   service: "com.amazonaws.wafv2#AWSWAF_20190729",
@@ -135,121 +272,121 @@ export const wafv2Service: AwsServiceDefinition = {
 const wafv2ErrorWAFFeatureNotIncludedInPricingPlanException = {
   name: "WAFFeatureNotIncludedInPricingPlanException",
   retryable: null,
-  schema: Schemas.WAFFeatureNotIncludedInPricingPlanException,
+  schema: WAFFeatureNotIncludedInPricingPlanException,
 };
 
 const wafv2ErrorWAFInvalidOperationException = {
   name: "WAFInvalidOperationException",
   retryable: null,
-  schema: Schemas.WAFInvalidOperationException,
+  schema: WAFInvalidOperationException,
 };
 
 const wafv2ErrorWAFInvalidParameterException = {
   name: "WAFInvalidParameterException",
   retryable: null,
-  schema: Schemas.WAFInvalidParameterException,
+  schema: WAFInvalidParameterException,
 };
 
 const wafv2ErrorWAFLimitsExceededException = {
   name: "WAFLimitsExceededException",
   retryable: null,
-  schema: Schemas.WAFLimitsExceededException,
+  schema: WAFLimitsExceededException,
 };
 
 const wafv2ErrorWAFNonexistentItemException = {
   name: "WAFNonexistentItemException",
   retryable: null,
-  schema: Schemas.WAFNonexistentItemException,
+  schema: WAFNonexistentItemException,
 };
 
 const wafv2ErrorWAFUnavailableEntityException = {
   name: "WAFUnavailableEntityException",
   retryable: null,
-  schema: Schemas.WAFUnavailableEntityException,
+  schema: WAFUnavailableEntityException,
 };
 
 const wafv2ErrorWAFInternalErrorException = {
   name: "WAFInternalErrorException",
   retryable: null,
-  schema: Schemas.WAFInternalErrorException,
+  schema: WAFInternalErrorException,
 };
 
 const wafv2ErrorWAFExpiredManagedRuleGroupVersionException = {
   name: "WAFExpiredManagedRuleGroupVersionException",
   retryable: null,
-  schema: Schemas.WAFExpiredManagedRuleGroupVersionException,
+  schema: WAFExpiredManagedRuleGroupVersionException,
 };
 
 const wafv2ErrorWAFInvalidResourceException = {
   name: "WAFInvalidResourceException",
   retryable: null,
-  schema: Schemas.WAFInvalidResourceException,
+  schema: WAFInvalidResourceException,
 };
 
 const wafv2ErrorWAFSubscriptionNotFoundException = {
   name: "WAFSubscriptionNotFoundException",
   retryable: null,
-  schema: Schemas.WAFSubscriptionNotFoundException,
+  schema: WAFSubscriptionNotFoundException,
 };
 
 const wafv2ErrorWAFDuplicateItemException = {
   name: "WAFDuplicateItemException",
   retryable: null,
-  schema: Schemas.WAFDuplicateItemException,
+  schema: WAFDuplicateItemException,
 };
 
 const wafv2ErrorWAFOptimisticLockException = {
   name: "WAFOptimisticLockException",
   retryable: null,
-  schema: Schemas.WAFOptimisticLockException,
+  schema: WAFOptimisticLockException,
 };
 
 const wafv2ErrorWAFTagOperationException = {
   name: "WAFTagOperationException",
   retryable: null,
-  schema: Schemas.WAFTagOperationException,
+  schema: WAFTagOperationException,
 };
 
 const wafv2ErrorWAFTagOperationInternalErrorException = {
   name: "WAFTagOperationInternalErrorException",
   retryable: null,
-  schema: Schemas.WAFTagOperationInternalErrorException,
+  schema: WAFTagOperationInternalErrorException,
 };
 
 const wafv2ErrorWAFConfigurationWarningException = {
   name: "WAFConfigurationWarningException",
   retryable: null,
-  schema: Schemas.WAFConfigurationWarningException,
+  schema: WAFConfigurationWarningException,
 };
 
 const wafv2ErrorWAFAssociatedItemException = {
   name: "WAFAssociatedItemException",
   retryable: null,
-  schema: Schemas.WAFAssociatedItemException,
+  schema: WAFAssociatedItemException,
 };
 
 const wafv2ErrorWAFUnsupportedAggregateKeyTypeException = {
   name: "WAFUnsupportedAggregateKeyTypeException",
   retryable: null,
-  schema: Schemas.WAFUnsupportedAggregateKeyTypeException,
+  schema: WAFUnsupportedAggregateKeyTypeException,
 };
 
 const wafv2ErrorWAFLogDestinationPermissionIssueException = {
   name: "WAFLogDestinationPermissionIssueException",
   retryable: null,
-  schema: Schemas.WAFLogDestinationPermissionIssueException,
+  schema: WAFLogDestinationPermissionIssueException,
 };
 
 const wafv2ErrorWAFServiceLinkedRoleErrorException = {
   name: "WAFServiceLinkedRoleErrorException",
   retryable: null,
-  schema: Schemas.WAFServiceLinkedRoleErrorException,
+  schema: WAFServiceLinkedRoleErrorException,
 };
 
 const wafv2ErrorWAFInvalidPermissionPolicyException = {
   name: "WAFInvalidPermissionPolicyException",
   retryable: null,
-  schema: Schemas.WAFInvalidPermissionPolicyException,
+  schema: WAFInvalidPermissionPolicyException,
 };
 
 const associateWebACLOperation = () =>
@@ -262,13 +399,13 @@ const associateWebACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateWebACLRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateWebACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateWebACLRequest,
+    input: AssociateWebACLRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFFeatureNotIncludedInPricingPlanException,
@@ -291,14 +428,14 @@ const checkCapacityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CheckCapacityRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CheckCapacityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CheckCapacityRequest,
-    output: Schemas.CheckCapacityResponse,
+    input: CheckCapacityRequest,
+    output: CheckCapacityResponse,
     errors: [
       wafv2ErrorWAFExpiredManagedRuleGroupVersionException,
       wafv2ErrorWAFInvalidOperationException,
@@ -322,14 +459,14 @@ const createAPIKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateAPIKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateAPIKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateAPIKeyRequest,
-    output: Schemas.CreateAPIKeyResponse,
+    input: CreateAPIKeyRequest,
+    output: CreateAPIKeyResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -348,14 +485,14 @@ const createIPSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateIPSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateIPSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateIPSetRequest,
-    output: Schemas.CreateIPSetResponse,
+    input: CreateIPSetRequest,
+    output: CreateIPSetResponse,
     errors: [
       wafv2ErrorWAFDuplicateItemException,
       wafv2ErrorWAFInvalidOperationException,
@@ -378,14 +515,14 @@ const createRegexPatternSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateRegexPatternSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateRegexPatternSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateRegexPatternSetRequest,
-    output: Schemas.CreateRegexPatternSetResponse,
+    input: CreateRegexPatternSetRequest,
+    output: CreateRegexPatternSetResponse,
     errors: [
       wafv2ErrorWAFDuplicateItemException,
       wafv2ErrorWAFInvalidOperationException,
@@ -408,14 +545,14 @@ const createRuleGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateRuleGroupRequest,
-    output: Schemas.CreateRuleGroupResponse,
+    input: CreateRuleGroupRequest,
+    output: CreateRuleGroupResponse,
     errors: [
       wafv2ErrorWAFDuplicateItemException,
       wafv2ErrorWAFInvalidOperationException,
@@ -441,14 +578,14 @@ const createWebACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateWebACLRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateWebACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateWebACLRequest,
-    output: Schemas.CreateWebACLResponse,
+    input: CreateWebACLRequest,
+    output: CreateWebACLResponse,
     errors: [
       wafv2ErrorWAFConfigurationWarningException,
       wafv2ErrorWAFDuplicateItemException,
@@ -477,13 +614,13 @@ const deleteAPIKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteAPIKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAPIKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteAPIKeyRequest,
+    input: DeleteAPIKeyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFInvalidOperationException,
@@ -504,14 +641,14 @@ const deleteFirewallManagerRuleGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteFirewallManagerRuleGroupsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteFirewallManagerRuleGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteFirewallManagerRuleGroupsRequest,
-    output: Schemas.DeleteFirewallManagerRuleGroupsResponse,
+    input: DeleteFirewallManagerRuleGroupsRequest,
+    output: DeleteFirewallManagerRuleGroupsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -531,13 +668,13 @@ const deleteIPSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteIPSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteIPSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteIPSetRequest,
+    input: DeleteIPSetRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFAssociatedItemException,
@@ -561,13 +698,13 @@ const deleteLoggingConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteLoggingConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteLoggingConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteLoggingConfigurationRequest,
+    input: DeleteLoggingConfigurationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFInvalidOperationException,
@@ -588,13 +725,13 @@ const deletePermissionPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeletePermissionPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeletePermissionPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeletePermissionPolicyRequest,
+    input: DeletePermissionPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFInvalidParameterException,
@@ -613,13 +750,13 @@ const deleteRegexPatternSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRegexPatternSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRegexPatternSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRegexPatternSetRequest,
+    input: DeleteRegexPatternSetRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFAssociatedItemException,
@@ -643,13 +780,13 @@ const deleteRuleGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRuleGroupRequest,
+    input: DeleteRuleGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFAssociatedItemException,
@@ -673,13 +810,13 @@ const deleteWebACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteWebACLRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteWebACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteWebACLRequest,
+    input: DeleteWebACLRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFAssociatedItemException,
@@ -703,14 +840,14 @@ const describeAllManagedProductsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeAllManagedProductsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAllManagedProductsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeAllManagedProductsRequest,
-    output: Schemas.DescribeAllManagedProductsResponse,
+    input: DescribeAllManagedProductsRequest,
+    output: DescribeAllManagedProductsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -728,14 +865,14 @@ const describeManagedProductsByVendorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeManagedProductsByVendorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeManagedProductsByVendorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeManagedProductsByVendorRequest,
-    output: Schemas.DescribeManagedProductsByVendorResponse,
+    input: DescribeManagedProductsByVendorRequest,
+    output: DescribeManagedProductsByVendorResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -753,14 +890,14 @@ const describeManagedRuleGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeManagedRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeManagedRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeManagedRuleGroupRequest,
-    output: Schemas.DescribeManagedRuleGroupResponse,
+    input: DescribeManagedRuleGroupRequest,
+    output: DescribeManagedRuleGroupResponse,
     errors: [
       wafv2ErrorWAFExpiredManagedRuleGroupVersionException,
       wafv2ErrorWAFInvalidOperationException,
@@ -781,13 +918,13 @@ const disassociateWebACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateWebACLRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateWebACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateWebACLRequest,
+    input: DisassociateWebACLRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFInvalidOperationException,
@@ -807,14 +944,14 @@ const generateMobileSdkReleaseUrlOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GenerateMobileSdkReleaseUrlRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GenerateMobileSdkReleaseUrlRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GenerateMobileSdkReleaseUrlRequest,
-    output: Schemas.GenerateMobileSdkReleaseUrlResponse,
+    input: GenerateMobileSdkReleaseUrlRequest,
+    output: GenerateMobileSdkReleaseUrlResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -833,18 +970,70 @@ const getDecryptedAPIKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDecryptedAPIKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDecryptedAPIKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDecryptedAPIKeyRequest,
-    output: Schemas.GetDecryptedAPIKeyResponse,
+    input: GetDecryptedAPIKeyRequest,
+    output: GetDecryptedAPIKeyResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
       wafv2ErrorWAFInvalidResourceException,
+      wafv2ErrorWAFNonexistentItemException,
+      wafv2ErrorWAFInternalErrorException,
+    ],
+  }) as const;
+
+const getEventOperation = () =>
+  ({
+    name: "GetEvent",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSWAF_20190729.GetEvent",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetEventRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetEventRequest,
+    output: GetEventResponse,
+    errors: [
+      wafv2ErrorWAFInvalidOperationException,
+      wafv2ErrorWAFInvalidParameterException,
+      wafv2ErrorWAFNonexistentItemException,
+      wafv2ErrorWAFInternalErrorException,
+    ],
+  }) as const;
+
+const getEventActorOperation = () =>
+  ({
+    name: "GetEventActor",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSWAF_20190729.GetEventActor",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetEventActorRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetEventActorRequest,
+    output: GetEventActorResponse,
+    errors: [
+      wafv2ErrorWAFInvalidOperationException,
+      wafv2ErrorWAFInvalidParameterException,
       wafv2ErrorWAFNonexistentItemException,
       wafv2ErrorWAFInternalErrorException,
     ],
@@ -860,14 +1049,14 @@ const getIPSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetIPSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetIPSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetIPSetRequest,
-    output: Schemas.GetIPSetResponse,
+    input: GetIPSetRequest,
+    output: GetIPSetResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -886,14 +1075,14 @@ const getLoggingConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetLoggingConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLoggingConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLoggingConfigurationRequest,
-    output: Schemas.GetLoggingConfigurationResponse,
+    input: GetLoggingConfigurationRequest,
+    output: GetLoggingConfigurationResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -912,14 +1101,14 @@ const getManagedRuleSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetManagedRuleSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetManagedRuleSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetManagedRuleSetRequest,
-    output: Schemas.GetManagedRuleSetResponse,
+    input: GetManagedRuleSetRequest,
+    output: GetManagedRuleSetResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -938,14 +1127,14 @@ const getMobileSdkReleaseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetMobileSdkReleaseRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetMobileSdkReleaseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetMobileSdkReleaseRequest,
-    output: Schemas.GetMobileSdkReleaseResponse,
+    input: GetMobileSdkReleaseRequest,
+    output: GetMobileSdkReleaseResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -964,14 +1153,14 @@ const getPermissionPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetPermissionPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetPermissionPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetPermissionPolicyRequest,
-    output: Schemas.GetPermissionPolicyResponse,
+    input: GetPermissionPolicyRequest,
+    output: GetPermissionPolicyResponse,
     errors: [
       wafv2ErrorWAFInvalidParameterException,
       wafv2ErrorWAFNonexistentItemException,
@@ -989,14 +1178,14 @@ const getRateBasedStatementManagedKeysOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRateBasedStatementManagedKeysRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRateBasedStatementManagedKeysRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRateBasedStatementManagedKeysRequest,
-    output: Schemas.GetRateBasedStatementManagedKeysResponse,
+    input: GetRateBasedStatementManagedKeysRequest,
+    output: GetRateBasedStatementManagedKeysResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1016,14 +1205,14 @@ const getRegexPatternSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRegexPatternSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRegexPatternSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRegexPatternSetRequest,
-    output: Schemas.GetRegexPatternSetResponse,
+    input: GetRegexPatternSetRequest,
+    output: GetRegexPatternSetResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1042,14 +1231,14 @@ const getRevenueStatisticsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRevenueStatisticsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRevenueStatisticsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRevenueStatisticsRequest,
-    output: Schemas.GetRevenueStatisticsResponse,
+    input: GetRevenueStatisticsRequest,
+    output: GetRevenueStatisticsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1068,14 +1257,14 @@ const getRevenueStatisticsSummaryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRevenueStatisticsSummaryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRevenueStatisticsSummaryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRevenueStatisticsSummaryRequest,
-    output: Schemas.GetRevenueStatisticsSummaryResponse,
+    input: GetRevenueStatisticsSummaryRequest,
+    output: GetRevenueStatisticsSummaryResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1094,14 +1283,14 @@ const getRevenueStatisticsTimeSeriesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRevenueStatisticsTimeSeriesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRevenueStatisticsTimeSeriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRevenueStatisticsTimeSeriesRequest,
-    output: Schemas.GetRevenueStatisticsTimeSeriesResponse,
+    input: GetRevenueStatisticsTimeSeriesRequest,
+    output: GetRevenueStatisticsTimeSeriesResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1120,14 +1309,14 @@ const getRuleGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetRuleGroupRequest,
-    output: Schemas.GetRuleGroupResponse,
+    input: GetRuleGroupRequest,
+    output: GetRuleGroupResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1146,14 +1335,14 @@ const getSampledRequestsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetSampledRequestsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetSampledRequestsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetSampledRequestsRequest,
-    output: Schemas.GetSampledRequestsResponse,
+    input: GetSampledRequestsRequest,
+    output: GetSampledRequestsResponse,
     errors: [
       wafv2ErrorWAFInvalidParameterException,
       wafv2ErrorWAFNonexistentItemException,
@@ -1171,14 +1360,14 @@ const getTopPathStatisticsByTrafficOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetTopPathStatisticsByTrafficRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetTopPathStatisticsByTrafficRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetTopPathStatisticsByTrafficRequest,
-    output: Schemas.GetTopPathStatisticsByTrafficResponse,
+    input: GetTopPathStatisticsByTrafficRequest,
+    output: GetTopPathStatisticsByTrafficResponse,
     errors: [
       wafv2ErrorWAFFeatureNotIncludedInPricingPlanException,
       wafv2ErrorWAFInvalidOperationException,
@@ -1198,14 +1387,14 @@ const getWebACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetWebACLRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetWebACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetWebACLRequest,
-    output: Schemas.GetWebACLResponse,
+    input: GetWebACLRequest,
+    output: GetWebACLResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1224,14 +1413,14 @@ const getWebACLForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetWebACLForResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetWebACLForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetWebACLForResourceRequest,
-    output: Schemas.GetWebACLForResourceResponse,
+    input: GetWebACLForResourceRequest,
+    output: GetWebACLForResourceResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1251,14 +1440,14 @@ const listAPIKeysOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListAPIKeysRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAPIKeysRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAPIKeysRequest,
-    output: Schemas.ListAPIKeysResponse,
+    input: ListAPIKeysRequest,
+    output: ListAPIKeysResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1277,14 +1466,14 @@ const listAvailableManagedRuleGroupVersionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListAvailableManagedRuleGroupVersionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAvailableManagedRuleGroupVersionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAvailableManagedRuleGroupVersionsRequest,
-    output: Schemas.ListAvailableManagedRuleGroupVersionsResponse,
+    input: ListAvailableManagedRuleGroupVersionsRequest,
+    output: ListAvailableManagedRuleGroupVersionsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1303,17 +1492,93 @@ const listAvailableManagedRuleGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListAvailableManagedRuleGroupsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAvailableManagedRuleGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAvailableManagedRuleGroupsRequest,
-    output: Schemas.ListAvailableManagedRuleGroupsResponse,
+    input: ListAvailableManagedRuleGroupsRequest,
+    output: ListAvailableManagedRuleGroupsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
+      wafv2ErrorWAFInternalErrorException,
+    ],
+  }) as const;
+
+const listEventActorsOperation = () =>
+  ({
+    name: "ListEventActors",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSWAF_20190729.ListEventActors",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ListEventActorsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListEventActorsRequest,
+    output: ListEventActorsResponse,
+    errors: [
+      wafv2ErrorWAFInvalidOperationException,
+      wafv2ErrorWAFInvalidParameterException,
+      wafv2ErrorWAFInternalErrorException,
+    ],
+  }) as const;
+
+const listEventsOperation = () =>
+  ({
+    name: "ListEvents",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSWAF_20190729.ListEvents",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ListEventsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListEventsRequest,
+    output: ListEventsResponse,
+    errors: [
+      wafv2ErrorWAFInvalidOperationException,
+      wafv2ErrorWAFInvalidParameterException,
+      wafv2ErrorWAFInternalErrorException,
+    ],
+  }) as const;
+
+const listEventsByWebACLOperation = () =>
+  ({
+    name: "ListEventsByWebACL",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSWAF_20190729.ListEventsByWebACL",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ListEventsByWebACLRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListEventsByWebACLRequest,
+    output: ListEventsByWebACLResponse,
+    errors: [
+      wafv2ErrorWAFInvalidOperationException,
+      wafv2ErrorWAFInvalidParameterException,
+      wafv2ErrorWAFNonexistentItemException,
       wafv2ErrorWAFInternalErrorException,
     ],
   }) as const;
@@ -1328,14 +1593,14 @@ const listIPSetsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListIPSetsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListIPSetsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListIPSetsRequest,
-    output: Schemas.ListIPSetsResponse,
+    input: ListIPSetsRequest,
+    output: ListIPSetsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1353,14 +1618,14 @@ const listLoggingConfigurationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListLoggingConfigurationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListLoggingConfigurationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListLoggingConfigurationsRequest,
-    output: Schemas.ListLoggingConfigurationsResponse,
+    input: ListLoggingConfigurationsRequest,
+    output: ListLoggingConfigurationsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1378,14 +1643,14 @@ const listManagedRuleSetsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListManagedRuleSetsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListManagedRuleSetsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListManagedRuleSetsRequest,
-    output: Schemas.ListManagedRuleSetsResponse,
+    input: ListManagedRuleSetsRequest,
+    output: ListManagedRuleSetsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1403,14 +1668,14 @@ const listMobileSdkReleasesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListMobileSdkReleasesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListMobileSdkReleasesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListMobileSdkReleasesRequest,
-    output: Schemas.ListMobileSdkReleasesResponse,
+    input: ListMobileSdkReleasesRequest,
+    output: ListMobileSdkReleasesResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1428,14 +1693,14 @@ const listRegexPatternSetsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListRegexPatternSetsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListRegexPatternSetsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListRegexPatternSetsRequest,
-    output: Schemas.ListRegexPatternSetsResponse,
+    input: ListRegexPatternSetsRequest,
+    output: ListRegexPatternSetsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1453,14 +1718,14 @@ const listResourcesForWebACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListResourcesForWebACLRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResourcesForWebACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResourcesForWebACLRequest,
-    output: Schemas.ListResourcesForWebACLResponse,
+    input: ListResourcesForWebACLRequest,
+    output: ListResourcesForWebACLResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1479,14 +1744,14 @@ const listRuleGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListRuleGroupsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListRuleGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListRuleGroupsRequest,
-    output: Schemas.ListRuleGroupsResponse,
+    input: ListRuleGroupsRequest,
+    output: ListRuleGroupsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1504,14 +1769,14 @@ const listSettlementRecordsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListSettlementRecordsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSettlementRecordsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSettlementRecordsRequest,
-    output: Schemas.ListSettlementRecordsResponse,
+    input: ListSettlementRecordsRequest,
+    output: ListSettlementRecordsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1530,14 +1795,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1558,14 +1823,14 @@ const listWebACLsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListWebACLsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListWebACLsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListWebACLsRequest,
-    output: Schemas.ListWebACLsResponse,
+    input: ListWebACLsRequest,
+    output: ListWebACLsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1583,14 +1848,14 @@ const putLoggingConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutLoggingConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutLoggingConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutLoggingConfigurationRequest,
-    output: Schemas.PutLoggingConfigurationResponse,
+    input: PutLoggingConfigurationRequest,
+    output: PutLoggingConfigurationResponse,
     errors: [
       wafv2ErrorWAFFeatureNotIncludedInPricingPlanException,
       wafv2ErrorWAFInvalidOperationException,
@@ -1614,14 +1879,14 @@ const putManagedRuleSetVersionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutManagedRuleSetVersionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutManagedRuleSetVersionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutManagedRuleSetVersionsRequest,
-    output: Schemas.PutManagedRuleSetVersionsResponse,
+    input: PutManagedRuleSetVersionsRequest,
+    output: PutManagedRuleSetVersionsResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1641,13 +1906,13 @@ const putPermissionPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutPermissionPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutPermissionPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutPermissionPolicyRequest,
+    input: PutPermissionPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFInvalidParameterException,
@@ -1667,13 +1932,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFInvalidOperationException,
@@ -1696,13 +1961,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       wafv2ErrorWAFInvalidOperationException,
@@ -1724,14 +1989,14 @@ const updateIPSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateIPSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateIPSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateIPSetRequest,
-    output: Schemas.UpdateIPSetResponse,
+    input: UpdateIPSetRequest,
+    output: UpdateIPSetResponse,
     errors: [
       wafv2ErrorWAFDuplicateItemException,
       wafv2ErrorWAFInvalidOperationException,
@@ -1753,14 +2018,14 @@ const updateManagedRuleSetVersionExpiryDateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateManagedRuleSetVersionExpiryDateRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateManagedRuleSetVersionExpiryDateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateManagedRuleSetVersionExpiryDateRequest,
-    output: Schemas.UpdateManagedRuleSetVersionExpiryDateResponse,
+    input: UpdateManagedRuleSetVersionExpiryDateRequest,
+    output: UpdateManagedRuleSetVersionExpiryDateResponse,
     errors: [
       wafv2ErrorWAFInvalidOperationException,
       wafv2ErrorWAFInvalidParameterException,
@@ -1780,14 +2045,14 @@ const updateRegexPatternSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateRegexPatternSetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateRegexPatternSetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateRegexPatternSetRequest,
-    output: Schemas.UpdateRegexPatternSetResponse,
+    input: UpdateRegexPatternSetRequest,
+    output: UpdateRegexPatternSetResponse,
     errors: [
       wafv2ErrorWAFDuplicateItemException,
       wafv2ErrorWAFInvalidOperationException,
@@ -1809,14 +2074,14 @@ const updateRuleGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateRuleGroupRequest,
-    output: Schemas.UpdateRuleGroupResponse,
+    input: UpdateRuleGroupRequest,
+    output: UpdateRuleGroupResponse,
     errors: [
       wafv2ErrorWAFConfigurationWarningException,
       wafv2ErrorWAFDuplicateItemException,
@@ -1841,14 +2106,14 @@ const updateWebACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateWebACLRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateWebACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateWebACLRequest,
-    output: Schemas.UpdateWebACLResponse,
+    input: UpdateWebACLRequest,
+    output: UpdateWebACLResponse,
     errors: [
       wafv2ErrorWAFConfigurationWarningException,
       wafv2ErrorWAFDuplicateItemException,
@@ -1868,163 +2133,171 @@ const updateWebACLOperation = () =>
 
 /** Associates a web ACL with a resource, to protect the resource. Success means AWS accepted the request. */
 export const makeAssociateWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(associateWebACLOperation()),
   );
 
 /** Returns the web ACL capacity unit (WCU) requirements for a specified scope and set of rules. You can use this to check the capacity requirements for the rules you want to use in a RuleGroup or WebACL. */
 export const makeCheckCapacity = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(checkCapacityOperation()),
   );
 
 /** Creates an API key that contains a set of token domains. */
 export const makeCreateAPIKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(createAPIKeyOperation()),
   );
 
 /** Creates an IPSet, which you use to identify web requests that originate from specific IP addresses or ranges of IP addresses. For example, if you're receiving a lot of requests from a ranges of IP addresses, you can configure WAF to block them using an IPSet that lists those IP addresses. */
 export const makeCreateIPSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(createIPSetOperation()),
   );
 
 /** Creates a RegexPatternSet, which you reference in a RegexPatternSetReferenceStatement, to have WAF inspect a web request component for the specified patterns. */
 export const makeCreateRegexPatternSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(createRegexPatternSetOperation()),
   );
 
 /** Creates a RuleGroup per the specifications provided. */
 export const makeCreateRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(createRuleGroupOperation()),
   );
 
 /** Creates a WebACL per the specifications provided. */
 export const makeCreateWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(createWebACLOperation()),
   );
 
 /** Deletes the specified API key. Success means AWS accepted the request. */
 export const makeDeleteAPIKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(deleteAPIKeyOperation()),
   );
 
 /** Deletes all rule groups that are managed by Firewall Manager from the specified WebACL. */
 export const makeDeleteFirewallManagerRuleGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(deleteFirewallManagerRuleGroupsOperation()),
   );
 
 /** Deletes the specified IPSet. Success means AWS accepted the request. */
 export const makeDeleteIPSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(deleteIPSetOperation()),
   );
 
 /** Deletes the LoggingConfiguration from the specified web ACL. Success means AWS accepted the request. */
 export const makeDeleteLoggingConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(deleteLoggingConfigurationOperation()),
   );
 
 /** Permanently deletes an IAM policy from the specified rule group. Success means AWS accepted the request. */
 export const makeDeletePermissionPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(deletePermissionPolicyOperation()),
   );
 
 /** Deletes the specified RegexPatternSet. Success means AWS accepted the request. */
 export const makeDeleteRegexPatternSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(deleteRegexPatternSetOperation()),
   );
 
 /** Deletes the specified RuleGroup. Success means AWS accepted the request. */
 export const makeDeleteRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(deleteRuleGroupOperation()),
   );
 
 /** Deletes the specified WebACL. Success means AWS accepted the request. */
 export const makeDeleteWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(deleteWebACLOperation()),
   );
 
 /** Provides high-level information for the Amazon Web Services Managed Rules rule groups and Amazon Web Services Marketplace managed rule groups. */
 export const makeDescribeAllManagedProducts = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(describeAllManagedProductsOperation()),
   );
 
 /** Provides high-level information for the managed rule groups owned by a specific vendor. */
 export const makeDescribeManagedProductsByVendor = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(describeManagedProductsByVendorOperation()),
   );
 
 /** Provides high-level information for a managed rule group, including descriptions of the rules. */
 export const makeDescribeManagedRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(describeManagedRuleGroupOperation()),
   );
 
 /** Disassociates the specified resource from its web ACL association, if it has one. Success means AWS accepted the request. */
 export const makeDisassociateWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(disassociateWebACLOperation()),
   );
 
 /** Generates a presigned download URL for the specified release of the mobile SDK. */
 export const makeGenerateMobileSdkReleaseUrl = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(generateMobileSdkReleaseUrlOperation()),
   );
 
 /** Returns your API key in decrypted form. Use this to check the token domains that you have defined for the key. */
 export const makeGetDecryptedAPIKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getDecryptedAPIKeyOperation()),
+  );
+
+/** Retrieves the details of the specified event for the specified web ACL, including the event actors that are associated with the event and the event timeline. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+export const makeGetEvent = () =>
+  map(AwsClient, (aws) => aws.bindOperation(wafv2Service)(getEventOperation()));
+
+/** Retrieves the details of the specified event actor. An event actor is a client that is associated with one or more events. The details include the latest observed attributes of the event actor, the events that it's associated with, and the history of changes to its attributes. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+export const makeGetEventActor = () =>
+  map(AwsClient, (aws) =>
+    aws.bindOperation(wafv2Service)(getEventActorOperation()),
   );
 
 /** Retrieves the specified IPSet. */
 export const makeGetIPSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
-    aws.bindOperation(wafv2Service)(getIPSetOperation()),
-  );
+  map(AwsClient, (aws) => aws.bindOperation(wafv2Service)(getIPSetOperation()));
 
 /** Returns the LoggingConfiguration for the specified web ACL. */
 export const makeGetLoggingConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getLoggingConfigurationOperation()),
   );
 
 /** Retrieves the specified managed rule set. */
 export const makeGetManagedRuleSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getManagedRuleSetOperation()),
   );
 
 /** Retrieves information for the specified mobile SDK release, including release notes and tags. */
 export const makeGetMobileSdkRelease = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getMobileSdkReleaseOperation()),
   );
 
 /** Returns the IAM policy that is attached to the specified rule group. */
 export const makeGetPermissionPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getPermissionPolicyOperation()),
   );
 
 /** Retrieves the IP addresses that are currently blocked by a rate-based rule instance. This is only available for rate-based rules that aggregate solely on the IP address or on the forwarded IP address. */
 export const makeGetRateBasedStatementManagedKeys = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(
       getRateBasedStatementManagedKeysOperation(),
     ),
@@ -2032,67 +2305,67 @@ export const makeGetRateBasedStatementManagedKeys = () =>
 
 /** Retrieves the specified RegexPatternSet. */
 export const makeGetRegexPatternSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getRegexPatternSetOperation()),
   );
 
 /** Retrieves ranked monetization statistics. Use the StatisticType parameter to specify the ranking: TOP_SOURCES_BY_REVENUE for top sources by revenue, or TOP_PATHS_BY_REVENUE for top content paths by revenue. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
 export const makeGetRevenueStatistics = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getRevenueStatisticsOperation()),
   );
 
 /** Retrieves a summary of monetization revenue for the specified time window. Returns total revenue, revenue by verification tier, total settlements, and total HTTP 402 responses served. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
 export const makeGetRevenueStatisticsSummary = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getRevenueStatisticsSummaryOperation()),
   );
 
 /** Retrieves time series data for monetization revenue. Returns data points aggregated at the specified interval for the given time window. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
 export const makeGetRevenueStatisticsTimeSeries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getRevenueStatisticsTimeSeriesOperation()),
   );
 
 /** Retrieves the specified RuleGroup. */
 export const makeGetRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getRuleGroupOperation()),
   );
 
 /** Gets detailed information about a specified number of requests--a sample--that WAF randomly selects from among the first 5,000 requests that your Amazon Web Services resource received during a time range that you choose. You can specify a sample size of up to 500 requests, and you can specify any time range in the previous three hours. */
 export const makeGetSampledRequests = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getSampledRequestsOperation()),
   );
 
 /** Retrieves aggregated statistics about the top URI paths accessed by bot traffic for a specified web ACL and time window. You can use this operation to analyze which paths on your web application receive the most bot traffic and identify the specific bots accessing those paths. The operation supports filtering by bot category, organization, or name, and allows you to drill down into specific path prefixes to view detailed URI-level statistics. */
 export const makeGetTopPathStatisticsByTraffic = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getTopPathStatisticsByTrafficOperation()),
   );
 
 /** Retrieves the specified WebACL. */
 export const makeGetWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getWebACLOperation()),
   );
 
 /** Retrieves the WebACL for the specified resource. */
 export const makeGetWebACLForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(getWebACLForResourceOperation()),
   );
 
 /** Retrieves a list of the API keys that you've defined for the specified scope. */
 export const makeListAPIKeys = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listAPIKeysOperation()),
   );
 
 /** Returns a list of the available versions for the specified managed rule group. */
 export const makeListAvailableManagedRuleGroupVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(
       listAvailableManagedRuleGroupVersionsOperation(),
     ),
@@ -2100,109 +2373,127 @@ export const makeListAvailableManagedRuleGroupVersions = () =>
 
 /** Retrieves an array of managed rule groups that are available for you to use. This list includes all Amazon Web Services Managed Rules rule groups and all of the Amazon Web Services Marketplace managed rule groups that you're subscribed to. */
 export const makeListAvailableManagedRuleGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listAvailableManagedRuleGroupsOperation()),
+  );
+
+/** Retrieves a paginated list of the event actors in your account that are associated with events in the specified time window. An event actor is a client that is associated with one or more events. The operation returns up to the top 100 event actors by event count. Results are paginated. Use the NextMarker value from the response to retrieve the next batch of results. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+export const makeListEventActors = () =>
+  map(AwsClient, (aws) =>
+    aws.bindOperation(wafv2Service)(listEventActorsOperation()),
+  );
+
+/** Retrieves a paginated list of event summaries for your account. Use this operation to monitor and investigate potential threats to the resources that your web ACLs protect. Results are paginated. Use the NextMarker value from the response to retrieve the next batch of results. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+export const makeListEvents = () =>
+  map(AwsClient, (aws) =>
+    aws.bindOperation(wafv2Service)(listEventsOperation()),
+  );
+
+/** Retrieves a paginated list of event summaries for the specified web ACL. Use this operation to monitor and investigate potential threats to the resources that the web ACL protects. Results are paginated. Use the NextMarker value from the response to retrieve the next batch of results. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+export const makeListEventsByWebACL = () =>
+  map(AwsClient, (aws) =>
+    aws.bindOperation(wafv2Service)(listEventsByWebACLOperation()),
   );
 
 /** Retrieves an array of IPSetSummary objects for the IP sets that you manage. */
 export const makeListIPSets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listIPSetsOperation()),
   );
 
 /** Retrieves an array of your LoggingConfiguration objects. */
 export const makeListLoggingConfigurations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listLoggingConfigurationsOperation()),
   );
 
 /** Retrieves the managed rule sets that you own. */
 export const makeListManagedRuleSets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listManagedRuleSetsOperation()),
   );
 
 /** Retrieves a list of the available releases for the mobile SDK and the specified device platform. */
 export const makeListMobileSdkReleases = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listMobileSdkReleasesOperation()),
   );
 
 /** Retrieves an array of RegexPatternSetSummary objects for the regex pattern sets that you manage. */
 export const makeListRegexPatternSets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listRegexPatternSetsOperation()),
   );
 
 /** Retrieves an array of the Amazon Resource Names (ARNs) for the resources that are associated with the specified web ACL. */
 export const makeListResourcesForWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listResourcesForWebACLOperation()),
   );
 
 /** Retrieves an array of RuleGroupSummary objects for the rule groups that you manage. */
 export const makeListRuleGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listRuleGroupsOperation()),
   );
 
 /** Retrieves individual settlement transaction records for monetization. Each record represents a single payment transaction between a client and your protected resource. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
 export const makeListSettlementRecords = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listSettlementRecordsOperation()),
   );
 
 /** Retrieves the TagInfoForResource for the specified resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listTagsForResourceOperation()),
   );
 
 /** Retrieves an array of WebACLSummary objects for the web ACLs that you manage. */
 export const makeListWebACLs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(listWebACLsOperation()),
   );
 
 /** Enables the specified LoggingConfiguration, to start logging from a web ACL, according to the configuration provided. */
 export const makePutLoggingConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(putLoggingConfigurationOperation()),
   );
 
 /** Defines the versions of your managed rule set that you are offering to the customers. Customers see your offerings as managed rule groups with versioning. */
 export const makePutManagedRuleSetVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(putManagedRuleSetVersionsOperation()),
   );
 
 /** Use this to share a rule group with other accounts. Success means AWS accepted the request. */
 export const makePutPermissionPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(putPermissionPolicyOperation()),
   );
 
 /** Associates tags with the specified Amazon Web Services resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(tagResourceOperation()),
   );
 
 /** Disassociates tags from an Amazon Web Services resource. Tags are key:value pairs that you can associate with Amazon Web Services resources. For example, the tag key might be "customer" and the tag value might be "companyA." You can specify one or more tags to add to each container. You can add up to 50 tags to each Amazon Web Services resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(untagResourceOperation()),
   );
 
 /** Updates the specified IPSet. */
 export const makeUpdateIPSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(updateIPSetOperation()),
   );
 
 /** Updates the expiration information for your managed rule set. Use this to initiate the expiration of a managed rule group version. After you initiate expiration for a version, WAF excludes it from the response to ListAvailableManagedRuleGroupVersions for the managed rule group. */
 export const makeUpdateManagedRuleSetVersionExpiryDate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(
       updateManagedRuleSetVersionExpiryDateOperation(),
     ),
@@ -2210,180 +2501,183 @@ export const makeUpdateManagedRuleSetVersionExpiryDate = () =>
 
 /** Updates the specified RegexPatternSet. */
 export const makeUpdateRegexPatternSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(updateRegexPatternSetOperation()),
   );
 
 /** Updates the specified RuleGroup. */
 export const makeUpdateRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(updateRuleGroupOperation()),
   );
 
 /** Updates the specified WebACL. While updating a web ACL, WAF provides continuous coverage to the resources that you have associated with the web ACL. */
 export const makeUpdateWebACL = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(wafv2Service)(updateWebACLOperation()),
   );
 
 /** The makeWAFV2Client Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeWAFV2Client = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(wafv2Service);
-    return {
-      /** Associates a web ACL with a resource, to protect the resource. Success means AWS accepted the request. */
-      associateWebACL: bindOperation(associateWebACLOperation()),
-      /** Returns the web ACL capacity unit (WCU) requirements for a specified scope and set of rules. You can use this to check the capacity requirements for the rules you want to use in a RuleGroup or WebACL. */
-      checkCapacity: bindOperation(checkCapacityOperation()),
-      /** Creates an API key that contains a set of token domains. */
-      createAPIKey: bindOperation(createAPIKeyOperation()),
-      /** Creates an IPSet, which you use to identify web requests that originate from specific IP addresses or ranges of IP addresses. For example, if you're receiving a lot of requests from a ranges of IP addresses, you can configure WAF to block them using an IPSet that lists those IP addresses. */
-      createIPSet: bindOperation(createIPSetOperation()),
-      /** Creates a RegexPatternSet, which you reference in a RegexPatternSetReferenceStatement, to have WAF inspect a web request component for the specified patterns. */
-      createRegexPatternSet: bindOperation(createRegexPatternSetOperation()),
-      /** Creates a RuleGroup per the specifications provided. */
-      createRuleGroup: bindOperation(createRuleGroupOperation()),
-      /** Creates a WebACL per the specifications provided. */
-      createWebACL: bindOperation(createWebACLOperation()),
-      /** Deletes the specified API key. Success means AWS accepted the request. */
-      deleteAPIKey: bindOperation(deleteAPIKeyOperation()),
-      /** Deletes all rule groups that are managed by Firewall Manager from the specified WebACL. */
-      deleteFirewallManagerRuleGroups: bindOperation(
-        deleteFirewallManagerRuleGroupsOperation(),
-      ),
-      /** Deletes the specified IPSet. Success means AWS accepted the request. */
-      deleteIPSet: bindOperation(deleteIPSetOperation()),
-      /** Deletes the LoggingConfiguration from the specified web ACL. Success means AWS accepted the request. */
-      deleteLoggingConfiguration: bindOperation(
-        deleteLoggingConfigurationOperation(),
-      ),
-      /** Permanently deletes an IAM policy from the specified rule group. Success means AWS accepted the request. */
-      deletePermissionPolicy: bindOperation(deletePermissionPolicyOperation()),
-      /** Deletes the specified RegexPatternSet. Success means AWS accepted the request. */
-      deleteRegexPatternSet: bindOperation(deleteRegexPatternSetOperation()),
-      /** Deletes the specified RuleGroup. Success means AWS accepted the request. */
-      deleteRuleGroup: bindOperation(deleteRuleGroupOperation()),
-      /** Deletes the specified WebACL. Success means AWS accepted the request. */
-      deleteWebACL: bindOperation(deleteWebACLOperation()),
-      /** Provides high-level information for the Amazon Web Services Managed Rules rule groups and Amazon Web Services Marketplace managed rule groups. */
-      describeAllManagedProducts: bindOperation(
-        describeAllManagedProductsOperation(),
-      ),
-      /** Provides high-level information for the managed rule groups owned by a specific vendor. */
-      describeManagedProductsByVendor: bindOperation(
-        describeManagedProductsByVendorOperation(),
-      ),
-      /** Provides high-level information for a managed rule group, including descriptions of the rules. */
-      describeManagedRuleGroup: bindOperation(
-        describeManagedRuleGroupOperation(),
-      ),
-      /** Disassociates the specified resource from its web ACL association, if it has one. Success means AWS accepted the request. */
-      disassociateWebACL: bindOperation(disassociateWebACLOperation()),
-      /** Generates a presigned download URL for the specified release of the mobile SDK. */
-      generateMobileSdkReleaseUrl: bindOperation(
-        generateMobileSdkReleaseUrlOperation(),
-      ),
-      /** Returns your API key in decrypted form. Use this to check the token domains that you have defined for the key. */
-      getDecryptedAPIKey: bindOperation(getDecryptedAPIKeyOperation()),
-      /** Retrieves the specified IPSet. */
-      getIPSet: bindOperation(getIPSetOperation()),
-      /** Returns the LoggingConfiguration for the specified web ACL. */
-      getLoggingConfiguration: bindOperation(
-        getLoggingConfigurationOperation(),
-      ),
-      /** Retrieves the specified managed rule set. */
-      getManagedRuleSet: bindOperation(getManagedRuleSetOperation()),
-      /** Retrieves information for the specified mobile SDK release, including release notes and tags. */
-      getMobileSdkRelease: bindOperation(getMobileSdkReleaseOperation()),
-      /** Returns the IAM policy that is attached to the specified rule group. */
-      getPermissionPolicy: bindOperation(getPermissionPolicyOperation()),
-      /** Retrieves the IP addresses that are currently blocked by a rate-based rule instance. This is only available for rate-based rules that aggregate solely on the IP address or on the forwarded IP address. */
-      getRateBasedStatementManagedKeys: bindOperation(
-        getRateBasedStatementManagedKeysOperation(),
-      ),
-      /** Retrieves the specified RegexPatternSet. */
-      getRegexPatternSet: bindOperation(getRegexPatternSetOperation()),
-      /** Retrieves ranked monetization statistics. Use the StatisticType parameter to specify the ranking: TOP_SOURCES_BY_REVENUE for top sources by revenue, or TOP_PATHS_BY_REVENUE for top content paths by revenue. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
-      getRevenueStatistics: bindOperation(getRevenueStatisticsOperation()),
-      /** Retrieves a summary of monetization revenue for the specified time window. Returns total revenue, revenue by verification tier, total settlements, and total HTTP 402 responses served. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
-      getRevenueStatisticsSummary: bindOperation(
-        getRevenueStatisticsSummaryOperation(),
-      ),
-      /** Retrieves time series data for monetization revenue. Returns data points aggregated at the specified interval for the given time window. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
-      getRevenueStatisticsTimeSeries: bindOperation(
-        getRevenueStatisticsTimeSeriesOperation(),
-      ),
-      /** Retrieves the specified RuleGroup. */
-      getRuleGroup: bindOperation(getRuleGroupOperation()),
-      /** Gets detailed information about a specified number of requests--a sample--that WAF randomly selects from among the first 5,000 requests that your Amazon Web Services resource received during a time range that you choose. You can specify a sample size of up to 500 requests, and you can specify any time range in the previous three hours. */
-      getSampledRequests: bindOperation(getSampledRequestsOperation()),
-      /** Retrieves aggregated statistics about the top URI paths accessed by bot traffic for a specified web ACL and time window. You can use this operation to analyze which paths on your web application receive the most bot traffic and identify the specific bots accessing those paths. The operation supports filtering by bot category, organization, or name, and allows you to drill down into specific path prefixes to view detailed URI-level statistics. */
-      getTopPathStatisticsByTraffic: bindOperation(
-        getTopPathStatisticsByTrafficOperation(),
-      ),
-      /** Retrieves the specified WebACL. */
-      getWebACL: bindOperation(getWebACLOperation()),
-      /** Retrieves the WebACL for the specified resource. */
-      getWebACLForResource: bindOperation(getWebACLForResourceOperation()),
-      /** Retrieves a list of the API keys that you've defined for the specified scope. */
-      listAPIKeys: bindOperation(listAPIKeysOperation()),
-      /** Returns a list of the available versions for the specified managed rule group. */
-      listAvailableManagedRuleGroupVersions: bindOperation(
-        listAvailableManagedRuleGroupVersionsOperation(),
-      ),
-      /** Retrieves an array of managed rule groups that are available for you to use. This list includes all Amazon Web Services Managed Rules rule groups and all of the Amazon Web Services Marketplace managed rule groups that you're subscribed to. */
-      listAvailableManagedRuleGroups: bindOperation(
-        listAvailableManagedRuleGroupsOperation(),
-      ),
-      /** Retrieves an array of IPSetSummary objects for the IP sets that you manage. */
-      listIPSets: bindOperation(listIPSetsOperation()),
-      /** Retrieves an array of your LoggingConfiguration objects. */
-      listLoggingConfigurations: bindOperation(
-        listLoggingConfigurationsOperation(),
-      ),
-      /** Retrieves the managed rule sets that you own. */
-      listManagedRuleSets: bindOperation(listManagedRuleSetsOperation()),
-      /** Retrieves a list of the available releases for the mobile SDK and the specified device platform. */
-      listMobileSdkReleases: bindOperation(listMobileSdkReleasesOperation()),
-      /** Retrieves an array of RegexPatternSetSummary objects for the regex pattern sets that you manage. */
-      listRegexPatternSets: bindOperation(listRegexPatternSetsOperation()),
-      /** Retrieves an array of the Amazon Resource Names (ARNs) for the resources that are associated with the specified web ACL. */
-      listResourcesForWebACL: bindOperation(listResourcesForWebACLOperation()),
-      /** Retrieves an array of RuleGroupSummary objects for the rule groups that you manage. */
-      listRuleGroups: bindOperation(listRuleGroupsOperation()),
-      /** Retrieves individual settlement transaction records for monetization. Each record represents a single payment transaction between a client and your protected resource. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
-      listSettlementRecords: bindOperation(listSettlementRecordsOperation()),
-      /** Retrieves the TagInfoForResource for the specified resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Retrieves an array of WebACLSummary objects for the web ACLs that you manage. */
-      listWebACLs: bindOperation(listWebACLsOperation()),
-      /** Enables the specified LoggingConfiguration, to start logging from a web ACL, according to the configuration provided. */
-      putLoggingConfiguration: bindOperation(
-        putLoggingConfigurationOperation(),
-      ),
-      /** Defines the versions of your managed rule set that you are offering to the customers. Customers see your offerings as managed rule groups with versioning. */
-      putManagedRuleSetVersions: bindOperation(
-        putManagedRuleSetVersionsOperation(),
-      ),
-      /** Use this to share a rule group with other accounts. Success means AWS accepted the request. */
-      putPermissionPolicy: bindOperation(putPermissionPolicyOperation()),
-      /** Associates tags with the specified Amazon Web Services resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Disassociates tags from an Amazon Web Services resource. Tags are key:value pairs that you can associate with Amazon Web Services resources. For example, the tag key might be "customer" and the tag value might be "companyA." You can specify one or more tags to add to each container. You can add up to 50 tags to each Amazon Web Services resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the specified IPSet. */
-      updateIPSet: bindOperation(updateIPSetOperation()),
-      /** Updates the expiration information for your managed rule set. Use this to initiate the expiration of a managed rule group version. After you initiate expiration for a version, WAF excludes it from the response to ListAvailableManagedRuleGroupVersions for the managed rule group. */
-      updateManagedRuleSetVersionExpiryDate: bindOperation(
-        updateManagedRuleSetVersionExpiryDateOperation(),
-      ),
-      /** Updates the specified RegexPatternSet. */
-      updateRegexPatternSet: bindOperation(updateRegexPatternSetOperation()),
-      /** Updates the specified RuleGroup. */
-      updateRuleGroup: bindOperation(updateRuleGroupOperation()),
-      /** Updates the specified WebACL. While updating a web ACL, WAF provides continuous coverage to the resources that you have associated with the web ACL. */
-      updateWebACL: bindOperation(updateWebACLOperation()),
-    };
-  },
-);
+export const makeWAFV2Client = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(wafv2Service);
+  return {
+    /** Associates a web ACL with a resource, to protect the resource. Success means AWS accepted the request. */
+    associateWebACL: bindOperation(associateWebACLOperation()),
+    /** Returns the web ACL capacity unit (WCU) requirements for a specified scope and set of rules. You can use this to check the capacity requirements for the rules you want to use in a RuleGroup or WebACL. */
+    checkCapacity: bindOperation(checkCapacityOperation()),
+    /** Creates an API key that contains a set of token domains. */
+    createAPIKey: bindOperation(createAPIKeyOperation()),
+    /** Creates an IPSet, which you use to identify web requests that originate from specific IP addresses or ranges of IP addresses. For example, if you're receiving a lot of requests from a ranges of IP addresses, you can configure WAF to block them using an IPSet that lists those IP addresses. */
+    createIPSet: bindOperation(createIPSetOperation()),
+    /** Creates a RegexPatternSet, which you reference in a RegexPatternSetReferenceStatement, to have WAF inspect a web request component for the specified patterns. */
+    createRegexPatternSet: bindOperation(createRegexPatternSetOperation()),
+    /** Creates a RuleGroup per the specifications provided. */
+    createRuleGroup: bindOperation(createRuleGroupOperation()),
+    /** Creates a WebACL per the specifications provided. */
+    createWebACL: bindOperation(createWebACLOperation()),
+    /** Deletes the specified API key. Success means AWS accepted the request. */
+    deleteAPIKey: bindOperation(deleteAPIKeyOperation()),
+    /** Deletes all rule groups that are managed by Firewall Manager from the specified WebACL. */
+    deleteFirewallManagerRuleGroups: bindOperation(
+      deleteFirewallManagerRuleGroupsOperation(),
+    ),
+    /** Deletes the specified IPSet. Success means AWS accepted the request. */
+    deleteIPSet: bindOperation(deleteIPSetOperation()),
+    /** Deletes the LoggingConfiguration from the specified web ACL. Success means AWS accepted the request. */
+    deleteLoggingConfiguration: bindOperation(
+      deleteLoggingConfigurationOperation(),
+    ),
+    /** Permanently deletes an IAM policy from the specified rule group. Success means AWS accepted the request. */
+    deletePermissionPolicy: bindOperation(deletePermissionPolicyOperation()),
+    /** Deletes the specified RegexPatternSet. Success means AWS accepted the request. */
+    deleteRegexPatternSet: bindOperation(deleteRegexPatternSetOperation()),
+    /** Deletes the specified RuleGroup. Success means AWS accepted the request. */
+    deleteRuleGroup: bindOperation(deleteRuleGroupOperation()),
+    /** Deletes the specified WebACL. Success means AWS accepted the request. */
+    deleteWebACL: bindOperation(deleteWebACLOperation()),
+    /** Provides high-level information for the Amazon Web Services Managed Rules rule groups and Amazon Web Services Marketplace managed rule groups. */
+    describeAllManagedProducts: bindOperation(
+      describeAllManagedProductsOperation(),
+    ),
+    /** Provides high-level information for the managed rule groups owned by a specific vendor. */
+    describeManagedProductsByVendor: bindOperation(
+      describeManagedProductsByVendorOperation(),
+    ),
+    /** Provides high-level information for a managed rule group, including descriptions of the rules. */
+    describeManagedRuleGroup: bindOperation(
+      describeManagedRuleGroupOperation(),
+    ),
+    /** Disassociates the specified resource from its web ACL association, if it has one. Success means AWS accepted the request. */
+    disassociateWebACL: bindOperation(disassociateWebACLOperation()),
+    /** Generates a presigned download URL for the specified release of the mobile SDK. */
+    generateMobileSdkReleaseUrl: bindOperation(
+      generateMobileSdkReleaseUrlOperation(),
+    ),
+    /** Returns your API key in decrypted form. Use this to check the token domains that you have defined for the key. */
+    getDecryptedAPIKey: bindOperation(getDecryptedAPIKeyOperation()),
+    /** Retrieves the details of the specified event for the specified web ACL, including the event actors that are associated with the event and the event timeline. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+    getEvent: bindOperation(getEventOperation()),
+    /** Retrieves the details of the specified event actor. An event actor is a client that is associated with one or more events. The details include the latest observed attributes of the event actor, the events that it's associated with, and the history of changes to its attributes. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+    getEventActor: bindOperation(getEventActorOperation()),
+    /** Retrieves the specified IPSet. */
+    getIPSet: bindOperation(getIPSetOperation()),
+    /** Returns the LoggingConfiguration for the specified web ACL. */
+    getLoggingConfiguration: bindOperation(getLoggingConfigurationOperation()),
+    /** Retrieves the specified managed rule set. */
+    getManagedRuleSet: bindOperation(getManagedRuleSetOperation()),
+    /** Retrieves information for the specified mobile SDK release, including release notes and tags. */
+    getMobileSdkRelease: bindOperation(getMobileSdkReleaseOperation()),
+    /** Returns the IAM policy that is attached to the specified rule group. */
+    getPermissionPolicy: bindOperation(getPermissionPolicyOperation()),
+    /** Retrieves the IP addresses that are currently blocked by a rate-based rule instance. This is only available for rate-based rules that aggregate solely on the IP address or on the forwarded IP address. */
+    getRateBasedStatementManagedKeys: bindOperation(
+      getRateBasedStatementManagedKeysOperation(),
+    ),
+    /** Retrieves the specified RegexPatternSet. */
+    getRegexPatternSet: bindOperation(getRegexPatternSetOperation()),
+    /** Retrieves ranked monetization statistics. Use the StatisticType parameter to specify the ranking: TOP_SOURCES_BY_REVENUE for top sources by revenue, or TOP_PATHS_BY_REVENUE for top content paths by revenue. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
+    getRevenueStatistics: bindOperation(getRevenueStatisticsOperation()),
+    /** Retrieves a summary of monetization revenue for the specified time window. Returns total revenue, revenue by verification tier, total settlements, and total HTTP 402 responses served. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
+    getRevenueStatisticsSummary: bindOperation(
+      getRevenueStatisticsSummaryOperation(),
+    ),
+    /** Retrieves time series data for monetization revenue. Returns data points aggregated at the specified interval for the given time window. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
+    getRevenueStatisticsTimeSeries: bindOperation(
+      getRevenueStatisticsTimeSeriesOperation(),
+    ),
+    /** Retrieves the specified RuleGroup. */
+    getRuleGroup: bindOperation(getRuleGroupOperation()),
+    /** Gets detailed information about a specified number of requests--a sample--that WAF randomly selects from among the first 5,000 requests that your Amazon Web Services resource received during a time range that you choose. You can specify a sample size of up to 500 requests, and you can specify any time range in the previous three hours. */
+    getSampledRequests: bindOperation(getSampledRequestsOperation()),
+    /** Retrieves aggregated statistics about the top URI paths accessed by bot traffic for a specified web ACL and time window. You can use this operation to analyze which paths on your web application receive the most bot traffic and identify the specific bots accessing those paths. The operation supports filtering by bot category, organization, or name, and allows you to drill down into specific path prefixes to view detailed URI-level statistics. */
+    getTopPathStatisticsByTraffic: bindOperation(
+      getTopPathStatisticsByTrafficOperation(),
+    ),
+    /** Retrieves the specified WebACL. */
+    getWebACL: bindOperation(getWebACLOperation()),
+    /** Retrieves the WebACL for the specified resource. */
+    getWebACLForResource: bindOperation(getWebACLForResourceOperation()),
+    /** Retrieves a list of the API keys that you've defined for the specified scope. */
+    listAPIKeys: bindOperation(listAPIKeysOperation()),
+    /** Returns a list of the available versions for the specified managed rule group. */
+    listAvailableManagedRuleGroupVersions: bindOperation(
+      listAvailableManagedRuleGroupVersionsOperation(),
+    ),
+    /** Retrieves an array of managed rule groups that are available for you to use. This list includes all Amazon Web Services Managed Rules rule groups and all of the Amazon Web Services Marketplace managed rule groups that you're subscribed to. */
+    listAvailableManagedRuleGroups: bindOperation(
+      listAvailableManagedRuleGroupsOperation(),
+    ),
+    /** Retrieves a paginated list of the event actors in your account that are associated with events in the specified time window. An event actor is a client that is associated with one or more events. The operation returns up to the top 100 event actors by event count. Results are paginated. Use the NextMarker value from the response to retrieve the next batch of results. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+    listEventActors: bindOperation(listEventActorsOperation()),
+    /** Retrieves a paginated list of event summaries for your account. Use this operation to monitor and investigate potential threats to the resources that your web ACLs protect. Results are paginated. Use the NextMarker value from the response to retrieve the next batch of results. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+    listEvents: bindOperation(listEventsOperation()),
+    /** Retrieves a paginated list of event summaries for the specified web ACL. Use this operation to monitor and investigate potential threats to the resources that the web ACL protects. Results are paginated. Use the NextMarker value from the response to retrieve the next batch of results. Currently, this operation supports API Security Amazon Web Services Managed Rules. */
+    listEventsByWebACL: bindOperation(listEventsByWebACLOperation()),
+    /** Retrieves an array of IPSetSummary objects for the IP sets that you manage. */
+    listIPSets: bindOperation(listIPSetsOperation()),
+    /** Retrieves an array of your LoggingConfiguration objects. */
+    listLoggingConfigurations: bindOperation(
+      listLoggingConfigurationsOperation(),
+    ),
+    /** Retrieves the managed rule sets that you own. */
+    listManagedRuleSets: bindOperation(listManagedRuleSetsOperation()),
+    /** Retrieves a list of the available releases for the mobile SDK and the specified device platform. */
+    listMobileSdkReleases: bindOperation(listMobileSdkReleasesOperation()),
+    /** Retrieves an array of RegexPatternSetSummary objects for the regex pattern sets that you manage. */
+    listRegexPatternSets: bindOperation(listRegexPatternSetsOperation()),
+    /** Retrieves an array of the Amazon Resource Names (ARNs) for the resources that are associated with the specified web ACL. */
+    listResourcesForWebACL: bindOperation(listResourcesForWebACLOperation()),
+    /** Retrieves an array of RuleGroupSummary objects for the rule groups that you manage. */
+    listRuleGroups: bindOperation(listRuleGroupsOperation()),
+    /** Retrieves individual settlement transaction records for monetization. Each record represents a single payment transaction between a client and your protected resource. This operation is only available for CLOUDFRONT scope. The maximum supported time window is 90 days. When no CurrencyMode filter is provided, results default to REAL. To retrieve test data, include a CurrencyMode filter with the value TEST. */
+    listSettlementRecords: bindOperation(listSettlementRecordsOperation()),
+    /** Retrieves the TagInfoForResource for the specified resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Retrieves an array of WebACLSummary objects for the web ACLs that you manage. */
+    listWebACLs: bindOperation(listWebACLsOperation()),
+    /** Enables the specified LoggingConfiguration, to start logging from a web ACL, according to the configuration provided. */
+    putLoggingConfiguration: bindOperation(putLoggingConfigurationOperation()),
+    /** Defines the versions of your managed rule set that you are offering to the customers. Customers see your offerings as managed rule groups with versioning. */
+    putManagedRuleSetVersions: bindOperation(
+      putManagedRuleSetVersionsOperation(),
+    ),
+    /** Use this to share a rule group with other accounts. Success means AWS accepted the request. */
+    putPermissionPolicy: bindOperation(putPermissionPolicyOperation()),
+    /** Associates tags with the specified Amazon Web Services resource. Tags are key:value pairs that you can use to categorize and manage your resources, for purposes like billing. For example, you might set the tag key to "customer" and the value to the customer name or ID. You can specify one or more tags to add to each Amazon Web Services resource, up to 50 tags for a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Disassociates tags from an Amazon Web Services resource. Tags are key:value pairs that you can associate with Amazon Web Services resources. For example, the tag key might be "customer" and the tag value might be "companyA." You can specify one or more tags to add to each container. You can add up to 50 tags to each Amazon Web Services resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the specified IPSet. */
+    updateIPSet: bindOperation(updateIPSetOperation()),
+    /** Updates the expiration information for your managed rule set. Use this to initiate the expiration of a managed rule group version. After you initiate expiration for a version, WAF excludes it from the response to ListAvailableManagedRuleGroupVersions for the managed rule group. */
+    updateManagedRuleSetVersionExpiryDate: bindOperation(
+      updateManagedRuleSetVersionExpiryDateOperation(),
+    ),
+    /** Updates the specified RegexPatternSet. */
+    updateRegexPatternSet: bindOperation(updateRegexPatternSetOperation()),
+    /** Updates the specified RuleGroup. */
+    updateRuleGroup: bindOperation(updateRuleGroupOperation()),
+    /** Updates the specified WebACL. While updating a web ACL, WAF provides continuous coverage to the resources that you have associated with the web ACL. */
+    updateWebACL: bindOperation(updateWebACLOperation()),
+  };
+});

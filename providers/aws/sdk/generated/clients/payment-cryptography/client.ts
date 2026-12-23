@@ -4,78 +4,78 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AddKeyReplicationRegionsInput as Schemas_AddKeyReplicationRegionsInput,
-  AddKeyReplicationRegionsOutput as Schemas_AddKeyReplicationRegionsOutput,
-  AssociateMpaTeamInput as Schemas_AssociateMpaTeamInput,
-  AssociateMpaTeamOutput as Schemas_AssociateMpaTeamOutput,
-  ConflictException as Schemas_ConflictException,
-  CreateAliasInput as Schemas_CreateAliasInput,
-  CreateAliasOutput as Schemas_CreateAliasOutput,
-  CreateKeyInput as Schemas_CreateKeyInput,
-  CreateKeyOutput as Schemas_CreateKeyOutput,
-  DeleteAliasInput as Schemas_DeleteAliasInput,
-  DeleteKeyInput as Schemas_DeleteKeyInput,
-  DeleteKeyOutput as Schemas_DeleteKeyOutput,
-  DeleteResourcePolicyInput as Schemas_DeleteResourcePolicyInput,
-  DisableDefaultKeyReplicationRegionsInput as Schemas_DisableDefaultKeyReplicationRegionsInput,
-  DisableDefaultKeyReplicationRegionsOutput as Schemas_DisableDefaultKeyReplicationRegionsOutput,
-  DisassociateMpaTeamInput as Schemas_DisassociateMpaTeamInput,
-  DisassociateMpaTeamOutput as Schemas_DisassociateMpaTeamOutput,
-  EnableDefaultKeyReplicationRegionsInput as Schemas_EnableDefaultKeyReplicationRegionsInput,
-  EnableDefaultKeyReplicationRegionsOutput as Schemas_EnableDefaultKeyReplicationRegionsOutput,
-  ExportKeyInput as Schemas_ExportKeyInput,
-  ExportKeyOutput as Schemas_ExportKeyOutput,
-  GetAliasInput as Schemas_GetAliasInput,
-  GetAliasOutput as Schemas_GetAliasOutput,
-  GetCertificateSigningRequestInput as Schemas_GetCertificateSigningRequestInput,
-  GetCertificateSigningRequestOutput as Schemas_GetCertificateSigningRequestOutput,
-  GetDefaultKeyReplicationRegionsInput as Schemas_GetDefaultKeyReplicationRegionsInput,
-  GetDefaultKeyReplicationRegionsOutput as Schemas_GetDefaultKeyReplicationRegionsOutput,
-  GetKeyInput as Schemas_GetKeyInput,
-  GetKeyOutput as Schemas_GetKeyOutput,
-  GetMpaTeamAssociationInput as Schemas_GetMpaTeamAssociationInput,
-  GetMpaTeamAssociationOutput as Schemas_GetMpaTeamAssociationOutput,
-  GetParametersForExportInput as Schemas_GetParametersForExportInput,
-  GetParametersForExportOutput as Schemas_GetParametersForExportOutput,
-  GetParametersForImportInput as Schemas_GetParametersForImportInput,
-  GetParametersForImportOutput as Schemas_GetParametersForImportOutput,
-  GetPublicKeyCertificateInput as Schemas_GetPublicKeyCertificateInput,
-  GetPublicKeyCertificateOutput as Schemas_GetPublicKeyCertificateOutput,
-  GetResourcePolicyInput as Schemas_GetResourcePolicyInput,
-  GetResourcePolicyOutput as Schemas_GetResourcePolicyOutput,
-  ImportKeyInput as Schemas_ImportKeyInput,
-  ImportKeyOutput as Schemas_ImportKeyOutput,
-  InternalServerException as Schemas_InternalServerException,
-  ListAliasesInput as Schemas_ListAliasesInput,
-  ListAliasesOutput as Schemas_ListAliasesOutput,
-  ListKeysInput as Schemas_ListKeysInput,
-  ListKeysOutput as Schemas_ListKeysOutput,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceOutput as Schemas_ListTagsForResourceOutput,
-  PublicPolicyException as Schemas_PublicPolicyException,
-  PutResourcePolicyInput as Schemas_PutResourcePolicyInput,
-  PutResourcePolicyOutput as Schemas_PutResourcePolicyOutput,
-  RemoveKeyReplicationRegionsInput as Schemas_RemoveKeyReplicationRegionsInput,
-  RemoveKeyReplicationRegionsOutput as Schemas_RemoveKeyReplicationRegionsOutput,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RestoreKeyInput as Schemas_RestoreKeyInput,
-  RestoreKeyOutput as Schemas_RestoreKeyOutput,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  StartKeyUsageInput as Schemas_StartKeyUsageInput,
-  StartKeyUsageOutput as Schemas_StartKeyUsageOutput,
-  StopKeyUsageInput as Schemas_StopKeyUsageInput,
-  StopKeyUsageOutput as Schemas_StopKeyUsageOutput,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateAliasInput as Schemas_UpdateAliasInput,
-  UpdateAliasOutput as Schemas_UpdateAliasOutput,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AddKeyReplicationRegionsInput,
+  AddKeyReplicationRegionsOutput,
+  AssociateMpaTeamInput,
+  AssociateMpaTeamOutput,
+  ConflictException,
+  CreateAliasInput,
+  CreateAliasOutput,
+  CreateKeyInput,
+  CreateKeyOutput,
+  DeleteAliasInput,
+  DeleteKeyInput,
+  DeleteKeyOutput,
+  DeleteResourcePolicyInput,
+  DisableDefaultKeyReplicationRegionsInput,
+  DisableDefaultKeyReplicationRegionsOutput,
+  DisassociateMpaTeamInput,
+  DisassociateMpaTeamOutput,
+  EnableDefaultKeyReplicationRegionsInput,
+  EnableDefaultKeyReplicationRegionsOutput,
+  ExportKeyInput,
+  ExportKeyOutput,
+  GetAliasInput,
+  GetAliasOutput,
+  GetCertificateSigningRequestInput,
+  GetCertificateSigningRequestOutput,
+  GetDefaultKeyReplicationRegionsInput,
+  GetDefaultKeyReplicationRegionsOutput,
+  GetKeyInput,
+  GetKeyOutput,
+  GetMpaTeamAssociationInput,
+  GetMpaTeamAssociationOutput,
+  GetParametersForExportInput,
+  GetParametersForExportOutput,
+  GetParametersForImportInput,
+  GetParametersForImportOutput,
+  GetPublicKeyCertificateInput,
+  GetPublicKeyCertificateOutput,
+  GetResourcePolicyInput,
+  GetResourcePolicyOutput,
+  ImportKeyInput,
+  ImportKeyOutput,
+  InternalServerException,
+  ListAliasesInput,
+  ListAliasesOutput,
+  ListKeysInput,
+  ListKeysOutput,
+  ListTagsForResourceInput,
+  ListTagsForResourceOutput,
+  PublicPolicyException,
+  PutResourcePolicyInput,
+  PutResourcePolicyOutput,
+  RemoveKeyReplicationRegionsInput,
+  RemoveKeyReplicationRegionsOutput,
+  ResourceNotFoundException,
+  RestoreKeyInput,
+  RestoreKeyOutput,
+  ServiceQuotaExceededException,
+  ServiceUnavailableException,
+  StartKeyUsageInput,
+  StartKeyUsageOutput,
+  StopKeyUsageInput,
+  StopKeyUsageOutput,
+  TagResourceInput,
+  ThrottlingException,
+  UntagResourceInput,
+  UpdateAliasInput,
+  UpdateAliasOutput,
+  ValidationException,
 } from "./schemas.js";
 
 export const paymentCryptographyService: AwsServiceDefinition = {
@@ -208,55 +208,55 @@ export const paymentCryptographyService: AwsServiceDefinition = {
 const paymentCryptographyErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const paymentCryptographyErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const paymentCryptographyErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const paymentCryptographyErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const paymentCryptographyErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const paymentCryptographyErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const paymentCryptographyErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const paymentCryptographyErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const paymentCryptographyErrorPublicPolicyException = {
   name: "PublicPolicyException",
   retryable: null,
-  schema: Schemas_PublicPolicyException,
+  schema: PublicPolicyException,
 };
 
 const addKeyReplicationRegionsOperation = () =>
@@ -270,14 +270,14 @@ const addKeyReplicationRegionsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_AddKeyReplicationRegionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AddKeyReplicationRegionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AddKeyReplicationRegionsInput,
-    output: Schemas_AddKeyReplicationRegionsOutput,
+    input: AddKeyReplicationRegionsInput,
+    output: AddKeyReplicationRegionsOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -299,14 +299,14 @@ const associateMpaTeamOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_AssociateMpaTeamInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateMpaTeamInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AssociateMpaTeamInput,
-    output: Schemas_AssociateMpaTeamOutput,
+    input: AssociateMpaTeamInput,
+    output: AssociateMpaTeamOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -329,14 +329,14 @@ const createAliasOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CreateAliasInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAliasInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateAliasInput,
-    output: Schemas_CreateAliasOutput,
+    input: CreateAliasInput,
+    output: CreateAliasOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -359,14 +359,14 @@ const createKeyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CreateKeyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateKeyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateKeyInput,
-    output: Schemas_CreateKeyOutput,
+    input: CreateKeyInput,
+    output: CreateKeyOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -389,13 +389,13 @@ const deleteAliasOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteAliasInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAliasInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteAliasInput,
+    input: DeleteAliasInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       paymentCryptographyErrorValidationException,
@@ -418,14 +418,14 @@ const deleteKeyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteKeyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteKeyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteKeyInput,
-    output: Schemas_DeleteKeyOutput,
+    input: DeleteKeyInput,
+    output: DeleteKeyOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -447,13 +447,13 @@ const deleteResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteResourcePolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteResourcePolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteResourcePolicyInput,
+    input: DeleteResourcePolicyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       paymentCryptographyErrorValidationException,
@@ -477,14 +477,14 @@ const disableDefaultKeyReplicationRegionsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DisableDefaultKeyReplicationRegionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DisableDefaultKeyReplicationRegionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DisableDefaultKeyReplicationRegionsInput,
-    output: Schemas_DisableDefaultKeyReplicationRegionsOutput,
+    input: DisableDefaultKeyReplicationRegionsInput,
+    output: DisableDefaultKeyReplicationRegionsOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -506,14 +506,14 @@ const disassociateMpaTeamOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DisassociateMpaTeamInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DisassociateMpaTeamInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DisassociateMpaTeamInput,
-    output: Schemas_DisassociateMpaTeamOutput,
+    input: DisassociateMpaTeamInput,
+    output: DisassociateMpaTeamOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -537,14 +537,14 @@ const enableDefaultKeyReplicationRegionsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_EnableDefaultKeyReplicationRegionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: EnableDefaultKeyReplicationRegionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_EnableDefaultKeyReplicationRegionsInput,
-    output: Schemas_EnableDefaultKeyReplicationRegionsOutput,
+    input: EnableDefaultKeyReplicationRegionsInput,
+    output: EnableDefaultKeyReplicationRegionsOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -566,14 +566,14 @@ const exportKeyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ExportKeyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ExportKeyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ExportKeyInput,
-    output: Schemas_ExportKeyOutput,
+    input: ExportKeyInput,
+    output: ExportKeyOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -595,14 +595,14 @@ const getAliasOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAliasInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAliasInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAliasInput,
-    output: Schemas_GetAliasOutput,
+    input: GetAliasInput,
+    output: GetAliasOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -624,14 +624,14 @@ const getCertificateSigningRequestOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetCertificateSigningRequestInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetCertificateSigningRequestInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetCertificateSigningRequestInput,
-    output: Schemas_GetCertificateSigningRequestOutput,
+    input: GetCertificateSigningRequestInput,
+    output: GetCertificateSigningRequestOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -653,14 +653,14 @@ const getDefaultKeyReplicationRegionsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetDefaultKeyReplicationRegionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetDefaultKeyReplicationRegionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetDefaultKeyReplicationRegionsInput,
-    output: Schemas_GetDefaultKeyReplicationRegionsOutput,
+    input: GetDefaultKeyReplicationRegionsInput,
+    output: GetDefaultKeyReplicationRegionsOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -682,14 +682,14 @@ const getKeyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetKeyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetKeyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetKeyInput,
-    output: Schemas_GetKeyOutput,
+    input: GetKeyInput,
+    output: GetKeyOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -710,14 +710,14 @@ const getMpaTeamAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetMpaTeamAssociationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetMpaTeamAssociationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetMpaTeamAssociationInput,
-    output: Schemas_GetMpaTeamAssociationOutput,
+    input: GetMpaTeamAssociationInput,
+    output: GetMpaTeamAssociationOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -740,14 +740,14 @@ const getParametersForExportOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetParametersForExportInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetParametersForExportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetParametersForExportInput,
-    output: Schemas_GetParametersForExportOutput,
+    input: GetParametersForExportInput,
+    output: GetParametersForExportOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -770,14 +770,14 @@ const getParametersForImportOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetParametersForImportInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetParametersForImportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetParametersForImportInput,
-    output: Schemas_GetParametersForImportOutput,
+    input: GetParametersForImportInput,
+    output: GetParametersForImportOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -800,14 +800,14 @@ const getPublicKeyCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetPublicKeyCertificateInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPublicKeyCertificateInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetPublicKeyCertificateInput,
-    output: Schemas_GetPublicKeyCertificateOutput,
+    input: GetPublicKeyCertificateInput,
+    output: GetPublicKeyCertificateOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -828,14 +828,14 @@ const getResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetResourcePolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetResourcePolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetResourcePolicyInput,
-    output: Schemas_GetResourcePolicyOutput,
+    input: GetResourcePolicyInput,
+    output: GetResourcePolicyOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -856,14 +856,14 @@ const importKeyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ImportKeyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ImportKeyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ImportKeyInput,
-    output: Schemas_ImportKeyOutput,
+    input: ImportKeyInput,
+    output: ImportKeyOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -890,14 +890,14 @@ const listAliasesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAliasesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAliasesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAliasesInput,
-    output: Schemas_ListAliasesOutput,
+    input: ListAliasesInput,
+    output: ListAliasesOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -922,14 +922,14 @@ const listKeysOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListKeysInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListKeysInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListKeysInput,
-    output: Schemas_ListKeysOutput,
+    input: ListKeysInput,
+    output: ListKeysOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -954,14 +954,14 @@ const listTagsForResourceOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceOutput,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -982,14 +982,14 @@ const putResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_PutResourcePolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: PutResourcePolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_PutResourcePolicyInput,
-    output: Schemas_PutResourcePolicyOutput,
+    input: PutResourcePolicyInput,
+    output: PutResourcePolicyOutput,
     errors: [
       paymentCryptographyErrorPublicPolicyException,
       paymentCryptographyErrorValidationException,
@@ -1014,14 +1014,14 @@ const removeKeyReplicationRegionsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_RemoveKeyReplicationRegionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RemoveKeyReplicationRegionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RemoveKeyReplicationRegionsInput,
-    output: Schemas_RemoveKeyReplicationRegionsOutput,
+    input: RemoveKeyReplicationRegionsInput,
+    output: RemoveKeyReplicationRegionsOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -1043,14 +1043,14 @@ const restoreKeyOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_RestoreKeyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RestoreKeyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RestoreKeyInput,
-    output: Schemas_RestoreKeyOutput,
+    input: RestoreKeyInput,
+    output: RestoreKeyOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -1073,14 +1073,14 @@ const startKeyUsageOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StartKeyUsageInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartKeyUsageInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartKeyUsageInput,
-    output: Schemas_StartKeyUsageOutput,
+    input: StartKeyUsageInput,
+    output: StartKeyUsageOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -1103,14 +1103,14 @@ const stopKeyUsageOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_StopKeyUsageInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StopKeyUsageInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StopKeyUsageInput,
-    output: Schemas_StopKeyUsageOutput,
+    input: StopKeyUsageInput,
+    output: StopKeyUsageOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorServiceQuotaExceededException,
@@ -1133,13 +1133,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceInput,
+    input: TagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       paymentCryptographyErrorValidationException,
@@ -1163,13 +1163,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceInput,
+    input: UntagResourceInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       paymentCryptographyErrorValidationException,
@@ -1192,14 +1192,14 @@ const updateAliasOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateAliasInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAliasInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateAliasInput,
-    output: Schemas_UpdateAliasOutput,
+    input: UpdateAliasInput,
+    output: UpdateAliasOutput,
     errors: [
       paymentCryptographyErrorValidationException,
       paymentCryptographyErrorAccessDeniedException,
@@ -1213,7 +1213,7 @@ const updateAliasOperation = () =>
 
 /** Adds replication Amazon Web Services Regions to an existing Amazon Web Services Payment Cryptography key, enabling the key to be used for cryptographic operations in additional Amazon Web Services Regions. */
 export const makeAddKeyReplicationRegions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       addKeyReplicationRegionsOperation(),
     ),
@@ -1221,37 +1221,37 @@ export const makeAddKeyReplicationRegions = () =>
 
 /** Associates a Multi-Party Approval (MPA) team with a protected operation. For more information, see Multi-Party Approval in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeAssociateMpaTeam = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(associateMpaTeamOperation()),
   );
 
 /** Creates an alias, or a friendly name, for an Amazon Web Services Payment Cryptography key. You can use an alias to identify a key in the console and when you call cryptographic operations such as EncryptData or DecryptData. */
 export const makeCreateAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(createAliasOperation()),
   );
 
 /** Creates an Amazon Web Services Payment Cryptography key, a logical representation of a cryptographic key, that is unique in your account and Amazon Web Services Region. You use keys for cryptographic functions such as encryption and decryption. */
 export const makeCreateKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(createKeyOperation()),
   );
 
 /** Deletes the alias, but doesn't affect the underlying key. Success means AWS accepted the request. */
 export const makeDeleteAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(deleteAliasOperation()),
   );
 
 /** Deletes the key material and metadata associated with Amazon Web Services Payment Cryptography key. */
 export const makeDeleteKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(deleteKeyOperation()),
   );
 
 /** Removes the resource-based policy attached to an Amazon Web Services Payment Cryptography key. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       deleteResourcePolicyOperation(),
     ),
@@ -1259,7 +1259,7 @@ export const makeDeleteResourcePolicy = () =>
 
 /** Disables Multi-Region key replication settings for the specified Amazon Web Services Regions in your Amazon Web Services account, preventing new keys from being automatically replicated to those regions. */
 export const makeDisableDefaultKeyReplicationRegions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       disableDefaultKeyReplicationRegionsOperation(),
     ),
@@ -1267,7 +1267,7 @@ export const makeDisableDefaultKeyReplicationRegions = () =>
 
 /** Removes the association between a Multi-Party Approval (MPA) team and a protected operation. */
 export const makeDisassociateMpaTeam = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       disassociateMpaTeamOperation(),
     ),
@@ -1275,7 +1275,7 @@ export const makeDisassociateMpaTeam = () =>
 
 /** Enables Multi-Region key replication settings for your Amazon Web Services account, causing new keys to be automatically replicated to the specified Amazon Web Services Regions when created. */
 export const makeEnableDefaultKeyReplicationRegions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       enableDefaultKeyReplicationRegionsOperation(),
     ),
@@ -1283,19 +1283,19 @@ export const makeEnableDefaultKeyReplicationRegions = () =>
 
 /** Exports a key from Amazon Web Services Payment Cryptography. */
 export const makeExportKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(exportKeyOperation()),
   );
 
 /** Gets the Amazon Web Services Payment Cryptography key associated with the alias. */
 export const makeGetAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(getAliasOperation()),
   );
 
 /** Creates a certificate signing request (CSR) from a key pair. */
 export const makeGetCertificateSigningRequest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       getCertificateSigningRequestOperation(),
     ),
@@ -1303,7 +1303,7 @@ export const makeGetCertificateSigningRequest = () =>
 
 /** Retrieves the list of Amazon Web Services Regions where Multi-Region key replication is currently enabled for your Amazon Web Services account. */
 export const makeGetDefaultKeyReplicationRegions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       getDefaultKeyReplicationRegionsOperation(),
     ),
@@ -1311,13 +1311,13 @@ export const makeGetDefaultKeyReplicationRegions = () =>
 
 /** Gets the key metadata for an Amazon Web Services Payment Cryptography key, including the immutable and mutable attributes specified when the key was created. Returns key metadata including attributes, state, and timestamps, but does not return the actual cryptographic key material. */
 export const makeGetKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(getKeyOperation()),
   );
 
 /** Returns the Multi-Party Approval (MPA) team association for a protected operation. */
 export const makeGetMpaTeamAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       getMpaTeamAssociationOperation(),
     ),
@@ -1325,7 +1325,7 @@ export const makeGetMpaTeamAssociation = () =>
 
 /** Gets the export token and the signing key certificate to initiate a TR-34 key export from Amazon Web Services Payment Cryptography. */
 export const makeGetParametersForExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       getParametersForExportOperation(),
     ),
@@ -1333,7 +1333,7 @@ export const makeGetParametersForExport = () =>
 
 /** Gets the import token and the wrapping key certificate in PEM format (base64 encoded) to initiate a TR-34 WrappedKeyBlock or a RSA WrappedKeyCryptogram import into Amazon Web Services Payment Cryptography. */
 export const makeGetParametersForImport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       getParametersForImportOperation(),
     ),
@@ -1341,7 +1341,7 @@ export const makeGetParametersForImport = () =>
 
 /** Gets the public key certificate of the asymmetric key pair that exists within Amazon Web Services Payment Cryptography. */
 export const makeGetPublicKeyCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       getPublicKeyCertificateOperation(),
     ),
@@ -1349,31 +1349,31 @@ export const makeGetPublicKeyCertificate = () =>
 
 /** Returns the resource-based policy attached to an Amazon Web Services Payment Cryptography key. */
 export const makeGetResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(getResourcePolicyOperation()),
   );
 
 /** Imports symmetric keys and public key certificates in PEM format (base64 encoded) into Amazon Web Services Payment Cryptography. */
 export const makeImportKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(importKeyOperation()),
   );
 
 /** Lists the aliases for all keys in the caller's Amazon Web Services account and Amazon Web Services Region. You can filter the aliases by keyARN. For more information, see Using aliases in the Amazon Web Services Payment Cryptography User Guide. This call returns one page. Use listAliasesPages to read subsequent pages. */
 export const makeListAliases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(listAliasesOperation()),
   );
 
 /** Lists the keys in the caller's Amazon Web Services account and Amazon Web Services Region. You can filter the list of keys. This call returns one page. Use listKeysPages to read subsequent pages. */
 export const makeListKeys = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(listKeysOperation()),
   );
 
 /** Lists the tags for an Amazon Web Services resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       listTagsForResourceOperation(),
     ),
@@ -1381,13 +1381,13 @@ export const makeListTagsForResource = () =>
 
 /** Attaches or replaces a resource-based policy on an Amazon Web Services Payment Cryptography key. A resource-based policy can grant cross-account access to your key. */
 export const makePutResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(putResourcePolicyOperation()),
   );
 
 /** Removes Replication Regions from an existing Amazon Web Services Payment Cryptography key, disabling the key's availability for cryptographic operations in the specified Amazon Web Services Regions. */
 export const makeRemoveKeyReplicationRegions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(
       removeKeyReplicationRegionsOperation(),
     ),
@@ -1395,42 +1395,42 @@ export const makeRemoveKeyReplicationRegions = () =>
 
 /** Cancels a scheduled key deletion during the waiting period. Use this operation to restore a Key that is scheduled for deletion. */
 export const makeRestoreKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(restoreKeyOperation()),
   );
 
 /** Enables an Amazon Web Services Payment Cryptography key, which makes it active for cryptographic operations within Amazon Web Services Payment Cryptography */
 export const makeStartKeyUsage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(startKeyUsageOperation()),
   );
 
 /** Disables an Amazon Web Services Payment Cryptography key, which makes it inactive within Amazon Web Services Payment Cryptography. */
 export const makeStopKeyUsage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(stopKeyUsageOperation()),
   );
 
 /** Adds or edits tags on an Amazon Web Services Payment Cryptography key. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(tagResourceOperation()),
   );
 
 /** Deletes a tag from an Amazon Web Services Payment Cryptography key. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(untagResourceOperation()),
   );
 
 /** Associates an existing Amazon Web Services Payment Cryptography alias with a different key. Each alias is associated with only one Amazon Web Services Payment Cryptography key at a time, although a key can have multiple aliases. The alias and the Amazon Web Services Payment Cryptography key must be in the same Amazon Web Services account and Amazon Web Services Region */
 export const makeUpdateAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(paymentCryptographyService)(updateAliasOperation()),
   );
 
 /** The makePaymentCryptographyClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makePaymentCryptographyClient = /* @__PURE__ */ FxEffect_map(
+export const makePaymentCryptographyClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(paymentCryptographyService);

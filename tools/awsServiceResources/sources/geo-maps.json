@@ -2,7 +2,7 @@
   "serviceName": "GeoMaps",
   "smithy": {
     "specification": "refs/aws-api-models/models/geo-maps/service/2020-11-19/geo-maps-2020-11-19.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "c3428881be8d5a9042c8b460ad2c1cdc78f53385b8d923f66edc727826a471ce",
     "serviceId": "com.amazonaws.geomaps#MapsService"
   }

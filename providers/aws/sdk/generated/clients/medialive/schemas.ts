@@ -4,25 +4,25 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isPropertyNames,
+  Json,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isPropertyNames as Schema_isPropertyNames,
-  Json as Schema_Json,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
   Uint8Array as Schema_Uint8Array,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 export const AcceptInputDeviceTransferRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       InputDeviceId: Schema_String,
     }),
   );
@@ -31,8 +31,8 @@ export type AcceptInputDeviceTransferRequest =
   typeof AcceptInputDeviceTransferRequest.Type;
 
 export const BadGatewayException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -68,17 +68,15 @@ export const TooManyRequestsException = BadGatewayException;
 export type TooManyRequestsException = typeof TooManyRequestsException.Type;
 
 export const BatchDeleteRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channelIds: Schema_optionalKey(
+  Struct({
+    channelIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    inputIds: Schema_optionalKey(
+    inputIds: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    inputSecurityGroupIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    inputSecurityGroupIds: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    multiplexIds: Schema_optionalKey(
+    multiplexIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }),
@@ -87,11 +85,11 @@ export const BatchDeleteRequest = /* @__PURE__ */ initializeSchema(() =>
 export type BatchDeleteRequest = typeof BatchDeleteRequest.Type;
 
 export const BatchStartRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channelIds: Schema_optionalKey(
+  Struct({
+    channelIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    multiplexIds: Schema_optionalKey(
+    multiplexIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }),
@@ -110,8 +108,8 @@ export type CancelInputDeviceTransferRequest =
   typeof CancelInputDeviceTransferRequest.Type;
 
 export const ClaimDeviceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -119,8 +117,8 @@ export type ClaimDeviceRequest = typeof ClaimDeviceRequest.Type;
 
 export const CreateNodeRegistrationScriptResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nodeRegistrationScript: Schema_optionalKey(
+    Struct({
+      nodeRegistrationScript: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
     }),
@@ -130,7 +128,7 @@ export type CreateNodeRegistrationScriptResponseContent =
   typeof CreateNodeRegistrationScriptResponseContent.Type;
 
 export const DeleteChannelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ChannelId: Schema_String,
   }),
 );
@@ -139,7 +137,7 @@ export type DeleteChannelRequest = typeof DeleteChannelRequest.Type;
 
 export const DeleteChannelPlacementGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ChannelPlacementGroupId: Schema_String,
       ClusterId: Schema_String,
     }),
@@ -150,7 +148,7 @@ export type DeleteChannelPlacementGroupRequest =
 
 export const DeleteCloudWatchAlarmTemplateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Identifier: Schema_String,
     }),
   );
@@ -165,7 +163,7 @@ export type DeleteCloudWatchAlarmTemplateGroupRequest =
   typeof DeleteCloudWatchAlarmTemplateGroupRequest.Type;
 
 export const DeleteClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterId: Schema_String,
   }),
 );
@@ -185,7 +183,7 @@ export type DeleteEventBridgeRuleTemplateGroupRequest =
   typeof DeleteEventBridgeRuleTemplateGroupRequest.Type;
 
 export const DeleteInputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     InputId: Schema_String,
   }),
 );
@@ -194,7 +192,7 @@ export type DeleteInputRequest = typeof DeleteInputRequest.Type;
 
 export const DeleteInputSecurityGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       InputSecurityGroupId: Schema_String,
     }),
 );
@@ -203,7 +201,7 @@ export type DeleteInputSecurityGroupRequest =
   typeof DeleteInputSecurityGroupRequest.Type;
 
 export const DeleteMultiplexRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     MultiplexId: Schema_String,
   }),
 );
@@ -212,7 +210,7 @@ export type DeleteMultiplexRequest = typeof DeleteMultiplexRequest.Type;
 
 export const DeleteMultiplexProgramRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       MultiplexId: Schema_String,
       ProgramName: Schema_String,
     }),
@@ -222,7 +220,7 @@ export type DeleteMultiplexProgramRequest =
   typeof DeleteMultiplexProgramRequest.Type;
 
 export const DeleteNetworkRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     NetworkId: Schema_String,
   }),
 );
@@ -230,7 +228,7 @@ export const DeleteNetworkRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteNetworkRequest = typeof DeleteNetworkRequest.Type;
 
 export const DeleteNodeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterId: Schema_String,
     NodeId: Schema_String,
   }),
@@ -239,7 +237,7 @@ export const DeleteNodeRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteNodeRequest = typeof DeleteNodeRequest.Type;
 
 export const DeleteReservationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ReservationId: Schema_String,
   }),
 );
@@ -251,7 +249,7 @@ export const DeleteScheduleRequest = DeleteChannelRequest;
 export type DeleteScheduleRequest = typeof DeleteScheduleRequest.Type;
 
 export const DeleteSdiSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SdiSourceId: Schema_String,
   }),
 );
@@ -263,7 +261,7 @@ export const DeleteSignalMapRequest = DeleteCloudWatchAlarmTemplateRequest;
 export type DeleteSignalMapRequest = typeof DeleteSignalMapRequest.Type;
 
 export const DeleteTagsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
     TagKeys: Schema_Array(Schema_String),
   }),
@@ -272,9 +270,7 @@ export const DeleteTagsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteTagsRequest = typeof DeleteTagsRequest.Type;
 
 export const DescribeAccountConfigurationRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Record(Schema_String, Schema_Never),
-  );
+  /* @__PURE__ */ initializeSchema(() => Schema_Record(Schema_String, Never));
 
 export type DescribeAccountConfigurationRequest =
   typeof DescribeAccountConfigurationRequest.Type;
@@ -325,7 +321,7 @@ export const DescribeNodeRequest = DeleteNodeRequest;
 export type DescribeNodeRequest = typeof DescribeNodeRequest.Type;
 
 export const DescribeOfferingRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     OfferingId: Schema_String,
   }),
 );
@@ -337,12 +333,12 @@ export const DescribeReservationRequest = DeleteReservationRequest;
 export type DescribeReservationRequest = typeof DescribeReservationRequest.Type;
 
 export const DescribeScheduleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ChannelId: Schema_String,
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -353,7 +349,7 @@ export const DescribeSdiSourceRequest = DeleteSdiSourceRequest;
 export type DescribeSdiSourceRequest = typeof DescribeSdiSourceRequest.Type;
 
 export const DescribeThumbnailsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ChannelId: Schema_String,
     PipelineId: Schema_String,
     ThumbnailType: Schema_String,
@@ -391,13 +387,13 @@ export const GetSignalMapRequest = DeleteCloudWatchAlarmTemplateRequest;
 export type GetSignalMapRequest = typeof GetSignalMapRequest.Type;
 
 export const ListAlertsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ChannelId: Schema_String,
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    StateFilter: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    StateFilter: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -405,12 +401,12 @@ export type ListAlertsRequest = typeof ListAlertsRequest.Type;
 
 export const ListChannelPlacementGroupsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ClusterId: Schema_String,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -418,11 +414,11 @@ export type ListChannelPlacementGroupsRequest =
   typeof ListChannelPlacementGroupsRequest.Type;
 
 export const ListChannelsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -430,15 +426,13 @@ export type ListChannelsRequest = typeof ListChannelsRequest.Type;
 
 export const ListCloudWatchAlarmTemplateGroupsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Scope: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      SignalMapIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      Scope: optionalKey(optionalRestJsonMember(Schema_String)),
+      SignalMapIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -447,18 +441,14 @@ export type ListCloudWatchAlarmTemplateGroupsRequest =
 
 export const ListCloudWatchAlarmTemplatesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      GroupIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      GroupIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Scope: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      SignalMapIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      Scope: optionalKey(optionalRestJsonMember(Schema_String)),
+      SignalMapIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -466,13 +456,13 @@ export type ListCloudWatchAlarmTemplatesRequest =
   typeof ListCloudWatchAlarmTemplatesRequest.Type;
 
 export const ListClusterAlertsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterId: Schema_String,
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    StateFilter: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    StateFilter: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -484,14 +474,12 @@ export type ListClustersRequest = typeof ListClustersRequest.Type;
 
 export const ListEventBridgeRuleTemplateGroupsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      SignalMapIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      SignalMapIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -500,17 +488,13 @@ export type ListEventBridgeRuleTemplateGroupsRequest =
 
 export const ListEventBridgeRuleTemplatesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      GroupIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      GroupIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      SignalMapIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      SignalMapIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -519,11 +503,11 @@ export type ListEventBridgeRuleTemplatesRequest =
 
 export const ListInputDeviceTransfersRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       TransferType: Schema_String,
     }),
 );
@@ -545,13 +529,13 @@ export const ListInputsRequest = ListChannelsRequest;
 export type ListInputsRequest = typeof ListInputsRequest.Type;
 
 export const ListMultiplexAlertsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     MultiplexId: Schema_String,
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    StateFilter: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    StateFilter: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -559,12 +543,12 @@ export type ListMultiplexAlertsRequest = typeof ListMultiplexAlertsRequest.Type;
 
 export const ListMultiplexProgramsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       MultiplexId: Schema_String,
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -584,42 +568,40 @@ export const ListNodesRequest = ListChannelPlacementGroupsRequest;
 export type ListNodesRequest = typeof ListNodesRequest.Type;
 
 export const ListOfferingsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ChannelClass: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ChannelConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    Codec: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Duration: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    ChannelClass: optionalKey(optionalRestJsonMember(Schema_String)),
+    ChannelConfiguration: optionalKey(optionalRestJsonMember(Schema_String)),
+    Codec: optionalKey(optionalRestJsonMember(Schema_String)),
+    Duration: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    MaximumBitrate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaximumFramerate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Resolution: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ResourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    SpecialFeature: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    VideoQuality: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    MaximumBitrate: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaximumFramerate: optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Resolution: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    SpecialFeature: optionalKey(optionalRestJsonMember(Schema_String)),
+    VideoQuality: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListOfferingsRequest = typeof ListOfferingsRequest.Type;
 
 export const ListReservationsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ChannelClass: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Codec: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    ChannelClass: optionalKey(optionalRestJsonMember(Schema_String)),
+    Codec: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    MaximumBitrate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaximumFramerate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Resolution: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ResourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    SpecialFeature: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    VideoQuality: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    MaximumBitrate: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaximumFramerate: optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Resolution: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    SpecialFeature: optionalKey(optionalRestJsonMember(Schema_String)),
+    VideoQuality: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -630,24 +612,24 @@ export const ListSdiSourcesRequest = ListChannelsRequest;
 export type ListSdiSourcesRequest = typeof ListSdiSourcesRequest.Type;
 
 export const ListSignalMapsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CloudWatchAlarmTemplateGroupIdentifier: Schema_optionalKey(
+  Struct({
+    CloudWatchAlarmTemplateGroupIdentifier: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    EventBridgeRuleTemplateGroupIdentifier: Schema_optionalKey(
+    EventBridgeRuleTemplateGroupIdentifier: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListSignalMapsRequest = typeof ListSignalMapsRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
   }),
 );
@@ -686,8 +668,8 @@ export type StartInputDeviceMaintenanceWindowRequest =
 
 export const StartMonitorDeploymentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      dryRun: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      dryRun: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       Identifier: Schema_String,
     }),
 );
@@ -701,22 +683,20 @@ export type StartMultiplexRequest = typeof StartMultiplexRequest.Type;
 
 export const StartUpdateSignalMapRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      cloudWatchAlarmTemplateGroupIdentifiers: Schema_optionalKey(
+    Struct({
+      cloudWatchAlarmTemplateGroupIdentifiers: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      discoveryEntryPointArn: Schema_optionalKey(
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      discoveryEntryPointArn: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      eventBridgeRuleTemplateGroupIdentifiers: Schema_optionalKey(
+      eventBridgeRuleTemplateGroupIdentifiers: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      forceRediscovery: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+      forceRediscovery: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       Identifier: Schema_String,
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -736,11 +716,11 @@ export const StopMultiplexRequest = DeleteMultiplexRequest;
 export type StopMultiplexRequest = typeof StopMultiplexRequest.Type;
 
 export const TransferInputDeviceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     InputDeviceId: Schema_String,
-    targetCustomerId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    targetRegion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    transferMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    targetCustomerId: optionalKey(optionalRestJsonMember(Schema_String)),
+    targetRegion: optionalKey(optionalRestJsonMember(Schema_String)),
+    transferMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -748,13 +728,11 @@ export type TransferInputDeviceRequest = typeof TransferInputDeviceRequest.Type;
 
 export const UpdateChannelPlacementGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ChannelPlacementGroupId: Schema_String,
       ClusterId: Schema_String,
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      nodes: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Schema_String)),
-      ),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      nodes: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
     }),
   );
 
@@ -763,8 +741,8 @@ export type UpdateChannelPlacementGroupRequest =
 
 export const UpdateCloudWatchAlarmTemplateGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       Identifier: Schema_String,
     }),
   );
@@ -779,30 +757,30 @@ export type UpdateEventBridgeRuleTemplateGroupRequest =
   typeof UpdateEventBridgeRuleTemplateGroupRequest.Type;
 
 export const ValidationError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    elementPath: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    errorMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    elementPath: optionalKey(optionalRestJsonMember(Schema_String)),
+    errorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ValidationError" }),
 );
 
 export type ValidationError = typeof ValidationError.Type;
 
 export const BatchFailedResultModel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    code: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    code: optionalKey(optionalRestJsonMember(Schema_String)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "BatchFailedResultModel" }),
 );
 
 export type BatchFailedResultModel = typeof BatchFailedResultModel.Type;
 
 export const BatchSuccessfulResultModel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    state: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    state: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "BatchSuccessfulResultModel" }),
 );
 
@@ -810,7 +788,7 @@ export type BatchSuccessfulResultModel = typeof BatchSuccessfulResultModel.Type;
 
 export const BatchScheduleActionDeleteRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       actionNames: Schema_Array(Schema_String),
     }).annotate({ identifier: "BatchScheduleActionDeleteRequest" }),
   );
@@ -832,7 +810,7 @@ export type LogLevel = typeof LogLevel.Type;
 
 export const Tags = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "Tags",
       expected: "an object with property names matching the schema",
     }),
@@ -842,11 +820,11 @@ export const Tags = /* @__PURE__ */ initializeSchema(() =>
 export type Tags = typeof Tags.Type;
 
 export const VpcOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    publicAddressAllocationIds: Schema_optionalKey(
+  Struct({
+    publicAddressAllocationIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    securityGroupIds: Schema_optionalKey(
+    securityGroupIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
     subnetIds: Schema_Array(Schema_String),
@@ -856,11 +834,9 @@ export const VpcOutputSettings = /* @__PURE__ */ initializeSchema(() =>
 export type VpcOutputSettings = typeof VpcOutputSettings.Type;
 
 export const AnywhereSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channelPlacementGroupId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    clusterId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    channelPlacementGroupId: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AnywhereSettings" }),
 );
 
@@ -868,8 +844,8 @@ export type AnywhereSettings = typeof AnywhereSettings.Type;
 
 export const ChannelEngineVersionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      version: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      version: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "ChannelEngineVersionRequest" }),
 );
 
@@ -902,7 +878,7 @@ export type CloudWatchAlarmTemplateStatistic =
 
 export const TagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "TagMap",
       expected: "an object with property names matching the schema",
     }),
@@ -945,7 +921,7 @@ export type ClusterState = typeof ClusterState.Type;
 
 export const EventBridgeRuleTemplateTarget = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String,
     }).annotate({ identifier: "EventBridgeRuleTemplateTarget" }),
 );
@@ -962,26 +938,26 @@ export type EventBridgeRuleTemplateEventType =
   typeof EventBridgeRuleTemplateEventType.Type;
 
 export const InputDeviceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputDeviceSettings" }),
 );
 
 export type InputDeviceSettings = typeof InputDeviceSettings.Type;
 
 export const MediaConnectFlowRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MediaConnectFlowRequest" }),
 );
 
 export type MediaConnectFlowRequest = typeof MediaConnectFlowRequest.Type;
 
 export const InputSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    passwordParam: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    username: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    passwordParam: optionalKey(optionalRestJsonMember(Schema_String)),
+    url: optionalKey(optionalRestJsonMember(Schema_String)),
+    username: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputSourceRequest" }),
 );
 
@@ -994,8 +970,8 @@ export const InputType = /* @__PURE__ */ initializeSchema(() =>
 export type InputType = typeof InputType.Type;
 
 export const InputVpcRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    securityGroupIds: Schema_optionalKey(
+  Struct({
+    securityGroupIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
     subnetIds: Schema_Array(Schema_String),
@@ -1011,21 +987,21 @@ export const InputNetworkLocation = /* @__PURE__ */ initializeSchema(() =>
 export type InputNetworkLocation = typeof InputNetworkLocation.Type;
 
 export const InputWhitelistRuleCidr = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    cidr: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputWhitelistRuleCidr" }),
 );
 
 export type InputWhitelistRuleCidr = typeof InputWhitelistRuleCidr.Type;
 
 export const MultiplexSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maximumVideoBufferDelayMilliseconds: Schema_optionalKey(
+  Struct({
+    maximumVideoBufferDelayMilliseconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     transportStreamBitrate: Schema_Number.check(Schema_isFinite()),
     transportStreamId: Schema_Number.check(Schema_isFinite()),
-    transportStreamReservedBitrate: Schema_optionalKey(
+    transportStreamReservedBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "MultiplexSettings" }),
@@ -1034,34 +1010,34 @@ export const MultiplexSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MultiplexSettings = typeof MultiplexSettings.Type;
 
 export const IpPoolCreateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    cidr: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "IpPoolCreateRequest" }),
 );
 
 export type IpPoolCreateRequest = typeof IpPoolCreateRequest.Type;
 
 export const RouteCreateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    gateway: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    cidr: optionalKey(optionalRestJsonMember(Schema_String)),
+    gateway: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "RouteCreateRequest" }),
 );
 
 export type RouteCreateRequest = typeof RouteCreateRequest.Type;
 
 export const IpPool = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    cidr: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "IpPool" }),
 );
 
 export type IpPool = typeof IpPool.Type;
 
 export const Route = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    gateway: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    cidr: optionalKey(optionalRestJsonMember(Schema_String)),
+    gateway: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Route" }),
 );
 
@@ -1092,14 +1068,14 @@ export const NodeState = /* @__PURE__ */ initializeSchema(() =>
 export type NodeState = typeof NodeState.Type;
 
 export const SdiSourceMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cardNumber: Schema_optionalKey(
+  Struct({
+    cardNumber: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    channelNumber: Schema_optionalKey(
+    channelNumber: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sdiSource: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    sdiSource: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SdiSourceMapping" }),
 );
 
@@ -1124,8 +1100,8 @@ export const SignalMapStatus = /* @__PURE__ */ initializeSchema(() =>
 export type SignalMapStatus = typeof SignalMapStatus.Type;
 
 export const ChannelEgressEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    sourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ChannelEgressEndpoint" }),
 );
 
@@ -1139,17 +1115,17 @@ export type ChannelState = typeof ChannelState.Type;
 
 export const VpcOutputSettingsDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      availabilityZones: Schema_optionalKey(
+    Struct({
+      availabilityZones: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      networkInterfaceIds: Schema_optionalKey(
+      networkInterfaceIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      securityGroupIds: Schema_optionalKey(
+      securityGroupIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      subnetIds: Schema_optionalKey(
+      subnetIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
     }).annotate({ identifier: "VpcOutputSettingsDescription" }),
@@ -1159,11 +1135,9 @@ export type VpcOutputSettingsDescription =
   typeof VpcOutputSettingsDescription.Type;
 
 export const DescribeAnywhereSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channelPlacementGroupId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    clusterId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    channelPlacementGroupId: optionalKey(optionalRestJsonMember(Schema_String)),
+    clusterId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "DescribeAnywhereSettings" }),
 );
 
@@ -1171,11 +1145,11 @@ export type DescribeAnywhereSettings = typeof DescribeAnywhereSettings.Type;
 
 export const ChannelEngineVersionResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      expirationDate: Schema_optionalKey(
+    Struct({
+      expirationDate: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      version: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      version: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "ChannelEngineVersionResponse" }),
 );
 
@@ -1190,66 +1164,66 @@ export type MultiplexState = typeof MultiplexState.Type;
 
 export const MultiplexProgramPacketIdentifiersMap =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      audioPids: Schema_optionalKey(
+    Struct({
+      audioPids: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_Number.check(Schema_isFinite())),
         ),
       ),
-      dvbSubPids: Schema_optionalKey(
+      dvbSubPids: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_Number.check(Schema_isFinite())),
         ),
       ),
-      dvbTeletextPid: Schema_optionalKey(
+      dvbTeletextPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      etvPlatformPid: Schema_optionalKey(
+      etvPlatformPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      etvSignalPid: Schema_optionalKey(
+      etvSignalPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      klvDataPids: Schema_optionalKey(
+      klvDataPids: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_Number.check(Schema_isFinite())),
         ),
       ),
-      pcrPid: Schema_optionalKey(
+      pcrPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      pmtPid: Schema_optionalKey(
+      pmtPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      privateMetadataPid: Schema_optionalKey(
+      privateMetadataPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      scte27Pids: Schema_optionalKey(
+      scte27Pids: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_Number.check(Schema_isFinite())),
         ),
       ),
-      scte35Pid: Schema_optionalKey(
+      scte35Pid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      timedMetadataPid: Schema_optionalKey(
+      timedMetadataPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      videoPid: Schema_optionalKey(
+      videoPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      aribCaptionsPid: Schema_optionalKey(
+      aribCaptionsPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      dvbTeletextPids: Schema_optionalKey(
+      dvbTeletextPids: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_Number.check(Schema_isFinite())),
         ),
       ),
-      ecmPid: Schema_optionalKey(
+      ecmPid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      smpte2038Pid: Schema_optionalKey(
+      smpte2038Pid: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "MultiplexProgramPacketIdentifiersMap" }),
@@ -1260,11 +1234,9 @@ export type MultiplexProgramPacketIdentifiersMap =
 
 export const MultiplexProgramPipelineDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      activeChannelPipeline: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      pipelineId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      activeChannelPipeline: optionalKey(optionalRestJsonMember(Schema_String)),
+      pipelineId: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "MultiplexProgramPipelineDetail" }),
 );
 
@@ -1290,8 +1262,8 @@ export const ReservationState = /* @__PURE__ */ initializeSchema(() =>
 export type ReservationState = typeof ReservationState.Type;
 
 export const AccountConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    kmsKeyId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    kmsKeyId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AccountConfiguration" }),
 );
 
@@ -1310,18 +1282,18 @@ export const InputSourceType = /* @__PURE__ */ initializeSchema(() =>
 export type InputSourceType = typeof InputSourceType.Type;
 
 export const MediaConnectFlow = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MediaConnectFlow" }),
 );
 
 export type MediaConnectFlow = typeof MediaConnectFlow.Type;
 
 export const InputSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    passwordParam: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    username: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    passwordParam: optionalKey(optionalRestJsonMember(Schema_String)),
+    url: optionalKey(optionalRestJsonMember(Schema_String)),
+    username: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputSource" }),
 );
 
@@ -1382,17 +1354,17 @@ export const InputSecurityGroupState = /* @__PURE__ */ initializeSchema(() =>
 export type InputSecurityGroupState = typeof InputSecurityGroupState.Type;
 
 export const InputWhitelistRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    cidr: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputWhitelistRule" }),
 );
 
 export type InputWhitelistRule = typeof InputWhitelistRule.Type;
 
 export const MultiplexProgramSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channelId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    programName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    channelId: optionalKey(optionalRestJsonMember(Schema_String)),
+    programName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MultiplexProgramSummary" }),
 );
 
@@ -1411,33 +1383,33 @@ export const ChannelPipelineIdToRestart = /* @__PURE__ */ initializeSchema(() =>
 export type ChannelPipelineIdToRestart = typeof ChannelPipelineIdToRestart.Type;
 
 export const SpecialRouterSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    routerArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    routerArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SpecialRouterSettings" }),
 );
 
 export type SpecialRouterSettings = typeof SpecialRouterSettings.Type;
 
 export const InputDeviceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputDeviceRequest" }),
 );
 
 export type InputDeviceRequest = typeof InputDeviceRequest.Type;
 
 export const IpPoolUpdateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    cidr: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "IpPoolUpdateRequest" }),
 );
 
 export type IpPoolUpdateRequest = typeof IpPoolUpdateRequest.Type;
 
 export const RouteUpdateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    gateway: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    cidr: optionalKey(optionalRestJsonMember(Schema_String)),
+    gateway: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "RouteUpdateRequest" }),
 );
 
@@ -1445,14 +1417,14 @@ export type RouteUpdateRequest = typeof RouteUpdateRequest.Type;
 
 export const SdiSourceMappingUpdateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      cardNumber: Schema_optionalKey(
+    Struct({
+      cardNumber: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      channelNumber: Schema_optionalKey(
+      channelNumber: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      sdiSource: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      sdiSource: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "SdiSourceMappingUpdateRequest" }),
 );
 
@@ -1473,14 +1445,12 @@ export type CdiInputResolution = typeof CdiInputResolution.Type;
 
 export const MediaPackageOutputDestinationSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      channelId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      channelGroup: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      channelName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      channelEndpointId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      mediaPackageRegionName: Schema_optionalKey(
+    Struct({
+      channelId: optionalKey(optionalRestJsonMember(Schema_String)),
+      channelGroup: optionalKey(optionalRestJsonMember(Schema_String)),
+      channelName: optionalKey(optionalRestJsonMember(Schema_String)),
+      channelEndpointId: optionalKey(optionalRestJsonMember(Schema_String)),
+      mediaPackageRegionName: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
     }).annotate({ identifier: "MediaPackageOutputDestinationSettings" }),
@@ -1491,9 +1461,9 @@ export type MediaPackageOutputDestinationSettings =
 
 export const MultiplexProgramChannelDestinationSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      multiplexId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      programName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      multiplexId: optionalKey(optionalRestJsonMember(Schema_String)),
+      programName: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "MultiplexProgramChannelDestinationSettings" }),
   );
 
@@ -1501,14 +1471,12 @@ export type MultiplexProgramChannelDestinationSettings =
   typeof MultiplexProgramChannelDestinationSettings.Type;
 
 export const OutputDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    passwordParam: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    streamName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    username: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    virtualSourceAddress: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    passwordParam: optionalKey(optionalRestJsonMember(Schema_String)),
+    streamName: optionalKey(optionalRestJsonMember(Schema_String)),
+    url: optionalKey(optionalRestJsonMember(Schema_String)),
+    username: optionalKey(optionalRestJsonMember(Schema_String)),
+    virtualSourceAddress: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "OutputDestinationSettings" }),
 );
 
@@ -1539,11 +1507,9 @@ export const MaintenanceDay = /* @__PURE__ */ initializeSchema(() =>
 export type MaintenanceDay = typeof MaintenanceDay.Type;
 
 export const AudioFeedInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioSelectorName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    feedInput: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    audioSelectorName: optionalKey(optionalRestJsonMember(Schema_String)),
+    feedInput: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AudioFeedInput" }),
 );
 
@@ -1555,13 +1521,23 @@ export const EnrichmentMethod = /* @__PURE__ */ initializeSchema(() =>
 
 export type EnrichmentMethod = typeof EnrichmentMethod.Type;
 
+export const JpegXsInputMaximumBitrate = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "JpegXsInputMaximumBitrate" }),
+);
+
+export type JpegXsInputMaximumBitrate = typeof JpegXsInputMaximumBitrate.Type;
+
+export const JpegXsInputResolution = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "JpegXsInputResolution" }),
+);
+
+export type JpegXsInputResolution = typeof JpegXsInputResolution.Type;
+
 export const InterfaceMappingCreateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      logicalInterfaceName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      networkId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      logicalInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
+      networkId: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "InterfaceMappingCreateRequest" }),
 );
 
@@ -1569,11 +1545,9 @@ export type InterfaceMappingCreateRequest =
   typeof InterfaceMappingCreateRequest.Type;
 
 export const InterfaceMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    logicalInterfaceName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    networkId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    logicalInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InterfaceMapping" }),
 );
 
@@ -1581,9 +1555,9 @@ export type InterfaceMapping = typeof InterfaceMapping.Type;
 
 export const InputRequestDestinationRoute = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      gateway: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      cidr: optionalKey(optionalRestJsonMember(Schema_String)),
+      gateway: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "InputRequestDestinationRoute" }),
 );
 
@@ -1592,13 +1566,11 @@ export type InputRequestDestinationRoute =
 
 export const MulticastSourceCreateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      sourceIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      sourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
       url: Schema_String,
-      secondarySourceIp: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      secondaryUrl: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      secondarySourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
+      secondaryUrl: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "MulticastSourceCreateRequest" }),
 );
 
@@ -1606,7 +1578,7 @@ export type MulticastSourceCreateRequest =
   typeof MulticastSourceCreateRequest.Type;
 
 export const RouterDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     availabilityZoneName: Schema_String,
   }).annotate({ identifier: "RouterDestinationSettings" }),
 );
@@ -1627,7 +1599,7 @@ export type PreferredChannelPipeline = typeof PreferredChannelPipeline.Type;
 
 export const MultiplexProgramServiceDescriptor =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       providerName: Schema_String,
       serviceName: Schema_String,
     }).annotate({ identifier: "MultiplexProgramServiceDescriptor" }),
@@ -1658,8 +1630,8 @@ export type SignalMapMonitorDeploymentStatus =
 
 export const MultiplexMediaConnectOutputDestinationSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      entitlementArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      entitlementArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({
       identifier: "MultiplexMediaConnectOutputDestinationSettings",
     }),
@@ -1719,44 +1691,38 @@ export const ReservationVideoQuality = /* @__PURE__ */ initializeSchema(() =>
 export type ReservationVideoQuality = typeof ReservationVideoQuality.Type;
 
 export const InputDestinationVpc = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkInterfaceId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkInterfaceId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputDestinationVpc" }),
 );
 
 export type InputDestinationVpc = typeof InputDestinationVpc.Type;
 
 export const InputDestinationRoute = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    gateway: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    cidr: optionalKey(optionalRestJsonMember(Schema_String)),
+    gateway: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputDestinationRoute" }),
 );
 
 export type InputDestinationRoute = typeof InputDestinationRoute.Type;
 
 export const MulticastSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    sourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
     url: Schema_String,
-    secondarySourceIp: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    secondaryUrl: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    secondarySourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
+    secondaryUrl: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MulticastSource" }),
 );
 
 export type MulticastSource = typeof MulticastSource.Type;
 
 export const RouterDestination = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    availabilityZoneName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    routerOutputArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    availabilityZoneName: optionalKey(optionalRestJsonMember(Schema_String)),
+    routerOutputArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "RouterDestination" }),
 );
 
@@ -1800,11 +1766,11 @@ export type InputDeviceCodec = typeof InputDeviceCodec.Type;
 
 export const InputDeviceMediaConnectSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      secretArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      sourceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      secretArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      sourceName: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "InputDeviceMediaConnectSettings" }),
 );
 
@@ -1836,8 +1802,8 @@ export const MultiplexAlertState = /* @__PURE__ */ initializeSchema(() =>
 export type MultiplexAlertState = typeof MultiplexAlertState.Type;
 
 export const MultiplexSettingsSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    transportStreamBitrate: Schema_optionalKey(
+  Struct({
+    transportStreamBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "MultiplexSettingsSummary" }),
@@ -1847,11 +1813,9 @@ export type MultiplexSettingsSummary = typeof MultiplexSettingsSummary.Type;
 
 export const InterfaceMappingUpdateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      logicalInterfaceName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      networkId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      logicalInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
+      networkId: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "InterfaceMappingUpdateRequest" }),
 );
 
@@ -1860,13 +1824,11 @@ export type InterfaceMappingUpdateRequest =
 
 export const MulticastSourceUpdateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      sourceIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      sourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
       url: Schema_String,
-      secondarySourceIp: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      secondaryUrl: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      secondarySourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
+      secondaryUrl: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "MulticastSourceUpdateRequest" }),
 );
 
@@ -1875,11 +1837,11 @@ export type MulticastSourceUpdateRequest =
 
 export const InputDeviceMediaConnectConfigurableSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      secretArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      sourceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      secretArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      sourceName: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "InputDeviceMediaConnectConfigurableSettings" }),
   );
 
@@ -1939,10 +1901,10 @@ export const DvbDashAccessibility = /* @__PURE__ */ initializeSchema(() =>
 export type DvbDashAccessibility = typeof DvbDashAccessibility.Type;
 
 export const InputLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    passwordParam: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    passwordParam: optionalKey(optionalRestJsonMember(Schema_String)),
     uri: Schema_String,
-    username: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    username: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputLocation" }),
 );
 
@@ -2050,6 +2012,15 @@ export const MotionGraphicsInsertion = /* @__PURE__ */ initializeSchema(() =>
 
 export type MotionGraphicsInsertion = typeof MotionGraphicsInsertion.Type;
 
+export const MotionGraphicsOverlay = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: Schema_String,
+    videoDescriptionNames: Schema_Array(Schema_String),
+  }).annotate({ identifier: "MotionGraphicsOverlay" }),
+);
+
+export type MotionGraphicsOverlay = typeof MotionGraphicsOverlay.Type;
+
 export const NielsenPcmToId3TaggingState = /* @__PURE__ */ initializeSchema(
   () => Schema_String.annotate({ identifier: "NielsenPcmToId3TaggingState" }),
 );
@@ -2079,7 +2050,7 @@ export type VideoDescriptionScalingBehavior =
   typeof VideoDescriptionScalingBehavior.Type;
 
 export const VideoPositionRectangle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     height: Schema_Number.check(Schema_isFinite()),
     width: Schema_Number.check(Schema_isFinite()),
     x: Schema_Number.check(Schema_isFinite()),
@@ -2139,14 +2110,14 @@ export type LinkedChannelType = typeof LinkedChannelType.Type;
 
 export const MultiplexStatmuxVideoSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      maximumBitrate: Schema_optionalKey(
+    Struct({
+      maximumBitrate: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      minimumBitrate: Schema_optionalKey(
+      minimumBitrate: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      priority: Schema_optionalKey(
+      priority: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "MultiplexStatmuxVideoSettings" }),
@@ -2156,9 +2127,9 @@ export type MultiplexStatmuxVideoSettings =
   typeof MultiplexStatmuxVideoSettings.Type;
 
 export const MediaResourceNeighbor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String,
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MediaResourceNeighbor" }),
 );
 
@@ -2166,8 +2137,8 @@ export type MediaResourceNeighbor = typeof MediaResourceNeighbor.Type;
 
 export const MediaConnectRouterOutputConnection =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      routerInputArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      routerInputArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "MediaConnectRouterOutputConnection" }),
   );
 
@@ -2186,9 +2157,9 @@ export type InputDeviceUhdAudioChannelPairProfile =
 
 export const HlsId3SegmentTaggingScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tag: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      id3: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      tag: optionalKey(optionalRestJsonMember(Schema_String)),
+      id3: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "HlsId3SegmentTaggingScheduleActionSettings" }),
   );
 
@@ -2197,7 +2168,7 @@ export type HlsId3SegmentTaggingScheduleActionSettings =
 
 export const HlsTimedMetadataScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id3: Schema_String,
     }).annotate({ identifier: "HlsTimedMetadataScheduleActionSettings" }),
   );
@@ -2205,26 +2176,11 @@ export const HlsTimedMetadataScheduleActionSettings =
 export type HlsTimedMetadataScheduleActionSettings =
   typeof HlsTimedMetadataScheduleActionSettings.Type;
 
-export const MotionGraphicsActivateScheduleActionSettings =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      duration: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-      ),
-      passwordParam: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      username: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    }).annotate({ identifier: "MotionGraphicsActivateScheduleActionSettings" }),
-  );
-
-export type MotionGraphicsActivateScheduleActionSettings =
-  typeof MotionGraphicsActivateScheduleActionSettings.Type;
-
 export const MotionGraphicsDeactivateScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({
       identifier: "MotionGraphicsDeactivateScheduleActionSettings",
     }),
@@ -2235,7 +2191,7 @@ export type MotionGraphicsDeactivateScheduleActionSettings =
 
 export const Scte35ReturnToNetworkScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       spliceEventId: Schema_Number.check(Schema_isFinite()),
     }).annotate({ identifier: "Scte35ReturnToNetworkScheduleActionSettings" }),
   );
@@ -2245,8 +2201,8 @@ export type Scte35ReturnToNetworkScheduleActionSettings =
 
 export const Scte35SpliceInsertScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      duration: Schema_optionalKey(
+    Struct({
+      duration: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       spliceEventId: Schema_Number.check(Schema_isFinite()),
@@ -2258,11 +2214,11 @@ export type Scte35SpliceInsertScheduleActionSettings =
 
 export const StaticImageDeactivateScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      fadeOut: Schema_optionalKey(
+    Struct({
+      fadeOut: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      layer: Schema_optionalKey(
+      layer: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "StaticImageDeactivateScheduleActionSettings" }),
@@ -2273,11 +2229,11 @@ export type StaticImageDeactivateScheduleActionSettings =
 
 export const StaticImageOutputDeactivateScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      fadeOut: Schema_optionalKey(
+    Struct({
+      fadeOut: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      layer: Schema_optionalKey(
+      layer: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       outputNames: Schema_Array(Schema_String),
@@ -2291,9 +2247,9 @@ export type StaticImageOutputDeactivateScheduleActionSettings =
 
 export const Id3SegmentTaggingScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id3: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tag: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      id3: optionalKey(optionalRestJsonMember(Schema_String)),
+      tag: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "Id3SegmentTaggingScheduleActionSettings" }),
   );
 
@@ -2302,7 +2258,7 @@ export type Id3SegmentTaggingScheduleActionSettings =
 
 export const TimedMetadataScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id3: Schema_String,
     }).annotate({ identifier: "TimedMetadataScheduleActionSettings" }),
   );
@@ -2312,7 +2268,7 @@ export type TimedMetadataScheduleActionSettings =
 
 export const FixedModeScheduleActionStartSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       time: Schema_String,
     }).annotate({ identifier: "FixedModeScheduleActionStartSettings" }),
   );
@@ -2324,7 +2280,7 @@ export const ImmediateModeScheduleActionStartSettings =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "ImmediateModeScheduleActionStartSettings" }),
   );
 
@@ -2375,22 +2331,22 @@ export type AudioNormalizationPeakCalculation =
 export const PassThroughSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "PassThroughSettings" }),
 );
 
 export type PassThroughSettings = typeof PassThroughSettings.Type;
 
 export const Esam = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     acquisitionPointId: Schema_String,
-    adAvailOffset: Schema_optionalKey(
+    adAvailOffset: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    passwordParam: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    passwordParam: optionalKey(optionalRestJsonMember(Schema_String)),
     poisEndpoint: Schema_String,
-    username: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    zoneIdentity: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    username: optionalKey(optionalRestJsonMember(Schema_String)),
+    zoneIdentity: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Esam" }),
 );
 
@@ -2399,7 +2355,7 @@ export type Esam = typeof Esam.Type;
 export const AribDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "AribDestinationSettings" }),
 );
 
@@ -2409,7 +2365,7 @@ export const EmbeddedPlusScte20DestinationSettings =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "EmbeddedPlusScte20DestinationSettings" }),
   );
 
@@ -2420,7 +2376,7 @@ export const RtmpCaptionInfoDestinationSettings =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "RtmpCaptionInfoDestinationSettings" }),
   );
 
@@ -2431,7 +2387,7 @@ export const Scte20PlusEmbeddedDestinationSettings =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "Scte20PlusEmbeddedDestinationSettings" }),
   );
 
@@ -2441,7 +2397,7 @@ export type Scte20PlusEmbeddedDestinationSettings =
 export const Scte27DestinationSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "Scte27DestinationSettings" }),
 );
 
@@ -2450,7 +2406,7 @@ export type Scte27DestinationSettings = typeof Scte27DestinationSettings.Type;
 export const SmpteTtDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "SmpteTtDestinationSettings" }),
 );
 
@@ -2460,7 +2416,7 @@ export const TeletextDestinationSettings = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "TeletextDestinationSettings" }),
 );
 
@@ -2474,17 +2430,17 @@ export const InputLossImageType = /* @__PURE__ */ initializeSchema(() =>
 export type InputLossImageType = typeof InputLossImageType.Type;
 
 export const EpochLockingSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    customEpoch: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    jamSyncTime: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    customEpoch: optionalKey(optionalRestJsonMember(Schema_String)),
+    jamSyncTime: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "EpochLockingSettings" }),
 );
 
 export type EpochLockingSettings = typeof EpochLockingSettings.Type;
 
 export const DisabledLockingSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    customEpoch: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    customEpoch: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "DisabledLockingSettings" }),
 );
 
@@ -2493,7 +2449,7 @@ export type DisabledLockingSettings = typeof DisabledLockingSettings.Type;
 export const HtmlMotionGraphicsSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "HtmlMotionGraphicsSettings" }),
 );
 
@@ -2502,7 +2458,7 @@ export type HtmlMotionGraphicsSettings = typeof HtmlMotionGraphicsSettings.Type;
 export const MultiplexGroupSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "MultiplexGroupSettings" }),
 );
 
@@ -2510,8 +2466,8 @@ export type MultiplexGroupSettings = typeof MultiplexGroupSettings.Type;
 
 export const MediaConnectRouterGroupSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      availabilityZones: Schema_optionalKey(
+    Struct({
+      availabilityZones: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
     }).annotate({ identifier: "MediaConnectRouterGroupSettings" }),
@@ -2534,8 +2490,8 @@ export type NetworkInputServerValidation =
   typeof NetworkInputServerValidation.Type;
 
 export const MulticastInputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceIpAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    sourceIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MulticastInputSettings" }),
 );
 
@@ -2561,15 +2517,28 @@ export const Algorithm = /* @__PURE__ */ initializeSchema(() =>
 export type Algorithm = typeof Algorithm.Type;
 
 export const InputSdpLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    mediaIndex: Schema_optionalKey(
+  Struct({
+    mediaIndex: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sdpUrl: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    sdpUrl: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputSdpLocation" }),
 );
 
 export type InputSdpLocation = typeof InputSdpLocation.Type;
+
+export const MotionGraphicsOverlayActivateSettings =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      name: Schema_String,
+      passwordParam: optionalKey(optionalRestJsonMember(Schema_String)),
+      url: Schema_String,
+      username: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "MotionGraphicsOverlayActivateSettings" }),
+  );
+
+export type MotionGraphicsOverlayActivateSettings =
+  typeof MotionGraphicsOverlayActivateSettings.Type;
 
 export const Scte35InputMode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "Scte35InputMode" }),
@@ -2786,7 +2755,7 @@ export const WavCodingMode = /* @__PURE__ */ initializeSchema(() =>
 export type WavCodingMode = typeof WavCodingMode.Type;
 
 export const InputChannelLevel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     gain: Schema_Number.check(Schema_isFinite()),
     inputChannel: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "InputChannelLevel" }),
@@ -2943,8 +2912,8 @@ export type EbuTtDDestinationStyleControl =
 
 export const EmbeddedCaptionPositionSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      yPositionLine: Schema_optionalKey(
+    Struct({
+      yPositionLine: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "EmbeddedCaptionPositionSettings" }),
@@ -2961,6 +2930,12 @@ export const EmbeddedDestinationStyleControl = /* @__PURE__ */ initializeSchema(
 export type EmbeddedDestinationStyleControl =
   typeof EmbeddedDestinationStyleControl.Type;
 
+export const EmbeddedModeType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "EmbeddedModeType" }),
+);
+
+export type EmbeddedModeType = typeof EmbeddedModeType.Type;
+
 export const TtmlDestinationStyleControl = /* @__PURE__ */ initializeSchema(
   () => Schema_String.annotate({ identifier: "TtmlDestinationStyleControl" }),
 );
@@ -2970,8 +2945,8 @@ export type TtmlDestinationStyleControl =
 
 export const TextCaptionPositionSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      yPositionPercentage: Schema_optionalKey(
+    Struct({
+      yPositionPercentage: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "TextCaptionPositionSettings" }),
@@ -2994,8 +2969,8 @@ export const PipelineLockingMethod = /* @__PURE__ */ initializeSchema(() =>
 export type PipelineLockingMethod = typeof PipelineLockingMethod.Type;
 
 export const OutputLocationRef = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destinationRefId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    destinationRefId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "OutputLocationRef" }),
 );
 
@@ -3008,7 +2983,7 @@ export const HlsAdMarkers = /* @__PURE__ */ initializeSchema(() =>
 export type HlsAdMarkers = typeof HlsAdMarkers.Type;
 
 export const CaptionLanguageMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     captionChannel: Schema_Number.check(Schema_isFinite()),
     languageCode: Schema_String,
     languageDescription: Schema_String,
@@ -3302,7 +3277,7 @@ export type CmafId3Behavior = typeof CmafId3Behavior.Type;
 
 export const CmafIngestCaptionLanguageMapping =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       captionChannel: Schema_Number.check(Schema_isFinite()),
       languageCode: Schema_String,
     }).annotate({ identifier: "CmafIngestCaptionLanguageMapping" }),
@@ -3325,16 +3300,16 @@ export type CmafTimedMetadataPassthrough =
   typeof CmafTimedMetadataPassthrough.Type;
 
 export const FrameCaptureOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nameModifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    nameModifier: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "FrameCaptureOutputSettings" }),
 );
 
 export type FrameCaptureOutputSettings = typeof FrameCaptureOutputSettings.Type;
 
 export const CmafIngestOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nameModifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    nameModifier: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CmafIngestOutputSettings" }),
 );
 
@@ -3726,9 +3701,9 @@ export type Av1BitDepth = typeof Av1BitDepth.Type;
 
 export const AudioSilenceFailoverSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       audioSelectorName: Schema_String,
-      audioSilenceThresholdMsec: Schema_optionalKey(
+      audioSilenceThresholdMsec: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "AudioSilenceFailoverSettings" }),
@@ -3738,8 +3713,8 @@ export type AudioSilenceFailoverSettings =
   typeof AudioSilenceFailoverSettings.Type;
 
 export const InputLossFailoverSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inputLossThresholdMsec: Schema_optionalKey(
+  Struct({
+    inputLossThresholdMsec: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "InputLossFailoverSettings" }),
@@ -3748,13 +3723,13 @@ export const InputLossFailoverSettings = /* @__PURE__ */ initializeSchema(() =>
 export type InputLossFailoverSettings = typeof InputLossFailoverSettings.Type;
 
 export const VideoBlackFailoverSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    blackDetectThreshold: Schema_optionalKey(
+  Struct({
+    blackDetectThreshold: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    videoBlackThresholdMsec: Schema_optionalKey(
+    videoBlackThresholdMsec: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "VideoBlackFailoverSettings" }),
@@ -3763,7 +3738,7 @@ export const VideoBlackFailoverSettings = /* @__PURE__ */ initializeSchema(() =>
 export type VideoBlackFailoverSettings = typeof VideoBlackFailoverSettings.Type;
 
 export const AudioHlsRenditionSelection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     groupId: Schema_String,
     name: Schema_String,
   }).annotate({ identifier: "AudioHlsRenditionSelection" }),
@@ -3772,8 +3747,8 @@ export const AudioHlsRenditionSelection = /* @__PURE__ */ initializeSchema(() =>
 export type AudioHlsRenditionSelection = typeof AudioHlsRenditionSelection.Type;
 
 export const AncillarySourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceAncillaryChannelNumber: Schema_optionalKey(
+  Struct({
+    sourceAncillaryChannelNumber: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "AncillarySourceSettings" }),
@@ -3784,11 +3759,20 @@ export type AncillarySourceSettings = typeof AncillarySourceSettings.Type;
 export const AribSourceSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "AribSourceSettings" }),
 );
 
 export type AribSourceSettings = typeof AribSourceSettings.Type;
+
+export const WebvttSourceSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    groupId: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "WebvttSourceSettings" }),
+);
+
+export type WebvttSourceSettings = typeof WebvttSourceSettings.Type;
 
 export const HlsScte35SourceType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "HlsScte35SourceType" }),
@@ -3797,11 +3781,11 @@ export const HlsScte35SourceType = /* @__PURE__ */ initializeSchema(() =>
 export type HlsScte35SourceType = typeof HlsScte35SourceType.Type;
 
 export const Hdr10Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxCll: Schema_optionalKey(
+  Struct({
+    maxCll: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxFall: Schema_optionalKey(
+    maxFall: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "Hdr10Settings" }),
@@ -3810,8 +3794,8 @@ export const Hdr10Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Hdr10Settings = typeof Hdr10Settings.Type;
 
 export const VideoSelectorPid = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    pid: Schema_optionalKey(
+  Struct({
+    pid: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "VideoSelectorPid" }),
@@ -3820,8 +3804,8 @@ export const VideoSelectorPid = /* @__PURE__ */ initializeSchema(() =>
 export type VideoSelectorPid = typeof VideoSelectorPid.Type;
 
 export const VideoSelectorProgramId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    programId: Schema_optionalKey(
+  Struct({
+    programId: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "VideoSelectorProgramId" }),
@@ -3836,8 +3820,8 @@ export const InputTimecodeSource = /* @__PURE__ */ initializeSchema(() =>
 export type InputTimecodeSource = typeof InputTimecodeSource.Type;
 
 export const StartTimecode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    timecode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    timecode: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "StartTimecode" }),
 );
 
@@ -3864,23 +3848,33 @@ export const NielsenWatermarkTimezones = /* @__PURE__ */ initializeSchema(() =>
 export type NielsenWatermarkTimezones = typeof NielsenWatermarkTimezones.Type;
 
 export const HlsBasicPutSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    connectionRetryInterval: Schema_optionalKey(
+  Struct({
+    connectionRetryInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    filecacheDuration: Schema_optionalKey(
+    filecacheDuration: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    numRetries: Schema_optionalKey(
+    numRetries: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    restartDelay: Schema_optionalKey(
+    restartDelay: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "HlsBasicPutSettings" }),
 );
 
 export type HlsBasicPutSettings = typeof HlsBasicPutSettings.Type;
+
+export const MediaPackageV2CaptionLanguageSetting =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_String.annotate({
+      identifier: "MediaPackageV2CaptionLanguageSetting",
+    }),
+  );
+
+export type MediaPackageV2CaptionLanguageSetting =
+  typeof MediaPackageV2CaptionLanguageSetting.Type;
 
 export const HlsH265PackagingType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "HlsH265PackagingType" }),
@@ -3908,9 +3902,9 @@ export type SrtEncryptionType = typeof SrtEncryptionType.Type;
 
 export const MediaConnectRouterOutputConnectionMap =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      pipeline0: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      pipeline1: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      pipeline0: optionalKey(optionalRestJsonMember(Schema_String)),
+      pipeline1: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "MediaConnectRouterOutputConnectionMap" }),
   );
 
@@ -3933,7 +3927,7 @@ export const ColorSpacePassthroughSettings = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "ColorSpacePassthroughSettings" }),
 );
 
@@ -3943,7 +3937,7 @@ export type ColorSpacePassthroughSettings =
 export const Rec601Settings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "Rec601Settings" }),
 );
 
@@ -3952,7 +3946,7 @@ export type Rec601Settings = typeof Rec601Settings.Type;
 export const Rec709Settings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "Rec709Settings" }),
 );
 
@@ -3961,7 +3955,7 @@ export type Rec709Settings = typeof Rec709Settings.Type;
 export const AutoFilterSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "AutoFilterSettings" }),
 );
 
@@ -3970,7 +3964,7 @@ export type AutoFilterSettings = typeof AutoFilterSettings.Type;
 export const NoneFilterSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "NoneFilterSettings" }),
 );
 
@@ -3979,7 +3973,7 @@ export type NoneFilterSettings = typeof NoneFilterSettings.Type;
 export const DolbyVision81Settings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "DolbyVision81Settings" }),
 );
 
@@ -3988,11 +3982,20 @@ export type DolbyVision81Settings = typeof DolbyVision81Settings.Type;
 export const Hlg2020Settings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "Hlg2020Settings" }),
 );
 
 export type Hlg2020Settings = typeof Hlg2020Settings.Type;
+
+export const DolbyVision84Settings = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Json.annotate({ expected: "JSON value" }),
+  ).annotate({ identifier: "DolbyVision84Settings" }),
+);
+
+export type DolbyVision84Settings = typeof DolbyVision84Settings.Type;
 
 export const AudioLanguageSelectionPolicy = /* @__PURE__ */ initializeSchema(
   () => Schema_String.annotate({ identifier: "AudioLanguageSelectionPolicy" }),
@@ -4032,7 +4035,7 @@ export const Scte27OcrLanguage = /* @__PURE__ */ initializeSchema(() =>
 export type Scte27OcrLanguage = typeof Scte27OcrLanguage.Type;
 
 export const CaptionRectangle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     height: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -4086,24 +4089,6 @@ export const HlsWebdavHttpTransferMode = /* @__PURE__ */ initializeSchema(() =>
 
 export type HlsWebdavHttpTransferMode = typeof HlsWebdavHttpTransferMode.Type;
 
-export const AbWatermarkingCustomProfile = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      embeddingFrequency: Schema_Number.annotate({ format: "double" }).check(
-        Schema_isFinite(),
-      ),
-      sceneCut: Schema_Number.annotate({ format: "double" }).check(
-        Schema_isFinite(),
-      ),
-      targetPsnr: Schema_Number.annotate({ format: "double" }).check(
-        Schema_isFinite(),
-      ),
-    }).annotate({ identifier: "AbWatermarkingCustomProfile" }),
-);
-
-export type AbWatermarkingCustomProfile =
-  typeof AbWatermarkingCustomProfile.Type;
-
 export const AbWatermarkingProfile = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "AbWatermarkingProfile" }),
 );
@@ -4119,7 +4104,7 @@ export type AbWatermarkerIdLength = typeof AbWatermarkerIdLength.Type;
 export const RawSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "RawSettings" }),
 );
 
@@ -4128,7 +4113,7 @@ export type RawSettings = typeof RawSettings.Type;
 export const FrameCaptureHlsSettings = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "FrameCaptureHlsSettings" }),
 );
 
@@ -4212,6 +4197,19 @@ export const Scte35SegmentationCancelIndicator =
 export type Scte35SegmentationCancelIndicator =
   typeof Scte35SegmentationCancelIndicator.Type;
 
+export const AbWatermarkingFrequencyMode = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "AbWatermarkingFrequencyMode" }),
+);
+
+export type AbWatermarkingFrequencyMode =
+  typeof AbWatermarkingFrequencyMode.Type;
+
+export const AbWatermarkingVmaskPreset = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "AbWatermarkingVmaskPreset" }),
+);
+
+export type AbWatermarkingVmaskPreset = typeof AbWatermarkingVmaskPreset.Type;
+
 export const M2tsAbsentInputAudioBehavior = /* @__PURE__ */ initializeSchema(
   () => Schema_String.annotate({ identifier: "M2tsAbsentInputAudioBehavior" }),
 );
@@ -4256,10 +4254,10 @@ export const M2tsCcDescriptor = /* @__PURE__ */ initializeSchema(() =>
 export type M2tsCcDescriptor = typeof M2tsCcDescriptor.Type;
 
 export const DvbNitSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     networkId: Schema_Number.check(Schema_isFinite()),
     networkName: Schema_String,
-    repInterval: Schema_optionalKey(
+    repInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "DvbNitSettings" }),
@@ -4268,8 +4266,8 @@ export const DvbNitSettings = /* @__PURE__ */ initializeSchema(() =>
 export type DvbNitSettings = typeof DvbNitSettings.Type;
 
 export const DvbTdtSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    repInterval: Schema_optionalKey(
+  Struct({
+    repInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "DvbTdtSettings" }),
@@ -4437,9 +4435,9 @@ export type M3u8KlvBehavior = typeof M3u8KlvBehavior.Type;
 
 export const UnprocessableEntityException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      validationErrors: Schema_optionalKey(
+    Struct({
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
+      validationErrors: optionalKey(
         optionalRestJsonMember(Schema_Array(ValidationError)),
       ),
     }),
@@ -4449,11 +4447,11 @@ export type UnprocessableEntityException =
   typeof UnprocessableEntityException.Type;
 
 export const BatchDeleteResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    failed: Schema_optionalKey(
+  Struct({
+    failed: optionalKey(
       optionalRestJsonMember(Schema_Array(BatchFailedResultModel)),
     ),
-    successful: Schema_optionalKey(
+    successful: optionalKey(
       optionalRestJsonMember(Schema_Array(BatchSuccessfulResultModel)),
     ),
   }),
@@ -4471,14 +4469,12 @@ export type BatchStopResponseContent = typeof BatchStopResponseContent.Type;
 
 export const CreateChannelPlacementGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ClusterId: Schema_String,
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      nodes: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Schema_String)),
-      ),
-      requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      nodes: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+      requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -4486,19 +4482,19 @@ export type CreateChannelPlacementGroupRequest =
   typeof CreateChannelPlacementGroupRequest.Type;
 
 export const CreatePartnerInputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     InputId: Schema_String,
-    requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
 export type CreatePartnerInputRequest = typeof CreatePartnerInputRequest.Type;
 
 export const CreateTagsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
@@ -4506,8 +4502,8 @@ export type CreateTagsRequest = typeof CreateTagsRequest.Type;
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -4516,20 +4512,16 @@ export type ListTagsForResourceResponseContent =
 
 export const CreateChannelPlacementGroupResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      channels: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      channels: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      clusterId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      nodes: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Schema_String)),
-      ),
-      state: Schema_optionalKey(
-        optionalRestJsonMember(ChannelPlacementGroupState),
-      ),
+      clusterId: optionalKey(optionalRestJsonMember(Schema_String)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      nodes: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+      state: optionalKey(optionalRestJsonMember(ChannelPlacementGroupState)),
     }),
   );
 
@@ -4556,20 +4548,16 @@ export type UpdateChannelPlacementGroupResponseContent =
 
 export const DescribeChannelPlacementGroupSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      channels: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      channels: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      clusterId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      nodes: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Schema_String)),
-      ),
-      state: Schema_optionalKey(
-        optionalRestJsonMember(ChannelPlacementGroupState),
-      ),
+      clusterId: optionalKey(optionalRestJsonMember(Schema_String)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      nodes: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+      state: optionalKey(optionalRestJsonMember(ChannelPlacementGroupState)),
     }).annotate({ identifier: "DescribeChannelPlacementGroupSummary" }),
   );
 
@@ -4578,11 +4566,11 @@ export type DescribeChannelPlacementGroupSummary =
 
 export const CreateCloudWatchAlarmTemplateGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       name: Schema_String,
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-      requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+      requestId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4591,18 +4579,18 @@ export type CreateCloudWatchAlarmTemplateGroupRequest =
 
 export const CreateCloudWatchAlarmTemplateGroupResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      createdAt: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      createdAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      modifiedAt: Schema_optionalKey(
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      modifiedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
@@ -4622,18 +4610,18 @@ export type CreateEventBridgeRuleTemplateGroupResponseContent =
   typeof CreateEventBridgeRuleTemplateGroupResponseContent.Type;
 
 export const CreateSignalMapRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cloudWatchAlarmTemplateGroupIdentifiers: Schema_optionalKey(
+  Struct({
+    cloudWatchAlarmTemplateGroupIdentifiers: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     discoveryEntryPointArn: Schema_String,
-    eventBridgeRuleTemplateGroupIdentifiers: Schema_optionalKey(
+    eventBridgeRuleTemplateGroupIdentifiers: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
     name: Schema_String,
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    requestId: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -4665,16 +4653,16 @@ export type UpdateEventBridgeRuleTemplateGroupResponseContent =
 
 export const CloudWatchAlarmTemplateGroupSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String,
       createdAt: Schema_String.annotate({ format: "date-time" }),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       id: Schema_String,
-      modifiedAt: Schema_optionalKey(
+      modifiedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
       name: Schema_String,
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
       templateCount: Schema_Number.check(Schema_isFinite()),
     }).annotate({ identifier: "CloudWatchAlarmTemplateGroupSummary" }),
   );
@@ -4684,16 +4672,16 @@ export type CloudWatchAlarmTemplateGroupSummary =
 
 export const EventBridgeRuleTemplateGroupSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String,
       createdAt: Schema_String.annotate({ format: "date-time" }),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       id: Schema_String,
-      modifiedAt: Schema_optionalKey(
+      modifiedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
       name: Schema_String,
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
       templateCount: Schema_Number.check(Schema_isFinite()),
     }).annotate({ identifier: "EventBridgeRuleTemplateGroupSummary" }),
   );
@@ -4703,25 +4691,25 @@ export type EventBridgeRuleTemplateGroupSummary =
 
 export const CreateCloudWatchAlarmTemplateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       comparisonOperator: CloudWatchAlarmTemplateComparisonOperator,
-      datapointsToAlarm: Schema_optionalKey(
+      datapointsToAlarm: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       evaluationPeriods: Schema_Number.check(Schema_isFinite()),
       groupIdentifier: Schema_String,
       metricName: Schema_String,
       name: Schema_String,
       period: Schema_Number.check(Schema_isFinite()),
       statistic: CloudWatchAlarmTemplateStatistic,
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
       targetResourceType: CloudWatchAlarmTemplateTargetResourceType,
       threshold: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
       treatMissingData: CloudWatchAlarmTemplateTreatMissingData,
-      requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      requestId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4730,44 +4718,44 @@ export type CreateCloudWatchAlarmTemplateRequest =
 
 export const CreateCloudWatchAlarmTemplateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      comparisonOperator: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      comparisonOperator: optionalKey(
         optionalRestJsonMember(CloudWatchAlarmTemplateComparisonOperator),
       ),
-      createdAt: Schema_optionalKey(
+      createdAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      datapointsToAlarm: Schema_optionalKey(
+      datapointsToAlarm: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      evaluationPeriods: Schema_optionalKey(
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      evaluationPeriods: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      groupId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      metricName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      modifiedAt: Schema_optionalKey(
+      groupId: optionalKey(optionalRestJsonMember(Schema_String)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      metricName: optionalKey(optionalRestJsonMember(Schema_String)),
+      modifiedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      period: Schema_optionalKey(
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      period: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      statistic: Schema_optionalKey(
+      statistic: optionalKey(
         optionalRestJsonMember(CloudWatchAlarmTemplateStatistic),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-      targetResourceType: Schema_optionalKey(
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+      targetResourceType: optionalKey(
         optionalRestJsonMember(CloudWatchAlarmTemplateTargetResourceType),
       ),
-      threshold: Schema_optionalKey(
+      threshold: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      treatMissingData: Schema_optionalKey(
+      treatMissingData: optionalKey(
         optionalRestJsonMember(CloudWatchAlarmTemplateTreatMissingData),
       ),
     }),
@@ -4784,38 +4772,36 @@ export type GetCloudWatchAlarmTemplateResponseContent =
 
 export const UpdateCloudWatchAlarmTemplateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      comparisonOperator: Schema_optionalKey(
+    Struct({
+      comparisonOperator: optionalKey(
         optionalRestJsonMember(CloudWatchAlarmTemplateComparisonOperator),
       ),
-      datapointsToAlarm: Schema_optionalKey(
+      datapointsToAlarm: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      evaluationPeriods: Schema_optionalKey(
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      evaluationPeriods: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      groupIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      groupIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
       Identifier: Schema_String,
-      metricName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      period: Schema_optionalKey(
+      metricName: optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      period: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      statistic: Schema_optionalKey(
+      statistic: optionalKey(
         optionalRestJsonMember(CloudWatchAlarmTemplateStatistic),
       ),
-      targetResourceType: Schema_optionalKey(
+      targetResourceType: optionalKey(
         optionalRestJsonMember(CloudWatchAlarmTemplateTargetResourceType),
       ),
-      threshold: Schema_optionalKey(
+      threshold: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      treatMissingData: Schema_optionalKey(
+      treatMissingData: optionalKey(
         optionalRestJsonMember(CloudWatchAlarmTemplateTreatMissingData),
       ),
     }),
@@ -4832,25 +4818,25 @@ export type UpdateCloudWatchAlarmTemplateResponseContent =
 
 export const CloudWatchAlarmTemplateSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String,
       comparisonOperator: CloudWatchAlarmTemplateComparisonOperator,
       createdAt: Schema_String.annotate({ format: "date-time" }),
-      datapointsToAlarm: Schema_optionalKey(
+      datapointsToAlarm: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       evaluationPeriods: Schema_Number.check(Schema_isFinite()),
       groupId: Schema_String,
       id: Schema_String,
       metricName: Schema_String,
-      modifiedAt: Schema_optionalKey(
+      modifiedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
       name: Schema_String,
       period: Schema_Number.check(Schema_isFinite()),
       statistic: CloudWatchAlarmTemplateStatistic,
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
       targetResourceType: CloudWatchAlarmTemplateTargetResourceType,
       threshold: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
@@ -4864,16 +4850,16 @@ export type CloudWatchAlarmTemplateSummary =
 
 export const CreateEventBridgeRuleTemplateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      eventTargets: Schema_optionalKey(
+    Struct({
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      eventTargets: optionalKey(
         optionalRestJsonMember(Schema_Array(EventBridgeRuleTemplateTarget)),
       ),
       eventType: EventBridgeRuleTemplateEventType,
       groupIdentifier: Schema_String,
       name: Schema_String,
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-      requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+      requestId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4882,25 +4868,25 @@ export type CreateEventBridgeRuleTemplateRequest =
 
 export const CreateEventBridgeRuleTemplateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      createdAt: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      createdAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      eventTargets: Schema_optionalKey(
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      eventTargets: optionalKey(
         optionalRestJsonMember(Schema_Array(EventBridgeRuleTemplateTarget)),
       ),
-      eventType: Schema_optionalKey(
+      eventType: optionalKey(
         optionalRestJsonMember(EventBridgeRuleTemplateEventType),
       ),
-      groupId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      modifiedAt: Schema_optionalKey(
+      groupId: optionalKey(optionalRestJsonMember(Schema_String)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      modifiedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
@@ -4915,19 +4901,17 @@ export type GetEventBridgeRuleTemplateResponseContent =
 
 export const UpdateEventBridgeRuleTemplateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      eventTargets: Schema_optionalKey(
+    Struct({
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      eventTargets: optionalKey(
         optionalRestJsonMember(Schema_Array(EventBridgeRuleTemplateTarget)),
       ),
-      eventType: Schema_optionalKey(
+      eventType: optionalKey(
         optionalRestJsonMember(EventBridgeRuleTemplateEventType),
       ),
-      groupIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      groupIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
       Identifier: Schema_String,
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4942,19 +4926,19 @@ export type UpdateEventBridgeRuleTemplateResponseContent =
 
 export const EventBridgeRuleTemplateSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String,
       createdAt: Schema_String.annotate({ format: "date-time" }),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       eventTargetCount: Schema_Number.check(Schema_isFinite()),
       eventType: EventBridgeRuleTemplateEventType,
       groupId: Schema_String,
       id: Schema_String,
-      modifiedAt: Schema_optionalKey(
+      modifiedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
       name: Schema_String,
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }).annotate({ identifier: "EventBridgeRuleTemplateSummary" }),
 );
 
@@ -4963,9 +4947,9 @@ export type EventBridgeRuleTemplateSummary =
 
 export const CreateInputSecurityGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      whitelistRules: Schema_optionalKey(
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      whitelistRules: optionalKey(
         optionalRestJsonMember(Schema_Array(InputWhitelistRuleCidr)),
       ),
     }),
@@ -4976,10 +4960,10 @@ export type CreateInputSecurityGroupRequest =
 
 export const UpdateInputSecurityGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       InputSecurityGroupId: Schema_String,
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      whitelistRules: Schema_optionalKey(
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      whitelistRules: optionalKey(
         optionalRestJsonMember(Schema_Array(InputWhitelistRuleCidr)),
       ),
     }),
@@ -4989,28 +4973,28 @@ export type UpdateInputSecurityGroupRequest =
   typeof UpdateInputSecurityGroupRequest.Type;
 
 export const CreateMultiplexRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     availabilityZones: Schema_Array(Schema_String),
     multiplexSettings: MultiplexSettings,
     name: Schema_String,
     requestId: Schema_String,
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
 export type CreateMultiplexRequest = typeof CreateMultiplexRequest.Type;
 
 export const CreateNetworkRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ipPools: Schema_optionalKey(
+  Struct({
+    ipPools: optionalKey(
       optionalRestJsonMember(Schema_Array(IpPoolCreateRequest)),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    routes: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    routes: optionalKey(
       optionalRestJsonMember(Schema_Array(RouteCreateRequest)),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
@@ -5018,16 +5002,16 @@ export type CreateNetworkRequest = typeof CreateNetworkRequest.Type;
 
 export const CreateNetworkResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      associatedClusterIds: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      associatedClusterIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ipPools: Schema_optionalKey(optionalRestJsonMember(Schema_Array(IpPool))),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      routes: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Route))),
-      state: Schema_optionalKey(optionalRestJsonMember(NetworkState)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      ipPools: optionalKey(optionalRestJsonMember(Schema_Array(IpPool))),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      routes: optionalKey(optionalRestJsonMember(Schema_Array(Route))),
+      state: optionalKey(optionalRestJsonMember(NetworkState)),
     }),
 );
 
@@ -5050,39 +5034,39 @@ export type UpdateNetworkResponseContent =
   typeof UpdateNetworkResponseContent.Type;
 
 export const DescribeNetworkSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    associatedClusterIds: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    associatedClusterIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ipPools: Schema_optionalKey(optionalRestJsonMember(Schema_Array(IpPool))),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    routes: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Route))),
-    state: Schema_optionalKey(optionalRestJsonMember(NetworkState)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    ipPools: optionalKey(optionalRestJsonMember(Schema_Array(IpPool))),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    routes: optionalKey(optionalRestJsonMember(Schema_Array(Route))),
+    state: optionalKey(optionalRestJsonMember(NetworkState)),
   }).annotate({ identifier: "DescribeNetworkSummary" }),
 );
 
 export type DescribeNetworkSummary = typeof DescribeNetworkSummary.Type;
 
 export const CreateSdiSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    mode: Schema_optionalKey(optionalRestJsonMember(SdiSourceMode)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    type: Schema_optionalKey(optionalRestJsonMember(SdiSourceType)),
+  Struct({
+    mode: optionalKey(optionalRestJsonMember(SdiSourceMode)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    type: optionalKey(optionalRestJsonMember(SdiSourceType)),
   }),
 );
 
 export type CreateSdiSourceRequest = typeof CreateSdiSourceRequest.Type;
 
 export const UpdateSdiSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    mode: Schema_optionalKey(optionalRestJsonMember(SdiSourceMode)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    mode: optionalKey(optionalRestJsonMember(SdiSourceMode)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
     SdiSourceId: Schema_String,
-    type: Schema_optionalKey(optionalRestJsonMember(SdiSourceType)),
+    type: optionalKey(optionalRestJsonMember(SdiSourceType)),
   }),
 );
 
@@ -5090,8 +5074,8 @@ export type UpdateSdiSourceRequest = typeof UpdateSdiSourceRequest.Type;
 
 export const ListVersionsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      versions: Schema_optionalKey(
+    Struct({
+      versions: optionalKey(
         optionalRestJsonMember(Schema_Array(ChannelEngineVersionResponse)),
       ),
     }),
@@ -5103,7 +5087,7 @@ export type ListVersionsResponseContent =
 export const MultiplexPacketIdentifiersMapping =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(Schema_String, MultiplexProgramPacketIdentifiersMap).check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "MultiplexPacketIdentifiersMapping",
         expected: "an object with property names matching the schema",
       }),
@@ -5115,8 +5099,8 @@ export type MultiplexPacketIdentifiersMapping =
 
 export const DescribeAccountConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      accountConfiguration: Schema_optionalKey(
+    Struct({
+      accountConfiguration: optionalKey(
         optionalRestJsonMember(AccountConfiguration),
       ),
     }),
@@ -5139,7 +5123,7 @@ export type UpdateAccountConfigurationResponseContent =
 
 export const DescribeInputDeviceThumbnailRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       InputDeviceId: Schema_String,
       Accept: AcceptHeader,
     }),
@@ -5150,16 +5134,14 @@ export type DescribeInputDeviceThumbnailRequest =
 
 export const DescribeInputDeviceThumbnailResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      body: Schema_optionalKey(
-        Schema_Uint8Array.annotate({ expected: "Uint8Array" }),
-      ),
-      ContentType: Schema_optionalKey(optionalRestJsonMember(ContentType)),
-      ContentLength: Schema_optionalKey(
+    Struct({
+      body: optionalKey(Schema_Uint8Array.annotate({ expected: "Uint8Array" })),
+      ContentType: optionalKey(optionalRestJsonMember(ContentType)),
+      ContentLength: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ETag: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      LastModified: Schema_optionalKey(
+      ETag: optionalKey(optionalRestJsonMember(Schema_String)),
+      LastModified: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -5172,20 +5154,16 @@ export type DescribeInputDeviceThumbnailResponse =
 
 export const DescribeInputSecurityGroupResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      inputs: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Schema_String)),
-      ),
-      state: Schema_optionalKey(
-        optionalRestJsonMember(InputSecurityGroupState),
-      ),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      whitelistRules: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      inputs: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+      state: optionalKey(optionalRestJsonMember(InputSecurityGroupState)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      whitelistRules: optionalKey(
         optionalRestJsonMember(Schema_Array(InputWhitelistRule)),
       ),
-      channels: Schema_optionalKey(
+      channels: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
     }),
@@ -5195,20 +5173,16 @@ export type DescribeInputSecurityGroupResponseContent =
   typeof DescribeInputSecurityGroupResponseContent.Type;
 
 export const InputSecurityGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    inputs: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    state: Schema_optionalKey(optionalRestJsonMember(InputSecurityGroupState)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    whitelistRules: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    inputs: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    state: optionalKey(optionalRestJsonMember(InputSecurityGroupState)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    whitelistRules: optionalKey(
       optionalRestJsonMember(Schema_Array(InputWhitelistRule)),
     ),
-    channels: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
+    channels: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "InputSecurityGroup" }),
 );
 
@@ -5216,11 +5190,11 @@ export type InputSecurityGroup = typeof InputSecurityGroup.Type;
 
 export const ListMultiplexProgramsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      multiplexPrograms: Schema_optionalKey(
+    Struct({
+      multiplexPrograms: optionalKey(
         optionalRestJsonMember(Schema_Array(MultiplexProgramSummary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -5228,8 +5202,8 @@ export type ListMultiplexProgramsResponseContent =
   typeof ListMultiplexProgramsResponseContent.Type;
 
 export const RebootInputDeviceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    force: Schema_optionalKey(optionalRestJsonMember(RebootInputDeviceForce)),
+  Struct({
+    force: optionalKey(optionalRestJsonMember(RebootInputDeviceForce)),
     InputDeviceId: Schema_String,
   }),
 );
@@ -5238,9 +5212,9 @@ export type RebootInputDeviceRequest = typeof RebootInputDeviceRequest.Type;
 
 export const RestartChannelPipelinesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ChannelId: Schema_String,
-      pipelineIds: Schema_optionalKey(
+      pipelineIds: optionalKey(
         optionalRestJsonMember(Schema_Array(ChannelPipelineIdToRestart)),
       ),
     }),
@@ -5250,13 +5224,13 @@ export type RestartChannelPipelinesRequest =
   typeof RestartChannelPipelinesRequest.Type;
 
 export const UpdateNetworkRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ipPools: Schema_optionalKey(
+  Struct({
+    ipPools: optionalKey(
       optionalRestJsonMember(Schema_Array(IpPoolUpdateRequest)),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
     NetworkId: Schema_String,
-    routes: Schema_optionalKey(
+    routes: optionalKey(
       optionalRestJsonMember(Schema_Array(RouteUpdateRequest)),
     ),
   }),
@@ -5265,12 +5239,12 @@ export const UpdateNetworkRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateNetworkRequest = typeof UpdateNetworkRequest.Type;
 
 export const UpdateNodeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterId: Schema_String,
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
     NodeId: Schema_String,
-    role: Schema_optionalKey(optionalRestJsonMember(NodeRole)),
-    sdiSourceMappings: Schema_optionalKey(
+    role: optionalKey(optionalRestJsonMember(NodeRole)),
+    sdiSourceMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(SdiSourceMappingUpdateRequest)),
     ),
   }),
@@ -5279,84 +5253,74 @@ export const UpdateNodeRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateNodeRequest = typeof UpdateNodeRequest.Type;
 
 export const UpdateNodeStateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterId: Schema_String,
     NodeId: Schema_String,
-    state: Schema_optionalKey(optionalRestJsonMember(UpdateNodeStateShape)),
+    state: optionalKey(optionalRestJsonMember(UpdateNodeStateShape)),
   }),
 );
 
 export type UpdateNodeStateRequest = typeof UpdateNodeStateRequest.Type;
 
 export const CdiInputSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    resolution: Schema_optionalKey(optionalRestJsonMember(CdiInputResolution)),
+  Struct({
+    resolution: optionalKey(optionalRestJsonMember(CdiInputResolution)),
   }).annotate({ identifier: "CdiInputSpecification" }),
 );
 
 export type CdiInputSpecification = typeof CdiInputSpecification.Type;
 
 export const InputSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    codec: Schema_optionalKey(optionalRestJsonMember(InputCodec)),
-    maximumBitrate: Schema_optionalKey(
-      optionalRestJsonMember(InputMaximumBitrate),
-    ),
-    resolution: Schema_optionalKey(optionalRestJsonMember(InputResolution)),
+  Struct({
+    codec: optionalKey(optionalRestJsonMember(InputCodec)),
+    maximumBitrate: optionalKey(optionalRestJsonMember(InputMaximumBitrate)),
+    resolution: optionalKey(optionalRestJsonMember(InputResolution)),
   }).annotate({ identifier: "InputSpecification" }),
 );
 
 export type InputSpecification = typeof InputSpecification.Type;
 
 export const MaintenanceCreateSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maintenanceDay: Schema_optionalKey(optionalRestJsonMember(MaintenanceDay)),
-    maintenanceStartTime: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    maintenanceDay: optionalKey(optionalRestJsonMember(MaintenanceDay)),
+    maintenanceStartTime: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MaintenanceCreateSettings" }),
 );
 
 export type MaintenanceCreateSettings = typeof MaintenanceCreateSettings.Type;
 
 export const MaintenanceStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maintenanceDay: Schema_optionalKey(optionalRestJsonMember(MaintenanceDay)),
-    maintenanceDeadline: Schema_optionalKey(
+  Struct({
+    maintenanceDay: optionalKey(optionalRestJsonMember(MaintenanceDay)),
+    maintenanceDeadline: optionalKey(optionalRestJsonMember(Schema_String)),
+    maintenanceScheduledDate: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    maintenanceScheduledDate: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    maintenanceStartTime: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    maintenanceStartTime: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MaintenanceStatus" }),
 );
 
 export type MaintenanceStatus = typeof MaintenanceStatus.Type;
 
 export const MaintenanceUpdateSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maintenanceDay: Schema_optionalKey(optionalRestJsonMember(MaintenanceDay)),
-    maintenanceScheduledDate: Schema_optionalKey(
+  Struct({
+    maintenanceDay: optionalKey(optionalRestJsonMember(MaintenanceDay)),
+    maintenanceScheduledDate: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    maintenanceStartTime: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    maintenanceStartTime: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MaintenanceUpdateSettings" }),
 );
 
 export type MaintenanceUpdateSettings = typeof MaintenanceUpdateSettings.Type;
 
 export const InferenceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    feedArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    audioFeedInputs: Schema_optionalKey(
+  Struct({
+    feedArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioFeedInputs: optionalKey(
       optionalRestJsonMember(Schema_Array(AudioFeedInput)),
     ),
-    enrichmentMethods: Schema_optionalKey(
+    enrichmentMethods: optionalKey(
       optionalRestJsonMember(Schema_Array(EnrichmentMethod)),
     ),
   }).annotate({ identifier: "InferenceSettings" }),
@@ -5365,12 +5329,12 @@ export const InferenceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type InferenceSettings = typeof InferenceSettings.Type;
 
 export const DescribeInferenceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    feedArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    audioFeedInputs: Schema_optionalKey(
+  Struct({
+    feedArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioFeedInputs: optionalKey(
       optionalRestJsonMember(Schema_Array(AudioFeedInput)),
     ),
-    enrichmentMethods: Schema_optionalKey(
+    enrichmentMethods: optionalKey(
       optionalRestJsonMember(Schema_Array(EnrichmentMethod)),
     ),
   }).annotate({ identifier: "DescribeInferenceSettings" }),
@@ -5378,11 +5342,23 @@ export const DescribeInferenceSettings = /* @__PURE__ */ initializeSchema(() =>
 
 export type DescribeInferenceSettings = typeof DescribeInferenceSettings.Type;
 
+export const JpegXsInputSpecification = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    codec: optionalKey(optionalRestJsonMember(InputCodec)),
+    maximumBitrate: optionalKey(
+      optionalRestJsonMember(JpegXsInputMaximumBitrate),
+    ),
+    resolution: optionalKey(optionalRestJsonMember(JpegXsInputResolution)),
+  }).annotate({ identifier: "JpegXsInputSpecification" }),
+);
+
+export type JpegXsInputSpecification = typeof JpegXsInputSpecification.Type;
+
 export const ClusterNetworkSettingsCreateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      defaultRoute: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      interfaceMappings: Schema_optionalKey(
+    Struct({
+      defaultRoute: optionalKey(optionalRestJsonMember(Schema_String)),
+      interfaceMappings: optionalKey(
         optionalRestJsonMember(Schema_Array(InterfaceMappingCreateRequest)),
       ),
     }).annotate({ identifier: "ClusterNetworkSettingsCreateRequest" }),
@@ -5392,9 +5368,9 @@ export type ClusterNetworkSettingsCreateRequest =
   typeof ClusterNetworkSettingsCreateRequest.Type;
 
 export const ClusterNetworkSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    defaultRoute: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    interfaceMappings: Schema_optionalKey(
+  Struct({
+    defaultRoute: optionalKey(optionalRestJsonMember(Schema_String)),
+    interfaceMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(InterfaceMapping)),
     ),
   }).annotate({ identifier: "ClusterNetworkSettings" }),
@@ -5403,13 +5379,13 @@ export const ClusterNetworkSettings = /* @__PURE__ */ initializeSchema(() =>
 export type ClusterNetworkSettings = typeof ClusterNetworkSettings.Type;
 
 export const InputDestinationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    streamName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    network: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkRoutes: Schema_optionalKey(
+  Struct({
+    streamName: optionalKey(optionalRestJsonMember(Schema_String)),
+    network: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkRoutes: optionalKey(
       optionalRestJsonMember(Schema_Array(InputRequestDestinationRoute)),
     ),
-    staticIpAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    staticIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputDestinationRequest" }),
 );
 
@@ -5417,8 +5393,8 @@ export type InputDestinationRequest = typeof InputDestinationRequest.Type;
 
 export const MulticastSettingsCreateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      sources: Schema_optionalKey(
+    Struct({
+      sources: optionalKey(
         optionalRestJsonMember(Schema_Array(MulticastSourceCreateRequest)),
       ),
     }).annotate({ identifier: "MulticastSettingsCreateRequest" }),
@@ -5428,14 +5404,12 @@ export type MulticastSettingsCreateRequest =
   typeof MulticastSettingsCreateRequest.Type;
 
 export const RouterSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destinations: Schema_optionalKey(
+  Struct({
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(RouterDestinationSettings)),
     ),
-    encryptionType: Schema_optionalKey(
-      optionalRestJsonMember(RouterEncryptionType),
-    ),
-    secretArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    encryptionType: optionalKey(optionalRestJsonMember(RouterEncryptionType)),
+    secretArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "RouterSettings" }),
 );
 
@@ -5443,16 +5417,12 @@ export type RouterSettings = typeof RouterSettings.Type;
 
 export const NodeInterfaceMappingCreateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      logicalInterfaceName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      networkInterfaceMode: Schema_optionalKey(
+    Struct({
+      logicalInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
+      networkInterfaceMode: optionalKey(
         optionalRestJsonMember(NetworkInterfaceMode),
       ),
-      physicalInterfaceName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      physicalInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "NodeInterfaceMappingCreateRequest" }),
   );
 
@@ -5460,17 +5430,13 @@ export type NodeInterfaceMappingCreateRequest =
   typeof NodeInterfaceMappingCreateRequest.Type;
 
 export const NodeInterfaceMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    logicalInterfaceName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    networkInterfaceMode: Schema_optionalKey(
+  Struct({
+    logicalInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkInterfaceMode: optionalKey(
       optionalRestJsonMember(NetworkInterfaceMode),
     ),
-    physicalInterfaceName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    physicalInterfaceIpAddresses: Schema_optionalKey(
+    physicalInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    physicalInterfaceIpAddresses: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "NodeInterfaceMapping" }),
@@ -5479,32 +5445,28 @@ export const NodeInterfaceMapping = /* @__PURE__ */ initializeSchema(() =>
 export type NodeInterfaceMapping = typeof NodeInterfaceMapping.Type;
 
 export const SdiSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    inputs: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    mode: Schema_optionalKey(optionalRestJsonMember(SdiSourceMode)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    state: Schema_optionalKey(optionalRestJsonMember(SdiSourceState)),
-    type: Schema_optionalKey(optionalRestJsonMember(SdiSourceType)),
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    inputs: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    mode: optionalKey(optionalRestJsonMember(SdiSourceMode)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    state: optionalKey(optionalRestJsonMember(SdiSourceState)),
+    type: optionalKey(optionalRestJsonMember(SdiSourceType)),
   }).annotate({ identifier: "SdiSource" }),
 );
 
 export type SdiSource = typeof SdiSource.Type;
 
 export const SdiSourceSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    inputs: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    mode: Schema_optionalKey(optionalRestJsonMember(SdiSourceMode)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    state: Schema_optionalKey(optionalRestJsonMember(SdiSourceState)),
-    type: Schema_optionalKey(optionalRestJsonMember(SdiSourceType)),
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    inputs: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    mode: optionalKey(optionalRestJsonMember(SdiSourceMode)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    state: optionalKey(optionalRestJsonMember(SdiSourceState)),
+    type: optionalKey(optionalRestJsonMember(SdiSourceType)),
   }).annotate({ identifier: "SdiSourceSummary" }),
 );
 
@@ -5512,7 +5474,7 @@ export type SdiSourceSummary = typeof SdiSourceSummary.Type;
 
 export const SuccessfulMonitorDeployment = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       detailsUri: Schema_String,
       status: SignalMapMonitorDeploymentStatus,
     }).annotate({ identifier: "SuccessfulMonitorDeployment" }),
@@ -5522,9 +5484,9 @@ export type SuccessfulMonitorDeployment =
   typeof SuccessfulMonitorDeployment.Type;
 
 export const MonitorDeployment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    detailsUri: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    errorMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    detailsUri: optionalKey(optionalRestJsonMember(Schema_String)),
+    errorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
     status: SignalMapMonitorDeploymentStatus,
   }).annotate({ identifier: "MonitorDeployment" }),
 );
@@ -5532,26 +5494,26 @@ export const MonitorDeployment = /* @__PURE__ */ initializeSchema(() =>
 export type MonitorDeployment = typeof MonitorDeployment.Type;
 
 export const SignalMapSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String,
     createdAt: Schema_String.annotate({ format: "date-time" }),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     id: Schema_String,
-    modifiedAt: Schema_optionalKey(
+    modifiedAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
     monitorDeploymentStatus: SignalMapMonitorDeploymentStatus,
     name: Schema_String,
     status: SignalMapStatus,
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }).annotate({ identifier: "SignalMapSummary" }),
 );
 
 export type SignalMapSummary = typeof SignalMapSummary.Type;
 
 export const MultiplexOutputDestination = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    mediaConnectSettings: Schema_optionalKey(
+  Struct({
+    mediaConnectSettings: optionalKey(
       optionalRestJsonMember(MultiplexMediaConnectOutputDestinationSettings),
     ),
   }).annotate({ identifier: "MultiplexOutputDestination" }),
@@ -5560,11 +5522,11 @@ export const MultiplexOutputDestination = /* @__PURE__ */ initializeSchema(() =>
 export type MultiplexOutputDestination = typeof MultiplexOutputDestination.Type;
 
 export const RenewalSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    automaticRenewal: Schema_optionalKey(
+  Struct({
+    automaticRenewal: optionalKey(
       optionalRestJsonMember(ReservationAutomaticRenewal),
     ),
-    renewalCount: Schema_optionalKey(
+    renewalCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "RenewalSettings" }),
@@ -5574,25 +5536,23 @@ export type RenewalSettings = typeof RenewalSettings.Type;
 
 export const ReservationResourceSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      channelClass: Schema_optionalKey(optionalRestJsonMember(ChannelClass)),
-      codec: Schema_optionalKey(optionalRestJsonMember(ReservationCodec)),
-      maximumBitrate: Schema_optionalKey(
+    Struct({
+      channelClass: optionalKey(optionalRestJsonMember(ChannelClass)),
+      codec: optionalKey(optionalRestJsonMember(ReservationCodec)),
+      maximumBitrate: optionalKey(
         optionalRestJsonMember(ReservationMaximumBitrate),
       ),
-      maximumFramerate: Schema_optionalKey(
+      maximumFramerate: optionalKey(
         optionalRestJsonMember(ReservationMaximumFramerate),
       ),
-      resolution: Schema_optionalKey(
-        optionalRestJsonMember(ReservationResolution),
-      ),
-      resourceType: Schema_optionalKey(
+      resolution: optionalKey(optionalRestJsonMember(ReservationResolution)),
+      resourceType: optionalKey(
         optionalRestJsonMember(ReservationResourceType),
       ),
-      specialFeature: Schema_optionalKey(
+      specialFeature: optionalKey(
         optionalRestJsonMember(ReservationSpecialFeature),
       ),
-      videoQuality: Schema_optionalKey(
+      videoQuality: optionalKey(
         optionalRestJsonMember(ReservationVideoQuality),
       ),
     }).annotate({ identifier: "ReservationResourceSpecification" }),
@@ -5602,13 +5562,13 @@ export type ReservationResourceSpecification =
   typeof ReservationResourceSpecification.Type;
 
 export const InputDestination = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ip: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    port: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    vpc: Schema_optionalKey(optionalRestJsonMember(InputDestinationVpc)),
-    network: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkRoutes: Schema_optionalKey(
+  Struct({
+    ip: optionalKey(optionalRestJsonMember(Schema_String)),
+    port: optionalKey(optionalRestJsonMember(Schema_String)),
+    url: optionalKey(optionalRestJsonMember(Schema_String)),
+    vpc: optionalKey(optionalRestJsonMember(InputDestinationVpc)),
+    network: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkRoutes: optionalKey(
       optionalRestJsonMember(Schema_Array(InputDestinationRoute)),
     ),
   }).annotate({ identifier: "InputDestination" }),
@@ -5617,54 +5577,48 @@ export const InputDestination = /* @__PURE__ */ initializeSchema(() =>
 export type InputDestination = typeof InputDestination.Type;
 
 export const MulticastSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sources: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(MulticastSource)),
-    ),
+  Struct({
+    sources: optionalKey(optionalRestJsonMember(Schema_Array(MulticastSource))),
   }).annotate({ identifier: "MulticastSettings" }),
 );
 
 export type MulticastSettings = typeof MulticastSettings.Type;
 
 export const RouterInputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destinations: Schema_optionalKey(
+  Struct({
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(RouterDestination)),
     ),
-    encryptionType: Schema_optionalKey(
-      optionalRestJsonMember(RouterEncryptionType),
-    ),
-    secretArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    encryptionType: optionalKey(optionalRestJsonMember(RouterEncryptionType)),
+    secretArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "RouterInputSettings" }),
 );
 
 export type RouterInputSettings = typeof RouterInputSettings.Type;
 
 export const InputDeviceHdSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    activeInput: Schema_optionalKey(
-      optionalRestJsonMember(InputDeviceActiveInput),
-    ),
-    configuredInput: Schema_optionalKey(
+  Struct({
+    activeInput: optionalKey(optionalRestJsonMember(InputDeviceActiveInput)),
+    configuredInput: optionalKey(
       optionalRestJsonMember(InputDeviceConfiguredInput),
     ),
-    deviceState: Schema_optionalKey(optionalRestJsonMember(InputDeviceState)),
-    framerate: Schema_optionalKey(
+    deviceState: optionalKey(optionalRestJsonMember(InputDeviceState)),
+    framerate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    height: Schema_optionalKey(
+    height: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    scanType: Schema_optionalKey(optionalRestJsonMember(InputDeviceScanType)),
-    width: Schema_optionalKey(
+    scanType: optionalKey(optionalRestJsonMember(InputDeviceScanType)),
+    width: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    latencyMs: Schema_optionalKey(
+    latencyMs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "InputDeviceHdSettings" }),
@@ -5673,51 +5627,51 @@ export const InputDeviceHdSettings = /* @__PURE__ */ initializeSchema(() =>
 export type InputDeviceHdSettings = typeof InputDeviceHdSettings.Type;
 
 export const InputDeviceNetworkSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    dnsAddresses: Schema_optionalKey(
+  Struct({
+    dnsAddresses: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    gateway: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ipAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ipScheme: Schema_optionalKey(optionalRestJsonMember(InputDeviceIpScheme)),
-    subnetMask: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    gateway: optionalKey(optionalRestJsonMember(Schema_String)),
+    ipAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    ipScheme: optionalKey(optionalRestJsonMember(InputDeviceIpScheme)),
+    subnetMask: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputDeviceNetworkSettings" }),
 );
 
 export type InputDeviceNetworkSettings = typeof InputDeviceNetworkSettings.Type;
 
 export const ChannelAlert = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alertType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clearedTimestamp: Schema_optionalKey(
+  Struct({
+    alertType: optionalKey(optionalRestJsonMember(Schema_String)),
+    clearedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pipelineId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    setTimestamp: Schema_optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    pipelineId: optionalKey(optionalRestJsonMember(Schema_String)),
+    setTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(ChannelAlertState)),
+    state: optionalKey(optionalRestJsonMember(ChannelAlertState)),
   }).annotate({ identifier: "ChannelAlert" }),
 );
 
 export type ChannelAlert = typeof ChannelAlert.Type;
 
 export const ClusterAlert = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alertType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    channelId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clearedTimestamp: Schema_optionalKey(
+  Struct({
+    alertType: optionalKey(optionalRestJsonMember(Schema_String)),
+    channelId: optionalKey(optionalRestJsonMember(Schema_String)),
+    clearedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodeId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    setTimestamp: Schema_optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeId: optionalKey(optionalRestJsonMember(Schema_String)),
+    setTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(ClusterAlertState)),
+    state: optionalKey(optionalRestJsonMember(ClusterAlertState)),
   }).annotate({ identifier: "ClusterAlert" }),
 );
 
@@ -5725,13 +5679,11 @@ export type ClusterAlert = typeof ClusterAlert.Type;
 
 export const TransferringInputDeviceSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      targetCustomerId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      transferType: Schema_optionalKey(
+    Struct({
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
+      targetCustomerId: optionalKey(optionalRestJsonMember(Schema_String)),
+      transferType: optionalKey(
         optionalRestJsonMember(InputDeviceTransferType),
       ),
     }).annotate({ identifier: "TransferringInputDeviceSummary" }),
@@ -5741,42 +5693,42 @@ export type TransferringInputDeviceSummary =
   typeof TransferringInputDeviceSummary.Type;
 
 export const MultiplexAlert = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alertType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clearedTimestamp: Schema_optionalKey(
+  Struct({
+    alertType: optionalKey(optionalRestJsonMember(Schema_String)),
+    clearedTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pipelineId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    setTimestamp: Schema_optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    pipelineId: optionalKey(optionalRestJsonMember(Schema_String)),
+    setTimestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(MultiplexAlertState)),
+    state: optionalKey(optionalRestJsonMember(MultiplexAlertState)),
   }).annotate({ identifier: "MultiplexAlert" }),
 );
 
 export type MultiplexAlert = typeof MultiplexAlert.Type;
 
 export const MultiplexSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    availabilityZones: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    availabilityZones: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    multiplexSettings: Schema_optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    multiplexSettings: optionalKey(
       optionalRestJsonMember(MultiplexSettingsSummary),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pipelinesRunningCount: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    pipelinesRunningCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    programCount: Schema_optionalKey(
+    programCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(MultiplexState)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    state: optionalKey(optionalRestJsonMember(MultiplexState)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }).annotate({ identifier: "MultiplexSummary" }),
 );
 
@@ -5784,9 +5736,9 @@ export type MultiplexSummary = typeof MultiplexSummary.Type;
 
 export const ClusterNetworkSettingsUpdateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      defaultRoute: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      interfaceMappings: Schema_optionalKey(
+    Struct({
+      defaultRoute: optionalKey(optionalRestJsonMember(Schema_String)),
+      interfaceMappings: optionalKey(
         optionalRestJsonMember(Schema_Array(InterfaceMappingUpdateRequest)),
       ),
     }).annotate({ identifier: "ClusterNetworkSettingsUpdateRequest" }),
@@ -5797,8 +5749,8 @@ export type ClusterNetworkSettingsUpdateRequest =
 
 export const MulticastSettingsUpdateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      sources: Schema_optionalKey(
+    Struct({
+      sources: optionalKey(
         optionalRestJsonMember(Schema_Array(MulticastSourceUpdateRequest)),
       ),
     }).annotate({ identifier: "MulticastSettingsUpdateRequest" }),
@@ -5809,16 +5761,14 @@ export type MulticastSettingsUpdateRequest =
 
 export const SrtOutputDestinationSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      encryptionPassphraseSecretArn: Schema_optionalKey(
+    Struct({
+      encryptionPassphraseSecretArn: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      connectionMode: Schema_optionalKey(
-        optionalRestJsonMember(ConnectionMode),
-      ),
-      listenerPort: Schema_optionalKey(
+      streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+      url: optionalKey(optionalRestJsonMember(Schema_String)),
+      connectionMode: optionalKey(optionalRestJsonMember(ConnectionMode)),
+      listenerPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "SrtOutputDestinationSettings" }),
@@ -5829,11 +5779,11 @@ export type SrtOutputDestinationSettings =
 
 export const MediaConnectRouterOutputDestinationSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      encryptionType: Schema_optionalKey(
+    Struct({
+      encryptionType: optionalKey(
         optionalRestJsonMember(MediaConnectRouterOutputEncryptionType),
       ),
-      secretArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      secretArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "MediaConnectRouterOutputDestinationSettings" }),
   );
 
@@ -5842,33 +5792,33 @@ export type MediaConnectRouterOutputDestinationSettings =
 
 export const StaticImageActivateScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      duration: Schema_optionalKey(
+    Struct({
+      duration: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      fadeIn: Schema_optionalKey(
+      fadeIn: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      fadeOut: Schema_optionalKey(
+      fadeOut: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      height: Schema_optionalKey(
+      height: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       image: InputLocation,
-      imageX: Schema_optionalKey(
+      imageX: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      imageY: Schema_optionalKey(
+      imageY: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      layer: Schema_optionalKey(
+      layer: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      opacity: Schema_optionalKey(
+      opacity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      width: Schema_optionalKey(
+      width: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "StaticImageActivateScheduleActionSettings" }),
@@ -5879,34 +5829,34 @@ export type StaticImageActivateScheduleActionSettings =
 
 export const StaticImageOutputActivateScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      duration: Schema_optionalKey(
+    Struct({
+      duration: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      fadeIn: Schema_optionalKey(
+      fadeIn: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      fadeOut: Schema_optionalKey(
+      fadeOut: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      height: Schema_optionalKey(
+      height: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       image: InputLocation,
-      imageX: Schema_optionalKey(
+      imageX: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      imageY: Schema_optionalKey(
+      imageY: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      layer: Schema_optionalKey(
+      layer: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      opacity: Schema_optionalKey(
+      opacity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       outputNames: Schema_Array(Schema_String),
-      width: Schema_optionalKey(
+      width: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({
@@ -5918,10 +5868,8 @@ export type StaticImageOutputActivateScheduleActionSettings =
   typeof StaticImageOutputActivateScheduleActionSettings.Type;
 
 export const StaticKeySettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    keyProviderServer: Schema_optionalKey(
-      optionalRestJsonMember(InputLocation),
-    ),
+  Struct({
+    keyProviderServer: optionalKey(optionalRestJsonMember(InputLocation)),
     staticKeyValue: Schema_String,
   }).annotate({ identifier: "StaticKeySettings" }),
 );
@@ -5929,40 +5877,34 @@ export const StaticKeySettings = /* @__PURE__ */ initializeSchema(() =>
 export type StaticKeySettings = typeof StaticKeySettings.Type;
 
 export const AvailBlanking = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    availBlankingImage: Schema_optionalKey(
-      optionalRestJsonMember(InputLocation),
-    ),
-    state: Schema_optionalKey(optionalRestJsonMember(AvailBlankingState)),
+  Struct({
+    availBlankingImage: optionalKey(optionalRestJsonMember(InputLocation)),
+    state: optionalKey(optionalRestJsonMember(AvailBlankingState)),
   }).annotate({ identifier: "AvailBlanking" }),
 );
 
 export type AvailBlanking = typeof AvailBlanking.Type;
 
 export const BlackoutSlate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    blackoutSlateImage: Schema_optionalKey(
-      optionalRestJsonMember(InputLocation),
-    ),
-    networkEndBlackout: Schema_optionalKey(
+  Struct({
+    blackoutSlateImage: optionalKey(optionalRestJsonMember(InputLocation)),
+    networkEndBlackout: optionalKey(
       optionalRestJsonMember(BlackoutSlateNetworkEndBlackout),
     ),
-    networkEndBlackoutImage: Schema_optionalKey(
-      optionalRestJsonMember(InputLocation),
-    ),
-    networkId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    state: Schema_optionalKey(optionalRestJsonMember(BlackoutSlateState)),
+    networkEndBlackoutImage: optionalKey(optionalRestJsonMember(InputLocation)),
+    networkId: optionalKey(optionalRestJsonMember(Schema_String)),
+    state: optionalKey(optionalRestJsonMember(BlackoutSlateState)),
   }).annotate({ identifier: "BlackoutSlate" }),
 );
 
 export type BlackoutSlate = typeof BlackoutSlate.Type;
 
 export const FeatureActivations = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inputPrepareScheduleActions: Schema_optionalKey(
+  Struct({
+    inputPrepareScheduleActions: optionalKey(
       optionalRestJsonMember(FeatureActivationsInputPrepareScheduleActions),
     ),
-    outputStaticImageOverlayScheduleActions: Schema_optionalKey(
+    outputStaticImageOverlayScheduleActions: optionalKey(
       optionalRestJsonMember(
         FeatureActivationsOutputStaticImageOverlayScheduleActions,
       ),
@@ -5973,9 +5915,9 @@ export const FeatureActivations = /* @__PURE__ */ initializeSchema(() =>
 export type FeatureActivations = typeof FeatureActivations.Type;
 
 export const NielsenConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    distributorId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nielsenPcmToId3Tagging: Schema_optionalKey(
+  Struct({
+    distributorId: optionalKey(optionalRestJsonMember(Schema_String)),
+    nielsenPcmToId3Tagging: optionalKey(
       optionalRestJsonMember(NielsenPcmToId3TaggingState),
     ),
   }).annotate({ identifier: "NielsenConfiguration" }),
@@ -5984,9 +5926,9 @@ export const NielsenConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type NielsenConfiguration = typeof NielsenConfiguration.Type;
 
 export const TimecodeConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     source: TimecodeConfigSource,
-    syncThreshold: Schema_optionalKey(
+    syncThreshold: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "TimecodeConfig" }),
@@ -5995,7 +5937,7 @@ export const TimecodeConfig = /* @__PURE__ */ initializeSchema(() =>
 export type TimecodeConfig = typeof TimecodeConfig.Type;
 
 export const ThumbnailConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     state: ThumbnailState,
   }).annotate({ identifier: "ThumbnailConfiguration" }),
 );
@@ -6003,23 +5945,17 @@ export const ThumbnailConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type ThumbnailConfiguration = typeof ThumbnailConfiguration.Type;
 
 export const FollowerChannelSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    linkedChannelType: Schema_optionalKey(
-      optionalRestJsonMember(LinkedChannelType),
-    ),
-    primaryChannelArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    linkedChannelType: optionalKey(optionalRestJsonMember(LinkedChannelType)),
+    primaryChannelArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "FollowerChannelSettings" }),
 );
 
 export type FollowerChannelSettings = typeof FollowerChannelSettings.Type;
 
 export const PrimaryChannelSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    linkedChannelType: Schema_optionalKey(
-      optionalRestJsonMember(LinkedChannelType),
-    ),
+  Struct({
+    linkedChannelType: optionalKey(optionalRestJsonMember(LinkedChannelType)),
   }).annotate({ identifier: "PrimaryChannelSettings" }),
 );
 
@@ -6027,13 +5963,9 @@ export type PrimaryChannelSettings = typeof PrimaryChannelSettings.Type;
 
 export const DescribeFollowerChannelSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      linkedChannelType: Schema_optionalKey(
-        optionalRestJsonMember(LinkedChannelType),
-      ),
-      primaryChannelArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+    Struct({
+      linkedChannelType: optionalKey(optionalRestJsonMember(LinkedChannelType)),
+      primaryChannelArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "DescribeFollowerChannelSettings" }),
 );
 
@@ -6042,13 +5974,11 @@ export type DescribeFollowerChannelSettings =
 
 export const DescribePrimaryChannelSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      followingChannelArns: Schema_optionalKey(
+    Struct({
+      followingChannelArns: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      linkedChannelType: Schema_optionalKey(
-        optionalRestJsonMember(LinkedChannelType),
-      ),
+      linkedChannelType: optionalKey(optionalRestJsonMember(LinkedChannelType)),
     }).annotate({ identifier: "DescribePrimaryChannelSettings" }),
 );
 
@@ -6056,11 +5986,11 @@ export type DescribePrimaryChannelSettings =
   typeof DescribePrimaryChannelSettings.Type;
 
 export const MultiplexVideoSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    constantBitrate: Schema_optionalKey(
+  Struct({
+    constantBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    statmuxSettings: Schema_optionalKey(
+    statmuxSettings: optionalKey(
       optionalRestJsonMember(MultiplexStatmuxVideoSettings),
     ),
   }).annotate({ identifier: "MultiplexVideoSettings" }),
@@ -6069,12 +5999,12 @@ export const MultiplexVideoSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MultiplexVideoSettings = typeof MultiplexVideoSettings.Type;
 
 export const MediaResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destinations: Schema_optionalKey(
+  Struct({
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(MediaResourceNeighbor)),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sources: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    sources: optionalKey(
       optionalRestJsonMember(Schema_Array(MediaResourceNeighbor)),
     ),
   }).annotate({ identifier: "MediaResource" }),
@@ -6085,7 +6015,7 @@ export type MediaResource = typeof MediaResource.Type;
 export const MediaConnectRouterOutputConnections =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(Schema_String, MediaConnectRouterOutputConnection).check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "MediaConnectRouterOutputConnections",
         expected: "an object with property names matching the schema",
       }),
@@ -6097,11 +6027,11 @@ export type MediaConnectRouterOutputConnections =
 
 export const InputDeviceUhdAudioChannelPairConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      profile: Schema_optionalKey(
+      profile: optionalKey(
         optionalRestJsonMember(InputDeviceUhdAudioChannelPairProfile),
       ),
     }).annotate({ identifier: "InputDeviceUhdAudioChannelPairConfig" }),
@@ -6111,11 +6041,11 @@ export type InputDeviceUhdAudioChannelPairConfig =
   typeof InputDeviceUhdAudioChannelPairConfig.Type;
 
 export const Thumbnail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    body: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    contentType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    thumbnailType: Schema_optionalKey(optionalRestJsonMember(ThumbnailType)),
-    timeStamp: Schema_optionalKey(
+  Struct({
+    body: optionalKey(optionalRestJsonMember(Schema_String)),
+    contentType: optionalKey(optionalRestJsonMember(Schema_String)),
+    thumbnailType: optionalKey(optionalRestJsonMember(ThumbnailType)),
+    timeStamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "Thumbnail" }),
@@ -6125,11 +6055,11 @@ export type Thumbnail = typeof Thumbnail.Type;
 
 export const InputDeviceConfigurableAudioChannelPairConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      profile: Schema_optionalKey(
+      profile: optionalKey(
         optionalRestJsonMember(InputDeviceConfigurableAudioChannelPairProfile),
       ),
     }).annotate({
@@ -6141,22 +6071,20 @@ export type InputDeviceConfigurableAudioChannelPairConfig =
   typeof InputDeviceConfigurableAudioChannelPairConfig.Type;
 
 export const AudioNormalizationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    algorithm: Schema_optionalKey(
-      optionalRestJsonMember(AudioNormalizationAlgorithm),
-    ),
-    algorithmControl: Schema_optionalKey(
+  Struct({
+    algorithm: optionalKey(optionalRestJsonMember(AudioNormalizationAlgorithm)),
+    algorithmControl: optionalKey(
       optionalRestJsonMember(AudioNormalizationAlgorithmControl),
     ),
-    targetLkfs: Schema_optionalKey(
+    targetLkfs: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    peakCalculation: Schema_optionalKey(
+    peakCalculation: optionalKey(
       optionalRestJsonMember(AudioNormalizationPeakCalculation),
     ),
-    peakLimiterThreshold: Schema_optionalKey(
+    peakLimiterThreshold: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -6167,20 +6095,14 @@ export const AudioNormalizationSettings = /* @__PURE__ */ initializeSchema(() =>
 export type AudioNormalizationSettings = typeof AudioNormalizationSettings.Type;
 
 export const InputLossBehavior = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    blackFrameMsec: Schema_optionalKey(
+  Struct({
+    blackFrameMsec: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    inputLossImageColor: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    inputLossImageSlate: Schema_optionalKey(
-      optionalRestJsonMember(InputLocation),
-    ),
-    inputLossImageType: Schema_optionalKey(
-      optionalRestJsonMember(InputLossImageType),
-    ),
-    repeatFrameMsec: Schema_optionalKey(
+    inputLossImageColor: optionalKey(optionalRestJsonMember(Schema_String)),
+    inputLossImageSlate: optionalKey(optionalRestJsonMember(InputLocation)),
+    inputLossImageType: optionalKey(optionalRestJsonMember(InputLossImageType)),
+    repeatFrameMsec: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "InputLossBehavior" }),
@@ -6189,8 +6111,8 @@ export const InputLossBehavior = /* @__PURE__ */ initializeSchema(() =>
 export type InputLossBehavior = typeof InputLossBehavior.Type;
 
 export const MotionGraphicsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    htmlMotionGraphicsSettings: Schema_optionalKey(
+  Struct({
+    htmlMotionGraphicsSettings: optionalKey(
       optionalRestJsonMember(HtmlMotionGraphicsSettings),
     ),
   }).annotate({ identifier: "MotionGraphicsSettings" }),
@@ -6199,7 +6121,7 @@ export const MotionGraphicsSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MotionGraphicsSettings = typeof MotionGraphicsSettings.Type;
 
 export const ColorCorrection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     inputColorSpace: ColorSpace,
     outputColorSpace: ColorSpace,
     uri: Schema_String,
@@ -6209,11 +6131,9 @@ export const ColorCorrection = /* @__PURE__ */ initializeSchema(() =>
 export type ColorCorrection = typeof ColorCorrection.Type;
 
 export const SrtCallerDecryptionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    algorithm: Schema_optionalKey(optionalRestJsonMember(Algorithm)),
-    passphraseSecretArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    algorithm: optionalKey(optionalRestJsonMember(Algorithm)),
+    passphraseSecretArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SrtCallerDecryptionRequest" }),
 );
 
@@ -6221,7 +6141,7 @@ export type SrtCallerDecryptionRequest = typeof SrtCallerDecryptionRequest.Type;
 
 export const SrtListenerDecryptionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       algorithm: Algorithm,
       passphraseSecretArn: Schema_String,
     }).annotate({ identifier: "SrtListenerDecryptionRequest" }),
@@ -6231,18 +6151,16 @@ export type SrtListenerDecryptionRequest =
   typeof SrtListenerDecryptionRequest.Type;
 
 export const SrtCallerDecryption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    algorithm: Schema_optionalKey(optionalRestJsonMember(Algorithm)),
-    passphraseSecretArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    algorithm: optionalKey(optionalRestJsonMember(Algorithm)),
+    passphraseSecretArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SrtCallerDecryption" }),
 );
 
 export type SrtCallerDecryption = typeof SrtCallerDecryption.Type;
 
 export const SrtListenerDecryption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     algorithm: Algorithm,
     passphraseSecretArn: Schema_String,
   }).annotate({ identifier: "SrtListenerDecryption" }),
@@ -6252,24 +6170,44 @@ export type SrtListenerDecryption = typeof SrtListenerDecryption.Type;
 
 export const Smpte2110ReceiverGroupSdpSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ancillarySdps: Schema_optionalKey(
+    Struct({
+      ancillarySdps: optionalKey(
         optionalRestJsonMember(Schema_Array(InputSdpLocation)),
       ),
-      audioSdps: Schema_optionalKey(
+      audioSdps: optionalKey(
         optionalRestJsonMember(Schema_Array(InputSdpLocation)),
       ),
-      videoSdp: Schema_optionalKey(optionalRestJsonMember(InputSdpLocation)),
+      videoSdp: optionalKey(optionalRestJsonMember(InputSdpLocation)),
     }).annotate({ identifier: "Smpte2110ReceiverGroupSdpSettings" }),
   );
 
 export type Smpte2110ReceiverGroupSdpSettings =
   typeof Smpte2110ReceiverGroupSdpSettings.Type;
 
+export const MotionGraphicsActivateScheduleActionSettings =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      duration: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      passwordParam: optionalKey(optionalRestJsonMember(Schema_String)),
+      url: optionalKey(optionalRestJsonMember(Schema_String)),
+      username: optionalKey(optionalRestJsonMember(Schema_String)),
+      overlays: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(MotionGraphicsOverlayActivateSettings),
+        ),
+      ),
+    }).annotate({ identifier: "MotionGraphicsActivateScheduleActionSettings" }),
+  );
+
+export type MotionGraphicsActivateScheduleActionSettings =
+  typeof MotionGraphicsActivateScheduleActionSettings.Type;
+
 export const Scte35InputScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      inputAttachmentNameReference: Schema_optionalKey(
+    Struct({
+      inputAttachmentNameReference: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
       mode: Scte35InputMode,
@@ -6281,7 +6219,7 @@ export type Scte35InputScheduleActionSettings =
 
 export const FollowModeScheduleActionStartSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       followPoint: FollowPoint,
       referenceActionName: Schema_String,
     }).annotate({ identifier: "FollowModeScheduleActionStartSettings" }),
@@ -6291,49 +6229,45 @@ export type FollowModeScheduleActionStartSettings =
   typeof FollowModeScheduleActionStartSettings.Type;
 
 export const AacSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(AacCodingMode)),
-    inputType: Schema_optionalKey(optionalRestJsonMember(AacInputType)),
-    profile: Schema_optionalKey(optionalRestJsonMember(AacProfile)),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(AacRateControlMode),
-    ),
-    rawFormat: Schema_optionalKey(optionalRestJsonMember(AacRawFormat)),
-    sampleRate: Schema_optionalKey(
+    codingMode: optionalKey(optionalRestJsonMember(AacCodingMode)),
+    inputType: optionalKey(optionalRestJsonMember(AacInputType)),
+    profile: optionalKey(optionalRestJsonMember(AacProfile)),
+    rateControlMode: optionalKey(optionalRestJsonMember(AacRateControlMode)),
+    rawFormat: optionalKey(optionalRestJsonMember(AacRawFormat)),
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    spec: Schema_optionalKey(optionalRestJsonMember(AacSpec)),
-    vbrQuality: Schema_optionalKey(optionalRestJsonMember(AacVbrQuality)),
+    spec: optionalKey(optionalRestJsonMember(AacSpec)),
+    vbrQuality: optionalKey(optionalRestJsonMember(AacVbrQuality)),
   }).annotate({ identifier: "AacSettings" }),
 );
 
 export type AacSettings = typeof AacSettings.Type;
 
 export const Ac3Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    bitstreamMode: Schema_optionalKey(optionalRestJsonMember(Ac3BitstreamMode)),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(Ac3CodingMode)),
-    dialnorm: Schema_optionalKey(
+    bitstreamMode: optionalKey(optionalRestJsonMember(Ac3BitstreamMode)),
+    codingMode: optionalKey(optionalRestJsonMember(Ac3CodingMode)),
+    dialnorm: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    drcProfile: Schema_optionalKey(optionalRestJsonMember(Ac3DrcProfile)),
-    lfeFilter: Schema_optionalKey(optionalRestJsonMember(Ac3LfeFilter)),
-    metadataControl: Schema_optionalKey(
-      optionalRestJsonMember(Ac3MetadataControl),
-    ),
-    attenuationControl: Schema_optionalKey(
+    drcProfile: optionalKey(optionalRestJsonMember(Ac3DrcProfile)),
+    lfeFilter: optionalKey(optionalRestJsonMember(Ac3LfeFilter)),
+    metadataControl: optionalKey(optionalRestJsonMember(Ac3MetadataControl)),
+    attenuationControl: optionalKey(
       optionalRestJsonMember(Ac3AttenuationControl),
     ),
   }).annotate({ identifier: "Ac3Settings" }),
@@ -6342,24 +6276,24 @@ export const Ac3Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Ac3Settings = typeof Ac3Settings.Type;
 
 export const Eac3AtmosSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(Eac3AtmosCodingMode)),
-    dialnorm: Schema_optionalKey(
+    codingMode: optionalKey(optionalRestJsonMember(Eac3AtmosCodingMode)),
+    dialnorm: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    drcLine: Schema_optionalKey(optionalRestJsonMember(Eac3AtmosDrcLine)),
-    drcRf: Schema_optionalKey(optionalRestJsonMember(Eac3AtmosDrcRf)),
-    heightTrim: Schema_optionalKey(
+    drcLine: optionalKey(optionalRestJsonMember(Eac3AtmosDrcLine)),
+    drcRf: optionalKey(optionalRestJsonMember(Eac3AtmosDrcRf)),
+    heightTrim: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    surroundTrim: Schema_optionalKey(
+    surroundTrim: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -6370,75 +6304,67 @@ export const Eac3AtmosSettings = /* @__PURE__ */ initializeSchema(() =>
 export type Eac3AtmosSettings = typeof Eac3AtmosSettings.Type;
 
 export const Eac3Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attenuationControl: Schema_optionalKey(
+  Struct({
+    attenuationControl: optionalKey(
       optionalRestJsonMember(Eac3AttenuationControl),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    bitstreamMode: Schema_optionalKey(
-      optionalRestJsonMember(Eac3BitstreamMode),
-    ),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(Eac3CodingMode)),
-    dcFilter: Schema_optionalKey(optionalRestJsonMember(Eac3DcFilter)),
-    dialnorm: Schema_optionalKey(
+    bitstreamMode: optionalKey(optionalRestJsonMember(Eac3BitstreamMode)),
+    codingMode: optionalKey(optionalRestJsonMember(Eac3CodingMode)),
+    dcFilter: optionalKey(optionalRestJsonMember(Eac3DcFilter)),
+    dialnorm: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    drcLine: Schema_optionalKey(optionalRestJsonMember(Eac3DrcLine)),
-    drcRf: Schema_optionalKey(optionalRestJsonMember(Eac3DrcRf)),
-    lfeControl: Schema_optionalKey(optionalRestJsonMember(Eac3LfeControl)),
-    lfeFilter: Schema_optionalKey(optionalRestJsonMember(Eac3LfeFilter)),
-    loRoCenterMixLevel: Schema_optionalKey(
+    drcLine: optionalKey(optionalRestJsonMember(Eac3DrcLine)),
+    drcRf: optionalKey(optionalRestJsonMember(Eac3DrcRf)),
+    lfeControl: optionalKey(optionalRestJsonMember(Eac3LfeControl)),
+    lfeFilter: optionalKey(optionalRestJsonMember(Eac3LfeFilter)),
+    loRoCenterMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    loRoSurroundMixLevel: Schema_optionalKey(
+    loRoSurroundMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ltRtCenterMixLevel: Schema_optionalKey(
+    ltRtCenterMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ltRtSurroundMixLevel: Schema_optionalKey(
+    ltRtSurroundMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    metadataControl: Schema_optionalKey(
-      optionalRestJsonMember(Eac3MetadataControl),
-    ),
-    passthroughControl: Schema_optionalKey(
+    metadataControl: optionalKey(optionalRestJsonMember(Eac3MetadataControl)),
+    passthroughControl: optionalKey(
       optionalRestJsonMember(Eac3PassthroughControl),
     ),
-    phaseControl: Schema_optionalKey(optionalRestJsonMember(Eac3PhaseControl)),
-    stereoDownmix: Schema_optionalKey(
-      optionalRestJsonMember(Eac3StereoDownmix),
-    ),
-    surroundExMode: Schema_optionalKey(
-      optionalRestJsonMember(Eac3SurroundExMode),
-    ),
-    surroundMode: Schema_optionalKey(optionalRestJsonMember(Eac3SurroundMode)),
+    phaseControl: optionalKey(optionalRestJsonMember(Eac3PhaseControl)),
+    stereoDownmix: optionalKey(optionalRestJsonMember(Eac3StereoDownmix)),
+    surroundExMode: optionalKey(optionalRestJsonMember(Eac3SurroundExMode)),
+    surroundMode: optionalKey(optionalRestJsonMember(Eac3SurroundMode)),
   }).annotate({ identifier: "Eac3Settings" }),
 );
 
 export type Eac3Settings = typeof Eac3Settings.Type;
 
 export const Mp2Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(Mp2CodingMode)),
-    sampleRate: Schema_optionalKey(
+    codingMode: optionalKey(optionalRestJsonMember(Mp2CodingMode)),
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -6449,14 +6375,14 @@ export const Mp2Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Mp2Settings = typeof Mp2Settings.Type;
 
 export const WavSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitDepth: Schema_optionalKey(
+  Struct({
+    bitDepth: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(WavCodingMode)),
-    sampleRate: Schema_optionalKey(
+    codingMode: optionalKey(optionalRestJsonMember(WavCodingMode)),
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -6467,7 +6393,7 @@ export const WavSettings = /* @__PURE__ */ initializeSchema(() =>
 export type WavSettings = typeof WavSettings.Type;
 
 export const AudioChannelMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     inputChannelLevels: Schema_Array(InputChannelLevel),
     outputChannel: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "AudioChannelMapping" }),
@@ -6476,14 +6402,14 @@ export const AudioChannelMapping = /* @__PURE__ */ initializeSchema(() =>
 export type AudioChannelMapping = typeof AudioChannelMapping.Type;
 
 export const Scte35SpliceInsert = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adAvailOffset: Schema_optionalKey(
+  Struct({
+    adAvailOffset: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    noRegionalBlackoutFlag: Schema_optionalKey(
+    noRegionalBlackoutFlag: optionalKey(
       optionalRestJsonMember(Scte35SpliceInsertNoRegionalBlackoutBehavior),
     ),
-    webDeliveryAllowedFlag: Schema_optionalKey(
+    webDeliveryAllowedFlag: optionalKey(
       optionalRestJsonMember(Scte35SpliceInsertWebDeliveryAllowedBehavior),
     ),
   }).annotate({ identifier: "Scte35SpliceInsert" }),
@@ -6492,14 +6418,14 @@ export const Scte35SpliceInsert = /* @__PURE__ */ initializeSchema(() =>
 export type Scte35SpliceInsert = typeof Scte35SpliceInsert.Type;
 
 export const Scte35TimeSignalApos = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adAvailOffset: Schema_optionalKey(
+  Struct({
+    adAvailOffset: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    noRegionalBlackoutFlag: Schema_optionalKey(
+    noRegionalBlackoutFlag: optionalKey(
       optionalRestJsonMember(Scte35AposNoRegionalBlackoutBehavior),
     ),
-    webDeliveryAllowedFlag: Schema_optionalKey(
+    webDeliveryAllowedFlag: optionalKey(
       optionalRestJsonMember(Scte35AposWebDeliveryAllowedBehavior),
     ),
   }).annotate({ identifier: "Scte35TimeSignalApos" }),
@@ -6508,49 +6434,45 @@ export const Scte35TimeSignalApos = /* @__PURE__ */ initializeSchema(() =>
 export type Scte35TimeSignalApos = typeof Scte35TimeSignalApos.Type;
 
 export const BurnInDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alignment: Schema_optionalKey(optionalRestJsonMember(BurnInAlignment)),
-    backgroundColor: Schema_optionalKey(
-      optionalRestJsonMember(BurnInBackgroundColor),
-    ),
-    backgroundOpacity: Schema_optionalKey(
+  Struct({
+    alignment: optionalKey(optionalRestJsonMember(BurnInAlignment)),
+    backgroundColor: optionalKey(optionalRestJsonMember(BurnInBackgroundColor)),
+    backgroundOpacity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    font: Schema_optionalKey(optionalRestJsonMember(InputLocation)),
-    fontColor: Schema_optionalKey(optionalRestJsonMember(BurnInFontColor)),
-    fontOpacity: Schema_optionalKey(
+    font: optionalKey(optionalRestJsonMember(InputLocation)),
+    fontColor: optionalKey(optionalRestJsonMember(BurnInFontColor)),
+    fontOpacity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    fontResolution: Schema_optionalKey(
+    fontResolution: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    fontSize: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    outlineColor: Schema_optionalKey(
-      optionalRestJsonMember(BurnInOutlineColor),
-    ),
-    outlineSize: Schema_optionalKey(
+    fontSize: optionalKey(optionalRestJsonMember(Schema_String)),
+    outlineColor: optionalKey(optionalRestJsonMember(BurnInOutlineColor)),
+    outlineSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    shadowColor: Schema_optionalKey(optionalRestJsonMember(BurnInShadowColor)),
-    shadowOpacity: Schema_optionalKey(
+    shadowColor: optionalKey(optionalRestJsonMember(BurnInShadowColor)),
+    shadowOpacity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    shadowXOffset: Schema_optionalKey(
+    shadowXOffset: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    shadowYOffset: Schema_optionalKey(
+    shadowYOffset: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    teletextGridControl: Schema_optionalKey(
+    teletextGridControl: optionalKey(
       optionalRestJsonMember(BurnInTeletextGridControl),
     ),
-    xPosition: Schema_optionalKey(
+    xPosition: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    yPosition: Schema_optionalKey(
+    yPosition: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    subtitleRows: Schema_optionalKey(
+    subtitleRows: optionalKey(
       optionalRestJsonMember(BurnInDestinationSubtitleRows),
     ),
   }).annotate({ identifier: "BurnInDestinationSettings" }),
@@ -6559,55 +6481,51 @@ export const BurnInDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
 export type BurnInDestinationSettings = typeof BurnInDestinationSettings.Type;
 
 export const DvbSubDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alignment: Schema_optionalKey(
-      optionalRestJsonMember(DvbSubDestinationAlignment),
-    ),
-    backgroundColor: Schema_optionalKey(
+  Struct({
+    alignment: optionalKey(optionalRestJsonMember(DvbSubDestinationAlignment)),
+    backgroundColor: optionalKey(
       optionalRestJsonMember(DvbSubDestinationBackgroundColor),
     ),
-    backgroundOpacity: Schema_optionalKey(
+    backgroundOpacity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    font: Schema_optionalKey(optionalRestJsonMember(InputLocation)),
-    fontColor: Schema_optionalKey(
-      optionalRestJsonMember(DvbSubDestinationFontColor),
-    ),
-    fontOpacity: Schema_optionalKey(
+    font: optionalKey(optionalRestJsonMember(InputLocation)),
+    fontColor: optionalKey(optionalRestJsonMember(DvbSubDestinationFontColor)),
+    fontOpacity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    fontResolution: Schema_optionalKey(
+    fontResolution: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    fontSize: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    outlineColor: Schema_optionalKey(
+    fontSize: optionalKey(optionalRestJsonMember(Schema_String)),
+    outlineColor: optionalKey(
       optionalRestJsonMember(DvbSubDestinationOutlineColor),
     ),
-    outlineSize: Schema_optionalKey(
+    outlineSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    shadowColor: Schema_optionalKey(
+    shadowColor: optionalKey(
       optionalRestJsonMember(DvbSubDestinationShadowColor),
     ),
-    shadowOpacity: Schema_optionalKey(
+    shadowOpacity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    shadowXOffset: Schema_optionalKey(
+    shadowXOffset: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    shadowYOffset: Schema_optionalKey(
+    shadowYOffset: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    teletextGridControl: Schema_optionalKey(
+    teletextGridControl: optionalKey(
       optionalRestJsonMember(DvbSubDestinationTeletextGridControl),
     ),
-    xPosition: Schema_optionalKey(
+    xPosition: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    yPosition: Schema_optionalKey(
+    yPosition: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    subtitleRows: Schema_optionalKey(
+    subtitleRows: optionalKey(
       optionalRestJsonMember(DvbSubDestinationSubtitleRows),
     ),
   }).annotate({ identifier: "DvbSubDestinationSettings" }),
@@ -6616,19 +6534,17 @@ export const DvbSubDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
 export type DvbSubDestinationSettings = typeof DvbSubDestinationSettings.Type;
 
 export const EbuTtDDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    copyrightHolder: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    fillLineGap: Schema_optionalKey(
-      optionalRestJsonMember(EbuTtDFillLineGapControl),
-    ),
-    fontFamily: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    styleControl: Schema_optionalKey(
+  Struct({
+    copyrightHolder: optionalKey(optionalRestJsonMember(Schema_String)),
+    fillLineGap: optionalKey(optionalRestJsonMember(EbuTtDFillLineGapControl)),
+    fontFamily: optionalKey(optionalRestJsonMember(Schema_String)),
+    styleControl: optionalKey(
       optionalRestJsonMember(EbuTtDDestinationStyleControl),
     ),
-    defaultFontSize: Schema_optionalKey(
+    defaultFontSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    defaultLineHeight: Schema_optionalKey(
+    defaultLineHeight: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "EbuTtDDestinationSettings" }),
@@ -6638,13 +6554,17 @@ export type EbuTtDDestinationSettings = typeof EbuTtDDestinationSettings.Type;
 
 export const EmbeddedDestinationSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      position: Schema_optionalKey(
+    Struct({
+      position: optionalKey(
         optionalRestJsonMember(EmbeddedCaptionPositionSettings),
       ),
-      styleControl: Schema_optionalKey(
+      styleControl: optionalKey(
         optionalRestJsonMember(EmbeddedDestinationStyleControl),
       ),
+      captionServiceChannel: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      embeddedMode: optionalKey(optionalRestJsonMember(EmbeddedModeType)),
     }).annotate({ identifier: "EmbeddedDestinationSettings" }),
 );
 
@@ -6652,44 +6572,40 @@ export type EmbeddedDestinationSettings =
   typeof EmbeddedDestinationSettings.Type;
 
 export const TtmlDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    styleControl: Schema_optionalKey(
+  Struct({
+    styleControl: optionalKey(
       optionalRestJsonMember(TtmlDestinationStyleControl),
     ),
-    position: Schema_optionalKey(
-      optionalRestJsonMember(TextCaptionPositionSettings),
-    ),
+    position: optionalKey(optionalRestJsonMember(TextCaptionPositionSettings)),
   }).annotate({ identifier: "TtmlDestinationSettings" }),
 );
 
 export type TtmlDestinationSettings = typeof TtmlDestinationSettings.Type;
 
 export const WebvttDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    styleControl: Schema_optionalKey(
+  Struct({
+    styleControl: optionalKey(
       optionalRestJsonMember(WebvttDestinationStyleControl),
     ),
-    position: Schema_optionalKey(
-      optionalRestJsonMember(TextCaptionPositionSettings),
-    ),
+    position: optionalKey(optionalRestJsonMember(TextCaptionPositionSettings)),
   }).annotate({ identifier: "WebvttDestinationSettings" }),
 );
 
 export type WebvttDestinationSettings = typeof WebvttDestinationSettings.Type;
 
 export const PipelineLockingSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    pipelineLockingMethod: Schema_optionalKey(
+  Struct({
+    pipelineLockingMethod: optionalKey(
       optionalRestJsonMember(PipelineLockingMethod),
     ),
-    customEpoch: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    customEpoch: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "PipelineLockingSettings" }),
 );
 
 export type PipelineLockingSettings = typeof PipelineLockingSettings.Type;
 
 export const AdditionalDestinations = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     destination: OutputLocationRef,
   }).annotate({ identifier: "AdditionalDestinations" }),
 );
@@ -6698,7 +6614,7 @@ export type AdditionalDestinations = typeof AdditionalDestinations.Type;
 
 export const MediaPackageAdditionalDestinations =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destination: OutputLocationRef,
     }).annotate({ identifier: "MediaPackageAdditionalDestinations" }),
   );
@@ -6707,56 +6623,52 @@ export type MediaPackageAdditionalDestinations =
   typeof MediaPackageAdditionalDestinations.Type;
 
 export const MsSmoothGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    acquisitionPointId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    audioOnlyTimecodeControl: Schema_optionalKey(
+  Struct({
+    acquisitionPointId: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioOnlyTimecodeControl: optionalKey(
       optionalRestJsonMember(SmoothGroupAudioOnlyTimecodeControl),
     ),
-    certificateMode: Schema_optionalKey(
+    certificateMode: optionalKey(
       optionalRestJsonMember(SmoothGroupCertificateMode),
     ),
-    connectionRetryInterval: Schema_optionalKey(
+    connectionRetryInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     destination: OutputLocationRef,
-    eventId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    eventIdMode: Schema_optionalKey(
-      optionalRestJsonMember(SmoothGroupEventIdMode),
-    ),
-    eventStopBehavior: Schema_optionalKey(
+    eventId: optionalKey(optionalRestJsonMember(Schema_String)),
+    eventIdMode: optionalKey(optionalRestJsonMember(SmoothGroupEventIdMode)),
+    eventStopBehavior: optionalKey(
       optionalRestJsonMember(SmoothGroupEventStopBehavior),
     ),
-    filecacheDuration: Schema_optionalKey(
+    filecacheDuration: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    fragmentLength: Schema_optionalKey(
+    fragmentLength: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    inputLossAction: Schema_optionalKey(
+    inputLossAction: optionalKey(
       optionalRestJsonMember(InputLossActionForMsSmoothOut),
     ),
-    numRetries: Schema_optionalKey(
+    numRetries: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    restartDelay: Schema_optionalKey(
+    restartDelay: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    segmentationMode: Schema_optionalKey(
+    segmentationMode: optionalKey(
       optionalRestJsonMember(SmoothGroupSegmentationMode),
     ),
-    sendDelayMs: Schema_optionalKey(
+    sendDelayMs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sparseTrackType: Schema_optionalKey(
+    sparseTrackType: optionalKey(
       optionalRestJsonMember(SmoothGroupSparseTrackType),
     ),
-    streamManifestBehavior: Schema_optionalKey(
+    streamManifestBehavior: optionalKey(
       optionalRestJsonMember(SmoothGroupStreamManifestBehavior),
     ),
-    timestampOffset: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    timestampOffsetMode: Schema_optionalKey(
+    timestampOffset: optionalKey(optionalRestJsonMember(Schema_String)),
+    timestampOffsetMode: optionalKey(
       optionalRestJsonMember(SmoothGroupTimestampOffsetMode),
     ),
   }).annotate({ identifier: "MsSmoothGroupSettings" }),
@@ -6765,27 +6677,25 @@ export const MsSmoothGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MsSmoothGroupSettings = typeof MsSmoothGroupSettings.Type;
 
 export const RtmpGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adMarkers: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(RtmpAdMarkers)),
-    ),
-    authenticationScheme: Schema_optionalKey(
+  Struct({
+    adMarkers: optionalKey(optionalRestJsonMember(Schema_Array(RtmpAdMarkers))),
+    authenticationScheme: optionalKey(
       optionalRestJsonMember(AuthenticationScheme),
     ),
-    cacheFullBehavior: Schema_optionalKey(
+    cacheFullBehavior: optionalKey(
       optionalRestJsonMember(RtmpCacheFullBehavior),
     ),
-    cacheLength: Schema_optionalKey(
+    cacheLength: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    captionData: Schema_optionalKey(optionalRestJsonMember(RtmpCaptionData)),
-    inputLossAction: Schema_optionalKey(
+    captionData: optionalKey(optionalRestJsonMember(RtmpCaptionData)),
+    inputLossAction: optionalKey(
       optionalRestJsonMember(InputLossActionForRtmpOut),
     ),
-    restartDelay: Schema_optionalKey(
+    restartDelay: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    includeFillerNalUnits: Schema_optionalKey(
+    includeFillerNalUnits: optionalKey(
       optionalRestJsonMember(IncludeFillerNalUnits),
     ),
   }).annotate({ identifier: "RtmpGroupSettings" }),
@@ -6794,8 +6704,8 @@ export const RtmpGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type RtmpGroupSettings = typeof RtmpGroupSettings.Type;
 
 export const SrtGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inputLossAction: Schema_optionalKey(
+  Struct({
+    inputLossAction: optionalKey(
       optionalRestJsonMember(InputLossActionForUdpOut),
     ),
   }).annotate({ identifier: "SrtGroupSettings" }),
@@ -6804,14 +6714,14 @@ export const SrtGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type SrtGroupSettings = typeof SrtGroupSettings.Type;
 
 export const UdpGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inputLossAction: Schema_optionalKey(
+  Struct({
+    inputLossAction: optionalKey(
       optionalRestJsonMember(InputLossActionForUdpOut),
     ),
-    timedMetadataId3Frame: Schema_optionalKey(
+    timedMetadataId3Frame: optionalKey(
       optionalRestJsonMember(UdpTimedMetadataId3Frame),
     ),
-    timedMetadataId3Period: Schema_optionalKey(
+    timedMetadataId3Period: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "UdpGroupSettings" }),
@@ -6820,14 +6730,14 @@ export const UdpGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type UdpGroupSettings = typeof UdpGroupSettings.Type;
 
 export const FailoverConditionSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioSilenceSettings: Schema_optionalKey(
+  Struct({
+    audioSilenceSettings: optionalKey(
       optionalRestJsonMember(AudioSilenceFailoverSettings),
     ),
-    inputLossSettings: Schema_optionalKey(
+    inputLossSettings: optionalKey(
       optionalRestJsonMember(InputLossFailoverSettings),
     ),
-    videoBlackSettings: Schema_optionalKey(
+    videoBlackSettings: optionalKey(
       optionalRestJsonMember(VideoBlackFailoverSettings),
     ),
   }).annotate({ identifier: "FailoverConditionSettings" }),
@@ -6836,22 +6746,20 @@ export const FailoverConditionSettings = /* @__PURE__ */ initializeSchema(() =>
 export type FailoverConditionSettings = typeof FailoverConditionSettings.Type;
 
 export const HlsInputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bandwidth: Schema_optionalKey(
+  Struct({
+    bandwidth: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    bufferSegments: Schema_optionalKey(
+    bufferSegments: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    retries: Schema_optionalKey(
+    retries: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    retryInterval: Schema_optionalKey(
+    retryInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    scte35Source: Schema_optionalKey(
-      optionalRestJsonMember(HlsScte35SourceType),
-    ),
+    scte35Source: optionalKey(optionalRestJsonMember(HlsScte35SourceType)),
   }).annotate({ identifier: "HlsInputSettings" }),
 );
 
@@ -6859,8 +6767,8 @@ export type HlsInputSettings = typeof HlsInputSettings.Type;
 
 export const VideoSelectorColorSpaceSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      hdr10Settings: Schema_optionalKey(optionalRestJsonMember(Hdr10Settings)),
+    Struct({
+      hdr10Settings: optionalKey(optionalRestJsonMember(Hdr10Settings)),
     }).annotate({ identifier: "VideoSelectorColorSpaceSettings" }),
 );
 
@@ -6868,11 +6776,9 @@ export type VideoSelectorColorSpaceSettings =
   typeof VideoSelectorColorSpaceSettings.Type;
 
 export const VideoSelectorSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    videoSelectorPid: Schema_optionalKey(
-      optionalRestJsonMember(VideoSelectorPid),
-    ),
-    videoSelectorProgramId: Schema_optionalKey(
+  Struct({
+    videoSelectorPid: optionalKey(optionalRestJsonMember(VideoSelectorPid)),
+    videoSelectorProgramId: optionalKey(
       optionalRestJsonMember(VideoSelectorProgramId),
     ),
   }).annotate({ identifier: "VideoSelectorSettings" }),
@@ -6881,7 +6787,7 @@ export const VideoSelectorSettings = /* @__PURE__ */ initializeSchema(() =>
 export type VideoSelectorSettings = typeof VideoSelectorSettings.Type;
 
 export const PipelinePauseStateSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     pipelineId: PipelineId,
   }).annotate({ identifier: "PipelinePauseStateSettings" }),
 );
@@ -6889,7 +6795,7 @@ export const PipelinePauseStateSettings = /* @__PURE__ */ initializeSchema(() =>
 export type PipelinePauseStateSettings = typeof PipelinePauseStateSettings.Type;
 
 export const NielsenCBET = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     cbetCheckDigitString: Schema_String,
     cbetStepaside: NielsenWatermarksCbetStepaside,
     csid: Schema_String,
@@ -6899,50 +6805,46 @@ export const NielsenCBET = /* @__PURE__ */ initializeSchema(() =>
 export type NielsenCBET = typeof NielsenCBET.Type;
 
 export const NielsenNaesIiNw = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     checkDigitString: Schema_String,
     sid: Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    timezone: Schema_optionalKey(
-      optionalRestJsonMember(NielsenWatermarkTimezones),
-    ),
+    timezone: optionalKey(optionalRestJsonMember(NielsenWatermarkTimezones)),
   }).annotate({ identifier: "NielsenNaesIiNw" }),
 );
 
 export type NielsenNaesIiNw = typeof NielsenNaesIiNw.Type;
 
 export const NielsenNwOnly = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     checkDigitString: Schema_String,
     sid: Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    timezone: Schema_optionalKey(
-      optionalRestJsonMember(NielsenWatermarkTimezones),
-    ),
+    timezone: optionalKey(optionalRestJsonMember(NielsenWatermarkTimezones)),
   }).annotate({ identifier: "NielsenNwOnly" }),
 );
 
 export type NielsenNwOnly = typeof NielsenNwOnly.Type;
 
 export const MsSmoothOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    h265PackagingType: Schema_optionalKey(
+  Struct({
+    h265PackagingType: optionalKey(
       optionalRestJsonMember(MsSmoothH265PackagingType),
     ),
-    nameModifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nameModifier: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MsSmoothOutputSettings" }),
 );
 
 export type MsSmoothOutputSettings = typeof MsSmoothOutputSettings.Type;
 
 export const RtmpOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certificateMode: Schema_optionalKey(
+  Struct({
+    certificateMode: optionalKey(
       optionalRestJsonMember(RtmpOutputCertificateMode),
     ),
-    connectionRetryInterval: Schema_optionalKey(
+    connectionRetryInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     destination: OutputLocationRef,
-    numRetries: Schema_optionalKey(
+    numRetries: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "RtmpOutputSettings" }),
@@ -6951,66 +6853,65 @@ export const RtmpOutputSettings = /* @__PURE__ */ initializeSchema(() =>
 export type RtmpOutputSettings = typeof RtmpOutputSettings.Type;
 
 export const TimecodeBurninSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     fontSize: TimecodeBurninFontSize,
     position: TimecodeBurninPosition,
-    prefix: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    prefix: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "TimecodeBurninSettings" }),
 );
 
 export type TimecodeBurninSettings = typeof TimecodeBurninSettings.Type;
 
 export const H264ColorSpaceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    colorSpacePassthroughSettings: Schema_optionalKey(
+  Struct({
+    colorSpacePassthroughSettings: optionalKey(
       optionalRestJsonMember(ColorSpacePassthroughSettings),
     ),
-    rec601Settings: Schema_optionalKey(optionalRestJsonMember(Rec601Settings)),
-    rec709Settings: Schema_optionalKey(optionalRestJsonMember(Rec709Settings)),
+    rec601Settings: optionalKey(optionalRestJsonMember(Rec601Settings)),
+    rec709Settings: optionalKey(optionalRestJsonMember(Rec709Settings)),
   }).annotate({ identifier: "H264ColorSpaceSettings" }),
 );
 
 export type H264ColorSpaceSettings = typeof H264ColorSpaceSettings.Type;
 
-export const H265ColorSpaceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    colorSpacePassthroughSettings: Schema_optionalKey(
+export const Av1ColorSpaceSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    colorSpacePassthroughSettings: optionalKey(
       optionalRestJsonMember(ColorSpacePassthroughSettings),
     ),
-    dolbyVision81Settings: Schema_optionalKey(
+    hdr10Settings: optionalKey(optionalRestJsonMember(Hdr10Settings)),
+    rec601Settings: optionalKey(optionalRestJsonMember(Rec601Settings)),
+    rec709Settings: optionalKey(optionalRestJsonMember(Rec709Settings)),
+    hlg2020Settings: optionalKey(optionalRestJsonMember(Hlg2020Settings)),
+  }).annotate({ identifier: "Av1ColorSpaceSettings" }),
+);
+
+export type Av1ColorSpaceSettings = typeof Av1ColorSpaceSettings.Type;
+
+export const H265ColorSpaceSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    colorSpacePassthroughSettings: optionalKey(
+      optionalRestJsonMember(ColorSpacePassthroughSettings),
+    ),
+    dolbyVision81Settings: optionalKey(
       optionalRestJsonMember(DolbyVision81Settings),
     ),
-    hdr10Settings: Schema_optionalKey(optionalRestJsonMember(Hdr10Settings)),
-    rec601Settings: Schema_optionalKey(optionalRestJsonMember(Rec601Settings)),
-    rec709Settings: Schema_optionalKey(optionalRestJsonMember(Rec709Settings)),
-    hlg2020Settings: Schema_optionalKey(
-      optionalRestJsonMember(Hlg2020Settings),
+    hdr10Settings: optionalKey(optionalRestJsonMember(Hdr10Settings)),
+    rec601Settings: optionalKey(optionalRestJsonMember(Rec601Settings)),
+    rec709Settings: optionalKey(optionalRestJsonMember(Rec709Settings)),
+    hlg2020Settings: optionalKey(optionalRestJsonMember(Hlg2020Settings)),
+    dolbyVision84Settings: optionalKey(
+      optionalRestJsonMember(DolbyVision84Settings),
     ),
   }).annotate({ identifier: "H265ColorSpaceSettings" }),
 );
 
 export type H265ColorSpaceSettings = typeof H265ColorSpaceSettings.Type;
 
-export const Av1ColorSpaceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    colorSpacePassthroughSettings: Schema_optionalKey(
-      optionalRestJsonMember(ColorSpacePassthroughSettings),
-    ),
-    hdr10Settings: Schema_optionalKey(optionalRestJsonMember(Hdr10Settings)),
-    rec601Settings: Schema_optionalKey(optionalRestJsonMember(Rec601Settings)),
-    rec709Settings: Schema_optionalKey(optionalRestJsonMember(Rec709Settings)),
-    hlg2020Settings: Schema_optionalKey(
-      optionalRestJsonMember(Hlg2020Settings),
-    ),
-  }).annotate({ identifier: "Av1ColorSpaceSettings" }),
-);
-
-export type Av1ColorSpaceSettings = typeof Av1ColorSpaceSettings.Type;
-
 export const AudioLanguageSelection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     languageCode: Schema_String,
-    languageSelectionPolicy: Schema_optionalKey(
+    languageSelectionPolicy: optionalKey(
       optionalRestJsonMember(AudioLanguageSelectionPolicy),
     ),
   }).annotate({ identifier: "AudioLanguageSelection" }),
@@ -7019,9 +6920,9 @@ export const AudioLanguageSelection = /* @__PURE__ */ initializeSchema(() =>
 export type AudioLanguageSelection = typeof AudioLanguageSelection.Type;
 
 export const DvbSubSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ocrLanguage: Schema_optionalKey(optionalRestJsonMember(DvbSubOcrLanguage)),
-    pid: Schema_optionalKey(
+  Struct({
+    ocrLanguage: optionalKey(optionalRestJsonMember(DvbSubOcrLanguage)),
+    pid: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "DvbSubSourceSettings" }),
@@ -7030,17 +6931,17 @@ export const DvbSubSourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type DvbSubSourceSettings = typeof DvbSubSourceSettings.Type;
 
 export const EmbeddedSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    convert608To708: Schema_optionalKey(
+  Struct({
+    convert608To708: optionalKey(
       optionalRestJsonMember(EmbeddedConvert608To708),
     ),
-    scte20Detection: Schema_optionalKey(
+    scte20Detection: optionalKey(
       optionalRestJsonMember(EmbeddedScte20Detection),
     ),
-    source608ChannelNumber: Schema_optionalKey(
+    source608ChannelNumber: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    source608TrackNumber: Schema_optionalKey(
+    source608TrackNumber: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "EmbeddedSourceSettings" }),
@@ -7049,11 +6950,9 @@ export const EmbeddedSourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type EmbeddedSourceSettings = typeof EmbeddedSourceSettings.Type;
 
 export const Scte20SourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    convert608To708: Schema_optionalKey(
-      optionalRestJsonMember(Scte20Convert608To708),
-    ),
-    source608ChannelNumber: Schema_optionalKey(
+  Struct({
+    convert608To708: optionalKey(optionalRestJsonMember(Scte20Convert608To708)),
+    source608ChannelNumber: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "Scte20SourceSettings" }),
@@ -7062,9 +6961,9 @@ export const Scte20SourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type Scte20SourceSettings = typeof Scte20SourceSettings.Type;
 
 export const Scte27SourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ocrLanguage: Schema_optionalKey(optionalRestJsonMember(Scte27OcrLanguage)),
-    pid: Schema_optionalKey(
+  Struct({
+    ocrLanguage: optionalKey(optionalRestJsonMember(Scte27OcrLanguage)),
+    pid: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "Scte27SourceSettings" }),
@@ -7073,11 +6972,9 @@ export const Scte27SourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type Scte27SourceSettings = typeof Scte27SourceSettings.Type;
 
 export const TeletextSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    outputRectangle: Schema_optionalKey(
-      optionalRestJsonMember(CaptionRectangle),
-    ),
-    pageNumber: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    outputRectangle: optionalKey(optionalRestJsonMember(CaptionRectangle)),
+    pageNumber: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "TeletextSourceSettings" }),
 );
 
@@ -7085,13 +6982,11 @@ export type TeletextSourceSettings = typeof TeletextSourceSettings.Type;
 
 export const SmartSubtitleSourceSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      captionSynchronizationMode: Schema_optionalKey(
+    Struct({
+      captionSynchronizationMode: optionalKey(
         optionalRestJsonMember(CaptionSynchronizationMode),
       ),
-      inferenceFeedOutput: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      inferenceFeedOutput: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "SmartSubtitleSourceSettings" }),
 );
 
@@ -7099,79 +6994,79 @@ export type SmartSubtitleSourceSettings =
   typeof SmartSubtitleSourceSettings.Type;
 
 export const StopTimecode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    lastFrameClippingBehavior: Schema_optionalKey(
+  Struct({
+    lastFrameClippingBehavior: optionalKey(
       optionalRestJsonMember(LastFrameClippingBehavior),
     ),
-    timecode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    timecode: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "StopTimecode" }),
 );
 
 export type StopTimecode = typeof StopTimecode.Type;
 
 export const ArchiveS3Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cannedAcl: Schema_optionalKey(optionalRestJsonMember(S3CannedAcl)),
+  Struct({
+    cannedAcl: optionalKey(optionalRestJsonMember(S3CannedAcl)),
   }).annotate({ identifier: "ArchiveS3Settings" }),
 );
 
 export type ArchiveS3Settings = typeof ArchiveS3Settings.Type;
 
 export const FrameCaptureS3Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cannedAcl: Schema_optionalKey(optionalRestJsonMember(S3CannedAcl)),
+  Struct({
+    cannedAcl: optionalKey(optionalRestJsonMember(S3CannedAcl)),
   }).annotate({ identifier: "FrameCaptureS3Settings" }),
 );
 
 export type FrameCaptureS3Settings = typeof FrameCaptureS3Settings.Type;
 
 export const HlsS3Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cannedAcl: Schema_optionalKey(optionalRestJsonMember(S3CannedAcl)),
+  Struct({
+    cannedAcl: optionalKey(optionalRestJsonMember(S3CannedAcl)),
   }).annotate({ identifier: "HlsS3Settings" }),
 );
 
 export type HlsS3Settings = typeof HlsS3Settings.Type;
 
 export const HlsAkamaiSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    connectionRetryInterval: Schema_optionalKey(
+  Struct({
+    connectionRetryInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    filecacheDuration: Schema_optionalKey(
+    filecacheDuration: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    httpTransferMode: Schema_optionalKey(
+    httpTransferMode: optionalKey(
       optionalRestJsonMember(HlsAkamaiHttpTransferMode),
     ),
-    numRetries: Schema_optionalKey(
+    numRetries: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    restartDelay: Schema_optionalKey(
+    restartDelay: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    salt: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    token: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    salt: optionalKey(optionalRestJsonMember(Schema_String)),
+    token: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "HlsAkamaiSettings" }),
 );
 
 export type HlsAkamaiSettings = typeof HlsAkamaiSettings.Type;
 
 export const HlsMediaStoreSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    connectionRetryInterval: Schema_optionalKey(
+  Struct({
+    connectionRetryInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    filecacheDuration: Schema_optionalKey(
+    filecacheDuration: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    mediaStoreStorageClass: Schema_optionalKey(
+    mediaStoreStorageClass: optionalKey(
       optionalRestJsonMember(HlsMediaStoreStorageClass),
     ),
-    numRetries: Schema_optionalKey(
+    numRetries: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    restartDelay: Schema_optionalKey(
+    restartDelay: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "HlsMediaStoreSettings" }),
@@ -7180,20 +7075,20 @@ export const HlsMediaStoreSettings = /* @__PURE__ */ initializeSchema(() =>
 export type HlsMediaStoreSettings = typeof HlsMediaStoreSettings.Type;
 
 export const HlsWebdavSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    connectionRetryInterval: Schema_optionalKey(
+  Struct({
+    connectionRetryInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    filecacheDuration: Schema_optionalKey(
+    filecacheDuration: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    httpTransferMode: Schema_optionalKey(
+    httpTransferMode: optionalKey(
       optionalRestJsonMember(HlsWebdavHttpTransferMode),
     ),
-    numRetries: Schema_optionalKey(
+    numRetries: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    restartDelay: Schema_optionalKey(
+    restartDelay: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "HlsWebdavSettings" }),
@@ -7201,66 +7096,14 @@ export const HlsWebdavSettings = /* @__PURE__ */ initializeSchema(() =>
 
 export type HlsWebdavSettings = typeof HlsWebdavSettings.Type;
 
-export const CmafIngestAbWatermarkerIrdetoSettings =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      additionalDestinationsAlternateDestinations: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(OutputLocationRef)),
-      ),
-      alternateDestination: OutputLocationRef,
-      customProfile: Schema_optionalKey(
-        optionalRestJsonMember(AbWatermarkingCustomProfile),
-      ),
-      license: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      operatorId: Schema_Number.check(Schema_isFinite()),
-      polyPeriod: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-      ),
-      profile: AbWatermarkingProfile,
-      watermarkIdLength: Schema_optionalKey(
-        optionalRestJsonMember(AbWatermarkerIdLength),
-      ),
-    }).annotate({ identifier: "CmafIngestAbWatermarkerIrdetoSettings" }),
-  );
-
-export type CmafIngestAbWatermarkerIrdetoSettings =
-  typeof CmafIngestAbWatermarkerIrdetoSettings.Type;
-
-export const MediaPackageV2AbWatermarkerIrdetoSettings =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      additionalDestinationsAlternateDestinations: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(OutputLocationRef)),
-      ),
-      alternateDestination: OutputLocationRef,
-      customProfile: Schema_optionalKey(
-        optionalRestJsonMember(AbWatermarkingCustomProfile),
-      ),
-      license: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      operatorId: Schema_Number.check(Schema_isFinite()),
-      polyPeriod: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-      ),
-      profile: AbWatermarkingProfile,
-      watermarkIdLength: Schema_optionalKey(
-        optionalRestJsonMember(AbWatermarkerIdLength),
-      ),
-    }).annotate({ identifier: "MediaPackageV2AbWatermarkerIrdetoSettings" }),
-  );
-
-export type MediaPackageV2AbWatermarkerIrdetoSettings =
-  typeof MediaPackageV2AbWatermarkerIrdetoSettings.Type;
-
 export const MediaPackageV2DestinationSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      audioGroupId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      audioRenditionSets: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      hlsAutoSelect: Schema_optionalKey(optionalRestJsonMember(HlsAutoSelect)),
-      hlsDefault: Schema_optionalKey(optionalRestJsonMember(HlsDefault)),
-      outputUsage: Schema_optionalKey(
+    Struct({
+      audioGroupId: optionalKey(optionalRestJsonMember(Schema_String)),
+      audioRenditionSets: optionalKey(optionalRestJsonMember(Schema_String)),
+      hlsAutoSelect: optionalKey(optionalRestJsonMember(HlsAutoSelect)),
+      hlsDefault: optionalKey(optionalRestJsonMember(HlsDefault)),
+      outputUsage: optionalKey(
         optionalRestJsonMember(Schema_Array(OutputUsage)),
       ),
     }).annotate({ identifier: "MediaPackageV2DestinationSettings" }),
@@ -7270,12 +7113,12 @@ export type MediaPackageV2DestinationSettings =
   typeof MediaPackageV2DestinationSettings.Type;
 
 export const FecOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    columnDepth: Schema_optionalKey(
+  Struct({
+    columnDepth: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    includeFec: Schema_optionalKey(optionalRestJsonMember(FecOutputIncludeFec)),
-    rowLength: Schema_optionalKey(
+    includeFec: optionalKey(optionalRestJsonMember(FecOutputIncludeFec)),
+    rowLength: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "FecOutputSettings" }),
@@ -7284,13 +7127,11 @@ export const FecOutputSettings = /* @__PURE__ */ initializeSchema(() =>
 export type FecOutputSettings = typeof FecOutputSettings.Type;
 
 export const TemporalFilterSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    postFilterSharpening: Schema_optionalKey(
+  Struct({
+    postFilterSharpening: optionalKey(
       optionalRestJsonMember(TemporalFilterPostFilterSharpening),
     ),
-    strength: Schema_optionalKey(
-      optionalRestJsonMember(TemporalFilterStrength),
-    ),
+    strength: optionalKey(optionalRestJsonMember(TemporalFilterStrength)),
   }).annotate({ identifier: "TemporalFilterSettings" }),
 );
 
@@ -7298,11 +7139,11 @@ export type TemporalFilterSettings = typeof TemporalFilterSettings.Type;
 
 export const BandwidthReductionFilterSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      postFilterSharpening: Schema_optionalKey(
+    Struct({
+      postFilterSharpening: optionalKey(
         optionalRestJsonMember(BandwidthReductionPostFilterSharpening),
       ),
-      strength: Schema_optionalKey(
+      strength: optionalKey(
         optionalRestJsonMember(BandwidthReductionFilterStrength),
       ),
     }).annotate({ identifier: "BandwidthReductionFilterSettings" }),
@@ -7312,7 +7153,7 @@ export type BandwidthReductionFilterSettings =
   typeof BandwidthReductionFilterSettings.Type;
 
 export const PerceptualFilterSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     strength: PerceptualFilterStrength,
   }).annotate({ identifier: "PerceptualFilterSettings" }),
 );
@@ -7320,43 +7161,96 @@ export const PerceptualFilterSettings = /* @__PURE__ */ initializeSchema(() =>
 export type PerceptualFilterSettings = typeof PerceptualFilterSettings.Type;
 
 export const AudioDolbyEDecode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     programSelection: DolbyEProgramSelection,
   }).annotate({ identifier: "AudioDolbyEDecode" }),
 );
 
 export type AudioDolbyEDecode = typeof AudioDolbyEDecode.Type;
 
+export const AbWatermarkingCustomProfile = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      embeddingFrequency: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+      ),
+      sceneCut: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+      ),
+      targetPsnr: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+      ),
+      frequencyMode: optionalKey(
+        optionalRestJsonMember(AbWatermarkingFrequencyMode),
+      ),
+      initialOffset: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+    }).annotate({ identifier: "AbWatermarkingCustomProfile" }),
+);
+
+export type AbWatermarkingCustomProfile =
+  typeof AbWatermarkingCustomProfile.Type;
+
+export const AbWatermarkingVmaskProfile = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    embeddingFrequency: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    frequencyMode: optionalKey(
+      optionalRestJsonMember(AbWatermarkingFrequencyMode),
+    ),
+    initialOffset: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    preset: AbWatermarkingVmaskPreset,
+    psnrHf: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    psnrLf: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    sceneCut: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    strength: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+  }).annotate({ identifier: "AbWatermarkingVmaskProfile" }),
+);
+
+export type AbWatermarkingVmaskProfile = typeof AbWatermarkingVmaskProfile.Type;
+
 export const MultiplexM2tsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    absentInputAudioBehavior: Schema_optionalKey(
+  Struct({
+    absentInputAudioBehavior: optionalKey(
       optionalRestJsonMember(M2tsAbsentInputAudioBehavior),
     ),
-    arib: Schema_optionalKey(optionalRestJsonMember(M2tsArib)),
-    audioBufferModel: Schema_optionalKey(
-      optionalRestJsonMember(M2tsAudioBufferModel),
-    ),
-    audioFramesPerPes: Schema_optionalKey(
+    arib: optionalKey(optionalRestJsonMember(M2tsArib)),
+    audioBufferModel: optionalKey(optionalRestJsonMember(M2tsAudioBufferModel)),
+    audioFramesPerPes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    audioStreamType: Schema_optionalKey(
-      optionalRestJsonMember(M2tsAudioStreamType),
-    ),
-    ccDescriptor: Schema_optionalKey(optionalRestJsonMember(M2tsCcDescriptor)),
-    ebif: Schema_optionalKey(optionalRestJsonMember(M2tsEbifControl)),
-    esRateInPes: Schema_optionalKey(optionalRestJsonMember(M2tsEsRateInPes)),
-    klv: Schema_optionalKey(optionalRestJsonMember(M2tsKlv)),
-    nielsenId3Behavior: Schema_optionalKey(
+    audioStreamType: optionalKey(optionalRestJsonMember(M2tsAudioStreamType)),
+    ccDescriptor: optionalKey(optionalRestJsonMember(M2tsCcDescriptor)),
+    ebif: optionalKey(optionalRestJsonMember(M2tsEbifControl)),
+    esRateInPes: optionalKey(optionalRestJsonMember(M2tsEsRateInPes)),
+    klv: optionalKey(optionalRestJsonMember(M2tsKlv)),
+    nielsenId3Behavior: optionalKey(
       optionalRestJsonMember(M2tsNielsenId3Behavior),
     ),
-    pcrControl: Schema_optionalKey(optionalRestJsonMember(M2tsPcrControl)),
-    pcrPeriod: Schema_optionalKey(
+    pcrControl: optionalKey(optionalRestJsonMember(M2tsPcrControl)),
+    pcrPeriod: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    scte35Control: Schema_optionalKey(
-      optionalRestJsonMember(M2tsScte35Control),
-    ),
-    scte35PrerollPullupMilliseconds: Schema_optionalKey(
+    scte35Control: optionalKey(optionalRestJsonMember(M2tsScte35Control)),
+    scte35PrerollPullupMilliseconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -7367,29 +7261,23 @@ export const MultiplexM2tsSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MultiplexM2tsSettings = typeof MultiplexM2tsSettings.Type;
 
 export const AudioOnlyHlsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioGroupId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    audioOnlyImage: Schema_optionalKey(optionalRestJsonMember(InputLocation)),
-    audioTrackType: Schema_optionalKey(
-      optionalRestJsonMember(AudioOnlyHlsTrackType),
-    ),
-    segmentType: Schema_optionalKey(
-      optionalRestJsonMember(AudioOnlyHlsSegmentType),
-    ),
+  Struct({
+    audioGroupId: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioOnlyImage: optionalKey(optionalRestJsonMember(InputLocation)),
+    audioTrackType: optionalKey(optionalRestJsonMember(AudioOnlyHlsTrackType)),
+    segmentType: optionalKey(optionalRestJsonMember(AudioOnlyHlsSegmentType)),
   }).annotate({ identifier: "AudioOnlyHlsSettings" }),
 );
 
 export type AudioOnlyHlsSettings = typeof AudioOnlyHlsSettings.Type;
 
 export const Fmp4HlsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioRenditionSets: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    nielsenId3Behavior: Schema_optionalKey(
+  Struct({
+    audioRenditionSets: optionalKey(optionalRestJsonMember(Schema_String)),
+    nielsenId3Behavior: optionalKey(
       optionalRestJsonMember(Fmp4NielsenId3Behavior),
     ),
-    timedMetadataBehavior: Schema_optionalKey(
+    timedMetadataBehavior: optionalKey(
       optionalRestJsonMember(Fmp4TimedMetadataBehavior),
     ),
   }).annotate({ identifier: "Fmp4HlsSettings" }),
@@ -7398,7 +7286,7 @@ export const Fmp4HlsSettings = /* @__PURE__ */ initializeSchema(() =>
 export type Fmp4HlsSettings = typeof Fmp4HlsSettings.Type;
 
 export const Scte35DeliveryRestrictions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     archiveAllowedFlag: Scte35ArchiveAllowedFlag,
     deviceRestrictions: Scte35DeviceRestrictions,
     noRegionalBlackoutFlag: Scte35NoRegionalBlackoutFlag,
@@ -7409,59 +7297,55 @@ export const Scte35DeliveryRestrictions = /* @__PURE__ */ initializeSchema(() =>
 export type Scte35DeliveryRestrictions = typeof Scte35DeliveryRestrictions.Type;
 
 export const DvbSdtSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    outputSdt: Schema_optionalKey(optionalRestJsonMember(DvbSdtOutputSdt)),
-    repInterval: Schema_optionalKey(
+  Struct({
+    outputSdt: optionalKey(optionalRestJsonMember(DvbSdtOutputSdt)),
+    repInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    serviceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    serviceProviderName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    serviceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    serviceProviderName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "DvbSdtSettings" }),
 );
 
 export type DvbSdtSettings = typeof DvbSdtSettings.Type;
 
 export const M3u8Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioFramesPerPes: Schema_optionalKey(
+  Struct({
+    audioFramesPerPes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    audioPids: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ecmPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nielsenId3Behavior: Schema_optionalKey(
+    audioPids: optionalKey(optionalRestJsonMember(Schema_String)),
+    ecmPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    nielsenId3Behavior: optionalKey(
       optionalRestJsonMember(M3u8NielsenId3Behavior),
     ),
-    patInterval: Schema_optionalKey(
+    patInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    pcrControl: Schema_optionalKey(optionalRestJsonMember(M3u8PcrControl)),
-    pcrPeriod: Schema_optionalKey(
+    pcrControl: optionalKey(optionalRestJsonMember(M3u8PcrControl)),
+    pcrPeriod: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    pcrPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pmtInterval: Schema_optionalKey(
+    pcrPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    pmtInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    pmtPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    programNum: Schema_optionalKey(
+    pmtPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    programNum: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    scte35Behavior: Schema_optionalKey(
-      optionalRestJsonMember(M3u8Scte35Behavior),
-    ),
-    scte35Pid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    timedMetadataBehavior: Schema_optionalKey(
+    scte35Behavior: optionalKey(optionalRestJsonMember(M3u8Scte35Behavior)),
+    scte35Pid: optionalKey(optionalRestJsonMember(Schema_String)),
+    timedMetadataBehavior: optionalKey(
       optionalRestJsonMember(M3u8TimedMetadataBehavior),
     ),
-    timedMetadataPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    transportStreamId: Schema_optionalKey(
+    timedMetadataPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    transportStreamId: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    videoPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    klvBehavior: Schema_optionalKey(optionalRestJsonMember(M3u8KlvBehavior)),
-    klvDataPids: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    videoPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    klvBehavior: optionalKey(optionalRestJsonMember(M3u8KlvBehavior)),
+    klvDataPids: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "M3u8Settings" }),
 );
 
@@ -7469,13 +7353,13 @@ export type M3u8Settings = typeof M3u8Settings.Type;
 
 export const ListChannelPlacementGroupsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      channelPlacementGroups: Schema_optionalKey(
+    Struct({
+      channelPlacementGroups: optionalKey(
         optionalRestJsonMember(
           Schema_Array(DescribeChannelPlacementGroupSummary),
         ),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -7484,13 +7368,13 @@ export type ListChannelPlacementGroupsResponseContent =
 
 export const ListCloudWatchAlarmTemplateGroupsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      cloudWatchAlarmTemplateGroups: Schema_optionalKey(
+    Struct({
+      cloudWatchAlarmTemplateGroups: optionalKey(
         optionalRestJsonMember(
           Schema_Array(CloudWatchAlarmTemplateGroupSummary),
         ),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -7499,13 +7383,13 @@ export type ListCloudWatchAlarmTemplateGroupsResponseContent =
 
 export const ListEventBridgeRuleTemplateGroupsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      eventBridgeRuleTemplateGroups: Schema_optionalKey(
+    Struct({
+      eventBridgeRuleTemplateGroups: optionalKey(
         optionalRestJsonMember(
           Schema_Array(EventBridgeRuleTemplateGroupSummary),
         ),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -7514,11 +7398,11 @@ export type ListEventBridgeRuleTemplateGroupsResponseContent =
 
 export const ListCloudWatchAlarmTemplatesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      cloudWatchAlarmTemplates: Schema_optionalKey(
+    Struct({
+      cloudWatchAlarmTemplates: optionalKey(
         optionalRestJsonMember(Schema_Array(CloudWatchAlarmTemplateSummary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -7527,11 +7411,11 @@ export type ListCloudWatchAlarmTemplatesResponseContent =
 
 export const ListEventBridgeRuleTemplatesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      eventBridgeRuleTemplates: Schema_optionalKey(
+    Struct({
+      eventBridgeRuleTemplates: optionalKey(
         optionalRestJsonMember(Schema_Array(EventBridgeRuleTemplateSummary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -7540,11 +7424,11 @@ export type ListEventBridgeRuleTemplatesResponseContent =
 
 export const ListNetworksResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      networks: Schema_optionalKey(
+    Struct({
+      networks: optionalKey(
         optionalRestJsonMember(Schema_Array(DescribeNetworkSummary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -7552,13 +7436,11 @@ export type ListNetworksResponseContent =
   typeof ListNetworksResponseContent.Type;
 
 export const UpdateMultiplexRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     MultiplexId: Schema_String,
-    multiplexSettings: Schema_optionalKey(
-      optionalRestJsonMember(MultiplexSettings),
-    ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    packetIdentifiersMapping: Schema_optionalKey(
+    multiplexSettings: optionalKey(optionalRestJsonMember(MultiplexSettings)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    packetIdentifiersMapping: optionalKey(
       optionalRestJsonMember(MultiplexPacketIdentifiersMapping),
     ),
   }),
@@ -7568,10 +7450,8 @@ export type UpdateMultiplexRequest = typeof UpdateMultiplexRequest.Type;
 
 export const CreateInputSecurityGroupResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      securityGroup: Schema_optionalKey(
-        optionalRestJsonMember(InputSecurityGroup),
-      ),
+    Struct({
+      securityGroup: optionalKey(optionalRestJsonMember(InputSecurityGroup)),
     }),
   );
 
@@ -7580,11 +7460,11 @@ export type CreateInputSecurityGroupResponseContent =
 
 export const ListInputSecurityGroupsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      inputSecurityGroups: Schema_optionalKey(
+    Struct({
+      inputSecurityGroups: optionalKey(
         optionalRestJsonMember(Schema_Array(InputSecurityGroup)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -7598,15 +7478,15 @@ export type UpdateInputSecurityGroupResponseContent =
   typeof UpdateInputSecurityGroupResponseContent.Type;
 
 export const CreateClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clusterType: Schema_optionalKey(optionalRestJsonMember(ClusterType)),
-    instanceRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkSettings: Schema_optionalKey(
+  Struct({
+    clusterType: optionalKey(optionalRestJsonMember(ClusterType)),
+    instanceRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkSettings: optionalKey(
       optionalRestJsonMember(ClusterNetworkSettingsCreateRequest),
     ),
-    requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
@@ -7614,21 +7494,19 @@ export type CreateClusterRequest = typeof CreateClusterRequest.Type;
 
 export const CreateClusterResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      channelIds: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      channelIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      clusterType: Schema_optionalKey(optionalRestJsonMember(ClusterType)),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      instanceRoleArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      networkSettings: Schema_optionalKey(
+      clusterType: optionalKey(optionalRestJsonMember(ClusterType)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      instanceRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      networkSettings: optionalKey(
         optionalRestJsonMember(ClusterNetworkSettings),
       ),
-      state: Schema_optionalKey(optionalRestJsonMember(ClusterState)),
+      state: optionalKey(optionalRestJsonMember(ClusterState)),
     }),
 );
 
@@ -7647,18 +7525,18 @@ export type DescribeClusterResponseContent =
 
 export const UpdateClusterResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      channelIds: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      channelIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      clusterType: Schema_optionalKey(optionalRestJsonMember(ClusterType)),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      networkSettings: Schema_optionalKey(
+      clusterType: optionalKey(optionalRestJsonMember(ClusterType)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      networkSettings: optionalKey(
         optionalRestJsonMember(ClusterNetworkSettings),
       ),
-      state: Schema_optionalKey(optionalRestJsonMember(ClusterState)),
+      state: optionalKey(optionalRestJsonMember(ClusterState)),
     }),
 );
 
@@ -7666,58 +7544,56 @@ export type UpdateClusterResponseContent =
   typeof UpdateClusterResponseContent.Type;
 
 export const DescribeClusterSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    channelIds: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    channelIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    clusterType: Schema_optionalKey(optionalRestJsonMember(ClusterType)),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    instanceRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkSettings: Schema_optionalKey(
+    clusterType: optionalKey(optionalRestJsonMember(ClusterType)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    instanceRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkSettings: optionalKey(
       optionalRestJsonMember(ClusterNetworkSettings),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(ClusterState)),
+    state: optionalKey(optionalRestJsonMember(ClusterState)),
   }).annotate({ identifier: "DescribeClusterSummary" }),
 );
 
 export type DescribeClusterSummary = typeof DescribeClusterSummary.Type;
 
 export const CreateNodeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterId: Schema_String,
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodeInterfaceMappings: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeInterfaceMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(NodeInterfaceMappingCreateRequest)),
     ),
-    requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    role: Schema_optionalKey(optionalRestJsonMember(NodeRole)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    role: optionalKey(optionalRestJsonMember(NodeRole)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
 export type CreateNodeRequest = typeof CreateNodeRequest.Type;
 
 export const CreateNodeResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    channelPlacementGroups: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    channelPlacementGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    clusterId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    connectionState: Schema_optionalKey(
-      optionalRestJsonMember(NodeConnectionState),
-    ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    instanceArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodeInterfaceMappings: Schema_optionalKey(
+    clusterId: optionalKey(optionalRestJsonMember(Schema_String)),
+    connectionState: optionalKey(optionalRestJsonMember(NodeConnectionState)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    instanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeInterfaceMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(NodeInterfaceMapping)),
     ),
-    role: Schema_optionalKey(optionalRestJsonMember(NodeRole)),
-    state: Schema_optionalKey(optionalRestJsonMember(NodeState)),
-    sdiSourceMappings: Schema_optionalKey(
+    role: optionalKey(optionalRestJsonMember(NodeRole)),
+    state: optionalKey(optionalRestJsonMember(NodeState)),
+    sdiSourceMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(SdiSourceMapping)),
     ),
   }),
@@ -7727,15 +7603,15 @@ export type CreateNodeResponseContent = typeof CreateNodeResponseContent.Type;
 
 export const CreateNodeRegistrationScriptRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ClusterId: Schema_String,
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      nodeInterfaceMappings: Schema_optionalKey(
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      nodeInterfaceMappings: optionalKey(
         optionalRestJsonMember(Schema_Array(NodeInterfaceMapping)),
       ),
-      requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      role: Schema_optionalKey(optionalRestJsonMember(NodeRole)),
+      requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+      role: optionalKey(optionalRestJsonMember(NodeRole)),
     }),
   );
 
@@ -7761,27 +7637,23 @@ export type UpdateNodeStateResponseContent =
   typeof UpdateNodeStateResponseContent.Type;
 
 export const DescribeNodeSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    channelPlacementGroups: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    channelPlacementGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    clusterId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    connectionState: Schema_optionalKey(
-      optionalRestJsonMember(NodeConnectionState),
-    ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    instanceArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    managedInstanceId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodeInterfaceMappings: Schema_optionalKey(
+    clusterId: optionalKey(optionalRestJsonMember(Schema_String)),
+    connectionState: optionalKey(optionalRestJsonMember(NodeConnectionState)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    instanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    managedInstanceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeInterfaceMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(NodeInterfaceMapping)),
     ),
-    role: Schema_optionalKey(optionalRestJsonMember(NodeRole)),
-    state: Schema_optionalKey(optionalRestJsonMember(NodeState)),
-    sdiSourceMappings: Schema_optionalKey(
+    role: optionalKey(optionalRestJsonMember(NodeRole)),
+    state: optionalKey(optionalRestJsonMember(NodeState)),
+    sdiSourceMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(SdiSourceMapping)),
     ),
   }).annotate({ identifier: "DescribeNodeSummary" }),
@@ -7791,8 +7663,8 @@ export type DescribeNodeSummary = typeof DescribeNodeSummary.Type;
 
 export const CreateSdiSourceResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      sdiSource: Schema_optionalKey(optionalRestJsonMember(SdiSource)),
+    Struct({
+      sdiSource: optionalKey(optionalRestJsonMember(SdiSource)),
     }),
 );
 
@@ -7816,9 +7688,9 @@ export type UpdateSdiSourceResponseContent =
 
 export const ListSdiSourcesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      sdiSources: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      sdiSources: optionalKey(
         optionalRestJsonMember(Schema_Array(SdiSourceSummary)),
       ),
     }),
@@ -7829,9 +7701,9 @@ export type ListSdiSourcesResponseContent =
 
 export const ListSignalMapsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      signalMaps: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      signalMaps: optionalKey(
         optionalRestJsonMember(Schema_Array(SignalMapSummary)),
       ),
     }),
@@ -7842,27 +7714,25 @@ export type ListSignalMapsResponseContent =
 
 export const DeleteMultiplexResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      availabilityZones: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      availabilityZones: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      destinations: Schema_optionalKey(
+      destinations: optionalKey(
         optionalRestJsonMember(Schema_Array(MultiplexOutputDestination)),
       ),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      multiplexSettings: Schema_optionalKey(
-        optionalRestJsonMember(MultiplexSettings),
-      ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      pipelinesRunningCount: Schema_optionalKey(
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      multiplexSettings: optionalKey(optionalRestJsonMember(MultiplexSettings)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      pipelinesRunningCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      programCount: Schema_optionalKey(
+      programCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      state: Schema_optionalKey(optionalRestJsonMember(MultiplexState)),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      state: optionalKey(optionalRestJsonMember(MultiplexState)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
 );
 
@@ -7885,54 +7755,48 @@ export type StopMultiplexResponseContent =
   typeof StopMultiplexResponseContent.Type;
 
 export const Multiplex = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    availabilityZones: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    availabilityZones: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    destinations: Schema_optionalKey(
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(MultiplexOutputDestination)),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    multiplexSettings: Schema_optionalKey(
-      optionalRestJsonMember(MultiplexSettings),
-    ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pipelinesRunningCount: Schema_optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    multiplexSettings: optionalKey(optionalRestJsonMember(MultiplexSettings)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    pipelinesRunningCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    programCount: Schema_optionalKey(
+    programCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(MultiplexState)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    state: optionalKey(optionalRestJsonMember(MultiplexState)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }).annotate({ identifier: "Multiplex" }),
 );
 
 export type Multiplex = typeof Multiplex.Type;
 
 export const PurchaseOfferingRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     count: Schema_Number.check(Schema_isFinite()),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
     OfferingId: Schema_String,
-    renewalSettings: Schema_optionalKey(
-      optionalRestJsonMember(RenewalSettings),
-    ),
-    requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    start: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    renewalSettings: optionalKey(optionalRestJsonMember(RenewalSettings)),
+    requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    start: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
 export type PurchaseOfferingRequest = typeof PurchaseOfferingRequest.Type;
 
 export const UpdateReservationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    renewalSettings: Schema_optionalKey(
-      optionalRestJsonMember(RenewalSettings),
-    ),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    renewalSettings: optionalKey(optionalRestJsonMember(RenewalSettings)),
     ReservationId: Schema_String,
   }),
 );
@@ -7941,42 +7805,36 @@ export type UpdateReservationRequest = typeof UpdateReservationRequest.Type;
 
 export const DeleteReservationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      count: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      count: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      currencyCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      duration: Schema_optionalKey(
+      currencyCode: optionalKey(optionalRestJsonMember(Schema_String)),
+      duration: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      durationUnits: Schema_optionalKey(
-        optionalRestJsonMember(OfferingDurationUnits),
-      ),
-      end: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      fixedPrice: Schema_optionalKey(
+      durationUnits: optionalKey(optionalRestJsonMember(OfferingDurationUnits)),
+      end: optionalKey(optionalRestJsonMember(Schema_String)),
+      fixedPrice: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      offeringDescription: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      offeringId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      offeringType: Schema_optionalKey(optionalRestJsonMember(OfferingType)),
-      region: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      renewalSettings: Schema_optionalKey(
-        optionalRestJsonMember(RenewalSettings),
-      ),
-      reservationId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      resourceSpecification: Schema_optionalKey(
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      offeringDescription: optionalKey(optionalRestJsonMember(Schema_String)),
+      offeringId: optionalKey(optionalRestJsonMember(Schema_String)),
+      offeringType: optionalKey(optionalRestJsonMember(OfferingType)),
+      region: optionalKey(optionalRestJsonMember(Schema_String)),
+      renewalSettings: optionalKey(optionalRestJsonMember(RenewalSettings)),
+      reservationId: optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceSpecification: optionalKey(
         optionalRestJsonMember(ReservationResourceSpecification),
       ),
-      start: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      state: Schema_optionalKey(optionalRestJsonMember(ReservationState)),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      usagePrice: Schema_optionalKey(
+      start: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(ReservationState)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      usagePrice: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -7989,30 +7847,26 @@ export type DeleteReservationResponseContent =
 
 export const DescribeOfferingResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      currencyCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      duration: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      currencyCode: optionalKey(optionalRestJsonMember(Schema_String)),
+      duration: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      durationUnits: Schema_optionalKey(
-        optionalRestJsonMember(OfferingDurationUnits),
-      ),
-      fixedPrice: Schema_optionalKey(
+      durationUnits: optionalKey(optionalRestJsonMember(OfferingDurationUnits)),
+      fixedPrice: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      offeringDescription: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      offeringId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      offeringType: Schema_optionalKey(optionalRestJsonMember(OfferingType)),
-      region: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      resourceSpecification: Schema_optionalKey(
+      offeringDescription: optionalKey(optionalRestJsonMember(Schema_String)),
+      offeringId: optionalKey(optionalRestJsonMember(Schema_String)),
+      offeringType: optionalKey(optionalRestJsonMember(OfferingType)),
+      region: optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceSpecification: optionalKey(
         optionalRestJsonMember(ReservationResourceSpecification),
       ),
-      usagePrice: Schema_optionalKey(
+      usagePrice: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -8030,30 +7884,26 @@ export type DescribeReservationResponseContent =
   typeof DescribeReservationResponseContent.Type;
 
 export const Offering = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    currencyCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    duration: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    currencyCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    duration: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    durationUnits: Schema_optionalKey(
-      optionalRestJsonMember(OfferingDurationUnits),
-    ),
-    fixedPrice: Schema_optionalKey(
+    durationUnits: optionalKey(optionalRestJsonMember(OfferingDurationUnits)),
+    fixedPrice: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    offeringDescription: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    offeringId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    offeringType: Schema_optionalKey(optionalRestJsonMember(OfferingType)),
-    region: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceSpecification: Schema_optionalKey(
+    offeringDescription: optionalKey(optionalRestJsonMember(Schema_String)),
+    offeringId: optionalKey(optionalRestJsonMember(Schema_String)),
+    offeringType: optionalKey(optionalRestJsonMember(OfferingType)),
+    region: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceSpecification: optionalKey(
       optionalRestJsonMember(ReservationResourceSpecification),
     ),
-    usagePrice: Schema_optionalKey(
+    usagePrice: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -8064,42 +7914,36 @@ export const Offering = /* @__PURE__ */ initializeSchema(() =>
 export type Offering = typeof Offering.Type;
 
 export const Reservation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    count: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    count: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    currencyCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    duration: Schema_optionalKey(
+    currencyCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    duration: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    durationUnits: Schema_optionalKey(
-      optionalRestJsonMember(OfferingDurationUnits),
-    ),
-    end: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    fixedPrice: Schema_optionalKey(
+    durationUnits: optionalKey(optionalRestJsonMember(OfferingDurationUnits)),
+    end: optionalKey(optionalRestJsonMember(Schema_String)),
+    fixedPrice: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    offeringDescription: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    offeringId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    offeringType: Schema_optionalKey(optionalRestJsonMember(OfferingType)),
-    region: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    renewalSettings: Schema_optionalKey(
-      optionalRestJsonMember(RenewalSettings),
-    ),
-    reservationId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceSpecification: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    offeringDescription: optionalKey(optionalRestJsonMember(Schema_String)),
+    offeringId: optionalKey(optionalRestJsonMember(Schema_String)),
+    offeringType: optionalKey(optionalRestJsonMember(OfferingType)),
+    region: optionalKey(optionalRestJsonMember(Schema_String)),
+    renewalSettings: optionalKey(optionalRestJsonMember(RenewalSettings)),
+    reservationId: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceSpecification: optionalKey(
       optionalRestJsonMember(ReservationResourceSpecification),
     ),
-    start: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    state: Schema_optionalKey(optionalRestJsonMember(ReservationState)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    usagePrice: Schema_optionalKey(
+    start: optionalKey(optionalRestJsonMember(Schema_String)),
+    state: optionalKey(optionalRestJsonMember(ReservationState)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    usagePrice: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -8110,11 +7954,9 @@ export const Reservation = /* @__PURE__ */ initializeSchema(() =>
 export type Reservation = typeof Reservation.Type;
 
 export const ListAlertsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alerts: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(ChannelAlert)),
-    ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    alerts: optionalKey(optionalRestJsonMember(Schema_Array(ChannelAlert))),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -8122,11 +7964,9 @@ export type ListAlertsResponseContent = typeof ListAlertsResponseContent.Type;
 
 export const ListClusterAlertsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      alerts: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(ClusterAlert)),
-      ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      alerts: optionalKey(optionalRestJsonMember(Schema_Array(ClusterAlert))),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -8135,11 +7975,11 @@ export type ListClusterAlertsResponseContent =
 
 export const ListInputDeviceTransfersResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      inputDeviceTransfers: Schema_optionalKey(
+    Struct({
+      inputDeviceTransfers: optionalKey(
         optionalRestJsonMember(Schema_Array(TransferringInputDeviceSummary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -8148,11 +7988,9 @@ export type ListInputDeviceTransfersResponseContent =
 
 export const ListMultiplexAlertsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      alerts: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(MultiplexAlert)),
-      ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      alerts: optionalKey(optionalRestJsonMember(Schema_Array(MultiplexAlert))),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -8161,11 +7999,11 @@ export type ListMultiplexAlertsResponseContent =
 
 export const ListMultiplexesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      multiplexes: Schema_optionalKey(
+    Struct({
+      multiplexes: optionalKey(
         optionalRestJsonMember(Schema_Array(MultiplexSummary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -8173,10 +8011,10 @@ export type ListMultiplexesResponseContent =
   typeof ListMultiplexesResponseContent.Type;
 
 export const UpdateClusterRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ClusterId: Schema_String,
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkSettings: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkSettings: optionalKey(
       optionalRestJsonMember(ClusterNetworkSettingsUpdateRequest),
     ),
   }),
@@ -8185,26 +8023,26 @@ export const UpdateClusterRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateClusterRequest = typeof UpdateClusterRequest.Type;
 
 export const OutputDestination = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    mediaPackageSettings: Schema_optionalKey(
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    mediaPackageSettings: optionalKey(
       optionalRestJsonMember(
         Schema_Array(MediaPackageOutputDestinationSettings),
       ),
     ),
-    multiplexSettings: Schema_optionalKey(
+    multiplexSettings: optionalKey(
       optionalRestJsonMember(MultiplexProgramChannelDestinationSettings),
     ),
-    settings: Schema_optionalKey(
+    settings: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputDestinationSettings)),
     ),
-    srtSettings: Schema_optionalKey(
+    srtSettings: optionalKey(
       optionalRestJsonMember(Schema_Array(SrtOutputDestinationSettings)),
     ),
-    logicalInterfaceNames: Schema_optionalKey(
+    logicalInterfaceNames: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    mediaConnectRouterSettings: Schema_optionalKey(
+    mediaConnectRouterSettings: optionalKey(
       optionalRestJsonMember(
         Schema_Array(MediaConnectRouterOutputDestinationSettings),
       ),
@@ -8215,21 +8053,19 @@ export const OutputDestination = /* @__PURE__ */ initializeSchema(() =>
 export type OutputDestination = typeof OutputDestination.Type;
 
 export const KeyProviderSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    staticKeySettings: Schema_optionalKey(
-      optionalRestJsonMember(StaticKeySettings),
-    ),
+  Struct({
+    staticKeySettings: optionalKey(optionalRestJsonMember(StaticKeySettings)),
   }).annotate({ identifier: "KeyProviderSettings" }),
 );
 
 export type KeyProviderSettings = typeof KeyProviderSettings.Type;
 
 export const LinkedChannelSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    followerChannelSettings: Schema_optionalKey(
+  Struct({
+    followerChannelSettings: optionalKey(
       optionalRestJsonMember(FollowerChannelSettings),
     ),
-    primaryChannelSettings: Schema_optionalKey(
+    primaryChannelSettings: optionalKey(
       optionalRestJsonMember(PrimaryChannelSettings),
     ),
   }).annotate({ identifier: "LinkedChannelSettings" }),
@@ -8239,11 +8075,11 @@ export type LinkedChannelSettings = typeof LinkedChannelSettings.Type;
 
 export const DescribeLinkedChannelSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      followerChannelSettings: Schema_optionalKey(
+    Struct({
+      followerChannelSettings: optionalKey(
         optionalRestJsonMember(DescribeFollowerChannelSettings),
       ),
-      primaryChannelSettings: Schema_optionalKey(
+      primaryChannelSettings: optionalKey(
         optionalRestJsonMember(DescribePrimaryChannelSettings),
       ),
     }).annotate({ identifier: "DescribeLinkedChannelSettings" }),
@@ -8253,17 +8089,15 @@ export type DescribeLinkedChannelSettings =
   typeof DescribeLinkedChannelSettings.Type;
 
 export const MultiplexProgramSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    preferredChannelPipeline: Schema_optionalKey(
+  Struct({
+    preferredChannelPipeline: optionalKey(
       optionalRestJsonMember(PreferredChannelPipeline),
     ),
     programNumber: Schema_Number.check(Schema_isFinite()),
-    serviceDescriptor: Schema_optionalKey(
+    serviceDescriptor: optionalKey(
       optionalRestJsonMember(MultiplexProgramServiceDescriptor),
     ),
-    videoSettings: Schema_optionalKey(
-      optionalRestJsonMember(MultiplexVideoSettings),
-    ),
+    videoSettings: optionalKey(optionalRestJsonMember(MultiplexVideoSettings)),
   }).annotate({ identifier: "MultiplexProgramSettings" }),
 );
 
@@ -8271,7 +8105,7 @@ export type MultiplexProgramSettings = typeof MultiplexProgramSettings.Type;
 
 export const FailedMediaResourceMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, MediaResource).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "FailedMediaResourceMap",
       expected: "an object with property names matching the schema",
     }),
@@ -8282,7 +8116,7 @@ export type FailedMediaResourceMap = typeof FailedMediaResourceMap.Type;
 
 export const MediaResourceMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, MediaResource).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "MediaResourceMap",
       expected: "an object with property names matching the schema",
     }),
@@ -8292,24 +8126,22 @@ export const MediaResourceMap = /* @__PURE__ */ initializeSchema(() =>
 export type MediaResourceMap = typeof MediaResourceMap.Type;
 
 export const PipelineDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    activeInputAttachmentName: Schema_optionalKey(
+  Struct({
+    activeInputAttachmentName: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    activeInputSwitchActionName: Schema_optionalKey(
+    activeInputSwitchActionName: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    activeMotionGraphicsActionName: Schema_optionalKey(
+    activeMotionGraphicsActionName: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    activeMotionGraphicsUri: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    pipelineId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    channelEngineVersion: Schema_optionalKey(
+    activeMotionGraphicsUri: optionalKey(optionalRestJsonMember(Schema_String)),
+    pipelineId: optionalKey(optionalRestJsonMember(Schema_String)),
+    channelEngineVersion: optionalKey(
       optionalRestJsonMember(ChannelEngineVersionResponse),
     ),
-    mediaConnectRouterOutputConnectionMap: Schema_optionalKey(
+    mediaConnectRouterOutputConnectionMap: optionalKey(
       optionalRestJsonMember(MediaConnectRouterOutputConnections),
     ),
   }).annotate({ identifier: "PipelineDetail" }),
@@ -8318,53 +8150,49 @@ export const PipelineDetail = /* @__PURE__ */ initializeSchema(() =>
 export type PipelineDetail = typeof PipelineDetail.Type;
 
 export const InputDeviceUhdSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    activeInput: Schema_optionalKey(
-      optionalRestJsonMember(InputDeviceActiveInput),
-    ),
-    configuredInput: Schema_optionalKey(
+  Struct({
+    activeInput: optionalKey(optionalRestJsonMember(InputDeviceActiveInput)),
+    configuredInput: optionalKey(
       optionalRestJsonMember(InputDeviceConfiguredInput),
     ),
-    deviceState: Schema_optionalKey(optionalRestJsonMember(InputDeviceState)),
-    framerate: Schema_optionalKey(
+    deviceState: optionalKey(optionalRestJsonMember(InputDeviceState)),
+    framerate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    height: Schema_optionalKey(
+    height: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    scanType: Schema_optionalKey(optionalRestJsonMember(InputDeviceScanType)),
-    width: Schema_optionalKey(
+    scanType: optionalKey(optionalRestJsonMember(InputDeviceScanType)),
+    width: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    latencyMs: Schema_optionalKey(
+    latencyMs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    codec: Schema_optionalKey(optionalRestJsonMember(InputDeviceCodec)),
-    mediaconnectSettings: Schema_optionalKey(
+    codec: optionalKey(optionalRestJsonMember(InputDeviceCodec)),
+    mediaconnectSettings: optionalKey(
       optionalRestJsonMember(InputDeviceMediaConnectSettings),
     ),
-    audioChannelPairs: Schema_optionalKey(
+    audioChannelPairs: optionalKey(
       optionalRestJsonMember(
         Schema_Array(InputDeviceUhdAudioChannelPairConfig),
       ),
     ),
-    inputResolution: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    inputResolution: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "InputDeviceUhdSettings" }),
 );
 
 export type InputDeviceUhdSettings = typeof InputDeviceUhdSettings.Type;
 
 export const ThumbnailDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    pipelineId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    thumbnails: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Thumbnail)),
-    ),
+  Struct({
+    pipelineId: optionalKey(optionalRestJsonMember(Schema_String)),
+    thumbnails: optionalKey(optionalRestJsonMember(Schema_Array(Thumbnail))),
   }).annotate({ identifier: "ThumbnailDetail" }),
 );
 
@@ -8372,28 +8200,26 @@ export type ThumbnailDetail = typeof ThumbnailDetail.Type;
 
 export const InputDeviceConfigurableSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      configuredInput: Schema_optionalKey(
+    Struct({
+      configuredInput: optionalKey(
         optionalRestJsonMember(InputDeviceConfiguredInput),
       ),
-      maxBitrate: Schema_optionalKey(
+      maxBitrate: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      latencyMs: Schema_optionalKey(
+      latencyMs: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      codec: Schema_optionalKey(optionalRestJsonMember(InputDeviceCodec)),
-      mediaconnectSettings: Schema_optionalKey(
+      codec: optionalKey(optionalRestJsonMember(InputDeviceCodec)),
+      mediaconnectSettings: optionalKey(
         optionalRestJsonMember(InputDeviceMediaConnectConfigurableSettings),
       ),
-      audioChannelPairs: Schema_optionalKey(
+      audioChannelPairs: optionalKey(
         optionalRestJsonMember(
           Schema_Array(InputDeviceConfigurableAudioChannelPairConfig),
         ),
       ),
-      inputResolution: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      inputResolution: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "InputDeviceConfigurableSettings" }),
 );
 
@@ -8402,11 +8228,14 @@ export type InputDeviceConfigurableSettings =
 
 export const MotionGraphicsConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      motionGraphicsInsertion: Schema_optionalKey(
+    Struct({
+      motionGraphicsInsertion: optionalKey(
         optionalRestJsonMember(MotionGraphicsInsertion),
       ),
       motionGraphicsSettings: MotionGraphicsSettings,
+      motionGraphicsOverlays: optionalKey(
+        optionalRestJsonMember(Schema_Array(MotionGraphicsOverlay)),
+      ),
     }).annotate({ identifier: "MotionGraphicsConfiguration" }),
 );
 
@@ -8414,7 +8243,7 @@ export type MotionGraphicsConfiguration =
   typeof MotionGraphicsConfiguration.Type;
 
 export const ColorCorrectionSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     globalColorCorrections: Schema_Array(ColorCorrection),
   }).annotate({ identifier: "ColorCorrectionSettings" }),
 );
@@ -8422,66 +8251,58 @@ export const ColorCorrectionSettings = /* @__PURE__ */ initializeSchema(() =>
 export type ColorCorrectionSettings = typeof ColorCorrectionSettings.Type;
 
 export const SrtCallerSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    decryption: Schema_optionalKey(
-      optionalRestJsonMember(SrtCallerDecryptionRequest),
-    ),
-    minimumLatency: Schema_optionalKey(
+  Struct({
+    decryption: optionalKey(optionalRestJsonMember(SrtCallerDecryptionRequest)),
+    minimumLatency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    srtListenerAddress: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    srtListenerPort: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    srtListenerAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    srtListenerPort: optionalKey(optionalRestJsonMember(Schema_String)),
+    streamId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SrtCallerSourceRequest" }),
 );
 
 export type SrtCallerSourceRequest = typeof SrtCallerSourceRequest.Type;
 
 export const SrtListenerSettingsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     decryption: SrtListenerDecryptionRequest,
     minimumLatency: Schema_Number.check(Schema_isFinite()),
-    streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    streamId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SrtListenerSettingsRequest" }),
 );
 
 export type SrtListenerSettingsRequest = typeof SrtListenerSettingsRequest.Type;
 
 export const SrtCallerSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    decryption: Schema_optionalKey(optionalRestJsonMember(SrtCallerDecryption)),
-    minimumLatency: Schema_optionalKey(
+  Struct({
+    decryption: optionalKey(optionalRestJsonMember(SrtCallerDecryption)),
+    minimumLatency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    srtListenerAddress: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    srtListenerPort: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    srtListenerAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    srtListenerPort: optionalKey(optionalRestJsonMember(Schema_String)),
+    streamId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SrtCallerSource" }),
 );
 
 export type SrtCallerSource = typeof SrtCallerSource.Type;
 
 export const SrtListenerSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    decryption: Schema_optionalKey(
-      optionalRestJsonMember(SrtListenerDecryption),
-    ),
-    minimumLatency: Schema_optionalKey(
+  Struct({
+    decryption: optionalKey(optionalRestJsonMember(SrtListenerDecryption)),
+    minimumLatency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    streamId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SrtListenerSettings" }),
 );
 
 export type SrtListenerSettings = typeof SrtListenerSettings.Type;
 
 export const Smpte2110ReceiverGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sdpSettings: Schema_optionalKey(
+  Struct({
+    sdpSettings: optionalKey(
       optionalRestJsonMember(Smpte2110ReceiverGroupSdpSettings),
     ),
   }).annotate({ identifier: "Smpte2110ReceiverGroup" }),
@@ -8491,14 +8312,14 @@ export type Smpte2110ReceiverGroup = typeof Smpte2110ReceiverGroup.Type;
 
 export const ScheduleActionStartSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      fixedModeScheduleActionStartSettings: Schema_optionalKey(
+    Struct({
+      fixedModeScheduleActionStartSettings: optionalKey(
         optionalRestJsonMember(FixedModeScheduleActionStartSettings),
       ),
-      followModeScheduleActionStartSettings: Schema_optionalKey(
+      followModeScheduleActionStartSettings: optionalKey(
         optionalRestJsonMember(FollowModeScheduleActionStartSettings),
       ),
-      immediateModeScheduleActionStartSettings: Schema_optionalKey(
+      immediateModeScheduleActionStartSettings: optionalKey(
         optionalRestJsonMember(ImmediateModeScheduleActionStartSettings),
       ),
     }).annotate({ identifier: "ScheduleActionStartSettings" }),
@@ -8508,30 +8329,28 @@ export type ScheduleActionStartSettings =
   typeof ScheduleActionStartSettings.Type;
 
 export const AudioCodecSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    aacSettings: Schema_optionalKey(optionalRestJsonMember(AacSettings)),
-    ac3Settings: Schema_optionalKey(optionalRestJsonMember(Ac3Settings)),
-    eac3AtmosSettings: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosSettings),
-    ),
-    eac3Settings: Schema_optionalKey(optionalRestJsonMember(Eac3Settings)),
-    mp2Settings: Schema_optionalKey(optionalRestJsonMember(Mp2Settings)),
-    passThroughSettings: Schema_optionalKey(
+  Struct({
+    aacSettings: optionalKey(optionalRestJsonMember(AacSettings)),
+    ac3Settings: optionalKey(optionalRestJsonMember(Ac3Settings)),
+    eac3AtmosSettings: optionalKey(optionalRestJsonMember(Eac3AtmosSettings)),
+    eac3Settings: optionalKey(optionalRestJsonMember(Eac3Settings)),
+    mp2Settings: optionalKey(optionalRestJsonMember(Mp2Settings)),
+    passThroughSettings: optionalKey(
       optionalRestJsonMember(PassThroughSettings),
     ),
-    wavSettings: Schema_optionalKey(optionalRestJsonMember(WavSettings)),
+    wavSettings: optionalKey(optionalRestJsonMember(WavSettings)),
   }).annotate({ identifier: "AudioCodecSettings" }),
 );
 
 export type AudioCodecSettings = typeof AudioCodecSettings.Type;
 
 export const RemixSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     channelMappings: Schema_Array(AudioChannelMapping),
-    channelsIn: Schema_optionalKey(
+    channelsIn: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    channelsOut: Schema_optionalKey(
+    channelsOut: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "RemixSettings" }),
@@ -8540,12 +8359,10 @@ export const RemixSettings = /* @__PURE__ */ initializeSchema(() =>
 export type RemixSettings = typeof RemixSettings.Type;
 
 export const AvailSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    esam: Schema_optionalKey(optionalRestJsonMember(Esam)),
-    scte35SpliceInsert: Schema_optionalKey(
-      optionalRestJsonMember(Scte35SpliceInsert),
-    ),
-    scte35TimeSignalApos: Schema_optionalKey(
+  Struct({
+    esam: optionalKey(optionalRestJsonMember(Esam)),
+    scte35SpliceInsert: optionalKey(optionalRestJsonMember(Scte35SpliceInsert)),
+    scte35TimeSignalApos: optionalKey(
       optionalRestJsonMember(Scte35TimeSignalApos),
     ),
   }).annotate({ identifier: "AvailSettings" }),
@@ -8554,44 +8371,44 @@ export const AvailSettings = /* @__PURE__ */ initializeSchema(() =>
 export type AvailSettings = typeof AvailSettings.Type;
 
 export const CaptionDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    aribDestinationSettings: Schema_optionalKey(
+  Struct({
+    aribDestinationSettings: optionalKey(
       optionalRestJsonMember(AribDestinationSettings),
     ),
-    burnInDestinationSettings: Schema_optionalKey(
+    burnInDestinationSettings: optionalKey(
       optionalRestJsonMember(BurnInDestinationSettings),
     ),
-    dvbSubDestinationSettings: Schema_optionalKey(
+    dvbSubDestinationSettings: optionalKey(
       optionalRestJsonMember(DvbSubDestinationSettings),
     ),
-    ebuTtDDestinationSettings: Schema_optionalKey(
+    ebuTtDDestinationSettings: optionalKey(
       optionalRestJsonMember(EbuTtDDestinationSettings),
     ),
-    embeddedDestinationSettings: Schema_optionalKey(
+    embeddedDestinationSettings: optionalKey(
       optionalRestJsonMember(EmbeddedDestinationSettings),
     ),
-    embeddedPlusScte20DestinationSettings: Schema_optionalKey(
+    embeddedPlusScte20DestinationSettings: optionalKey(
       optionalRestJsonMember(EmbeddedPlusScte20DestinationSettings),
     ),
-    rtmpCaptionInfoDestinationSettings: Schema_optionalKey(
+    rtmpCaptionInfoDestinationSettings: optionalKey(
       optionalRestJsonMember(RtmpCaptionInfoDestinationSettings),
     ),
-    scte20PlusEmbeddedDestinationSettings: Schema_optionalKey(
+    scte20PlusEmbeddedDestinationSettings: optionalKey(
       optionalRestJsonMember(Scte20PlusEmbeddedDestinationSettings),
     ),
-    scte27DestinationSettings: Schema_optionalKey(
+    scte27DestinationSettings: optionalKey(
       optionalRestJsonMember(Scte27DestinationSettings),
     ),
-    smpteTtDestinationSettings: Schema_optionalKey(
+    smpteTtDestinationSettings: optionalKey(
       optionalRestJsonMember(SmpteTtDestinationSettings),
     ),
-    teletextDestinationSettings: Schema_optionalKey(
+    teletextDestinationSettings: optionalKey(
       optionalRestJsonMember(TeletextDestinationSettings),
     ),
-    ttmlDestinationSettings: Schema_optionalKey(
+    ttmlDestinationSettings: optionalKey(
       optionalRestJsonMember(TtmlDestinationSettings),
     ),
-    webvttDestinationSettings: Schema_optionalKey(
+    webvttDestinationSettings: optionalKey(
       optionalRestJsonMember(WebvttDestinationSettings),
     ),
   }).annotate({ identifier: "CaptionDestinationSettings" }),
@@ -8600,14 +8417,14 @@ export const CaptionDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
 export type CaptionDestinationSettings = typeof CaptionDestinationSettings.Type;
 
 export const OutputLockingSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    epochLockingSettings: Schema_optionalKey(
+  Struct({
+    epochLockingSettings: optionalKey(
       optionalRestJsonMember(EpochLockingSettings),
     ),
-    pipelineLockingSettings: Schema_optionalKey(
+    pipelineLockingSettings: optionalKey(
       optionalRestJsonMember(PipelineLockingSettings),
     ),
-    disabledLockingSettings: Schema_optionalKey(
+    disabledLockingSettings: optionalKey(
       optionalRestJsonMember(DisabledLockingSettings),
     ),
   }).annotate({ identifier: "OutputLockingSettings" }),
@@ -8616,8 +8433,8 @@ export const OutputLockingSettings = /* @__PURE__ */ initializeSchema(() =>
 export type OutputLockingSettings = typeof OutputLockingSettings.Type;
 
 export const FailoverCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    failoverConditionSettings: Schema_optionalKey(
+  Struct({
+    failoverConditionSettings: optionalKey(
       optionalRestJsonMember(FailoverConditionSettings),
     ),
   }).annotate({ identifier: "FailoverCondition" }),
@@ -8626,14 +8443,12 @@ export const FailoverCondition = /* @__PURE__ */ initializeSchema(() =>
 export type FailoverCondition = typeof FailoverCondition.Type;
 
 export const NetworkInputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    hlsInputSettings: Schema_optionalKey(
-      optionalRestJsonMember(HlsInputSettings),
-    ),
-    serverValidation: Schema_optionalKey(
+  Struct({
+    hlsInputSettings: optionalKey(optionalRestJsonMember(HlsInputSettings)),
+    serverValidation: optionalKey(
       optionalRestJsonMember(NetworkInputServerValidation),
     ),
-    multicastInputSettings: Schema_optionalKey(
+    multicastInputSettings: optionalKey(
       optionalRestJsonMember(MulticastInputSettings),
     ),
   }).annotate({ identifier: "NetworkInputSettings" }),
@@ -8642,17 +8457,15 @@ export const NetworkInputSettings = /* @__PURE__ */ initializeSchema(() =>
 export type NetworkInputSettings = typeof NetworkInputSettings.Type;
 
 export const VideoSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    colorSpace: Schema_optionalKey(
-      optionalRestJsonMember(VideoSelectorColorSpace),
-    ),
-    colorSpaceSettings: Schema_optionalKey(
+  Struct({
+    colorSpace: optionalKey(optionalRestJsonMember(VideoSelectorColorSpace)),
+    colorSpaceSettings: optionalKey(
       optionalRestJsonMember(VideoSelectorColorSpaceSettings),
     ),
-    colorSpaceUsage: Schema_optionalKey(
+    colorSpaceUsage: optionalKey(
       optionalRestJsonMember(VideoSelectorColorSpaceUsage),
     ),
-    selectorSettings: Schema_optionalKey(
+    selectorSettings: optionalKey(
       optionalRestJsonMember(VideoSelectorSettings),
     ),
   }).annotate({ identifier: "VideoSelector" }),
@@ -8662,8 +8475,8 @@ export type VideoSelector = typeof VideoSelector.Type;
 
 export const PauseStateScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      pipelines: Schema_optionalKey(
+    Struct({
+      pipelines: optionalKey(
         optionalRestJsonMember(Schema_Array(PipelinePauseStateSettings)),
       ),
     }).annotate({ identifier: "PauseStateScheduleActionSettings" }),
@@ -8673,33 +8486,29 @@ export type PauseStateScheduleActionSettings =
   typeof PauseStateScheduleActionSettings.Type;
 
 export const NielsenWatermarksSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nielsenCbetSettings: Schema_optionalKey(
-      optionalRestJsonMember(NielsenCBET),
-    ),
-    nielsenDistributionType: Schema_optionalKey(
+  Struct({
+    nielsenCbetSettings: optionalKey(optionalRestJsonMember(NielsenCBET)),
+    nielsenDistributionType: optionalKey(
       optionalRestJsonMember(NielsenWatermarksDistributionTypes),
     ),
-    nielsenNaesIiNwSettings: Schema_optionalKey(
+    nielsenNaesIiNwSettings: optionalKey(
       optionalRestJsonMember(NielsenNaesIiNw),
     ),
-    nielsenNwOnlySettings: Schema_optionalKey(
-      optionalRestJsonMember(NielsenNwOnly),
-    ),
+    nielsenNwOnlySettings: optionalKey(optionalRestJsonMember(NielsenNwOnly)),
   }).annotate({ identifier: "NielsenWatermarksSettings" }),
 );
 
 export type NielsenWatermarksSettings = typeof NielsenWatermarksSettings.Type;
 
 export const FrameCaptureSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    captureInterval: Schema_optionalKey(
+  Struct({
+    captureInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    captureIntervalUnits: Schema_optionalKey(
+    captureIntervalUnits: optionalKey(
       optionalRestJsonMember(FrameCaptureIntervalUnit),
     ),
-    timecodeBurninSettings: Schema_optionalKey(
+    timecodeBurninSettings: optionalKey(
       optionalRestJsonMember(TimecodeBurninSettings),
     ),
   }).annotate({ identifier: "FrameCaptureSettings" }),
@@ -8708,30 +8517,31 @@ export const FrameCaptureSettings = /* @__PURE__ */ initializeSchema(() =>
 export type FrameCaptureSettings = typeof FrameCaptureSettings.Type;
 
 export const CaptionSelectorSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ancillarySourceSettings: Schema_optionalKey(
+  Struct({
+    ancillarySourceSettings: optionalKey(
       optionalRestJsonMember(AncillarySourceSettings),
     ),
-    aribSourceSettings: Schema_optionalKey(
-      optionalRestJsonMember(AribSourceSettings),
-    ),
-    dvbSubSourceSettings: Schema_optionalKey(
+    aribSourceSettings: optionalKey(optionalRestJsonMember(AribSourceSettings)),
+    dvbSubSourceSettings: optionalKey(
       optionalRestJsonMember(DvbSubSourceSettings),
     ),
-    embeddedSourceSettings: Schema_optionalKey(
+    embeddedSourceSettings: optionalKey(
       optionalRestJsonMember(EmbeddedSourceSettings),
     ),
-    scte20SourceSettings: Schema_optionalKey(
+    scte20SourceSettings: optionalKey(
       optionalRestJsonMember(Scte20SourceSettings),
     ),
-    scte27SourceSettings: Schema_optionalKey(
+    scte27SourceSettings: optionalKey(
       optionalRestJsonMember(Scte27SourceSettings),
     ),
-    teletextSourceSettings: Schema_optionalKey(
+    teletextSourceSettings: optionalKey(
       optionalRestJsonMember(TeletextSourceSettings),
     ),
-    smartSubtitleSourceSettings: Schema_optionalKey(
+    smartSubtitleSourceSettings: optionalKey(
       optionalRestJsonMember(SmartSubtitleSourceSettings),
+    ),
+    webvttSourceSettings: optionalKey(
+      optionalRestJsonMember(WebvttSourceSettings),
     ),
   }).annotate({ identifier: "CaptionSelectorSettings" }),
 );
@@ -8739,28 +8549,26 @@ export const CaptionSelectorSettings = /* @__PURE__ */ initializeSchema(() =>
 export type CaptionSelectorSettings = typeof CaptionSelectorSettings.Type;
 
 export const InputClippingSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     inputTimecodeSource: InputTimecodeSource,
-    startTimecode: Schema_optionalKey(optionalRestJsonMember(StartTimecode)),
-    stopTimecode: Schema_optionalKey(optionalRestJsonMember(StopTimecode)),
+    startTimecode: optionalKey(optionalRestJsonMember(StartTimecode)),
+    stopTimecode: optionalKey(optionalRestJsonMember(StopTimecode)),
   }).annotate({ identifier: "InputClippingSettings" }),
 );
 
 export type InputClippingSettings = typeof InputClippingSettings.Type;
 
 export const ArchiveCdnSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    archiveS3Settings: Schema_optionalKey(
-      optionalRestJsonMember(ArchiveS3Settings),
-    ),
+  Struct({
+    archiveS3Settings: optionalKey(optionalRestJsonMember(ArchiveS3Settings)),
   }).annotate({ identifier: "ArchiveCdnSettings" }),
 );
 
 export type ArchiveCdnSettings = typeof ArchiveCdnSettings.Type;
 
 export const FrameCaptureCdnSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    frameCaptureS3Settings: Schema_optionalKey(
+  Struct({
+    frameCaptureS3Settings: optionalKey(
       optionalRestJsonMember(FrameCaptureS3Settings),
     ),
   }).annotate({ identifier: "FrameCaptureCdnSettings" }),
@@ -8769,52 +8577,24 @@ export const FrameCaptureCdnSettings = /* @__PURE__ */ initializeSchema(() =>
 export type FrameCaptureCdnSettings = typeof FrameCaptureCdnSettings.Type;
 
 export const HlsCdnSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    hlsAkamaiSettings: Schema_optionalKey(
-      optionalRestJsonMember(HlsAkamaiSettings),
-    ),
-    hlsBasicPutSettings: Schema_optionalKey(
+  Struct({
+    hlsAkamaiSettings: optionalKey(optionalRestJsonMember(HlsAkamaiSettings)),
+    hlsBasicPutSettings: optionalKey(
       optionalRestJsonMember(HlsBasicPutSettings),
     ),
-    hlsMediaStoreSettings: Schema_optionalKey(
+    hlsMediaStoreSettings: optionalKey(
       optionalRestJsonMember(HlsMediaStoreSettings),
     ),
-    hlsS3Settings: Schema_optionalKey(optionalRestJsonMember(HlsS3Settings)),
-    hlsWebdavSettings: Schema_optionalKey(
-      optionalRestJsonMember(HlsWebdavSettings),
-    ),
+    hlsS3Settings: optionalKey(optionalRestJsonMember(HlsS3Settings)),
+    hlsWebdavSettings: optionalKey(optionalRestJsonMember(HlsWebdavSettings)),
   }).annotate({ identifier: "HlsCdnSettings" }),
 );
 
 export type HlsCdnSettings = typeof HlsCdnSettings.Type;
 
-export const CmafIngestWatermarkingSettings = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      cmafIngestAbWatermarkerIrdetoSettings: Schema_optionalKey(
-        optionalRestJsonMember(CmafIngestAbWatermarkerIrdetoSettings),
-      ),
-    }).annotate({ identifier: "CmafIngestWatermarkingSettings" }),
-);
-
-export type CmafIngestWatermarkingSettings =
-  typeof CmafIngestWatermarkingSettings.Type;
-
-export const MediaPackageV2WatermarkingSettings =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      mediaPackageV2AbWatermarkerIrdetoSettings: Schema_optionalKey(
-        optionalRestJsonMember(MediaPackageV2AbWatermarkerIrdetoSettings),
-      ),
-    }).annotate({ identifier: "MediaPackageV2WatermarkingSettings" }),
-  );
-
-export type MediaPackageV2WatermarkingSettings =
-  typeof MediaPackageV2WatermarkingSettings.Type;
-
 export const MediaPackageOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    mediaPackageV2DestinationSettings: Schema_optionalKey(
+  Struct({
+    mediaPackageV2DestinationSettings: optionalKey(
       optionalRestJsonMember(MediaPackageV2DestinationSettings),
     ),
   }).annotate({ identifier: "MediaPackageOutputSettings" }),
@@ -8823,8 +8603,8 @@ export const MediaPackageOutputSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MediaPackageOutputSettings = typeof MediaPackageOutputSettings.Type;
 
 export const Mpeg2FilterSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    temporalFilterSettings: Schema_optionalKey(
+  Struct({
+    temporalFilterSettings: optionalKey(
       optionalRestJsonMember(TemporalFilterSettings),
     ),
   }).annotate({ identifier: "Mpeg2FilterSettings" }),
@@ -8833,20 +8613,16 @@ export const Mpeg2FilterSettings = /* @__PURE__ */ initializeSchema(() =>
 export type Mpeg2FilterSettings = typeof Mpeg2FilterSettings.Type;
 
 export const H264FilterSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    temporalFilterSettings: Schema_optionalKey(
+  Struct({
+    temporalFilterSettings: optionalKey(
       optionalRestJsonMember(TemporalFilterSettings),
     ),
-    bandwidthReductionFilterSettings: Schema_optionalKey(
+    bandwidthReductionFilterSettings: optionalKey(
       optionalRestJsonMember(BandwidthReductionFilterSettings),
     ),
-    autoFilterSettings: Schema_optionalKey(
-      optionalRestJsonMember(AutoFilterSettings),
-    ),
-    noneFilterSettings: Schema_optionalKey(
-      optionalRestJsonMember(NoneFilterSettings),
-    ),
-    perceptualFilterSettings: Schema_optionalKey(
+    autoFilterSettings: optionalKey(optionalRestJsonMember(AutoFilterSettings)),
+    noneFilterSettings: optionalKey(optionalRestJsonMember(NoneFilterSettings)),
+    perceptualFilterSettings: optionalKey(
       optionalRestJsonMember(PerceptualFilterSettings),
     ),
   }).annotate({ identifier: "H264FilterSettings" }),
@@ -8855,20 +8631,16 @@ export const H264FilterSettings = /* @__PURE__ */ initializeSchema(() =>
 export type H264FilterSettings = typeof H264FilterSettings.Type;
 
 export const H265FilterSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    temporalFilterSettings: Schema_optionalKey(
+  Struct({
+    temporalFilterSettings: optionalKey(
       optionalRestJsonMember(TemporalFilterSettings),
     ),
-    bandwidthReductionFilterSettings: Schema_optionalKey(
+    bandwidthReductionFilterSettings: optionalKey(
       optionalRestJsonMember(BandwidthReductionFilterSettings),
     ),
-    autoFilterSettings: Schema_optionalKey(
-      optionalRestJsonMember(AutoFilterSettings),
-    ),
-    noneFilterSettings: Schema_optionalKey(
-      optionalRestJsonMember(NoneFilterSettings),
-    ),
-    perceptualFilterSettings: Schema_optionalKey(
+    autoFilterSettings: optionalKey(optionalRestJsonMember(AutoFilterSettings)),
+    noneFilterSettings: optionalKey(optionalRestJsonMember(NoneFilterSettings)),
+    perceptualFilterSettings: optionalKey(
       optionalRestJsonMember(PerceptualFilterSettings),
     ),
   }).annotate({ identifier: "H265FilterSettings" }),
@@ -8877,14 +8649,10 @@ export const H265FilterSettings = /* @__PURE__ */ initializeSchema(() =>
 export type H265FilterSettings = typeof H265FilterSettings.Type;
 
 export const Av1FilterSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    autoFilterSettings: Schema_optionalKey(
-      optionalRestJsonMember(AutoFilterSettings),
-    ),
-    noneFilterSettings: Schema_optionalKey(
-      optionalRestJsonMember(NoneFilterSettings),
-    ),
-    perceptualFilterSettings: Schema_optionalKey(
+  Struct({
+    autoFilterSettings: optionalKey(optionalRestJsonMember(AutoFilterSettings)),
+    noneFilterSettings: optionalKey(optionalRestJsonMember(NoneFilterSettings)),
+    perceptualFilterSettings: optionalKey(
       optionalRestJsonMember(PerceptualFilterSettings),
     ),
   }).annotate({ identifier: "Av1FilterSettings" }),
@@ -8892,9 +8660,65 @@ export const Av1FilterSettings = /* @__PURE__ */ initializeSchema(() =>
 
 export type Av1FilterSettings = typeof Av1FilterSettings.Type;
 
+export const CmafIngestAbWatermarkerIrdetoSettings =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      additionalDestinationsAlternateDestinations: optionalKey(
+        optionalRestJsonMember(Schema_Array(OutputLocationRef)),
+      ),
+      alternateDestination: OutputLocationRef,
+      customProfile: optionalKey(
+        optionalRestJsonMember(AbWatermarkingCustomProfile),
+      ),
+      license: optionalKey(optionalRestJsonMember(Schema_String)),
+      operatorId: Schema_Number.check(Schema_isFinite()),
+      polyPeriod: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      profile: AbWatermarkingProfile,
+      watermarkIdLength: optionalKey(
+        optionalRestJsonMember(AbWatermarkerIdLength),
+      ),
+      vmaskProfile: optionalKey(
+        optionalRestJsonMember(AbWatermarkingVmaskProfile),
+      ),
+    }).annotate({ identifier: "CmafIngestAbWatermarkerIrdetoSettings" }),
+  );
+
+export type CmafIngestAbWatermarkerIrdetoSettings =
+  typeof CmafIngestAbWatermarkerIrdetoSettings.Type;
+
+export const MediaPackageV2AbWatermarkerIrdetoSettings =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      additionalDestinationsAlternateDestinations: optionalKey(
+        optionalRestJsonMember(Schema_Array(OutputLocationRef)),
+      ),
+      alternateDestination: OutputLocationRef,
+      customProfile: optionalKey(
+        optionalRestJsonMember(AbWatermarkingCustomProfile),
+      ),
+      license: optionalKey(optionalRestJsonMember(Schema_String)),
+      operatorId: Schema_Number.check(Schema_isFinite()),
+      polyPeriod: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      profile: AbWatermarkingProfile,
+      watermarkIdLength: optionalKey(
+        optionalRestJsonMember(AbWatermarkerIdLength),
+      ),
+      vmaskProfile: optionalKey(
+        optionalRestJsonMember(AbWatermarkingVmaskProfile),
+      ),
+    }).annotate({ identifier: "MediaPackageV2AbWatermarkerIrdetoSettings" }),
+  );
+
+export type MediaPackageV2AbWatermarkerIrdetoSettings =
+  typeof MediaPackageV2AbWatermarkerIrdetoSettings.Type;
+
 export const MultiplexContainerSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    multiplexM2tsSettings: Schema_optionalKey(
+  Struct({
+    multiplexM2tsSettings: optionalKey(
       optionalRestJsonMember(MultiplexM2tsSettings),
     ),
   }).annotate({ identifier: "MultiplexContainerSettings" }),
@@ -8904,34 +8728,32 @@ export type MultiplexContainerSettings = typeof MultiplexContainerSettings.Type;
 
 export const Scte35SegmentationDescriptor = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      deliveryRestrictions: Schema_optionalKey(
+    Struct({
+      deliveryRestrictions: optionalKey(
         optionalRestJsonMember(Scte35DeliveryRestrictions),
       ),
-      segmentNum: Schema_optionalKey(
+      segmentNum: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       segmentationCancelIndicator: Scte35SegmentationCancelIndicator,
-      segmentationDuration: Schema_optionalKey(
+      segmentationDuration: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       segmentationEventId: Schema_Number.check(Schema_isFinite()),
-      segmentationTypeId: Schema_optionalKey(
+      segmentationTypeId: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      segmentationUpid: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      segmentationUpidType: Schema_optionalKey(
+      segmentationUpid: optionalKey(optionalRestJsonMember(Schema_String)),
+      segmentationUpidType: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      segmentsExpected: Schema_optionalKey(
+      segmentsExpected: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      subSegmentNum: Schema_optionalKey(
+      subSegmentNum: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      subSegmentsExpected: Schema_optionalKey(
+      subSegmentsExpected: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "Scte35SegmentationDescriptor" }),
@@ -8941,103 +8763,95 @@ export type Scte35SegmentationDescriptor =
   typeof Scte35SegmentationDescriptor.Type;
 
 export const M2tsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    absentInputAudioBehavior: Schema_optionalKey(
+  Struct({
+    absentInputAudioBehavior: optionalKey(
       optionalRestJsonMember(M2tsAbsentInputAudioBehavior),
     ),
-    arib: Schema_optionalKey(optionalRestJsonMember(M2tsArib)),
-    aribCaptionsPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    aribCaptionsPidControl: Schema_optionalKey(
+    arib: optionalKey(optionalRestJsonMember(M2tsArib)),
+    aribCaptionsPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    aribCaptionsPidControl: optionalKey(
       optionalRestJsonMember(M2tsAribCaptionsPidControl),
     ),
-    audioBufferModel: Schema_optionalKey(
-      optionalRestJsonMember(M2tsAudioBufferModel),
-    ),
-    audioFramesPerPes: Schema_optionalKey(
+    audioBufferModel: optionalKey(optionalRestJsonMember(M2tsAudioBufferModel)),
+    audioFramesPerPes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    audioPids: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    audioStreamType: Schema_optionalKey(
-      optionalRestJsonMember(M2tsAudioStreamType),
-    ),
-    bitrate: Schema_optionalKey(
+    audioPids: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioStreamType: optionalKey(optionalRestJsonMember(M2tsAudioStreamType)),
+    bitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    bufferModel: Schema_optionalKey(optionalRestJsonMember(M2tsBufferModel)),
-    ccDescriptor: Schema_optionalKey(optionalRestJsonMember(M2tsCcDescriptor)),
-    dvbNitSettings: Schema_optionalKey(optionalRestJsonMember(DvbNitSettings)),
-    dvbSdtSettings: Schema_optionalKey(optionalRestJsonMember(DvbSdtSettings)),
-    dvbSubPids: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    dvbTdtSettings: Schema_optionalKey(optionalRestJsonMember(DvbTdtSettings)),
-    dvbTeletextPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ebif: Schema_optionalKey(optionalRestJsonMember(M2tsEbifControl)),
-    ebpAudioInterval: Schema_optionalKey(
-      optionalRestJsonMember(M2tsAudioInterval),
-    ),
-    ebpLookaheadMs: Schema_optionalKey(
+    bufferModel: optionalKey(optionalRestJsonMember(M2tsBufferModel)),
+    ccDescriptor: optionalKey(optionalRestJsonMember(M2tsCcDescriptor)),
+    dvbNitSettings: optionalKey(optionalRestJsonMember(DvbNitSettings)),
+    dvbSdtSettings: optionalKey(optionalRestJsonMember(DvbSdtSettings)),
+    dvbSubPids: optionalKey(optionalRestJsonMember(Schema_String)),
+    dvbTdtSettings: optionalKey(optionalRestJsonMember(DvbTdtSettings)),
+    dvbTeletextPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    ebif: optionalKey(optionalRestJsonMember(M2tsEbifControl)),
+    ebpAudioInterval: optionalKey(optionalRestJsonMember(M2tsAudioInterval)),
+    ebpLookaheadMs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ebpPlacement: Schema_optionalKey(optionalRestJsonMember(M2tsEbpPlacement)),
-    ecmPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    esRateInPes: Schema_optionalKey(optionalRestJsonMember(M2tsEsRateInPes)),
-    etvPlatformPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    etvSignalPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    fragmentTime: Schema_optionalKey(
+    ebpPlacement: optionalKey(optionalRestJsonMember(M2tsEbpPlacement)),
+    ecmPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    esRateInPes: optionalKey(optionalRestJsonMember(M2tsEsRateInPes)),
+    etvPlatformPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    etvSignalPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    fragmentTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    klv: Schema_optionalKey(optionalRestJsonMember(M2tsKlv)),
-    klvDataPids: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nielsenId3Behavior: Schema_optionalKey(
+    klv: optionalKey(optionalRestJsonMember(M2tsKlv)),
+    klvDataPids: optionalKey(optionalRestJsonMember(Schema_String)),
+    nielsenId3Behavior: optionalKey(
       optionalRestJsonMember(M2tsNielsenId3Behavior),
     ),
-    nullPacketBitrate: Schema_optionalKey(
+    nullPacketBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    patInterval: Schema_optionalKey(
+    patInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    pcrControl: Schema_optionalKey(optionalRestJsonMember(M2tsPcrControl)),
-    pcrPeriod: Schema_optionalKey(
+    pcrControl: optionalKey(optionalRestJsonMember(M2tsPcrControl)),
+    pcrPeriod: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    pcrPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pmtInterval: Schema_optionalKey(
+    pcrPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    pmtInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    pmtPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    programNum: Schema_optionalKey(
+    pmtPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    programNum: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    rateMode: Schema_optionalKey(optionalRestJsonMember(M2tsRateMode)),
-    scte27Pids: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    scte35Control: Schema_optionalKey(
-      optionalRestJsonMember(M2tsScte35Control),
-    ),
-    scte35Pid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    segmentationMarkers: Schema_optionalKey(
+    rateMode: optionalKey(optionalRestJsonMember(M2tsRateMode)),
+    scte27Pids: optionalKey(optionalRestJsonMember(Schema_String)),
+    scte35Control: optionalKey(optionalRestJsonMember(M2tsScte35Control)),
+    scte35Pid: optionalKey(optionalRestJsonMember(Schema_String)),
+    segmentationMarkers: optionalKey(
       optionalRestJsonMember(M2tsSegmentationMarkers),
     ),
-    segmentationStyle: Schema_optionalKey(
+    segmentationStyle: optionalKey(
       optionalRestJsonMember(M2tsSegmentationStyle),
     ),
-    segmentationTime: Schema_optionalKey(
+    segmentationTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    timedMetadataBehavior: Schema_optionalKey(
+    timedMetadataBehavior: optionalKey(
       optionalRestJsonMember(M2tsTimedMetadataBehavior),
     ),
-    timedMetadataPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    transportStreamId: Schema_optionalKey(
+    timedMetadataPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    transportStreamId: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    videoPid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    scte35PrerollPullupMilliseconds: Schema_optionalKey(
+    videoPid: optionalKey(optionalRestJsonMember(Schema_String)),
+    scte35PrerollPullupMilliseconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -9048,10 +8862,8 @@ export const M2tsSettings = /* @__PURE__ */ initializeSchema(() =>
 export type M2tsSettings = typeof M2tsSettings.Type;
 
 export const StandardHlsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioRenditionSets: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    audioRenditionSets: optionalKey(optionalRestJsonMember(Schema_String)),
     m3u8Settings: M3u8Settings,
   }).annotate({ identifier: "StandardHlsSettings" }),
 );
@@ -9060,11 +8872,11 @@ export type StandardHlsSettings = typeof StandardHlsSettings.Type;
 
 export const ListClustersResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clusters: Schema_optionalKey(
+    Struct({
+      clusters: optionalKey(
         optionalRestJsonMember(Schema_Array(DescribeClusterSummary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -9072,9 +8884,9 @@ export type ListClustersResponseContent =
   typeof ListClustersResponseContent.Type;
 
 export const ListNodesResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodes: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodes: optionalKey(
       optionalRestJsonMember(Schema_Array(DescribeNodeSummary)),
     ),
   }),
@@ -9084,8 +8896,8 @@ export type ListNodesResponseContent = typeof ListNodesResponseContent.Type;
 
 export const CreateMultiplexResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      multiplex: Schema_optionalKey(optionalRestJsonMember(Multiplex)),
+    Struct({
+      multiplex: optionalKey(optionalRestJsonMember(Multiplex)),
     }),
 );
 
@@ -9099,11 +8911,9 @@ export type UpdateMultiplexResponseContent =
 
 export const ListOfferingsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      offerings: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Offering)),
-      ),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      offerings: optionalKey(optionalRestJsonMember(Schema_Array(Offering))),
     }),
 );
 
@@ -9112,9 +8922,9 @@ export type ListOfferingsResponseContent =
 
 export const ListReservationsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      reservations: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      reservations: optionalKey(
         optionalRestJsonMember(Schema_Array(Reservation)),
       ),
     }),
@@ -9125,8 +8935,8 @@ export type ListReservationsResponseContent =
 
 export const PurchaseOfferingResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      reservation: Schema_optionalKey(optionalRestJsonMember(Reservation)),
+    Struct({
+      reservation: optionalKey(optionalRestJsonMember(Reservation)),
     }),
 );
 
@@ -9139,10 +8949,10 @@ export type UpdateReservationResponseContent =
   typeof UpdateReservationResponseContent.Type;
 
 export const UpdateChannelClassRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     channelClass: ChannelClass,
     ChannelId: Schema_String,
-    destinations: Schema_optionalKey(
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputDestination)),
     ),
   }),
@@ -9152,7 +8962,7 @@ export type UpdateChannelClassRequest = typeof UpdateChannelClassRequest.Type;
 
 export const CreateMultiplexProgramRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       MultiplexId: Schema_String,
       multiplexProgramSettings: MultiplexProgramSettings,
       programName: Schema_String,
@@ -9165,18 +8975,18 @@ export type CreateMultiplexProgramRequest =
 
 export const DeleteMultiplexProgramResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      channelId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      multiplexProgramSettings: Schema_optionalKey(
+    Struct({
+      channelId: optionalKey(optionalRestJsonMember(Schema_String)),
+      multiplexProgramSettings: optionalKey(
         optionalRestJsonMember(MultiplexProgramSettings),
       ),
-      packetIdentifiersMap: Schema_optionalKey(
+      packetIdentifiersMap: optionalKey(
         optionalRestJsonMember(MultiplexProgramPacketIdentifiersMap),
       ),
-      pipelineDetails: Schema_optionalKey(
+      pipelineDetails: optionalKey(
         optionalRestJsonMember(Schema_Array(MultiplexProgramPipelineDetail)),
       ),
-      programName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      programName: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -9191,9 +9001,9 @@ export type DescribeMultiplexProgramResponseContent =
 
 export const UpdateMultiplexProgramRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       MultiplexId: Schema_String,
-      multiplexProgramSettings: Schema_optionalKey(
+      multiplexProgramSettings: optionalKey(
         optionalRestJsonMember(MultiplexProgramSettings),
       ),
       ProgramName: Schema_String,
@@ -9204,18 +9014,18 @@ export type UpdateMultiplexProgramRequest =
   typeof UpdateMultiplexProgramRequest.Type;
 
 export const MultiplexProgram = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channelId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    multiplexProgramSettings: Schema_optionalKey(
+  Struct({
+    channelId: optionalKey(optionalRestJsonMember(Schema_String)),
+    multiplexProgramSettings: optionalKey(
       optionalRestJsonMember(MultiplexProgramSettings),
     ),
-    packetIdentifiersMap: Schema_optionalKey(
+    packetIdentifiersMap: optionalKey(
       optionalRestJsonMember(MultiplexProgramPacketIdentifiersMap),
     ),
-    pipelineDetails: Schema_optionalKey(
+    pipelineDetails: optionalKey(
       optionalRestJsonMember(Schema_Array(MultiplexProgramPipelineDetail)),
     ),
-    programName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    programName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MultiplexProgram" }),
 );
 
@@ -9223,47 +9033,43 @@ export type MultiplexProgram = typeof MultiplexProgram.Type;
 
 export const CreateSignalMapResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      cloudWatchAlarmTemplateGroupIds: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      cloudWatchAlarmTemplateGroupIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      createdAt: Schema_optionalKey(
+      createdAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      discoveryEntryPointArn: Schema_optionalKey(
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      discoveryEntryPointArn: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      errorMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      eventBridgeRuleTemplateGroupIds: Schema_optionalKey(
+      errorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+      eventBridgeRuleTemplateGroupIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      failedMediaResourceMap: Schema_optionalKey(
+      failedMediaResourceMap: optionalKey(
         optionalRestJsonMember(FailedMediaResourceMap),
       ),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      lastDiscoveredAt: Schema_optionalKey(
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      lastDiscoveredAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      lastSuccessfulMonitorDeployment: Schema_optionalKey(
+      lastSuccessfulMonitorDeployment: optionalKey(
         optionalRestJsonMember(SuccessfulMonitorDeployment),
       ),
-      mediaResourceMap: Schema_optionalKey(
-        optionalRestJsonMember(MediaResourceMap),
-      ),
-      modifiedAt: Schema_optionalKey(
+      mediaResourceMap: optionalKey(optionalRestJsonMember(MediaResourceMap)),
+      modifiedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      monitorChangesPendingDeployment: Schema_optionalKey(
+      monitorChangesPendingDeployment: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      monitorDeployment: Schema_optionalKey(
-        optionalRestJsonMember(MonitorDeployment),
-      ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      status: Schema_optionalKey(optionalRestJsonMember(SignalMapStatus)),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+      monitorDeployment: optionalKey(optionalRestJsonMember(MonitorDeployment)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      status: optionalKey(optionalRestJsonMember(SignalMapStatus)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
 );
 
@@ -9295,41 +9101,37 @@ export type StartUpdateSignalMapResponseContent =
 
 export const DescribeInputDeviceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      connectionState: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      connectionState: optionalKey(
         optionalRestJsonMember(InputDeviceConnectionState),
       ),
-      deviceSettingsSyncState: Schema_optionalKey(
+      deviceSettingsSyncState: optionalKey(
         optionalRestJsonMember(DeviceSettingsSyncState),
       ),
-      deviceUpdateStatus: Schema_optionalKey(
+      deviceUpdateStatus: optionalKey(
         optionalRestJsonMember(DeviceUpdateStatus),
       ),
-      hdDeviceSettings: Schema_optionalKey(
+      hdDeviceSettings: optionalKey(
         optionalRestJsonMember(InputDeviceHdSettings),
       ),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      macAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      networkSettings: Schema_optionalKey(
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      macAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      networkSettings: optionalKey(
         optionalRestJsonMember(InputDeviceNetworkSettings),
       ),
-      serialNumber: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      type: Schema_optionalKey(optionalRestJsonMember(InputDeviceType)),
-      uhdDeviceSettings: Schema_optionalKey(
+      serialNumber: optionalKey(optionalRestJsonMember(Schema_String)),
+      type: optionalKey(optionalRestJsonMember(InputDeviceType)),
+      uhdDeviceSettings: optionalKey(
         optionalRestJsonMember(InputDeviceUhdSettings),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      availabilityZone: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      medialiveInputArns: Schema_optionalKey(
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+      medialiveInputArns: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      outputType: Schema_optionalKey(
-        optionalRestJsonMember(InputDeviceOutputType),
-      ),
+      outputType: optionalKey(optionalRestJsonMember(InputDeviceOutputType)),
     }),
   );
 
@@ -9343,39 +9145,35 @@ export type UpdateInputDeviceResponseContent =
   typeof UpdateInputDeviceResponseContent.Type;
 
 export const InputDeviceSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    connectionState: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    connectionState: optionalKey(
       optionalRestJsonMember(InputDeviceConnectionState),
     ),
-    deviceSettingsSyncState: Schema_optionalKey(
+    deviceSettingsSyncState: optionalKey(
       optionalRestJsonMember(DeviceSettingsSyncState),
     ),
-    deviceUpdateStatus: Schema_optionalKey(
-      optionalRestJsonMember(DeviceUpdateStatus),
-    ),
-    hdDeviceSettings: Schema_optionalKey(
+    deviceUpdateStatus: optionalKey(optionalRestJsonMember(DeviceUpdateStatus)),
+    hdDeviceSettings: optionalKey(
       optionalRestJsonMember(InputDeviceHdSettings),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    macAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkSettings: Schema_optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    macAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkSettings: optionalKey(
       optionalRestJsonMember(InputDeviceNetworkSettings),
     ),
-    serialNumber: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    type: Schema_optionalKey(optionalRestJsonMember(InputDeviceType)),
-    uhdDeviceSettings: Schema_optionalKey(
+    serialNumber: optionalKey(optionalRestJsonMember(Schema_String)),
+    type: optionalKey(optionalRestJsonMember(InputDeviceType)),
+    uhdDeviceSettings: optionalKey(
       optionalRestJsonMember(InputDeviceUhdSettings),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    medialiveInputArns: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+    medialiveInputArns: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    outputType: Schema_optionalKey(
-      optionalRestJsonMember(InputDeviceOutputType),
-    ),
+    outputType: optionalKey(optionalRestJsonMember(InputDeviceOutputType)),
   }).annotate({ identifier: "InputDeviceSummary" }),
 );
 
@@ -9383,8 +9181,8 @@ export type InputDeviceSummary = typeof InputDeviceSummary.Type;
 
 export const DescribeThumbnailsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      thumbnailDetails: Schema_optionalKey(
+    Struct({
+      thumbnailDetails: optionalKey(
         optionalRestJsonMember(Schema_Array(ThumbnailDetail)),
       ),
     }),
@@ -9394,27 +9192,27 @@ export type DescribeThumbnailsResponseContent =
   typeof DescribeThumbnailsResponseContent.Type;
 
 export const UpdateInputDeviceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    hdDeviceSettings: Schema_optionalKey(
+  Struct({
+    hdDeviceSettings: optionalKey(
       optionalRestJsonMember(InputDeviceConfigurableSettings),
     ),
     InputDeviceId: Schema_String,
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    uhdDeviceSettings: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    uhdDeviceSettings: optionalKey(
       optionalRestJsonMember(InputDeviceConfigurableSettings),
     ),
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type UpdateInputDeviceRequest = typeof UpdateInputDeviceRequest.Type;
 
 export const SrtSettingsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    srtCallerSources: Schema_optionalKey(
+  Struct({
+    srtCallerSources: optionalKey(
       optionalRestJsonMember(Schema_Array(SrtCallerSourceRequest)),
     ),
-    srtListenerSettings: Schema_optionalKey(
+    srtListenerSettings: optionalKey(
       optionalRestJsonMember(SrtListenerSettingsRequest),
     ),
   }).annotate({ identifier: "SrtSettingsRequest" }),
@@ -9423,11 +9221,11 @@ export const SrtSettingsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type SrtSettingsRequest = typeof SrtSettingsRequest.Type;
 
 export const SrtSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    srtCallerSources: Schema_optionalKey(
+  Struct({
+    srtCallerSources: optionalKey(
       optionalRestJsonMember(Schema_Array(SrtCallerSource)),
     ),
-    srtListenerSettings: Schema_optionalKey(
+    srtListenerSettings: optionalKey(
       optionalRestJsonMember(SrtListenerSettings),
     ),
   }).annotate({ identifier: "SrtSettings" }),
@@ -9437,8 +9235,8 @@ export type SrtSettings = typeof SrtSettings.Type;
 
 export const Smpte2110ReceiverGroupSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      smpte2110ReceiverGroups: Schema_optionalKey(
+    Struct({
+      smpte2110ReceiverGroups: optionalKey(
         optionalRestJsonMember(Schema_Array(Smpte2110ReceiverGroup)),
       ),
     }).annotate({ identifier: "Smpte2110ReceiverGroupSettings" }),
@@ -9448,28 +9246,28 @@ export type Smpte2110ReceiverGroupSettings =
   typeof Smpte2110ReceiverGroupSettings.Type;
 
 export const AudioPreMixerSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioNormalizationSettings: Schema_optionalKey(
+  Struct({
+    audioNormalizationSettings: optionalKey(
       optionalRestJsonMember(AudioNormalizationSettings),
     ),
-    channels: Schema_optionalKey(
+    channels: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    gainDb: Schema_optionalKey(
+    gainDb: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    remixSettings: Schema_optionalKey(optionalRestJsonMember(RemixSettings)),
+    remixSettings: optionalKey(optionalRestJsonMember(RemixSettings)),
   }).annotate({ identifier: "AudioPreMixerSettings" }),
 );
 
 export type AudioPreMixerSettings = typeof AudioPreMixerSettings.Type;
 
 export const AvailConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    availSettings: Schema_optionalKey(optionalRestJsonMember(AvailSettings)),
-    scte35SegmentationScope: Schema_optionalKey(
+  Struct({
+    availSettings: optionalKey(optionalRestJsonMember(AvailSettings)),
+    scte35SegmentationScope: optionalKey(
       optionalRestJsonMember(Scte35SegmentationScope),
     ),
   }).annotate({ identifier: "AvailConfiguration" }),
@@ -9478,23 +9276,19 @@ export const AvailConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type AvailConfiguration = typeof AvailConfiguration.Type;
 
 export const CaptionDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accessibility: Schema_optionalKey(
-      optionalRestJsonMember(AccessibilityType),
-    ),
+  Struct({
+    accessibility: optionalKey(optionalRestJsonMember(AccessibilityType)),
     captionSelectorName: Schema_String,
-    destinationSettings: Schema_optionalKey(
+    destinationSettings: optionalKey(
       optionalRestJsonMember(CaptionDestinationSettings),
     ),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    languageDescription: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    languageCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    languageDescription: optionalKey(optionalRestJsonMember(Schema_String)),
     name: Schema_String,
-    captionDashRoles: Schema_optionalKey(
+    captionDashRoles: optionalKey(
       optionalRestJsonMember(Schema_Array(DashRoleCaption)),
     ),
-    dvbDashAccessibility: Schema_optionalKey(
+    dvbDashAccessibility: optionalKey(
       optionalRestJsonMember(DvbDashAccessibility),
     ),
   }).annotate({ identifier: "CaptionDescription" }),
@@ -9503,26 +9297,24 @@ export const CaptionDescription = /* @__PURE__ */ initializeSchema(() =>
 export type CaptionDescription = typeof CaptionDescription.Type;
 
 export const GlobalConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    initialAudioGain: Schema_optionalKey(
+  Struct({
+    initialAudioGain: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    inputEndAction: Schema_optionalKey(
+    inputEndAction: optionalKey(
       optionalRestJsonMember(GlobalConfigurationInputEndAction),
     ),
-    inputLossBehavior: Schema_optionalKey(
-      optionalRestJsonMember(InputLossBehavior),
-    ),
-    outputLockingMode: Schema_optionalKey(
+    inputLossBehavior: optionalKey(optionalRestJsonMember(InputLossBehavior)),
+    outputLockingMode: optionalKey(
       optionalRestJsonMember(GlobalConfigurationOutputLockingMode),
     ),
-    outputTimingSource: Schema_optionalKey(
+    outputTimingSource: optionalKey(
       optionalRestJsonMember(GlobalConfigurationOutputTimingSource),
     ),
-    supportLowFramerateInputs: Schema_optionalKey(
+    supportLowFramerateInputs: optionalKey(
       optionalRestJsonMember(GlobalConfigurationLowFramerateInputs),
     ),
-    outputLockingSettings: Schema_optionalKey(
+    outputLockingSettings: optionalKey(
       optionalRestJsonMember(OutputLockingSettings),
     ),
   }).annotate({ identifier: "GlobalConfiguration" }),
@@ -9532,16 +9324,14 @@ export type GlobalConfiguration = typeof GlobalConfiguration.Type;
 
 export const AutomaticInputFailoverSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      errorClearTimeMsec: Schema_optionalKey(
+    Struct({
+      errorClearTimeMsec: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      failoverConditions: Schema_optionalKey(
+      failoverConditions: optionalKey(
         optionalRestJsonMember(Schema_Array(FailoverCondition)),
       ),
-      inputPreference: Schema_optionalKey(
-        optionalRestJsonMember(InputPreference),
-      ),
+      inputPreference: optionalKey(optionalRestJsonMember(InputPreference)),
       secondaryInputId: Schema_String,
     }).annotate({ identifier: "AutomaticInputFailoverSettings" }),
 );
@@ -9550,8 +9340,8 @@ export type AutomaticInputFailoverSettings =
   typeof AutomaticInputFailoverSettings.Type;
 
 export const AudioWatermarkSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nielsenWatermarksSettings: Schema_optionalKey(
+  Struct({
+    nielsenWatermarksSettings: optionalKey(
       optionalRestJsonMember(NielsenWatermarksSettings),
     ),
   }).annotate({ identifier: "AudioWatermarkSettings" }),
@@ -9560,10 +9350,10 @@ export const AudioWatermarkSettings = /* @__PURE__ */ initializeSchema(() =>
 export type AudioWatermarkSettings = typeof AudioWatermarkSettings.Type;
 
 export const CaptionSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    languageCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    languageCode: optionalKey(optionalRestJsonMember(Schema_String)),
     name: Schema_String,
-    selectorSettings: Schema_optionalKey(
+    selectorSettings: optionalKey(
       optionalRestJsonMember(CaptionSelectorSettings),
     ),
   }).annotate({ identifier: "CaptionSelector" }),
@@ -9573,16 +9363,14 @@ export type CaptionSelector = typeof CaptionSelector.Type;
 
 export const InputPrepareScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      inputAttachmentNameReference: Schema_optionalKey(
+    Struct({
+      inputAttachmentNameReference: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      inputClippingSettings: Schema_optionalKey(
+      inputClippingSettings: optionalKey(
         optionalRestJsonMember(InputClippingSettings),
       ),
-      urlPath: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Schema_String)),
-      ),
+      urlPath: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
     }).annotate({ identifier: "InputPrepareScheduleActionSettings" }),
   );
 
@@ -9591,14 +9379,12 @@ export type InputPrepareScheduleActionSettings =
 
 export const InputSwitchScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       inputAttachmentNameReference: Schema_String,
-      inputClippingSettings: Schema_optionalKey(
+      inputClippingSettings: optionalKey(
         optionalRestJsonMember(InputClippingSettings),
       ),
-      urlPath: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Schema_String)),
-      ),
+      urlPath: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
     }).annotate({ identifier: "InputSwitchScheduleActionSettings" }),
   );
 
@@ -9606,12 +9392,10 @@ export type InputSwitchScheduleActionSettings =
   typeof InputSwitchScheduleActionSettings.Type;
 
 export const ArchiveGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    archiveCdnSettings: Schema_optionalKey(
-      optionalRestJsonMember(ArchiveCdnSettings),
-    ),
+  Struct({
+    archiveCdnSettings: optionalKey(optionalRestJsonMember(ArchiveCdnSettings)),
     destination: OutputLocationRef,
-    rolloverInterval: Schema_optionalKey(
+    rolloverInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ArchiveGroupSettings" }),
@@ -9620,9 +9404,9 @@ export const ArchiveGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type ArchiveGroupSettings = typeof ArchiveGroupSettings.Type;
 
 export const FrameCaptureGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     destination: OutputLocationRef,
-    frameCaptureCdnSettings: Schema_optionalKey(
+    frameCaptureCdnSettings: optionalKey(
       optionalRestJsonMember(FrameCaptureCdnSettings),
     ),
   }).annotate({ identifier: "FrameCaptureGroupSettings" }),
@@ -9631,242 +9415,134 @@ export const FrameCaptureGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type FrameCaptureGroupSettings = typeof FrameCaptureGroupSettings.Type;
 
 export const HlsGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adMarkers: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(HlsAdMarkers)),
-    ),
-    baseUrlContent: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    baseUrlContent1: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    baseUrlManifest: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    baseUrlManifest1: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    captionLanguageMappings: Schema_optionalKey(
+  Struct({
+    adMarkers: optionalKey(optionalRestJsonMember(Schema_Array(HlsAdMarkers))),
+    baseUrlContent: optionalKey(optionalRestJsonMember(Schema_String)),
+    baseUrlContent1: optionalKey(optionalRestJsonMember(Schema_String)),
+    baseUrlManifest: optionalKey(optionalRestJsonMember(Schema_String)),
+    baseUrlManifest1: optionalKey(optionalRestJsonMember(Schema_String)),
+    captionLanguageMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(CaptionLanguageMapping)),
     ),
-    captionLanguageSetting: Schema_optionalKey(
+    captionLanguageSetting: optionalKey(
       optionalRestJsonMember(HlsCaptionLanguageSetting),
     ),
-    clientCache: Schema_optionalKey(optionalRestJsonMember(HlsClientCache)),
-    codecSpecification: Schema_optionalKey(
+    clientCache: optionalKey(optionalRestJsonMember(HlsClientCache)),
+    codecSpecification: optionalKey(
       optionalRestJsonMember(HlsCodecSpecification),
     ),
-    constantIv: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    constantIv: optionalKey(optionalRestJsonMember(Schema_String)),
     destination: OutputLocationRef,
-    directoryStructure: Schema_optionalKey(
+    directoryStructure: optionalKey(
       optionalRestJsonMember(HlsDirectoryStructure),
     ),
-    discontinuityTags: Schema_optionalKey(
+    discontinuityTags: optionalKey(
       optionalRestJsonMember(HlsDiscontinuityTags),
     ),
-    encryptionType: Schema_optionalKey(
-      optionalRestJsonMember(HlsEncryptionType),
-    ),
-    hlsCdnSettings: Schema_optionalKey(optionalRestJsonMember(HlsCdnSettings)),
-    hlsId3SegmentTagging: Schema_optionalKey(
+    encryptionType: optionalKey(optionalRestJsonMember(HlsEncryptionType)),
+    hlsCdnSettings: optionalKey(optionalRestJsonMember(HlsCdnSettings)),
+    hlsId3SegmentTagging: optionalKey(
       optionalRestJsonMember(HlsId3SegmentTaggingState),
     ),
-    iFrameOnlyPlaylists: Schema_optionalKey(
+    iFrameOnlyPlaylists: optionalKey(
       optionalRestJsonMember(IFrameOnlyPlaylistType),
     ),
-    incompleteSegmentBehavior: Schema_optionalKey(
+    incompleteSegmentBehavior: optionalKey(
       optionalRestJsonMember(HlsIncompleteSegmentBehavior),
     ),
-    indexNSegments: Schema_optionalKey(
+    indexNSegments: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    inputLossAction: Schema_optionalKey(
+    inputLossAction: optionalKey(
       optionalRestJsonMember(InputLossActionForHlsOut),
     ),
-    ivInManifest: Schema_optionalKey(optionalRestJsonMember(HlsIvInManifest)),
-    ivSource: Schema_optionalKey(optionalRestJsonMember(HlsIvSource)),
-    keepSegments: Schema_optionalKey(
+    ivInManifest: optionalKey(optionalRestJsonMember(HlsIvInManifest)),
+    ivSource: optionalKey(optionalRestJsonMember(HlsIvSource)),
+    keepSegments: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    keyFormat: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    keyFormatVersions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    keyProviderSettings: Schema_optionalKey(
+    keyFormat: optionalKey(optionalRestJsonMember(Schema_String)),
+    keyFormatVersions: optionalKey(optionalRestJsonMember(Schema_String)),
+    keyProviderSettings: optionalKey(
       optionalRestJsonMember(KeyProviderSettings),
     ),
-    manifestCompression: Schema_optionalKey(
+    manifestCompression: optionalKey(
       optionalRestJsonMember(HlsManifestCompression),
     ),
-    manifestDurationFormat: Schema_optionalKey(
+    manifestDurationFormat: optionalKey(
       optionalRestJsonMember(HlsManifestDurationFormat),
     ),
-    minSegmentLength: Schema_optionalKey(
+    minSegmentLength: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    mode: Schema_optionalKey(optionalRestJsonMember(HlsMode)),
-    outputSelection: Schema_optionalKey(
-      optionalRestJsonMember(HlsOutputSelection),
-    ),
-    programDateTime: Schema_optionalKey(
-      optionalRestJsonMember(HlsProgramDateTime),
-    ),
-    programDateTimeClock: Schema_optionalKey(
+    mode: optionalKey(optionalRestJsonMember(HlsMode)),
+    outputSelection: optionalKey(optionalRestJsonMember(HlsOutputSelection)),
+    programDateTime: optionalKey(optionalRestJsonMember(HlsProgramDateTime)),
+    programDateTimeClock: optionalKey(
       optionalRestJsonMember(HlsProgramDateTimeClock),
     ),
-    programDateTimePeriod: Schema_optionalKey(
+    programDateTimePeriod: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    redundantManifest: Schema_optionalKey(
+    redundantManifest: optionalKey(
       optionalRestJsonMember(HlsRedundantManifest),
     ),
-    segmentLength: Schema_optionalKey(
+    segmentLength: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    segmentationMode: Schema_optionalKey(
-      optionalRestJsonMember(HlsSegmentationMode),
-    ),
-    segmentsPerSubdirectory: Schema_optionalKey(
+    segmentationMode: optionalKey(optionalRestJsonMember(HlsSegmentationMode)),
+    segmentsPerSubdirectory: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    streamInfResolution: Schema_optionalKey(
+    streamInfResolution: optionalKey(
       optionalRestJsonMember(HlsStreamInfResolution),
     ),
-    timedMetadataId3Frame: Schema_optionalKey(
+    timedMetadataId3Frame: optionalKey(
       optionalRestJsonMember(HlsTimedMetadataId3Frame),
     ),
-    timedMetadataId3Period: Schema_optionalKey(
+    timedMetadataId3Period: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    timestampDeltaMilliseconds: Schema_optionalKey(
+    timestampDeltaMilliseconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    tsFileMode: Schema_optionalKey(optionalRestJsonMember(HlsTsFileMode)),
+    tsFileMode: optionalKey(optionalRestJsonMember(HlsTsFileMode)),
   }).annotate({ identifier: "HlsGroupSettings" }),
 );
 
 export type HlsGroupSettings = typeof HlsGroupSettings.Type;
 
-export const CmafIngestGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destination: OutputLocationRef,
-    nielsenId3Behavior: Schema_optionalKey(
-      optionalRestJsonMember(CmafNielsenId3Behavior),
-    ),
-    scte35Type: Schema_optionalKey(optionalRestJsonMember(Scte35Type)),
-    segmentLength: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    segmentLengthUnits: Schema_optionalKey(
-      optionalRestJsonMember(CmafIngestSegmentLengthUnits),
-    ),
-    sendDelayMs: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    klvBehavior: Schema_optionalKey(optionalRestJsonMember(CmafKLVBehavior)),
-    klvNameModifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nielsenId3NameModifier: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    scte35NameModifier: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    id3Behavior: Schema_optionalKey(optionalRestJsonMember(CmafId3Behavior)),
-    id3NameModifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    captionLanguageMappings: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(CmafIngestCaptionLanguageMapping)),
-    ),
-    timedMetadataId3Frame: Schema_optionalKey(
-      optionalRestJsonMember(CmafTimedMetadataId3Frame),
-    ),
-    timedMetadataId3Period: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    timedMetadataPassthrough: Schema_optionalKey(
-      optionalRestJsonMember(CmafTimedMetadataPassthrough),
-    ),
-    additionalDestinations: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(AdditionalDestinations)),
-    ),
-    watermarkingSettings: Schema_optionalKey(
-      optionalRestJsonMember(CmafIngestWatermarkingSettings),
-    ),
-  }).annotate({ identifier: "CmafIngestGroupSettings" }),
-);
-
-export type CmafIngestGroupSettings = typeof CmafIngestGroupSettings.Type;
-
-export const MediaPackageV2GroupSettings = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      captionLanguageMappings: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(CaptionLanguageMapping)),
-      ),
-      id3Behavior: Schema_optionalKey(optionalRestJsonMember(CmafId3Behavior)),
-      klvBehavior: Schema_optionalKey(optionalRestJsonMember(CmafKLVBehavior)),
-      nielsenId3Behavior: Schema_optionalKey(
-        optionalRestJsonMember(CmafNielsenId3Behavior),
-      ),
-      scte35Type: Schema_optionalKey(optionalRestJsonMember(Scte35Type)),
-      segmentLength: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-      ),
-      segmentLengthUnits: Schema_optionalKey(
-        optionalRestJsonMember(CmafIngestSegmentLengthUnits),
-      ),
-      timedMetadataId3Frame: Schema_optionalKey(
-        optionalRestJsonMember(CmafTimedMetadataId3Frame),
-      ),
-      timedMetadataId3Period: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-      ),
-      timedMetadataPassthrough: Schema_optionalKey(
-        optionalRestJsonMember(CmafTimedMetadataPassthrough),
-      ),
-      additionalDestinations: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Array(MediaPackageAdditionalDestinations),
-        ),
-      ),
-      watermarkingSettings: Schema_optionalKey(
-        optionalRestJsonMember(MediaPackageV2WatermarkingSettings),
-      ),
-    }).annotate({ identifier: "MediaPackageV2GroupSettings" }),
-);
-
-export type MediaPackageV2GroupSettings =
-  typeof MediaPackageV2GroupSettings.Type;
-
 export const Mpeg2Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adaptiveQuantization: Schema_optionalKey(
+  Struct({
+    adaptiveQuantization: optionalKey(
       optionalRestJsonMember(Mpeg2AdaptiveQuantization),
     ),
-    afdSignaling: Schema_optionalKey(optionalRestJsonMember(AfdSignaling)),
-    colorMetadata: Schema_optionalKey(
-      optionalRestJsonMember(Mpeg2ColorMetadata),
-    ),
-    colorSpace: Schema_optionalKey(optionalRestJsonMember(Mpeg2ColorSpace)),
-    displayAspectRatio: Schema_optionalKey(
-      optionalRestJsonMember(Mpeg2DisplayRatio),
-    ),
-    filterSettings: Schema_optionalKey(
-      optionalRestJsonMember(Mpeg2FilterSettings),
-    ),
-    fixedAfd: Schema_optionalKey(optionalRestJsonMember(FixedAfd)),
+    afdSignaling: optionalKey(optionalRestJsonMember(AfdSignaling)),
+    colorMetadata: optionalKey(optionalRestJsonMember(Mpeg2ColorMetadata)),
+    colorSpace: optionalKey(optionalRestJsonMember(Mpeg2ColorSpace)),
+    displayAspectRatio: optionalKey(optionalRestJsonMember(Mpeg2DisplayRatio)),
+    filterSettings: optionalKey(optionalRestJsonMember(Mpeg2FilterSettings)),
+    fixedAfd: optionalKey(optionalRestJsonMember(FixedAfd)),
     framerateDenominator: Schema_Number.check(Schema_isFinite()),
     framerateNumerator: Schema_Number.check(Schema_isFinite()),
-    gopClosedCadence: Schema_optionalKey(
+    gopClosedCadence: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    gopNumBFrames: Schema_optionalKey(
+    gopNumBFrames: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    gopSizeUnits: Schema_optionalKey(optionalRestJsonMember(Mpeg2GopSizeUnits)),
-    scanType: Schema_optionalKey(optionalRestJsonMember(Mpeg2ScanType)),
-    subgopLength: Schema_optionalKey(optionalRestJsonMember(Mpeg2SubGopLength)),
-    timecodeInsertion: Schema_optionalKey(
+    gopSizeUnits: optionalKey(optionalRestJsonMember(Mpeg2GopSizeUnits)),
+    scanType: optionalKey(optionalRestJsonMember(Mpeg2ScanType)),
+    subgopLength: optionalKey(optionalRestJsonMember(Mpeg2SubGopLength)),
+    timecodeInsertion: optionalKey(
       optionalRestJsonMember(Mpeg2TimecodeInsertionBehavior),
     ),
-    timecodeBurninSettings: Schema_optionalKey(
+    timecodeBurninSettings: optionalKey(
       optionalRestJsonMember(TimecodeBurninSettings),
     ),
   }).annotate({ identifier: "Mpeg2Settings" }),
@@ -9875,116 +9551,104 @@ export const Mpeg2Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Mpeg2Settings = typeof Mpeg2Settings.Type;
 
 export const H264Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adaptiveQuantization: Schema_optionalKey(
+  Struct({
+    adaptiveQuantization: optionalKey(
       optionalRestJsonMember(H264AdaptiveQuantization),
     ),
-    afdSignaling: Schema_optionalKey(optionalRestJsonMember(AfdSignaling)),
-    bitrate: Schema_optionalKey(
+    afdSignaling: optionalKey(optionalRestJsonMember(AfdSignaling)),
+    bitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    bufFillPct: Schema_optionalKey(
+    bufFillPct: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    bufSize: Schema_optionalKey(
+    bufSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    colorMetadata: Schema_optionalKey(
-      optionalRestJsonMember(H264ColorMetadata),
-    ),
-    colorSpaceSettings: Schema_optionalKey(
+    colorMetadata: optionalKey(optionalRestJsonMember(H264ColorMetadata)),
+    colorSpaceSettings: optionalKey(
       optionalRestJsonMember(H264ColorSpaceSettings),
     ),
-    entropyEncoding: Schema_optionalKey(
-      optionalRestJsonMember(H264EntropyEncoding),
-    ),
-    filterSettings: Schema_optionalKey(
-      optionalRestJsonMember(H264FilterSettings),
-    ),
-    fixedAfd: Schema_optionalKey(optionalRestJsonMember(FixedAfd)),
-    flickerAq: Schema_optionalKey(optionalRestJsonMember(H264FlickerAq)),
-    forceFieldPictures: Schema_optionalKey(
+    entropyEncoding: optionalKey(optionalRestJsonMember(H264EntropyEncoding)),
+    filterSettings: optionalKey(optionalRestJsonMember(H264FilterSettings)),
+    fixedAfd: optionalKey(optionalRestJsonMember(FixedAfd)),
+    flickerAq: optionalKey(optionalRestJsonMember(H264FlickerAq)),
+    forceFieldPictures: optionalKey(
       optionalRestJsonMember(H264ForceFieldPictures),
     ),
-    framerateControl: Schema_optionalKey(
-      optionalRestJsonMember(H264FramerateControl),
-    ),
-    framerateDenominator: Schema_optionalKey(
+    framerateControl: optionalKey(optionalRestJsonMember(H264FramerateControl)),
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    gopBReference: Schema_optionalKey(
-      optionalRestJsonMember(H264GopBReference),
-    ),
-    gopClosedCadence: Schema_optionalKey(
+    gopBReference: optionalKey(optionalRestJsonMember(H264GopBReference)),
+    gopClosedCadence: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    gopNumBFrames: Schema_optionalKey(
+    gopNumBFrames: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    gopSizeUnits: Schema_optionalKey(optionalRestJsonMember(H264GopSizeUnits)),
-    level: Schema_optionalKey(optionalRestJsonMember(H264Level)),
-    lookAheadRateControl: Schema_optionalKey(
+    gopSizeUnits: optionalKey(optionalRestJsonMember(H264GopSizeUnits)),
+    level: optionalKey(optionalRestJsonMember(H264Level)),
+    lookAheadRateControl: optionalKey(
       optionalRestJsonMember(H264LookAheadRateControl),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    minIInterval: Schema_optionalKey(
+    minIInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    numRefFrames: Schema_optionalKey(
+    numRefFrames: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    parControl: Schema_optionalKey(optionalRestJsonMember(H264ParControl)),
-    parDenominator: Schema_optionalKey(
+    parControl: optionalKey(optionalRestJsonMember(H264ParControl)),
+    parDenominator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    parNumerator: Schema_optionalKey(
+    parNumerator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    profile: Schema_optionalKey(optionalRestJsonMember(H264Profile)),
-    qualityLevel: Schema_optionalKey(optionalRestJsonMember(H264QualityLevel)),
-    qvbrQualityLevel: Schema_optionalKey(
+    profile: optionalKey(optionalRestJsonMember(H264Profile)),
+    qualityLevel: optionalKey(optionalRestJsonMember(H264QualityLevel)),
+    qvbrQualityLevel: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(H264RateControlMode),
-    ),
-    scanType: Schema_optionalKey(optionalRestJsonMember(H264ScanType)),
-    sceneChangeDetect: Schema_optionalKey(
+    rateControlMode: optionalKey(optionalRestJsonMember(H264RateControlMode)),
+    scanType: optionalKey(optionalRestJsonMember(H264ScanType)),
+    sceneChangeDetect: optionalKey(
       optionalRestJsonMember(H264SceneChangeDetect),
     ),
-    slices: Schema_optionalKey(
+    slices: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    softness: Schema_optionalKey(
+    softness: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    spatialAq: Schema_optionalKey(optionalRestJsonMember(H264SpatialAq)),
-    subgopLength: Schema_optionalKey(optionalRestJsonMember(H264SubGopLength)),
-    syntax: Schema_optionalKey(optionalRestJsonMember(H264Syntax)),
-    temporalAq: Schema_optionalKey(optionalRestJsonMember(H264TemporalAq)),
-    timecodeInsertion: Schema_optionalKey(
+    spatialAq: optionalKey(optionalRestJsonMember(H264SpatialAq)),
+    subgopLength: optionalKey(optionalRestJsonMember(H264SubGopLength)),
+    syntax: optionalKey(optionalRestJsonMember(H264Syntax)),
+    temporalAq: optionalKey(optionalRestJsonMember(H264TemporalAq)),
+    timecodeInsertion: optionalKey(
       optionalRestJsonMember(H264TimecodeInsertionBehavior),
     ),
-    timecodeBurninSettings: Schema_optionalKey(
+    timecodeBurninSettings: optionalKey(
       optionalRestJsonMember(TimecodeBurninSettings),
     ),
-    minQp: Schema_optionalKey(
+    minQp: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    minBitrate: Schema_optionalKey(
+    minBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    allowExplicitWeightedPrediction: Schema_optionalKey(
+    allowExplicitWeightedPrediction: optionalKey(
       optionalRestJsonMember(H264AllowExplicitWeightedPrediction),
     ),
   }).annotate({ identifier: "H264Settings" }),
@@ -9993,184 +9657,194 @@ export const H264Settings = /* @__PURE__ */ initializeSchema(() =>
 export type H264Settings = typeof H264Settings.Type;
 
 export const H265Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adaptiveQuantization: Schema_optionalKey(
+  Struct({
+    adaptiveQuantization: optionalKey(
       optionalRestJsonMember(H265AdaptiveQuantization),
     ),
-    afdSignaling: Schema_optionalKey(optionalRestJsonMember(AfdSignaling)),
-    alternativeTransferFunction: Schema_optionalKey(
+    afdSignaling: optionalKey(optionalRestJsonMember(AfdSignaling)),
+    alternativeTransferFunction: optionalKey(
       optionalRestJsonMember(H265AlternativeTransferFunction),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    bufSize: Schema_optionalKey(
+    bufSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    colorMetadata: Schema_optionalKey(
-      optionalRestJsonMember(H265ColorMetadata),
-    ),
-    colorSpaceSettings: Schema_optionalKey(
+    colorMetadata: optionalKey(optionalRestJsonMember(H265ColorMetadata)),
+    colorSpaceSettings: optionalKey(
       optionalRestJsonMember(H265ColorSpaceSettings),
     ),
-    filterSettings: Schema_optionalKey(
-      optionalRestJsonMember(H265FilterSettings),
-    ),
-    fixedAfd: Schema_optionalKey(optionalRestJsonMember(FixedAfd)),
-    flickerAq: Schema_optionalKey(optionalRestJsonMember(H265FlickerAq)),
+    filterSettings: optionalKey(optionalRestJsonMember(H265FilterSettings)),
+    fixedAfd: optionalKey(optionalRestJsonMember(FixedAfd)),
+    flickerAq: optionalKey(optionalRestJsonMember(H265FlickerAq)),
     framerateDenominator: Schema_Number.check(Schema_isFinite()),
     framerateNumerator: Schema_Number.check(Schema_isFinite()),
-    gopClosedCadence: Schema_optionalKey(
+    gopClosedCadence: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    gopSizeUnits: Schema_optionalKey(optionalRestJsonMember(H265GopSizeUnits)),
-    level: Schema_optionalKey(optionalRestJsonMember(H265Level)),
-    lookAheadRateControl: Schema_optionalKey(
+    gopSizeUnits: optionalKey(optionalRestJsonMember(H265GopSizeUnits)),
+    level: optionalKey(optionalRestJsonMember(H265Level)),
+    lookAheadRateControl: optionalKey(
       optionalRestJsonMember(H265LookAheadRateControl),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    minIInterval: Schema_optionalKey(
+    minIInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    parDenominator: Schema_optionalKey(
+    parDenominator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    parNumerator: Schema_optionalKey(
+    parNumerator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    profile: Schema_optionalKey(optionalRestJsonMember(H265Profile)),
-    qvbrQualityLevel: Schema_optionalKey(
+    profile: optionalKey(optionalRestJsonMember(H265Profile)),
+    qvbrQualityLevel: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(H265RateControlMode),
-    ),
-    scanType: Schema_optionalKey(optionalRestJsonMember(H265ScanType)),
-    sceneChangeDetect: Schema_optionalKey(
+    rateControlMode: optionalKey(optionalRestJsonMember(H265RateControlMode)),
+    scanType: optionalKey(optionalRestJsonMember(H265ScanType)),
+    sceneChangeDetect: optionalKey(
       optionalRestJsonMember(H265SceneChangeDetect),
     ),
-    slices: Schema_optionalKey(
+    slices: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    tier: Schema_optionalKey(optionalRestJsonMember(H265Tier)),
-    timecodeInsertion: Schema_optionalKey(
+    tier: optionalKey(optionalRestJsonMember(H265Tier)),
+    timecodeInsertion: optionalKey(
       optionalRestJsonMember(H265TimecodeInsertionBehavior),
     ),
-    timecodeBurninSettings: Schema_optionalKey(
+    timecodeBurninSettings: optionalKey(
       optionalRestJsonMember(TimecodeBurninSettings),
     ),
-    mvOverPictureBoundaries: Schema_optionalKey(
+    mvOverPictureBoundaries: optionalKey(
       optionalRestJsonMember(H265MvOverPictureBoundaries),
     ),
-    mvTemporalPredictor: Schema_optionalKey(
+    mvTemporalPredictor: optionalKey(
       optionalRestJsonMember(H265MvTemporalPredictor),
     ),
-    tileHeight: Schema_optionalKey(
+    tileHeight: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    tilePadding: Schema_optionalKey(optionalRestJsonMember(H265TilePadding)),
-    tileWidth: Schema_optionalKey(
+    tilePadding: optionalKey(optionalRestJsonMember(H265TilePadding)),
+    tileWidth: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    treeblockSize: Schema_optionalKey(
-      optionalRestJsonMember(H265TreeblockSize),
-    ),
-    minQp: Schema_optionalKey(
+    treeblockSize: optionalKey(optionalRestJsonMember(H265TreeblockSize)),
+    minQp: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    deblocking: Schema_optionalKey(optionalRestJsonMember(H265Deblocking)),
-    gopBReference: Schema_optionalKey(
-      optionalRestJsonMember(H265GopBReference),
-    ),
-    gopNumBFrames: Schema_optionalKey(
+    deblocking: optionalKey(optionalRestJsonMember(H265Deblocking)),
+    gopBReference: optionalKey(optionalRestJsonMember(H265GopBReference)),
+    gopNumBFrames: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    minBitrate: Schema_optionalKey(
+    minBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    subgopLength: Schema_optionalKey(optionalRestJsonMember(H265SubGopLength)),
+    subgopLength: optionalKey(optionalRestJsonMember(H265SubGopLength)),
   }).annotate({ identifier: "H265Settings" }),
 );
 
 export type H265Settings = typeof H265Settings.Type;
 
 export const Av1Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    afdSignaling: Schema_optionalKey(optionalRestJsonMember(AfdSignaling)),
-    bufSize: Schema_optionalKey(
+  Struct({
+    afdSignaling: optionalKey(optionalRestJsonMember(AfdSignaling)),
+    bufSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    colorSpaceSettings: Schema_optionalKey(
+    colorSpaceSettings: optionalKey(
       optionalRestJsonMember(Av1ColorSpaceSettings),
     ),
-    fixedAfd: Schema_optionalKey(optionalRestJsonMember(FixedAfd)),
+    fixedAfd: optionalKey(optionalRestJsonMember(FixedAfd)),
     framerateDenominator: Schema_Number.check(Schema_isFinite()),
     framerateNumerator: Schema_Number.check(Schema_isFinite()),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    gopSizeUnits: Schema_optionalKey(optionalRestJsonMember(Av1GopSizeUnits)),
-    level: Schema_optionalKey(optionalRestJsonMember(Av1Level)),
-    lookAheadRateControl: Schema_optionalKey(
+    gopSizeUnits: optionalKey(optionalRestJsonMember(Av1GopSizeUnits)),
+    level: optionalKey(optionalRestJsonMember(Av1Level)),
+    lookAheadRateControl: optionalKey(
       optionalRestJsonMember(Av1LookAheadRateControl),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    minIInterval: Schema_optionalKey(
+    minIInterval: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    parDenominator: Schema_optionalKey(
+    parDenominator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    parNumerator: Schema_optionalKey(
+    parNumerator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    qvbrQualityLevel: Schema_optionalKey(
+    qvbrQualityLevel: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sceneChangeDetect: Schema_optionalKey(
+    sceneChangeDetect: optionalKey(
       optionalRestJsonMember(Av1SceneChangeDetect),
     ),
-    timecodeBurninSettings: Schema_optionalKey(
+    timecodeBurninSettings: optionalKey(
       optionalRestJsonMember(TimecodeBurninSettings),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(Av1RateControlMode),
-    ),
-    minBitrate: Schema_optionalKey(
+    rateControlMode: optionalKey(optionalRestJsonMember(Av1RateControlMode)),
+    minBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    spatialAq: Schema_optionalKey(optionalRestJsonMember(Av1SpatialAq)),
-    temporalAq: Schema_optionalKey(optionalRestJsonMember(Av1TemporalAq)),
-    timecodeInsertion: Schema_optionalKey(
+    spatialAq: optionalKey(optionalRestJsonMember(Av1SpatialAq)),
+    temporalAq: optionalKey(optionalRestJsonMember(Av1TemporalAq)),
+    timecodeInsertion: optionalKey(
       optionalRestJsonMember(Av1TimecodeInsertionBehavior),
     ),
-    bitDepth: Schema_optionalKey(optionalRestJsonMember(Av1BitDepth)),
-    filterSettings: Schema_optionalKey(
-      optionalRestJsonMember(Av1FilterSettings),
-    ),
+    bitDepth: optionalKey(optionalRestJsonMember(Av1BitDepth)),
+    filterSettings: optionalKey(optionalRestJsonMember(Av1FilterSettings)),
   }).annotate({ identifier: "Av1Settings" }),
 );
 
 export type Av1Settings = typeof Av1Settings.Type;
 
+export const CmafIngestWatermarkingSettings = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      cmafIngestAbWatermarkerIrdetoSettings: optionalKey(
+        optionalRestJsonMember(CmafIngestAbWatermarkerIrdetoSettings),
+      ),
+    }).annotate({ identifier: "CmafIngestWatermarkingSettings" }),
+);
+
+export type CmafIngestWatermarkingSettings =
+  typeof CmafIngestWatermarkingSettings.Type;
+
+export const MediaPackageV2WatermarkingSettings =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      mediaPackageV2AbWatermarkerIrdetoSettings: optionalKey(
+        optionalRestJsonMember(MediaPackageV2AbWatermarkerIrdetoSettings),
+      ),
+    }).annotate({ identifier: "MediaPackageV2WatermarkingSettings" }),
+  );
+
+export type MediaPackageV2WatermarkingSettings =
+  typeof MediaPackageV2WatermarkingSettings.Type;
+
 export const MultiplexOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     destination: OutputLocationRef,
-    containerSettings: Schema_optionalKey(
+    containerSettings: optionalKey(
       optionalRestJsonMember(MultiplexContainerSettings),
     ),
   }).annotate({ identifier: "MultiplexOutputSettings" }),
@@ -10179,7 +9853,7 @@ export const MultiplexOutputSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MultiplexOutputSettings = typeof MultiplexOutputSettings.Type;
 
 export const Scte35DescriptorSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     segmentationDescriptorScte35DescriptorSettings:
       Scte35SegmentationDescriptor,
   }).annotate({ identifier: "Scte35DescriptorSettings" }),
@@ -10188,17 +9862,17 @@ export const Scte35DescriptorSettings = /* @__PURE__ */ initializeSchema(() =>
 export type Scte35DescriptorSettings = typeof Scte35DescriptorSettings.Type;
 
 export const ArchiveContainerSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    m2tsSettings: Schema_optionalKey(optionalRestJsonMember(M2tsSettings)),
-    rawSettings: Schema_optionalKey(optionalRestJsonMember(RawSettings)),
+  Struct({
+    m2tsSettings: optionalKey(optionalRestJsonMember(M2tsSettings)),
+    rawSettings: optionalKey(optionalRestJsonMember(RawSettings)),
   }).annotate({ identifier: "ArchiveContainerSettings" }),
 );
 
 export type ArchiveContainerSettings = typeof ArchiveContainerSettings.Type;
 
 export const UdpContainerSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    m2tsSettings: Schema_optionalKey(optionalRestJsonMember(M2tsSettings)),
+  Struct({
+    m2tsSettings: optionalKey(optionalRestJsonMember(M2tsSettings)),
   }).annotate({ identifier: "UdpContainerSettings" }),
 );
 
@@ -10206,8 +9880,8 @@ export type UdpContainerSettings = typeof UdpContainerSettings.Type;
 
 export const MediaConnectRouterContainerSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      m2tsSettings: Schema_optionalKey(optionalRestJsonMember(M2tsSettings)),
+    Struct({
+      m2tsSettings: optionalKey(optionalRestJsonMember(M2tsSettings)),
     }).annotate({ identifier: "MediaConnectRouterContainerSettings" }),
   );
 
@@ -10215,17 +9889,15 @@ export type MediaConnectRouterContainerSettings =
   typeof MediaConnectRouterContainerSettings.Type;
 
 export const HlsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioOnlyHlsSettings: Schema_optionalKey(
+  Struct({
+    audioOnlyHlsSettings: optionalKey(
       optionalRestJsonMember(AudioOnlyHlsSettings),
     ),
-    fmp4HlsSettings: Schema_optionalKey(
-      optionalRestJsonMember(Fmp4HlsSettings),
-    ),
-    frameCaptureHlsSettings: Schema_optionalKey(
+    fmp4HlsSettings: optionalKey(optionalRestJsonMember(Fmp4HlsSettings)),
+    frameCaptureHlsSettings: optionalKey(
       optionalRestJsonMember(FrameCaptureHlsSettings),
     ),
-    standardHlsSettings: Schema_optionalKey(
+    standardHlsSettings: optionalKey(
       optionalRestJsonMember(StandardHlsSettings),
     ),
   }).annotate({ identifier: "HlsSettings" }),
@@ -10235,10 +9907,8 @@ export type HlsSettings = typeof HlsSettings.Type;
 
 export const CreateMultiplexProgramResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      multiplexProgram: Schema_optionalKey(
-        optionalRestJsonMember(MultiplexProgram),
-      ),
+    Struct({
+      multiplexProgram: optionalKey(optionalRestJsonMember(MultiplexProgram)),
     }),
   );
 
@@ -10253,11 +9923,11 @@ export type UpdateMultiplexProgramResponseContent =
 
 export const ListInputDevicesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      inputDevices: Schema_optionalKey(
+    Struct({
+      inputDevices: optionalKey(
         optionalRestJsonMember(Schema_Array(InputDeviceSummary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -10265,42 +9935,42 @@ export type ListInputDevicesResponseContent =
   typeof ListInputDevicesResponseContent.Type;
 
 export const CreateInputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destinations: Schema_optionalKey(
+  Struct({
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(InputDestinationRequest)),
     ),
-    inputDevices: Schema_optionalKey(
+    inputDevices: optionalKey(
       optionalRestJsonMember(Schema_Array(InputDeviceSettings)),
     ),
-    inputSecurityGroups: Schema_optionalKey(
+    inputSecurityGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    mediaConnectFlows: Schema_optionalKey(
+    mediaConnectFlows: optionalKey(
       optionalRestJsonMember(Schema_Array(MediaConnectFlowRequest)),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sources: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    sources: optionalKey(
       optionalRestJsonMember(Schema_Array(InputSourceRequest)),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    type: Schema_optionalKey(optionalRestJsonMember(InputType)),
-    vpc: Schema_optionalKey(optionalRestJsonMember(InputVpcRequest)),
-    srtSettings: Schema_optionalKey(optionalRestJsonMember(SrtSettingsRequest)),
-    inputNetworkLocation: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    type: optionalKey(optionalRestJsonMember(InputType)),
+    vpc: optionalKey(optionalRestJsonMember(InputVpcRequest)),
+    srtSettings: optionalKey(optionalRestJsonMember(SrtSettingsRequest)),
+    inputNetworkLocation: optionalKey(
       optionalRestJsonMember(InputNetworkLocation),
     ),
-    multicastSettings: Schema_optionalKey(
+    multicastSettings: optionalKey(
       optionalRestJsonMember(MulticastSettingsCreateRequest),
     ),
-    smpte2110ReceiverGroupSettings: Schema_optionalKey(
+    smpte2110ReceiverGroupSettings: optionalKey(
       optionalRestJsonMember(Smpte2110ReceiverGroupSettings),
     ),
-    sdiSources: Schema_optionalKey(
+    sdiSources: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    routerSettings: Schema_optionalKey(optionalRestJsonMember(RouterSettings)),
+    routerSettings: optionalKey(optionalRestJsonMember(RouterSettings)),
   }),
 );
 
@@ -10308,55 +9978,47 @@ export type CreateInputRequest = typeof CreateInputRequest.Type;
 
 export const DescribeInputResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      attachedChannels: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      attachedChannels: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      destinations: Schema_optionalKey(
+      destinations: optionalKey(
         optionalRestJsonMember(Schema_Array(InputDestination)),
       ),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      inputClass: Schema_optionalKey(optionalRestJsonMember(InputClass)),
-      inputDevices: Schema_optionalKey(
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      inputClass: optionalKey(optionalRestJsonMember(InputClass)),
+      inputDevices: optionalKey(
         optionalRestJsonMember(Schema_Array(InputDeviceSettings)),
       ),
-      inputPartnerIds: Schema_optionalKey(
+      inputPartnerIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      inputSourceType: Schema_optionalKey(
-        optionalRestJsonMember(InputSourceType),
-      ),
-      mediaConnectFlows: Schema_optionalKey(
+      inputSourceType: optionalKey(optionalRestJsonMember(InputSourceType)),
+      mediaConnectFlows: optionalKey(
         optionalRestJsonMember(Schema_Array(MediaConnectFlow)),
       ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      securityGroups: Schema_optionalKey(
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      securityGroups: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      sources: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(InputSource)),
-      ),
-      state: Schema_optionalKey(optionalRestJsonMember(InputState)),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      type: Schema_optionalKey(optionalRestJsonMember(InputType)),
-      srtSettings: Schema_optionalKey(optionalRestJsonMember(SrtSettings)),
-      inputNetworkLocation: Schema_optionalKey(
+      sources: optionalKey(optionalRestJsonMember(Schema_Array(InputSource))),
+      state: optionalKey(optionalRestJsonMember(InputState)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      type: optionalKey(optionalRestJsonMember(InputType)),
+      srtSettings: optionalKey(optionalRestJsonMember(SrtSettings)),
+      inputNetworkLocation: optionalKey(
         optionalRestJsonMember(InputNetworkLocation),
       ),
-      multicastSettings: Schema_optionalKey(
-        optionalRestJsonMember(MulticastSettings),
-      ),
-      smpte2110ReceiverGroupSettings: Schema_optionalKey(
+      multicastSettings: optionalKey(optionalRestJsonMember(MulticastSettings)),
+      smpte2110ReceiverGroupSettings: optionalKey(
         optionalRestJsonMember(Smpte2110ReceiverGroupSettings),
       ),
-      sdiSources: Schema_optionalKey(
+      sdiSources: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      routerSettings: Schema_optionalKey(
-        optionalRestJsonMember(RouterInputSettings),
-      ),
+      routerSettings: optionalKey(optionalRestJsonMember(RouterInputSettings)),
     }),
 );
 
@@ -10364,36 +10026,36 @@ export type DescribeInputResponseContent =
   typeof DescribeInputResponseContent.Type;
 
 export const UpdateInputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destinations: Schema_optionalKey(
+  Struct({
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(InputDestinationRequest)),
     ),
-    inputDevices: Schema_optionalKey(
+    inputDevices: optionalKey(
       optionalRestJsonMember(Schema_Array(InputDeviceRequest)),
     ),
     InputId: Schema_String,
-    inputSecurityGroups: Schema_optionalKey(
+    inputSecurityGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    mediaConnectFlows: Schema_optionalKey(
+    mediaConnectFlows: optionalKey(
       optionalRestJsonMember(Schema_Array(MediaConnectFlowRequest)),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sources: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    sources: optionalKey(
       optionalRestJsonMember(Schema_Array(InputSourceRequest)),
     ),
-    srtSettings: Schema_optionalKey(optionalRestJsonMember(SrtSettingsRequest)),
-    multicastSettings: Schema_optionalKey(
+    srtSettings: optionalKey(optionalRestJsonMember(SrtSettingsRequest)),
+    multicastSettings: optionalKey(
       optionalRestJsonMember(MulticastSettingsUpdateRequest),
     ),
-    smpte2110ReceiverGroupSettings: Schema_optionalKey(
+    smpte2110ReceiverGroupSettings: optionalKey(
       optionalRestJsonMember(Smpte2110ReceiverGroupSettings),
     ),
-    sdiSources: Schema_optionalKey(
+    sdiSources: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    specialRouterSettings: Schema_optionalKey(
+    specialRouterSettings: optionalKey(
       optionalRestJsonMember(SpecialRouterSettings),
     ),
   }),
@@ -10402,144 +10064,211 @@ export const UpdateInputRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateInputRequest = typeof UpdateInputRequest.Type;
 
 export const Input = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    attachedChannels: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    attachedChannels: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    destinations: Schema_optionalKey(
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(InputDestination)),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    inputClass: Schema_optionalKey(optionalRestJsonMember(InputClass)),
-    inputDevices: Schema_optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    inputClass: optionalKey(optionalRestJsonMember(InputClass)),
+    inputDevices: optionalKey(
       optionalRestJsonMember(Schema_Array(InputDeviceSettings)),
     ),
-    inputPartnerIds: Schema_optionalKey(
+    inputPartnerIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    inputSourceType: Schema_optionalKey(
-      optionalRestJsonMember(InputSourceType),
-    ),
-    mediaConnectFlows: Schema_optionalKey(
+    inputSourceType: optionalKey(optionalRestJsonMember(InputSourceType)),
+    mediaConnectFlows: optionalKey(
       optionalRestJsonMember(Schema_Array(MediaConnectFlow)),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    securityGroups: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    securityGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    sources: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(InputSource)),
-    ),
-    state: Schema_optionalKey(optionalRestJsonMember(InputState)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    type: Schema_optionalKey(optionalRestJsonMember(InputType)),
-    srtSettings: Schema_optionalKey(optionalRestJsonMember(SrtSettings)),
-    inputNetworkLocation: Schema_optionalKey(
+    sources: optionalKey(optionalRestJsonMember(Schema_Array(InputSource))),
+    state: optionalKey(optionalRestJsonMember(InputState)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    type: optionalKey(optionalRestJsonMember(InputType)),
+    srtSettings: optionalKey(optionalRestJsonMember(SrtSettings)),
+    inputNetworkLocation: optionalKey(
       optionalRestJsonMember(InputNetworkLocation),
     ),
-    multicastSettings: Schema_optionalKey(
-      optionalRestJsonMember(MulticastSettings),
-    ),
-    smpte2110ReceiverGroupSettings: Schema_optionalKey(
+    multicastSettings: optionalKey(optionalRestJsonMember(MulticastSettings)),
+    smpte2110ReceiverGroupSettings: optionalKey(
       optionalRestJsonMember(Smpte2110ReceiverGroupSettings),
     ),
-    sdiSources: Schema_optionalKey(
+    sdiSources: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    routerSettings: Schema_optionalKey(
-      optionalRestJsonMember(RouterInputSettings),
-    ),
+    routerSettings: optionalKey(optionalRestJsonMember(RouterInputSettings)),
   }).annotate({ identifier: "Input" }),
 );
 
 export type Input = typeof Input.Type;
 
 export const AudioPid = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    dolbyEDecode: Schema_optionalKey(optionalRestJsonMember(AudioDolbyEDecode)),
+  Struct({
+    dolbyEDecode: optionalKey(optionalRestJsonMember(AudioDolbyEDecode)),
     pid: Schema_Number.check(Schema_isFinite()),
-    premixSettings: Schema_optionalKey(
-      optionalRestJsonMember(AudioPreMixerSettings),
-    ),
+    premixSettings: optionalKey(optionalRestJsonMember(AudioPreMixerSettings)),
   }).annotate({ identifier: "AudioPid" }),
 );
 
 export type AudioPid = typeof AudioPid.Type;
 
 export const AudioTrack = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     track: Schema_Number.check(Schema_isFinite()),
-    premixSettings: Schema_optionalKey(
-      optionalRestJsonMember(AudioPreMixerSettings),
-    ),
+    premixSettings: optionalKey(optionalRestJsonMember(AudioPreMixerSettings)),
   }).annotate({ identifier: "AudioTrack" }),
 );
 
 export type AudioTrack = typeof AudioTrack.Type;
 
 export const AudioDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioNormalizationSettings: Schema_optionalKey(
+  Struct({
+    audioNormalizationSettings: optionalKey(
       optionalRestJsonMember(AudioNormalizationSettings),
     ),
     audioSelectorName: Schema_String,
-    audioType: Schema_optionalKey(optionalRestJsonMember(AudioType)),
-    audioTypeControl: Schema_optionalKey(
+    audioType: optionalKey(optionalRestJsonMember(AudioType)),
+    audioTypeControl: optionalKey(
       optionalRestJsonMember(AudioDescriptionAudioTypeControl),
     ),
-    audioWatermarkingSettings: Schema_optionalKey(
+    audioWatermarkingSettings: optionalKey(
       optionalRestJsonMember(AudioWatermarkSettings),
     ),
-    codecSettings: Schema_optionalKey(
-      optionalRestJsonMember(AudioCodecSettings),
-    ),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    languageCodeControl: Schema_optionalKey(
+    codecSettings: optionalKey(optionalRestJsonMember(AudioCodecSettings)),
+    languageCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    languageCodeControl: optionalKey(
       optionalRestJsonMember(AudioDescriptionLanguageCodeControl),
     ),
     name: Schema_String,
-    remixSettings: Schema_optionalKey(optionalRestJsonMember(RemixSettings)),
-    streamName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    audioDashRoles: Schema_optionalKey(
+    remixSettings: optionalKey(optionalRestJsonMember(RemixSettings)),
+    streamName: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioDashRoles: optionalKey(
       optionalRestJsonMember(Schema_Array(DashRoleAudio)),
     ),
-    dvbDashAccessibility: Schema_optionalKey(
+    dvbDashAccessibility: optionalKey(
       optionalRestJsonMember(DvbDashAccessibility),
+    ),
+    aribDynamicAudioTrack: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "AudioDescription" }),
 );
 
 export type AudioDescription = typeof AudioDescription.Type;
 
-export const MediaPackageGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destination: OutputLocationRef,
-    mediapackageV2GroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(MediaPackageV2GroupSettings),
-    ),
-  }).annotate({ identifier: "MediaPackageGroupSettings" }),
-);
-
-export type MediaPackageGroupSettings = typeof MediaPackageGroupSettings.Type;
-
 export const VideoCodecSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    frameCaptureSettings: Schema_optionalKey(
+  Struct({
+    frameCaptureSettings: optionalKey(
       optionalRestJsonMember(FrameCaptureSettings),
     ),
-    h264Settings: Schema_optionalKey(optionalRestJsonMember(H264Settings)),
-    h265Settings: Schema_optionalKey(optionalRestJsonMember(H265Settings)),
-    mpeg2Settings: Schema_optionalKey(optionalRestJsonMember(Mpeg2Settings)),
-    av1Settings: Schema_optionalKey(optionalRestJsonMember(Av1Settings)),
+    h264Settings: optionalKey(optionalRestJsonMember(H264Settings)),
+    h265Settings: optionalKey(optionalRestJsonMember(H265Settings)),
+    mpeg2Settings: optionalKey(optionalRestJsonMember(Mpeg2Settings)),
+    av1Settings: optionalKey(optionalRestJsonMember(Av1Settings)),
   }).annotate({ identifier: "VideoCodecSettings" }),
 );
 
 export type VideoCodecSettings = typeof VideoCodecSettings.Type;
 
+export const CmafIngestGroupSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    destination: OutputLocationRef,
+    nielsenId3Behavior: optionalKey(
+      optionalRestJsonMember(CmafNielsenId3Behavior),
+    ),
+    scte35Type: optionalKey(optionalRestJsonMember(Scte35Type)),
+    segmentLength: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    segmentLengthUnits: optionalKey(
+      optionalRestJsonMember(CmafIngestSegmentLengthUnits),
+    ),
+    sendDelayMs: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    klvBehavior: optionalKey(optionalRestJsonMember(CmafKLVBehavior)),
+    klvNameModifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    nielsenId3NameModifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    scte35NameModifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    id3Behavior: optionalKey(optionalRestJsonMember(CmafId3Behavior)),
+    id3NameModifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    captionLanguageMappings: optionalKey(
+      optionalRestJsonMember(Schema_Array(CmafIngestCaptionLanguageMapping)),
+    ),
+    timedMetadataId3Frame: optionalKey(
+      optionalRestJsonMember(CmafTimedMetadataId3Frame),
+    ),
+    timedMetadataId3Period: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    timedMetadataPassthrough: optionalKey(
+      optionalRestJsonMember(CmafTimedMetadataPassthrough),
+    ),
+    additionalDestinations: optionalKey(
+      optionalRestJsonMember(Schema_Array(AdditionalDestinations)),
+    ),
+    watermarkingSettings: optionalKey(
+      optionalRestJsonMember(CmafIngestWatermarkingSettings),
+    ),
+  }).annotate({ identifier: "CmafIngestGroupSettings" }),
+);
+
+export type CmafIngestGroupSettings = typeof CmafIngestGroupSettings.Type;
+
+export const MediaPackageV2GroupSettings = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      captionLanguageMappings: optionalKey(
+        optionalRestJsonMember(Schema_Array(CaptionLanguageMapping)),
+      ),
+      id3Behavior: optionalKey(optionalRestJsonMember(CmafId3Behavior)),
+      klvBehavior: optionalKey(optionalRestJsonMember(CmafKLVBehavior)),
+      nielsenId3Behavior: optionalKey(
+        optionalRestJsonMember(CmafNielsenId3Behavior),
+      ),
+      scte35Type: optionalKey(optionalRestJsonMember(Scte35Type)),
+      segmentLength: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      segmentLengthUnits: optionalKey(
+        optionalRestJsonMember(CmafIngestSegmentLengthUnits),
+      ),
+      timedMetadataId3Frame: optionalKey(
+        optionalRestJsonMember(CmafTimedMetadataId3Frame),
+      ),
+      timedMetadataId3Period: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      timedMetadataPassthrough: optionalKey(
+        optionalRestJsonMember(CmafTimedMetadataPassthrough),
+      ),
+      additionalDestinations: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(MediaPackageAdditionalDestinations),
+        ),
+      ),
+      watermarkingSettings: optionalKey(
+        optionalRestJsonMember(MediaPackageV2WatermarkingSettings),
+      ),
+      captionLanguageSetting: optionalKey(
+        optionalRestJsonMember(MediaPackageV2CaptionLanguageSetting),
+      ),
+    }).annotate({ identifier: "MediaPackageV2GroupSettings" }),
+);
+
+export type MediaPackageV2GroupSettings =
+  typeof MediaPackageV2GroupSettings.Type;
+
 export const Scte35Descriptor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     scte35DescriptorSettings: Scte35DescriptorSettings,
   }).annotate({ identifier: "Scte35Descriptor" }),
 );
@@ -10547,41 +10276,37 @@ export const Scte35Descriptor = /* @__PURE__ */ initializeSchema(() =>
 export type Scte35Descriptor = typeof Scte35Descriptor.Type;
 
 export const ArchiveOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     containerSettings: ArchiveContainerSettings,
-    extension: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nameModifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    extension: optionalKey(optionalRestJsonMember(Schema_String)),
+    nameModifier: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ArchiveOutputSettings" }),
 );
 
 export type ArchiveOutputSettings = typeof ArchiveOutputSettings.Type;
 
 export const UdpOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bufferMsec: Schema_optionalKey(
+  Struct({
+    bufferMsec: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     containerSettings: UdpContainerSettings,
     destination: OutputLocationRef,
-    fecOutputSettings: Schema_optionalKey(
-      optionalRestJsonMember(FecOutputSettings),
-    ),
+    fecOutputSettings: optionalKey(optionalRestJsonMember(FecOutputSettings)),
   }).annotate({ identifier: "UdpOutputSettings" }),
 );
 
 export type UdpOutputSettings = typeof UdpOutputSettings.Type;
 
 export const SrtOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bufferMsec: Schema_optionalKey(
+  Struct({
+    bufferMsec: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     containerSettings: UdpContainerSettings,
     destination: OutputLocationRef,
-    encryptionType: Schema_optionalKey(
-      optionalRestJsonMember(SrtEncryptionType),
-    ),
-    latency: Schema_optionalKey(
+    encryptionType: optionalKey(optionalRestJsonMember(SrtEncryptionType)),
+    latency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "SrtOutputSettings" }),
@@ -10591,8 +10316,8 @@ export type SrtOutputSettings = typeof SrtOutputSettings.Type;
 
 export const MediaConnectRouterOutputSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      connectedRouterInputs: Schema_optionalKey(
+    Struct({
+      connectedRouterInputs: optionalKey(
         optionalRestJsonMember(MediaConnectRouterOutputConnectionMap),
       ),
       containerSettings: MediaConnectRouterContainerSettings,
@@ -10604,21 +10329,21 @@ export type MediaConnectRouterOutputSettings =
   typeof MediaConnectRouterOutputSettings.Type;
 
 export const HlsOutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    h265PackagingType: Schema_optionalKey(
+  Struct({
+    h265PackagingType: optionalKey(
       optionalRestJsonMember(HlsH265PackagingType),
     ),
     hlsSettings: HlsSettings,
-    nameModifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    segmentModifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nameModifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    segmentModifier: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "HlsOutputSettings" }),
 );
 
 export type HlsOutputSettings = typeof HlsOutputSettings.Type;
 
 export const CreateInputResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    input: Schema_optionalKey(optionalRestJsonMember(Input)),
+  Struct({
+    input: optionalKey(optionalRestJsonMember(Input)),
   }),
 );
 
@@ -10630,9 +10355,9 @@ export type CreatePartnerInputResponseContent =
   typeof CreatePartnerInputResponseContent.Type;
 
 export const ListInputsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inputs: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Input))),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    inputs: optionalKey(optionalRestJsonMember(Schema_Array(Input))),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -10643,91 +10368,47 @@ export const UpdateInputResponseContent = CreateInputResponseContent;
 export type UpdateInputResponseContent = typeof UpdateInputResponseContent.Type;
 
 export const AudioPidSelection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     pid: Schema_Number.check(Schema_isFinite()),
-    pids: Schema_optionalKey(optionalRestJsonMember(Schema_Array(AudioPid))),
+    pids: optionalKey(optionalRestJsonMember(Schema_Array(AudioPid))),
   }).annotate({ identifier: "AudioPidSelection" }),
 );
 
 export type AudioPidSelection = typeof AudioPidSelection.Type;
 
 export const AudioTrackSelection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     tracks: Schema_Array(AudioTrack),
-    dolbyEDecode: Schema_optionalKey(optionalRestJsonMember(AudioDolbyEDecode)),
+    dolbyEDecode: optionalKey(optionalRestJsonMember(AudioDolbyEDecode)),
   }).annotate({ identifier: "AudioTrackSelection" }),
 );
 
 export type AudioTrackSelection = typeof AudioTrackSelection.Type;
 
-export const OutputGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    archiveGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(ArchiveGroupSettings),
-    ),
-    frameCaptureGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(FrameCaptureGroupSettings),
-    ),
-    hlsGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(HlsGroupSettings),
-    ),
-    mediaPackageGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(MediaPackageGroupSettings),
-    ),
-    msSmoothGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(MsSmoothGroupSettings),
-    ),
-    multiplexGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(MultiplexGroupSettings),
-    ),
-    rtmpGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(RtmpGroupSettings),
-    ),
-    udpGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(UdpGroupSettings),
-    ),
-    cmafIngestGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(CmafIngestGroupSettings),
-    ),
-    srtGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(SrtGroupSettings),
-    ),
-    mediaConnectRouterGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(MediaConnectRouterGroupSettings),
-    ),
-  }).annotate({ identifier: "OutputGroupSettings" }),
-);
-
-export type OutputGroupSettings = typeof OutputGroupSettings.Type;
-
 export const VideoDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    codecSettings: Schema_optionalKey(
-      optionalRestJsonMember(VideoCodecSettings),
-    ),
-    height: Schema_optionalKey(
+  Struct({
+    codecSettings: optionalKey(optionalRestJsonMember(VideoCodecSettings)),
+    height: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     name: Schema_String,
-    respondToAfd: Schema_optionalKey(
+    respondToAfd: optionalKey(
       optionalRestJsonMember(VideoDescriptionRespondToAfd),
     ),
-    scalingBehavior: Schema_optionalKey(
+    scalingBehavior: optionalKey(
       optionalRestJsonMember(VideoDescriptionScalingBehavior),
     ),
-    sharpness: Schema_optionalKey(
+    sharpness: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    cropRectangle: Schema_optionalKey(
+    cropRectangle: optionalKey(optionalRestJsonMember(VideoPositionRectangle)),
+    outputPositionRectangle: optionalKey(
       optionalRestJsonMember(VideoPositionRectangle),
     ),
-    outputPositionRectangle: Schema_optionalKey(
-      optionalRestJsonMember(VideoPositionRectangle),
-    ),
-    border: Schema_optionalKey(
+    border: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "VideoDescription" }),
@@ -10735,9 +10416,20 @@ export const VideoDescription = /* @__PURE__ */ initializeSchema(() =>
 
 export type VideoDescription = typeof VideoDescription.Type;
 
+export const MediaPackageGroupSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    destination: OutputLocationRef,
+    mediapackageV2GroupSettings: optionalKey(
+      optionalRestJsonMember(MediaPackageV2GroupSettings),
+    ),
+  }).annotate({ identifier: "MediaPackageGroupSettings" }),
+);
+
+export type MediaPackageGroupSettings = typeof MediaPackageGroupSettings.Type;
+
 export const Scte35TimeSignalScheduleActionSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       scte35Descriptors: Schema_Array(Scte35Descriptor),
     }).annotate({ identifier: "Scte35TimeSignalScheduleActionSettings" }),
   );
@@ -10746,38 +10438,30 @@ export type Scte35TimeSignalScheduleActionSettings =
   typeof Scte35TimeSignalScheduleActionSettings.Type;
 
 export const OutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    archiveOutputSettings: Schema_optionalKey(
+  Struct({
+    archiveOutputSettings: optionalKey(
       optionalRestJsonMember(ArchiveOutputSettings),
     ),
-    frameCaptureOutputSettings: Schema_optionalKey(
+    frameCaptureOutputSettings: optionalKey(
       optionalRestJsonMember(FrameCaptureOutputSettings),
     ),
-    hlsOutputSettings: Schema_optionalKey(
-      optionalRestJsonMember(HlsOutputSettings),
-    ),
-    mediaPackageOutputSettings: Schema_optionalKey(
+    hlsOutputSettings: optionalKey(optionalRestJsonMember(HlsOutputSettings)),
+    mediaPackageOutputSettings: optionalKey(
       optionalRestJsonMember(MediaPackageOutputSettings),
     ),
-    msSmoothOutputSettings: Schema_optionalKey(
+    msSmoothOutputSettings: optionalKey(
       optionalRestJsonMember(MsSmoothOutputSettings),
     ),
-    multiplexOutputSettings: Schema_optionalKey(
+    multiplexOutputSettings: optionalKey(
       optionalRestJsonMember(MultiplexOutputSettings),
     ),
-    rtmpOutputSettings: Schema_optionalKey(
-      optionalRestJsonMember(RtmpOutputSettings),
-    ),
-    udpOutputSettings: Schema_optionalKey(
-      optionalRestJsonMember(UdpOutputSettings),
-    ),
-    cmafIngestOutputSettings: Schema_optionalKey(
+    rtmpOutputSettings: optionalKey(optionalRestJsonMember(RtmpOutputSettings)),
+    udpOutputSettings: optionalKey(optionalRestJsonMember(UdpOutputSettings)),
+    cmafIngestOutputSettings: optionalKey(
       optionalRestJsonMember(CmafIngestOutputSettings),
     ),
-    srtOutputSettings: Schema_optionalKey(
-      optionalRestJsonMember(SrtOutputSettings),
-    ),
-    mediaConnectRouterOutputSettings: Schema_optionalKey(
+    srtOutputSettings: optionalKey(optionalRestJsonMember(SrtOutputSettings)),
+    mediaConnectRouterOutputSettings: optionalKey(
       optionalRestJsonMember(MediaConnectRouterOutputSettings),
     ),
   }).annotate({ identifier: "OutputSettings" }),
@@ -10786,17 +10470,15 @@ export const OutputSettings = /* @__PURE__ */ initializeSchema(() =>
 export type OutputSettings = typeof OutputSettings.Type;
 
 export const AudioSelectorSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioHlsRenditionSelection: Schema_optionalKey(
+  Struct({
+    audioHlsRenditionSelection: optionalKey(
       optionalRestJsonMember(AudioHlsRenditionSelection),
     ),
-    audioLanguageSelection: Schema_optionalKey(
+    audioLanguageSelection: optionalKey(
       optionalRestJsonMember(AudioLanguageSelection),
     ),
-    audioPidSelection: Schema_optionalKey(
-      optionalRestJsonMember(AudioPidSelection),
-    ),
-    audioTrackSelection: Schema_optionalKey(
+    audioPidSelection: optionalKey(optionalRestJsonMember(AudioPidSelection)),
+    audioTrackSelection: optionalKey(
       optionalRestJsonMember(AudioTrackSelection),
     ),
   }).annotate({ identifier: "AudioSelectorSettings" }),
@@ -10804,57 +10486,89 @@ export const AudioSelectorSettings = /* @__PURE__ */ initializeSchema(() =>
 
 export type AudioSelectorSettings = typeof AudioSelectorSettings.Type;
 
+export const OutputGroupSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    archiveGroupSettings: optionalKey(
+      optionalRestJsonMember(ArchiveGroupSettings),
+    ),
+    frameCaptureGroupSettings: optionalKey(
+      optionalRestJsonMember(FrameCaptureGroupSettings),
+    ),
+    hlsGroupSettings: optionalKey(optionalRestJsonMember(HlsGroupSettings)),
+    mediaPackageGroupSettings: optionalKey(
+      optionalRestJsonMember(MediaPackageGroupSettings),
+    ),
+    msSmoothGroupSettings: optionalKey(
+      optionalRestJsonMember(MsSmoothGroupSettings),
+    ),
+    multiplexGroupSettings: optionalKey(
+      optionalRestJsonMember(MultiplexGroupSettings),
+    ),
+    rtmpGroupSettings: optionalKey(optionalRestJsonMember(RtmpGroupSettings)),
+    udpGroupSettings: optionalKey(optionalRestJsonMember(UdpGroupSettings)),
+    cmafIngestGroupSettings: optionalKey(
+      optionalRestJsonMember(CmafIngestGroupSettings),
+    ),
+    srtGroupSettings: optionalKey(optionalRestJsonMember(SrtGroupSettings)),
+    mediaConnectRouterGroupSettings: optionalKey(
+      optionalRestJsonMember(MediaConnectRouterGroupSettings),
+    ),
+  }).annotate({ identifier: "OutputGroupSettings" }),
+);
+
+export type OutputGroupSettings = typeof OutputGroupSettings.Type;
+
 export const ScheduleActionSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    hlsId3SegmentTaggingSettings: Schema_optionalKey(
+  Struct({
+    hlsId3SegmentTaggingSettings: optionalKey(
       optionalRestJsonMember(HlsId3SegmentTaggingScheduleActionSettings),
     ),
-    hlsTimedMetadataSettings: Schema_optionalKey(
+    hlsTimedMetadataSettings: optionalKey(
       optionalRestJsonMember(HlsTimedMetadataScheduleActionSettings),
     ),
-    inputPrepareSettings: Schema_optionalKey(
+    inputPrepareSettings: optionalKey(
       optionalRestJsonMember(InputPrepareScheduleActionSettings),
     ),
-    inputSwitchSettings: Schema_optionalKey(
+    inputSwitchSettings: optionalKey(
       optionalRestJsonMember(InputSwitchScheduleActionSettings),
     ),
-    motionGraphicsImageActivateSettings: Schema_optionalKey(
+    motionGraphicsImageActivateSettings: optionalKey(
       optionalRestJsonMember(MotionGraphicsActivateScheduleActionSettings),
     ),
-    motionGraphicsImageDeactivateSettings: Schema_optionalKey(
+    motionGraphicsImageDeactivateSettings: optionalKey(
       optionalRestJsonMember(MotionGraphicsDeactivateScheduleActionSettings),
     ),
-    pauseStateSettings: Schema_optionalKey(
+    pauseStateSettings: optionalKey(
       optionalRestJsonMember(PauseStateScheduleActionSettings),
     ),
-    scte35InputSettings: Schema_optionalKey(
+    scte35InputSettings: optionalKey(
       optionalRestJsonMember(Scte35InputScheduleActionSettings),
     ),
-    scte35ReturnToNetworkSettings: Schema_optionalKey(
+    scte35ReturnToNetworkSettings: optionalKey(
       optionalRestJsonMember(Scte35ReturnToNetworkScheduleActionSettings),
     ),
-    scte35SpliceInsertSettings: Schema_optionalKey(
+    scte35SpliceInsertSettings: optionalKey(
       optionalRestJsonMember(Scte35SpliceInsertScheduleActionSettings),
     ),
-    scte35TimeSignalSettings: Schema_optionalKey(
+    scte35TimeSignalSettings: optionalKey(
       optionalRestJsonMember(Scte35TimeSignalScheduleActionSettings),
     ),
-    staticImageActivateSettings: Schema_optionalKey(
+    staticImageActivateSettings: optionalKey(
       optionalRestJsonMember(StaticImageActivateScheduleActionSettings),
     ),
-    staticImageDeactivateSettings: Schema_optionalKey(
+    staticImageDeactivateSettings: optionalKey(
       optionalRestJsonMember(StaticImageDeactivateScheduleActionSettings),
     ),
-    staticImageOutputActivateSettings: Schema_optionalKey(
+    staticImageOutputActivateSettings: optionalKey(
       optionalRestJsonMember(StaticImageOutputActivateScheduleActionSettings),
     ),
-    staticImageOutputDeactivateSettings: Schema_optionalKey(
+    staticImageOutputDeactivateSettings: optionalKey(
       optionalRestJsonMember(StaticImageOutputDeactivateScheduleActionSettings),
     ),
-    id3SegmentTaggingSettings: Schema_optionalKey(
+    id3SegmentTaggingSettings: optionalKey(
       optionalRestJsonMember(Id3SegmentTaggingScheduleActionSettings),
     ),
-    timedMetadataSettings: Schema_optionalKey(
+    timedMetadataSettings: optionalKey(
       optionalRestJsonMember(TimedMetadataScheduleActionSettings),
     ),
   }).annotate({ identifier: "ScheduleActionSettings" }),
@@ -10863,27 +10577,25 @@ export const ScheduleActionSettings = /* @__PURE__ */ initializeSchema(() =>
 export type ScheduleActionSettings = typeof ScheduleActionSettings.Type;
 
 export const Output = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDescriptionNames: Schema_optionalKey(
+  Struct({
+    audioDescriptionNames: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    captionDescriptionNames: Schema_optionalKey(
+    captionDescriptionNames: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    outputName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    outputName: optionalKey(optionalRestJsonMember(Schema_String)),
     outputSettings: OutputSettings,
-    videoDescriptionName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    videoDescriptionName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Output" }),
 );
 
 export type Output = typeof Output.Type;
 
 export const AudioSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
-    selectorSettings: Schema_optionalKey(
+    selectorSettings: optionalKey(
       optionalRestJsonMember(AudioSelectorSettings),
     ),
   }).annotate({ identifier: "AudioSelector" }),
@@ -10892,7 +10604,7 @@ export const AudioSelector = /* @__PURE__ */ initializeSchema(() =>
 export type AudioSelector = typeof AudioSelector.Type;
 
 export const ScheduleAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     actionName: Schema_String,
     scheduleActionSettings: ScheduleActionSettings,
     scheduleActionStartSettings: ScheduleActionStartSettings,
@@ -10902,8 +10614,8 @@ export const ScheduleAction = /* @__PURE__ */ initializeSchema(() =>
 export type ScheduleAction = typeof ScheduleAction.Type;
 
 export const OutputGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
     outputGroupSettings: OutputGroupSettings,
     outputs: Schema_Array(Output),
   }).annotate({ identifier: "OutputGroup" }),
@@ -10912,36 +10624,32 @@ export const OutputGroup = /* @__PURE__ */ initializeSchema(() =>
 export type OutputGroup = typeof OutputGroup.Type;
 
 export const InputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioSelectors: Schema_optionalKey(
+  Struct({
+    audioSelectors: optionalKey(
       optionalRestJsonMember(Schema_Array(AudioSelector)),
     ),
-    captionSelectors: Schema_optionalKey(
+    captionSelectors: optionalKey(
       optionalRestJsonMember(Schema_Array(CaptionSelector)),
     ),
-    deblockFilter: Schema_optionalKey(
-      optionalRestJsonMember(InputDeblockFilter),
-    ),
-    denoiseFilter: Schema_optionalKey(
-      optionalRestJsonMember(InputDenoiseFilter),
-    ),
-    filterStrength: Schema_optionalKey(
+    deblockFilter: optionalKey(optionalRestJsonMember(InputDeblockFilter)),
+    denoiseFilter: optionalKey(optionalRestJsonMember(InputDenoiseFilter)),
+    filterStrength: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    inputFilter: Schema_optionalKey(optionalRestJsonMember(InputFilter)),
-    networkInputSettings: Schema_optionalKey(
+    inputFilter: optionalKey(optionalRestJsonMember(InputFilter)),
+    networkInputSettings: optionalKey(
       optionalRestJsonMember(NetworkInputSettings),
     ),
-    scte35Pid: Schema_optionalKey(
+    scte35Pid: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    smpte2038DataPreference: Schema_optionalKey(
+    smpte2038DataPreference: optionalKey(
       optionalRestJsonMember(Smpte2038DataPreference),
     ),
-    sourceEndBehavior: Schema_optionalKey(
+    sourceEndBehavior: optionalKey(
       optionalRestJsonMember(InputSourceEndBehavior),
     ),
-    videoSelector: Schema_optionalKey(optionalRestJsonMember(VideoSelector)),
+    videoSelector: optionalKey(optionalRestJsonMember(VideoSelector)),
   }).annotate({ identifier: "InputSettings" }),
 );
 
@@ -10949,9 +10657,9 @@ export type InputSettings = typeof InputSettings.Type;
 
 export const DescribeScheduleResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      scheduleActions: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      scheduleActions: optionalKey(
         optionalRestJsonMember(Schema_Array(ScheduleAction)),
       ),
     }),
@@ -10962,7 +10670,7 @@ export type DescribeScheduleResponseContent =
 
 export const BatchScheduleActionCreateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       scheduleActions: Schema_Array(ScheduleAction),
     }).annotate({ identifier: "BatchScheduleActionCreateRequest" }),
   );
@@ -10972,7 +10680,7 @@ export type BatchScheduleActionCreateRequest =
 
 export const BatchScheduleActionCreateResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       scheduleActions: Schema_Array(ScheduleAction),
     }).annotate({ identifier: "BatchScheduleActionCreateResult" }),
 );
@@ -10982,7 +10690,7 @@ export type BatchScheduleActionCreateResult =
 
 export const BatchScheduleActionDeleteResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       scheduleActions: Schema_Array(ScheduleAction),
     }).annotate({ identifier: "BatchScheduleActionDeleteResult" }),
 );
@@ -10991,35 +10699,31 @@ export type BatchScheduleActionDeleteResult =
   typeof BatchScheduleActionDeleteResult.Type;
 
 export const EncoderSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     audioDescriptions: Schema_Array(AudioDescription),
-    availBlanking: Schema_optionalKey(optionalRestJsonMember(AvailBlanking)),
-    availConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(AvailConfiguration),
-    ),
-    blackoutSlate: Schema_optionalKey(optionalRestJsonMember(BlackoutSlate)),
-    captionDescriptions: Schema_optionalKey(
+    availBlanking: optionalKey(optionalRestJsonMember(AvailBlanking)),
+    availConfiguration: optionalKey(optionalRestJsonMember(AvailConfiguration)),
+    blackoutSlate: optionalKey(optionalRestJsonMember(BlackoutSlate)),
+    captionDescriptions: optionalKey(
       optionalRestJsonMember(Schema_Array(CaptionDescription)),
     ),
-    featureActivations: Schema_optionalKey(
-      optionalRestJsonMember(FeatureActivations),
-    ),
-    globalConfiguration: Schema_optionalKey(
+    featureActivations: optionalKey(optionalRestJsonMember(FeatureActivations)),
+    globalConfiguration: optionalKey(
       optionalRestJsonMember(GlobalConfiguration),
     ),
-    motionGraphicsConfiguration: Schema_optionalKey(
+    motionGraphicsConfiguration: optionalKey(
       optionalRestJsonMember(MotionGraphicsConfiguration),
     ),
-    nielsenConfiguration: Schema_optionalKey(
+    nielsenConfiguration: optionalKey(
       optionalRestJsonMember(NielsenConfiguration),
     ),
     outputGroups: Schema_Array(OutputGroup),
     timecodeConfig: TimecodeConfig,
     videoDescriptions: Schema_Array(VideoDescription),
-    thumbnailConfiguration: Schema_optionalKey(
+    thumbnailConfiguration: optionalKey(
       optionalRestJsonMember(ThumbnailConfiguration),
     ),
-    colorCorrectionSettings: Schema_optionalKey(
+    colorCorrectionSettings: optionalKey(
       optionalRestJsonMember(ColorCorrectionSettings),
     ),
   }).annotate({ identifier: "EncoderSettings" }),
@@ -11028,16 +10732,14 @@ export const EncoderSettings = /* @__PURE__ */ initializeSchema(() =>
 export type EncoderSettings = typeof EncoderSettings.Type;
 
 export const InputAttachment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    automaticInputFailoverSettings: Schema_optionalKey(
+  Struct({
+    automaticInputFailoverSettings: optionalKey(
       optionalRestJsonMember(AutomaticInputFailoverSettings),
     ),
-    inputAttachmentName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    inputId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    inputSettings: Schema_optionalKey(optionalRestJsonMember(InputSettings)),
-    logicalInterfaceNames: Schema_optionalKey(
+    inputAttachmentName: optionalKey(optionalRestJsonMember(Schema_String)),
+    inputId: optionalKey(optionalRestJsonMember(Schema_String)),
+    inputSettings: optionalKey(optionalRestJsonMember(InputSettings)),
+    logicalInterfaceNames: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "InputAttachment" }),
@@ -11046,12 +10748,12 @@ export const InputAttachment = /* @__PURE__ */ initializeSchema(() =>
 export type InputAttachment = typeof InputAttachment.Type;
 
 export const BatchUpdateScheduleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ChannelId: Schema_String,
-    creates: Schema_optionalKey(
+    creates: optionalKey(
       optionalRestJsonMember(BatchScheduleActionCreateRequest),
     ),
-    deletes: Schema_optionalKey(
+    deletes: optionalKey(
       optionalRestJsonMember(BatchScheduleActionDeleteRequest),
     ),
   }),
@@ -11061,11 +10763,11 @@ export type BatchUpdateScheduleRequest = typeof BatchUpdateScheduleRequest.Type;
 
 export const BatchUpdateScheduleResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      creates: Schema_optionalKey(
+    Struct({
+      creates: optionalKey(
         optionalRestJsonMember(BatchScheduleActionCreateResult),
       ),
-      deletes: Schema_optionalKey(
+      deletes: optionalKey(
         optionalRestJsonMember(BatchScheduleActionDeleteResult),
       ),
     }),
@@ -11075,48 +10777,41 @@ export type BatchUpdateScheduleResponseContent =
   typeof BatchUpdateScheduleResponseContent.Type;
 
 export const CreateChannelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cdiInputSpecification: Schema_optionalKey(
+  Struct({
+    cdiInputSpecification: optionalKey(
       optionalRestJsonMember(CdiInputSpecification),
     ),
-    channelClass: Schema_optionalKey(optionalRestJsonMember(ChannelClass)),
-    destinations: Schema_optionalKey(
+    channelClass: optionalKey(optionalRestJsonMember(ChannelClass)),
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputDestination)),
     ),
-    encoderSettings: Schema_optionalKey(
-      optionalRestJsonMember(EncoderSettings),
-    ),
-    inputAttachments: Schema_optionalKey(
+    encoderSettings: optionalKey(optionalRestJsonMember(EncoderSettings)),
+    inputAttachments: optionalKey(
       optionalRestJsonMember(Schema_Array(InputAttachment)),
     ),
-    inputSpecification: Schema_optionalKey(
-      optionalRestJsonMember(InputSpecification),
-    ),
-    logLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
-    maintenance: Schema_optionalKey(
-      optionalRestJsonMember(MaintenanceCreateSettings),
-    ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    requestId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    reserved: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    vpc: Schema_optionalKey(optionalRestJsonMember(VpcOutputSettings)),
-    anywhereSettings: Schema_optionalKey(
-      optionalRestJsonMember(AnywhereSettings),
-    ),
-    channelEngineVersion: Schema_optionalKey(
+    inputSpecification: optionalKey(optionalRestJsonMember(InputSpecification)),
+    logLevel: optionalKey(optionalRestJsonMember(LogLevel)),
+    maintenance: optionalKey(optionalRestJsonMember(MaintenanceCreateSettings)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    requestId: optionalKey(optionalRestJsonMember(Schema_String)),
+    reserved: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    vpc: optionalKey(optionalRestJsonMember(VpcOutputSettings)),
+    anywhereSettings: optionalKey(optionalRestJsonMember(AnywhereSettings)),
+    channelEngineVersion: optionalKey(
       optionalRestJsonMember(ChannelEngineVersionRequest),
     ),
-    dryRun: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    linkedChannelSettings: Schema_optionalKey(
+    dryRun: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    linkedChannelSettings: optionalKey(
       optionalRestJsonMember(LinkedChannelSettings),
     ),
-    channelSecurityGroups: Schema_optionalKey(
+    channelSecurityGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    inferenceSettings: Schema_optionalKey(
-      optionalRestJsonMember(InferenceSettings),
+    inferenceSettings: optionalKey(optionalRestJsonMember(InferenceSettings)),
+    jpegXsInputSpecification: optionalKey(
+      optionalRestJsonMember(JpegXsInputSpecification),
     ),
   }),
 );
@@ -11125,59 +10820,56 @@ export type CreateChannelRequest = typeof CreateChannelRequest.Type;
 
 export const DeleteChannelResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      cdiInputSpecification: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      cdiInputSpecification: optionalKey(
         optionalRestJsonMember(CdiInputSpecification),
       ),
-      channelClass: Schema_optionalKey(optionalRestJsonMember(ChannelClass)),
-      destinations: Schema_optionalKey(
+      channelClass: optionalKey(optionalRestJsonMember(ChannelClass)),
+      destinations: optionalKey(
         optionalRestJsonMember(Schema_Array(OutputDestination)),
       ),
-      egressEndpoints: Schema_optionalKey(
+      egressEndpoints: optionalKey(
         optionalRestJsonMember(Schema_Array(ChannelEgressEndpoint)),
       ),
-      encoderSettings: Schema_optionalKey(
-        optionalRestJsonMember(EncoderSettings),
-      ),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      inputAttachments: Schema_optionalKey(
+      encoderSettings: optionalKey(optionalRestJsonMember(EncoderSettings)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      inputAttachments: optionalKey(
         optionalRestJsonMember(Schema_Array(InputAttachment)),
       ),
-      inputSpecification: Schema_optionalKey(
+      inputSpecification: optionalKey(
         optionalRestJsonMember(InputSpecification),
       ),
-      logLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
-      maintenance: Schema_optionalKey(
-        optionalRestJsonMember(MaintenanceStatus),
-      ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      pipelineDetails: Schema_optionalKey(
+      logLevel: optionalKey(optionalRestJsonMember(LogLevel)),
+      maintenance: optionalKey(optionalRestJsonMember(MaintenanceStatus)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      pipelineDetails: optionalKey(
         optionalRestJsonMember(Schema_Array(PipelineDetail)),
       ),
-      pipelinesRunningCount: Schema_optionalKey(
+      pipelinesRunningCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      state: Schema_optionalKey(optionalRestJsonMember(ChannelState)),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      vpc: Schema_optionalKey(
-        optionalRestJsonMember(VpcOutputSettingsDescription),
-      ),
-      anywhereSettings: Schema_optionalKey(
+      roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(ChannelState)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      vpc: optionalKey(optionalRestJsonMember(VpcOutputSettingsDescription)),
+      anywhereSettings: optionalKey(
         optionalRestJsonMember(DescribeAnywhereSettings),
       ),
-      channelEngineVersion: Schema_optionalKey(
+      channelEngineVersion: optionalKey(
         optionalRestJsonMember(ChannelEngineVersionResponse),
       ),
-      linkedChannelSettings: Schema_optionalKey(
+      linkedChannelSettings: optionalKey(
         optionalRestJsonMember(DescribeLinkedChannelSettings),
       ),
-      channelSecurityGroups: Schema_optionalKey(
+      channelSecurityGroups: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      inferenceSettings: Schema_optionalKey(
+      inferenceSettings: optionalKey(
         optionalRestJsonMember(DescribeInferenceSettings),
+      ),
+      jpegXsInputSpecification: optionalKey(
+        optionalRestJsonMember(JpegXsInputSpecification),
       ),
     }),
 );
@@ -11192,62 +10884,57 @@ export type DescribeChannelResponseContent =
 
 export const RestartChannelPipelinesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      cdiInputSpecification: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      cdiInputSpecification: optionalKey(
         optionalRestJsonMember(CdiInputSpecification),
       ),
-      channelClass: Schema_optionalKey(optionalRestJsonMember(ChannelClass)),
-      destinations: Schema_optionalKey(
+      channelClass: optionalKey(optionalRestJsonMember(ChannelClass)),
+      destinations: optionalKey(
         optionalRestJsonMember(Schema_Array(OutputDestination)),
       ),
-      egressEndpoints: Schema_optionalKey(
+      egressEndpoints: optionalKey(
         optionalRestJsonMember(Schema_Array(ChannelEgressEndpoint)),
       ),
-      encoderSettings: Schema_optionalKey(
-        optionalRestJsonMember(EncoderSettings),
-      ),
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      inputAttachments: Schema_optionalKey(
+      encoderSettings: optionalKey(optionalRestJsonMember(EncoderSettings)),
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
+      inputAttachments: optionalKey(
         optionalRestJsonMember(Schema_Array(InputAttachment)),
       ),
-      inputSpecification: Schema_optionalKey(
+      inputSpecification: optionalKey(
         optionalRestJsonMember(InputSpecification),
       ),
-      logLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
-      maintenance: Schema_optionalKey(
-        optionalRestJsonMember(MaintenanceStatus),
-      ),
-      maintenanceStatus: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      pipelineDetails: Schema_optionalKey(
+      logLevel: optionalKey(optionalRestJsonMember(LogLevel)),
+      maintenance: optionalKey(optionalRestJsonMember(MaintenanceStatus)),
+      maintenanceStatus: optionalKey(optionalRestJsonMember(Schema_String)),
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      pipelineDetails: optionalKey(
         optionalRestJsonMember(Schema_Array(PipelineDetail)),
       ),
-      pipelinesRunningCount: Schema_optionalKey(
+      pipelinesRunningCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      state: Schema_optionalKey(optionalRestJsonMember(ChannelState)),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      vpc: Schema_optionalKey(
-        optionalRestJsonMember(VpcOutputSettingsDescription),
-      ),
-      anywhereSettings: Schema_optionalKey(
+      roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      state: optionalKey(optionalRestJsonMember(ChannelState)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      vpc: optionalKey(optionalRestJsonMember(VpcOutputSettingsDescription)),
+      anywhereSettings: optionalKey(
         optionalRestJsonMember(DescribeAnywhereSettings),
       ),
-      channelEngineVersion: Schema_optionalKey(
+      channelEngineVersion: optionalKey(
         optionalRestJsonMember(ChannelEngineVersionResponse),
       ),
-      linkedChannelSettings: Schema_optionalKey(
+      linkedChannelSettings: optionalKey(
         optionalRestJsonMember(DescribeLinkedChannelSettings),
       ),
-      channelSecurityGroups: Schema_optionalKey(
+      channelSecurityGroups: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      inferenceSettings: Schema_optionalKey(
+      inferenceSettings: optionalKey(
         optionalRestJsonMember(DescribeInferenceSettings),
+      ),
+      jpegXsInputSpecification: optionalKey(
+        optionalRestJsonMember(JpegXsInputSpecification),
       ),
     }),
   );
@@ -11265,47 +10952,40 @@ export const StopChannelResponseContent = DeleteChannelResponseContent;
 export type StopChannelResponseContent = typeof StopChannelResponseContent.Type;
 
 export const UpdateChannelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cdiInputSpecification: Schema_optionalKey(
+  Struct({
+    cdiInputSpecification: optionalKey(
       optionalRestJsonMember(CdiInputSpecification),
     ),
     ChannelId: Schema_String,
-    destinations: Schema_optionalKey(
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputDestination)),
     ),
-    encoderSettings: Schema_optionalKey(
-      optionalRestJsonMember(EncoderSettings),
-    ),
-    inputAttachments: Schema_optionalKey(
+    encoderSettings: optionalKey(optionalRestJsonMember(EncoderSettings)),
+    inputAttachments: optionalKey(
       optionalRestJsonMember(Schema_Array(InputAttachment)),
     ),
-    inputSpecification: Schema_optionalKey(
-      optionalRestJsonMember(InputSpecification),
-    ),
-    logLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
-    maintenance: Schema_optionalKey(
-      optionalRestJsonMember(MaintenanceUpdateSettings),
-    ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    channelEngineVersion: Schema_optionalKey(
+    inputSpecification: optionalKey(optionalRestJsonMember(InputSpecification)),
+    logLevel: optionalKey(optionalRestJsonMember(LogLevel)),
+    maintenance: optionalKey(optionalRestJsonMember(MaintenanceUpdateSettings)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    channelEngineVersion: optionalKey(
       optionalRestJsonMember(ChannelEngineVersionRequest),
     ),
-    dryRun: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    anywhereSettings: Schema_optionalKey(
-      optionalRestJsonMember(AnywhereSettings),
-    ),
-    linkedChannelSettings: Schema_optionalKey(
+    dryRun: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    anywhereSettings: optionalKey(optionalRestJsonMember(AnywhereSettings)),
+    linkedChannelSettings: optionalKey(
       optionalRestJsonMember(LinkedChannelSettings),
     ),
-    channelSecurityGroups: Schema_optionalKey(
+    channelSecurityGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    inferenceSettings: Schema_optionalKey(
-      optionalRestJsonMember(InferenceSettings),
-    ),
-    specialRouterSettings: Schema_optionalKey(
+    inferenceSettings: optionalKey(optionalRestJsonMember(InferenceSettings)),
+    specialRouterSettings: optionalKey(
       optionalRestJsonMember(SpecialRouterSettings),
+    ),
+    jpegXsInputSpecification: optionalKey(
+      optionalRestJsonMember(JpegXsInputSpecification),
     ),
   }),
 );
@@ -11313,57 +10993,54 @@ export const UpdateChannelRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateChannelRequest = typeof UpdateChannelRequest.Type;
 
 export const Channel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    cdiInputSpecification: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    cdiInputSpecification: optionalKey(
       optionalRestJsonMember(CdiInputSpecification),
     ),
-    channelClass: Schema_optionalKey(optionalRestJsonMember(ChannelClass)),
-    destinations: Schema_optionalKey(
+    channelClass: optionalKey(optionalRestJsonMember(ChannelClass)),
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputDestination)),
     ),
-    egressEndpoints: Schema_optionalKey(
+    egressEndpoints: optionalKey(
       optionalRestJsonMember(Schema_Array(ChannelEgressEndpoint)),
     ),
-    encoderSettings: Schema_optionalKey(
-      optionalRestJsonMember(EncoderSettings),
-    ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    inputAttachments: Schema_optionalKey(
+    encoderSettings: optionalKey(optionalRestJsonMember(EncoderSettings)),
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    inputAttachments: optionalKey(
       optionalRestJsonMember(Schema_Array(InputAttachment)),
     ),
-    inputSpecification: Schema_optionalKey(
-      optionalRestJsonMember(InputSpecification),
-    ),
-    logLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
-    maintenance: Schema_optionalKey(optionalRestJsonMember(MaintenanceStatus)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pipelineDetails: Schema_optionalKey(
+    inputSpecification: optionalKey(optionalRestJsonMember(InputSpecification)),
+    logLevel: optionalKey(optionalRestJsonMember(LogLevel)),
+    maintenance: optionalKey(optionalRestJsonMember(MaintenanceStatus)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    pipelineDetails: optionalKey(
       optionalRestJsonMember(Schema_Array(PipelineDetail)),
     ),
-    pipelinesRunningCount: Schema_optionalKey(
+    pipelinesRunningCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    state: Schema_optionalKey(optionalRestJsonMember(ChannelState)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    vpc: Schema_optionalKey(
-      optionalRestJsonMember(VpcOutputSettingsDescription),
-    ),
-    anywhereSettings: Schema_optionalKey(
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    state: optionalKey(optionalRestJsonMember(ChannelState)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    vpc: optionalKey(optionalRestJsonMember(VpcOutputSettingsDescription)),
+    anywhereSettings: optionalKey(
       optionalRestJsonMember(DescribeAnywhereSettings),
     ),
-    channelEngineVersion: Schema_optionalKey(
+    channelEngineVersion: optionalKey(
       optionalRestJsonMember(ChannelEngineVersionResponse),
     ),
-    linkedChannelSettings: Schema_optionalKey(
+    linkedChannelSettings: optionalKey(
       optionalRestJsonMember(DescribeLinkedChannelSettings),
     ),
-    channelSecurityGroups: Schema_optionalKey(
+    channelSecurityGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    inferenceSettings: Schema_optionalKey(
+    inferenceSettings: optionalKey(
       optionalRestJsonMember(DescribeInferenceSettings),
+    ),
+    jpegXsInputSpecification: optionalKey(
+      optionalRestJsonMember(JpegXsInputSpecification),
     ),
   }).annotate({ identifier: "Channel" }),
 );
@@ -11371,54 +11048,53 @@ export const Channel = /* @__PURE__ */ initializeSchema(() =>
 export type Channel = typeof Channel.Type;
 
 export const ChannelSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    cdiInputSpecification: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    cdiInputSpecification: optionalKey(
       optionalRestJsonMember(CdiInputSpecification),
     ),
-    channelClass: Schema_optionalKey(optionalRestJsonMember(ChannelClass)),
-    destinations: Schema_optionalKey(
+    channelClass: optionalKey(optionalRestJsonMember(ChannelClass)),
+    destinations: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputDestination)),
     ),
-    egressEndpoints: Schema_optionalKey(
+    egressEndpoints: optionalKey(
       optionalRestJsonMember(Schema_Array(ChannelEgressEndpoint)),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    inputAttachments: Schema_optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    inputAttachments: optionalKey(
       optionalRestJsonMember(Schema_Array(InputAttachment)),
     ),
-    inputSpecification: Schema_optionalKey(
-      optionalRestJsonMember(InputSpecification),
-    ),
-    logLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
-    maintenance: Schema_optionalKey(optionalRestJsonMember(MaintenanceStatus)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pipelinesRunningCount: Schema_optionalKey(
+    inputSpecification: optionalKey(optionalRestJsonMember(InputSpecification)),
+    logLevel: optionalKey(optionalRestJsonMember(LogLevel)),
+    maintenance: optionalKey(optionalRestJsonMember(MaintenanceStatus)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    pipelinesRunningCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    state: Schema_optionalKey(optionalRestJsonMember(ChannelState)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    vpc: Schema_optionalKey(
-      optionalRestJsonMember(VpcOutputSettingsDescription),
-    ),
-    anywhereSettings: Schema_optionalKey(
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    state: optionalKey(optionalRestJsonMember(ChannelState)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    vpc: optionalKey(optionalRestJsonMember(VpcOutputSettingsDescription)),
+    anywhereSettings: optionalKey(
       optionalRestJsonMember(DescribeAnywhereSettings),
     ),
-    channelEngineVersion: Schema_optionalKey(
+    channelEngineVersion: optionalKey(
       optionalRestJsonMember(ChannelEngineVersionResponse),
     ),
-    usedChannelEngineVersions: Schema_optionalKey(
+    usedChannelEngineVersions: optionalKey(
       optionalRestJsonMember(Schema_Array(ChannelEngineVersionResponse)),
     ),
-    linkedChannelSettings: Schema_optionalKey(
+    linkedChannelSettings: optionalKey(
       optionalRestJsonMember(DescribeLinkedChannelSettings),
     ),
-    channelSecurityGroups: Schema_optionalKey(
+    channelSecurityGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    inferenceSettings: Schema_optionalKey(
+    inferenceSettings: optionalKey(
       optionalRestJsonMember(DescribeInferenceSettings),
+    ),
+    jpegXsInputSpecification: optionalKey(
+      optionalRestJsonMember(JpegXsInputSpecification),
     ),
   }).annotate({ identifier: "ChannelSummary" }),
 );
@@ -11427,8 +11103,8 @@ export type ChannelSummary = typeof ChannelSummary.Type;
 
 export const CreateChannelResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      channel: Schema_optionalKey(optionalRestJsonMember(Channel)),
+    Struct({
+      channel: optionalKey(optionalRestJsonMember(Channel)),
     }),
 );
 
@@ -11447,11 +11123,11 @@ export type UpdateChannelClassResponseContent =
 
 export const ListChannelsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      channels: Schema_optionalKey(
+    Struct({
+      channels: optionalKey(
         optionalRestJsonMember(Schema_Array(ChannelSummary)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 

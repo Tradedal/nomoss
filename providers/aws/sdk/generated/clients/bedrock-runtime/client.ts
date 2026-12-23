@@ -9,69 +9,65 @@ import {
   awsJsonEventPayload,
 } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { flow as FxFunction_flow } from "effect/Function";
+import { map } from "effect/Effect";
+import { flow } from "effect/Function";
 import {
-  encodeToWithHeaders as HttpApiSchema_encodeToWithHeaders,
-  StreamUint8Array as HttpApiSchema_StreamUint8Array,
-  WithHeaders as HttpApiSchema_WithHeaders,
+  encodeToWithHeaders,
+  StreamUint8Array,
+  WithHeaders,
 } from "effect/http-api/HttpApiSchema";
 import {
-  encodeKeys as FxSchema_encodeKeys,
-  Literal as FxSchema_Literal,
-  Struct as FxSchema_Struct,
-  toCodecStringTree as FxSchema_toCodecStringTree,
-  toTaggedUnion as FxSchema_toTaggedUnion,
-  Union as FxSchema_Union,
+  encodeKeys,
+  Literal,
+  Struct,
+  toCodecStringTree,
+  toTaggedUnion,
+  Union,
 } from "effect/Schema";
+import { assign, pick, renameKeys } from "effect/Struct";
 import {
-  assign as FxStruct_assign,
-  pick as FxStruct_pick,
-  renameKeys as FxStruct_renameKeys,
-} from "effect/Struct";
-import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ApplyGuardrailRequest as Schemas_ApplyGuardrailRequest,
-  ApplyGuardrailResponseContent as Schemas_ApplyGuardrailResponseContent,
-  BidirectionalOutputPayloadPart as Schemas_BidirectionalOutputPayloadPart,
-  ConflictException as Schemas_ConflictException,
-  ContentBlockDeltaEvent as Schemas_ContentBlockDeltaEvent,
-  ContentBlockStartEvent as Schemas_ContentBlockStartEvent,
-  ContentBlockStopEvent as Schemas_ContentBlockStopEvent,
-  ConverseRequest as Schemas_ConverseRequest,
-  ConverseResponseContent as Schemas_ConverseResponseContent,
-  ConverseStreamMetadataEvent as Schemas_ConverseStreamMetadataEvent,
-  ConverseStreamRequest as Schemas_ConverseStreamRequest,
-  ConverseStreamResponse as Schemas_ConverseStreamResponse,
-  CountTokensRequest as Schemas_CountTokensRequest,
-  CountTokensResponseContent as Schemas_CountTokensResponseContent,
-  GetAsyncInvokeRequest as Schemas_GetAsyncInvokeRequest,
-  GetAsyncInvokeResponseContent as Schemas_GetAsyncInvokeResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  InvokeGuardrailChecksRequest as Schemas_InvokeGuardrailChecksRequest,
-  InvokeGuardrailChecksResponseContent as Schemas_InvokeGuardrailChecksResponseContent,
-  InvokeModelRequest as Schemas_InvokeModelRequest,
-  InvokeModelResponse as Schemas_InvokeModelResponse,
-  InvokeModelWithBidirectionalStreamRequest as Schemas_InvokeModelWithBidirectionalStreamRequest,
-  InvokeModelWithBidirectionalStreamResponse as Schemas_InvokeModelWithBidirectionalStreamResponse,
-  InvokeModelWithResponseStreamRequest as Schemas_InvokeModelWithResponseStreamRequest,
-  InvokeModelWithResponseStreamResponse as Schemas_InvokeModelWithResponseStreamResponse,
-  ListAsyncInvokesRequest as Schemas_ListAsyncInvokesRequest,
-  ListAsyncInvokesResponseContent as Schemas_ListAsyncInvokesResponseContent,
-  MessageStartEvent as Schemas_MessageStartEvent,
-  MessageStopEvent as Schemas_MessageStopEvent,
-  ModelErrorException as Schemas_ModelErrorException,
-  ModelNotReadyException as Schemas_ModelNotReadyException,
-  ModelStreamErrorException as Schemas_ModelStreamErrorException,
-  ModelTimeoutException as Schemas_ModelTimeoutException,
-  PayloadPart as Schemas_PayloadPart,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  StartAsyncInvokeRequest as Schemas_StartAsyncInvokeRequest,
-  StartAsyncInvokeResponseContent as Schemas_StartAsyncInvokeResponseContent,
-  ThrottlingException as Schemas_ThrottlingException,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ApplyGuardrailRequest,
+  ApplyGuardrailResponseContent,
+  BidirectionalOutputPayloadPart,
+  ConflictException,
+  ContentBlockDeltaEvent,
+  ContentBlockStartEvent,
+  ContentBlockStopEvent,
+  ConverseRequest,
+  ConverseResponseContent,
+  ConverseStreamMetadataEvent,
+  ConverseStreamRequest,
+  ConverseStreamResponse,
+  CountTokensRequest,
+  CountTokensResponseContent,
+  GetAsyncInvokeRequest,
+  GetAsyncInvokeResponseContent,
+  InternalServerException,
+  InvokeGuardrailChecksRequest,
+  InvokeGuardrailChecksResponseContent,
+  InvokeModelRequest,
+  InvokeModelResponse,
+  InvokeModelWithBidirectionalStreamRequest,
+  InvokeModelWithBidirectionalStreamResponse,
+  InvokeModelWithResponseStreamRequest,
+  InvokeModelWithResponseStreamResponse,
+  ListAsyncInvokesRequest,
+  ListAsyncInvokesResponseContent,
+  MessageStartEvent,
+  MessageStopEvent,
+  ModelErrorException,
+  ModelNotReadyException,
+  ModelStreamErrorException,
+  ModelTimeoutException,
+  PayloadPart,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  ServiceUnavailableException,
+  StartAsyncInvokeRequest,
+  StartAsyncInvokeResponseContent,
+  ThrottlingException,
+  ValidationException,
 } from "./schemas.js";
 
 export const bedrockRuntimeService: AwsServiceDefinition = {
@@ -204,73 +200,73 @@ export const bedrockRuntimeService: AwsServiceDefinition = {
 const bedrockRuntimeErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const bedrockRuntimeErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const bedrockRuntimeErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const bedrockRuntimeErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const bedrockRuntimeErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const bedrockRuntimeErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const bedrockRuntimeErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const bedrockRuntimeErrorModelErrorException = {
   name: "ModelErrorException",
   retryable: null,
-  schema: Schemas_ModelErrorException,
+  schema: ModelErrorException,
 };
 
 const bedrockRuntimeErrorModelNotReadyException = {
   name: "ModelNotReadyException",
   retryable: {},
-  schema: Schemas_ModelNotReadyException,
+  schema: ModelNotReadyException,
 };
 
 const bedrockRuntimeErrorModelTimeoutException = {
   name: "ModelTimeoutException",
   retryable: null,
-  schema: Schemas_ModelTimeoutException,
+  schema: ModelTimeoutException,
 };
 
 const bedrockRuntimeErrorModelStreamErrorException = {
   name: "ModelStreamErrorException",
   retryable: null,
-  schema: Schemas_ModelStreamErrorException,
+  schema: ModelStreamErrorException,
 };
 
 const bedrockRuntimeErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const applyGuardrailOperation = () =>
@@ -282,15 +278,15 @@ const applyGuardrailOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ApplyGuardrailRequest.mapFields(
-        FxStruct_pick(["guardrailVersion", "guardrailIdentifier"]),
+      params: ApplyGuardrailRequest.mapFields(
+        pick(["guardrailVersion", "guardrailIdentifier"]),
       ),
-      payload: Schemas_ApplyGuardrailRequest.mapFields(
-        FxStruct_pick(["outputScope", "source", "content"]),
+      payload: ApplyGuardrailRequest.mapFields(
+        pick(["outputScope", "source", "content"]),
       ),
     },
-    input: Schemas_ApplyGuardrailRequest,
-    output: Schemas_ApplyGuardrailResponseContent,
+    input: ApplyGuardrailRequest,
+    output: ApplyGuardrailResponseContent,
     errors: [
       bedrockRuntimeErrorAccessDeniedException,
       bedrockRuntimeErrorInternalServerException,
@@ -311,9 +307,9 @@ const converseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ConverseRequest.mapFields(FxStruct_pick(["modelId"])),
-      payload: Schemas_ConverseRequest.mapFields(
-        FxStruct_pick([
+      params: ConverseRequest.mapFields(pick(["modelId"])),
+      payload: ConverseRequest.mapFields(
+        pick([
           "requestMetadata",
           "toolConfig",
           "promptVariables",
@@ -326,11 +322,12 @@ const converseOperation = () =>
           "additionalModelResponseFieldPaths",
           "serviceTier",
           "messages",
+          "projectIdentifier",
         ]),
       ),
     },
-    input: Schemas_ConverseRequest,
-    output: Schemas_ConverseResponseContent,
+    input: ConverseRequest,
+    output: ConverseResponseContent,
     errors: [
       bedrockRuntimeErrorAccessDeniedException,
       bedrockRuntimeErrorInternalServerException,
@@ -354,11 +351,9 @@ const converseStreamOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ConverseStreamRequest.mapFields(
-        FxStruct_pick(["modelId"]),
-      ),
-      payload: Schemas_ConverseStreamRequest.mapFields(
-        FxStruct_pick([
+      params: ConverseStreamRequest.mapFields(pick(["modelId"])),
+      payload: ConverseStreamRequest.mapFields(
+        pick([
           "requestMetadata",
           "toolConfig",
           "promptVariables",
@@ -371,18 +366,17 @@ const converseStreamOperation = () =>
           "additionalModelResponseFieldPaths",
           "serviceTier",
           "messages",
+          "projectIdentifier",
         ]),
       ),
     },
-    input: Schemas_ConverseStreamRequest,
-    output: HttpApiSchema_WithHeaders(
-      HttpApiSchema_StreamUint8Array({
+    input: ConverseStreamRequest,
+    output: WithHeaders(
+      StreamUint8Array({
         contentType: "application/vnd.amazon.eventstream",
       }),
-      FxSchema_toCodecStringTree(
-        Schemas_ConverseStreamResponse.mapFields(FxStruct_pick([])).pipe(
-          FxSchema_encodeKeys({}),
-        ),
+      toCodecStringTree(
+        ConverseStreamResponse.mapFields(pick([])).pipe(encodeKeys({})),
       ),
     ),
     errors: [
@@ -407,11 +401,11 @@ const countTokensOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CountTokensRequest.mapFields(FxStruct_pick(["modelId"])),
-      payload: Schemas_CountTokensRequest.mapFields(FxStruct_pick(["input"])),
+      params: CountTokensRequest.mapFields(pick(["modelId"])),
+      payload: CountTokensRequest.mapFields(pick(["input"])),
     },
-    input: Schemas_CountTokensRequest,
-    output: Schemas_CountTokensResponseContent,
+    input: CountTokensRequest,
+    output: CountTokensResponseContent,
     errors: [
       bedrockRuntimeErrorAccessDeniedException,
       bedrockRuntimeErrorInternalServerException,
@@ -431,12 +425,10 @@ const getAsyncInvokeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAsyncInvokeRequest.mapFields(
-        FxStruct_pick(["invocationArn"]),
-      ),
+      params: GetAsyncInvokeRequest.mapFields(pick(["invocationArn"])),
     },
-    input: Schemas_GetAsyncInvokeRequest,
-    output: Schemas_GetAsyncInvokeResponseContent,
+    input: GetAsyncInvokeRequest,
+    output: GetAsyncInvokeResponseContent,
     errors: [
       bedrockRuntimeErrorAccessDeniedException,
       bedrockRuntimeErrorInternalServerException,
@@ -454,12 +446,12 @@ const invokeGuardrailChecksOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_InvokeGuardrailChecksRequest.mapFields(
-        FxStruct_pick(["checks", "messages"]),
+      payload: InvokeGuardrailChecksRequest.mapFields(
+        pick(["checks", "messages"]),
       ),
     },
-    input: Schemas_InvokeGuardrailChecksRequest,
-    output: Schemas_InvokeGuardrailChecksResponseContent,
+    input: InvokeGuardrailChecksRequest,
+    output: InvokeGuardrailChecksResponseContent,
     errors: [
       bedrockRuntimeErrorAccessDeniedException,
       bedrockRuntimeErrorInternalServerException,
@@ -478,24 +470,26 @@ const invokeModelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_InvokeModelRequest.mapFields(FxStruct_pick(["modelId"])),
-      headers: Schemas_InvokeModelRequest.mapFields(
-        FxStruct_pick([
+      params: InvokeModelRequest.mapFields(pick(["modelId"])),
+      headers: InvokeModelRequest.mapFields(
+        pick([
           "requestMetadata",
           "trace",
           "serviceTier",
           "guardrailVersion",
+          "projectIdentifier",
           "contentType",
           "guardrailIdentifier",
           "performanceConfigLatency",
           "accept",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           requestMetadata: "X-Amzn-Bedrock-Request-Metadata",
           trace: "X-Amzn-Bedrock-Trace",
           serviceTier: "X-Amzn-Bedrock-Service-Tier",
           guardrailVersion: "X-Amzn-Bedrock-GuardrailVersion",
+          projectIdentifier: "X-Amzn-Bedrock-ProjectIdentifier",
           contentType: "Content-Type",
           guardrailIdentifier: "X-Amzn-Bedrock-GuardrailIdentifier",
           performanceConfigLatency: "X-Amzn-Bedrock-PerformanceConfig-Latency",
@@ -503,34 +497,33 @@ const invokeModelOperation = () =>
         }),
       ),
       payload: awsHttpBlobRequest(
-        Schemas_InvokeModelRequest,
+        InvokeModelRequest,
         (value) => value.body,
         "application/octet-stream",
       ),
     },
-    input: Schemas_InvokeModelRequest,
-    output: Schemas_InvokeModelResponse.pipe(
-      HttpApiSchema_encodeToWithHeaders(
+    input: InvokeModelRequest,
+    output: InvokeModelResponse.pipe(
+      encodeToWithHeaders(
         {
           body: awsHttpRequiredBlobBody("body", "application/octet-stream"),
           headers: {
-            "content-type": FxSchema_toCodecStringTree(
-              Schemas_InvokeModelResponse.fields.contentType,
+            "content-type": toCodecStringTree(
+              InvokeModelResponse.fields.contentType,
             ),
-            "x-amzn-bedrock-performanceconfig-latency":
-              FxSchema_toCodecStringTree(
-                Schemas_InvokeModelResponse.fields.performanceConfigLatency,
-              ),
-            "x-amzn-bedrock-service-tier": FxSchema_toCodecStringTree(
-              Schemas_InvokeModelResponse.fields.serviceTier,
+            "x-amzn-bedrock-performanceconfig-latency": toCodecStringTree(
+              InvokeModelResponse.fields.performanceConfigLatency,
+            ),
+            "x-amzn-bedrock-service-tier": toCodecStringTree(
+              InvokeModelResponse.fields.serviceTier,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct_assign(
+            assign(
               response.body,
-              FxStruct_renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "content-type": "contentType",
                 "x-amzn-bedrock-performanceconfig-latency":
                   "performanceConfigLatency",
@@ -538,8 +531,8 @@ const invokeModelOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct_pick(value, ["body"]),
-            headers: FxStruct_renameKeys(value, {
+            body: pick(value, ["body"]),
+            headers: renameKeys(value, {
               contentType: "content-type",
               performanceConfigLatency:
                 "x-amzn-bedrock-performanceconfig-latency",
@@ -573,28 +566,27 @@ const invokeModelWithBidirectionalStreamOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_InvokeModelWithBidirectionalStreamRequest.mapFields(
-        FxStruct_pick(["modelId"]),
+      params: InvokeModelWithBidirectionalStreamRequest.mapFields(
+        pick(["modelId"]),
       ),
       streamPayload: {
         member: "body",
-        input: Schemas_InvokeModelWithBidirectionalStreamRequest,
-        events:
-          Schemas_InvokeModelWithBidirectionalStreamRequest.fields.body.event,
-        schema: HttpApiSchema_StreamUint8Array({
+        input: InvokeModelWithBidirectionalStreamRequest,
+        events: InvokeModelWithBidirectionalStreamRequest.fields.body.event,
+        schema: StreamUint8Array({
           contentType: "application/vnd.amazon.eventstream",
         }),
       },
     },
-    input: Schemas_InvokeModelWithBidirectionalStreamRequest,
-    output: HttpApiSchema_WithHeaders(
-      HttpApiSchema_StreamUint8Array({
+    input: InvokeModelWithBidirectionalStreamRequest,
+    output: WithHeaders(
+      StreamUint8Array({
         contentType: "application/vnd.amazon.eventstream",
       }),
-      FxSchema_toCodecStringTree(
-        Schemas_InvokeModelWithBidirectionalStreamResponse.mapFields(
-          FxStruct_pick([]),
-        ).pipe(FxSchema_encodeKeys({})),
+      toCodecStringTree(
+        InvokeModelWithBidirectionalStreamResponse.mapFields(pick([])).pipe(
+          encodeKeys({}),
+        ),
       ),
     ),
     errors: [
@@ -622,26 +614,26 @@ const invokeModelWithResponseStreamOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_InvokeModelWithResponseStreamRequest.mapFields(
-        FxStruct_pick(["modelId"]),
-      ),
-      headers: Schemas_InvokeModelWithResponseStreamRequest.mapFields(
-        FxStruct_pick([
+      params: InvokeModelWithResponseStreamRequest.mapFields(pick(["modelId"])),
+      headers: InvokeModelWithResponseStreamRequest.mapFields(
+        pick([
           "requestMetadata",
           "trace",
           "serviceTier",
           "guardrailVersion",
+          "projectIdentifier",
           "contentType",
           "guardrailIdentifier",
           "performanceConfigLatency",
           "accept",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           requestMetadata: "X-Amzn-Bedrock-Request-Metadata",
           trace: "X-Amzn-Bedrock-Trace",
           serviceTier: "X-Amzn-Bedrock-Service-Tier",
           guardrailVersion: "X-Amzn-Bedrock-GuardrailVersion",
+          projectIdentifier: "X-Amzn-Bedrock-ProjectIdentifier",
           contentType: "Content-Type",
           guardrailIdentifier: "X-Amzn-Bedrock-GuardrailIdentifier",
           performanceConfigLatency: "X-Amzn-Bedrock-PerformanceConfig-Latency",
@@ -649,25 +641,21 @@ const invokeModelWithResponseStreamOperation = () =>
         }),
       ),
       payload: awsHttpBlobRequest(
-        Schemas_InvokeModelWithResponseStreamRequest,
+        InvokeModelWithResponseStreamRequest,
         (value) => value.body,
         "application/octet-stream",
       ),
     },
-    input: Schemas_InvokeModelWithResponseStreamRequest,
-    output: HttpApiSchema_WithHeaders(
-      HttpApiSchema_StreamUint8Array({
+    input: InvokeModelWithResponseStreamRequest,
+    output: WithHeaders(
+      StreamUint8Array({
         contentType: "application/vnd.amazon.eventstream",
       }),
-      FxSchema_toCodecStringTree(
-        Schemas_InvokeModelWithResponseStreamResponse.mapFields(
-          FxStruct_pick([
-            "contentType",
-            "performanceConfigLatency",
-            "serviceTier",
-          ]),
+      toCodecStringTree(
+        InvokeModelWithResponseStreamResponse.mapFields(
+          pick(["contentType", "performanceConfigLatency", "serviceTier"]),
         ).pipe(
-          FxSchema_encodeKeys({
+          encodeKeys({
             contentType: "x-amzn-bedrock-content-type",
             performanceConfigLatency:
               "x-amzn-bedrock-performanceconfig-latency",
@@ -704,8 +692,8 @@ const listAsyncInvokesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAsyncInvokesRequest.mapFields(
-        FxStruct_pick([
+      query: ListAsyncInvokesRequest.mapFields(
+        pick([
           "submitTimeAfter",
           "statusEquals",
           "maxResults",
@@ -716,8 +704,8 @@ const listAsyncInvokesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListAsyncInvokesRequest,
-    output: Schemas_ListAsyncInvokesResponseContent,
+    input: ListAsyncInvokesRequest,
+    output: ListAsyncInvokesResponseContent,
     errors: [
       bedrockRuntimeErrorAccessDeniedException,
       bedrockRuntimeErrorInternalServerException,
@@ -736,8 +724,8 @@ const startAsyncInvokeOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartAsyncInvokeRequest.mapFields(
-        FxStruct_pick([
+      payload: StartAsyncInvokeRequest.mapFields(
+        pick([
           "clientRequestToken",
           "modelId",
           "modelInput",
@@ -746,8 +734,8 @@ const startAsyncInvokeOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartAsyncInvokeRequest,
-    output: Schemas_StartAsyncInvokeResponseContent,
+    input: StartAsyncInvokeRequest,
+    output: StartAsyncInvokeResponseContent,
     errors: [
       bedrockRuntimeErrorAccessDeniedException,
       bedrockRuntimeErrorConflictException,
@@ -762,204 +750,196 @@ const startAsyncInvokeOperation = () =>
 
 /** The action to apply a guardrail. */
 export const makeApplyGuardrail = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockRuntimeService)(applyGuardrailOperation()),
   );
 
 /** Sends messages to the specified Amazon Bedrock model. Converse provides a consistent interface that works with all models that support messages. This allows you to write code once and use it with different models. If a model has unique inference parameters, you can also pass those unique parameters to the model. */
 export const makeConverse = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockRuntimeService)(converseOperation()),
   );
 
 /** Sends messages to the specified Amazon Bedrock model and returns the response in a stream. ConverseStream provides a consistent API that works with all Amazon Bedrock models that support messages. This allows you to write code once and use it with different models. Should a model have unique inference parameters, you can also pass those unique parameters to the model. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
 export const makeConverseStream = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindEventStreamResponseOperation(bedrockRuntimeService)(
         converseStreamOperation(),
-        FxSchema_Union([
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("contentBlockDelta"),
-            payload: awsJsonEventPayload(Schemas_ContentBlockDeltaEvent),
+        Union([
+          Struct({
+            eventType: Literal("contentBlockDelta"),
+            payload: awsJsonEventPayload(ContentBlockDeltaEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("contentBlockStart"),
-            payload: awsJsonEventPayload(Schemas_ContentBlockStartEvent),
+          Struct({
+            eventType: Literal("contentBlockStart"),
+            payload: awsJsonEventPayload(ContentBlockStartEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("contentBlockStop"),
-            payload: awsJsonEventPayload(Schemas_ContentBlockStopEvent),
+          Struct({
+            eventType: Literal("contentBlockStop"),
+            payload: awsJsonEventPayload(ContentBlockStopEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("internalServerException"),
-            payload: awsJsonEventPayload(Schemas_InternalServerException),
+          Struct({
+            eventType: Literal("internalServerException"),
+            payload: awsJsonEventPayload(InternalServerException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("messageStart"),
-            payload: awsJsonEventPayload(Schemas_MessageStartEvent),
+          Struct({
+            eventType: Literal("messageStart"),
+            payload: awsJsonEventPayload(MessageStartEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("messageStop"),
-            payload: awsJsonEventPayload(Schemas_MessageStopEvent),
+          Struct({
+            eventType: Literal("messageStop"),
+            payload: awsJsonEventPayload(MessageStopEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("metadata"),
-            payload: awsJsonEventPayload(Schemas_ConverseStreamMetadataEvent),
+          Struct({
+            eventType: Literal("metadata"),
+            payload: awsJsonEventPayload(ConverseStreamMetadataEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("modelStreamErrorException"),
-            payload: awsJsonEventPayload(Schemas_ModelStreamErrorException),
+          Struct({
+            eventType: Literal("modelStreamErrorException"),
+            payload: awsJsonEventPayload(ModelStreamErrorException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("serviceUnavailableException"),
-            payload: awsJsonEventPayload(Schemas_ServiceUnavailableException),
+          Struct({
+            eventType: Literal("serviceUnavailableException"),
+            payload: awsJsonEventPayload(ServiceUnavailableException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("throttlingException"),
-            payload: awsJsonEventPayload(Schemas_ThrottlingException),
+          Struct({
+            eventType: Literal("throttlingException"),
+            payload: awsJsonEventPayload(ThrottlingException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("validationException"),
-            payload: awsJsonEventPayload(Schemas_ValidationException),
+          Struct({
+            eventType: Literal("validationException"),
+            payload: awsJsonEventPayload(ValidationException),
           }),
-        ]).pipe(FxSchema_toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
-      FxEffect_map((response) =>
-        FxStruct_assign(response.headers, { stream: response.body }),
-      ),
+      map((response) => assign(response.headers, { stream: response.body })),
     ),
   );
 
 /** Returns the token count for a given inference request. This operation helps you estimate token usage before sending requests to foundation models by returning the token count that would be used if the same input were sent to the model in an inference request. */
 export const makeCountTokens = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockRuntimeService)(countTokensOperation()),
   );
 
 /** Retrieve information about an asynchronous invocation. */
 export const makeGetAsyncInvoke = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockRuntimeService)(getAsyncInvokeOperation()),
   );
 
 /** Evaluates messages against inline guardrail checks. You specify the check configurations directly in the request, and Amazon Bedrock returns per-check results with severity or confidence scores. */
 export const makeInvokeGuardrailChecks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockRuntimeService)(invokeGuardrailChecksOperation()),
   );
 
 /** Invokes the specified Amazon Bedrock model to run inference using the prompt and inference parameters provided in the request body. You use model inference to generate text, images, and embeddings. */
 export const makeInvokeModel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockRuntimeService)(invokeModelOperation()),
   );
 
 /** Invoke the specified Amazon Bedrock model to run inference using the bidirectional stream. The response is returned in a stream that remains open for 8 minutes. A single session can contain multiple prompts and responses from the model. The prompts to the model are provided as audio files and the model's responses are spoken back to the user and transcribed. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
 export const makeInvokeModelWithBidirectionalStream = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindEventStreamResponseOperation(bedrockRuntimeService)(
         invokeModelWithBidirectionalStreamOperation(),
-        FxSchema_Union([
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("chunk"),
-            payload: awsJsonEventPayload(
-              Schemas_BidirectionalOutputPayloadPart,
-            ),
+        Union([
+          Struct({
+            eventType: Literal("chunk"),
+            payload: awsJsonEventPayload(BidirectionalOutputPayloadPart),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("internalServerException"),
-            payload: awsJsonEventPayload(Schemas_InternalServerException),
+          Struct({
+            eventType: Literal("internalServerException"),
+            payload: awsJsonEventPayload(InternalServerException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("modelStreamErrorException"),
-            payload: awsJsonEventPayload(Schemas_ModelStreamErrorException),
+          Struct({
+            eventType: Literal("modelStreamErrorException"),
+            payload: awsJsonEventPayload(ModelStreamErrorException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("modelTimeoutException"),
-            payload: awsJsonEventPayload(Schemas_ModelTimeoutException),
+          Struct({
+            eventType: Literal("modelTimeoutException"),
+            payload: awsJsonEventPayload(ModelTimeoutException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("serviceUnavailableException"),
-            payload: awsJsonEventPayload(Schemas_ServiceUnavailableException),
+          Struct({
+            eventType: Literal("serviceUnavailableException"),
+            payload: awsJsonEventPayload(ServiceUnavailableException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("throttlingException"),
-            payload: awsJsonEventPayload(Schemas_ThrottlingException),
+          Struct({
+            eventType: Literal("throttlingException"),
+            payload: awsJsonEventPayload(ThrottlingException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("validationException"),
-            payload: awsJsonEventPayload(Schemas_ValidationException),
+          Struct({
+            eventType: Literal("validationException"),
+            payload: awsJsonEventPayload(ValidationException),
           }),
-        ]).pipe(FxSchema_toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
-      FxEffect_map((response) =>
-        FxStruct_assign(response.headers, { body: response.body }),
-      ),
+      map((response) => assign(response.headers, { body: response.body })),
     ),
   );
 
 /** Invoke the specified Amazon Bedrock model to run inference using the prompt and inference parameters provided in the request body. The response is returned in a stream. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
 export const makeInvokeModelWithResponseStream = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindEventStreamResponseOperation(bedrockRuntimeService)(
         invokeModelWithResponseStreamOperation(),
-        FxSchema_Union([
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("chunk"),
-            payload: awsJsonEventPayload(Schemas_PayloadPart),
+        Union([
+          Struct({
+            eventType: Literal("chunk"),
+            payload: awsJsonEventPayload(PayloadPart),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("internalServerException"),
-            payload: awsJsonEventPayload(Schemas_InternalServerException),
+          Struct({
+            eventType: Literal("internalServerException"),
+            payload: awsJsonEventPayload(InternalServerException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("modelStreamErrorException"),
-            payload: awsJsonEventPayload(Schemas_ModelStreamErrorException),
+          Struct({
+            eventType: Literal("modelStreamErrorException"),
+            payload: awsJsonEventPayload(ModelStreamErrorException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("modelTimeoutException"),
-            payload: awsJsonEventPayload(Schemas_ModelTimeoutException),
+          Struct({
+            eventType: Literal("modelTimeoutException"),
+            payload: awsJsonEventPayload(ModelTimeoutException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("serviceUnavailableException"),
-            payload: awsJsonEventPayload(Schemas_ServiceUnavailableException),
+          Struct({
+            eventType: Literal("serviceUnavailableException"),
+            payload: awsJsonEventPayload(ServiceUnavailableException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("throttlingException"),
-            payload: awsJsonEventPayload(Schemas_ThrottlingException),
+          Struct({
+            eventType: Literal("throttlingException"),
+            payload: awsJsonEventPayload(ThrottlingException),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("validationException"),
-            payload: awsJsonEventPayload(Schemas_ValidationException),
+          Struct({
+            eventType: Literal("validationException"),
+            payload: awsJsonEventPayload(ValidationException),
           }),
-        ]).pipe(FxSchema_toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
-      FxEffect_map((response) =>
-        FxStruct_assign(response.headers, { body: response.body }),
-      ),
+      map((response) => assign(response.headers, { body: response.body })),
     ),
   );
 
 /** Lists asynchronous invocations. This call returns one page. Use listAsyncInvokesPages to read subsequent pages. */
 export const makeListAsyncInvokes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockRuntimeService)(listAsyncInvokesOperation()),
   );
 
 /** Starts an asynchronous invocation. */
 export const makeStartAsyncInvoke = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockRuntimeService)(startAsyncInvokeOperation()),
   );
 
 /** The makeBedrockRuntimeClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeBedrockRuntimeClient = /* @__PURE__ */ FxEffect_map(
+export const makeBedrockRuntimeClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(bedrockRuntimeService);
@@ -973,60 +953,58 @@ export const makeBedrockRuntimeClient = /* @__PURE__ */ FxEffect_map(
       /** Sends messages to the specified Amazon Bedrock model. Converse provides a consistent interface that works with all models that support messages. This allows you to write code once and use it with different models. If a model has unique inference parameters, you can also pass those unique parameters to the model. */
       converse: bindOperation(converseOperation()),
       /** Sends messages to the specified Amazon Bedrock model and returns the response in a stream. ConverseStream provides a consistent API that works with all Amazon Bedrock models that support messages. This allows you to write code once and use it with different models. Should a model have unique inference parameters, you can also pass those unique parameters to the model. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
-      converseStream: FxFunction_flow(
+      converseStream: flow(
         bindEventStreamResponseOperation(
           converseStreamOperation(),
-          FxSchema_Union([
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("contentBlockDelta"),
-              payload: awsJsonEventPayload(Schemas_ContentBlockDeltaEvent),
+          Union([
+            Struct({
+              eventType: Literal("contentBlockDelta"),
+              payload: awsJsonEventPayload(ContentBlockDeltaEvent),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("contentBlockStart"),
-              payload: awsJsonEventPayload(Schemas_ContentBlockStartEvent),
+            Struct({
+              eventType: Literal("contentBlockStart"),
+              payload: awsJsonEventPayload(ContentBlockStartEvent),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("contentBlockStop"),
-              payload: awsJsonEventPayload(Schemas_ContentBlockStopEvent),
+            Struct({
+              eventType: Literal("contentBlockStop"),
+              payload: awsJsonEventPayload(ContentBlockStopEvent),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("internalServerException"),
-              payload: awsJsonEventPayload(Schemas_InternalServerException),
+            Struct({
+              eventType: Literal("internalServerException"),
+              payload: awsJsonEventPayload(InternalServerException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("messageStart"),
-              payload: awsJsonEventPayload(Schemas_MessageStartEvent),
+            Struct({
+              eventType: Literal("messageStart"),
+              payload: awsJsonEventPayload(MessageStartEvent),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("messageStop"),
-              payload: awsJsonEventPayload(Schemas_MessageStopEvent),
+            Struct({
+              eventType: Literal("messageStop"),
+              payload: awsJsonEventPayload(MessageStopEvent),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("metadata"),
-              payload: awsJsonEventPayload(Schemas_ConverseStreamMetadataEvent),
+            Struct({
+              eventType: Literal("metadata"),
+              payload: awsJsonEventPayload(ConverseStreamMetadataEvent),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("modelStreamErrorException"),
-              payload: awsJsonEventPayload(Schemas_ModelStreamErrorException),
+            Struct({
+              eventType: Literal("modelStreamErrorException"),
+              payload: awsJsonEventPayload(ModelStreamErrorException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("serviceUnavailableException"),
-              payload: awsJsonEventPayload(Schemas_ServiceUnavailableException),
+            Struct({
+              eventType: Literal("serviceUnavailableException"),
+              payload: awsJsonEventPayload(ServiceUnavailableException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("throttlingException"),
-              payload: awsJsonEventPayload(Schemas_ThrottlingException),
+            Struct({
+              eventType: Literal("throttlingException"),
+              payload: awsJsonEventPayload(ThrottlingException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("validationException"),
-              payload: awsJsonEventPayload(Schemas_ValidationException),
+            Struct({
+              eventType: Literal("validationException"),
+              payload: awsJsonEventPayload(ValidationException),
             }),
-          ]).pipe(FxSchema_toTaggedUnion("eventType")),
+          ]).pipe(toTaggedUnion("eventType")),
           readAwsEventStream,
         ),
-        FxEffect_map((response) =>
-          FxStruct_assign(response.headers, { stream: response.body }),
-        ),
+        map((response) => assign(response.headers, { stream: response.body })),
       ),
       /** Returns the token count for a given inference request. This operation helps you estimate token usage before sending requests to foundation models by returning the token count that would be used if the same input were sent to the model in an inference request. */
       countTokens: bindOperation(countTokensOperation()),
@@ -1037,86 +1015,80 @@ export const makeBedrockRuntimeClient = /* @__PURE__ */ FxEffect_map(
       /** Invokes the specified Amazon Bedrock model to run inference using the prompt and inference parameters provided in the request body. You use model inference to generate text, images, and embeddings. */
       invokeModel: bindOperation(invokeModelOperation()),
       /** Invoke the specified Amazon Bedrock model to run inference using the bidirectional stream. The response is returned in a stream that remains open for 8 minutes. A single session can contain multiple prompts and responses from the model. The prompts to the model are provided as audio files and the model's responses are spoken back to the user and transcribed. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
-      invokeModelWithBidirectionalStream: FxFunction_flow(
+      invokeModelWithBidirectionalStream: flow(
         bindEventStreamResponseOperation(
           invokeModelWithBidirectionalStreamOperation(),
-          FxSchema_Union([
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("chunk"),
-              payload: awsJsonEventPayload(
-                Schemas_BidirectionalOutputPayloadPart,
-              ),
+          Union([
+            Struct({
+              eventType: Literal("chunk"),
+              payload: awsJsonEventPayload(BidirectionalOutputPayloadPart),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("internalServerException"),
-              payload: awsJsonEventPayload(Schemas_InternalServerException),
+            Struct({
+              eventType: Literal("internalServerException"),
+              payload: awsJsonEventPayload(InternalServerException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("modelStreamErrorException"),
-              payload: awsJsonEventPayload(Schemas_ModelStreamErrorException),
+            Struct({
+              eventType: Literal("modelStreamErrorException"),
+              payload: awsJsonEventPayload(ModelStreamErrorException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("modelTimeoutException"),
-              payload: awsJsonEventPayload(Schemas_ModelTimeoutException),
+            Struct({
+              eventType: Literal("modelTimeoutException"),
+              payload: awsJsonEventPayload(ModelTimeoutException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("serviceUnavailableException"),
-              payload: awsJsonEventPayload(Schemas_ServiceUnavailableException),
+            Struct({
+              eventType: Literal("serviceUnavailableException"),
+              payload: awsJsonEventPayload(ServiceUnavailableException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("throttlingException"),
-              payload: awsJsonEventPayload(Schemas_ThrottlingException),
+            Struct({
+              eventType: Literal("throttlingException"),
+              payload: awsJsonEventPayload(ThrottlingException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("validationException"),
-              payload: awsJsonEventPayload(Schemas_ValidationException),
+            Struct({
+              eventType: Literal("validationException"),
+              payload: awsJsonEventPayload(ValidationException),
             }),
-          ]).pipe(FxSchema_toTaggedUnion("eventType")),
+          ]).pipe(toTaggedUnion("eventType")),
           readAwsEventStream,
         ),
-        FxEffect_map((response) =>
-          FxStruct_assign(response.headers, { body: response.body }),
-        ),
+        map((response) => assign(response.headers, { body: response.body })),
       ),
       /** Invoke the specified Amazon Bedrock model to run inference using the prompt and inference parameters provided in the request body. The response is returned in a stream. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
-      invokeModelWithResponseStream: FxFunction_flow(
+      invokeModelWithResponseStream: flow(
         bindEventStreamResponseOperation(
           invokeModelWithResponseStreamOperation(),
-          FxSchema_Union([
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("chunk"),
-              payload: awsJsonEventPayload(Schemas_PayloadPart),
+          Union([
+            Struct({
+              eventType: Literal("chunk"),
+              payload: awsJsonEventPayload(PayloadPart),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("internalServerException"),
-              payload: awsJsonEventPayload(Schemas_InternalServerException),
+            Struct({
+              eventType: Literal("internalServerException"),
+              payload: awsJsonEventPayload(InternalServerException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("modelStreamErrorException"),
-              payload: awsJsonEventPayload(Schemas_ModelStreamErrorException),
+            Struct({
+              eventType: Literal("modelStreamErrorException"),
+              payload: awsJsonEventPayload(ModelStreamErrorException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("modelTimeoutException"),
-              payload: awsJsonEventPayload(Schemas_ModelTimeoutException),
+            Struct({
+              eventType: Literal("modelTimeoutException"),
+              payload: awsJsonEventPayload(ModelTimeoutException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("serviceUnavailableException"),
-              payload: awsJsonEventPayload(Schemas_ServiceUnavailableException),
+            Struct({
+              eventType: Literal("serviceUnavailableException"),
+              payload: awsJsonEventPayload(ServiceUnavailableException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("throttlingException"),
-              payload: awsJsonEventPayload(Schemas_ThrottlingException),
+            Struct({
+              eventType: Literal("throttlingException"),
+              payload: awsJsonEventPayload(ThrottlingException),
             }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("validationException"),
-              payload: awsJsonEventPayload(Schemas_ValidationException),
+            Struct({
+              eventType: Literal("validationException"),
+              payload: awsJsonEventPayload(ValidationException),
             }),
-          ]).pipe(FxSchema_toTaggedUnion("eventType")),
+          ]).pipe(toTaggedUnion("eventType")),
           readAwsEventStream,
         ),
-        FxEffect_map((response) =>
-          FxStruct_assign(response.headers, { body: response.body }),
-        ),
+        map((response) => assign(response.headers, { body: response.body })),
       ),
       /** Lists asynchronous invocations. This call returns one page. Use listAsyncInvokesPages to read subsequent pages. */
       listAsyncInvokes: bindOperation(listAsyncInvokesOperationDefinition),

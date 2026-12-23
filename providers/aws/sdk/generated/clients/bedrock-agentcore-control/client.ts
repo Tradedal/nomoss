@@ -3,362 +3,368 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AddDatasetExamplesRequest as Schemas_AddDatasetExamplesRequest,
-  AddDatasetExamplesResponseContent as Schemas_AddDatasetExamplesResponseContent,
-  BatchPutGatewayRateLimitsRequest as Schemas_BatchPutGatewayRateLimitsRequest,
-  BatchPutGatewayRateLimitsResponseContent as Schemas_BatchPutGatewayRateLimitsResponseContent,
-  ConcurrentModificationException as Schemas_ConcurrentModificationException,
-  ConflictException as Schemas_ConflictException,
-  CreateAgentRuntimeEndpointRequest as Schemas_CreateAgentRuntimeEndpointRequest,
-  CreateAgentRuntimeEndpointResponseContent as Schemas_CreateAgentRuntimeEndpointResponseContent,
-  CreateAgentRuntimeRequest as Schemas_CreateAgentRuntimeRequest,
-  CreateAgentRuntimeResponseContent as Schemas_CreateAgentRuntimeResponseContent,
-  CreateApiKeyCredentialProviderRequest as Schemas_CreateApiKeyCredentialProviderRequest,
-  CreateApiKeyCredentialProviderResponseContent as Schemas_CreateApiKeyCredentialProviderResponseContent,
-  CreateBrowserProfileRequest as Schemas_CreateBrowserProfileRequest,
-  CreateBrowserProfileResponseContent as Schemas_CreateBrowserProfileResponseContent,
-  CreateBrowserRequest as Schemas_CreateBrowserRequest,
-  CreateBrowserResponseContent as Schemas_CreateBrowserResponseContent,
-  CreateCapacityProviderInput as Schemas_CreateCapacityProviderInput,
-  CreateCapacityProviderResponseContent as Schemas_CreateCapacityProviderResponseContent,
-  CreateCodeInterpreterRequest as Schemas_CreateCodeInterpreterRequest,
-  CreateCodeInterpreterResponseContent as Schemas_CreateCodeInterpreterResponseContent,
-  CreateConfigurationBundleRequest as Schemas_CreateConfigurationBundleRequest,
-  CreateConfigurationBundleResponseContent as Schemas_CreateConfigurationBundleResponseContent,
-  CreateConsentPortalRequest as Schemas_CreateConsentPortalRequest,
-  CreateConsentPortalResponseContent as Schemas_CreateConsentPortalResponseContent,
-  CreateDatasetRequest as Schemas_CreateDatasetRequest,
-  CreateDatasetResponseContent as Schemas_CreateDatasetResponseContent,
-  CreateDatasetVersionRequest as Schemas_CreateDatasetVersionRequest,
-  CreateDatasetVersionResponseContent as Schemas_CreateDatasetVersionResponseContent,
-  CreateEvaluatorRequest as Schemas_CreateEvaluatorRequest,
-  CreateEvaluatorResponseContent as Schemas_CreateEvaluatorResponseContent,
-  CreateGatewayRateLimitRequest as Schemas_CreateGatewayRateLimitRequest,
-  CreateGatewayRateLimitResponseContent as Schemas_CreateGatewayRateLimitResponseContent,
-  CreateGatewayRequest as Schemas_CreateGatewayRequest,
-  CreateGatewayResponseContent as Schemas_CreateGatewayResponseContent,
-  CreateGatewayRuleRequest as Schemas_CreateGatewayRuleRequest,
-  CreateGatewayRuleResponseContent as Schemas_CreateGatewayRuleResponseContent,
-  CreateGatewayTargetRequest as Schemas_CreateGatewayTargetRequest,
-  CreateGatewayTargetResponseContent as Schemas_CreateGatewayTargetResponseContent,
-  CreateHarnessEndpointRequest as Schemas_CreateHarnessEndpointRequest,
-  CreateHarnessEndpointResponseContent as Schemas_CreateHarnessEndpointResponseContent,
-  CreateHarnessRequest as Schemas_CreateHarnessRequest,
-  CreateHarnessResponseContent as Schemas_CreateHarnessResponseContent,
-  CreateMemoryInput as Schemas_CreateMemoryInput,
-  CreateMemoryResponseContent as Schemas_CreateMemoryResponseContent,
-  CreateOauth2CredentialProviderRequest as Schemas_CreateOauth2CredentialProviderRequest,
-  CreateOauth2CredentialProviderResponseContent as Schemas_CreateOauth2CredentialProviderResponseContent,
-  CreateOnlineEvaluationConfigRequest as Schemas_CreateOnlineEvaluationConfigRequest,
-  CreateOnlineEvaluationConfigResponseContent as Schemas_CreateOnlineEvaluationConfigResponseContent,
-  CreatePaymentConnectorRequest as Schemas_CreatePaymentConnectorRequest,
-  CreatePaymentConnectorResponseContent as Schemas_CreatePaymentConnectorResponseContent,
-  CreatePaymentCredentialProviderRequest as Schemas_CreatePaymentCredentialProviderRequest,
-  CreatePaymentCredentialProviderResponseContent as Schemas_CreatePaymentCredentialProviderResponseContent,
-  CreatePaymentManagerRequest as Schemas_CreatePaymentManagerRequest,
-  CreatePaymentManagerResponseContent as Schemas_CreatePaymentManagerResponseContent,
-  CreatePolicyEngineRequest as Schemas_CreatePolicyEngineRequest,
-  CreatePolicyEngineResponseContent as Schemas_CreatePolicyEngineResponseContent,
-  CreatePolicyRequest as Schemas_CreatePolicyRequest,
-  CreatePolicyResponseContent as Schemas_CreatePolicyResponseContent,
-  CreateRegistryRecordRequest as Schemas_CreateRegistryRecordRequest,
-  CreateRegistryRecordResponseContent as Schemas_CreateRegistryRecordResponseContent,
-  CreateRegistryRequest as Schemas_CreateRegistryRequest,
-  CreateRegistryResponseContent as Schemas_CreateRegistryResponseContent,
-  CreateWorkloadIdentityRequest as Schemas_CreateWorkloadIdentityRequest,
-  CreateWorkloadIdentityResponseContent as Schemas_CreateWorkloadIdentityResponseContent,
-  DecryptionFailure as Schemas_DecryptionFailure,
-  DeleteAgentRuntimeEndpointRequest as Schemas_DeleteAgentRuntimeEndpointRequest,
-  DeleteAgentRuntimeEndpointResponseContent as Schemas_DeleteAgentRuntimeEndpointResponseContent,
-  DeleteAgentRuntimeRequest as Schemas_DeleteAgentRuntimeRequest,
-  DeleteAgentRuntimeResponseContent as Schemas_DeleteAgentRuntimeResponseContent,
-  DeleteApiKeyCredentialProviderRequest as Schemas_DeleteApiKeyCredentialProviderRequest,
-  DeleteBrowserProfileRequest as Schemas_DeleteBrowserProfileRequest,
-  DeleteBrowserProfileResponseContent as Schemas_DeleteBrowserProfileResponseContent,
-  DeleteBrowserRequest as Schemas_DeleteBrowserRequest,
-  DeleteBrowserResponseContent as Schemas_DeleteBrowserResponseContent,
-  DeleteCapacityProviderInput as Schemas_DeleteCapacityProviderInput,
-  DeleteCapacityProviderResponseContent as Schemas_DeleteCapacityProviderResponseContent,
-  DeleteCodeInterpreterRequest as Schemas_DeleteCodeInterpreterRequest,
-  DeleteCodeInterpreterResponseContent as Schemas_DeleteCodeInterpreterResponseContent,
-  DeleteConfigurationBundleRequest as Schemas_DeleteConfigurationBundleRequest,
-  DeleteConfigurationBundleResponseContent as Schemas_DeleteConfigurationBundleResponseContent,
-  DeleteConsentPortalRequest as Schemas_DeleteConsentPortalRequest,
-  DeleteDatasetExamplesRequest as Schemas_DeleteDatasetExamplesRequest,
-  DeleteDatasetExamplesResponseContent as Schemas_DeleteDatasetExamplesResponseContent,
-  DeleteDatasetRequest as Schemas_DeleteDatasetRequest,
-  DeleteDatasetResponseContent as Schemas_DeleteDatasetResponseContent,
-  DeleteEvaluatorRequest as Schemas_DeleteEvaluatorRequest,
-  DeleteEvaluatorResponseContent as Schemas_DeleteEvaluatorResponseContent,
-  DeleteGatewayRateLimitRequest as Schemas_DeleteGatewayRateLimitRequest,
-  DeleteGatewayRateLimitResponseContent as Schemas_DeleteGatewayRateLimitResponseContent,
-  DeleteGatewayRequest as Schemas_DeleteGatewayRequest,
-  DeleteGatewayResponseContent as Schemas_DeleteGatewayResponseContent,
-  DeleteGatewayRuleRequest as Schemas_DeleteGatewayRuleRequest,
-  DeleteGatewayRuleResponseContent as Schemas_DeleteGatewayRuleResponseContent,
-  DeleteGatewayTargetRequest as Schemas_DeleteGatewayTargetRequest,
-  DeleteGatewayTargetResponseContent as Schemas_DeleteGatewayTargetResponseContent,
-  DeleteHarnessEndpointRequest as Schemas_DeleteHarnessEndpointRequest,
-  DeleteHarnessEndpointResponseContent as Schemas_DeleteHarnessEndpointResponseContent,
-  DeleteHarnessRequest as Schemas_DeleteHarnessRequest,
-  DeleteHarnessResponseContent as Schemas_DeleteHarnessResponseContent,
-  DeleteMemoryInput as Schemas_DeleteMemoryInput,
-  DeleteMemoryResponseContent as Schemas_DeleteMemoryResponseContent,
-  DeleteOauth2CredentialProviderRequest as Schemas_DeleteOauth2CredentialProviderRequest,
-  DeleteOnlineEvaluationConfigRequest as Schemas_DeleteOnlineEvaluationConfigRequest,
-  DeleteOnlineEvaluationConfigResponseContent as Schemas_DeleteOnlineEvaluationConfigResponseContent,
-  DeletePaymentConnectorRequest as Schemas_DeletePaymentConnectorRequest,
-  DeletePaymentConnectorResponseContent as Schemas_DeletePaymentConnectorResponseContent,
-  DeletePaymentCredentialProviderRequest as Schemas_DeletePaymentCredentialProviderRequest,
-  DeletePaymentManagerRequest as Schemas_DeletePaymentManagerRequest,
-  DeletePaymentManagerResponseContent as Schemas_DeletePaymentManagerResponseContent,
-  DeletePolicyEngineRequest as Schemas_DeletePolicyEngineRequest,
-  DeletePolicyEngineResponseContent as Schemas_DeletePolicyEngineResponseContent,
-  DeletePolicyRequest as Schemas_DeletePolicyRequest,
-  DeletePolicyResponseContent as Schemas_DeletePolicyResponseContent,
-  DeleteRegistryRecordRequest as Schemas_DeleteRegistryRecordRequest,
-  DeleteRegistryRequest as Schemas_DeleteRegistryRequest,
-  DeleteRegistryResponseContent as Schemas_DeleteRegistryResponseContent,
-  DeleteResourcePolicyRequest as Schemas_DeleteResourcePolicyRequest,
-  DeleteWorkloadIdentityRequest as Schemas_DeleteWorkloadIdentityRequest,
-  EncryptionFailure as Schemas_EncryptionFailure,
-  GetAgentRuntimeEndpointRequest as Schemas_GetAgentRuntimeEndpointRequest,
-  GetAgentRuntimeEndpointResponseContent as Schemas_GetAgentRuntimeEndpointResponseContent,
-  GetAgentRuntimeRequest as Schemas_GetAgentRuntimeRequest,
-  GetAgentRuntimeResponseContent as Schemas_GetAgentRuntimeResponseContent,
-  GetApiKeyCredentialProviderRequest as Schemas_GetApiKeyCredentialProviderRequest,
-  GetApiKeyCredentialProviderResponseContent as Schemas_GetApiKeyCredentialProviderResponseContent,
-  GetBrowserProfileRequest as Schemas_GetBrowserProfileRequest,
-  GetBrowserProfileResponseContent as Schemas_GetBrowserProfileResponseContent,
-  GetBrowserRequest as Schemas_GetBrowserRequest,
-  GetBrowserResponseContent as Schemas_GetBrowserResponseContent,
-  GetCapacityProviderInput as Schemas_GetCapacityProviderInput,
-  GetCapacityProviderResponseContent as Schemas_GetCapacityProviderResponseContent,
-  GetCodeInterpreterRequest as Schemas_GetCodeInterpreterRequest,
-  GetCodeInterpreterResponseContent as Schemas_GetCodeInterpreterResponseContent,
-  GetConfigurationBundleRequest as Schemas_GetConfigurationBundleRequest,
-  GetConfigurationBundleResponseContent as Schemas_GetConfigurationBundleResponseContent,
-  GetConfigurationBundleVersionRequest as Schemas_GetConfigurationBundleVersionRequest,
-  GetConfigurationBundleVersionResponseContent as Schemas_GetConfigurationBundleVersionResponseContent,
-  GetConsentPortalRequest as Schemas_GetConsentPortalRequest,
-  GetConsentPortalResponseContent as Schemas_GetConsentPortalResponseContent,
-  GetDatasetRequest as Schemas_GetDatasetRequest,
-  GetDatasetResponseContent as Schemas_GetDatasetResponseContent,
-  GetEvaluatorRequest as Schemas_GetEvaluatorRequest,
-  GetEvaluatorResponseContent as Schemas_GetEvaluatorResponseContent,
-  GetGatewayRateLimitRequest as Schemas_GetGatewayRateLimitRequest,
-  GetGatewayRateLimitResponseContent as Schemas_GetGatewayRateLimitResponseContent,
-  GetGatewayRequest as Schemas_GetGatewayRequest,
-  GetGatewayResponseContent as Schemas_GetGatewayResponseContent,
-  GetGatewayRuleRequest as Schemas_GetGatewayRuleRequest,
-  GetGatewayRuleResponseContent as Schemas_GetGatewayRuleResponseContent,
-  GetGatewayTargetRequest as Schemas_GetGatewayTargetRequest,
-  GetGatewayTargetResponseContent as Schemas_GetGatewayTargetResponseContent,
-  GetHarnessEndpointRequest as Schemas_GetHarnessEndpointRequest,
-  GetHarnessEndpointResponseContent as Schemas_GetHarnessEndpointResponseContent,
-  GetHarnessRequest as Schemas_GetHarnessRequest,
-  GetHarnessResponseContent as Schemas_GetHarnessResponseContent,
-  GetMemoryInput as Schemas_GetMemoryInput,
-  GetMemoryResponseContent as Schemas_GetMemoryResponseContent,
-  GetOauth2CredentialProviderRequest as Schemas_GetOauth2CredentialProviderRequest,
-  GetOauth2CredentialProviderResponseContent as Schemas_GetOauth2CredentialProviderResponseContent,
-  GetOnlineEvaluationConfigRequest as Schemas_GetOnlineEvaluationConfigRequest,
-  GetOnlineEvaluationConfigResponseContent as Schemas_GetOnlineEvaluationConfigResponseContent,
-  GetPaymentConnectorRequest as Schemas_GetPaymentConnectorRequest,
-  GetPaymentConnectorResponseContent as Schemas_GetPaymentConnectorResponseContent,
-  GetPaymentCredentialProviderRequest as Schemas_GetPaymentCredentialProviderRequest,
-  GetPaymentCredentialProviderResponseContent as Schemas_GetPaymentCredentialProviderResponseContent,
-  GetPaymentManagerRequest as Schemas_GetPaymentManagerRequest,
-  GetPaymentManagerResponseContent as Schemas_GetPaymentManagerResponseContent,
-  GetPolicyEngineRequest as Schemas_GetPolicyEngineRequest,
-  GetPolicyEngineResponseContent as Schemas_GetPolicyEngineResponseContent,
-  GetPolicyEngineSummaryRequest as Schemas_GetPolicyEngineSummaryRequest,
-  GetPolicyEngineSummaryResponseContent as Schemas_GetPolicyEngineSummaryResponseContent,
-  GetPolicyGenerationRequest as Schemas_GetPolicyGenerationRequest,
-  GetPolicyGenerationResponseContent as Schemas_GetPolicyGenerationResponseContent,
-  GetPolicyGenerationSummaryRequest as Schemas_GetPolicyGenerationSummaryRequest,
-  GetPolicyGenerationSummaryResponseContent as Schemas_GetPolicyGenerationSummaryResponseContent,
-  GetPolicyRequest as Schemas_GetPolicyRequest,
-  GetPolicyResponseContent as Schemas_GetPolicyResponseContent,
-  GetPolicySummaryRequest as Schemas_GetPolicySummaryRequest,
-  GetPolicySummaryResponseContent as Schemas_GetPolicySummaryResponseContent,
-  GetRegistryRecordRequest as Schemas_GetRegistryRecordRequest,
-  GetRegistryRecordResponseContent as Schemas_GetRegistryRecordResponseContent,
-  GetRegistryRequest as Schemas_GetRegistryRequest,
-  GetRegistryResponseContent as Schemas_GetRegistryResponseContent,
-  GetResourcePolicyRequest as Schemas_GetResourcePolicyRequest,
-  GetResourcePolicyResponseContent as Schemas_GetResourcePolicyResponseContent,
-  GetTokenVaultRequest as Schemas_GetTokenVaultRequest,
-  GetTokenVaultResponseContent as Schemas_GetTokenVaultResponseContent,
-  GetWorkloadIdentityRequest as Schemas_GetWorkloadIdentityRequest,
-  GetWorkloadIdentityResponseContent as Schemas_GetWorkloadIdentityResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListAgentRuntimeEndpointsRequest as Schemas_ListAgentRuntimeEndpointsRequest,
-  ListAgentRuntimeEndpointsResponseContent as Schemas_ListAgentRuntimeEndpointsResponseContent,
-  ListAgentRuntimesRequest as Schemas_ListAgentRuntimesRequest,
-  ListAgentRuntimesResponseContent as Schemas_ListAgentRuntimesResponseContent,
-  ListAgentRuntimeVersionsByCapacityProviderInput as Schemas_ListAgentRuntimeVersionsByCapacityProviderInput,
-  ListAgentRuntimeVersionsByCapacityProviderResponseContent as Schemas_ListAgentRuntimeVersionsByCapacityProviderResponseContent,
-  ListAgentRuntimeVersionsRequest as Schemas_ListAgentRuntimeVersionsRequest,
-  ListAgentRuntimeVersionsResponseContent as Schemas_ListAgentRuntimeVersionsResponseContent,
-  ListApiKeyCredentialProvidersRequest as Schemas_ListApiKeyCredentialProvidersRequest,
-  ListApiKeyCredentialProvidersResponseContent as Schemas_ListApiKeyCredentialProvidersResponseContent,
-  ListBrowserProfilesRequest as Schemas_ListBrowserProfilesRequest,
-  ListBrowserProfilesResponseContent as Schemas_ListBrowserProfilesResponseContent,
-  ListBrowsersRequest as Schemas_ListBrowsersRequest,
-  ListBrowsersResponseContent as Schemas_ListBrowsersResponseContent,
-  ListCapacityProvidersInput as Schemas_ListCapacityProvidersInput,
-  ListCapacityProvidersResponseContent as Schemas_ListCapacityProvidersResponseContent,
-  ListCodeInterpretersRequest as Schemas_ListCodeInterpretersRequest,
-  ListCodeInterpretersResponseContent as Schemas_ListCodeInterpretersResponseContent,
-  ListConfigurationBundlesRequest as Schemas_ListConfigurationBundlesRequest,
-  ListConfigurationBundlesResponseContent as Schemas_ListConfigurationBundlesResponseContent,
-  ListConfigurationBundleVersionsRequest as Schemas_ListConfigurationBundleVersionsRequest,
-  ListConfigurationBundleVersionsResponseContent as Schemas_ListConfigurationBundleVersionsResponseContent,
-  ListConsentPortalsRequest as Schemas_ListConsentPortalsRequest,
-  ListConsentPortalsResponseContent as Schemas_ListConsentPortalsResponseContent,
-  ListDatasetExamplesRequest as Schemas_ListDatasetExamplesRequest,
-  ListDatasetExamplesResponseContent as Schemas_ListDatasetExamplesResponseContent,
-  ListDatasetsRequest as Schemas_ListDatasetsRequest,
-  ListDatasetsResponseContent as Schemas_ListDatasetsResponseContent,
-  ListDatasetVersionsRequest as Schemas_ListDatasetVersionsRequest,
-  ListDatasetVersionsResponseContent as Schemas_ListDatasetVersionsResponseContent,
-  ListEvaluatorsRequest as Schemas_ListEvaluatorsRequest,
-  ListEvaluatorsResponseContent as Schemas_ListEvaluatorsResponseContent,
-  ListGatewayRateLimitsRequest as Schemas_ListGatewayRateLimitsRequest,
-  ListGatewayRateLimitsResponseContent as Schemas_ListGatewayRateLimitsResponseContent,
-  ListGatewayRulesRequest as Schemas_ListGatewayRulesRequest,
-  ListGatewayRulesResponseContent as Schemas_ListGatewayRulesResponseContent,
-  ListGatewaysRequest as Schemas_ListGatewaysRequest,
-  ListGatewaysResponseContent as Schemas_ListGatewaysResponseContent,
-  ListGatewayTargetsRequest as Schemas_ListGatewayTargetsRequest,
-  ListGatewayTargetsResponseContent as Schemas_ListGatewayTargetsResponseContent,
-  ListHarnessEndpointsRequest as Schemas_ListHarnessEndpointsRequest,
-  ListHarnessEndpointsResponseContent as Schemas_ListHarnessEndpointsResponseContent,
-  ListHarnessesRequest as Schemas_ListHarnessesRequest,
-  ListHarnessesResponseContent as Schemas_ListHarnessesResponseContent,
-  ListHarnessVersionsRequest as Schemas_ListHarnessVersionsRequest,
-  ListHarnessVersionsResponseContent as Schemas_ListHarnessVersionsResponseContent,
-  ListMemoriesInput as Schemas_ListMemoriesInput,
-  ListMemoriesResponseContent as Schemas_ListMemoriesResponseContent,
-  ListOauth2CredentialProvidersRequest as Schemas_ListOauth2CredentialProvidersRequest,
-  ListOauth2CredentialProvidersResponseContent as Schemas_ListOauth2CredentialProvidersResponseContent,
-  ListOnlineEvaluationConfigsRequest as Schemas_ListOnlineEvaluationConfigsRequest,
-  ListOnlineEvaluationConfigsResponseContent as Schemas_ListOnlineEvaluationConfigsResponseContent,
-  ListPaymentConnectorsRequest as Schemas_ListPaymentConnectorsRequest,
-  ListPaymentConnectorsResponseContent as Schemas_ListPaymentConnectorsResponseContent,
-  ListPaymentCredentialProvidersRequest as Schemas_ListPaymentCredentialProvidersRequest,
-  ListPaymentCredentialProvidersResponseContent as Schemas_ListPaymentCredentialProvidersResponseContent,
-  ListPaymentManagersRequest as Schemas_ListPaymentManagersRequest,
-  ListPaymentManagersResponseContent as Schemas_ListPaymentManagersResponseContent,
-  ListPoliciesRequest as Schemas_ListPoliciesRequest,
-  ListPoliciesResponseContent as Schemas_ListPoliciesResponseContent,
-  ListPolicyEngineSummariesRequest as Schemas_ListPolicyEngineSummariesRequest,
-  ListPolicyEngineSummariesResponseContent as Schemas_ListPolicyEngineSummariesResponseContent,
-  ListPolicyEnginesRequest as Schemas_ListPolicyEnginesRequest,
-  ListPolicyEnginesResponseContent as Schemas_ListPolicyEnginesResponseContent,
-  ListPolicyGenerationAssetsRequest as Schemas_ListPolicyGenerationAssetsRequest,
-  ListPolicyGenerationAssetsResponseContent as Schemas_ListPolicyGenerationAssetsResponseContent,
-  ListPolicyGenerationSummariesRequest as Schemas_ListPolicyGenerationSummariesRequest,
-  ListPolicyGenerationSummariesResponseContent as Schemas_ListPolicyGenerationSummariesResponseContent,
-  ListPolicyGenerationsRequest as Schemas_ListPolicyGenerationsRequest,
-  ListPolicyGenerationsResponseContent as Schemas_ListPolicyGenerationsResponseContent,
-  ListPolicySummariesRequest as Schemas_ListPolicySummariesRequest,
-  ListPolicySummariesResponseContent as Schemas_ListPolicySummariesResponseContent,
-  ListRegistriesRequest as Schemas_ListRegistriesRequest,
-  ListRegistriesResponseContent as Schemas_ListRegistriesResponseContent,
-  ListRegistryRecordsRequest as Schemas_ListRegistryRecordsRequest,
-  ListRegistryRecordsResponseContent as Schemas_ListRegistryRecordsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListWorkloadIdentitiesRequest as Schemas_ListWorkloadIdentitiesRequest,
-  ListWorkloadIdentitiesResponseContent as Schemas_ListWorkloadIdentitiesResponseContent,
-  PutResourcePolicyRequest as Schemas_PutResourcePolicyRequest,
-  PutResourcePolicyResponseContent as Schemas_PutResourcePolicyResponseContent,
-  ResetTokenVaultKeyMaterialRequest as Schemas_ResetTokenVaultKeyMaterialRequest,
-  ResetTokenVaultKeyMaterialResponseContent as Schemas_ResetTokenVaultKeyMaterialResponseContent,
-  ResourceLimitExceededException as Schemas_ResourceLimitExceededException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RetryableConflictException as Schemas_RetryableConflictException,
-  RotatePaymentConnectorCredentialsRequest as Schemas_RotatePaymentConnectorCredentialsRequest,
-  RotatePaymentConnectorCredentialsResponseContent as Schemas_RotatePaymentConnectorCredentialsResponseContent,
-  ServiceException as Schemas_ServiceException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  SetTokenVaultCMKRequest as Schemas_SetTokenVaultCMKRequest,
-  SetTokenVaultCMKResponseContent as Schemas_SetTokenVaultCMKResponseContent,
-  StartPolicyGenerationRequest as Schemas_StartPolicyGenerationRequest,
-  StartPolicyGenerationResponseContent as Schemas_StartPolicyGenerationResponseContent,
-  SubmitRegistryRecordForApprovalRequest as Schemas_SubmitRegistryRecordForApprovalRequest,
-  SubmitRegistryRecordForApprovalResponseContent as Schemas_SubmitRegistryRecordForApprovalResponseContent,
-  SubscriptionRequiredException as Schemas_SubscriptionRequiredException,
-  SynchronizeGatewayTargetsRequest as Schemas_SynchronizeGatewayTargetsRequest,
-  SynchronizeGatewayTargetsResponseContent as Schemas_SynchronizeGatewayTargetsResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottledException as Schemas_ThrottledException,
-  ThrottlingException as Schemas_ThrottlingException,
-  UnauthorizedException as Schemas_UnauthorizedException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAgentRuntimeEndpointRequest as Schemas_UpdateAgentRuntimeEndpointRequest,
-  UpdateAgentRuntimeEndpointResponseContent as Schemas_UpdateAgentRuntimeEndpointResponseContent,
-  UpdateAgentRuntimeRequest as Schemas_UpdateAgentRuntimeRequest,
-  UpdateAgentRuntimeResponseContent as Schemas_UpdateAgentRuntimeResponseContent,
-  UpdateApiKeyCredentialProviderRequest as Schemas_UpdateApiKeyCredentialProviderRequest,
-  UpdateApiKeyCredentialProviderResponseContent as Schemas_UpdateApiKeyCredentialProviderResponseContent,
-  UpdateCapacityProviderInput as Schemas_UpdateCapacityProviderInput,
-  UpdateCapacityProviderResponseContent as Schemas_UpdateCapacityProviderResponseContent,
-  UpdateConfigurationBundleRequest as Schemas_UpdateConfigurationBundleRequest,
-  UpdateConfigurationBundleResponseContent as Schemas_UpdateConfigurationBundleResponseContent,
-  UpdateConsentPortalRequest as Schemas_UpdateConsentPortalRequest,
-  UpdateConsentPortalResponseContent as Schemas_UpdateConsentPortalResponseContent,
-  UpdateDatasetExamplesRequest as Schemas_UpdateDatasetExamplesRequest,
-  UpdateDatasetExamplesResponseContent as Schemas_UpdateDatasetExamplesResponseContent,
-  UpdateDatasetRequest as Schemas_UpdateDatasetRequest,
-  UpdateDatasetResponseContent as Schemas_UpdateDatasetResponseContent,
-  UpdateEvaluatorRequest as Schemas_UpdateEvaluatorRequest,
-  UpdateEvaluatorResponseContent as Schemas_UpdateEvaluatorResponseContent,
-  UpdateGatewayRateLimitRequest as Schemas_UpdateGatewayRateLimitRequest,
-  UpdateGatewayRateLimitResponseContent as Schemas_UpdateGatewayRateLimitResponseContent,
-  UpdateGatewayRequest as Schemas_UpdateGatewayRequest,
-  UpdateGatewayResponseContent as Schemas_UpdateGatewayResponseContent,
-  UpdateGatewayRuleRequest as Schemas_UpdateGatewayRuleRequest,
-  UpdateGatewayRuleResponseContent as Schemas_UpdateGatewayRuleResponseContent,
-  UpdateGatewayTargetRequest as Schemas_UpdateGatewayTargetRequest,
-  UpdateGatewayTargetResponseContent as Schemas_UpdateGatewayTargetResponseContent,
-  UpdateHarnessEndpointRequest as Schemas_UpdateHarnessEndpointRequest,
-  UpdateHarnessEndpointResponseContent as Schemas_UpdateHarnessEndpointResponseContent,
-  UpdateHarnessRequest as Schemas_UpdateHarnessRequest,
-  UpdateHarnessResponseContent as Schemas_UpdateHarnessResponseContent,
-  UpdateMemoryInput as Schemas_UpdateMemoryInput,
-  UpdateMemoryResponseContent as Schemas_UpdateMemoryResponseContent,
-  UpdateOauth2CredentialProviderRequest as Schemas_UpdateOauth2CredentialProviderRequest,
-  UpdateOauth2CredentialProviderResponseContent as Schemas_UpdateOauth2CredentialProviderResponseContent,
-  UpdateOnlineEvaluationConfigRequest as Schemas_UpdateOnlineEvaluationConfigRequest,
-  UpdateOnlineEvaluationConfigResponseContent as Schemas_UpdateOnlineEvaluationConfigResponseContent,
-  UpdatePaymentConnectorRequest as Schemas_UpdatePaymentConnectorRequest,
-  UpdatePaymentConnectorResponseContent as Schemas_UpdatePaymentConnectorResponseContent,
-  UpdatePaymentCredentialProviderRequest as Schemas_UpdatePaymentCredentialProviderRequest,
-  UpdatePaymentCredentialProviderResponseContent as Schemas_UpdatePaymentCredentialProviderResponseContent,
-  UpdatePaymentManagerRequest as Schemas_UpdatePaymentManagerRequest,
-  UpdatePaymentManagerResponseContent as Schemas_UpdatePaymentManagerResponseContent,
-  UpdatePolicyEngineRequest as Schemas_UpdatePolicyEngineRequest,
-  UpdatePolicyEngineResponseContent as Schemas_UpdatePolicyEngineResponseContent,
-  UpdatePolicyRequest as Schemas_UpdatePolicyRequest,
-  UpdatePolicyResponseContent as Schemas_UpdatePolicyResponseContent,
-  UpdateRegistryRecordRequest as Schemas_UpdateRegistryRecordRequest,
-  UpdateRegistryRecordResponseContent as Schemas_UpdateRegistryRecordResponseContent,
-  UpdateRegistryRecordStatusRequest as Schemas_UpdateRegistryRecordStatusRequest,
-  UpdateRegistryRecordStatusResponseContent as Schemas_UpdateRegistryRecordStatusResponseContent,
-  UpdateRegistryRequest as Schemas_UpdateRegistryRequest,
-  UpdateRegistryResponseContent as Schemas_UpdateRegistryResponseContent,
-  UpdateWorkloadIdentityRequest as Schemas_UpdateWorkloadIdentityRequest,
-  UpdateWorkloadIdentityResponseContent as Schemas_UpdateWorkloadIdentityResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AddDatasetExamplesRequest,
+  AddDatasetExamplesResponseContent,
+  BatchPutGatewayRateLimitsRequest,
+  BatchPutGatewayRateLimitsResponseContent,
+  ConcurrentModificationException,
+  ConflictException,
+  CreateAgentRuntimeEndpointRequest,
+  CreateAgentRuntimeEndpointResponseContent,
+  CreateAgentRuntimeRequest,
+  CreateAgentRuntimeResponseContent,
+  CreateApiKeyCredentialProviderRequest,
+  CreateApiKeyCredentialProviderResponseContent,
+  CreateBrowserProfileRequest,
+  CreateBrowserProfileResponseContent,
+  CreateBrowserRequest,
+  CreateBrowserResponseContent,
+  CreateCapacityProviderInput,
+  CreateCapacityProviderResponseContent,
+  CreateCodeInterpreterRequest,
+  CreateCodeInterpreterResponseContent,
+  CreateConfigurationBundleRequest,
+  CreateConfigurationBundleResponseContent,
+  CreateConsentPortalRequest,
+  CreateConsentPortalResponseContent,
+  CreateDatasetRequest,
+  CreateDatasetResponseContent,
+  CreateDatasetVersionRequest,
+  CreateDatasetVersionResponseContent,
+  CreateEvaluatorRequest,
+  CreateEvaluatorResponseContent,
+  CreateGatewayRateLimitRequest,
+  CreateGatewayRateLimitResponseContent,
+  CreateGatewayRequest,
+  CreateGatewayResponseContent,
+  CreateGatewayRuleRequest,
+  CreateGatewayRuleResponseContent,
+  CreateGatewayTargetRequest,
+  CreateGatewayTargetResponseContent,
+  CreateHarnessEndpointRequest,
+  CreateHarnessEndpointResponseContent,
+  CreateHarnessRequest,
+  CreateHarnessResponseContent,
+  CreateMemoryInput,
+  CreateMemoryResponseContent,
+  CreateOauth2CredentialProviderRequest,
+  CreateOauth2CredentialProviderResponseContent,
+  CreateOnlineEvaluationConfigRequest,
+  CreateOnlineEvaluationConfigResponseContent,
+  CreatePaymentConnectorRequest,
+  CreatePaymentConnectorResponseContent,
+  CreatePaymentCredentialProviderRequest,
+  CreatePaymentCredentialProviderResponseContent,
+  CreatePaymentManagerRequest,
+  CreatePaymentManagerResponseContent,
+  CreatePolicyEngineRequest,
+  CreatePolicyEngineResponseContent,
+  CreatePolicyRequest,
+  CreatePolicyResponseContent,
+  CreateRegistryRecordRequest,
+  CreateRegistryRecordResponseContent,
+  CreateRegistryRequest,
+  CreateRegistryResponseContent,
+  CreateWorkloadIdentityRequest,
+  CreateWorkloadIdentityResponseContent,
+  DecryptionFailure,
+  DeleteAgentRuntimeEndpointRequest,
+  DeleteAgentRuntimeEndpointResponseContent,
+  DeleteAgentRuntimeRequest,
+  DeleteAgentRuntimeResponseContent,
+  DeleteApiKeyCredentialProviderRequest,
+  DeleteBrowserProfileRequest,
+  DeleteBrowserProfileResponseContent,
+  DeleteBrowserRequest,
+  DeleteBrowserResponseContent,
+  DeleteCapacityProviderInput,
+  DeleteCapacityProviderResponseContent,
+  DeleteCodeInterpreterRequest,
+  DeleteCodeInterpreterResponseContent,
+  DeleteConfigurationBundleRequest,
+  DeleteConfigurationBundleResponseContent,
+  DeleteConsentPortalRequest,
+  DeleteDatasetExamplesRequest,
+  DeleteDatasetExamplesResponseContent,
+  DeleteDatasetRequest,
+  DeleteDatasetResponseContent,
+  DeleteEvaluatorRequest,
+  DeleteEvaluatorResponseContent,
+  DeleteGatewayRateLimitRequest,
+  DeleteGatewayRateLimitResponseContent,
+  DeleteGatewayRequest,
+  DeleteGatewayResponseContent,
+  DeleteGatewayRuleRequest,
+  DeleteGatewayRuleResponseContent,
+  DeleteGatewayTargetRequest,
+  DeleteGatewayTargetResponseContent,
+  DeleteHarnessEndpointRequest,
+  DeleteHarnessEndpointResponseContent,
+  DeleteHarnessRequest,
+  DeleteHarnessResponseContent,
+  DeleteMemoryInput,
+  DeleteMemoryResponseContent,
+  DeleteOauth2CredentialProviderRequest,
+  DeleteOnlineEvaluationConfigRequest,
+  DeleteOnlineEvaluationConfigResponseContent,
+  DeletePaymentConnectorRequest,
+  DeletePaymentConnectorResponseContent,
+  DeletePaymentCredentialProviderRequest,
+  DeletePaymentManagerRequest,
+  DeletePaymentManagerResponseContent,
+  DeletePolicyEngineRequest,
+  DeletePolicyEngineResponseContent,
+  DeletePolicyRequest,
+  DeletePolicyResponseContent,
+  DeleteRegistryRecordRequest,
+  DeleteRegistryRequest,
+  DeleteRegistryResponseContent,
+  DeleteResourcePolicyRequest,
+  DeleteWorkloadIdentityRequest,
+  EncryptionFailure,
+  GetAgentInsightStoreRequest,
+  GetAgentInsightStoreResponseContent,
+  GetAgentRuntimeEndpointRequest,
+  GetAgentRuntimeEndpointResponseContent,
+  GetAgentRuntimeRequest,
+  GetAgentRuntimeResponseContent,
+  GetApiKeyCredentialProviderRequest,
+  GetApiKeyCredentialProviderResponseContent,
+  GetBrowserProfileRequest,
+  GetBrowserProfileResponseContent,
+  GetBrowserRequest,
+  GetBrowserResponseContent,
+  GetCapacityProviderInput,
+  GetCapacityProviderResponseContent,
+  GetCodeInterpreterRequest,
+  GetCodeInterpreterResponseContent,
+  GetConfigurationBundleRequest,
+  GetConfigurationBundleResponseContent,
+  GetConfigurationBundleVersionRequest,
+  GetConfigurationBundleVersionResponseContent,
+  GetConsentPortalRequest,
+  GetConsentPortalResponseContent,
+  GetDatasetRequest,
+  GetDatasetResponseContent,
+  GetEvaluatorRequest,
+  GetEvaluatorResponseContent,
+  GetGatewayRateLimitRequest,
+  GetGatewayRateLimitResponseContent,
+  GetGatewayRequest,
+  GetGatewayResponseContent,
+  GetGatewayRuleRequest,
+  GetGatewayRuleResponseContent,
+  GetGatewayTargetRequest,
+  GetGatewayTargetResponseContent,
+  GetHarnessEndpointRequest,
+  GetHarnessEndpointResponseContent,
+  GetHarnessRequest,
+  GetHarnessResponseContent,
+  GetMemoryInput,
+  GetMemoryResponseContent,
+  GetOauth2CredentialProviderRequest,
+  GetOauth2CredentialProviderResponseContent,
+  GetOnlineEvaluationConfigRequest,
+  GetOnlineEvaluationConfigResponseContent,
+  GetPaymentConnectorRequest,
+  GetPaymentConnectorResponseContent,
+  GetPaymentCredentialProviderRequest,
+  GetPaymentCredentialProviderResponseContent,
+  GetPaymentManagerRequest,
+  GetPaymentManagerResponseContent,
+  GetPolicyEngineRequest,
+  GetPolicyEngineResponseContent,
+  GetPolicyEngineSummaryRequest,
+  GetPolicyEngineSummaryResponseContent,
+  GetPolicyGenerationRequest,
+  GetPolicyGenerationResponseContent,
+  GetPolicyGenerationSummaryRequest,
+  GetPolicyGenerationSummaryResponseContent,
+  GetPolicyRequest,
+  GetPolicyResponseContent,
+  GetPolicySummaryRequest,
+  GetPolicySummaryResponseContent,
+  GetRegistryRecordRequest,
+  GetRegistryRecordResponseContent,
+  GetRegistryRequest,
+  GetRegistryResponseContent,
+  GetResourcePolicyRequest,
+  GetResourcePolicyResponseContent,
+  GetTokenVaultRequest,
+  GetTokenVaultResponseContent,
+  GetWorkloadIdentityRequest,
+  GetWorkloadIdentityResponseContent,
+  InternalServerException,
+  ListAgentInsightStoresRequest,
+  ListAgentInsightStoresResponseContent,
+  ListAgentRuntimeEndpointsRequest,
+  ListAgentRuntimeEndpointsResponseContent,
+  ListAgentRuntimesRequest,
+  ListAgentRuntimesResponseContent,
+  ListAgentRuntimeVersionsByCapacityProviderInput,
+  ListAgentRuntimeVersionsByCapacityProviderResponseContent,
+  ListAgentRuntimeVersionsRequest,
+  ListAgentRuntimeVersionsResponseContent,
+  ListApiKeyCredentialProvidersRequest,
+  ListApiKeyCredentialProvidersResponseContent,
+  ListBrowserProfilesRequest,
+  ListBrowserProfilesResponseContent,
+  ListBrowsersRequest,
+  ListBrowsersResponseContent,
+  ListCapacityProvidersInput,
+  ListCapacityProvidersResponseContent,
+  ListCodeInterpretersRequest,
+  ListCodeInterpretersResponseContent,
+  ListConfigurationBundlesRequest,
+  ListConfigurationBundlesResponseContent,
+  ListConfigurationBundleVersionsRequest,
+  ListConfigurationBundleVersionsResponseContent,
+  ListConsentPortalsRequest,
+  ListConsentPortalsResponseContent,
+  ListDatasetExamplesRequest,
+  ListDatasetExamplesResponseContent,
+  ListDatasetsRequest,
+  ListDatasetsResponseContent,
+  ListDatasetVersionsRequest,
+  ListDatasetVersionsResponseContent,
+  ListEvaluatorsRequest,
+  ListEvaluatorsResponseContent,
+  ListGatewayRateLimitsRequest,
+  ListGatewayRateLimitsResponseContent,
+  ListGatewayRulesRequest,
+  ListGatewayRulesResponseContent,
+  ListGatewaysRequest,
+  ListGatewaysResponseContent,
+  ListGatewayTargetsRequest,
+  ListGatewayTargetsResponseContent,
+  ListHarnessEndpointsRequest,
+  ListHarnessEndpointsResponseContent,
+  ListHarnessesRequest,
+  ListHarnessesResponseContent,
+  ListHarnessVersionsRequest,
+  ListHarnessVersionsResponseContent,
+  ListMemoriesInput,
+  ListMemoriesResponseContent,
+  ListOauth2CredentialProvidersRequest,
+  ListOauth2CredentialProvidersResponseContent,
+  ListOnlineEvaluationConfigsRequest,
+  ListOnlineEvaluationConfigsResponseContent,
+  ListPaymentConnectorsRequest,
+  ListPaymentConnectorsResponseContent,
+  ListPaymentCredentialProvidersRequest,
+  ListPaymentCredentialProvidersResponseContent,
+  ListPaymentManagersRequest,
+  ListPaymentManagersResponseContent,
+  ListPoliciesRequest,
+  ListPoliciesResponseContent,
+  ListPolicyEngineSummariesRequest,
+  ListPolicyEngineSummariesResponseContent,
+  ListPolicyEnginesRequest,
+  ListPolicyEnginesResponseContent,
+  ListPolicyGenerationAssetsRequest,
+  ListPolicyGenerationAssetsResponseContent,
+  ListPolicyGenerationSummariesRequest,
+  ListPolicyGenerationSummariesResponseContent,
+  ListPolicyGenerationsRequest,
+  ListPolicyGenerationsResponseContent,
+  ListPolicySummariesRequest,
+  ListPolicySummariesResponseContent,
+  ListRegistriesRequest,
+  ListRegistriesResponseContent,
+  ListRegistryRecordsRequest,
+  ListRegistryRecordsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListWorkloadIdentitiesRequest,
+  ListWorkloadIdentitiesResponseContent,
+  PutResourcePolicyRequest,
+  PutResourcePolicyResponseContent,
+  ResetTokenVaultKeyMaterialRequest,
+  ResetTokenVaultKeyMaterialResponseContent,
+  ResourceLimitExceededException,
+  ResourceNotFoundException,
+  RetryableConflictException,
+  RotatePaymentConnectorCredentialsRequest,
+  RotatePaymentConnectorCredentialsResponseContent,
+  ServiceException,
+  ServiceQuotaExceededException,
+  SetTokenVaultCMKRequest,
+  SetTokenVaultCMKResponseContent,
+  StartPolicyGenerationRequest,
+  StartPolicyGenerationResponseContent,
+  SubmitRegistryRecordForApprovalRequest,
+  SubmitRegistryRecordForApprovalResponseContent,
+  SubscriptionRequiredException,
+  SynchronizeGatewayTargetsRequest,
+  SynchronizeGatewayTargetsResponseContent,
+  TagResourceRequest,
+  ThrottledException,
+  ThrottlingException,
+  UnauthorizedException,
+  UntagResourceRequest,
+  UpdateAgentInsightStoreRequest,
+  UpdateAgentInsightStoreResponseContent,
+  UpdateAgentRuntimeEndpointRequest,
+  UpdateAgentRuntimeEndpointResponseContent,
+  UpdateAgentRuntimeRequest,
+  UpdateAgentRuntimeResponseContent,
+  UpdateApiKeyCredentialProviderRequest,
+  UpdateApiKeyCredentialProviderResponseContent,
+  UpdateCapacityProviderInput,
+  UpdateCapacityProviderResponseContent,
+  UpdateConfigurationBundleRequest,
+  UpdateConfigurationBundleResponseContent,
+  UpdateConsentPortalRequest,
+  UpdateConsentPortalResponseContent,
+  UpdateDatasetExamplesRequest,
+  UpdateDatasetExamplesResponseContent,
+  UpdateDatasetRequest,
+  UpdateDatasetResponseContent,
+  UpdateEvaluatorRequest,
+  UpdateEvaluatorResponseContent,
+  UpdateGatewayRateLimitRequest,
+  UpdateGatewayRateLimitResponseContent,
+  UpdateGatewayRequest,
+  UpdateGatewayResponseContent,
+  UpdateGatewayRuleRequest,
+  UpdateGatewayRuleResponseContent,
+  UpdateGatewayTargetRequest,
+  UpdateGatewayTargetResponseContent,
+  UpdateHarnessEndpointRequest,
+  UpdateHarnessEndpointResponseContent,
+  UpdateHarnessRequest,
+  UpdateHarnessResponseContent,
+  UpdateMemoryInput,
+  UpdateMemoryResponseContent,
+  UpdateOauth2CredentialProviderRequest,
+  UpdateOauth2CredentialProviderResponseContent,
+  UpdateOnlineEvaluationConfigRequest,
+  UpdateOnlineEvaluationConfigResponseContent,
+  UpdatePaymentConnectorRequest,
+  UpdatePaymentConnectorResponseContent,
+  UpdatePaymentCredentialProviderRequest,
+  UpdatePaymentCredentialProviderResponseContent,
+  UpdatePaymentManagerRequest,
+  UpdatePaymentManagerResponseContent,
+  UpdatePolicyEngineRequest,
+  UpdatePolicyEngineResponseContent,
+  UpdatePolicyRequest,
+  UpdatePolicyResponseContent,
+  UpdateRegistryRecordRequest,
+  UpdateRegistryRecordResponseContent,
+  UpdateRegistryRecordStatusRequest,
+  UpdateRegistryRecordStatusResponseContent,
+  UpdateRegistryRequest,
+  UpdateRegistryResponseContent,
+  UpdateWorkloadIdentityRequest,
+  UpdateWorkloadIdentityResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const bedrockAgentCoreControlService: AwsServiceDefinition = {
@@ -492,97 +498,97 @@ export const bedrockAgentCoreControlService: AwsServiceDefinition = {
 const bedrockAgentCoreControlErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const bedrockAgentCoreControlErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const bedrockAgentCoreControlErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const bedrockAgentCoreControlErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const bedrockAgentCoreControlErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const bedrockAgentCoreControlErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const bedrockAgentCoreControlErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const bedrockAgentCoreControlErrorDecryptionFailure = {
   name: "DecryptionFailure",
   retryable: null,
-  schema: Schemas_DecryptionFailure,
+  schema: DecryptionFailure,
 };
 
 const bedrockAgentCoreControlErrorEncryptionFailure = {
   name: "EncryptionFailure",
   retryable: null,
-  schema: Schemas_EncryptionFailure,
+  schema: EncryptionFailure,
 };
 
 const bedrockAgentCoreControlErrorResourceLimitExceededException = {
   name: "ResourceLimitExceededException",
   retryable: null,
-  schema: Schemas_ResourceLimitExceededException,
+  schema: ResourceLimitExceededException,
 };
 
 const bedrockAgentCoreControlErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas_UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const bedrockAgentCoreControlErrorRetryableConflictException = {
   name: "RetryableConflictException",
   retryable: {},
-  schema: Schemas_RetryableConflictException,
+  schema: RetryableConflictException,
 };
 
 const bedrockAgentCoreControlErrorServiceException = {
   name: "ServiceException",
   retryable: {},
-  schema: Schemas_ServiceException,
+  schema: ServiceException,
 };
 
 const bedrockAgentCoreControlErrorThrottledException = {
   name: "ThrottledException",
   retryable: {},
-  schema: Schemas_ThrottledException,
+  schema: ThrottledException,
 };
 
 const bedrockAgentCoreControlErrorSubscriptionRequiredException = {
   name: "SubscriptionRequiredException",
   retryable: null,
-  schema: Schemas_SubscriptionRequiredException,
+  schema: SubscriptionRequiredException,
 };
 
 const bedrockAgentCoreControlErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas_ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const addDatasetExamplesOperation = () =>
@@ -595,15 +601,13 @@ const addDatasetExamplesOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_AddDatasetExamplesRequest.mapFields(
-        FxStruct_pick(["datasetId"]),
-      ),
-      payload: Schemas_AddDatasetExamplesRequest.mapFields(
-        FxStruct_pick(["clientToken", "source"]),
+      params: AddDatasetExamplesRequest.mapFields(pick(["datasetId"])),
+      payload: AddDatasetExamplesRequest.mapFields(
+        pick(["clientToken", "source"]),
       ),
     },
-    input: Schemas_AddDatasetExamplesRequest,
-    output: Schemas_AddDatasetExamplesResponseContent,
+    input: AddDatasetExamplesRequest,
+    output: AddDatasetExamplesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -625,15 +629,15 @@ const batchPutGatewayRateLimitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchPutGatewayRateLimitsRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
+      params: BatchPutGatewayRateLimitsRequest.mapFields(
+        pick(["gatewayIdentifier"]),
       ),
-      payload: Schemas_BatchPutGatewayRateLimitsRequest.mapFields(
-        FxStruct_pick(["rateLimits", "clientToken"]),
+      payload: BatchPutGatewayRateLimitsRequest.mapFields(
+        pick(["rateLimits", "clientToken"]),
       ),
     },
-    input: Schemas_BatchPutGatewayRateLimitsRequest,
-    output: Schemas_BatchPutGatewayRateLimitsResponseContent,
+    input: BatchPutGatewayRateLimitsRequest,
+    output: BatchPutGatewayRateLimitsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -655,18 +659,22 @@ const createAgentRuntimeOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateAgentRuntimeRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateAgentRuntimeRequest.mapFields(
+        pick([
           "agentRuntimeName",
+          "workloadIdentityTemplateArn",
           "networkConfiguration",
           "agentRuntimeArtifact",
           "clientToken",
           "authorizerConfiguration",
           "description",
           "requestHeaderConfiguration",
+          "resourceConfigurations",
+          "cpuConfigurations",
           "tags",
           "protocolConfiguration",
           "lifecycleConfiguration",
+          "hooksConfiguration",
           "roleArn",
           "environmentVariables",
           "platformVersion",
@@ -676,8 +684,8 @@ const createAgentRuntimeOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAgentRuntimeRequest,
-    output: Schemas_CreateAgentRuntimeResponseContent,
+    input: CreateAgentRuntimeRequest,
+    output: CreateAgentRuntimeResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -698,11 +706,11 @@ const createAgentRuntimeEndpointOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_CreateAgentRuntimeEndpointRequest.mapFields(
-        FxStruct_pick(["agentRuntimeId"]),
+      params: CreateAgentRuntimeEndpointRequest.mapFields(
+        pick(["agentRuntimeId"]),
       ),
-      payload: Schemas_CreateAgentRuntimeEndpointRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateAgentRuntimeEndpointRequest.mapFields(
+        pick([
           "clientToken",
           "name",
           "description",
@@ -711,8 +719,8 @@ const createAgentRuntimeEndpointOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAgentRuntimeEndpointRequest,
-    output: Schemas_CreateAgentRuntimeEndpointResponseContent,
+    input: CreateAgentRuntimeEndpointRequest,
+    output: CreateAgentRuntimeEndpointResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -733,8 +741,8 @@ const createApiKeyCredentialProviderOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateApiKeyCredentialProviderRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateApiKeyCredentialProviderRequest.mapFields(
+        pick([
           "apiKey",
           "apiKeySecretConfig",
           "apiKeySecretSource",
@@ -743,8 +751,8 @@ const createApiKeyCredentialProviderOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateApiKeyCredentialProviderRequest,
-    output: Schemas_CreateApiKeyCredentialProviderResponseContent,
+    input: CreateApiKeyCredentialProviderRequest,
+    output: CreateApiKeyCredentialProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -770,8 +778,8 @@ const createBrowserOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateBrowserRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateBrowserRequest.mapFields(
+        pick([
           "enterprisePolicies",
           "certificates",
           "executionRoleArn",
@@ -786,8 +794,8 @@ const createBrowserOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateBrowserRequest,
-    output: Schemas_CreateBrowserResponseContent,
+    input: CreateBrowserRequest,
+    output: CreateBrowserResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -808,12 +816,12 @@ const createBrowserProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateBrowserProfileRequest.mapFields(
-        FxStruct_pick(["clientToken", "name", "description", "tags"]),
+      payload: CreateBrowserProfileRequest.mapFields(
+        pick(["clientToken", "name", "description", "tags"]),
       ),
     },
-    input: Schemas_CreateBrowserProfileRequest,
-    output: Schemas_CreateBrowserProfileResponseContent,
+    input: CreateBrowserProfileRequest,
+    output: CreateBrowserProfileResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -834,8 +842,8 @@ const createCapacityProviderOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateCapacityProviderInput.mapFields(
-        FxStruct_pick([
+      payload: CreateCapacityProviderInput.mapFields(
+        pick([
           "computeConfiguration",
           "clientToken",
           "name",
@@ -845,8 +853,8 @@ const createCapacityProviderOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateCapacityProviderInput,
-    output: Schemas_CreateCapacityProviderResponseContent,
+    input: CreateCapacityProviderInput,
+    output: CreateCapacityProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -869,8 +877,8 @@ const createCodeInterpreterOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateCodeInterpreterRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateCodeInterpreterRequest.mapFields(
+        pick([
           "certificates",
           "executionRoleArn",
           "networkConfiguration",
@@ -882,8 +890,8 @@ const createCodeInterpreterOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateCodeInterpreterRequest,
-    output: Schemas_CreateCodeInterpreterResponseContent,
+    input: CreateCodeInterpreterRequest,
+    output: CreateCodeInterpreterResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -904,8 +912,8 @@ const createConfigurationBundleOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateConfigurationBundleRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateConfigurationBundleRequest.mapFields(
+        pick([
           "components",
           "commitMessage",
           "createdBy",
@@ -918,8 +926,8 @@ const createConfigurationBundleOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConfigurationBundleRequest,
-    output: Schemas_CreateConfigurationBundleResponseContent,
+    input: CreateConfigurationBundleRequest,
+    output: CreateConfigurationBundleResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -939,8 +947,8 @@ const createConsentPortalOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateConsentPortalRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateConsentPortalRequest.mapFields(
+        pick([
           "idpConfig",
           "sources",
           "executionRoleArn",
@@ -950,8 +958,8 @@ const createConsentPortalOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConsentPortalRequest,
-    output: Schemas_CreateConsentPortalResponseContent,
+    input: CreateConsentPortalRequest,
+    output: CreateConsentPortalResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -974,8 +982,8 @@ const createDatasetOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateDatasetRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateDatasetRequest.mapFields(
+        pick([
           "clientToken",
           "kmsKeyArn",
           "datasetName",
@@ -986,8 +994,8 @@ const createDatasetOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDatasetRequest,
-    output: Schemas_CreateDatasetResponseContent,
+    input: CreateDatasetRequest,
+    output: CreateDatasetResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1008,15 +1016,11 @@ const createDatasetVersionOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_CreateDatasetVersionRequest.mapFields(
-        FxStruct_pick(["datasetId"]),
-      ),
-      payload: Schemas_CreateDatasetVersionRequest.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      params: CreateDatasetVersionRequest.mapFields(pick(["datasetId"])),
+      payload: CreateDatasetVersionRequest.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_CreateDatasetVersionRequest,
-    output: Schemas_CreateDatasetVersionResponseContent,
+    input: CreateDatasetVersionRequest,
+    output: CreateDatasetVersionResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1038,8 +1042,8 @@ const createEvaluatorOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateEvaluatorRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateEvaluatorRequest.mapFields(
+        pick([
           "evaluatorName",
           "level",
           "clientToken",
@@ -1050,8 +1054,8 @@ const createEvaluatorOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateEvaluatorRequest,
-    output: Schemas_CreateEvaluatorResponseContent,
+    input: CreateEvaluatorRequest,
+    output: CreateEvaluatorResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1072,11 +1076,13 @@ const createGatewayOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateGatewayRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateGatewayRequest.mapFields(
+        pick([
+          "workloadIdentityTemplateArn",
           "clientToken",
           "kmsKeyArn",
           "interceptorConfigurations",
+          "domainOverride",
           "authorizerConfiguration",
           "description",
           "exceptionLevel",
@@ -1090,8 +1096,8 @@ const createGatewayOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateGatewayRequest,
-    output: Schemas_CreateGatewayResponseContent,
+    input: CreateGatewayRequest,
+    output: CreateGatewayResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1112,11 +1118,11 @@ const createGatewayRateLimitOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateGatewayRateLimitRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
+      params: CreateGatewayRateLimitRequest.mapFields(
+        pick(["gatewayIdentifier"]),
       ),
-      payload: Schemas_CreateGatewayRateLimitRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateGatewayRateLimitRequest.mapFields(
+        pick([
           "entries",
           "clientToken",
           "dimensionKeys",
@@ -1125,8 +1131,8 @@ const createGatewayRateLimitOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateGatewayRateLimitRequest,
-    output: Schemas_CreateGatewayRateLimitResponseContent,
+    input: CreateGatewayRateLimitRequest,
+    output: CreateGatewayRateLimitResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1148,11 +1154,9 @@ const createGatewayRuleOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_CreateGatewayRuleRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
-      ),
-      payload: Schemas_CreateGatewayRuleRequest.mapFields(
-        FxStruct_pick([
+      params: CreateGatewayRuleRequest.mapFields(pick(["gatewayIdentifier"])),
+      payload: CreateGatewayRuleRequest.mapFields(
+        pick([
           "clientToken",
           "description",
           "priority",
@@ -1161,8 +1165,8 @@ const createGatewayRuleOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateGatewayRuleRequest,
-    output: Schemas_CreateGatewayRuleResponseContent,
+    input: CreateGatewayRuleRequest,
+    output: CreateGatewayRuleResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1184,11 +1188,9 @@ const createGatewayTargetOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_CreateGatewayTargetRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
-      ),
-      payload: Schemas_CreateGatewayTargetRequest.mapFields(
-        FxStruct_pick([
+      params: CreateGatewayTargetRequest.mapFields(pick(["gatewayIdentifier"])),
+      payload: CreateGatewayTargetRequest.mapFields(
+        pick([
           "certificateConfigurations",
           "credentialProviderConfigurations",
           "clientToken",
@@ -1200,8 +1202,8 @@ const createGatewayTargetOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateGatewayTargetRequest,
-    output: Schemas_CreateGatewayTargetResponseContent,
+    input: CreateGatewayTargetRequest,
+    output: CreateGatewayTargetResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1223,8 +1225,8 @@ const createHarnessOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateHarnessRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateHarnessRequest.mapFields(
+        pick([
           "maxIterations",
           "memory",
           "clientToken",
@@ -1247,8 +1249,8 @@ const createHarnessOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateHarnessRequest,
-    output: Schemas_CreateHarnessResponseContent,
+    input: CreateHarnessRequest,
+    output: CreateHarnessResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1269,11 +1271,9 @@ const createHarnessEndpointOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateHarnessEndpointRequest.mapFields(
-        FxStruct_pick(["harnessId"]),
-      ),
-      payload: Schemas_CreateHarnessEndpointRequest.mapFields(
-        FxStruct_pick([
+      params: CreateHarnessEndpointRequest.mapFields(pick(["harnessId"])),
+      payload: CreateHarnessEndpointRequest.mapFields(
+        pick([
           "clientToken",
           "endpointName",
           "description",
@@ -1282,8 +1282,8 @@ const createHarnessEndpointOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateHarnessEndpointRequest,
-    output: Schemas_CreateHarnessEndpointResponseContent,
+    input: CreateHarnessEndpointRequest,
+    output: CreateHarnessEndpointResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1305,8 +1305,8 @@ const createMemoryOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateMemoryInput.mapFields(
-        FxStruct_pick([
+      payload: CreateMemoryInput.mapFields(
+        pick([
           "memoryExecutionRoleArn",
           "encryptionKeyArn",
           "clientToken",
@@ -1321,8 +1321,8 @@ const createMemoryOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateMemoryInput,
-    output: Schemas_CreateMemoryResponseContent,
+    input: CreateMemoryInput,
+    output: CreateMemoryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1343,8 +1343,8 @@ const createOauth2CredentialProviderOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateOauth2CredentialProviderRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateOauth2CredentialProviderRequest.mapFields(
+        pick([
           "credentialProviderVendor",
           "oauth2ProviderConfigInput",
           "name",
@@ -1352,8 +1352,8 @@ const createOauth2CredentialProviderOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateOauth2CredentialProviderRequest,
-    output: Schemas_CreateOauth2CredentialProviderResponseContent,
+    input: CreateOauth2CredentialProviderRequest,
+    output: CreateOauth2CredentialProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1379,8 +1379,8 @@ const createOnlineEvaluationConfigOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateOnlineEvaluationConfigRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateOnlineEvaluationConfigRequest.mapFields(
+        pick([
           "clusteringConfig",
           "onlineEvaluationConfigName",
           "insights",
@@ -1396,8 +1396,8 @@ const createOnlineEvaluationConfigOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateOnlineEvaluationConfigRequest,
-    output: Schemas_CreateOnlineEvaluationConfigResponseContent,
+    input: CreateOnlineEvaluationConfigRequest,
+    output: CreateOnlineEvaluationConfigResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1418,11 +1418,11 @@ const createPaymentConnectorOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_CreatePaymentConnectorRequest.mapFields(
-        FxStruct_pick(["paymentManagerId"]),
+      params: CreatePaymentConnectorRequest.mapFields(
+        pick(["paymentManagerId"]),
       ),
-      payload: Schemas_CreatePaymentConnectorRequest.mapFields(
-        FxStruct_pick([
+      payload: CreatePaymentConnectorRequest.mapFields(
+        pick([
           "credentialProviderConfigurations",
           "clientToken",
           "name",
@@ -1432,8 +1432,8 @@ const createPaymentConnectorOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreatePaymentConnectorRequest,
-    output: Schemas_CreatePaymentConnectorResponseContent,
+    input: CreatePaymentConnectorRequest,
+    output: CreatePaymentConnectorResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1455,8 +1455,8 @@ const createPaymentCredentialProviderOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreatePaymentCredentialProviderRequest.mapFields(
-        FxStruct_pick([
+      payload: CreatePaymentCredentialProviderRequest.mapFields(
+        pick([
           "credentialProviderVendor",
           "name",
           "providerConfigurationInput",
@@ -1464,8 +1464,8 @@ const createPaymentCredentialProviderOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreatePaymentCredentialProviderRequest,
-    output: Schemas_CreatePaymentCredentialProviderResponseContent,
+    input: CreatePaymentCredentialProviderRequest,
+    output: CreatePaymentCredentialProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1491,8 +1491,8 @@ const createPaymentManagerOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreatePaymentManagerRequest.mapFields(
-        FxStruct_pick([
+      payload: CreatePaymentManagerRequest.mapFields(
+        pick([
           "roleArn",
           "clientToken",
           "kmsKeyArn",
@@ -1504,8 +1504,8 @@ const createPaymentManagerOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreatePaymentManagerRequest,
-    output: Schemas_CreatePaymentManagerResponseContent,
+    input: CreatePaymentManagerRequest,
+    output: CreatePaymentManagerResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1526,11 +1526,9 @@ const createPolicyOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_CreatePolicyRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
-      ),
-      payload: Schemas_CreatePolicyRequest.mapFields(
-        FxStruct_pick([
+      params: CreatePolicyRequest.mapFields(pick(["policyEngineId"])),
+      payload: CreatePolicyRequest.mapFields(
+        pick([
           "clientToken",
           "name",
           "description",
@@ -1540,8 +1538,8 @@ const createPolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreatePolicyRequest,
-    output: Schemas_CreatePolicyResponseContent,
+    input: CreatePolicyRequest,
+    output: CreatePolicyResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1563,9 +1561,10 @@ const createPolicyEngineOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreatePolicyEngineRequest.mapFields(
-        FxStruct_pick([
+      payload: CreatePolicyEngineRequest.mapFields(
+        pick([
           "encryptionKeyArn",
+          "policyInformationProviderConfiguration",
           "clientToken",
           "name",
           "description",
@@ -1573,12 +1572,13 @@ const createPolicyEngineOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreatePolicyEngineRequest,
-    output: Schemas_CreatePolicyEngineResponseContent,
+    input: CreatePolicyEngineRequest,
+    output: CreatePolicyEngineResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
       bedrockAgentCoreControlErrorInternalServerException,
+      bedrockAgentCoreControlErrorResourceNotFoundException,
       bedrockAgentCoreControlErrorServiceQuotaExceededException,
       bedrockAgentCoreControlErrorThrottlingException,
       bedrockAgentCoreControlErrorValidationException,
@@ -1595,8 +1595,8 @@ const createRegistryOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateRegistryRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateRegistryRequest.mapFields(
+        pick([
           "clientToken",
           "name",
           "authorizerConfiguration",
@@ -1606,8 +1606,8 @@ const createRegistryOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateRegistryRequest,
-    output: Schemas_CreateRegistryResponseContent,
+    input: CreateRegistryRequest,
+    output: CreateRegistryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1628,11 +1628,9 @@ const createRegistryRecordOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_CreateRegistryRecordRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
-      payload: Schemas_CreateRegistryRecordRequest.mapFields(
-        FxStruct_pick([
+      params: CreateRegistryRecordRequest.mapFields(pick(["registryId"])),
+      payload: CreateRegistryRecordRequest.mapFields(
+        pick([
           "descriptors",
           "recordVersion",
           "clientToken",
@@ -1644,8 +1642,8 @@ const createRegistryRecordOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateRegistryRecordRequest,
-    output: Schemas_CreateRegistryRecordResponseContent,
+    input: CreateRegistryRecordRequest,
+    output: CreateRegistryRecordResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1666,12 +1664,12 @@ const createWorkloadIdentityOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateWorkloadIdentityRequest.mapFields(
-        FxStruct_pick(["name", "allowedResourceOauth2ReturnUrls", "tags"]),
+      payload: CreateWorkloadIdentityRequest.mapFields(
+        pick(["name", "allowedResourceOauth2ReturnUrls", "tags"]),
       ),
     },
-    input: Schemas_CreateWorkloadIdentityRequest,
-    output: Schemas_CreateWorkloadIdentityResponseContent,
+    input: CreateWorkloadIdentityRequest,
+    output: CreateWorkloadIdentityResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1693,19 +1691,17 @@ const deleteAgentRuntimeOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteAgentRuntimeRequest.mapFields(
-        FxStruct_pick(["agentRuntimeId"]),
-      ),
-      query: Schemas_DeleteAgentRuntimeRequest.mapFields(
-        FxStruct_pick(["clientToken", "agentRuntimeVersion"]),
+      params: DeleteAgentRuntimeRequest.mapFields(pick(["agentRuntimeId"])),
+      query: DeleteAgentRuntimeRequest.mapFields(
+        pick(["clientToken", "agentRuntimeVersion"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           agentRuntimeVersion: "version",
         }),
       ),
     },
-    input: Schemas_DeleteAgentRuntimeRequest,
-    output: Schemas_DeleteAgentRuntimeResponseContent,
+    input: DeleteAgentRuntimeRequest,
+    output: DeleteAgentRuntimeResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1725,15 +1721,13 @@ const deleteAgentRuntimeEndpointOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteAgentRuntimeEndpointRequest.mapFields(
-        FxStruct_pick(["endpointName", "agentRuntimeId"]),
+      params: DeleteAgentRuntimeEndpointRequest.mapFields(
+        pick(["endpointName", "agentRuntimeId"]),
       ),
-      query: Schemas_DeleteAgentRuntimeEndpointRequest.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      query: DeleteAgentRuntimeEndpointRequest.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_DeleteAgentRuntimeEndpointRequest,
-    output: Schemas_DeleteAgentRuntimeEndpointResponseContent,
+    input: DeleteAgentRuntimeEndpointRequest,
+    output: DeleteAgentRuntimeEndpointResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1752,12 +1746,10 @@ const deleteApiKeyCredentialProviderOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteApiKeyCredentialProviderRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      payload: DeleteApiKeyCredentialProviderRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_DeleteApiKeyCredentialProviderRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteApiKeyCredentialProviderRequest,
+    output: Empty(204),
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -1778,15 +1770,11 @@ const deleteBrowserOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteBrowserRequest.mapFields(
-        FxStruct_pick(["browserId"]),
-      ),
-      query: Schemas_DeleteBrowserRequest.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      params: DeleteBrowserRequest.mapFields(pick(["browserId"])),
+      query: DeleteBrowserRequest.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_DeleteBrowserRequest,
-    output: Schemas_DeleteBrowserResponseContent,
+    input: DeleteBrowserRequest,
+    output: DeleteBrowserResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1808,15 +1796,11 @@ const deleteBrowserProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteBrowserProfileRequest.mapFields(
-        FxStruct_pick(["profileId"]),
-      ),
-      query: Schemas_DeleteBrowserProfileRequest.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      params: DeleteBrowserProfileRequest.mapFields(pick(["profileId"])),
+      query: DeleteBrowserProfileRequest.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_DeleteBrowserProfileRequest,
-    output: Schemas_DeleteBrowserProfileResponseContent,
+    input: DeleteBrowserProfileRequest,
+    output: DeleteBrowserProfileResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1837,15 +1821,13 @@ const deleteCapacityProviderOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteCapacityProviderInput.mapFields(
-        FxStruct_pick(["capacityProviderId"]),
+      params: DeleteCapacityProviderInput.mapFields(
+        pick(["capacityProviderId"]),
       ),
-      query: Schemas_DeleteCapacityProviderInput.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      query: DeleteCapacityProviderInput.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_DeleteCapacityProviderInput,
-    output: Schemas_DeleteCapacityProviderResponseContent,
+    input: DeleteCapacityProviderInput,
+    output: DeleteCapacityProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1867,15 +1849,13 @@ const deleteCodeInterpreterOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteCodeInterpreterRequest.mapFields(
-        FxStruct_pick(["codeInterpreterId"]),
+      params: DeleteCodeInterpreterRequest.mapFields(
+        pick(["codeInterpreterId"]),
       ),
-      query: Schemas_DeleteCodeInterpreterRequest.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      query: DeleteCodeInterpreterRequest.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_DeleteCodeInterpreterRequest,
-    output: Schemas_DeleteCodeInterpreterResponseContent,
+    input: DeleteCodeInterpreterRequest,
+    output: DeleteCodeInterpreterResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1896,12 +1876,10 @@ const deleteConfigurationBundleOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteConfigurationBundleRequest.mapFields(
-        FxStruct_pick(["bundleId"]),
-      ),
+      params: DeleteConfigurationBundleRequest.mapFields(pick(["bundleId"])),
     },
-    input: Schemas_DeleteConfigurationBundleRequest,
-    output: Schemas_DeleteConfigurationBundleResponseContent,
+    input: DeleteConfigurationBundleRequest,
+    output: DeleteConfigurationBundleResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1921,12 +1899,12 @@ const deleteConsentPortalOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteConsentPortalRequest.mapFields(
-        FxStruct_pick(["consentPortalIdentifier"]),
+      payload: DeleteConsentPortalRequest.mapFields(
+        pick(["consentPortalIdentifier"]),
       ),
     },
-    input: Schemas_DeleteConsentPortalRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteConsentPortalRequest,
+    output: Empty(204),
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1947,15 +1925,11 @@ const deleteDatasetOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteDatasetRequest.mapFields(
-        FxStruct_pick(["datasetId"]),
-      ),
-      query: Schemas_DeleteDatasetRequest.mapFields(
-        FxStruct_pick(["datasetVersion"]),
-      ),
+      params: DeleteDatasetRequest.mapFields(pick(["datasetId"])),
+      query: DeleteDatasetRequest.mapFields(pick(["datasetVersion"])),
     },
-    input: Schemas_DeleteDatasetRequest,
-    output: Schemas_DeleteDatasetResponseContent,
+    input: DeleteDatasetRequest,
+    output: DeleteDatasetResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -1976,15 +1950,13 @@ const deleteDatasetExamplesOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteDatasetExamplesRequest.mapFields(
-        FxStruct_pick(["datasetId"]),
-      ),
-      payload: Schemas_DeleteDatasetExamplesRequest.mapFields(
-        FxStruct_pick(["clientToken", "exampleIds"]),
+      params: DeleteDatasetExamplesRequest.mapFields(pick(["datasetId"])),
+      payload: DeleteDatasetExamplesRequest.mapFields(
+        pick(["clientToken", "exampleIds"]),
       ),
     },
-    input: Schemas_DeleteDatasetExamplesRequest,
-    output: Schemas_DeleteDatasetExamplesResponseContent,
+    input: DeleteDatasetExamplesRequest,
+    output: DeleteDatasetExamplesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2004,12 +1976,10 @@ const deleteEvaluatorOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteEvaluatorRequest.mapFields(
-        FxStruct_pick(["evaluatorId"]),
-      ),
+      params: DeleteEvaluatorRequest.mapFields(pick(["evaluatorId"])),
     },
-    input: Schemas_DeleteEvaluatorRequest,
-    output: Schemas_DeleteEvaluatorResponseContent,
+    input: DeleteEvaluatorRequest,
+    output: DeleteEvaluatorResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2029,12 +1999,10 @@ const deleteGatewayOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteGatewayRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
-      ),
+      params: DeleteGatewayRequest.mapFields(pick(["gatewayIdentifier"])),
     },
-    input: Schemas_DeleteGatewayRequest,
-    output: Schemas_DeleteGatewayResponseContent,
+    input: DeleteGatewayRequest,
+    output: DeleteGatewayResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2054,12 +2022,12 @@ const deleteGatewayRateLimitOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteGatewayRateLimitRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier", "rateLimitId"]),
+      params: DeleteGatewayRateLimitRequest.mapFields(
+        pick(["gatewayIdentifier", "rateLimitId"]),
       ),
     },
-    input: Schemas_DeleteGatewayRateLimitRequest,
-    output: Schemas_DeleteGatewayRateLimitResponseContent,
+    input: DeleteGatewayRateLimitRequest,
+    output: DeleteGatewayRateLimitResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2079,12 +2047,12 @@ const deleteGatewayRuleOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteGatewayRuleRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier", "ruleId"]),
+      params: DeleteGatewayRuleRequest.mapFields(
+        pick(["gatewayIdentifier", "ruleId"]),
       ),
     },
-    input: Schemas_DeleteGatewayRuleRequest,
-    output: Schemas_DeleteGatewayRuleResponseContent,
+    input: DeleteGatewayRuleRequest,
+    output: DeleteGatewayRuleResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2104,12 +2072,12 @@ const deleteGatewayTargetOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteGatewayTargetRequest.mapFields(
-        FxStruct_pick(["targetId", "gatewayIdentifier"]),
+      params: DeleteGatewayTargetRequest.mapFields(
+        pick(["targetId", "gatewayIdentifier"]),
       ),
     },
-    input: Schemas_DeleteGatewayTargetRequest,
-    output: Schemas_DeleteGatewayTargetResponseContent,
+    input: DeleteGatewayTargetRequest,
+    output: DeleteGatewayTargetResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2130,15 +2098,13 @@ const deleteHarnessOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteHarnessRequest.mapFields(
-        FxStruct_pick(["harnessId"]),
-      ),
-      query: Schemas_DeleteHarnessRequest.mapFields(
-        FxStruct_pick(["deleteManagedMemory", "clientToken"]),
+      params: DeleteHarnessRequest.mapFields(pick(["harnessId"])),
+      query: DeleteHarnessRequest.mapFields(
+        pick(["deleteManagedMemory", "clientToken"]),
       ),
     },
-    input: Schemas_DeleteHarnessRequest,
-    output: Schemas_DeleteHarnessResponseContent,
+    input: DeleteHarnessRequest,
+    output: DeleteHarnessResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2159,15 +2125,13 @@ const deleteHarnessEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteHarnessEndpointRequest.mapFields(
-        FxStruct_pick(["harnessId", "endpointName"]),
+      params: DeleteHarnessEndpointRequest.mapFields(
+        pick(["harnessId", "endpointName"]),
       ),
-      query: Schemas_DeleteHarnessEndpointRequest.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      query: DeleteHarnessEndpointRequest.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_DeleteHarnessEndpointRequest,
-    output: Schemas_DeleteHarnessEndpointResponseContent,
+    input: DeleteHarnessEndpointRequest,
+    output: DeleteHarnessEndpointResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2188,13 +2152,11 @@ const deleteMemoryOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteMemoryInput.mapFields(FxStruct_pick(["memoryId"])),
-      query: Schemas_DeleteMemoryInput.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      params: DeleteMemoryInput.mapFields(pick(["memoryId"])),
+      query: DeleteMemoryInput.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_DeleteMemoryInput,
-    output: Schemas_DeleteMemoryResponseContent,
+    input: DeleteMemoryInput,
+    output: DeleteMemoryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2214,12 +2176,10 @@ const deleteOauth2CredentialProviderOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteOauth2CredentialProviderRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      payload: DeleteOauth2CredentialProviderRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_DeleteOauth2CredentialProviderRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteOauth2CredentialProviderRequest,
+    output: Empty(204),
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2240,12 +2200,12 @@ const deleteOnlineEvaluationConfigOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteOnlineEvaluationConfigRequest.mapFields(
-        FxStruct_pick(["onlineEvaluationConfigId"]),
+      params: DeleteOnlineEvaluationConfigRequest.mapFields(
+        pick(["onlineEvaluationConfigId"]),
       ),
     },
-    input: Schemas_DeleteOnlineEvaluationConfigRequest,
-    output: Schemas_DeleteOnlineEvaluationConfigResponseContent,
+    input: DeleteOnlineEvaluationConfigRequest,
+    output: DeleteOnlineEvaluationConfigResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2266,15 +2226,13 @@ const deletePaymentConnectorOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeletePaymentConnectorRequest.mapFields(
-        FxStruct_pick(["paymentConnectorId", "paymentManagerId"]),
+      params: DeletePaymentConnectorRequest.mapFields(
+        pick(["paymentConnectorId", "paymentManagerId"]),
       ),
-      query: Schemas_DeletePaymentConnectorRequest.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      query: DeletePaymentConnectorRequest.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_DeletePaymentConnectorRequest,
-    output: Schemas_DeletePaymentConnectorResponseContent,
+    input: DeletePaymentConnectorRequest,
+    output: DeletePaymentConnectorResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2293,12 +2251,10 @@ const deletePaymentCredentialProviderOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeletePaymentCredentialProviderRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      payload: DeletePaymentCredentialProviderRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_DeletePaymentCredentialProviderRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeletePaymentCredentialProviderRequest,
+    output: Empty(204),
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2319,15 +2275,11 @@ const deletePaymentManagerOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeletePaymentManagerRequest.mapFields(
-        FxStruct_pick(["paymentManagerId"]),
-      ),
-      query: Schemas_DeletePaymentManagerRequest.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      params: DeletePaymentManagerRequest.mapFields(pick(["paymentManagerId"])),
+      query: DeletePaymentManagerRequest.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_DeletePaymentManagerRequest,
-    output: Schemas_DeletePaymentManagerResponseContent,
+    input: DeletePaymentManagerRequest,
+    output: DeletePaymentManagerResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2346,12 +2298,12 @@ const deletePolicyOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeletePolicyRequest.mapFields(
-        FxStruct_pick(["policyId", "policyEngineId"]),
+      params: DeletePolicyRequest.mapFields(
+        pick(["policyId", "policyEngineId"]),
       ),
     },
-    input: Schemas_DeletePolicyRequest,
-    output: Schemas_DeletePolicyResponseContent,
+    input: DeletePolicyRequest,
+    output: DeletePolicyResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2371,12 +2323,10 @@ const deletePolicyEngineOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeletePolicyEngineRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
-      ),
+      params: DeletePolicyEngineRequest.mapFields(pick(["policyEngineId"])),
     },
-    input: Schemas_DeletePolicyEngineRequest,
-    output: Schemas_DeletePolicyEngineResponseContent,
+    input: DeletePolicyEngineRequest,
+    output: DeletePolicyEngineResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2396,12 +2346,10 @@ const deleteRegistryOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteRegistryRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
+      params: DeleteRegistryRequest.mapFields(pick(["registryId"])),
     },
-    input: Schemas_DeleteRegistryRequest,
-    output: Schemas_DeleteRegistryResponseContent,
+    input: DeleteRegistryRequest,
+    output: DeleteRegistryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2421,12 +2369,12 @@ const deleteRegistryRecordOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteRegistryRecordRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: DeleteRegistryRecordRequest.mapFields(
+        pick(["recordId", "registryId"]),
       ),
     },
-    input: Schemas_DeleteRegistryRecordRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteRegistryRecordRequest,
+    output: Empty(200),
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2446,12 +2394,10 @@ const deleteResourcePolicyOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteResourcePolicyRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: DeleteResourcePolicyRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_DeleteResourcePolicyRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteResourcePolicyRequest,
+    output: Empty(204),
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2470,18 +2416,40 @@ const deleteWorkloadIdentityOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteWorkloadIdentityRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      payload: DeleteWorkloadIdentityRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_DeleteWorkloadIdentityRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteWorkloadIdentityRequest,
+    output: Empty(204),
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
       bedrockAgentCoreControlErrorResourceNotFoundException,
       bedrockAgentCoreControlErrorThrottlingException,
       bedrockAgentCoreControlErrorUnauthorizedException,
+      bedrockAgentCoreControlErrorValidationException,
+    ],
+  }) as const;
+
+const getAgentInsightStoreOperation = () =>
+  ({
+    name: "GetAgentInsightStore",
+    method: "GET",
+    path: "/agent-insight-stores/:agentInsightStoreId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetAgentInsightStoreRequest.mapFields(
+        pick(["agentInsightStoreId"]),
+      ),
+    },
+    input: GetAgentInsightStoreRequest,
+    output: GetAgentInsightStoreResponseContent,
+    errors: [
+      bedrockAgentCoreControlErrorAccessDeniedException,
+      bedrockAgentCoreControlErrorInternalServerException,
+      bedrockAgentCoreControlErrorResourceNotFoundException,
+      bedrockAgentCoreControlErrorThrottlingException,
       bedrockAgentCoreControlErrorValidationException,
     ],
   }) as const;
@@ -2495,19 +2463,17 @@ const getAgentRuntimeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentRuntimeRequest.mapFields(
-        FxStruct_pick(["agentRuntimeId"]),
-      ),
-      query: Schemas_GetAgentRuntimeRequest.mapFields(
-        FxStruct_pick(["agentRuntimeVersion"]),
+      params: GetAgentRuntimeRequest.mapFields(pick(["agentRuntimeId"])),
+      query: GetAgentRuntimeRequest.mapFields(
+        pick(["agentRuntimeVersion"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           agentRuntimeVersion: "version",
         }),
       ),
     },
-    input: Schemas_GetAgentRuntimeRequest,
-    output: Schemas_GetAgentRuntimeResponseContent,
+    input: GetAgentRuntimeRequest,
+    output: GetAgentRuntimeResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2526,12 +2492,12 @@ const getAgentRuntimeEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentRuntimeEndpointRequest.mapFields(
-        FxStruct_pick(["endpointName", "agentRuntimeId"]),
+      params: GetAgentRuntimeEndpointRequest.mapFields(
+        pick(["endpointName", "agentRuntimeId"]),
       ),
     },
-    input: Schemas_GetAgentRuntimeEndpointRequest,
-    output: Schemas_GetAgentRuntimeEndpointResponseContent,
+    input: GetAgentRuntimeEndpointRequest,
+    output: GetAgentRuntimeEndpointResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2550,12 +2516,10 @@ const getApiKeyCredentialProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetApiKeyCredentialProviderRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      payload: GetApiKeyCredentialProviderRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_GetApiKeyCredentialProviderRequest,
-    output: Schemas_GetApiKeyCredentialProviderResponseContent,
+    input: GetApiKeyCredentialProviderRequest,
+    output: GetApiKeyCredentialProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorDecryptionFailure,
@@ -2576,10 +2540,10 @@ const getBrowserOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetBrowserRequest.mapFields(FxStruct_pick(["browserId"])),
+      params: GetBrowserRequest.mapFields(pick(["browserId"])),
     },
-    input: Schemas_GetBrowserRequest,
-    output: Schemas_GetBrowserResponseContent,
+    input: GetBrowserRequest,
+    output: GetBrowserResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2598,12 +2562,10 @@ const getBrowserProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetBrowserProfileRequest.mapFields(
-        FxStruct_pick(["profileId"]),
-      ),
+      params: GetBrowserProfileRequest.mapFields(pick(["profileId"])),
     },
-    input: Schemas_GetBrowserProfileRequest,
-    output: Schemas_GetBrowserProfileResponseContent,
+    input: GetBrowserProfileRequest,
+    output: GetBrowserProfileResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2622,12 +2584,10 @@ const getCapacityProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCapacityProviderInput.mapFields(
-        FxStruct_pick(["capacityProviderId"]),
-      ),
+      params: GetCapacityProviderInput.mapFields(pick(["capacityProviderId"])),
     },
-    input: Schemas_GetCapacityProviderInput,
-    output: Schemas_GetCapacityProviderResponseContent,
+    input: GetCapacityProviderInput,
+    output: GetCapacityProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2646,12 +2606,10 @@ const getCodeInterpreterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCodeInterpreterRequest.mapFields(
-        FxStruct_pick(["codeInterpreterId"]),
-      ),
+      params: GetCodeInterpreterRequest.mapFields(pick(["codeInterpreterId"])),
     },
-    input: Schemas_GetCodeInterpreterRequest,
-    output: Schemas_GetCodeInterpreterResponseContent,
+    input: GetCodeInterpreterRequest,
+    output: GetCodeInterpreterResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2670,15 +2628,11 @@ const getConfigurationBundleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConfigurationBundleRequest.mapFields(
-        FxStruct_pick(["bundleId"]),
-      ),
-      query: Schemas_GetConfigurationBundleRequest.mapFields(
-        FxStruct_pick(["branchName"]),
-      ),
+      params: GetConfigurationBundleRequest.mapFields(pick(["bundleId"])),
+      query: GetConfigurationBundleRequest.mapFields(pick(["branchName"])),
     },
-    input: Schemas_GetConfigurationBundleRequest,
-    output: Schemas_GetConfigurationBundleResponseContent,
+    input: GetConfigurationBundleRequest,
+    output: GetConfigurationBundleResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2697,12 +2651,12 @@ const getConfigurationBundleVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConfigurationBundleVersionRequest.mapFields(
-        FxStruct_pick(["versionId", "bundleId"]),
+      params: GetConfigurationBundleVersionRequest.mapFields(
+        pick(["versionId", "bundleId"]),
       ),
     },
-    input: Schemas_GetConfigurationBundleVersionRequest,
-    output: Schemas_GetConfigurationBundleVersionResponseContent,
+    input: GetConfigurationBundleVersionRequest,
+    output: GetConfigurationBundleVersionResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2721,12 +2675,12 @@ const getConsentPortalOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetConsentPortalRequest.mapFields(
-        FxStruct_pick(["consentPortalIdentifier"]),
+      payload: GetConsentPortalRequest.mapFields(
+        pick(["consentPortalIdentifier"]),
       ),
     },
-    input: Schemas_GetConsentPortalRequest,
-    output: Schemas_GetConsentPortalResponseContent,
+    input: GetConsentPortalRequest,
+    output: GetConsentPortalResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2746,13 +2700,11 @@ const getDatasetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDatasetRequest.mapFields(FxStruct_pick(["datasetId"])),
-      query: Schemas_GetDatasetRequest.mapFields(
-        FxStruct_pick(["datasetVersion"]),
-      ),
+      params: GetDatasetRequest.mapFields(pick(["datasetId"])),
+      query: GetDatasetRequest.mapFields(pick(["datasetVersion"])),
     },
-    input: Schemas_GetDatasetRequest,
-    output: Schemas_GetDatasetResponseContent,
+    input: GetDatasetRequest,
+    output: GetDatasetResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -2772,15 +2724,11 @@ const getEvaluatorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEvaluatorRequest.mapFields(
-        FxStruct_pick(["evaluatorId"]),
-      ),
-      query: Schemas_GetEvaluatorRequest.mapFields(
-        FxStruct_pick(["includedData"]),
-      ),
+      params: GetEvaluatorRequest.mapFields(pick(["evaluatorId"])),
+      query: GetEvaluatorRequest.mapFields(pick(["includedData"])),
     },
-    input: Schemas_GetEvaluatorRequest,
-    output: Schemas_GetEvaluatorResponseContent,
+    input: GetEvaluatorRequest,
+    output: GetEvaluatorResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2799,12 +2747,10 @@ const getGatewayOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetGatewayRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
-      ),
+      params: GetGatewayRequest.mapFields(pick(["gatewayIdentifier"])),
     },
-    input: Schemas_GetGatewayRequest,
-    output: Schemas_GetGatewayResponseContent,
+    input: GetGatewayRequest,
+    output: GetGatewayResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2823,12 +2769,12 @@ const getGatewayRateLimitOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetGatewayRateLimitRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier", "rateLimitId"]),
+      params: GetGatewayRateLimitRequest.mapFields(
+        pick(["gatewayIdentifier", "rateLimitId"]),
       ),
     },
-    input: Schemas_GetGatewayRateLimitRequest,
-    output: Schemas_GetGatewayRateLimitResponseContent,
+    input: GetGatewayRateLimitRequest,
+    output: GetGatewayRateLimitResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2847,12 +2793,12 @@ const getGatewayRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetGatewayRuleRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier", "ruleId"]),
+      params: GetGatewayRuleRequest.mapFields(
+        pick(["gatewayIdentifier", "ruleId"]),
       ),
     },
-    input: Schemas_GetGatewayRuleRequest,
-    output: Schemas_GetGatewayRuleResponseContent,
+    input: GetGatewayRuleRequest,
+    output: GetGatewayRuleResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2871,12 +2817,12 @@ const getGatewayTargetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetGatewayTargetRequest.mapFields(
-        FxStruct_pick(["targetId", "gatewayIdentifier"]),
+      params: GetGatewayTargetRequest.mapFields(
+        pick(["targetId", "gatewayIdentifier"]),
       ),
     },
-    input: Schemas_GetGatewayTargetRequest,
-    output: Schemas_GetGatewayTargetResponseContent,
+    input: GetGatewayTargetRequest,
+    output: GetGatewayTargetResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2895,13 +2841,11 @@ const getHarnessOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetHarnessRequest.mapFields(FxStruct_pick(["harnessId"])),
-      query: Schemas_GetHarnessRequest.mapFields(
-        FxStruct_pick(["harnessVersion"]),
-      ),
+      params: GetHarnessRequest.mapFields(pick(["harnessId"])),
+      query: GetHarnessRequest.mapFields(pick(["harnessVersion"])),
     },
-    input: Schemas_GetHarnessRequest,
-    output: Schemas_GetHarnessResponseContent,
+    input: GetHarnessRequest,
+    output: GetHarnessResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2920,12 +2864,12 @@ const getHarnessEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetHarnessEndpointRequest.mapFields(
-        FxStruct_pick(["harnessId", "endpointName"]),
+      params: GetHarnessEndpointRequest.mapFields(
+        pick(["harnessId", "endpointName"]),
       ),
     },
-    input: Schemas_GetHarnessEndpointRequest,
-    output: Schemas_GetHarnessEndpointResponseContent,
+    input: GetHarnessEndpointRequest,
+    output: GetHarnessEndpointResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -2944,11 +2888,11 @@ const getMemoryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMemoryInput.mapFields(FxStruct_pick(["memoryId"])),
-      query: Schemas_GetMemoryInput.mapFields(FxStruct_pick(["view"])),
+      params: GetMemoryInput.mapFields(pick(["memoryId"])),
+      query: GetMemoryInput.mapFields(pick(["view"])),
     },
-    input: Schemas_GetMemoryInput,
-    output: Schemas_GetMemoryResponseContent,
+    input: GetMemoryInput,
+    output: GetMemoryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorResourceNotFoundException,
@@ -2967,12 +2911,10 @@ const getOauth2CredentialProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetOauth2CredentialProviderRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      payload: GetOauth2CredentialProviderRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_GetOauth2CredentialProviderRequest,
-    output: Schemas_GetOauth2CredentialProviderResponseContent,
+    input: GetOauth2CredentialProviderRequest,
+    output: GetOauth2CredentialProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorDecryptionFailure,
@@ -2993,12 +2935,12 @@ const getOnlineEvaluationConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetOnlineEvaluationConfigRequest.mapFields(
-        FxStruct_pick(["onlineEvaluationConfigId"]),
+      params: GetOnlineEvaluationConfigRequest.mapFields(
+        pick(["onlineEvaluationConfigId"]),
       ),
     },
-    input: Schemas_GetOnlineEvaluationConfigRequest,
-    output: Schemas_GetOnlineEvaluationConfigResponseContent,
+    input: GetOnlineEvaluationConfigRequest,
+    output: GetOnlineEvaluationConfigResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3017,12 +2959,12 @@ const getPaymentConnectorOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPaymentConnectorRequest.mapFields(
-        FxStruct_pick(["paymentConnectorId", "paymentManagerId"]),
+      params: GetPaymentConnectorRequest.mapFields(
+        pick(["paymentConnectorId", "paymentManagerId"]),
       ),
     },
-    input: Schemas_GetPaymentConnectorRequest,
-    output: Schemas_GetPaymentConnectorResponseContent,
+    input: GetPaymentConnectorRequest,
+    output: GetPaymentConnectorResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3041,12 +2983,10 @@ const getPaymentCredentialProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetPaymentCredentialProviderRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      payload: GetPaymentCredentialProviderRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_GetPaymentCredentialProviderRequest,
-    output: Schemas_GetPaymentCredentialProviderResponseContent,
+    input: GetPaymentCredentialProviderRequest,
+    output: GetPaymentCredentialProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorDecryptionFailure,
@@ -3067,12 +3007,10 @@ const getPaymentManagerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPaymentManagerRequest.mapFields(
-        FxStruct_pick(["paymentManagerId"]),
-      ),
+      params: GetPaymentManagerRequest.mapFields(pick(["paymentManagerId"])),
     },
-    input: Schemas_GetPaymentManagerRequest,
-    output: Schemas_GetPaymentManagerResponseContent,
+    input: GetPaymentManagerRequest,
+    output: GetPaymentManagerResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3091,12 +3029,10 @@ const getPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPolicyRequest.mapFields(
-        FxStruct_pick(["policyId", "policyEngineId"]),
-      ),
+      params: GetPolicyRequest.mapFields(pick(["policyId", "policyEngineId"])),
     },
-    input: Schemas_GetPolicyRequest,
-    output: Schemas_GetPolicyResponseContent,
+    input: GetPolicyRequest,
+    output: GetPolicyResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3115,12 +3051,10 @@ const getPolicyEngineOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPolicyEngineRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
-      ),
+      params: GetPolicyEngineRequest.mapFields(pick(["policyEngineId"])),
     },
-    input: Schemas_GetPolicyEngineRequest,
-    output: Schemas_GetPolicyEngineResponseContent,
+    input: GetPolicyEngineRequest,
+    output: GetPolicyEngineResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3139,12 +3073,10 @@ const getPolicyEngineSummaryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPolicyEngineSummaryRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
-      ),
+      params: GetPolicyEngineSummaryRequest.mapFields(pick(["policyEngineId"])),
     },
-    input: Schemas_GetPolicyEngineSummaryRequest,
-    output: Schemas_GetPolicyEngineSummaryResponseContent,
+    input: GetPolicyEngineSummaryRequest,
+    output: GetPolicyEngineSummaryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3163,12 +3095,12 @@ const getPolicyGenerationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPolicyGenerationRequest.mapFields(
-        FxStruct_pick(["policyGenerationId", "policyEngineId"]),
+      params: GetPolicyGenerationRequest.mapFields(
+        pick(["policyGenerationId", "policyEngineId"]),
       ),
     },
-    input: Schemas_GetPolicyGenerationRequest,
-    output: Schemas_GetPolicyGenerationResponseContent,
+    input: GetPolicyGenerationRequest,
+    output: GetPolicyGenerationResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3187,12 +3119,12 @@ const getPolicyGenerationSummaryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPolicyGenerationSummaryRequest.mapFields(
-        FxStruct_pick(["policyGenerationId", "policyEngineId"]),
+      params: GetPolicyGenerationSummaryRequest.mapFields(
+        pick(["policyGenerationId", "policyEngineId"]),
       ),
     },
-    input: Schemas_GetPolicyGenerationSummaryRequest,
-    output: Schemas_GetPolicyGenerationSummaryResponseContent,
+    input: GetPolicyGenerationSummaryRequest,
+    output: GetPolicyGenerationSummaryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3211,12 +3143,12 @@ const getPolicySummaryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPolicySummaryRequest.mapFields(
-        FxStruct_pick(["policyId", "policyEngineId"]),
+      params: GetPolicySummaryRequest.mapFields(
+        pick(["policyId", "policyEngineId"]),
       ),
     },
-    input: Schemas_GetPolicySummaryRequest,
-    output: Schemas_GetPolicySummaryResponseContent,
+    input: GetPolicySummaryRequest,
+    output: GetPolicySummaryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3235,12 +3167,10 @@ const getRegistryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRegistryRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
+      params: GetRegistryRequest.mapFields(pick(["registryId"])),
     },
-    input: Schemas_GetRegistryRequest,
-    output: Schemas_GetRegistryResponseContent,
+    input: GetRegistryRequest,
+    output: GetRegistryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3259,12 +3189,12 @@ const getRegistryRecordOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRegistryRecordRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: GetRegistryRecordRequest.mapFields(
+        pick(["recordId", "registryId"]),
       ),
     },
-    input: Schemas_GetRegistryRecordRequest,
-    output: Schemas_GetRegistryRecordResponseContent,
+    input: GetRegistryRecordRequest,
+    output: GetRegistryRecordResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -3284,12 +3214,10 @@ const getResourcePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetResourcePolicyRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: GetResourcePolicyRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_GetResourcePolicyRequest,
-    output: Schemas_GetResourcePolicyResponseContent,
+    input: GetResourcePolicyRequest,
+    output: GetResourcePolicyResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3308,12 +3236,10 @@ const getTokenVaultOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTokenVaultRequest.mapFields(
-        FxStruct_pick(["tokenVaultId"]),
-      ),
+      payload: GetTokenVaultRequest.mapFields(pick(["tokenVaultId"])),
     },
-    input: Schemas_GetTokenVaultRequest,
-    output: Schemas_GetTokenVaultResponseContent,
+    input: GetTokenVaultRequest,
+    output: GetTokenVaultResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3333,18 +3259,43 @@ const getWorkloadIdentityOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetWorkloadIdentityRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      payload: GetWorkloadIdentityRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_GetWorkloadIdentityRequest,
-    output: Schemas_GetWorkloadIdentityResponseContent,
+    input: GetWorkloadIdentityRequest,
+    output: GetWorkloadIdentityResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
       bedrockAgentCoreControlErrorResourceNotFoundException,
       bedrockAgentCoreControlErrorThrottlingException,
       bedrockAgentCoreControlErrorUnauthorizedException,
+      bedrockAgentCoreControlErrorValidationException,
+    ],
+  }) as const;
+
+const listAgentInsightStoresOperation = () =>
+  ({
+    name: "ListAgentInsightStores",
+    method: "POST",
+    path: "/agent-insight-stores",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListAgentInsightStoresRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
+      ),
+    },
+    input: ListAgentInsightStoresRequest,
+    output: ListAgentInsightStoresResponseContent,
+    errors: [
+      bedrockAgentCoreControlErrorAccessDeniedException,
+      bedrockAgentCoreControlErrorInternalServerException,
+      bedrockAgentCoreControlErrorThrottlingException,
       bedrockAgentCoreControlErrorValidationException,
     ],
   }) as const;
@@ -3362,15 +3313,15 @@ const listAgentRuntimeEndpointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAgentRuntimeEndpointsRequest.mapFields(
-        FxStruct_pick(["agentRuntimeId"]),
+      params: ListAgentRuntimeEndpointsRequest.mapFields(
+        pick(["agentRuntimeId"]),
       ),
-      query: Schemas_ListAgentRuntimeEndpointsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListAgentRuntimeEndpointsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAgentRuntimeEndpointsRequest,
-    output: Schemas_ListAgentRuntimeEndpointsResponseContent,
+    input: ListAgentRuntimeEndpointsRequest,
+    output: ListAgentRuntimeEndpointsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3392,15 +3343,15 @@ const listAgentRuntimeVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAgentRuntimeVersionsRequest.mapFields(
-        FxStruct_pick(["agentRuntimeId"]),
+      params: ListAgentRuntimeVersionsRequest.mapFields(
+        pick(["agentRuntimeId"]),
       ),
-      query: Schemas_ListAgentRuntimeVersionsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListAgentRuntimeVersionsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAgentRuntimeVersionsRequest,
-    output: Schemas_ListAgentRuntimeVersionsResponseContent,
+    input: ListAgentRuntimeVersionsRequest,
+    output: ListAgentRuntimeVersionsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3423,15 +3374,15 @@ const listAgentRuntimeVersionsByCapacityProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAgentRuntimeVersionsByCapacityProviderInput.mapFields(
-        FxStruct_pick(["capacityProviderId"]),
+      params: ListAgentRuntimeVersionsByCapacityProviderInput.mapFields(
+        pick(["capacityProviderId"]),
       ),
-      query: Schemas_ListAgentRuntimeVersionsByCapacityProviderInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListAgentRuntimeVersionsByCapacityProviderInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAgentRuntimeVersionsByCapacityProviderInput,
-    output: Schemas_ListAgentRuntimeVersionsByCapacityProviderResponseContent,
+    input: ListAgentRuntimeVersionsByCapacityProviderInput,
+    output: ListAgentRuntimeVersionsByCapacityProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3453,12 +3404,12 @@ const listAgentRuntimesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAgentRuntimesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListAgentRuntimesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAgentRuntimesRequest,
-    output: Schemas_ListAgentRuntimesResponseContent,
+    input: ListAgentRuntimesRequest,
+    output: ListAgentRuntimesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3480,12 +3431,12 @@ const listApiKeyCredentialProvidersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListApiKeyCredentialProvidersRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      payload: ListApiKeyCredentialProvidersRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListApiKeyCredentialProvidersRequest,
-    output: Schemas_ListApiKeyCredentialProvidersResponseContent,
+    input: ListApiKeyCredentialProvidersRequest,
+    output: ListApiKeyCredentialProvidersResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3509,15 +3460,13 @@ const listBrowserProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListBrowserProfilesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListBrowserProfilesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
-      payload: Schemas_ListBrowserProfilesRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      payload: ListBrowserProfilesRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_ListBrowserProfilesRequest,
-    output: Schemas_ListBrowserProfilesResponseContent,
+    input: ListBrowserProfilesRequest,
+    output: ListBrowserProfilesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3539,12 +3488,12 @@ const listBrowsersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListBrowsersRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "type"]),
+      query: ListBrowsersRequest.mapFields(
+        pick(["maxResults", "nextToken", "type"]),
       ),
     },
-    input: Schemas_ListBrowsersRequest,
-    output: Schemas_ListBrowsersResponseContent,
+    input: ListBrowsersRequest,
+    output: ListBrowsersResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3566,12 +3515,12 @@ const listCapacityProvidersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListCapacityProvidersInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListCapacityProvidersInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListCapacityProvidersInput,
-    output: Schemas_ListCapacityProvidersResponseContent,
+    input: ListCapacityProvidersInput,
+    output: ListCapacityProvidersResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3593,12 +3542,12 @@ const listCodeInterpretersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListCodeInterpretersRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "type"]),
+      query: ListCodeInterpretersRequest.mapFields(
+        pick(["maxResults", "nextToken", "type"]),
       ),
     },
-    input: Schemas_ListCodeInterpretersRequest,
-    output: Schemas_ListCodeInterpretersResponseContent,
+    input: ListCodeInterpretersRequest,
+    output: ListCodeInterpretersResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3620,18 +3569,18 @@ const listConfigurationBundleVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListConfigurationBundleVersionsRequest.mapFields(
-        FxStruct_pick(["bundleId"]),
+      params: ListConfigurationBundleVersionsRequest.mapFields(
+        pick(["bundleId"]),
       ),
-      query: Schemas_ListConfigurationBundleVersionsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListConfigurationBundleVersionsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
-      payload: Schemas_ListConfigurationBundleVersionsRequest.mapFields(
-        FxStruct_pick(["filter"]),
+      payload: ListConfigurationBundleVersionsRequest.mapFields(
+        pick(["filter"]),
       ),
     },
-    input: Schemas_ListConfigurationBundleVersionsRequest,
-    output: Schemas_ListConfigurationBundleVersionsResponseContent,
+    input: ListConfigurationBundleVersionsRequest,
+    output: ListConfigurationBundleVersionsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3654,12 +3603,12 @@ const listConfigurationBundlesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListConfigurationBundlesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListConfigurationBundlesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListConfigurationBundlesRequest,
-    output: Schemas_ListConfigurationBundlesResponseContent,
+    input: ListConfigurationBundlesRequest,
+    output: ListConfigurationBundlesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3681,12 +3630,12 @@ const listConsentPortalsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListConsentPortalsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      payload: ListConsentPortalsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListConsentPortalsRequest,
-    output: Schemas_ListConsentPortalsResponseContent,
+    input: ListConsentPortalsRequest,
+    output: ListConsentPortalsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3699,8 +3648,8 @@ const listConsentPortalsOperation = () =>
 const listDatasetExamplesOperation = () =>
   ({
     name: "ListDatasetExamples",
-    method: "GET",
-    path: "/datasets/:datasetId/examples",
+    method: "POST",
+    path: "/datasets/:datasetId/examples/list",
     pagination: {
       inputToken: "nextToken",
       outputToken: "nextToken",
@@ -3709,15 +3658,13 @@ const listDatasetExamplesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDatasetExamplesRequest.mapFields(
-        FxStruct_pick(["datasetId"]),
-      ),
-      query: Schemas_ListDatasetExamplesRequest.mapFields(
-        FxStruct_pick(["datasetVersion", "maxResults", "nextToken"]),
+      params: ListDatasetExamplesRequest.mapFields(pick(["datasetId"])),
+      payload: ListDatasetExamplesRequest.mapFields(
+        pick(["filter", "datasetVersion", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListDatasetExamplesRequest,
-    output: Schemas_ListDatasetExamplesResponseContent,
+    input: ListDatasetExamplesRequest,
+    output: ListDatasetExamplesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -3731,8 +3678,8 @@ const listDatasetExamplesOperation = () =>
 const listDatasetVersionsOperation = () =>
   ({
     name: "ListDatasetVersions",
-    method: "GET",
-    path: "/datasets/:datasetId/versions",
+    method: "POST",
+    path: "/datasets/:datasetId/versions/list",
     pagination: {
       inputToken: "nextToken",
       outputToken: "nextToken",
@@ -3741,15 +3688,13 @@ const listDatasetVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDatasetVersionsRequest.mapFields(
-        FxStruct_pick(["datasetId"]),
-      ),
-      query: Schemas_ListDatasetVersionsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      params: ListDatasetVersionsRequest.mapFields(pick(["datasetId"])),
+      payload: ListDatasetVersionsRequest.mapFields(
+        pick(["filter", "nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListDatasetVersionsRequest,
-    output: Schemas_ListDatasetVersionsResponseContent,
+    input: ListDatasetVersionsRequest,
+    output: ListDatasetVersionsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3762,8 +3707,8 @@ const listDatasetVersionsOperation = () =>
 const listDatasetsOperation = () =>
   ({
     name: "ListDatasets",
-    method: "GET",
-    path: "/datasets",
+    method: "POST",
+    path: "/datasets/list",
     pagination: {
       inputToken: "nextToken",
       outputToken: "nextToken",
@@ -3772,12 +3717,12 @@ const listDatasetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDatasetsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      payload: ListDatasetsRequest.mapFields(
+        pick(["filter", "nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListDatasetsRequest,
-    output: Schemas_ListDatasetsResponseContent,
+    input: ListDatasetsRequest,
+    output: ListDatasetsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3799,12 +3744,10 @@ const listEvaluatorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListEvaluatorsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      query: ListEvaluatorsRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListEvaluatorsRequest,
-    output: Schemas_ListEvaluatorsResponseContent,
+    input: ListEvaluatorsRequest,
+    output: ListEvaluatorsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3826,15 +3769,15 @@ const listGatewayRateLimitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListGatewayRateLimitsRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
+      params: ListGatewayRateLimitsRequest.mapFields(
+        pick(["gatewayIdentifier"]),
       ),
-      query: Schemas_ListGatewayRateLimitsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListGatewayRateLimitsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListGatewayRateLimitsRequest,
-    output: Schemas_ListGatewayRateLimitsResponseContent,
+    input: ListGatewayRateLimitsRequest,
+    output: ListGatewayRateLimitsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3857,15 +3800,13 @@ const listGatewayRulesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListGatewayRulesRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
-      ),
-      query: Schemas_ListGatewayRulesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListGatewayRulesRequest.mapFields(pick(["gatewayIdentifier"])),
+      query: ListGatewayRulesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListGatewayRulesRequest,
-    output: Schemas_ListGatewayRulesResponseContent,
+    input: ListGatewayRulesRequest,
+    output: ListGatewayRulesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3888,15 +3829,13 @@ const listGatewayTargetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListGatewayTargetsRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
-      ),
-      query: Schemas_ListGatewayTargetsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListGatewayTargetsRequest.mapFields(pick(["gatewayIdentifier"])),
+      query: ListGatewayTargetsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListGatewayTargetsRequest,
-    output: Schemas_ListGatewayTargetsResponseContent,
+    input: ListGatewayTargetsRequest,
+    output: ListGatewayTargetsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3919,12 +3858,10 @@ const listGatewaysOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListGatewaysRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      query: ListGatewaysRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListGatewaysRequest,
-    output: Schemas_ListGatewaysResponseContent,
+    input: ListGatewaysRequest,
+    output: ListGatewaysResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3946,15 +3883,13 @@ const listHarnessEndpointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListHarnessEndpointsRequest.mapFields(
-        FxStruct_pick(["harnessId"]),
-      ),
-      query: Schemas_ListHarnessEndpointsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListHarnessEndpointsRequest.mapFields(pick(["harnessId"])),
+      query: ListHarnessEndpointsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListHarnessEndpointsRequest,
-    output: Schemas_ListHarnessEndpointsResponseContent,
+    input: ListHarnessEndpointsRequest,
+    output: ListHarnessEndpointsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -3977,15 +3912,13 @@ const listHarnessVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListHarnessVersionsRequest.mapFields(
-        FxStruct_pick(["harnessId"]),
-      ),
-      query: Schemas_ListHarnessVersionsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListHarnessVersionsRequest.mapFields(pick(["harnessId"])),
+      query: ListHarnessVersionsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListHarnessVersionsRequest,
-    output: Schemas_ListHarnessVersionsResponseContent,
+    input: ListHarnessVersionsRequest,
+    output: ListHarnessVersionsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4008,12 +3941,10 @@ const listHarnessesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListHarnessesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      query: ListHarnessesRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListHarnessesRequest,
-    output: Schemas_ListHarnessesResponseContent,
+    input: ListHarnessesRequest,
+    output: ListHarnessesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4035,12 +3966,10 @@ const listMemoriesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListMemoriesInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      payload: ListMemoriesInput.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListMemoriesInput,
-    output: Schemas_ListMemoriesResponseContent,
+    input: ListMemoriesInput,
+    output: ListMemoriesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorResourceNotFoundException,
@@ -4063,12 +3992,12 @@ const listOauth2CredentialProvidersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListOauth2CredentialProvidersRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      payload: ListOauth2CredentialProvidersRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListOauth2CredentialProvidersRequest,
-    output: Schemas_ListOauth2CredentialProvidersResponseContent,
+    input: ListOauth2CredentialProvidersRequest,
+    output: ListOauth2CredentialProvidersResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4092,12 +4021,12 @@ const listOnlineEvaluationConfigsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListOnlineEvaluationConfigsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListOnlineEvaluationConfigsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListOnlineEvaluationConfigsRequest,
-    output: Schemas_ListOnlineEvaluationConfigsResponseContent,
+    input: ListOnlineEvaluationConfigsRequest,
+    output: ListOnlineEvaluationConfigsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4119,15 +4048,15 @@ const listPaymentConnectorsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPaymentConnectorsRequest.mapFields(
-        FxStruct_pick(["paymentManagerId"]),
+      params: ListPaymentConnectorsRequest.mapFields(
+        pick(["paymentManagerId"]),
       ),
-      query: Schemas_ListPaymentConnectorsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListPaymentConnectorsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListPaymentConnectorsRequest,
-    output: Schemas_ListPaymentConnectorsResponseContent,
+    input: ListPaymentConnectorsRequest,
+    output: ListPaymentConnectorsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4149,12 +4078,12 @@ const listPaymentCredentialProvidersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListPaymentCredentialProvidersRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      payload: ListPaymentCredentialProvidersRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListPaymentCredentialProvidersRequest,
-    output: Schemas_ListPaymentCredentialProvidersResponseContent,
+    input: ListPaymentCredentialProvidersRequest,
+    output: ListPaymentCredentialProvidersResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4178,12 +4107,12 @@ const listPaymentManagersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListPaymentManagersRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListPaymentManagersRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListPaymentManagersRequest,
-    output: Schemas_ListPaymentManagersResponseContent,
+    input: ListPaymentManagersRequest,
+    output: ListPaymentManagersResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4205,15 +4134,13 @@ const listPoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPoliciesRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
-      ),
-      query: Schemas_ListPoliciesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "targetResourceScope"]),
+      params: ListPoliciesRequest.mapFields(pick(["policyEngineId"])),
+      query: ListPoliciesRequest.mapFields(
+        pick(["nextToken", "maxResults", "targetResourceScope"]),
       ),
     },
-    input: Schemas_ListPoliciesRequest,
-    output: Schemas_ListPoliciesResponseContent,
+    input: ListPoliciesRequest,
+    output: ListPoliciesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4236,12 +4163,12 @@ const listPolicyEngineSummariesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListPolicyEngineSummariesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListPolicyEngineSummariesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListPolicyEngineSummariesRequest,
-    output: Schemas_ListPolicyEngineSummariesResponseContent,
+    input: ListPolicyEngineSummariesRequest,
+    output: ListPolicyEngineSummariesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4263,12 +4190,12 @@ const listPolicyEnginesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListPolicyEnginesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListPolicyEnginesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListPolicyEnginesRequest,
-    output: Schemas_ListPolicyEnginesResponseContent,
+    input: ListPolicyEnginesRequest,
+    output: ListPolicyEnginesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4290,15 +4217,15 @@ const listPolicyGenerationAssetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPolicyGenerationAssetsRequest.mapFields(
-        FxStruct_pick(["policyGenerationId", "policyEngineId"]),
+      params: ListPolicyGenerationAssetsRequest.mapFields(
+        pick(["policyGenerationId", "policyEngineId"]),
       ),
-      query: Schemas_ListPolicyGenerationAssetsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListPolicyGenerationAssetsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListPolicyGenerationAssetsRequest,
-    output: Schemas_ListPolicyGenerationAssetsResponseContent,
+    input: ListPolicyGenerationAssetsRequest,
+    output: ListPolicyGenerationAssetsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4321,15 +4248,15 @@ const listPolicyGenerationSummariesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPolicyGenerationSummariesRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
+      params: ListPolicyGenerationSummariesRequest.mapFields(
+        pick(["policyEngineId"]),
       ),
-      query: Schemas_ListPolicyGenerationSummariesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListPolicyGenerationSummariesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListPolicyGenerationSummariesRequest,
-    output: Schemas_ListPolicyGenerationSummariesResponseContent,
+    input: ListPolicyGenerationSummariesRequest,
+    output: ListPolicyGenerationSummariesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4352,15 +4279,13 @@ const listPolicyGenerationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPolicyGenerationsRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
-      ),
-      query: Schemas_ListPolicyGenerationsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      params: ListPolicyGenerationsRequest.mapFields(pick(["policyEngineId"])),
+      query: ListPolicyGenerationsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListPolicyGenerationsRequest,
-    output: Schemas_ListPolicyGenerationsResponseContent,
+    input: ListPolicyGenerationsRequest,
+    output: ListPolicyGenerationsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4383,15 +4308,13 @@ const listPolicySummariesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPolicySummariesRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
-      ),
-      query: Schemas_ListPolicySummariesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "targetResourceScope"]),
+      params: ListPolicySummariesRequest.mapFields(pick(["policyEngineId"])),
+      query: ListPolicySummariesRequest.mapFields(
+        pick(["nextToken", "maxResults", "targetResourceScope"]),
       ),
     },
-    input: Schemas_ListPolicySummariesRequest,
-    output: Schemas_ListPolicySummariesResponseContent,
+    input: ListPolicySummariesRequest,
+    output: ListPolicySummariesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4414,12 +4337,12 @@ const listRegistriesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListRegistriesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "authorizerType", "status"]),
+      query: ListRegistriesRequest.mapFields(
+        pick(["maxResults", "nextToken", "authorizerType", "status"]),
       ),
     },
-    input: Schemas_ListRegistriesRequest,
-    output: Schemas_ListRegistriesResponseContent,
+    input: ListRegistriesRequest,
+    output: ListRegistriesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4441,21 +4364,13 @@ const listRegistryRecordsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListRegistryRecordsRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
-      query: Schemas_ListRegistryRecordsRequest.mapFields(
-        FxStruct_pick([
-          "maxResults",
-          "nextToken",
-          "name",
-          "descriptorType",
-          "status",
-        ]),
+      params: ListRegistryRecordsRequest.mapFields(pick(["registryId"])),
+      query: ListRegistryRecordsRequest.mapFields(
+        pick(["maxResults", "nextToken", "name", "descriptorType", "status"]),
       ),
     },
-    input: Schemas_ListRegistryRecordsRequest,
-    output: Schemas_ListRegistryRecordsResponseContent,
+    input: ListRegistryRecordsRequest,
+    output: ListRegistryRecordsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4475,12 +4390,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4503,12 +4416,12 @@ const listWorkloadIdentitiesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListWorkloadIdentitiesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      payload: ListWorkloadIdentitiesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListWorkloadIdentitiesRequest,
-    output: Schemas_ListWorkloadIdentitiesResponseContent,
+    input: ListWorkloadIdentitiesRequest,
+    output: ListWorkloadIdentitiesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4528,15 +4441,11 @@ const putResourcePolicyOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_PutResourcePolicyRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_PutResourcePolicyRequest.mapFields(
-        FxStruct_pick(["policy"]),
-      ),
+      params: PutResourcePolicyRequest.mapFields(pick(["resourceArn"])),
+      payload: PutResourcePolicyRequest.mapFields(pick(["policy"])),
     },
-    input: Schemas_PutResourcePolicyRequest,
-    output: Schemas_PutResourcePolicyResponseContent,
+    input: PutResourcePolicyRequest,
+    output: PutResourcePolicyResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4555,12 +4464,12 @@ const resetTokenVaultKeyMaterialOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ResetTokenVaultKeyMaterialRequest.mapFields(
-        FxStruct_pick(["tokenVaultId"]),
+      payload: ResetTokenVaultKeyMaterialRequest.mapFields(
+        pick(["tokenVaultId"]),
       ),
     },
-    input: Schemas_ResetTokenVaultKeyMaterialRequest,
-    output: Schemas_ResetTokenVaultKeyMaterialResponseContent,
+    input: ResetTokenVaultKeyMaterialRequest,
+    output: ResetTokenVaultKeyMaterialResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4582,15 +4491,15 @@ const rotatePaymentConnectorCredentialsOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_RotatePaymentConnectorCredentialsRequest.mapFields(
-        FxStruct_pick(["paymentConnectorId", "paymentManagerId"]),
+      params: RotatePaymentConnectorCredentialsRequest.mapFields(
+        pick(["paymentConnectorId", "paymentManagerId"]),
       ),
-      payload: Schemas_RotatePaymentConnectorCredentialsRequest.mapFields(
-        FxStruct_pick(["clientToken", "credentialsToRotate"]),
+      payload: RotatePaymentConnectorCredentialsRequest.mapFields(
+        pick(["clientToken", "credentialsToRotate"]),
       ),
     },
-    input: Schemas_RotatePaymentConnectorCredentialsRequest,
-    output: Schemas_RotatePaymentConnectorCredentialsResponseContent,
+    input: RotatePaymentConnectorCredentialsRequest,
+    output: RotatePaymentConnectorCredentialsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4610,12 +4519,12 @@ const setTokenVaultCMKOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SetTokenVaultCMKRequest.mapFields(
-        FxStruct_pick(["tokenVaultId", "kmsConfiguration"]),
+      payload: SetTokenVaultCMKRequest.mapFields(
+        pick(["tokenVaultId", "kmsConfiguration"]),
       ),
     },
-    input: Schemas_SetTokenVaultCMKRequest,
-    output: Schemas_SetTokenVaultCMKResponseContent,
+    input: SetTokenVaultCMKRequest,
+    output: SetTokenVaultCMKResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConcurrentModificationException,
@@ -4638,15 +4547,13 @@ const startPolicyGenerationOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StartPolicyGenerationRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
-      ),
-      payload: Schemas_StartPolicyGenerationRequest.mapFields(
-        FxStruct_pick(["resource", "clientToken", "name", "content"]),
+      params: StartPolicyGenerationRequest.mapFields(pick(["policyEngineId"])),
+      payload: StartPolicyGenerationRequest.mapFields(
+        pick(["resource", "clientToken", "name", "content"]),
       ),
     },
-    input: Schemas_StartPolicyGenerationRequest,
-    output: Schemas_StartPolicyGenerationResponseContent,
+    input: StartPolicyGenerationRequest,
+    output: StartPolicyGenerationResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4667,12 +4574,12 @@ const submitRegistryRecordForApprovalOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_SubmitRegistryRecordForApprovalRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: SubmitRegistryRecordForApprovalRequest.mapFields(
+        pick(["recordId", "registryId"]),
       ),
     },
-    input: Schemas_SubmitRegistryRecordForApprovalRequest,
-    output: Schemas_SubmitRegistryRecordForApprovalResponseContent,
+    input: SubmitRegistryRecordForApprovalRequest,
+    output: SubmitRegistryRecordForApprovalResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4692,15 +4599,15 @@ const synchronizeGatewayTargetsOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_SynchronizeGatewayTargetsRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
+      params: SynchronizeGatewayTargetsRequest.mapFields(
+        pick(["gatewayIdentifier"]),
       ),
-      payload: Schemas_SynchronizeGatewayTargetsRequest.mapFields(
-        FxStruct_pick(["targetIdList"]),
+      payload: SynchronizeGatewayTargetsRequest.mapFields(
+        pick(["targetIdList"]),
       ),
     },
-    input: Schemas_SynchronizeGatewayTargetsRequest,
-    output: Schemas_SynchronizeGatewayTargetsResponseContent,
+    input: SynchronizeGatewayTargetsRequest,
+    output: SynchronizeGatewayTargetsResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4721,13 +4628,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
@@ -4747,17 +4652,45 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorInternalServerException,
       bedrockAgentCoreControlErrorResourceNotFoundException,
+      bedrockAgentCoreControlErrorThrottlingException,
+      bedrockAgentCoreControlErrorValidationException,
+    ],
+  }) as const;
+
+const updateAgentInsightStoreOperation = () =>
+  ({
+    name: "UpdateAgentInsightStore",
+    method: "PUT",
+    path: "/agent-insight-stores/:agentInsightStoreId",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: UpdateAgentInsightStoreRequest.mapFields(
+        pick(["agentInsightStoreId"]),
+      ),
+      payload: UpdateAgentInsightStoreRequest.mapFields(
+        pick(["clientToken", "encryptionConfiguration", "enablementStatus"]),
+      ),
+    },
+    input: UpdateAgentInsightStoreRequest,
+    output: UpdateAgentInsightStoreResponseContent,
+    errors: [
+      bedrockAgentCoreControlErrorAccessDeniedException,
+      bedrockAgentCoreControlErrorConflictException,
+      bedrockAgentCoreControlErrorInternalServerException,
+      bedrockAgentCoreControlErrorResourceNotFoundException,
+      bedrockAgentCoreControlErrorServiceQuotaExceededException,
       bedrockAgentCoreControlErrorThrottlingException,
       bedrockAgentCoreControlErrorValidationException,
     ],
@@ -4773,19 +4706,21 @@ const updateAgentRuntimeOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateAgentRuntimeRequest.mapFields(
-        FxStruct_pick(["agentRuntimeId"]),
-      ),
-      payload: Schemas_UpdateAgentRuntimeRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateAgentRuntimeRequest.mapFields(pick(["agentRuntimeId"])),
+      payload: UpdateAgentRuntimeRequest.mapFields(
+        pick([
+          "workloadIdentityTemplateArn",
           "networkConfiguration",
           "agentRuntimeArtifact",
           "clientToken",
           "authorizerConfiguration",
           "description",
           "requestHeaderConfiguration",
+          "resourceConfigurations",
+          "cpuConfigurations",
           "protocolConfiguration",
           "lifecycleConfiguration",
+          "hooksConfiguration",
           "roleArn",
           "environmentVariables",
           "platformVersion",
@@ -4796,8 +4731,8 @@ const updateAgentRuntimeOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateAgentRuntimeRequest,
-    output: Schemas_UpdateAgentRuntimeResponseContent,
+    input: UpdateAgentRuntimeRequest,
+    output: UpdateAgentRuntimeResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4819,15 +4754,15 @@ const updateAgentRuntimeEndpointOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateAgentRuntimeEndpointRequest.mapFields(
-        FxStruct_pick(["endpointName", "agentRuntimeId"]),
+      params: UpdateAgentRuntimeEndpointRequest.mapFields(
+        pick(["endpointName", "agentRuntimeId"]),
       ),
-      payload: Schemas_UpdateAgentRuntimeEndpointRequest.mapFields(
-        FxStruct_pick(["clientToken", "description", "agentRuntimeVersion"]),
+      payload: UpdateAgentRuntimeEndpointRequest.mapFields(
+        pick(["clientToken", "description", "agentRuntimeVersion"]),
       ),
     },
-    input: Schemas_UpdateAgentRuntimeEndpointRequest,
-    output: Schemas_UpdateAgentRuntimeEndpointResponseContent,
+    input: UpdateAgentRuntimeEndpointRequest,
+    output: UpdateAgentRuntimeEndpointResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4848,17 +4783,12 @@ const updateApiKeyCredentialProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateApiKeyCredentialProviderRequest.mapFields(
-        FxStruct_pick([
-          "apiKey",
-          "apiKeySecretConfig",
-          "apiKeySecretSource",
-          "name",
-        ]),
+      payload: UpdateApiKeyCredentialProviderRequest.mapFields(
+        pick(["apiKey", "apiKeySecretConfig", "apiKeySecretSource", "name"]),
       ),
     },
-    input: Schemas_UpdateApiKeyCredentialProviderRequest,
-    output: Schemas_UpdateApiKeyCredentialProviderResponseContent,
+    input: UpdateApiKeyCredentialProviderRequest,
+    output: UpdateApiKeyCredentialProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4883,15 +4813,15 @@ const updateCapacityProviderOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateCapacityProviderInput.mapFields(
-        FxStruct_pick(["capacityProviderId"]),
+      params: UpdateCapacityProviderInput.mapFields(
+        pick(["capacityProviderId"]),
       ),
-      payload: Schemas_UpdateCapacityProviderInput.mapFields(
-        FxStruct_pick(["clientToken", "description"]),
+      payload: UpdateCapacityProviderInput.mapFields(
+        pick(["clientToken", "description"]),
       ),
     },
-    input: Schemas_UpdateCapacityProviderInput,
-    output: Schemas_UpdateCapacityProviderResponseContent,
+    input: UpdateCapacityProviderInput,
+    output: UpdateCapacityProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4913,11 +4843,9 @@ const updateConfigurationBundleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConfigurationBundleRequest.mapFields(
-        FxStruct_pick(["bundleId"]),
-      ),
-      payload: Schemas_UpdateConfigurationBundleRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateConfigurationBundleRequest.mapFields(pick(["bundleId"])),
+      payload: UpdateConfigurationBundleRequest.mapFields(
+        pick([
           "parentVersionIds",
           "components",
           "commitMessage",
@@ -4930,8 +4858,8 @@ const updateConfigurationBundleOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateConfigurationBundleRequest,
-    output: Schemas_UpdateConfigurationBundleResponseContent,
+    input: UpdateConfigurationBundleRequest,
+    output: UpdateConfigurationBundleResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4951,8 +4879,8 @@ const updateConsentPortalOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_UpdateConsentPortalRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateConsentPortalRequest.mapFields(
+        pick([
           "idpConfig",
           "executionRoleArn",
           "consentPortalIdentifier",
@@ -4960,8 +4888,8 @@ const updateConsentPortalOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateConsentPortalRequest,
-    output: Schemas_UpdateConsentPortalResponseContent,
+    input: UpdateConsentPortalRequest,
+    output: UpdateConsentPortalResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -4983,15 +4911,13 @@ const updateDatasetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDatasetRequest.mapFields(
-        FxStruct_pick(["datasetId"]),
-      ),
-      payload: Schemas_UpdateDatasetRequest.mapFields(
-        FxStruct_pick(["clientToken", "description"]),
+      params: UpdateDatasetRequest.mapFields(pick(["datasetId"])),
+      payload: UpdateDatasetRequest.mapFields(
+        pick(["clientToken", "description"]),
       ),
     },
-    input: Schemas_UpdateDatasetRequest,
-    output: Schemas_UpdateDatasetResponseContent,
+    input: UpdateDatasetRequest,
+    output: UpdateDatasetResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5012,15 +4938,13 @@ const updateDatasetExamplesOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateDatasetExamplesRequest.mapFields(
-        FxStruct_pick(["datasetId"]),
-      ),
-      payload: Schemas_UpdateDatasetExamplesRequest.mapFields(
-        FxStruct_pick(["examples", "clientToken"]),
+      params: UpdateDatasetExamplesRequest.mapFields(pick(["datasetId"])),
+      payload: UpdateDatasetExamplesRequest.mapFields(
+        pick(["examples", "clientToken"]),
       ),
     },
-    input: Schemas_UpdateDatasetExamplesRequest,
-    output: Schemas_UpdateDatasetExamplesResponseContent,
+    input: UpdateDatasetExamplesRequest,
+    output: UpdateDatasetExamplesResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5042,11 +4966,9 @@ const updateEvaluatorOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateEvaluatorRequest.mapFields(
-        FxStruct_pick(["evaluatorId"]),
-      ),
-      payload: Schemas_UpdateEvaluatorRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateEvaluatorRequest.mapFields(pick(["evaluatorId"])),
+      payload: UpdateEvaluatorRequest.mapFields(
+        pick([
           "level",
           "clientToken",
           "kmsKeyArn",
@@ -5055,8 +4977,8 @@ const updateEvaluatorOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateEvaluatorRequest,
-    output: Schemas_UpdateEvaluatorResponseContent,
+    input: UpdateEvaluatorRequest,
+    output: UpdateEvaluatorResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5077,13 +4999,13 @@ const updateGatewayOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateGatewayRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier"]),
-      ),
-      payload: Schemas_UpdateGatewayRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateGatewayRequest.mapFields(pick(["gatewayIdentifier"])),
+      payload: UpdateGatewayRequest.mapFields(
+        pick([
+          "workloadIdentityTemplateArn",
           "kmsKeyArn",
           "interceptorConfigurations",
+          "domainOverride",
           "authorizerConfiguration",
           "description",
           "exceptionLevel",
@@ -5098,8 +5020,8 @@ const updateGatewayOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateGatewayRequest,
-    output: Schemas_UpdateGatewayResponseContent,
+    input: UpdateGatewayRequest,
+    output: UpdateGatewayResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5120,15 +5042,15 @@ const updateGatewayRateLimitOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateGatewayRateLimitRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier", "rateLimitId"]),
+      params: UpdateGatewayRateLimitRequest.mapFields(
+        pick(["gatewayIdentifier", "rateLimitId"]),
       ),
-      payload: Schemas_UpdateGatewayRateLimitRequest.mapFields(
-        FxStruct_pick(["entries", "description"]),
+      payload: UpdateGatewayRateLimitRequest.mapFields(
+        pick(["entries", "description"]),
       ),
     },
-    input: Schemas_UpdateGatewayRateLimitRequest,
-    output: Schemas_UpdateGatewayRateLimitResponseContent,
+    input: UpdateGatewayRateLimitRequest,
+    output: UpdateGatewayRateLimitResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5148,15 +5070,15 @@ const updateGatewayRuleOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateGatewayRuleRequest.mapFields(
-        FxStruct_pick(["gatewayIdentifier", "ruleId"]),
+      params: UpdateGatewayRuleRequest.mapFields(
+        pick(["gatewayIdentifier", "ruleId"]),
       ),
-      payload: Schemas_UpdateGatewayRuleRequest.mapFields(
-        FxStruct_pick(["description", "priority", "conditions", "actions"]),
+      payload: UpdateGatewayRuleRequest.mapFields(
+        pick(["description", "priority", "conditions", "actions"]),
       ),
     },
-    input: Schemas_UpdateGatewayRuleRequest,
-    output: Schemas_UpdateGatewayRuleResponseContent,
+    input: UpdateGatewayRuleRequest,
+    output: UpdateGatewayRuleResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5176,11 +5098,11 @@ const updateGatewayTargetOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateGatewayTargetRequest.mapFields(
-        FxStruct_pick(["targetId", "gatewayIdentifier"]),
+      params: UpdateGatewayTargetRequest.mapFields(
+        pick(["targetId", "gatewayIdentifier"]),
       ),
-      payload: Schemas_UpdateGatewayTargetRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateGatewayTargetRequest.mapFields(
+        pick([
           "certificateConfigurations",
           "credentialProviderConfigurations",
           "targetConfiguration",
@@ -5191,8 +5113,8 @@ const updateGatewayTargetOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateGatewayTargetRequest,
-    output: Schemas_UpdateGatewayTargetResponseContent,
+    input: UpdateGatewayTargetRequest,
+    output: UpdateGatewayTargetResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5214,11 +5136,9 @@ const updateHarnessOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateHarnessRequest.mapFields(
-        FxStruct_pick(["harnessId"]),
-      ),
-      payload: Schemas_UpdateHarnessRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateHarnessRequest.mapFields(pick(["harnessId"])),
+      payload: UpdateHarnessRequest.mapFields(
+        pick([
           "maxIterations",
           "memory",
           "clientToken",
@@ -5239,8 +5159,8 @@ const updateHarnessOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateHarnessRequest,
-    output: Schemas_UpdateHarnessResponseContent,
+    input: UpdateHarnessRequest,
+    output: UpdateHarnessResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5262,15 +5182,15 @@ const updateHarnessEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateHarnessEndpointRequest.mapFields(
-        FxStruct_pick(["harnessId", "endpointName"]),
+      params: UpdateHarnessEndpointRequest.mapFields(
+        pick(["harnessId", "endpointName"]),
       ),
-      payload: Schemas_UpdateHarnessEndpointRequest.mapFields(
-        FxStruct_pick(["clientToken", "description", "targetVersion"]),
+      payload: UpdateHarnessEndpointRequest.mapFields(
+        pick(["clientToken", "description", "targetVersion"]),
       ),
     },
-    input: Schemas_UpdateHarnessEndpointRequest,
-    output: Schemas_UpdateHarnessEndpointResponseContent,
+    input: UpdateHarnessEndpointRequest,
+    output: UpdateHarnessEndpointResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5292,9 +5212,9 @@ const updateMemoryOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateMemoryInput.mapFields(FxStruct_pick(["memoryId"])),
-      payload: Schemas_UpdateMemoryInput.mapFields(
-        FxStruct_pick([
+      params: UpdateMemoryInput.mapFields(pick(["memoryId"])),
+      payload: UpdateMemoryInput.mapFields(
+        pick([
           "memoryExecutionRoleArn",
           "clientToken",
           "memoryStrategies",
@@ -5306,8 +5226,8 @@ const updateMemoryOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateMemoryInput,
-    output: Schemas_UpdateMemoryResponseContent,
+    input: UpdateMemoryInput,
+    output: UpdateMemoryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5328,16 +5248,12 @@ const updateOauth2CredentialProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateOauth2CredentialProviderRequest.mapFields(
-        FxStruct_pick([
-          "credentialProviderVendor",
-          "oauth2ProviderConfigInput",
-          "name",
-        ]),
+      payload: UpdateOauth2CredentialProviderRequest.mapFields(
+        pick(["credentialProviderVendor", "oauth2ProviderConfigInput", "name"]),
       ),
     },
-    input: Schemas_UpdateOauth2CredentialProviderRequest,
-    output: Schemas_UpdateOauth2CredentialProviderResponseContent,
+    input: UpdateOauth2CredentialProviderRequest,
+    output: UpdateOauth2CredentialProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5362,11 +5278,11 @@ const updateOnlineEvaluationConfigOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateOnlineEvaluationConfigRequest.mapFields(
-        FxStruct_pick(["onlineEvaluationConfigId"]),
+      params: UpdateOnlineEvaluationConfigRequest.mapFields(
+        pick(["onlineEvaluationConfigId"]),
       ),
-      payload: Schemas_UpdateOnlineEvaluationConfigRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateOnlineEvaluationConfigRequest.mapFields(
+        pick([
           "clusteringConfig",
           "insights",
           "clientToken",
@@ -5380,8 +5296,8 @@ const updateOnlineEvaluationConfigOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateOnlineEvaluationConfigRequest,
-    output: Schemas_UpdateOnlineEvaluationConfigResponseContent,
+    input: UpdateOnlineEvaluationConfigRequest,
+    output: UpdateOnlineEvaluationConfigResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5403,11 +5319,11 @@ const updatePaymentConnectorOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdatePaymentConnectorRequest.mapFields(
-        FxStruct_pick(["paymentConnectorId", "paymentManagerId"]),
+      params: UpdatePaymentConnectorRequest.mapFields(
+        pick(["paymentConnectorId", "paymentManagerId"]),
       ),
-      payload: Schemas_UpdatePaymentConnectorRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdatePaymentConnectorRequest.mapFields(
+        pick([
           "credentialProviderConfigurations",
           "clientToken",
           "description",
@@ -5415,8 +5331,8 @@ const updatePaymentConnectorOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdatePaymentConnectorRequest,
-    output: Schemas_UpdatePaymentConnectorResponseContent,
+    input: UpdatePaymentConnectorRequest,
+    output: UpdatePaymentConnectorResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5438,16 +5354,16 @@ const updatePaymentCredentialProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdatePaymentCredentialProviderRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdatePaymentCredentialProviderRequest.mapFields(
+        pick([
           "credentialProviderVendor",
           "name",
           "providerConfigurationInput",
         ]),
       ),
     },
-    input: Schemas_UpdatePaymentCredentialProviderRequest,
-    output: Schemas_UpdatePaymentCredentialProviderResponseContent,
+    input: UpdatePaymentCredentialProviderRequest,
+    output: UpdatePaymentCredentialProviderResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5472,11 +5388,9 @@ const updatePaymentManagerOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdatePaymentManagerRequest.mapFields(
-        FxStruct_pick(["paymentManagerId"]),
-      ),
-      payload: Schemas_UpdatePaymentManagerRequest.mapFields(
-        FxStruct_pick([
+      params: UpdatePaymentManagerRequest.mapFields(pick(["paymentManagerId"])),
+      payload: UpdatePaymentManagerRequest.mapFields(
+        pick([
           "roleArn",
           "clientToken",
           "kmsKeyArn",
@@ -5486,8 +5400,8 @@ const updatePaymentManagerOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdatePaymentManagerRequest,
-    output: Schemas_UpdatePaymentManagerResponseContent,
+    input: UpdatePaymentManagerRequest,
+    output: UpdatePaymentManagerResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5508,11 +5422,11 @@ const updatePolicyOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdatePolicyRequest.mapFields(
-        FxStruct_pick(["policyId", "policyEngineId"]),
+      params: UpdatePolicyRequest.mapFields(
+        pick(["policyId", "policyEngineId"]),
       ),
-      payload: Schemas_UpdatePolicyRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdatePolicyRequest.mapFields(
+        pick([
           "description",
           "definition",
           "enforcementMode",
@@ -5520,8 +5434,8 @@ const updatePolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdatePolicyRequest,
-    output: Schemas_UpdatePolicyResponseContent,
+    input: UpdatePolicyRequest,
+    output: UpdatePolicyResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5542,20 +5456,19 @@ const updatePolicyEngineOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdatePolicyEngineRequest.mapFields(
-        FxStruct_pick(["policyEngineId"]),
-      ),
-      payload: Schemas_UpdatePolicyEngineRequest.mapFields(
-        FxStruct_pick(["description"]),
+      params: UpdatePolicyEngineRequest.mapFields(pick(["policyEngineId"])),
+      payload: UpdatePolicyEngineRequest.mapFields(
+        pick(["policyInformationProviderConfiguration", "description"]),
       ),
     },
-    input: Schemas_UpdatePolicyEngineRequest,
-    output: Schemas_UpdatePolicyEngineResponseContent,
+    input: UpdatePolicyEngineRequest,
+    output: UpdatePolicyEngineResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
       bedrockAgentCoreControlErrorInternalServerException,
       bedrockAgentCoreControlErrorResourceNotFoundException,
+      bedrockAgentCoreControlErrorServiceQuotaExceededException,
       bedrockAgentCoreControlErrorThrottlingException,
       bedrockAgentCoreControlErrorValidationException,
     ],
@@ -5570,11 +5483,9 @@ const updateRegistryOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateRegistryRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
-      payload: Schemas_UpdateRegistryRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateRegistryRequest.mapFields(pick(["registryId"])),
+      payload: UpdateRegistryRequest.mapFields(
+        pick([
           "name",
           "authorizerConfiguration",
           "description",
@@ -5582,8 +5493,8 @@ const updateRegistryOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateRegistryRequest,
-    output: Schemas_UpdateRegistryResponseContent,
+    input: UpdateRegistryRequest,
+    output: UpdateRegistryResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5604,11 +5515,11 @@ const updateRegistryRecordOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateRegistryRecordRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: UpdateRegistryRecordRequest.mapFields(
+        pick(["recordId", "registryId"]),
       ),
-      payload: Schemas_UpdateRegistryRecordRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateRegistryRecordRequest.mapFields(
+        pick([
           "descriptors",
           "recordVersion",
           "triggerSynchronization",
@@ -5620,8 +5531,8 @@ const updateRegistryRecordOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateRegistryRecordRequest,
-    output: Schemas_UpdateRegistryRecordResponseContent,
+    input: UpdateRegistryRecordRequest,
+    output: UpdateRegistryRecordResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5641,15 +5552,15 @@ const updateRegistryRecordStatusOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateRegistryRecordStatusRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: UpdateRegistryRecordStatusRequest.mapFields(
+        pick(["recordId", "registryId"]),
       ),
-      payload: Schemas_UpdateRegistryRecordStatusRequest.mapFields(
-        FxStruct_pick(["statusReason", "status"]),
+      payload: UpdateRegistryRecordStatusRequest.mapFields(
+        pick(["statusReason", "status"]),
       ),
     },
-    input: Schemas_UpdateRegistryRecordStatusRequest,
-    output: Schemas_UpdateRegistryRecordStatusResponseContent,
+    input: UpdateRegistryRecordStatusRequest,
+    output: UpdateRegistryRecordStatusResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5669,12 +5580,12 @@ const updateWorkloadIdentityOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateWorkloadIdentityRequest.mapFields(
-        FxStruct_pick(["name", "allowedResourceOauth2ReturnUrls"]),
+      payload: UpdateWorkloadIdentityRequest.mapFields(
+        pick(["name", "allowedResourceOauth2ReturnUrls"]),
       ),
     },
-    input: Schemas_UpdateWorkloadIdentityRequest,
-    output: Schemas_UpdateWorkloadIdentityResponseContent,
+    input: UpdateWorkloadIdentityRequest,
+    output: UpdateWorkloadIdentityResponseContent,
     errors: [
       bedrockAgentCoreControlErrorAccessDeniedException,
       bedrockAgentCoreControlErrorConflictException,
@@ -5688,7 +5599,7 @@ const updateWorkloadIdentityOperation = () =>
 
 /** Adds examples to the dataset's DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics). */
 export const makeAddDatasetExamples = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       addDatasetExamplesOperation(),
     ),
@@ -5696,7 +5607,7 @@ export const makeAddDatasetExamples = () =>
 
 /** Atomically creates or updates multiple rate limits for a gateway. The operation updates existing limits with matching keys and creates new limits for new keys. If the operation fails, the service applies no changes. Retry the request after resolving the issue. */
 export const makeBatchPutGatewayRateLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       batchPutGatewayRateLimitsOperation(),
     ),
@@ -5704,7 +5615,7 @@ export const makeBatchPutGatewayRateLimits = () =>
 
 /** Creates an Amazon Bedrock AgentCore Runtime. */
 export const makeCreateAgentRuntime = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createAgentRuntimeOperation(),
     ),
@@ -5712,7 +5623,7 @@ export const makeCreateAgentRuntime = () =>
 
 /** Creates an AgentCore Runtime endpoint. */
 export const makeCreateAgentRuntimeEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createAgentRuntimeEndpointOperation(),
     ),
@@ -5720,7 +5631,7 @@ export const makeCreateAgentRuntimeEndpoint = () =>
 
 /** Creates a new API key credential provider. */
 export const makeCreateApiKeyCredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createApiKeyCredentialProviderOperation(),
     ),
@@ -5728,13 +5639,13 @@ export const makeCreateApiKeyCredentialProvider = () =>
 
 /** Creates a custom browser. */
 export const makeCreateBrowser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(createBrowserOperation()),
   );
 
 /** Creates a browser profile in Amazon Bedrock AgentCore. A browser profile stores persistent browser data such as cookies, local storage, session storage, and browsing history that can be saved from browser sessions and reused in subsequent sessions. */
 export const makeCreateBrowserProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createBrowserProfileOperation(),
     ),
@@ -5742,7 +5653,7 @@ export const makeCreateBrowserProfile = () =>
 
 /** Creates a capacity provider. A capacity provider defines the Amazon EC2 infrastructure for AgentCore Runtime, including the operating system, allowed instance types, networking, and storage. It also specifies the IAM permissions that AgentCore uses to manage those instances. */
 export const makeCreateCapacityProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createCapacityProviderOperation(),
     ),
@@ -5750,7 +5661,7 @@ export const makeCreateCapacityProvider = () =>
 
 /** Creates a custom code interpreter. */
 export const makeCreateCodeInterpreter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createCodeInterpreterOperation(),
     ),
@@ -5758,7 +5669,7 @@ export const makeCreateCodeInterpreter = () =>
 
 /** Creates a new configuration bundle resource. A configuration bundle stores versioned component configurations for agent evaluation workflows. */
 export const makeCreateConfigurationBundle = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createConfigurationBundleOperation(),
     ),
@@ -5766,7 +5677,7 @@ export const makeCreateConfigurationBundle = () =>
 
 /** Creates a new consent portal. */
 export const makeCreateConsentPortal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createConsentPortalOperation(),
     ),
@@ -5774,13 +5685,13 @@ export const makeCreateConsentPortal = () =>
 
 /** Creates a new dataset resource asynchronously. Returns immediately with status CREATING. Poll GetDataset until status transitions to ACTIVE or CREATE_FAILED. */
 export const makeCreateDataset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(createDatasetOperation()),
   );
 
 /** Publishes the current DRAFT as a new numbered version. The DRAFT is preserved and remains editable after publishing. Returns immediately with status UPDATING. Poll GetDataset until status transitions to ACTIVE or UPDATE_FAILED. */
 export const makeCreateDatasetVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createDatasetVersionOperation(),
     ),
@@ -5788,7 +5699,7 @@ export const makeCreateDatasetVersion = () =>
 
 /** Creates a custom evaluator for agent quality assessment. Custom evaluators can use either LLM-as-a-Judge configurations with user-defined prompts, rating scales, and model settings, or code-based configurations with customer-managed Lambda functions to evaluate agent performance at tool call, trace, or session levels. */
 export const makeCreateEvaluator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createEvaluatorOperation(),
     ),
@@ -5796,13 +5707,13 @@ export const makeCreateEvaluator = () =>
 
 /** Creates a gateway for Amazon Bedrock Agent. A gateway serves as an integration point between your agent and external services. */
 export const makeCreateGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(createGatewayOperation()),
   );
 
 /** Creates a rate limit for a gateway. Rate limits define throttling rules for each dimension that control request rates, token consumption rates, and concurrent connections through the gateway. */
 export const makeCreateGatewayRateLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createGatewayRateLimitOperation(),
     ),
@@ -5810,7 +5721,7 @@ export const makeCreateGatewayRateLimit = () =>
 
 /** Creates a rule for a gateway. Rules define conditions and actions that control how requests are routed and processed through the gateway, including principal-based access control and path-based routing. */
 export const makeCreateGatewayRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createGatewayRuleOperation(),
     ),
@@ -5818,7 +5729,7 @@ export const makeCreateGatewayRule = () =>
 
 /** Creates a target for a gateway. A target defines an endpoint that the gateway can connect to. */
 export const makeCreateGatewayTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createGatewayTargetOperation(),
     ),
@@ -5826,13 +5737,13 @@ export const makeCreateGatewayTarget = () =>
 
 /** Operation to create a harness. */
 export const makeCreateHarness = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(createHarnessOperation()),
   );
 
 /** Operation to create a harness endpoint. */
 export const makeCreateHarnessEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createHarnessEndpointOperation(),
     ),
@@ -5840,13 +5751,13 @@ export const makeCreateHarnessEndpoint = () =>
 
 /** Creates a new Amazon Bedrock AgentCore Memory resource. */
 export const makeCreateMemory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(createMemoryOperation()),
   );
 
 /** Creates a new OAuth2 credential provider. */
 export const makeCreateOauth2CredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createOauth2CredentialProviderOperation(),
     ),
@@ -5854,7 +5765,7 @@ export const makeCreateOauth2CredentialProvider = () =>
 
 /** Creates an online evaluation configuration for continuous monitoring of agent performance. Online evaluation automatically samples live traffic from CloudWatch logs at specified rates and applies evaluators to assess agent quality in production. */
 export const makeCreateOnlineEvaluationConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createOnlineEvaluationConfigOperation(),
     ),
@@ -5862,7 +5773,7 @@ export const makeCreateOnlineEvaluationConfig = () =>
 
 /** Creates a new payment connector for a payment manager. A payment connector integrates with a supported payment provider to enable payment processing capabilities. */
 export const makeCreatePaymentConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createPaymentConnectorOperation(),
     ),
@@ -5870,7 +5781,7 @@ export const makeCreatePaymentConnector = () =>
 
 /** Creates a new payment credential provider for storing authentication credentials used by payment connectors to communicate with external payment providers. */
 export const makeCreatePaymentCredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createPaymentCredentialProviderOperation(),
     ),
@@ -5878,7 +5789,7 @@ export const makeCreatePaymentCredentialProvider = () =>
 
 /** Creates a new payment manager in your Amazon Web Services account. A payment manager serves as the top-level resource for managing payment processing capabilities, including payment connectors that integrate with supported payment providers. */
 export const makeCreatePaymentManager = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createPaymentManagerOperation(),
     ),
@@ -5886,13 +5797,13 @@ export const makeCreatePaymentManager = () =>
 
 /** Creates a policy within the AgentCore Policy system. Policies provide real-time, deterministic control over agentic interactions with AgentCore Gateway. Using Cedar or Dogwood, you can define fine-grained policies that specify which interactions with Gateway tools are permitted based on input parameters and OAuth claims, ensuring agents operate within defined boundaries and business rules. The policy is validated during creation against the Cedar schema generated from the Gateway's tools' input schemas, which defines the available tools, their parameters, and expected data types. This is an asynchronous operation. Use the GetPolicy operation to poll the status field to track completion. */
 export const makeCreatePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(createPolicyOperation()),
   );
 
 /** Creates a new policy engine within the AgentCore Policy system. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with Gateways (each Gateway can be associated with at most one policy engine, but multiple Gateways can be associated with the same engine), the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies. This is an asynchronous operation. Use the GetPolicyEngine operation to poll the status field to track completion. */
 export const makeCreatePolicyEngine = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createPolicyEngineOperation(),
     ),
@@ -5900,7 +5811,7 @@ export const makeCreatePolicyEngine = () =>
 
 /** Creates a new registry in your Amazon Web Services account. A registry serves as a centralized catalog for organizing and managing registry records, including MCP servers, A2A agents, agent skills, and custom resource types. */
 export const makeCreateRegistry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createRegistryOperation(),
     ),
@@ -5908,7 +5819,7 @@ export const makeCreateRegistry = () =>
 
 /** Creates a new registry record within the specified registry. A registry record represents an individual AI resource's metadata in the registry. This could be an MCP server (and associated tools), A2A agent, agent skill, or a custom resource with a custom schema. */
 export const makeCreateRegistryRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createRegistryRecordOperation(),
     ),
@@ -5916,7 +5827,7 @@ export const makeCreateRegistryRecord = () =>
 
 /** Creates a new workload identity. */
 export const makeCreateWorkloadIdentity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       createWorkloadIdentityOperation(),
     ),
@@ -5924,7 +5835,7 @@ export const makeCreateWorkloadIdentity = () =>
 
 /** Deletes an Amazon Bedrock AgentCore Runtime, or a single version of an AgentCore Runtime when you provide the version qualifier. */
 export const makeDeleteAgentRuntime = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteAgentRuntimeOperation(),
     ),
@@ -5932,7 +5843,7 @@ export const makeDeleteAgentRuntime = () =>
 
 /** Deletes an AgentCore Runtime endpoint. */
 export const makeDeleteAgentRuntimeEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteAgentRuntimeEndpointOperation(),
     ),
@@ -5940,7 +5851,7 @@ export const makeDeleteAgentRuntimeEndpoint = () =>
 
 /** Deletes an API key credential provider. Success means AWS accepted the request. */
 export const makeDeleteApiKeyCredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteApiKeyCredentialProviderOperation(),
     ),
@@ -5948,13 +5859,13 @@ export const makeDeleteApiKeyCredentialProvider = () =>
 
 /** Deletes a custom browser. */
 export const makeDeleteBrowser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(deleteBrowserOperation()),
   );
 
 /** Deletes a browser profile. */
 export const makeDeleteBrowserProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteBrowserProfileOperation(),
     ),
@@ -5962,7 +5873,7 @@ export const makeDeleteBrowserProfile = () =>
 
 /** Deletes a capacity provider. Before you delete a capacity provider, disassociate all agent runtimes and runtime versions that reference it. If any references remain, the operation fails. */
 export const makeDeleteCapacityProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteCapacityProviderOperation(),
     ),
@@ -5970,7 +5881,7 @@ export const makeDeleteCapacityProvider = () =>
 
 /** Deletes a custom code interpreter. */
 export const makeDeleteCodeInterpreter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteCodeInterpreterOperation(),
     ),
@@ -5978,7 +5889,7 @@ export const makeDeleteCodeInterpreter = () =>
 
 /** Deletes a configuration bundle and all of its versions. */
 export const makeDeleteConfigurationBundle = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteConfigurationBundleOperation(),
     ),
@@ -5986,7 +5897,7 @@ export const makeDeleteConfigurationBundle = () =>
 
 /** Deletes a consent portal. Success means AWS accepted the request. */
 export const makeDeleteConsentPortal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteConsentPortalOperation(),
     ),
@@ -5994,13 +5905,13 @@ export const makeDeleteConsentPortal = () =>
 
 /** Deletes a dataset version or an entire dataset asynchronously. If datasetVersion is absent, deletes all versions and the dataset record itself. If provided, deletes only that specific version. */
 export const makeDeleteDataset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(deleteDatasetOperation()),
   );
 
 /** Deletes specific examples by ID from DRAFT. All example IDs are validated before any deletes occur. If any ID does not exist in DRAFT, the entire batch is rejected (all-or-nothing semantics). */
 export const makeDeleteDatasetExamples = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteDatasetExamplesOperation(),
     ),
@@ -6008,7 +5919,7 @@ export const makeDeleteDatasetExamples = () =>
 
 /** Deletes a custom evaluator. Builtin evaluators cannot be deleted. The evaluator must not be referenced by any active online evaluation configurations. */
 export const makeDeleteEvaluator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteEvaluatorOperation(),
     ),
@@ -6016,13 +5927,13 @@ export const makeDeleteEvaluator = () =>
 
 /** Deletes a gateway. */
 export const makeDeleteGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(deleteGatewayOperation()),
   );
 
 /** Deletes a gateway rate limit. */
 export const makeDeleteGatewayRateLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteGatewayRateLimitOperation(),
     ),
@@ -6030,7 +5941,7 @@ export const makeDeleteGatewayRateLimit = () =>
 
 /** Deletes a gateway rule. */
 export const makeDeleteGatewayRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteGatewayRuleOperation(),
     ),
@@ -6038,7 +5949,7 @@ export const makeDeleteGatewayRule = () =>
 
 /** Deletes a gateway target. */
 export const makeDeleteGatewayTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteGatewayTargetOperation(),
     ),
@@ -6046,13 +5957,13 @@ export const makeDeleteGatewayTarget = () =>
 
 /** Operation to delete a Harness. */
 export const makeDeleteHarness = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(deleteHarnessOperation()),
   );
 
 /** Operation to delete a harness endpoint. */
 export const makeDeleteHarnessEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteHarnessEndpointOperation(),
     ),
@@ -6060,13 +5971,13 @@ export const makeDeleteHarnessEndpoint = () =>
 
 /** Deletes an Amazon Bedrock AgentCore Memory resource. When you delete a memory resource, it is permanently removed. */
 export const makeDeleteMemory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(deleteMemoryOperation()),
   );
 
 /** Deletes an OAuth2 credential provider. Success means AWS accepted the request. */
 export const makeDeleteOauth2CredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteOauth2CredentialProviderOperation(),
     ),
@@ -6074,7 +5985,7 @@ export const makeDeleteOauth2CredentialProvider = () =>
 
 /** Deletes an online evaluation configuration and stops any ongoing evaluation processes associated with it. */
 export const makeDeleteOnlineEvaluationConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteOnlineEvaluationConfigOperation(),
     ),
@@ -6082,7 +5993,7 @@ export const makeDeleteOnlineEvaluationConfig = () =>
 
 /** Deletes a payment connector. */
 export const makeDeletePaymentConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deletePaymentConnectorOperation(),
     ),
@@ -6090,7 +6001,7 @@ export const makeDeletePaymentConnector = () =>
 
 /** Deletes a payment credential provider and its associated stored credentials. Success means AWS accepted the request. */
 export const makeDeletePaymentCredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deletePaymentCredentialProviderOperation(),
     ),
@@ -6098,7 +6009,7 @@ export const makeDeletePaymentCredentialProvider = () =>
 
 /** Deletes a payment manager. All payment connectors associated with the payment manager must be deleted before the payment manager can be deleted. This operation initiates the deletion process asynchronously. */
 export const makeDeletePaymentManager = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deletePaymentManagerOperation(),
     ),
@@ -6106,13 +6017,13 @@ export const makeDeletePaymentManager = () =>
 
 /** Deletes an existing policy from the AgentCore Policy system. Once deleted, the policy can no longer be used for agent behavior control and all references to it become invalid. This is an asynchronous operation. Use the GetPolicy operation to poll the status field to track completion. */
 export const makeDeletePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(deletePolicyOperation()),
   );
 
 /** Deletes an existing policy engine from the AgentCore Policy system. The policy engine must not have any associated policies before deletion. Once deleted, the policy engine and all its configurations become unavailable for policy management and evaluation. This is an asynchronous operation. Use the GetPolicyEngine operation to poll the status field to track completion. */
 export const makeDeletePolicyEngine = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deletePolicyEngineOperation(),
     ),
@@ -6120,7 +6031,7 @@ export const makeDeletePolicyEngine = () =>
 
 /** Deletes a registry. The registry must contain zero records before it can be deleted. This operation initiates the deletion process asynchronously. */
 export const makeDeleteRegistry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteRegistryOperation(),
     ),
@@ -6128,7 +6039,7 @@ export const makeDeleteRegistry = () =>
 
 /** Deletes a registry record. The record's status transitions to DELETING and the record is removed asynchronously. Success means AWS accepted the request. */
 export const makeDeleteRegistryRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteRegistryRecordOperation(),
     ),
@@ -6136,7 +6047,7 @@ export const makeDeleteRegistryRecord = () =>
 
 /** Deletes the resource-based policy for a specified resource. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteResourcePolicyOperation(),
     ),
@@ -6144,15 +6055,23 @@ export const makeDeleteResourcePolicy = () =>
 
 /** Deletes a workload identity. Success means AWS accepted the request. */
 export const makeDeleteWorkloadIdentity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       deleteWorkloadIdentityOperation(),
     ),
   );
 
+/** Returns the account's service-defined default Agent Insight Store. The logical default exists for every enrolled account; its backing state may be initialized on first access. */
+export const makeGetAgentInsightStore = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(bedrockAgentCoreControlService)(
+      getAgentInsightStoreOperation(),
+    ),
+  );
+
 /** Gets an Amazon Bedrock AgentCore Runtime. */
 export const makeGetAgentRuntime = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getAgentRuntimeOperation(),
     ),
@@ -6160,7 +6079,7 @@ export const makeGetAgentRuntime = () =>
 
 /** Gets information about an Amazon Secure AgentEndpoint. */
 export const makeGetAgentRuntimeEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getAgentRuntimeEndpointOperation(),
     ),
@@ -6168,7 +6087,7 @@ export const makeGetAgentRuntimeEndpoint = () =>
 
 /** Retrieves information about an API key credential provider. */
 export const makeGetApiKeyCredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getApiKeyCredentialProviderOperation(),
     ),
@@ -6176,13 +6095,13 @@ export const makeGetApiKeyCredentialProvider = () =>
 
 /** Gets information about a custom browser. */
 export const makeGetBrowser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(getBrowserOperation()),
   );
 
 /** Gets information about a browser profile. */
 export const makeGetBrowserProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getBrowserProfileOperation(),
     ),
@@ -6190,7 +6109,7 @@ export const makeGetBrowserProfile = () =>
 
 /** Retrieves information about a capacity provider, including its status, permissions configuration, and compute configuration. */
 export const makeGetCapacityProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getCapacityProviderOperation(),
     ),
@@ -6198,7 +6117,7 @@ export const makeGetCapacityProvider = () =>
 
 /** Gets information about a custom code interpreter. */
 export const makeGetCodeInterpreter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getCodeInterpreterOperation(),
     ),
@@ -6206,7 +6125,7 @@ export const makeGetCodeInterpreter = () =>
 
 /** Gets the latest version of a configuration bundle. By default, returns the latest version on the mainline branch. Use GetConfigurationBundleVersion to retrieve a specific historical version. */
 export const makeGetConfigurationBundle = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getConfigurationBundleOperation(),
     ),
@@ -6214,7 +6133,7 @@ export const makeGetConfigurationBundle = () =>
 
 /** Gets a specific version of a configuration bundle by its version identifier. */
 export const makeGetConfigurationBundleVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getConfigurationBundleVersionOperation(),
     ),
@@ -6222,7 +6141,7 @@ export const makeGetConfigurationBundleVersion = () =>
 
 /** Retrieves information about a consent portal. */
 export const makeGetConsentPortal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getConsentPortalOperation(),
     ),
@@ -6230,25 +6149,25 @@ export const makeGetConsentPortal = () =>
 
 /** Retrieves dataset metadata. Use the datasetVersion query parameter to retrieve a specific version's metadata. If absent, defaults to DRAFT. For paginated example content, use ListDatasetExamples. */
 export const makeGetDataset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(getDatasetOperation()),
   );
 
 /** Retrieves detailed information about an evaluator, including its configuration, status, and metadata. Works with both built-in and custom evaluators. */
 export const makeGetEvaluator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(getEvaluatorOperation()),
   );
 
 /** Retrieves information about a specific Gateway. */
 export const makeGetGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(getGatewayOperation()),
   );
 
 /** Retrieves information about a gateway rate limit. */
 export const makeGetGatewayRateLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getGatewayRateLimitOperation(),
     ),
@@ -6256,7 +6175,7 @@ export const makeGetGatewayRateLimit = () =>
 
 /** Retrieves detailed information about a specific gateway rule. */
 export const makeGetGatewayRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getGatewayRuleOperation(),
     ),
@@ -6264,7 +6183,7 @@ export const makeGetGatewayRule = () =>
 
 /** Retrieves information about a specific gateway target. */
 export const makeGetGatewayTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getGatewayTargetOperation(),
     ),
@@ -6272,13 +6191,13 @@ export const makeGetGatewayTarget = () =>
 
 /** Operation to get a single harness. */
 export const makeGetHarness = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(getHarnessOperation()),
   );
 
 /** Operation to get a single harness endpoint. */
 export const makeGetHarnessEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getHarnessEndpointOperation(),
     ),
@@ -6286,13 +6205,13 @@ export const makeGetHarnessEndpoint = () =>
 
 /** Retrieve an existing Amazon Bedrock AgentCore Memory resource. */
 export const makeGetMemory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(getMemoryOperation()),
   );
 
 /** Retrieves information about an OAuth2 credential provider. */
 export const makeGetOauth2CredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getOauth2CredentialProviderOperation(),
     ),
@@ -6300,7 +6219,7 @@ export const makeGetOauth2CredentialProvider = () =>
 
 /** Retrieves detailed information about an online evaluation configuration, including its rules, data sources, evaluators, and execution status. */
 export const makeGetOnlineEvaluationConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getOnlineEvaluationConfigOperation(),
     ),
@@ -6308,7 +6227,7 @@ export const makeGetOnlineEvaluationConfig = () =>
 
 /** Retrieves information about a specific payment connector. */
 export const makeGetPaymentConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getPaymentConnectorOperation(),
     ),
@@ -6316,7 +6235,7 @@ export const makeGetPaymentConnector = () =>
 
 /** Retrieves information about a specific payment credential provider. */
 export const makeGetPaymentCredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getPaymentCredentialProviderOperation(),
     ),
@@ -6324,7 +6243,7 @@ export const makeGetPaymentCredentialProvider = () =>
 
 /** Retrieves information about a specific payment manager. */
 export const makeGetPaymentManager = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getPaymentManagerOperation(),
     ),
@@ -6332,13 +6251,13 @@ export const makeGetPaymentManager = () =>
 
 /** Retrieves detailed information about a specific policy within the AgentCore Policy system. This operation returns the complete policy definition, metadata, and current status, allowing administrators to review and manage policy configurations. */
 export const makeGetPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(getPolicyOperation()),
   );
 
 /** Retrieves detailed information about a specific policy engine within the AgentCore Policy system. This operation returns the complete policy engine configuration, metadata, and current status, allowing administrators to review and manage policy engine settings. */
 export const makeGetPolicyEngine = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getPolicyEngineOperation(),
     ),
@@ -6346,7 +6265,7 @@ export const makeGetPolicyEngine = () =>
 
 /** Retrieves a metadata-only summary of a specific policy engine without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and the encryption key ARN, but does not include the description or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed. */
 export const makeGetPolicyEngineSummary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getPolicyEngineSummaryOperation(),
     ),
@@ -6354,7 +6273,7 @@ export const makeGetPolicyEngineSummary = () =>
 
 /** Retrieves information about a policy generation request within the AgentCore Policy system. Policy generation converts natural language descriptions into Dogwood policy statements using AI-powered translation, enabling non-technical users to create policies. */
 export const makeGetPolicyGeneration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getPolicyGenerationOperation(),
     ),
@@ -6362,7 +6281,7 @@ export const makeGetPolicyGeneration = () =>
 
 /** Retrieves a metadata-only summary of a specific policy generation request without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and findings, but does not include status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed. */
 export const makeGetPolicyGenerationSummary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getPolicyGenerationSummaryOperation(),
     ),
@@ -6370,7 +6289,7 @@ export const makeGetPolicyGenerationSummary = () =>
 
 /** Retrieves a metadata-only summary of a specific policy without decrypting customer content. This lightweight read operation returns resource identifiers, status, and timestamps, but does not include the policy definition, description, or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed. */
 export const makeGetPolicySummary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getPolicySummaryOperation(),
     ),
@@ -6378,13 +6297,13 @@ export const makeGetPolicySummary = () =>
 
 /** Retrieves information about a specific registry. */
 export const makeGetRegistry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(getRegistryOperation()),
   );
 
 /** Retrieves information about a specific registry record. */
 export const makeGetRegistryRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getRegistryRecordOperation(),
     ),
@@ -6392,7 +6311,7 @@ export const makeGetRegistryRecord = () =>
 
 /** Retrieves the resource-based policy for a specified resource. */
 export const makeGetResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getResourcePolicyOperation(),
     ),
@@ -6400,21 +6319,29 @@ export const makeGetResourcePolicy = () =>
 
 /** Retrieves information about a token vault. */
 export const makeGetTokenVault = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(getTokenVaultOperation()),
   );
 
 /** Retrieves information about a workload identity. */
 export const makeGetWorkloadIdentity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       getWorkloadIdentityOperation(),
     ),
   );
 
+/** Lists the account's service-defined default Agent Insight Store. The singleton backing state may be initialized on first access. This call returns one page. Use listAgentInsightStoresPages to read subsequent pages. */
+export const makeListAgentInsightStores = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(bedrockAgentCoreControlService)(
+      listAgentInsightStoresOperation(),
+    ),
+  );
+
 /** Lists all endpoints for a specific Amazon Secure Agent. This call returns one page. Use listAgentRuntimeEndpointsPages to read subsequent pages. */
 export const makeListAgentRuntimeEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listAgentRuntimeEndpointsOperation(),
     ),
@@ -6422,7 +6349,7 @@ export const makeListAgentRuntimeEndpoints = () =>
 
 /** Lists all versions of a specific Amazon Secure Agent. This call returns one page. Use listAgentRuntimeVersionsPages to read subsequent pages. */
 export const makeListAgentRuntimeVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listAgentRuntimeVersionsOperation(),
     ),
@@ -6430,7 +6357,7 @@ export const makeListAgentRuntimeVersions = () =>
 
 /** Lists the agent runtime versions that are associated with a capacity provider. Use this operation to identify the runtimes you must disassociate before you can delete the capacity provider. Results are paginated; use the nextToken parameter to retrieve additional results. This call returns one page. Use listAgentRuntimeVersionsByCapacityProviderPages to read subsequent pages. */
 export const makeListAgentRuntimeVersionsByCapacityProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listAgentRuntimeVersionsByCapacityProviderOperation(),
     ),
@@ -6438,7 +6365,7 @@ export const makeListAgentRuntimeVersionsByCapacityProvider = () =>
 
 /** Lists all Amazon Secure Agents in your account. This call returns one page. Use listAgentRuntimesPages to read subsequent pages. */
 export const makeListAgentRuntimes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listAgentRuntimesOperation(),
     ),
@@ -6446,7 +6373,7 @@ export const makeListAgentRuntimes = () =>
 
 /** Lists all API key credential providers in your account. This call returns one page. Use listApiKeyCredentialProvidersPages to read subsequent pages. */
 export const makeListApiKeyCredentialProviders = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listApiKeyCredentialProvidersOperation(),
     ),
@@ -6454,7 +6381,7 @@ export const makeListApiKeyCredentialProviders = () =>
 
 /** Lists all browser profiles in your account. This call returns one page. Use listBrowserProfilesPages to read subsequent pages. */
 export const makeListBrowserProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listBrowserProfilesOperation(),
     ),
@@ -6462,13 +6389,13 @@ export const makeListBrowserProfiles = () =>
 
 /** Lists all custom browsers in your account. This call returns one page. Use listBrowsersPages to read subsequent pages. */
 export const makeListBrowsers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(listBrowsersOperation()),
   );
 
 /** Lists the capacity providers in your account and returns summary information for each one. To retrieve the full configuration for a specific capacity provider, use GetCapacityProvider. Results are paginated; use the nextToken parameter to retrieve additional results. This call returns one page. Use listCapacityProvidersPages to read subsequent pages. */
 export const makeListCapacityProviders = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listCapacityProvidersOperation(),
     ),
@@ -6476,7 +6403,7 @@ export const makeListCapacityProviders = () =>
 
 /** Lists all custom code interpreters in your account. This call returns one page. Use listCodeInterpretersPages to read subsequent pages. */
 export const makeListCodeInterpreters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listCodeInterpretersOperation(),
     ),
@@ -6484,7 +6411,7 @@ export const makeListCodeInterpreters = () =>
 
 /** Lists all versions of a configuration bundle, with optional filtering by branch name or creation source. This call returns one page. Use listConfigurationBundleVersionsPages to read subsequent pages. */
 export const makeListConfigurationBundleVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listConfigurationBundleVersionsOperation(),
     ),
@@ -6492,7 +6419,7 @@ export const makeListConfigurationBundleVersions = () =>
 
 /** Lists all configuration bundles in the account. This call returns one page. Use listConfigurationBundlesPages to read subsequent pages. */
 export const makeListConfigurationBundles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listConfigurationBundlesOperation(),
     ),
@@ -6500,15 +6427,15 @@ export const makeListConfigurationBundles = () =>
 
 /** Lists all of the consent portals in your account. This call returns one page. Use listConsentPortalsPages to read subsequent pages. */
 export const makeListConsentPortals = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listConsentPortalsOperation(),
     ),
   );
 
-/** Returns paginated examples from the dataset. The server embeds the resolved version in the pagination token. Once pagination begins, all subsequent pages are pinned to that version regardless of concurrent mutations. This call returns one page. Use listDatasetExamplesPages to read subsequent pages. */
+/** Returns paginated examples from the dataset. The server embeds the resolved version in the pagination token. Once pagination begins, all subsequent pages are pinned to that version regardless of concurrent mutations. A request with a pagination token can omit datasetVersion. If it sets a version that differs from the token's version, the request fails with a ValidationException. This call returns one page. Use listDatasetExamplesPages to read subsequent pages. */
 export const makeListDatasetExamples = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listDatasetExamplesOperation(),
     ),
@@ -6516,7 +6443,7 @@ export const makeListDatasetExamples = () =>
 
 /** Lists all published versions of a dataset, sorted by version number descending (newest first). Does not include the DRAFT working copy. This call returns one page. Use listDatasetVersionsPages to read subsequent pages. */
 export const makeListDatasetVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listDatasetVersionsOperation(),
     ),
@@ -6524,13 +6451,13 @@ export const makeListDatasetVersions = () =>
 
 /** Lists all datasets in the caller's account, paginated. This call returns one page. Use listDatasetsPages to read subsequent pages. */
 export const makeListDatasets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(listDatasetsOperation()),
   );
 
 /** Lists all available evaluators, including both builtin evaluators provided by the service and custom evaluators created by the user. This call returns one page. Use listEvaluatorsPages to read subsequent pages. */
 export const makeListEvaluators = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listEvaluatorsOperation(),
     ),
@@ -6538,7 +6465,7 @@ export const makeListEvaluators = () =>
 
 /** Lists all rate limits for a gateway. Results are paginated. Use the nextToken parameter to retrieve additional results. This call returns one page. Use listGatewayRateLimitsPages to read subsequent pages. */
 export const makeListGatewayRateLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listGatewayRateLimitsOperation(),
     ),
@@ -6546,7 +6473,7 @@ export const makeListGatewayRateLimits = () =>
 
 /** Lists all rules for a gateway. This call returns one page. Use listGatewayRulesPages to read subsequent pages. */
 export const makeListGatewayRules = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listGatewayRulesOperation(),
     ),
@@ -6554,7 +6481,7 @@ export const makeListGatewayRules = () =>
 
 /** Lists all targets for a specific gateway. This call returns one page. Use listGatewayTargetsPages to read subsequent pages. */
 export const makeListGatewayTargets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listGatewayTargetsOperation(),
     ),
@@ -6562,13 +6489,13 @@ export const makeListGatewayTargets = () =>
 
 /** Lists all gateways in the account. This call returns one page. Use listGatewaysPages to read subsequent pages. */
 export const makeListGateways = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(listGatewaysOperation()),
   );
 
 /** Operation to list the endpoints of a harness. This call returns one page. Use listHarnessEndpointsPages to read subsequent pages. */
 export const makeListHarnessEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listHarnessEndpointsOperation(),
     ),
@@ -6576,7 +6503,7 @@ export const makeListHarnessEndpoints = () =>
 
 /** Operation to list the versions of a Harness. This call returns one page. Use listHarnessVersionsPages to read subsequent pages. */
 export const makeListHarnessVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listHarnessVersionsOperation(),
     ),
@@ -6584,19 +6511,19 @@ export const makeListHarnessVersions = () =>
 
 /** Operation to list harnesses. This call returns one page. Use listHarnessesPages to read subsequent pages. */
 export const makeListHarnesses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(listHarnessesOperation()),
   );
 
 /** Lists the available Amazon Bedrock AgentCore Memory resources in the current Amazon Web Services Region. This call returns one page. Use listMemoriesPages to read subsequent pages. */
 export const makeListMemories = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(listMemoriesOperation()),
   );
 
 /** Lists all OAuth2 credential providers in your account. This call returns one page. Use listOauth2CredentialProvidersPages to read subsequent pages. */
 export const makeListOauth2CredentialProviders = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listOauth2CredentialProvidersOperation(),
     ),
@@ -6604,7 +6531,7 @@ export const makeListOauth2CredentialProviders = () =>
 
 /** Lists all online evaluation configurations in the account, providing summary information about each configuration's status and settings. This call returns one page. Use listOnlineEvaluationConfigsPages to read subsequent pages. */
 export const makeListOnlineEvaluationConfigs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listOnlineEvaluationConfigsOperation(),
     ),
@@ -6612,7 +6539,7 @@ export const makeListOnlineEvaluationConfigs = () =>
 
 /** Lists all payment connectors for a specified payment manager. This call returns one page. Use listPaymentConnectorsPages to read subsequent pages. */
 export const makeListPaymentConnectors = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listPaymentConnectorsOperation(),
     ),
@@ -6620,7 +6547,7 @@ export const makeListPaymentConnectors = () =>
 
 /** Lists all payment credential providers in the account. This call returns one page. Use listPaymentCredentialProvidersPages to read subsequent pages. */
 export const makeListPaymentCredentialProviders = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listPaymentCredentialProvidersOperation(),
     ),
@@ -6628,7 +6555,7 @@ export const makeListPaymentCredentialProviders = () =>
 
 /** Lists all payment managers in the account. This call returns one page. Use listPaymentManagersPages to read subsequent pages. */
 export const makeListPaymentManagers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listPaymentManagersOperation(),
     ),
@@ -6636,13 +6563,13 @@ export const makeListPaymentManagers = () =>
 
 /** Retrieves a list of policies within the AgentCore Policy engine. This operation supports pagination and filtering to help administrators manage and discover policies across policy engines. Results can be filtered by policy engine or resource associations. This call returns one page. Use listPoliciesPages to read subsequent pages. */
 export const makeListPolicies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(listPoliciesOperation()),
   );
 
 /** Retrieves a paginated list of metadata-only policy engine summaries without decrypting customer content. This lightweight read operation returns resource identifiers, status, and timestamps for each policy engine, but does not include descriptions or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed. This call returns one page. Use listPolicyEngineSummariesPages to read subsequent pages. */
 export const makeListPolicyEngineSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listPolicyEngineSummariesOperation(),
     ),
@@ -6650,7 +6577,7 @@ export const makeListPolicyEngineSummaries = () =>
 
 /** Retrieves a list of policy engines within the AgentCore Policy system. This operation supports pagination to help administrators discover and manage policy engines across their account. Each policy engine serves as a container for related policies. This call returns one page. Use listPolicyEnginesPages to read subsequent pages. */
 export const makeListPolicyEngines = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listPolicyEnginesOperation(),
     ),
@@ -6658,7 +6585,7 @@ export const makeListPolicyEngines = () =>
 
 /** Retrieves a list of generated policy assets from a policy generation request within the AgentCore Policy system. This operation returns the actual Dogwood policies and related artifacts produced by the AI-powered policy generation process, allowing users to review and select from multiple generated policy options. This call returns one page. Use listPolicyGenerationAssetsPages to read subsequent pages. */
 export const makeListPolicyGenerationAssets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listPolicyGenerationAssetsOperation(),
     ),
@@ -6666,7 +6593,7 @@ export const makeListPolicyGenerationAssets = () =>
 
 /** Retrieves a paginated list of metadata-only policy generation summaries within a policy engine without decrypting customer content. This lightweight read operation returns resource identifiers, status, timestamps, and findings for each policy generation, but does not include status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed. This call returns one page. Use listPolicyGenerationSummariesPages to read subsequent pages. */
 export const makeListPolicyGenerationSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listPolicyGenerationSummariesOperation(),
     ),
@@ -6674,7 +6601,7 @@ export const makeListPolicyGenerationSummaries = () =>
 
 /** Retrieves a list of policy generation requests within the AgentCore Policy system. This operation supports pagination and filtering to help track and manage AI-powered policy generation operations. This call returns one page. Use listPolicyGenerationsPages to read subsequent pages. */
 export const makeListPolicyGenerations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listPolicyGenerationsOperation(),
     ),
@@ -6682,7 +6609,7 @@ export const makeListPolicyGenerations = () =>
 
 /** Retrieves a paginated list of metadata-only policy summaries within a policy engine without decrypting customer content. This lightweight read operation returns resource identifiers, status, and timestamps for each policy, but does not include policy definitions, descriptions, or status reasons. Because this operation does not require access to the customer's KMS key, it is suitable for resource discovery, inventory, and integration scenarios where only metadata is needed. This call returns one page. Use listPolicySummariesPages to read subsequent pages. */
 export const makeListPolicySummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listPolicySummariesOperation(),
     ),
@@ -6690,7 +6617,7 @@ export const makeListPolicySummaries = () =>
 
 /** Lists all registries in the account. You can optionally filter results by status using the status parameter, or by authorizer type using the authorizerType parameter. This call returns one page. Use listRegistriesPages to read subsequent pages. */
 export const makeListRegistries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listRegistriesOperation(),
     ),
@@ -6698,7 +6625,7 @@ export const makeListRegistries = () =>
 
 /** Lists registry records within a registry. You can optionally filter results using the name, status, and descriptorType parameters. When multiple filters are specified, they are combined using AND logic. This call returns one page. Use listRegistryRecordsPages to read subsequent pages. */
 export const makeListRegistryRecords = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listRegistryRecordsOperation(),
     ),
@@ -6706,7 +6633,7 @@ export const makeListRegistryRecords = () =>
 
 /** Lists the tags associated with the specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listTagsForResourceOperation(),
     ),
@@ -6714,7 +6641,7 @@ export const makeListTagsForResource = () =>
 
 /** Lists all workload identities in your account. This call returns one page. Use listWorkloadIdentitiesPages to read subsequent pages. */
 export const makeListWorkloadIdentities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       listWorkloadIdentitiesOperation(),
     ),
@@ -6722,7 +6649,7 @@ export const makeListWorkloadIdentities = () =>
 
 /** Creates or updates a resource-based policy for a resource with the specified resourceArn. */
 export const makePutResourcePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       putResourcePolicyOperation(),
     ),
@@ -6730,7 +6657,7 @@ export const makePutResourcePolicy = () =>
 
 /** Resets the key material for a token vault whose customer managed KMS key has been deleted, and re-encrypts the token vault with an Amazon Web Services managed key so that you can use the token vault again. */
 export const makeResetTokenVaultKeyMaterial = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       resetTokenVaultKeyMaterialOperation(),
     ),
@@ -6738,7 +6665,7 @@ export const makeResetTokenVaultKeyMaterial = () =>
 
 /** Replaces the service-managed credentials of a payment connector with newly issued credentials. */
 export const makeRotatePaymentConnectorCredentials = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       rotatePaymentConnectorCredentialsOperation(),
     ),
@@ -6746,7 +6673,7 @@ export const makeRotatePaymentConnectorCredentials = () =>
 
 /** Sets the customer master key (CMK) for a token vault. */
 export const makeSetTokenVaultCMK = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       setTokenVaultCMKOperation(),
     ),
@@ -6754,7 +6681,7 @@ export const makeSetTokenVaultCMK = () =>
 
 /** Initiates the AI-powered generation of Dogwood policies from natural language descriptions within the AgentCore Policy system. This feature enables both technical and non-technical users to create policies by describing their authorization requirements in plain English, which is then automatically translated into formal Dogwood policy statements. The generation process analyzes the natural language input along with the Gateway's tool context to produce validated policy options. Generated policy assets are automatically deleted after 7 days, so you should review and create policies from the generated assets within this timeframe. Once created, policies are permanent and not subject to this expiration. Generated policies should be reviewed and tested in log-only mode before deploying to production. Use this when you want to describe policy intent naturally rather than learning Dogwood syntax, though generated policies may require refinement for complex scenarios. */
 export const makeStartPolicyGeneration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       startPolicyGenerationOperation(),
     ),
@@ -6762,7 +6689,7 @@ export const makeStartPolicyGeneration = () =>
 
 /** Submits a registry record for approval. This transitions the record from DRAFT status to PENDING_APPROVAL status. If the registry has auto-approval enabled, the record is automatically approved. */
 export const makeSubmitRegistryRecordForApproval = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       submitRegistryRecordForApprovalOperation(),
     ),
@@ -6770,7 +6697,7 @@ export const makeSubmitRegistryRecordForApproval = () =>
 
 /** Synchronizes the gateway targets by fetching the latest tool definitions from the target endpoints. */
 export const makeSynchronizeGatewayTargets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       synchronizeGatewayTargetsOperation(),
     ),
@@ -6778,19 +6705,27 @@ export const makeSynchronizeGatewayTargets = () =>
 
 /** Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(untagResourceOperation()),
+  );
+
+/** Updates the enablement status or encryption configuration of an Agent Insight Store. */
+export const makeUpdateAgentInsightStore = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(bedrockAgentCoreControlService)(
+      updateAgentInsightStoreOperation(),
+    ),
   );
 
 /** Updates an existing Amazon Secure Agent. */
 export const makeUpdateAgentRuntime = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateAgentRuntimeOperation(),
     ),
@@ -6798,7 +6733,7 @@ export const makeUpdateAgentRuntime = () =>
 
 /** Updates an existing Amazon Bedrock AgentCore Runtime endpoint. */
 export const makeUpdateAgentRuntimeEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateAgentRuntimeEndpointOperation(),
     ),
@@ -6806,7 +6741,7 @@ export const makeUpdateAgentRuntimeEndpoint = () =>
 
 /** Updates an existing API key credential provider. */
 export const makeUpdateApiKeyCredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateApiKeyCredentialProviderOperation(),
     ),
@@ -6814,7 +6749,7 @@ export const makeUpdateApiKeyCredentialProvider = () =>
 
 /** Updates a capacity provider. Only the description can be changed. To change other configuration, such as instance types, networking, or storage, create a new capacity provider. */
 export const makeUpdateCapacityProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateCapacityProviderOperation(),
     ),
@@ -6822,7 +6757,7 @@ export const makeUpdateCapacityProvider = () =>
 
 /** Updates a configuration bundle by creating a new version with the specified changes. Each update creates a new version in the version history. */
 export const makeUpdateConfigurationBundle = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateConfigurationBundleOperation(),
     ),
@@ -6830,7 +6765,7 @@ export const makeUpdateConfigurationBundle = () =>
 
 /** Updates an existing consent portal. */
 export const makeUpdateConsentPortal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateConsentPortalOperation(),
     ),
@@ -6838,13 +6773,13 @@ export const makeUpdateConsentPortal = () =>
 
 /** Updates a dataset's metadata. Synchronous operation. Only provided fields are updated; omitted fields remain unchanged. To modify dataset content, use AddDatasetExamples, UpdateDatasetExamples, or DeleteDatasetExamples. */
 export const makeUpdateDataset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(updateDatasetOperation()),
   );
 
 /** Updates multiple existing examples in-place on DRAFT. All examples are validated against the dataset's schema type before any writes occur. If any example fails validation, the entire batch is rejected (all-or-nothing semantics). */
 export const makeUpdateDatasetExamples = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateDatasetExamplesOperation(),
     ),
@@ -6852,7 +6787,7 @@ export const makeUpdateDatasetExamples = () =>
 
 /** Updates a custom evaluator's configuration, description, or evaluation level. Built-in evaluators cannot be updated. The evaluator must not be locked for modification. */
 export const makeUpdateEvaluator = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateEvaluatorOperation(),
     ),
@@ -6860,13 +6795,13 @@ export const makeUpdateEvaluator = () =>
 
 /** Updates an existing gateway. */
 export const makeUpdateGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(updateGatewayOperation()),
   );
 
 /** Updates the entries of a gateway rate limit. The dimension keys are immutable after creation. */
 export const makeUpdateGatewayRateLimit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateGatewayRateLimitOperation(),
     ),
@@ -6874,7 +6809,7 @@ export const makeUpdateGatewayRateLimit = () =>
 
 /** Updates a gateway rule's priority, conditions, actions, or description. */
 export const makeUpdateGatewayRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateGatewayRuleOperation(),
     ),
@@ -6882,7 +6817,7 @@ export const makeUpdateGatewayRule = () =>
 
 /** Updates an existing gateway target. */
 export const makeUpdateGatewayTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateGatewayTargetOperation(),
     ),
@@ -6890,13 +6825,13 @@ export const makeUpdateGatewayTarget = () =>
 
 /** Operation to update a harness. */
 export const makeUpdateHarness = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(updateHarnessOperation()),
   );
 
 /** Operation to update a harness endpoint. */
 export const makeUpdateHarnessEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateHarnessEndpointOperation(),
     ),
@@ -6904,13 +6839,13 @@ export const makeUpdateHarnessEndpoint = () =>
 
 /** Update an Amazon Bedrock AgentCore Memory resource memory. */
 export const makeUpdateMemory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(updateMemoryOperation()),
   );
 
 /** Updates an existing OAuth2 credential provider. */
 export const makeUpdateOauth2CredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateOauth2CredentialProviderOperation(),
     ),
@@ -6918,7 +6853,7 @@ export const makeUpdateOauth2CredentialProvider = () =>
 
 /** Updates an online evaluation configuration's settings, including rules, data sources, evaluators, and execution status. Changes take effect immediately for ongoing evaluations. */
 export const makeUpdateOnlineEvaluationConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateOnlineEvaluationConfigOperation(),
     ),
@@ -6926,7 +6861,7 @@ export const makeUpdateOnlineEvaluationConfig = () =>
 
 /** Updates an existing payment connector. This operation uses PATCH semantics, so you only need to specify the fields you want to change. */
 export const makeUpdatePaymentConnector = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updatePaymentConnectorOperation(),
     ),
@@ -6934,7 +6869,7 @@ export const makeUpdatePaymentConnector = () =>
 
 /** Updates an existing payment credential provider with new authentication credentials. */
 export const makeUpdatePaymentCredentialProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updatePaymentCredentialProviderOperation(),
     ),
@@ -6942,7 +6877,7 @@ export const makeUpdatePaymentCredentialProvider = () =>
 
 /** Updates an existing payment manager. This operation uses PATCH semantics, so you only need to specify the fields you want to change. */
 export const makeUpdatePaymentManager = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updatePaymentManagerOperation(),
     ),
@@ -6950,13 +6885,13 @@ export const makeUpdatePaymentManager = () =>
 
 /** Updates an existing policy within the AgentCore Policy system. This operation allows modification of the policy description and definition while maintaining the policy's identity. The updated policy is validated against the Cedar schema before being applied. This is an asynchronous operation. Use the GetPolicy operation to poll the status field to track completion. */
 export const makeUpdatePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(updatePolicyOperation()),
   );
 
 /** Updates an existing policy engine within the AgentCore Policy system. This operation allows modification of the policy engine description while maintaining its identity. This is an asynchronous operation. Use the GetPolicyEngine operation to poll the status field to track completion. */
 export const makeUpdatePolicyEngine = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updatePolicyEngineOperation(),
     ),
@@ -6964,7 +6899,7 @@ export const makeUpdatePolicyEngine = () =>
 
 /** Updates an existing registry. This operation uses PATCH semantics, so you only need to specify the fields you want to change. */
 export const makeUpdateRegistry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateRegistryOperation(),
     ),
@@ -6972,7 +6907,7 @@ export const makeUpdateRegistry = () =>
 
 /** Updates an existing registry record. This operation uses PATCH semantics, so you only need to specify the fields you want to change. The update is processed asynchronously and returns HTTP 202 Accepted. */
 export const makeUpdateRegistryRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateRegistryRecordOperation(),
     ),
@@ -6980,7 +6915,7 @@ export const makeUpdateRegistryRecord = () =>
 
 /** Updates the status of a registry record. Use this operation to approve, reject, or deprecate a registry record. */
 export const makeUpdateRegistryRecordStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateRegistryRecordStatusOperation(),
     ),
@@ -6988,20 +6923,22 @@ export const makeUpdateRegistryRecordStatus = () =>
 
 /** Updates an existing workload identity. */
 export const makeUpdateWorkloadIdentity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bedrockAgentCoreControlService)(
       updateWorkloadIdentityOperation(),
     ),
   );
 
 /** The makeBedrockAgentCoreControlClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeBedrockAgentCoreControlClient = /* @__PURE__ */ FxEffect_map(
+export const makeBedrockAgentCoreControlClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(bedrockAgentCoreControlService);
     const bindOperationPages = aws.bindOperationPages(
       bedrockAgentCoreControlService,
     );
+    const listAgentInsightStoresOperationDefinition =
+      listAgentInsightStoresOperation();
     const listAgentRuntimeEndpointsOperationDefinition =
       listAgentRuntimeEndpointsOperation();
     const listAgentRuntimeVersionsOperationDefinition =
@@ -7216,6 +7153,8 @@ export const makeBedrockAgentCoreControlClient = /* @__PURE__ */ FxEffect_map(
       deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
       /** Deletes a workload identity. Success means AWS accepted the request. */
       deleteWorkloadIdentity: bindOperation(deleteWorkloadIdentityOperation()),
+      /** Returns the account's service-defined default Agent Insight Store. The logical default exists for every enrolled account; its backing state may be initialized on first access. */
+      getAgentInsightStore: bindOperation(getAgentInsightStoreOperation()),
       /** Gets an Amazon Bedrock AgentCore Runtime. */
       getAgentRuntime: bindOperation(getAgentRuntimeOperation()),
       /** Gets information about an Amazon Secure AgentEndpoint. */
@@ -7300,6 +7239,10 @@ export const makeBedrockAgentCoreControlClient = /* @__PURE__ */ FxEffect_map(
       getTokenVault: bindOperation(getTokenVaultOperation()),
       /** Retrieves information about a workload identity. */
       getWorkloadIdentity: bindOperation(getWorkloadIdentityOperation()),
+      /** Lists the account's service-defined default Agent Insight Store. The singleton backing state may be initialized on first access. This call returns one page. Use listAgentInsightStoresPages to read subsequent pages. */
+      listAgentInsightStores: bindOperation(
+        listAgentInsightStoresOperationDefinition,
+      ),
       /** Lists all endpoints for a specific Amazon Secure Agent. This call returns one page. Use listAgentRuntimeEndpointsPages to read subsequent pages. */
       listAgentRuntimeEndpoints: bindOperation(
         listAgentRuntimeEndpointsOperationDefinition,
@@ -7342,7 +7285,7 @@ export const makeBedrockAgentCoreControlClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Lists all of the consent portals in your account. This call returns one page. Use listConsentPortalsPages to read subsequent pages. */
       listConsentPortals: bindOperation(listConsentPortalsOperationDefinition),
-      /** Returns paginated examples from the dataset. The server embeds the resolved version in the pagination token. Once pagination begins, all subsequent pages are pinned to that version regardless of concurrent mutations. This call returns one page. Use listDatasetExamplesPages to read subsequent pages. */
+      /** Returns paginated examples from the dataset. The server embeds the resolved version in the pagination token. Once pagination begins, all subsequent pages are pinned to that version regardless of concurrent mutations. A request with a pagination token can omit datasetVersion. If it sets a version that differs from the token's version, the request fails with a ValidationException. This call returns one page. Use listDatasetExamplesPages to read subsequent pages. */
       listDatasetExamples: bindOperation(
         listDatasetExamplesOperationDefinition,
       ),
@@ -7458,6 +7401,10 @@ export const makeBedrockAgentCoreControlClient = /* @__PURE__ */ FxEffect_map(
       tagResource: bindOperation(tagResourceOperation()),
       /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
       untagResource: bindOperation(untagResourceOperation()),
+      /** Updates the enablement status or encryption configuration of an Agent Insight Store. */
+      updateAgentInsightStore: bindOperation(
+        updateAgentInsightStoreOperation(),
+      ),
       /** Updates an existing Amazon Secure Agent. */
       updateAgentRuntime: bindOperation(updateAgentRuntimeOperation()),
       /** Updates an existing Amazon Bedrock AgentCore Runtime endpoint. */
@@ -7526,6 +7473,10 @@ export const makeBedrockAgentCoreControlClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Updates an existing workload identity. */
       updateWorkloadIdentity: bindOperation(updateWorkloadIdentityOperation()),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listAgentInsightStoresPages: bindOperationPages(
+        listAgentInsightStoresOperationDefinition,
+      ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listAgentRuntimeEndpointsPages: bindOperationPages(
         listAgentRuntimeEndpointsOperationDefinition,

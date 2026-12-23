@@ -2,7 +2,7 @@
   "serviceName": "EC2InstanceConnect",
   "smithy": {
     "specification": "refs/aws-api-models/models/ec2-instance-connect/service/2018-04-02/ec2-instance-connect-2018-04-02.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "82927626567d7723ab54ed40f9a999dd20b887a560739162da777989598d9434",
     "serviceId": "com.amazonaws.ec2instanceconnect#AWSEC2InstanceConnectService",
     "corrections": [

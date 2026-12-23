@@ -4,38 +4,38 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[^\\s]+$", "u")),
+  isPattern(new globalThis.RegExp("^[^\\s]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z\\-]*:iam::[0-9]{12}:role\\/?[a-zA-Z_0-9+=,.@\\-_/]+$",
       "u",
@@ -44,11 +44,20 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]+$", "u")),
+  isPattern(
+    new globalThis.RegExp(
+      "^(arn:aws[a-z-]*:kms:[a-z0-9-]+:[0-9]{12}:(key|alias)\\/[a-zA-Z0-9:/_-]+|alias\\/[a-zA-Z0-9:/_-]+|[a-zA-Z0-9-]+)$",
+      "u",
+    ),
+  ),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]+$", "u")),
+);
+
+const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-z0-9-]+:lambda:[a-z0-9-]*:[a-z0-9]*:microvm-image:.+$",
       "u",
@@ -56,8 +65,8 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|layer:([a-zA-Z0-9-_]+)|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector|microvm-image):[a-zA-Z0-9-_]+)$",
       "u",
@@ -65,23 +74,21 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-  ),
-);
-
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-/.#]+$", "u")),
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[^:*]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\-/.#]+$", "u")),
+);
+
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[^:*]*$", "u")),
 );
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -90,10 +97,10 @@ export type AccessDeniedException = {
 };
 
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -104,9 +111,9 @@ export type ConflictException = {
 };
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    retryAfterSeconds: Schema_optionalKey(
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -118,10 +125,10 @@ export type InternalServerException = {
 };
 
 export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    resourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceId: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -132,11 +139,11 @@ export type ResourceNotFoundException = {
 };
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    serviceCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quotaCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    retryAfterSeconds: Schema_optionalKey(
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    serviceCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    quotaCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -157,12 +164,12 @@ export type ValidationException = {
 
 export const ServiceQuotaExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      resourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      resourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      serviceCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      quotaCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      serviceCode: optionalKey(optionalRestJsonMember(Schema_String)),
+      quotaCode: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -176,14 +183,14 @@ export type ServiceQuotaExceededException = {
 
 export const CreateMicrovmShellAuthTokenRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       microvmIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
       ),
       expirationInMinutes: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
@@ -196,11 +203,8 @@ export type CreateMicrovmShellAuthTokenRequest = {
 };
 
 export const DeleteMicrovmImageInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    imageIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    imageIdentifier: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
   }),
 );
 
@@ -210,14 +214,14 @@ export type DeleteMicrovmImageInput = {
 
 export const DeleteMicrovmImageVersionInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       imageIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
       ),
       imageVersion: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
     }),
@@ -229,10 +233,10 @@ export type DeleteMicrovmImageVersionInput = {
 };
 
 export const GetMicrovmRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     microvmIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
     ),
   }),
 );
@@ -248,19 +252,16 @@ export type GetMicrovmImageInput = {
 };
 
 export const GetMicrovmImageBuildInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    imageIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    imageIdentifier: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     imageVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     buildId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
   }),
@@ -281,24 +282,24 @@ export type GetMicrovmImageVersionInput = {
 
 export const ListManagedMicrovmImageVersionsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      maxResults: Schema_optionalKey(
+    Struct({
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(50).annotate({
+            isLessThanOrEqualTo(50).annotate({
               expected: "a value less than or equal to 50",
             }),
           ),
         ),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       imageIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
       ),
     }),
   );
@@ -311,21 +312,21 @@ export type ListManagedMicrovmImageVersionsInput = {
 
 export const ListManagedMicrovmImagesInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      maxResults: Schema_optionalKey(
+    Struct({
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(50).annotate({
+            isLessThanOrEqualTo(50).annotate({
               expected: "a value less than or equal to 50",
             }),
           ),
         ),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -344,26 +345,26 @@ export type ListMicrovmImageVersionsInput = {
 };
 
 export const ListMicrovmImagesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nameFilter: Schema_optionalKey(
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    nameFilter: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
@@ -378,27 +379,27 @@ export type ListMicrovmImagesRequest = {
 };
 
 export const ListMicrovmsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    imageIdentifier: Schema_optionalKey(
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    imageIdentifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    imageVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    imageVersion: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -410,11 +411,11 @@ export type ListMicrovmsRequest = {
 };
 
 export const ListTagsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Resource: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(10000),
-      schemaPattern_5,
+      isMinLength(1),
+      isMaxCodePoints(10000),
+      schemaPattern_6,
     ),
   }),
 );
@@ -425,9 +426,9 @@ export type ListTagsRequest = {
 
 export const InvalidParameterValueException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Type: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      Type: optionalKey(optionalRestJsonMember(Schema_String)),
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -458,7 +459,7 @@ export type ResumeMicrovmRequest = {
 
 export const InsufficientCapacityException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       message: Schema_String,
     }),
 );
@@ -487,17 +488,17 @@ export type TerminateMicrovmRequest = {
 };
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Resource: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(10000),
-      schemaPattern_5,
+      isMinLength(1),
+      isMaxCodePoints(10000),
+      schemaPattern_6,
     ),
     TagKeys: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-        schemaPattern_6,
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_7,
       ),
     ),
   }),
@@ -511,22 +512,14 @@ export type UntagResourceRequest = {
 export const TokenParts = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.annotate({ format: "password" }).check(
-      Schema_isMaxCodePoints(8000),
-    ),
+    Schema_String.annotate({ format: "password" }).check(isMaxCodePoints(8000)),
   ).check(
-    Schema_isMinProperties(1).annotate({
-      expected: "a value with at least 1 entry",
-    }),
-    Schema_isMaxProperties(10).annotate({
+    isMinProperties(1).annotate({ expected: "a value with at least 1 entry" }),
+    isMaxProperties(10).annotate({
       expected: "a value with at most 10 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
-        schemaPattern,
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(256), schemaPattern),
     ).annotate({
       identifier: "TokenParts",
       expected: "an object with property names matching the schema",
@@ -539,12 +532,12 @@ export type TokenParts = Readonly<
 >;
 
 export const CodeArtifact = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         uri: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       }).annotate({ title: "uri" }),
@@ -560,7 +553,7 @@ export type CodeArtifact = {
 };
 
 export const Resources = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     minimumMemoryInMiB: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "Resources" }),
 );
@@ -579,19 +572,15 @@ export const EnvironmentVariableMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
     Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(4096),
+      isMinCodePoints(0),
+      isMaxCodePoints(4096),
     ),
   ).check(
-    Schema_isMaxProperties(50).annotate({
-      expected: "a value with at most 50 entries",
+    isMaxProperties(100).annotate({
+      expected: "a value with at most 100 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
-        schemaPattern,
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(256), schemaPattern),
     ).annotate({
       identifier: "EnvironmentVariableMap",
       expected: "an object with property names matching the schema",
@@ -607,16 +596,16 @@ export const Tags = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
     Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_6,
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
+      schemaPattern_7,
     ),
   ).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-        schemaPattern_6,
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_7,
       ),
     ).annotate({
       identifier: "Tags",
@@ -648,16 +637,16 @@ export const MicrovmState = /* @__PURE__ */ initializeSchema(() =>
 export type MicrovmState = typeof Schema_String.Type;
 
 export const IdlePolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     maxIdleDurationSeconds: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(60).annotate({
+      isGreaterThanOrEqualTo(60).annotate({
         expected: "a value greater than or equal to 60",
       }),
     ),
     suspendedDurationSeconds: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -690,14 +679,14 @@ export const Chipset = /* @__PURE__ */ initializeSchema(() =>
 export type Chipset = typeof Schema_String.Type;
 
 export const SnapshotBuild = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    memorySnapshotSizeInBytes: Schema_optionalKey(
+  Struct({
+    memorySnapshotSizeInBytes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    codeInstallSizeInBytes: Schema_optionalKey(
+    codeInstallSizeInBytes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    diskSnapshotSizeInBytes: Schema_optionalKey(
+    diskSnapshotSizeInBytes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "SnapshotBuild" }),
@@ -716,16 +705,16 @@ export const MicrovmImageVersionStatus = /* @__PURE__ */ initializeSchema(() =>
 export type MicrovmImageVersionStatus = typeof Schema_String.Type;
 
 export const ManagedMicrovmImageSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     imageArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     createdAt: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
-    updatedAt: Schema_optionalKey(
+    updatedAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -740,22 +729,22 @@ export type ManagedMicrovmImageSummary = {
 };
 
 export const PortRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     startPort: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
     endPort: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
@@ -770,42 +759,42 @@ export type PortRange = {
 export const Unit = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "Unit" }),
 );
 
 export type Unit = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const LoggingDisabled = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "LoggingDisabled" }),
 );
 
 export type LoggingDisabled = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const CloudWatchLogging = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    logGroup: Schema_optionalKey(
+  Struct({
+    logGroup: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_7,
+          isMinLength(1),
+          isMaxCodePoints(512),
+          schemaPattern_8,
         ),
       ),
     ),
-    logStream: Schema_optionalKey(
+    logStream: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
+          isMinLength(1),
+          isMaxCodePoints(512),
+          schemaPattern_9,
         ),
       ),
     ),
@@ -818,82 +807,82 @@ export type CloudWatchLogging = {
 };
 
 export const MicrovmHooks = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    run: Schema_optionalKey(
+  Struct({
+    run: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend((): Schema_Codec<HookState> => HookState).annotate({
+        suspend((): Codec<HookState> => HookState).annotate({
           default: "DISABLED",
         }),
       ),
     ),
-    runTimeoutInSeconds: Schema_optionalKey(
+    runTimeoutInSeconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 1 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(60).annotate({
+          isLessThanOrEqualTo(60).annotate({
             expected: "a value less than or equal to 60",
           }),
         ),
       ),
     ),
-    resume: Schema_optionalKey(
+    resume: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend((): Schema_Codec<HookState> => HookState).annotate({
+        suspend((): Codec<HookState> => HookState).annotate({
           default: "DISABLED",
         }),
       ),
     ),
-    resumeTimeoutInSeconds: Schema_optionalKey(
+    resumeTimeoutInSeconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 1 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(60).annotate({
+          isLessThanOrEqualTo(60).annotate({
             expected: "a value less than or equal to 60",
           }),
         ),
       ),
     ),
-    suspend: Schema_optionalKey(
+    suspend: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend((): Schema_Codec<HookState> => HookState).annotate({
+        suspend((): Codec<HookState> => HookState).annotate({
           default: "DISABLED",
         }),
       ),
     ),
-    suspendTimeoutInSeconds: Schema_optionalKey(
+    suspendTimeoutInSeconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 1 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(60).annotate({
+          isLessThanOrEqualTo(60).annotate({
             expected: "a value less than or equal to 60",
           }),
         ),
       ),
     ),
-    terminate: Schema_optionalKey(
+    terminate: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend((): Schema_Codec<HookState> => HookState).annotate({
+        suspend((): Codec<HookState> => HookState).annotate({
           default: "DISABLED",
         }),
       ),
     ),
-    terminateTimeoutInSeconds: Schema_optionalKey(
+    terminateTimeoutInSeconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 1 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(60).annotate({
+          isLessThanOrEqualTo(60).annotate({
             expected: "a value less than or equal to 60",
           }),
         ),
@@ -914,42 +903,42 @@ export type MicrovmHooks = {
 };
 
 export const MicrovmImageHooks = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ready: Schema_optionalKey(
+  Struct({
+    ready: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend((): Schema_Codec<HookState> => HookState).annotate({
+        suspend((): Codec<HookState> => HookState).annotate({
           default: "DISABLED",
         }),
       ),
     ),
-    readyTimeoutInSeconds: Schema_optionalKey(
+    readyTimeoutInSeconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 30 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(3600).annotate({
+          isLessThanOrEqualTo(3600).annotate({
             expected: "a value less than or equal to 3600",
           }),
         ),
       ),
     ),
-    validate: Schema_optionalKey(
+    validate: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend((): Schema_Codec<HookState> => HookState).annotate({
+        suspend((): Codec<HookState> => HookState).annotate({
           default: "DISABLED",
         }),
       ),
     ),
-    validateTimeoutInSeconds: Schema_optionalKey(
+    validateTimeoutInSeconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 30 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(3600).annotate({
+          isLessThanOrEqualTo(3600).annotate({
             expected: "a value less than or equal to 3600",
           }),
         ),
@@ -972,16 +961,15 @@ export const ManagedMicrovmImageVersionStatus =
 
 export type ManagedMicrovmImageVersionStatus = typeof Schema_String.Type;
 
-export const HookState: Schema_Codec<HookState> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_String.annotate({ identifier: "HookState" }),
-  );
+export const HookState: Codec<HookState> = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "HookState" }),
+);
 
 export type HookState = typeof Schema_String.Type;
 
 export const CreateMicrovmAuthTokenResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       authToken: TokenParts,
     }),
   );
@@ -998,8 +986,8 @@ export type CreateMicrovmShellAuthTokenResponseContent = {
 };
 
 export const ListTagsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+  Struct({
+    Tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
@@ -1008,11 +996,11 @@ export type ListTagsResponseContent = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Resource: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(10000),
-      schemaPattern_5,
+      isMinLength(1),
+      isMaxCodePoints(10000),
+      schemaPattern_6,
     ),
     Tags: Tags,
   }),
@@ -1025,10 +1013,10 @@ export type TagResourceRequest = {
 
 export const DeleteMicrovmImageResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       imageIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
       ),
       state: MicrovmImageState,
     }),
@@ -1041,32 +1029,32 @@ export type DeleteMicrovmImageResponseContent = {
 
 export const GetMicrovmImageResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       imageArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
-        schemaPattern_3,
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_4,
       ),
       state: MicrovmImageState,
-      latestActiveImageVersion: Schema_optionalKey(
+      latestActiveImageVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
       ),
-      latestFailedImageVersion: Schema_optionalKey(
+      latestFailedImageVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
@@ -1074,8 +1062,8 @@ export const GetMicrovmImageResponseContent = /* @__PURE__ */ initializeSchema(
       createdAt: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      updatedAt: Schema_optionalKey(
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      updatedAt: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -1095,32 +1083,32 @@ export type GetMicrovmImageResponseContent = {
 };
 
 export const MicrovmImageSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     imageArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_3,
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_4,
     ),
     state: MicrovmImageState,
-    latestActiveImageVersion: Schema_optionalKey(
+    latestActiveImageVersion: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
     ),
-    latestFailedImageVersion: Schema_optionalKey(
+    latestFailedImageVersion: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
@@ -1142,14 +1130,14 @@ export type MicrovmImageSummary = {
 
 export const DeleteMicrovmImageVersionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       imageIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
       ),
       imageVersion: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       state: MicrovmImageVersionState,
@@ -1163,20 +1151,17 @@ export type DeleteMicrovmImageVersionResponseContent = {
 };
 
 export const MicrovmItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    microvmId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    microvmId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     state: MicrovmState,
     imageArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern_4,
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
+      schemaPattern_5,
     ),
     imageVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     startedAt: Schema_Number.annotate({ format: "double" }).check(
@@ -1194,72 +1179,69 @@ export type MicrovmItem = {
 };
 
 export const GetMicrovmResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    microvmId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    microvmId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     state: MicrovmState,
-    endpoint: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-    ),
+    endpoint: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
     imageArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern_4,
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
+      schemaPattern_5,
     ),
     imageVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
-    executionRoleArn: Schema_optionalKey(
+    executionRoleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    idlePolicy: Schema_optionalKey(optionalRestJsonMember(IdlePolicy)),
+    idlePolicy: optionalKey(optionalRestJsonMember(IdlePolicy)),
     maximumDurationInSeconds: Schema_Number.check(Schema_isFinite()),
     startedAt: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
-    terminatedAt: Schema_optionalKey(
+    terminatedAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    stateReason: Schema_optionalKey(
+    stateReason: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
     ),
-    ingressNetworkConnectors: Schema_optionalKey(
+    kmsKeyIdentifier: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
-        ).check(Schema_isMaxLength(10)),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_3,
+        ),
       ),
     ),
-    egressNetworkConnectors: Schema_optionalKey(
+    ingressNetworkConnectors: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
-        ).check(Schema_isMaxLength(10)),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ).check(isMaxLength(10)),
+      ),
+    ),
+    egressNetworkConnectors: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ).check(isMaxLength(10)),
       ),
     ),
   }),
@@ -1277,6 +1259,7 @@ export type GetMicrovmResponseContent = {
   readonly startedAt: typeof Schema_Number.Type;
   readonly terminatedAt?: typeof Schema_Number.Type;
   readonly stateReason?: typeof Schema_String.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly ingressNetworkConnectors?: ReadonlyArray<typeof Schema_String.Type>;
   readonly egressNetworkConnectors?: ReadonlyArray<typeof Schema_String.Type>;
 };
@@ -1295,12 +1278,13 @@ export type RunMicrovmResponseContent = {
   readonly startedAt: typeof Schema_Number.Type;
   readonly terminatedAt?: typeof Schema_Number.Type;
   readonly stateReason?: typeof Schema_String.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly ingressNetworkConnectors?: ReadonlyArray<typeof Schema_String.Type>;
   readonly egressNetworkConnectors?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
 export const CpuConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     architecture: Architecture,
   }).annotate({ identifier: "CpuConfiguration" }),
 );
@@ -1311,37 +1295,37 @@ export type CpuConfiguration = {
 
 export const ListMicrovmImageBuildsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      maxResults: Schema_optionalKey(
+    Struct({
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(50).annotate({
+            isLessThanOrEqualTo(50).annotate({
               expected: "a value less than or equal to 50",
             }),
           ),
         ),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       imageIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
       ),
       imageVersion: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      architecture: Schema_optionalKey(optionalRestJsonMember(Architecture)),
-      chipset: Schema_optionalKey(optionalRestJsonMember(Chipset)),
-      chipsetGeneration: Schema_optionalKey(
+      architecture: optionalKey(optionalRestJsonMember(Architecture)),
+      chipset: optionalKey(optionalRestJsonMember(Chipset)),
+      chipsetGeneration: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
@@ -1360,31 +1344,31 @@ export type ListMicrovmImageBuildsInput = {
 };
 
 export const MicrovmImageBuildSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     imageArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     imageVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     buildId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     buildState: BuildState,
     architecture: Architecture,
     chipset: Chipset,
     chipsetGeneration: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
-    stateReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    stateReason: optionalKey(optionalRestJsonMember(Schema_String)),
     createdAt: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -1405,35 +1389,35 @@ export type MicrovmImageBuildSummary = {
 
 export const GetMicrovmImageBuildResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       imageArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       imageVersion: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       buildId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       buildState: BuildState,
       architecture: Architecture,
       chipset: Chipset,
       chipsetGeneration: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      stateReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      stateReason: optionalKey(optionalRestJsonMember(Schema_String)),
       createdAt: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
-      snapshotBuild: Schema_optionalKey(optionalRestJsonMember(SnapshotBuild)),
+      snapshotBuild: optionalKey(optionalRestJsonMember(SnapshotBuild)),
     }),
   );
 
@@ -1452,14 +1436,14 @@ export type GetMicrovmImageBuildResponseContent = {
 
 export const UpdateMicrovmImageVersionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       imageIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
       ),
       imageVersion: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       status: MicrovmImageVersionStatus,
@@ -1474,8 +1458,8 @@ export type UpdateMicrovmImageVersionRequest = {
 
 export const ListManagedMicrovmImagesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       items: Schema_Array(ManagedMicrovmImageSummary),
     }),
   );
@@ -1486,23 +1470,23 @@ export type ListManagedMicrovmImagesResponseContent = {
 };
 
 export const PortSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         port: Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       }).annotate({ title: "port" }),
-      Schema_Struct({
+      Struct({
         range: PortRange,
       }).annotate({ title: "range" }),
-      Schema_Struct({
+      Struct({
         allPorts: Unit,
       }).annotate({ title: "allPorts" }),
     ],
@@ -1524,12 +1508,12 @@ export type PortSpecification =
     };
 
 export const Logging = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         disabled: LoggingDisabled,
       }).annotate({ title: "disabled" }),
-      Schema_Struct({
+      Struct({
         cloudWatch: CloudWatchLogging,
       }).annotate({ title: "cloudWatch" }),
     ],
@@ -1548,24 +1532,22 @@ export type Logging =
     };
 
 export const Hooks = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    port: Schema_optionalKey(
+  Struct({
+    port: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    microvmHooks: Schema_optionalKey(optionalRestJsonMember(MicrovmHooks)),
-    microvmImageHooks: Schema_optionalKey(
-      optionalRestJsonMember(MicrovmImageHooks),
-    ),
+    microvmHooks: optionalKey(optionalRestJsonMember(MicrovmHooks)),
+    microvmImageHooks: optionalKey(optionalRestJsonMember(MicrovmImageHooks)),
   }).annotate({ identifier: "Hooks" }),
 );
 
@@ -1575,44 +1557,10 @@ export type Hooks = {
   readonly microvmImageHooks?: MicrovmImageHooks;
 };
 
-export const ManagedMicrovmImageVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    imageArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern,
-    ),
-    imageVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern,
-    ),
-    status: Schema_optionalKey(
-      optionalRestJsonMember(ManagedMicrovmImageVersionStatus),
-    ),
-    createdAt: Schema_Number.annotate({ format: "double" }).check(
-      Schema_isFinite(),
-    ),
-    updatedAt: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
-    ),
-  }).annotate({ identifier: "ManagedMicrovmImageVersion" }),
-);
-
-export type ManagedMicrovmImageVersion = {
-  readonly imageArn: typeof Schema_String.Type;
-  readonly imageVersion: typeof Schema_String.Type;
-  readonly status?: ManagedMicrovmImageVersionStatus;
-  readonly createdAt: typeof Schema_Number.Type;
-  readonly updatedAt?: typeof Schema_Number.Type;
-};
-
 export const ListMicrovmImagesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       items: Schema_Array(MicrovmImageSummary),
     }),
   );
@@ -1624,8 +1572,8 @@ export type ListMicrovmImagesResponseContent = {
 
 export const ListMicrovmsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       items: Schema_Array(MicrovmItem),
     }),
 );
@@ -1635,10 +1583,48 @@ export type ListMicrovmsResponseContent = {
   readonly items: ReadonlyArray<MicrovmItem>;
 };
 
+export const ManagedMicrovmImageVersion = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    imageArn: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern,
+    ),
+    imageVersion: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern,
+    ),
+    status: optionalKey(
+      optionalRestJsonMember(ManagedMicrovmImageVersionStatus),
+    ),
+    supportedCpuConfigurations: optionalKey(
+      optionalRestJsonMember(Schema_Array(CpuConfiguration)),
+    ),
+    createdAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    updatedAt: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+  }).annotate({ identifier: "ManagedMicrovmImageVersion" }),
+);
+
+export type ManagedMicrovmImageVersion = {
+  readonly imageArn: typeof Schema_String.Type;
+  readonly imageVersion: typeof Schema_String.Type;
+  readonly status?: ManagedMicrovmImageVersionStatus;
+  readonly supportedCpuConfigurations?: ReadonlyArray<CpuConfiguration>;
+  readonly createdAt: typeof Schema_Number.Type;
+  readonly updatedAt?: typeof Schema_Number.Type;
+};
+
 export const ListMicrovmImageBuildsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       items: Schema_Array(MicrovmImageBuildSummary),
     }),
   );
@@ -1650,20 +1636,18 @@ export type ListMicrovmImageBuildsResponseContent = {
 
 export const CreateMicrovmAuthTokenRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       microvmIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
       ),
       expirationInMinutes: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
-      allowedPorts: Schema_Array(PortSpecification).check(
-        Schema_isMinLength(1),
-      ),
+      allowedPorts: Schema_Array(PortSpecification).check(isMinLength(1)),
     }),
 );
 
@@ -1674,74 +1658,74 @@ export type CreateMicrovmAuthTokenRequest = {
 };
 
 export const RunMicrovmRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ingressNetworkConnectors: Schema_optionalKey(
+  Struct({
+    ingressNetworkConnectors: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
-        ).check(Schema_isMaxLength(10)),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ).check(isMaxLength(10)),
       ),
     ),
-    egressNetworkConnectors: Schema_optionalKey(
+    egressNetworkConnectors: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
-        ).check(Schema_isMaxLength(10)),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ).check(isMaxLength(10)),
       ),
     ),
-    imageIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
-    imageVersion: Schema_optionalKey(
+    imageIdentifier: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    imageVersion: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
     ),
-    executionRoleArn: Schema_optionalKey(
+    executionRoleArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
           schemaPattern_2,
         ),
       ),
     ),
-    idlePolicy: Schema_optionalKey(optionalRestJsonMember(IdlePolicy)),
-    logging: Schema_optionalKey(optionalRestJsonMember(Logging)),
-    runHookPayload: Schema_optionalKey(
+    idlePolicy: optionalKey(optionalRestJsonMember(IdlePolicy)),
+    logging: optionalKey(optionalRestJsonMember(Logging)),
+    kmsKeyIdentifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.annotate({ format: "password" }).check(
-          Schema_isMaxCodePoints(4096),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_3,
         ),
       ),
     ),
-    maximumDurationInSeconds: Schema_optionalKey(
+    runHookPayload: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ format: "password" }).check(
+          isMaxCodePoints(4096),
+        ),
+      ),
+    ),
+    maximumDurationInSeconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(28800).annotate({
+          isLessThanOrEqualTo(28800).annotate({
             expected: "a value less than or equal to 28800",
           }),
         ),
       ),
     ),
-    clientToken: Schema_optionalKey(
+    clientToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ),
     ),
   }),
@@ -1755,69 +1739,74 @@ export type RunMicrovmRequest = {
   readonly executionRoleArn?: typeof Schema_String.Type;
   readonly idlePolicy?: IdlePolicy;
   readonly logging?: Logging;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly runHookPayload?: typeof Schema_String.Type;
   readonly maximumDurationInSeconds?: typeof Schema_Number.Type;
   readonly clientToken?: typeof Schema_String.Type;
 };
 
 export const CreateMicrovmImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     baseImageArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
-    baseImageVersion: Schema_optionalKey(
+    baseImageVersion: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
     ),
     buildRoleArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     codeArtifact: CodeArtifact,
-    logging: Schema_optionalKey(optionalRestJsonMember(Logging)),
-    egressNetworkConnectors: Schema_optionalKey(
+    logging: optionalKey(optionalRestJsonMember(Logging)),
+    egressNetworkConnectors: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
-        ).check(Schema_isMaxLength(1)),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ).check(isMaxLength(1)),
       ),
     ),
-    cpuConfigurations: Schema_optionalKey(
+    cpuConfigurations: optionalKey(
       optionalRestJsonMember(Schema_Array(CpuConfiguration)),
     ),
-    resources: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Resources).check(Schema_isMaxLength(1)),
-      ),
+    resources: optionalKey(
+      optionalRestJsonMember(Schema_Array(Resources).check(isMaxLength(1))),
     ),
-    additionalOsCapabilities: Schema_optionalKey(
+    additionalOsCapabilities: optionalKey(
       optionalRestJsonMember(Schema_Array(Capability)),
     ),
-    hooks: Schema_optionalKey(optionalRestJsonMember(Hooks)),
-    environmentVariables: Schema_optionalKey(
+    hooks: optionalKey(optionalRestJsonMember(Hooks)),
+    environmentVariables: optionalKey(
       optionalRestJsonMember(EnvironmentVariableMap),
     ),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_3,
-    ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    clientToken: Schema_optionalKey(
+    kmsKeyIdentifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_4,
+    ),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    clientToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ),
     ),
   }),
@@ -1836,6 +1825,7 @@ export type CreateMicrovmImageRequest = {
   readonly additionalOsCapabilities?: ReadonlyArray<Capability>;
   readonly hooks?: Hooks;
   readonly environmentVariables?: EnvironmentVariableMap;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly name: typeof Schema_String.Type;
   readonly tags?: Tags;
   readonly clientToken?: typeof Schema_String.Type;
@@ -1843,32 +1833,32 @@ export type CreateMicrovmImageRequest = {
 
 export const CreateMicrovmImageResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       imageArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
-        schemaPattern_3,
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_4,
       ),
       state: MicrovmImageState,
-      latestActiveImageVersion: Schema_optionalKey(
+      latestActiveImageVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
       ),
-      latestFailedImageVersion: Schema_optionalKey(
+      latestFailedImageVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
@@ -1877,61 +1867,65 @@ export const CreateMicrovmImageResponseContent =
         Schema_isFinite(),
       ),
       baseImageArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      baseImageVersion: Schema_optionalKey(
+      baseImageVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
       ),
       buildRoleArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(2048),
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       codeArtifact: CodeArtifact,
-      logging: Schema_optionalKey(optionalRestJsonMember(Logging)),
-      egressNetworkConnectors: Schema_optionalKey(
+      logging: optionalKey(optionalRestJsonMember(Logging)),
+      egressNetworkConnectors: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-            ),
-          ).check(Schema_isMaxLength(1)),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+          ).check(isMaxLength(1)),
         ),
       ),
-      cpuConfigurations: Schema_optionalKey(
+      cpuConfigurations: optionalKey(
         optionalRestJsonMember(Schema_Array(CpuConfiguration)),
       ),
-      resources: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Array(Resources).check(Schema_isMaxLength(1)),
-        ),
+      resources: optionalKey(
+        optionalRestJsonMember(Schema_Array(Resources).check(isMaxLength(1))),
       ),
-      additionalOsCapabilities: Schema_optionalKey(
+      additionalOsCapabilities: optionalKey(
         optionalRestJsonMember(Schema_Array(Capability)),
       ),
-      hooks: Schema_optionalKey(optionalRestJsonMember(Hooks)),
-      environmentVariables: Schema_optionalKey(
+      hooks: optionalKey(optionalRestJsonMember(Hooks)),
+      environmentVariables: optionalKey(
         optionalRestJsonMember(EnvironmentVariableMap),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-      updatedAt: Schema_optionalKey(
+      kmsKeyIdentifier: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(2048),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+      updatedAt: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
       imageVersion: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
     }),
@@ -1956,6 +1950,7 @@ export type CreateMicrovmImageResponseContent = {
   readonly additionalOsCapabilities?: ReadonlyArray<Capability>;
   readonly hooks?: Hooks;
   readonly environmentVariables?: EnvironmentVariableMap;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly tags?: Tags;
   readonly updatedAt?: typeof Schema_Number.Type;
   readonly imageVersion: typeof Schema_String.Type;
@@ -1963,62 +1958,66 @@ export type CreateMicrovmImageResponseContent = {
 
 export const GetMicrovmImageVersionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       baseImageArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      baseImageVersion: Schema_optionalKey(
+      baseImageVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
       ),
       buildRoleArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(2048),
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       codeArtifact: CodeArtifact,
-      logging: Schema_optionalKey(optionalRestJsonMember(Logging)),
-      egressNetworkConnectors: Schema_optionalKey(
+      logging: optionalKey(optionalRestJsonMember(Logging)),
+      egressNetworkConnectors: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-            ),
-          ).check(Schema_isMaxLength(1)),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+          ).check(isMaxLength(1)),
         ),
       ),
-      cpuConfigurations: Schema_optionalKey(
+      cpuConfigurations: optionalKey(
         optionalRestJsonMember(Schema_Array(CpuConfiguration)),
       ),
-      resources: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Array(Resources).check(Schema_isMaxLength(1)),
-        ),
+      resources: optionalKey(
+        optionalRestJsonMember(Schema_Array(Resources).check(isMaxLength(1))),
       ),
-      additionalOsCapabilities: Schema_optionalKey(
+      additionalOsCapabilities: optionalKey(
         optionalRestJsonMember(Schema_Array(Capability)),
       ),
-      hooks: Schema_optionalKey(optionalRestJsonMember(Hooks)),
-      environmentVariables: Schema_optionalKey(
+      hooks: optionalKey(optionalRestJsonMember(Hooks)),
+      environmentVariables: optionalKey(
         optionalRestJsonMember(EnvironmentVariableMap),
       ),
+      kmsKeyIdentifier: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(2048),
+            schemaPattern_3,
+          ),
+        ),
+      ),
       imageArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       imageVersion: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       state: MicrovmImageVersionState,
@@ -2026,13 +2025,13 @@ export const GetMicrovmImageVersionResponseContent =
       createdAt: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
-      updatedAt: Schema_optionalKey(
+      updatedAt: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      stateReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      stateReason: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -2049,6 +2048,7 @@ export type GetMicrovmImageVersionResponseContent = {
   readonly additionalOsCapabilities?: ReadonlyArray<Capability>;
   readonly hooks?: Hooks;
   readonly environmentVariables?: EnvironmentVariableMap;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly imageArn: typeof Schema_String.Type;
   readonly imageVersion: typeof Schema_String.Type;
   readonly state: MicrovmImageVersionState;
@@ -2060,61 +2060,62 @@ export type GetMicrovmImageVersionResponseContent = {
 };
 
 export const UpdateMicrovmImageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     baseImageArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
-    baseImageVersion: Schema_optionalKey(
+    baseImageVersion: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
     ),
     buildRoleArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     codeArtifact: CodeArtifact,
-    logging: Schema_optionalKey(optionalRestJsonMember(Logging)),
-    egressNetworkConnectors: Schema_optionalKey(
+    logging: optionalKey(optionalRestJsonMember(Logging)),
+    egressNetworkConnectors: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
-        ).check(Schema_isMaxLength(1)),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ).check(isMaxLength(1)),
       ),
     ),
-    cpuConfigurations: Schema_optionalKey(
+    cpuConfigurations: optionalKey(
       optionalRestJsonMember(Schema_Array(CpuConfiguration)),
     ),
-    resources: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Resources).check(Schema_isMaxLength(1)),
-      ),
+    resources: optionalKey(
+      optionalRestJsonMember(Schema_Array(Resources).check(isMaxLength(1))),
     ),
-    additionalOsCapabilities: Schema_optionalKey(
+    additionalOsCapabilities: optionalKey(
       optionalRestJsonMember(Schema_Array(Capability)),
     ),
-    hooks: Schema_optionalKey(optionalRestJsonMember(Hooks)),
-    environmentVariables: Schema_optionalKey(
+    hooks: optionalKey(optionalRestJsonMember(Hooks)),
+    environmentVariables: optionalKey(
       optionalRestJsonMember(EnvironmentVariableMap),
     ),
-    imageIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
-    clientToken: Schema_optionalKey(
+    kmsKeyIdentifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    imageIdentifier: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    clientToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ),
     ),
   }),
@@ -2133,38 +2134,39 @@ export type UpdateMicrovmImageRequest = {
   readonly additionalOsCapabilities?: ReadonlyArray<Capability>;
   readonly hooks?: Hooks;
   readonly environmentVariables?: EnvironmentVariableMap;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly imageIdentifier: typeof Schema_String.Type;
   readonly clientToken?: typeof Schema_String.Type;
 };
 
 export const UpdateMicrovmImageResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       imageArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
-        schemaPattern_3,
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_4,
       ),
       state: MicrovmImageState,
-      latestActiveImageVersion: Schema_optionalKey(
+      latestActiveImageVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
       ),
-      latestFailedImageVersion: Schema_optionalKey(
+      latestFailedImageVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
@@ -2173,58 +2175,62 @@ export const UpdateMicrovmImageResponseContent =
         Schema_isFinite(),
       ),
       baseImageArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      baseImageVersion: Schema_optionalKey(
+      baseImageVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
       ),
       buildRoleArn: Schema_String.check(
-        Schema_isMinCodePoints(20),
-        Schema_isMaxCodePoints(2048),
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       codeArtifact: CodeArtifact,
-      logging: Schema_optionalKey(optionalRestJsonMember(Logging)),
-      egressNetworkConnectors: Schema_optionalKey(
+      logging: optionalKey(optionalRestJsonMember(Logging)),
+      egressNetworkConnectors: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-            ),
-          ).check(Schema_isMaxLength(1)),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+          ).check(isMaxLength(1)),
         ),
       ),
-      cpuConfigurations: Schema_optionalKey(
+      cpuConfigurations: optionalKey(
         optionalRestJsonMember(Schema_Array(CpuConfiguration)),
       ),
-      resources: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Array(Resources).check(Schema_isMaxLength(1)),
-        ),
+      resources: optionalKey(
+        optionalRestJsonMember(Schema_Array(Resources).check(isMaxLength(1))),
       ),
-      additionalOsCapabilities: Schema_optionalKey(
+      additionalOsCapabilities: optionalKey(
         optionalRestJsonMember(Schema_Array(Capability)),
       ),
-      hooks: Schema_optionalKey(optionalRestJsonMember(Hooks)),
-      environmentVariables: Schema_optionalKey(
+      hooks: optionalKey(optionalRestJsonMember(Hooks)),
+      environmentVariables: optionalKey(
         optionalRestJsonMember(EnvironmentVariableMap),
+      ),
+      kmsKeyIdentifier: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(2048),
+            schemaPattern_3,
+          ),
+        ),
       ),
       updatedAt: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
       ),
       imageVersion: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
     }),
@@ -2249,6 +2255,7 @@ export type UpdateMicrovmImageResponseContent = {
   readonly additionalOsCapabilities?: ReadonlyArray<Capability>;
   readonly hooks?: Hooks;
   readonly environmentVariables?: EnvironmentVariableMap;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly updatedAt: typeof Schema_Number.Type;
   readonly imageVersion: typeof Schema_String.Type;
 };
@@ -2269,6 +2276,7 @@ export type UpdateMicrovmImageVersionResponseContent = {
   readonly additionalOsCapabilities?: ReadonlyArray<Capability>;
   readonly hooks?: Hooks;
   readonly environmentVariables?: EnvironmentVariableMap;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly imageArn: typeof Schema_String.Type;
   readonly imageVersion: typeof Schema_String.Type;
   readonly state: MicrovmImageVersionState;
@@ -2280,62 +2288,66 @@ export type UpdateMicrovmImageVersionResponseContent = {
 };
 
 export const MicrovmImageVersionSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     baseImageArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
-    baseImageVersion: Schema_optionalKey(
+    baseImageVersion: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
     ),
     buildRoleArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     codeArtifact: CodeArtifact,
-    logging: Schema_optionalKey(optionalRestJsonMember(Logging)),
-    egressNetworkConnectors: Schema_optionalKey(
+    logging: optionalKey(optionalRestJsonMember(Logging)),
+    egressNetworkConnectors: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
-        ).check(Schema_isMaxLength(1)),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ).check(isMaxLength(1)),
       ),
     ),
-    cpuConfigurations: Schema_optionalKey(
+    cpuConfigurations: optionalKey(
       optionalRestJsonMember(Schema_Array(CpuConfiguration)),
     ),
-    resources: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Resources).check(Schema_isMaxLength(1)),
-      ),
+    resources: optionalKey(
+      optionalRestJsonMember(Schema_Array(Resources).check(isMaxLength(1))),
     ),
-    additionalOsCapabilities: Schema_optionalKey(
+    additionalOsCapabilities: optionalKey(
       optionalRestJsonMember(Schema_Array(Capability)),
     ),
-    hooks: Schema_optionalKey(optionalRestJsonMember(Hooks)),
-    environmentVariables: Schema_optionalKey(
+    hooks: optionalKey(optionalRestJsonMember(Hooks)),
+    environmentVariables: optionalKey(
       optionalRestJsonMember(EnvironmentVariableMap),
     ),
+    kmsKeyIdentifier: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_3,
+        ),
+      ),
+    ),
     imageArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     imageVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     state: MicrovmImageVersionState,
@@ -2343,13 +2355,13 @@ export const MicrovmImageVersionSummary = /* @__PURE__ */ initializeSchema(() =>
     createdAt: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
-    updatedAt: Schema_optionalKey(
+    updatedAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    stateReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    stateReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }).annotate({ identifier: "MicrovmImageVersionSummary" }),
 );
 
@@ -2366,6 +2378,7 @@ export type MicrovmImageVersionSummary = {
   readonly additionalOsCapabilities?: ReadonlyArray<Capability>;
   readonly hooks?: Hooks;
   readonly environmentVariables?: EnvironmentVariableMap;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
   readonly imageArn: typeof Schema_String.Type;
   readonly imageVersion: typeof Schema_String.Type;
   readonly state: MicrovmImageVersionState;
@@ -2378,8 +2391,8 @@ export type MicrovmImageVersionSummary = {
 
 export const ListManagedMicrovmImageVersionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       items: Schema_Array(ManagedMicrovmImageVersion),
     }),
   );
@@ -2391,8 +2404,8 @@ export type ListManagedMicrovmImageVersionsResponseContent = {
 
 export const ListMicrovmImageVersionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       items: Schema_Array(MicrovmImageVersionSummary),
     }),
   );

@@ -2,8 +2,8 @@
   "serviceName": "MarketplaceDiscovery",
   "smithy": {
     "specification": "refs/aws-api-models/models/marketplace-discovery/service/2026-02-05/marketplace-discovery-2026-02-05.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "60003c5461b12586b9dad375159ce7cf51fa7f63c5caba82c18c62319cb8f59b",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "f7ee2cadbad84a7dcf82fad7b710b8c8384709f74744aeb9d886924fe5334b9b",
     "serviceId": "com.amazonaws.marketplacediscovery#AWSMarketplaceDiscovery"
   }
 }

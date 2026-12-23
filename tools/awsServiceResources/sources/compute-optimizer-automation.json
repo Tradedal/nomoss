@@ -2,8 +2,8 @@
   "serviceName": "ComputeOptimizerAutomation",
   "smithy": {
     "specification": "refs/aws-api-models/models/compute-optimizer-automation/service/2025-09-22/compute-optimizer-automation-2025-09-22.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "4ee48a21843607f681f7a3f10f78f2f343b942eca10c1b6a2bc46065942620a7",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "a58992cc8616ea7d36f6cda74f5bfc12b8bc26297def270da3880171c3611548",
     "serviceId": "com.amazonaws.computeoptimizerautomation#ComputeOptimizerAutomationService",
     "corrections": [
       {

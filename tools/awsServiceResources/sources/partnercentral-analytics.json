@@ -1,0 +1,9 @@
+{
+  "serviceName": "PartnerCentralAnalytics",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/partnercentral-analytics/service/2018-05-10/partnercentral-analytics-2018-05-10.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "cb10edf3c286781b278a4114c47ea82e704c6e7f22128f236ee81ff015eb852c",
+    "serviceId": "com.amazonaws.partnercentralanalytics#PartnerCentralAnalytics"
+  }
+}

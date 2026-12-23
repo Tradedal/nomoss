@@ -2,8 +2,8 @@
   "serviceName": "MPA",
   "smithy": {
     "specification": "refs/aws-api-models/models/mpa/service/2022-07-26/mpa-2022-07-26.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "6cd958b2688a06596c09670822c5017a488f65b88950f0cd6ba67e31e63d99bb",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "28fcf3ec4580aa4c2d1f724d1eb42ea322663df57fd0056ec51755403a6b5bcf",
     "serviceId": "com.amazonaws.mpa#AWSFluffyCoreService"
   }
 }

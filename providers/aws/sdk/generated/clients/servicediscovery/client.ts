@@ -4,78 +4,78 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  CreateHttpNamespaceRequest as Schemas_CreateHttpNamespaceRequest,
-  CreateHttpNamespaceResponse as Schemas_CreateHttpNamespaceResponse,
-  CreatePrivateDnsNamespaceRequest as Schemas_CreatePrivateDnsNamespaceRequest,
-  CreatePrivateDnsNamespaceResponse as Schemas_CreatePrivateDnsNamespaceResponse,
-  CreatePublicDnsNamespaceRequest as Schemas_CreatePublicDnsNamespaceRequest,
-  CreatePublicDnsNamespaceResponse as Schemas_CreatePublicDnsNamespaceResponse,
-  CreateServiceRequest as Schemas_CreateServiceRequest,
-  CreateServiceResponse as Schemas_CreateServiceResponse,
-  CustomHealthNotFound as Schemas_CustomHealthNotFound,
-  DeleteNamespaceRequest as Schemas_DeleteNamespaceRequest,
-  DeleteNamespaceResponse as Schemas_DeleteNamespaceResponse,
-  DeleteServiceAttributesRequest as Schemas_DeleteServiceAttributesRequest,
-  DeleteServiceRequest as Schemas_DeleteServiceRequest,
-  DeregisterInstanceRequest as Schemas_DeregisterInstanceRequest,
-  DeregisterInstanceResponse as Schemas_DeregisterInstanceResponse,
-  DiscoverInstancesRequest as Schemas_DiscoverInstancesRequest,
-  DiscoverInstancesResponse as Schemas_DiscoverInstancesResponse,
-  DiscoverInstancesRevisionRequest as Schemas_DiscoverInstancesRevisionRequest,
-  DiscoverInstancesRevisionResponse as Schemas_DiscoverInstancesRevisionResponse,
-  DuplicateRequest as Schemas_DuplicateRequest,
-  GetInstanceRequest as Schemas_GetInstanceRequest,
-  GetInstanceResponse as Schemas_GetInstanceResponse,
-  GetInstancesHealthStatusRequest as Schemas_GetInstancesHealthStatusRequest,
-  GetInstancesHealthStatusResponse as Schemas_GetInstancesHealthStatusResponse,
-  GetNamespaceRequest as Schemas_GetNamespaceRequest,
-  GetNamespaceResponse as Schemas_GetNamespaceResponse,
-  GetOperationRequest as Schemas_GetOperationRequest,
-  GetOperationResponse as Schemas_GetOperationResponse,
-  GetServiceAttributesRequest as Schemas_GetServiceAttributesRequest,
-  GetServiceAttributesResponse as Schemas_GetServiceAttributesResponse,
-  GetServiceRequest as Schemas_GetServiceRequest,
-  GetServiceResponse as Schemas_GetServiceResponse,
-  InstanceNotFound as Schemas_InstanceNotFound,
-  InvalidInput as Schemas_InvalidInput,
-  ListInstancesRequest as Schemas_ListInstancesRequest,
-  ListInstancesResponse as Schemas_ListInstancesResponse,
-  ListNamespacesRequest as Schemas_ListNamespacesRequest,
-  ListNamespacesResponse as Schemas_ListNamespacesResponse,
-  ListOperationsRequest as Schemas_ListOperationsRequest,
-  ListOperationsResponse as Schemas_ListOperationsResponse,
-  ListServicesRequest as Schemas_ListServicesRequest,
-  ListServicesResponse as Schemas_ListServicesResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  NamespaceAlreadyExists as Schemas_NamespaceAlreadyExists,
-  NamespaceNotFound as Schemas_NamespaceNotFound,
-  OperationNotFound as Schemas_OperationNotFound,
-  RegisterInstanceRequest as Schemas_RegisterInstanceRequest,
-  RegisterInstanceResponse as Schemas_RegisterInstanceResponse,
-  RequestLimitExceeded as Schemas_RequestLimitExceeded,
-  ResourceInUse as Schemas_ResourceInUse,
-  ResourceLimitExceeded as Schemas_ResourceLimitExceeded,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceAlreadyExists as Schemas_ServiceAlreadyExists,
-  ServiceAttributesLimitExceededException as Schemas_ServiceAttributesLimitExceededException,
-  ServiceNotFound as Schemas_ServiceNotFound,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TooManyTagsException as Schemas_TooManyTagsException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateHttpNamespaceRequest as Schemas_UpdateHttpNamespaceRequest,
-  UpdateHttpNamespaceResponse as Schemas_UpdateHttpNamespaceResponse,
-  UpdateInstanceCustomHealthStatusRequest as Schemas_UpdateInstanceCustomHealthStatusRequest,
-  UpdatePrivateDnsNamespaceRequest as Schemas_UpdatePrivateDnsNamespaceRequest,
-  UpdatePrivateDnsNamespaceResponse as Schemas_UpdatePrivateDnsNamespaceResponse,
-  UpdatePublicDnsNamespaceRequest as Schemas_UpdatePublicDnsNamespaceRequest,
-  UpdatePublicDnsNamespaceResponse as Schemas_UpdatePublicDnsNamespaceResponse,
-  UpdateServiceAttributesRequest as Schemas_UpdateServiceAttributesRequest,
-  UpdateServiceRequest as Schemas_UpdateServiceRequest,
-  UpdateServiceResponse as Schemas_UpdateServiceResponse,
+  CreateHttpNamespaceRequest,
+  CreateHttpNamespaceResponse,
+  CreatePrivateDnsNamespaceRequest,
+  CreatePrivateDnsNamespaceResponse,
+  CreatePublicDnsNamespaceRequest,
+  CreatePublicDnsNamespaceResponse,
+  CreateServiceRequest,
+  CreateServiceResponse,
+  CustomHealthNotFound,
+  DeleteNamespaceRequest,
+  DeleteNamespaceResponse,
+  DeleteServiceAttributesRequest,
+  DeleteServiceRequest,
+  DeregisterInstanceRequest,
+  DeregisterInstanceResponse,
+  DiscoverInstancesRequest,
+  DiscoverInstancesResponse,
+  DiscoverInstancesRevisionRequest,
+  DiscoverInstancesRevisionResponse,
+  DuplicateRequest,
+  GetInstanceRequest,
+  GetInstanceResponse,
+  GetInstancesHealthStatusRequest,
+  GetInstancesHealthStatusResponse,
+  GetNamespaceRequest,
+  GetNamespaceResponse,
+  GetOperationRequest,
+  GetOperationResponse,
+  GetServiceAttributesRequest,
+  GetServiceAttributesResponse,
+  GetServiceRequest,
+  GetServiceResponse,
+  InstanceNotFound,
+  InvalidInput,
+  ListInstancesRequest,
+  ListInstancesResponse,
+  ListNamespacesRequest,
+  ListNamespacesResponse,
+  ListOperationsRequest,
+  ListOperationsResponse,
+  ListServicesRequest,
+  ListServicesResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  NamespaceAlreadyExists,
+  NamespaceNotFound,
+  OperationNotFound,
+  RegisterInstanceRequest,
+  RegisterInstanceResponse,
+  RequestLimitExceeded,
+  ResourceInUse,
+  ResourceLimitExceeded,
+  ResourceNotFoundException,
+  ServiceAlreadyExists,
+  ServiceAttributesLimitExceededException,
+  ServiceNotFound,
+  TagResourceRequest,
+  TooManyTagsException,
+  UntagResourceRequest,
+  UpdateHttpNamespaceRequest,
+  UpdateHttpNamespaceResponse,
+  UpdateInstanceCustomHealthStatusRequest,
+  UpdatePrivateDnsNamespaceRequest,
+  UpdatePrivateDnsNamespaceResponse,
+  UpdatePublicDnsNamespaceRequest,
+  UpdatePublicDnsNamespaceResponse,
+  UpdateServiceAttributesRequest,
+  UpdateServiceRequest,
+  UpdateServiceResponse,
 } from "./schemas.js";
 
 export const serviceDiscoveryService: AwsServiceDefinition = {
@@ -208,91 +208,91 @@ export const serviceDiscoveryService: AwsServiceDefinition = {
 const serviceDiscoveryErrorInvalidInput = {
   name: "InvalidInput",
   retryable: null,
-  schema: Schemas_InvalidInput,
+  schema: InvalidInput,
 };
 
 const serviceDiscoveryErrorNamespaceAlreadyExists = {
   name: "NamespaceAlreadyExists",
   retryable: null,
-  schema: Schemas_NamespaceAlreadyExists,
+  schema: NamespaceAlreadyExists,
 };
 
 const serviceDiscoveryErrorResourceLimitExceeded = {
   name: "ResourceLimitExceeded",
   retryable: null,
-  schema: Schemas_ResourceLimitExceeded,
+  schema: ResourceLimitExceeded,
 };
 
 const serviceDiscoveryErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas_TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const serviceDiscoveryErrorDuplicateRequest = {
   name: "DuplicateRequest",
   retryable: null,
-  schema: Schemas_DuplicateRequest,
+  schema: DuplicateRequest,
 };
 
 const serviceDiscoveryErrorServiceAlreadyExists = {
   name: "ServiceAlreadyExists",
   retryable: null,
-  schema: Schemas_ServiceAlreadyExists,
+  schema: ServiceAlreadyExists,
 };
 
 const serviceDiscoveryErrorNamespaceNotFound = {
   name: "NamespaceNotFound",
   retryable: null,
-  schema: Schemas_NamespaceNotFound,
+  schema: NamespaceNotFound,
 };
 
 const serviceDiscoveryErrorResourceInUse = {
   name: "ResourceInUse",
   retryable: null,
-  schema: Schemas_ResourceInUse,
+  schema: ResourceInUse,
 };
 
 const serviceDiscoveryErrorServiceNotFound = {
   name: "ServiceNotFound",
   retryable: null,
-  schema: Schemas_ServiceNotFound,
+  schema: ServiceNotFound,
 };
 
 const serviceDiscoveryErrorInstanceNotFound = {
   name: "InstanceNotFound",
   retryable: null,
-  schema: Schemas_InstanceNotFound,
+  schema: InstanceNotFound,
 };
 
 const serviceDiscoveryErrorRequestLimitExceeded = {
   name: "RequestLimitExceeded",
   retryable: null,
-  schema: Schemas_RequestLimitExceeded,
+  schema: RequestLimitExceeded,
 };
 
 const serviceDiscoveryErrorOperationNotFound = {
   name: "OperationNotFound",
   retryable: null,
-  schema: Schemas_OperationNotFound,
+  schema: OperationNotFound,
 };
 
 const serviceDiscoveryErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const serviceDiscoveryErrorCustomHealthNotFound = {
   name: "CustomHealthNotFound",
   retryable: null,
-  schema: Schemas_CustomHealthNotFound,
+  schema: CustomHealthNotFound,
 };
 
 const serviceDiscoveryErrorServiceAttributesLimitExceededException = {
   name: "ServiceAttributesLimitExceededException",
   retryable: null,
-  schema: Schemas_ServiceAttributesLimitExceededException,
+  schema: ServiceAttributesLimitExceededException,
 };
 
 const createHttpNamespaceOperation = () =>
@@ -306,14 +306,14 @@ const createHttpNamespaceOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas_CreateHttpNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateHttpNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateHttpNamespaceRequest,
-    output: Schemas_CreateHttpNamespaceResponse,
+    input: CreateHttpNamespaceRequest,
+    output: CreateHttpNamespaceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceAlreadyExists,
@@ -334,14 +334,14 @@ const createPrivateDnsNamespaceOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas_CreatePrivateDnsNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePrivateDnsNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreatePrivateDnsNamespaceRequest,
-    output: Schemas_CreatePrivateDnsNamespaceResponse,
+    input: CreatePrivateDnsNamespaceRequest,
+    output: CreatePrivateDnsNamespaceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceAlreadyExists,
@@ -362,14 +362,14 @@ const createPublicDnsNamespaceOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas_CreatePublicDnsNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePublicDnsNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreatePublicDnsNamespaceRequest,
-    output: Schemas_CreatePublicDnsNamespaceResponse,
+    input: CreatePublicDnsNamespaceRequest,
+    output: CreatePublicDnsNamespaceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceAlreadyExists,
@@ -390,14 +390,14 @@ const createServiceOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas_CreateServiceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateServiceRequest,
-    output: Schemas_CreateServiceResponse,
+    input: CreateServiceRequest,
+    output: CreateServiceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorResourceLimitExceeded,
@@ -417,14 +417,14 @@ const deleteNamespaceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteNamespaceRequest,
-    output: Schemas_DeleteNamespaceResponse,
+    input: DeleteNamespaceRequest,
+    output: DeleteNamespaceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceNotFound,
@@ -443,13 +443,13 @@ const deleteServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteServiceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteServiceRequest,
+    input: DeleteServiceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceDiscoveryErrorInvalidInput,
@@ -468,13 +468,13 @@ const deleteServiceAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteServiceAttributesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteServiceAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteServiceAttributesRequest,
+    input: DeleteServiceAttributesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceDiscoveryErrorInvalidInput,
@@ -492,14 +492,14 @@ const deregisterInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeregisterInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeregisterInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeregisterInstanceRequest,
-    output: Schemas_DeregisterInstanceResponse,
+    input: DeregisterInstanceRequest,
+    output: DeregisterInstanceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorInstanceNotFound,
@@ -520,14 +520,14 @@ const discoverInstancesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DiscoverInstancesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DiscoverInstancesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DiscoverInstancesRequest,
-    output: Schemas_DiscoverInstancesResponse,
+    input: DiscoverInstancesRequest,
+    output: DiscoverInstancesResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceNotFound,
@@ -547,14 +547,14 @@ const discoverInstancesRevisionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DiscoverInstancesRevisionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DiscoverInstancesRevisionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DiscoverInstancesRevisionRequest,
-    output: Schemas_DiscoverInstancesRevisionResponse,
+    input: DiscoverInstancesRevisionRequest,
+    output: DiscoverInstancesRevisionResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceNotFound,
@@ -573,14 +573,14 @@ const getInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstanceRequest,
-    output: Schemas_GetInstanceResponse,
+    input: GetInstanceRequest,
+    output: GetInstanceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorInstanceNotFound,
@@ -602,14 +602,14 @@ const getInstancesHealthStatusOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_GetInstancesHealthStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstancesHealthStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstancesHealthStatusRequest,
-    output: Schemas_GetInstancesHealthStatusResponse,
+    input: GetInstancesHealthStatusRequest,
+    output: GetInstancesHealthStatusResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorInstanceNotFound,
@@ -627,14 +627,14 @@ const getNamespaceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetNamespaceRequest,
-    output: Schemas_GetNamespaceResponse,
+    input: GetNamespaceRequest,
+    output: GetNamespaceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceNotFound,
@@ -651,14 +651,14 @@ const getOperationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetOperationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetOperationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetOperationRequest,
-    output: Schemas_GetOperationResponse,
+    input: GetOperationRequest,
+    output: GetOperationResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorOperationNotFound,
@@ -675,14 +675,14 @@ const getServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetServiceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetServiceRequest,
-    output: Schemas_GetServiceResponse,
+    input: GetServiceRequest,
+    output: GetServiceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorServiceNotFound,
@@ -699,14 +699,14 @@ const getServiceAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetServiceAttributesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetServiceAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetServiceAttributesRequest,
-    output: Schemas_GetServiceAttributesResponse,
+    input: GetServiceAttributesRequest,
+    output: GetServiceAttributesResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorServiceNotFound,
@@ -727,14 +727,14 @@ const listInstancesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListInstancesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListInstancesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListInstancesRequest,
-    output: Schemas_ListInstancesResponse,
+    input: ListInstancesRequest,
+    output: ListInstancesResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorServiceNotFound,
@@ -755,14 +755,14 @@ const listNamespacesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListNamespacesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListNamespacesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListNamespacesRequest,
-    output: Schemas_ListNamespacesResponse,
+    input: ListNamespacesRequest,
+    output: ListNamespacesResponse,
     errors: [serviceDiscoveryErrorInvalidInput],
   }) as const;
 
@@ -780,14 +780,14 @@ const listOperationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListOperationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListOperationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListOperationsRequest,
-    output: Schemas_ListOperationsResponse,
+    input: ListOperationsRequest,
+    output: ListOperationsResponse,
     errors: [serviceDiscoveryErrorInvalidInput],
   }) as const;
 
@@ -805,14 +805,14 @@ const listServicesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListServicesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListServicesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListServicesRequest,
-    output: Schemas_ListServicesResponse,
+    input: ListServicesRequest,
+    output: ListServicesResponse,
     errors: [serviceDiscoveryErrorInvalidInput],
   }) as const;
 
@@ -826,14 +826,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorResourceNotFoundException,
@@ -851,14 +851,14 @@ const registerInstanceOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas_RegisterInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RegisterInstanceRequest,
-    output: Schemas_RegisterInstanceResponse,
+    input: RegisterInstanceRequest,
+    output: RegisterInstanceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorResourceLimitExceeded,
@@ -878,13 +878,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceDiscoveryErrorInvalidInput,
@@ -903,13 +903,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceDiscoveryErrorInvalidInput,
@@ -928,14 +928,14 @@ const updateHttpNamespaceOperation = () =>
     },
     idempotencyTokens: ["UpdaterRequestId"],
     requestFields: {
-      payload: Schemas_UpdateHttpNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateHttpNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateHttpNamespaceRequest,
-    output: Schemas_UpdateHttpNamespaceResponse,
+    input: UpdateHttpNamespaceRequest,
+    output: UpdateHttpNamespaceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceNotFound,
@@ -955,13 +955,13 @@ const updateInstanceCustomHealthStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateInstanceCustomHealthStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateInstanceCustomHealthStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateInstanceCustomHealthStatusRequest,
+    input: UpdateInstanceCustomHealthStatusRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceDiscoveryErrorInvalidInput,
@@ -982,14 +982,14 @@ const updatePrivateDnsNamespaceOperation = () =>
     },
     idempotencyTokens: ["UpdaterRequestId"],
     requestFields: {
-      payload: Schemas_UpdatePrivateDnsNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdatePrivateDnsNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdatePrivateDnsNamespaceRequest,
-    output: Schemas_UpdatePrivateDnsNamespaceResponse,
+    input: UpdatePrivateDnsNamespaceRequest,
+    output: UpdatePrivateDnsNamespaceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceNotFound,
@@ -1009,14 +1009,14 @@ const updatePublicDnsNamespaceOperation = () =>
     },
     idempotencyTokens: ["UpdaterRequestId"],
     requestFields: {
-      payload: Schemas_UpdatePublicDnsNamespaceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdatePublicDnsNamespaceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdatePublicDnsNamespaceRequest,
-    output: Schemas_UpdatePublicDnsNamespaceResponse,
+    input: UpdatePublicDnsNamespaceRequest,
+    output: UpdatePublicDnsNamespaceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorNamespaceNotFound,
@@ -1035,14 +1035,14 @@ const updateServiceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateServiceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateServiceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateServiceRequest,
-    output: Schemas_UpdateServiceResponse,
+    input: UpdateServiceRequest,
+    output: UpdateServiceResponse,
     errors: [
       serviceDiscoveryErrorInvalidInput,
       serviceDiscoveryErrorServiceNotFound,
@@ -1060,13 +1060,13 @@ const updateServiceAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateServiceAttributesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateServiceAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateServiceAttributesRequest,
+    input: UpdateServiceAttributesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       serviceDiscoveryErrorInvalidInput,
@@ -1077,13 +1077,13 @@ const updateServiceAttributesOperation = () =>
 
 /** Creates an HTTP namespace. Service instances registered using an HTTP namespace can be discovered using a DiscoverInstances request but can't be discovered using DNS. */
 export const makeCreateHttpNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(createHttpNamespaceOperation()),
   );
 
 /** Creates a private namespace based on DNS, which is visible only inside a specified Amazon VPC. The namespace defines your service naming scheme. For example, if you name your namespace example.com and name your service backend, the resulting DNS name for the service is backend.example.com. Service instances that are registered using a private DNS namespace can be discovered using either a DiscoverInstances request or using DNS. For the current quota on the number of namespaces that you can create using the same Amazon Web Services account, see Cloud Map quotas in the Cloud Map Developer Guide. */
 export const makeCreatePrivateDnsNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(
       createPrivateDnsNamespaceOperation(),
     ),
@@ -1091,7 +1091,7 @@ export const makeCreatePrivateDnsNamespace = () =>
 
 /** Creates a public namespace based on DNS, which is visible on the internet. The namespace defines your service naming scheme. For example, if you name your namespace example.com and name your service backend, the resulting DNS name for the service is backend.example.com. You can discover instances that were registered with a public DNS namespace by using either a DiscoverInstances request or using DNS. For the current quota on the number of namespaces that you can create using the same Amazon Web Services account, see Cloud Map quotas in the Cloud Map Developer Guide. */
 export const makeCreatePublicDnsNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(
       createPublicDnsNamespaceOperation(),
     ),
@@ -1099,25 +1099,25 @@ export const makeCreatePublicDnsNamespace = () =>
 
 /** Creates a service. This action defines the configuration for the following entities: */
 export const makeCreateService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(createServiceOperation()),
   );
 
 /** Deletes a namespace from the current account. If the namespace still contains one or more services, the request fails. */
 export const makeDeleteNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(deleteNamespaceOperation()),
   );
 
 /** Deletes a specified service and all associated service attributes. If the service still contains one or more registered instances, the request fails. Success means AWS accepted the request. */
 export const makeDeleteService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(deleteServiceOperation()),
   );
 
 /** Deletes specific attributes associated with a service. Success means AWS accepted the request. */
 export const makeDeleteServiceAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(
       deleteServiceAttributesOperation(),
     ),
@@ -1125,19 +1125,19 @@ export const makeDeleteServiceAttributes = () =>
 
 /** Deletes the Amazon Route 53 DNS records and health check, if any, that Cloud Map created for the specified instance. */
 export const makeDeregisterInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(deregisterInstanceOperation()),
   );
 
 /** Discovers registered instances for a specified namespace and service. You can use DiscoverInstances to discover instances for any type of namespace. DiscoverInstances returns a randomized list of instances allowing customers to distribute traffic evenly across instances. For public and private DNS namespaces, you can also use DNS queries to discover instances. */
 export const makeDiscoverInstances = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(discoverInstancesOperation()),
   );
 
 /** Discovers the increasing revision associated with an instance. */
 export const makeDiscoverInstancesRevision = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(
       discoverInstancesRevisionOperation(),
     ),
@@ -1145,13 +1145,13 @@ export const makeDiscoverInstancesRevision = () =>
 
 /** Gets information about a specified instance. */
 export const makeGetInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(getInstanceOperation()),
   );
 
 /** Gets the current health status (Healthy, Unhealthy, or Unknown) of one or more instances that are associated with a specified service. This call returns one page. Use getInstancesHealthStatusPages to read subsequent pages. */
 export const makeGetInstancesHealthStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(
       getInstancesHealthStatusOperation(),
     ),
@@ -1159,85 +1159,85 @@ export const makeGetInstancesHealthStatus = () =>
 
 /** Gets information about a namespace. */
 export const makeGetNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(getNamespaceOperation()),
   );
 
 /** Gets information about any operation that returns an operation ID in the response, such as a CreateHttpNamespace request. */
 export const makeGetOperation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(getOperationOperation()),
   );
 
 /** Gets the settings for a specified service. */
 export const makeGetService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(getServiceOperation()),
   );
 
 /** Returns the attributes associated with a specified service. */
 export const makeGetServiceAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(getServiceAttributesOperation()),
   );
 
 /** Lists summary information about the instances that you registered by using a specified service. This call returns one page. Use listInstancesPages to read subsequent pages. */
 export const makeListInstances = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(listInstancesOperation()),
   );
 
 /** Lists summary information about the namespaces that were created by the current Amazon Web Services account and shared with the current Amazon Web Services account. This call returns one page. Use listNamespacesPages to read subsequent pages. */
 export const makeListNamespaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(listNamespacesOperation()),
   );
 
 /** Lists operations that match the criteria that you specify. This call returns one page. Use listOperationsPages to read subsequent pages. */
 export const makeListOperations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(listOperationsOperation()),
   );
 
 /** Lists summary information for all the services that are associated with one or more namespaces. This call returns one page. Use listServicesPages to read subsequent pages. */
 export const makeListServices = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(listServicesOperation()),
   );
 
 /** Lists tags for the specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(listTagsForResourceOperation()),
   );
 
 /** Creates or updates one or more records and, optionally, creates a health check based on the settings in a specified service. When you submit a RegisterInstance request, the following occurs: */
 export const makeRegisterInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(registerInstanceOperation()),
   );
 
 /** Adds one or more tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(tagResourceOperation()),
   );
 
 /** Removes one or more tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(untagResourceOperation()),
   );
 
 /** Updates an HTTP namespace. */
 export const makeUpdateHttpNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(updateHttpNamespaceOperation()),
   );
 
 /** Submits a request to change the health status of a custom health check to healthy or unhealthy. Success means AWS accepted the request. */
 export const makeUpdateInstanceCustomHealthStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(
       updateInstanceCustomHealthStatusOperation(),
     ),
@@ -1245,7 +1245,7 @@ export const makeUpdateInstanceCustomHealthStatus = () =>
 
 /** Updates a private DNS namespace. */
 export const makeUpdatePrivateDnsNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(
       updatePrivateDnsNamespaceOperation(),
     ),
@@ -1253,7 +1253,7 @@ export const makeUpdatePrivateDnsNamespace = () =>
 
 /** Updates a public DNS namespace. */
 export const makeUpdatePublicDnsNamespace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(
       updatePublicDnsNamespaceOperation(),
     ),
@@ -1261,20 +1261,20 @@ export const makeUpdatePublicDnsNamespace = () =>
 
 /** Submits a request to perform the following operations: */
 export const makeUpdateService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(updateServiceOperation()),
   );
 
 /** Submits a request to update a specified service to add service-level attributes. Success means AWS accepted the request. */
 export const makeUpdateServiceAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(serviceDiscoveryService)(
       updateServiceAttributesOperation(),
     ),
   );
 
 /** The makeServiceDiscoveryClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeServiceDiscoveryClient = /* @__PURE__ */ FxEffect_map(
+export const makeServiceDiscoveryClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(serviceDiscoveryService);

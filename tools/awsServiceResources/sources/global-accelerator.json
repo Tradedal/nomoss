@@ -2,8 +2,8 @@
   "serviceName": "GlobalAccelerator",
   "smithy": {
     "specification": "refs/aws-api-models/models/global-accelerator/service/2018-08-08/global-accelerator-2018-08-08.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "7fd35ca61ebc24829535dc25b1951d3a6147882957b082e1697eff676348d94f",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "f8e0c94c3bb3be333d7cb4b0e854e8fe73fcc84920b39da04fc38434252f1d39",
     "serviceId": "com.amazonaws.globalaccelerator#GlobalAccelerator_V20180706"
   }
 }

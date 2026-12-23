@@ -6,35 +6,35 @@ import { awsEventStreamInput } from "@nomoss/aws-sdk-core/event-stream";
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
   Uint8Array as Schema_Uint8Array,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(|([a-z0-9]+)|(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:guardrail\\/[a-z0-9]+))$",
       "u",
@@ -43,17 +43,15 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^(|([1-9][0-9]{0,7})|(DRAFT))$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^(|([1-9][0-9]{0,7})|(DRAFT))$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\s\\S]*$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:(([0-9]{12}:custom-model\\/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}\\/[a-z0-9]{12})|(:foundation-model\\/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|([0-9]{12}:imported-model\\/[a-z0-9]{12})|([0-9]{12}:provisioned-model\\/[a-z0-9]{12})|([0-9]{12}:custom-model-deployment\\/[a-z0-9]{12})|([0-9]{12}:(inference-profile|application-inference-profile)\\/[a-zA-Z0-9-:.]+)))|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|(([0-9a-zA-Z][_-]?)+)|([a-zA-Z0-9-:.]+)|(^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt\\/[0-9a-zA-Z]{10}(?::[0-9]{1,5})?))$|(^arn:aws:sagemaker:[a-z0-9-]+:[0-9]{12}:endpoint\\/[a-zA-Z0-9-]+$)|(^arn:aws(-[^:]+)?:bedrock:([0-9a-z-]{1,20}):([0-9]{12}):(default-)?prompt-router\\/[a-zA-Z0-9-:.]+$)$",
       "u",
@@ -62,11 +60,20 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z_\\.\\-/0-9:]+$", "u")),
+  isPattern(
+    new globalThis.RegExp(
+      "^([a-zA-Z0-9_-]+|arn:aws(|-us-gov|-cn|-iso|-iso-b|-iso-f|-eusc):bedrock:[0-9a-z-]{1,20}:[0-9]{12}:project\\/[a-zA-Z0-9_-]+)$",
+      "u",
+    ),
+  ),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[a-zA-Z_\\.\\-/0-9:]+$", "u")),
+);
+
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:async-invoke\\/[a-z0-9]{12}$",
       "u",
@@ -74,8 +81,8 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:[a-z0-9\\-]+:bedrock:[a-z0-9\\-]*:[0-9]*:(provisioned-model|foundation-model)\\/.+$",
       "u",
@@ -83,12 +90,12 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[!-~]*$", "u")),
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[!-~]*$", "u")),
 );
 
-const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:(([0-9]{12}:custom-model\\/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}\\/[a-z0-9]{12})|(:foundation-model\\/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|([0-9]{12}:imported-model\\/[a-z0-9]{12})|([0-9]{12}:provisioned-model\\/[a-z0-9]{12})|([0-9]{12}:custom-model-deployment\\/[a-z0-9]{12})|([0-9]{12}:(inference-profile|application-inference-profile)\\/[a-zA-Z0-9-:.]+)))|([a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([.:]?[a-z0-9-]{1,63}))|(([0-9a-zA-Z][_-]?)+)|([a-zA-Z0-9-:.]+)$|(^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:prompt\\/[0-9a-zA-Z]{10}(?::[0-9]{1,5})?))$|(^arn:aws:sagemaker:[a-z0-9-]+:[0-9]{12}:endpoint\\/[a-zA-Z0-9-]+$)|(^arn:aws(-[^:]+)?:bedrock:([0-9a-z-]{1,20}):([0-9]{12}):(default-)?prompt-router\\/[a-zA-Z0-9-:.]+$)$",
       "u",
@@ -96,32 +103,28 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\S*$", "u")),
-);
-
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-zA-Z0-9\\s:_@$#=/+,-.]{0,256}$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^\\S*$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-zA-Z0-9\\s:_@$#=/+,-.]{1,256}$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\s:_@$#=/+,-.]{0,256}$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\s._:/=+@-]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\s:_@$#=/+,-.]{1,256}$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^([a-z0-9]+)$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\s._:/=+@-]*$", "u")),
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^([a-z0-9]+)$", "u")),
+);
+
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:guardrail\\/[a-z0-9]+)$",
       "u",
@@ -129,8 +132,8 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}::foundation-model\\/[a-z0-9-]{1,63}[.]{1}[a-z0-9-]{1,63}([a-z0-9-]{1,63}[.]){0,2}[a-z0-9-]{1,63}([:][a-z0-9-]{1,63}){0,2})|(arn:aws(|-us-gov|-cn|-iso|-iso-b):bedrock:(|[0-9a-z-]{1,20}):(|[0-9]{12}):inference-profile\\/[a-zA-Z0-9-:.]+)$",
       "u",
@@ -138,8 +141,8 @@ const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^s3:\\/\\/[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](\\/.*)?$",
       "u",
@@ -147,8 +150,8 @@ const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:kms:[a-zA-Z0-9-]*:[0-9]{12}:((key\\/[a-zA-Z0-9-]{36})|(alias\\/[a-zA-Z0-9-_/]+))$",
       "u",
@@ -156,24 +159,24 @@ const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
-);
-
 const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.:-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
 );
 
 const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.:-]+$", "u")),
 );
 
 const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-z0-9]{12}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]+$", "u")),
 );
 
 const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[a-z0-9]{12}$", "u")),
+);
+
+const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}:[0-9]{12}:automated-reasoning-policy\\/[a-z0-9]{12}(:([1-9][0-9]{0,11}))?$",
       "u",
@@ -182,8 +185,8 @@ const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(
+  Struct({
+    message: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
   }),
@@ -206,24 +209,24 @@ export type ServiceQuotaExceededException = {
 };
 
 export const ModelErrorException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(
+  Struct({
+    message: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    originalStatusCode: Schema_optionalKey(
+    originalStatusCode: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(100).annotate({
+          isGreaterThanOrEqualTo(100).annotate({
             expected: "a value greater than or equal to 100",
           }),
-          Schema_isLessThanOrEqualTo(599).annotate({
+          isLessThanOrEqualTo(599).annotate({
             expected: "a value less than or equal to 599",
           }),
         ),
       ),
     ),
-    resourceName: Schema_optionalKey(
+    resourceName: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
   }),
@@ -242,7 +245,7 @@ export type ModelNotReadyException = {
 };
 
 export const CountTokensResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     inputTokens: Schema_Number.check(Schema_isFinite()),
   }),
 );
@@ -252,11 +255,11 @@ export type CountTokensResponseContent = {
 };
 
 export const GetAsyncInvokeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     invocationArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern_6,
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_7,
     ),
   }),
 );
@@ -290,20 +293,20 @@ export const GuardrailOutputScope = /* @__PURE__ */ initializeSchema(() =>
 export type GuardrailOutputScope = typeof Schema_String.Type;
 
 export const GuardrailUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     topicPolicyUnits: Schema_Number.check(Schema_isFinite()),
     contentPolicyUnits: Schema_Number.check(Schema_isFinite()),
     wordPolicyUnits: Schema_Number.check(Schema_isFinite()),
     sensitiveInformationPolicyUnits: Schema_Number.check(Schema_isFinite()),
     sensitiveInformationPolicyFreeUnits: Schema_Number.check(Schema_isFinite()),
     contextualGroundingPolicyUnits: Schema_Number.check(Schema_isFinite()),
-    contentPolicyImageUnits: Schema_optionalKey(
+    contentPolicyImageUnits: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    automatedReasoningPolicyUnits: Schema_optionalKey(
+    automatedReasoningPolicyUnits: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    automatedReasoningPolicies: Schema_optionalKey(
+    automatedReasoningPolicies: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "GuardrailUsage" }),
@@ -328,8 +331,8 @@ export const GuardrailAction = /* @__PURE__ */ initializeSchema(() =>
 export type GuardrailAction = typeof Schema_String.Type;
 
 export const GuardrailOutputContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    text: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    text: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "GuardrailOutputContent" }),
 );
 
@@ -338,8 +341,8 @@ export type GuardrailOutputContent = {
 };
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(
+  Struct({
+    message: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
   }).annotate({ identifier: "InternalServerException" }),
@@ -351,8 +354,8 @@ export type InternalServerException = {
 
 export const ServiceUnavailableException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      message: Schema_optionalKey(
+    Struct({
+      message: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
       ),
     }).annotate({ identifier: "ServiceUnavailableException" }),
@@ -363,8 +366,8 @@ export type ServiceUnavailableException = {
 };
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(
+  Struct({
+    message: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
   }).annotate({ identifier: "ThrottlingException" }),
@@ -375,8 +378,8 @@ export type ThrottlingException = {
 };
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(
+  Struct({
+    message: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
   }).annotate({ identifier: "ValidationException" }),
@@ -387,47 +390,47 @@ export type ValidationException = {
 };
 
 export const InferenceConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxTokens: Schema_optionalKey(
+  Struct({
+    maxTokens: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    temperature: Schema_optionalKey(
+    temperature: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
       ),
     ),
-    topP: Schema_optionalKey(
+    topP: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
       ),
     ),
-    stopSequences: Schema_optionalKey(
+    stopSequences: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Schema_String.check(Schema_isMinLength(1))).check(
-          Schema_isMaxLength(2500),
+        Schema_Array(Schema_String.check(isMinLength(1))).check(
+          isMaxLength(2500),
         ),
       ),
     ),
@@ -442,25 +445,25 @@ export type InferenceConfiguration = {
 };
 
 export const GuardrailConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    guardrailIdentifier: Schema_optionalKey(
+  Struct({
+    guardrailIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ default: "" }).check(
-          Schema_isMaxCodePoints(2048),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
     ),
-    guardrailVersion: Schema_optionalKey(
+    guardrailVersion: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ default: "" }).check(schemaPattern_2),
       ),
     ),
-    trace: Schema_optionalKey(
+    trace: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<GuardrailTrace> => GuardrailTrace,
-        ).annotate({ default: "disabled" }),
+        suspend((): Codec<GuardrailTrace> => GuardrailTrace).annotate({
+          default: "disabled",
+        }),
       ),
     ),
   }).annotate({ identifier: "GuardrailConfiguration" }),
@@ -476,24 +479,24 @@ export const RequestMetadata = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
     Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_11,
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
+      schemaPattern_12,
     ),
   )
     .annotate({ format: "password" })
     .check(
-      Schema_isMinProperties(1).annotate({
+      isMinProperties(1).annotate({
         expected: "a value with at least 1 entry",
       }),
-      Schema_isMaxProperties(16).annotate({
+      isMaxProperties(16).annotate({
         expected: "a value with at most 16 entries",
       }),
-      Schema_isPropertyNames(
+      isPropertyNames(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
-          schemaPattern_12,
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_13,
         ),
       ).annotate({
         identifier: "RequestMetadata",
@@ -507,12 +510,11 @@ export type RequestMetadata = Readonly<
 >;
 
 export const PerformanceConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    latency: Schema_optionalKey(
+  Struct({
+    latency: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<PerformanceConfigLatency> =>
-            PerformanceConfigLatency,
+        suspend(
+          (): Codec<PerformanceConfigLatency> => PerformanceConfigLatency,
         ).annotate({ default: "standard" }),
       ),
     ),
@@ -530,7 +532,7 @@ export const StopReason = /* @__PURE__ */ initializeSchema(() =>
 export type StopReason = typeof Schema_String.Type;
 
 export const ConverseMetrics = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     latencyMs: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "ConverseMetrics" }),
 );
@@ -540,8 +542,8 @@ export type ConverseMetrics = {
 };
 
 export const ModelTimeoutException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(
+  Struct({
+    message: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
   }).annotate({ identifier: "ModelTimeoutException" }),
@@ -553,31 +555,31 @@ export type ModelTimeoutException = {
 
 export const GuardrailStreamConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      guardrailIdentifier: Schema_optionalKey(
+    Struct({
+      guardrailIdentifier: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ default: "" }).check(
-            Schema_isMaxCodePoints(2048),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
       ),
-      guardrailVersion: Schema_optionalKey(
+      guardrailVersion: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ default: "" }).check(schemaPattern_2),
         ),
       ),
-      trace: Schema_optionalKey(
+      trace: optionalKey(
         optionalRestJsonMember(
-          Schema_suspend(
-            (): Schema_Codec<GuardrailTrace> => GuardrailTrace,
-          ).annotate({ default: "disabled" }),
+          suspend((): Codec<GuardrailTrace> => GuardrailTrace).annotate({
+            default: "disabled",
+          }),
         ),
       ),
-      streamProcessingMode: Schema_optionalKey(
+      streamProcessingMode: optionalKey(
         optionalRestJsonMember(
-          Schema_suspend(
-            (): Schema_Codec<GuardrailStreamProcessingMode> =>
+          suspend(
+            (): Codec<GuardrailStreamProcessingMode> =>
               GuardrailStreamProcessingMode,
           ).annotate({ default: "sync" }),
         ),
@@ -604,7 +606,7 @@ export const Trace = /* @__PURE__ */ initializeSchema(() =>
 
 export type Trace = typeof Schema_String.Type;
 
-export const PerformanceConfigLatency: Schema_Codec<PerformanceConfigLatency> =
+export const PerformanceConfigLatency: Codec<PerformanceConfigLatency> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "PerformanceConfigLatency" }),
   );
@@ -618,24 +620,24 @@ export const ServiceTierType = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceTierType = typeof Schema_String.Type;
 
 export const ModelStreamErrorException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(
+  Struct({
+    message: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    originalStatusCode: Schema_optionalKey(
+    originalStatusCode: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(100).annotate({
+          isGreaterThanOrEqualTo(100).annotate({
             expected: "a value greater than or equal to 100",
           }),
-          Schema_isLessThanOrEqualTo(599).annotate({
+          isLessThanOrEqualTo(599).annotate({
             expected: "a value less than or equal to 599",
           }),
         ),
       ),
     ),
-    originalMessage: Schema_optionalKey(
+    originalMessage: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
   }).annotate({ identifier: "ModelStreamErrorException" }),
@@ -647,31 +649,30 @@ export type ModelStreamErrorException = {
   readonly originalMessage?: typeof Schema_String.Type;
 };
 
-export const SortAsyncInvocationBy: Schema_Codec<SortAsyncInvocationBy> =
+export const SortAsyncInvocationBy: Codec<SortAsyncInvocationBy> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "SortAsyncInvocationBy" }),
   );
 
 export type SortAsyncInvocationBy = typeof Schema_String.Type;
 
-export const SortOrder: Schema_Codec<SortOrder> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_String.annotate({ identifier: "SortOrder" }),
-  );
+export const SortOrder: Codec<SortOrder> = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "SortOrder" }),
+);
 
 export type SortOrder = typeof Schema_String.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-      schemaPattern_13,
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern_14,
     ),
     value: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_13,
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
+      schemaPattern_14,
     ),
   }).annotate({ identifier: "Tag" }),
 );
@@ -682,10 +683,10 @@ export type Tag = {
 };
 
 export const ContentBlockStopEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     contentBlockIndex: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -698,11 +699,9 @@ export type ContentBlockStopEvent = {
 
 export const BidirectionalOutputPayloadPart = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      bytes: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(1000000)),
-        ),
+    Struct({
+      bytes: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1000000))),
       ),
     }).annotate({
       identifier: "BidirectionalOutputPayloadPart",
@@ -715,11 +714,9 @@ export type BidirectionalOutputPayloadPart = {
 };
 
 export const PayloadPart = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bytes: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(1000000)),
-      ),
+  Struct({
+    bytes: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1000000))),
     ),
   }).annotate({ identifier: "PayloadPart", format: "password" }),
 );
@@ -730,11 +727,11 @@ export type PayloadPart = {
 
 export const GuardrailTextCharactersCoverage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      guarded: Schema_optionalKey(
+    Struct({
+      guarded: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      total: Schema_optionalKey(
+      total: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "GuardrailTextCharactersCoverage" }),
@@ -746,11 +743,11 @@ export type GuardrailTextCharactersCoverage = {
 };
 
 export const GuardrailImageCoverage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    guarded: Schema_optionalKey(
+  Struct({
+    guarded: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    total: Schema_optionalKey(
+    total: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "GuardrailImageCoverage" }),
@@ -767,7 +764,7 @@ export const ConversationRole = /* @__PURE__ */ initializeSchema(() =>
 
 export type ConversationRole = typeof Schema_String.Type;
 
-export const GuardrailTrace: Schema_Codec<GuardrailTrace> =
+export const GuardrailTrace: Codec<GuardrailTrace> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "GuardrailTrace" }),
   );
@@ -775,9 +772,9 @@ export const GuardrailTrace: Schema_Codec<GuardrailTrace> =
 export type GuardrailTrace = typeof Schema_String.Type;
 
 export const PromptVariableValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
     ],
@@ -792,9 +789,9 @@ export type PromptVariableValues = {
 };
 
 export const PromptRouterTrace = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    invokedModelId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_16)),
+  Struct({
+    invokedModelId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_17)),
     ),
   }).annotate({ identifier: "PromptRouterTrace" }),
 );
@@ -803,7 +800,7 @@ export type PromptRouterTrace = {
   readonly invokedModelId?: typeof Schema_String.Type;
 };
 
-export const GuardrailStreamProcessingMode: Schema_Codec<GuardrailStreamProcessingMode> =
+export const GuardrailStreamProcessingMode: Codec<GuardrailStreamProcessingMode> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "GuardrailStreamProcessingMode" }),
   );
@@ -811,8 +808,8 @@ export const GuardrailStreamProcessingMode: Schema_Codec<GuardrailStreamProcessi
 export type GuardrailStreamProcessingMode = typeof Schema_String.Type;
 
 export const InvokeModelTokensRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    body: Schema_String.check(Schema_isMaxCodePoints(25000000)),
+  Struct({
+    body: Schema_String.check(isMaxCodePoints(25000000)),
   }).annotate({ identifier: "InvokeModelTokensRequest" }),
 );
 
@@ -822,23 +819,23 @@ export type InvokeModelTokensRequest = {
 
 export const AsyncInvokeS3OutputDataConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       s3Uri: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
-        schemaPattern_17,
+        isMinLength(1),
+        isMaxCodePoints(1024),
+        schemaPattern_18,
       ),
-      kmsKeyId: Schema_optionalKey(
+      kmsKeyId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-            schemaPattern_18,
+            isMinLength(1),
+            isMaxCodePoints(2048),
+            schemaPattern_19,
           ),
         ),
       ),
-      bucketOwner: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_19)),
+      bucketOwner: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_20)),
       ),
     }).annotate({ identifier: "AsyncInvokeS3OutputDataConfig" }),
 );
@@ -857,11 +854,11 @@ export type GuardrailChecksRole = typeof Schema_String.Type;
 
 export const GuardrailChecksContentBlock = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           text: Schema_String.annotate({ format: "password" }).check(
-            Schema_isMinLength(1),
+            isMinLength(1),
           ),
         }).annotate({ title: "text" }),
       ],
@@ -877,7 +874,7 @@ export type GuardrailChecksContentBlock = {
 
 export const GuardrailChecksContentFilterUsage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       textUnits: Schema_Number.check(Schema_isFinite()),
     }).annotate({ identifier: "GuardrailChecksContentFilterUsage" }),
   );
@@ -888,7 +885,7 @@ export type GuardrailChecksContentFilterUsage = {
 
 export const GuardrailChecksPromptAttackUsage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       textUnits: Schema_Number.check(Schema_isFinite()),
     }).annotate({ identifier: "GuardrailChecksPromptAttackUsage" }),
   );
@@ -899,7 +896,7 @@ export type GuardrailChecksPromptAttackUsage = {
 
 export const GuardrailChecksSensitiveInformationUsage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       textUnits: Schema_Number.check(Schema_isFinite()),
     }).annotate({ identifier: "GuardrailChecksSensitiveInformationUsage" }),
   );
@@ -910,11 +907,9 @@ export type GuardrailChecksSensitiveInformationUsage = {
 
 export const BidirectionalInputPayloadPart = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      bytes: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(1000000)),
-        ),
+    Struct({
+      bytes: optionalKey(
+        optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1000000))),
       ),
     }).annotate({
       identifier: "BidirectionalInputPayloadPart",
@@ -927,7 +922,7 @@ export type BidirectionalInputPayloadPart = {
 };
 
 export const ConverseStreamMetrics = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     latencyMs: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "ConverseStreamMetrics" }),
 );
@@ -949,10 +944,10 @@ export const GuardrailImageFormat = /* @__PURE__ */ initializeSchema(() =>
 export type GuardrailImageFormat = typeof Schema_String.Type;
 
 export const GuardrailImageSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        bytes: Schema_String.check(Schema_isMinLength(1)),
+      Struct({
+        bytes: Schema_String.check(isMinLength(1)),
       }).annotate({ title: "bytes" }),
     ],
     {
@@ -990,11 +985,11 @@ export const CacheTTL = /* @__PURE__ */ initializeSchema(() =>
 export type CacheTTL = typeof Schema_String.Type;
 
 export const SystemTool = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_21,
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_22,
     ),
   }).annotate({ identifier: "SystemTool" }),
 );
@@ -1006,31 +1001,31 @@ export type SystemTool = {
 export const AutoToolChoice = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "AutoToolChoice" }),
 );
 
 export type AutoToolChoice = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const AnyToolChoice = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
+    Json.annotate({ expected: "JSON value" }),
   ).annotate({ identifier: "AnyToolChoice" }),
 );
 
 export type AnyToolChoice = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const SpecificToolChoice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_21,
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_22,
     ),
   }).annotate({ identifier: "SpecificToolChoice" }),
 );
@@ -1046,7 +1041,7 @@ export const OutputFormatType = /* @__PURE__ */ initializeSchema(() =>
 export type OutputFormatType = typeof Schema_String.Type;
 
 export const ToolUseBlockDelta = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     input: Schema_String,
   }).annotate({ identifier: "ToolUseBlockDelta" }),
 );
@@ -1056,13 +1051,13 @@ export type ToolUseBlockDelta = {
 };
 
 export const ToolResultBlockDelta = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
-      Schema_Struct({
-        json: Schema_Json.annotate({ expected: "JSON value" }),
+      Struct({
+        json: Json.annotate({ expected: "JSON value" }),
       }).annotate({ title: "json" }),
     ],
     {
@@ -1076,19 +1071,19 @@ export type ToolResultBlockDelta =
       readonly text: typeof Schema_String.Type;
     }
   | {
-      readonly json: typeof Schema_Json.Type;
+      readonly json: typeof Json.Type;
     };
 
 export const ReasoningContentBlockDelta = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
-      Schema_Struct({
+      Struct({
         redactedContent: Schema_String,
       }).annotate({ title: "redactedContent" }),
-      Schema_Struct({
+      Struct({
         signature: Schema_String,
       }).annotate({ title: "signature" }),
     ],
@@ -1198,26 +1193,26 @@ export const GuardrailAutomatedReasoningTooComplexFinding =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "GuardrailAutomatedReasoningTooComplexFinding" }),
   );
 
 export type GuardrailAutomatedReasoningTooComplexFinding = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const GuardrailAutomatedReasoningNoTranslationsFinding =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({
       identifier: "GuardrailAutomatedReasoningNoTranslationsFinding",
     }),
   );
 
 export type GuardrailAutomatedReasoningNoTranslationsFinding = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const ImageFormat = /* @__PURE__ */ initializeSchema(() =>
@@ -1227,8 +1222,8 @@ export const ImageFormat = /* @__PURE__ */ initializeSchema(() =>
 export type ImageFormat = typeof Schema_String.Type;
 
 export const ErrorBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ErrorBlock", format: "password" }),
 );
 
@@ -1236,7 +1231,7 @@ export type ErrorBlock = {
   readonly message?: typeof Schema_String.Type;
 };
 
-export const DocumentFormat: Schema_Codec<DocumentFormat> =
+export const DocumentFormat: Codec<DocumentFormat> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "DocumentFormat" }),
   );
@@ -1244,7 +1239,7 @@ export const DocumentFormat: Schema_Codec<DocumentFormat> =
 export type DocumentFormat = typeof Schema_String.Type;
 
 export const CitationsConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabled: Schema_Boolean,
   }).annotate({ identifier: "CitationsConfig" }),
 );
@@ -1278,9 +1273,9 @@ export const ToolResultStatus = /* @__PURE__ */ initializeSchema(() =>
 export type ToolResultStatus = typeof Schema_String.Type;
 
 export const ReasoningTextBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     text: Schema_String,
-    signature: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    signature: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ReasoningTextBlock", format: "password" }),
 );
 
@@ -1290,9 +1285,9 @@ export type ReasoningTextBlock = {
 };
 
 export const CitationGeneratedContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
     ],
@@ -1307,7 +1302,7 @@ export type CitationGeneratedContent = {
 };
 
 export const SearchResultContentBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     text: Schema_String,
   }).annotate({ identifier: "SearchResultContentBlock" }),
 );
@@ -1317,20 +1312,20 @@ export type SearchResultContentBlock = {
 };
 
 export const ToolReference = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    type: Schema_optionalKey(
+  Struct({
+    type: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(64)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
       ),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ),
     ),
-    serverName: Schema_optionalKey(
+    serverName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ),
     ),
   }).annotate({ identifier: "ToolReference" }),
@@ -1357,10 +1352,10 @@ export type GuardrailConverseImageFormat = typeof Schema_String.Type;
 
 export const GuardrailConverseImageSource = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
-          bytes: Schema_String.check(Schema_isMinLength(1)),
+        Struct({
+          bytes: Schema_String.check(isMinLength(1)),
         }).annotate({ title: "bytes" }),
       ],
       {
@@ -1377,10 +1372,10 @@ export type GuardrailConverseImageSource = {
 };
 
 export const ToolInputSchema = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        json: Schema_Json.annotate({ expected: "JSON value" }),
+      Struct({
+        json: Json.annotate({ expected: "JSON value" }),
       }).annotate({ title: "json" }),
     ],
     {
@@ -1390,14 +1385,14 @@ export const ToolInputSchema = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ToolInputSchema = {
-  readonly json: typeof Schema_Json.Type;
+  readonly json: typeof Json.Type;
 };
 
 export const JsonSchemaDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     schema: Schema_String,
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "JsonSchemaDefinition" }),
 );
 
@@ -1436,8 +1431,8 @@ export type GuardrailChecksSensitiveInformationEntityType =
   typeof Schema_String.Type;
 
 export const CitationSourceContentDelta = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    text: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    text: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CitationSourceContentDelta" }),
 );
 
@@ -1447,15 +1442,15 @@ export type CitationSourceContentDelta = {
 
 export const GuardrailAutomatedReasoningRule = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      identifier: Schema_optionalKey(
+    Struct({
+      identifier: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(12), schemaPattern_22),
+          Schema_String.check(isMaxCodePoints(12), schemaPattern_23),
         ),
       ),
-      policyVersionArn: Schema_optionalKey(
+      policyVersionArn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(2048), schemaPattern_23),
+          Schema_String.check(isMaxCodePoints(2048), schemaPattern_24),
         ),
       ),
     }).annotate({ identifier: "GuardrailAutomatedReasoningRule" }),
@@ -1467,14 +1462,14 @@ export type GuardrailAutomatedReasoningRule = {
 };
 
 export const S3Location = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     uri: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-      schemaPattern_17,
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_18,
     ),
-    bucketOwner: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_19)),
+    bucketOwner: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_20)),
     ),
   }).annotate({ identifier: "S3Location" }),
 );
@@ -1485,9 +1480,9 @@ export type S3Location = {
 };
 
 export const DocumentContentBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
     ],
@@ -1502,9 +1497,9 @@ export type DocumentContentBlock = {
 };
 
 export const CitationSourceContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
     ],
@@ -1519,9 +1514,9 @@ export type CitationSourceContent = {
 };
 
 export const WebLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    domain: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    url: optionalKey(optionalRestJsonMember(Schema_String)),
+    domain: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "WebLocation" }),
 );
 
@@ -1531,32 +1526,32 @@ export type WebLocation = {
 };
 
 export const DocumentCharLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    documentIndex: Schema_optionalKey(
+  Struct({
+    documentIndex: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    start: Schema_optionalKey(
+    start: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    end: Schema_optionalKey(
+    end: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -1572,32 +1567,32 @@ export type DocumentCharLocation = {
 };
 
 export const DocumentPageLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    documentIndex: Schema_optionalKey(
+  Struct({
+    documentIndex: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    start: Schema_optionalKey(
+    start: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    end: Schema_optionalKey(
+    end: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -1613,32 +1608,32 @@ export type DocumentPageLocation = {
 };
 
 export const DocumentChunkLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    documentIndex: Schema_optionalKey(
+  Struct({
+    documentIndex: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    start: Schema_optionalKey(
+    start: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    end: Schema_optionalKey(
+    end: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -1654,32 +1649,32 @@ export type DocumentChunkLocation = {
 };
 
 export const SearchResultLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    searchResultIndex: Schema_optionalKey(
+  Struct({
+    searchResultIndex: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    start: Schema_optionalKey(
+    start: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    end: Schema_optionalKey(
+    end: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -1696,18 +1691,18 @@ export type SearchResultLocation = {
 
 export const GuardrailAutomatedReasoningStatement =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      logic: Schema_optionalKey(
+    Struct({
+      logic: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMaxCodePoints(1000),
+            isMaxCodePoints(1000),
           ),
         ),
       ),
-      naturalLanguage: Schema_optionalKey(
+      naturalLanguage: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMaxCodePoints(1000),
+            isMaxCodePoints(1000),
           ),
         ),
       ),
@@ -1721,11 +1716,11 @@ export type GuardrailAutomatedReasoningStatement = {
 
 export const GuardrailAutomatedReasoningInputTextReference =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      text: Schema_optionalKey(
+    Struct({
+      text: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMaxCodePoints(1000),
+            isMaxCodePoints(1000),
           ),
         ),
       ),
@@ -1749,60 +1744,60 @@ export type GuardrailAutomatedReasoningLogicWarningType =
   typeof Schema_String.Type;
 
 export const MessageStopEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     stopReason: StopReason,
-    additionalModelResponseFields: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Json.annotate({ expected: "JSON value" })),
+    additionalModelResponseFields: optionalKey(
+      optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
     ),
   }).annotate({ identifier: "MessageStopEvent" }),
 );
 
 export type MessageStopEvent = {
   readonly stopReason: StopReason;
-  readonly additionalModelResponseFields?: typeof Schema_Json.Type;
+  readonly additionalModelResponseFields?: typeof Json.Type;
 };
 
 export const ListAsyncInvokesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    submitTimeAfter: Schema_optionalKey(
+  Struct({
+    submitTimeAfter: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    submitTimeBefore: Schema_optionalKey(
+    submitTimeBefore: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    statusEquals: Schema_optionalKey(optionalRestJsonMember(AsyncInvokeStatus)),
-    maxResults: Schema_optionalKey(
+    statusEquals: optionalKey(optionalRestJsonMember(AsyncInvokeStatus)),
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_10,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_11,
         ),
       ),
     ),
-    sortBy: Schema_optionalKey(
+    sortBy: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<SortAsyncInvocationBy> => SortAsyncInvocationBy,
+        suspend(
+          (): Codec<SortAsyncInvocationBy> => SortAsyncInvocationBy,
         ).annotate({ default: "SubmissionTime" }),
       ),
     ),
-    sortOrder: Schema_optionalKey(
+    sortOrder: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend((): Schema_Codec<SortOrder> => SortOrder).annotate({
+        suspend((): Codec<SortOrder> => SortOrder).annotate({
           default: "Descending",
         }),
       ),
@@ -1821,39 +1816,45 @@ export type ListAsyncInvokesRequest = {
 };
 
 export const InvokeModelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    body: Schema_optionalKey(
-      Schema_Uint8Array.annotate({ expected: "Uint8Array" }),
-    ),
-    contentType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    accept: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    body: optionalKey(Schema_Uint8Array.annotate({ expected: "Uint8Array" })),
+    contentType: optionalKey(optionalRestJsonMember(Schema_String)),
+    accept: optionalKey(optionalRestJsonMember(Schema_String)),
     modelId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_10,
     ),
-    trace: Schema_optionalKey(optionalRestJsonMember(Trace)),
-    guardrailIdentifier: Schema_optionalKey(
+    trace: optionalKey(optionalRestJsonMember(Trace)),
+    guardrailIdentifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(2048), schemaPattern),
+        Schema_String.check(isMaxCodePoints(2048), schemaPattern),
       ),
     ),
-    guardrailVersion: Schema_optionalKey(
+    guardrailVersion: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
     ),
-    performanceConfigLatency: Schema_optionalKey(
+    performanceConfigLatency: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<PerformanceConfigLatency> =>
-            PerformanceConfigLatency,
+        suspend(
+          (): Codec<PerformanceConfigLatency> => PerformanceConfigLatency,
         ).annotate({ default: "standard" }),
       ),
     ),
-    serviceTier: Schema_optionalKey(optionalRestJsonMember(ServiceTierType)),
-    requestMetadata: Schema_optionalKey(
+    serviceTier: optionalKey(optionalRestJsonMember(ServiceTierType)),
+    requestMetadata: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMaxCodePoints(8500),
+          isMaxCodePoints(8500),
+        ),
+      ),
+    ),
+    projectIdentifier: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_5,
         ),
       ),
     ),
@@ -1871,16 +1872,17 @@ export type InvokeModelRequest = {
   readonly performanceConfigLatency?: PerformanceConfigLatency;
   readonly serviceTier?: ServiceTierType;
   readonly requestMetadata?: typeof Schema_String.Type;
+  readonly projectIdentifier?: typeof Schema_String.Type;
 };
 
 export const InvokeModelResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     body: Schema_Uint8Array.annotate({ expected: "Uint8Array" }),
     contentType: Schema_String,
-    performanceConfigLatency: Schema_optionalKey(
+    performanceConfigLatency: optionalKey(
       optionalRestJsonMember(PerformanceConfigLatency),
     ),
-    serviceTier: Schema_optionalKey(optionalRestJsonMember(ServiceTierType)),
+    serviceTier: optionalKey(optionalRestJsonMember(ServiceTierType)),
   }),
 );
 
@@ -1904,10 +1906,11 @@ export type InvokeModelWithResponseStreamRequest = {
   readonly performanceConfigLatency?: PerformanceConfigLatency;
   readonly serviceTier?: ServiceTierType;
   readonly requestMetadata?: typeof Schema_String.Type;
+  readonly projectIdentifier?: typeof Schema_String.Type;
 };
 
 export const ServiceTier = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: ServiceTierType,
   }).annotate({ identifier: "ServiceTier" }),
 );
@@ -1918,27 +1921,27 @@ export type ServiceTier = {
 
 export const InvokeModelWithBidirectionalStreamOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           chunk: BidirectionalOutputPayloadPart,
         }).annotate({ title: "chunk" }),
-        Schema_Struct({
+        Struct({
           internalServerException: InternalServerException,
         }).annotate({ title: "internalServerException" }),
-        Schema_Struct({
+        Struct({
           modelStreamErrorException: ModelStreamErrorException,
         }).annotate({ title: "modelStreamErrorException" }),
-        Schema_Struct({
+        Struct({
           validationException: ValidationException,
         }).annotate({ title: "validationException" }),
-        Schema_Struct({
+        Struct({
           throttlingException: ThrottlingException,
         }).annotate({ title: "throttlingException" }),
-        Schema_Struct({
+        Struct({
           modelTimeoutException: ModelTimeoutException,
         }).annotate({ title: "modelTimeoutException" }),
-        Schema_Struct({
+        Struct({
           serviceUnavailableException: ServiceUnavailableException,
         }).annotate({ title: "serviceUnavailableException" }),
       ],
@@ -1972,27 +1975,27 @@ export type InvokeModelWithBidirectionalStreamOutput =
     };
 
 export const ResponseStream = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         chunk: PayloadPart,
       }).annotate({ title: "chunk" }),
-      Schema_Struct({
+      Struct({
         internalServerException: InternalServerException,
       }).annotate({ title: "internalServerException" }),
-      Schema_Struct({
+      Struct({
         modelStreamErrorException: ModelStreamErrorException,
       }).annotate({ title: "modelStreamErrorException" }),
-      Schema_Struct({
+      Struct({
         validationException: ValidationException,
       }).annotate({ title: "validationException" }),
-      Schema_Struct({
+      Struct({
         throttlingException: ThrottlingException,
       }).annotate({ title: "throttlingException" }),
-      Schema_Struct({
+      Struct({
         modelTimeoutException: ModelTimeoutException,
       }).annotate({ title: "modelTimeoutException" }),
-      Schema_Struct({
+      Struct({
         serviceUnavailableException: ServiceUnavailableException,
       }).annotate({ title: "serviceUnavailableException" }),
     ],
@@ -2026,11 +2029,11 @@ export type ResponseStream =
     };
 
 export const GuardrailCoverage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    textCharacters: Schema_optionalKey(
+  Struct({
+    textCharacters: optionalKey(
       optionalRestJsonMember(GuardrailTextCharactersCoverage),
     ),
-    images: Schema_optionalKey(optionalRestJsonMember(GuardrailImageCoverage)),
+    images: optionalKey(optionalRestJsonMember(GuardrailImageCoverage)),
   }).annotate({ identifier: "GuardrailCoverage" }),
 );
 
@@ -2040,7 +2043,7 @@ export type GuardrailCoverage = {
 };
 
 export const MessageStartEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     role: ConversationRole,
   }).annotate({ identifier: "MessageStartEvent" }),
 );
@@ -2053,7 +2056,7 @@ export const PromptVariableMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, PromptVariableValues)
     .annotate({ format: "password" })
     .check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "PromptVariableMap",
         expected: "an object with property names matching the schema",
       }),
@@ -2066,9 +2069,9 @@ export type PromptVariableMap = Readonly<
 
 export const AsyncInvokeOutputDataConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           s3OutputDataConfig: AsyncInvokeS3OutputDataConfig,
         }).annotate({ title: "s3OutputDataConfig" }),
       ],
@@ -2083,11 +2086,9 @@ export type AsyncInvokeOutputDataConfig = {
 };
 
 export const GuardrailChecksMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     role: GuardrailChecksRole,
-    content: Schema_Array(GuardrailChecksContentBlock).check(
-      Schema_isMinLength(1),
-    ),
+    content: Schema_Array(GuardrailChecksContentBlock).check(isMinLength(1)),
   }).annotate({ identifier: "GuardrailChecksMessage" }),
 );
 
@@ -2098,14 +2099,14 @@ export type GuardrailChecksMessage = {
 
 export const GuardrailChecksUsageResults = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      contentFilter: Schema_optionalKey(
+    Struct({
+      contentFilter: optionalKey(
         optionalRestJsonMember(GuardrailChecksContentFilterUsage),
       ),
-      promptAttack: Schema_optionalKey(
+      promptAttack: optionalKey(
         optionalRestJsonMember(GuardrailChecksPromptAttackUsage),
       ),
-      sensitiveInformation: Schema_optionalKey(
+      sensitiveInformation: optionalKey(
         optionalRestJsonMember(GuardrailChecksSensitiveInformationUsage),
       ),
     }).annotate({ identifier: "GuardrailChecksUsageResults" }),
@@ -2119,9 +2120,9 @@ export type GuardrailChecksUsageResults = {
 
 export const InvokeModelWithBidirectionalStreamInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           chunk: BidirectionalInputPayloadPart,
         }).annotate({ title: "chunk" }),
       ],
@@ -2136,9 +2137,9 @@ export type InvokeModelWithBidirectionalStreamInput = {
 };
 
 export const GuardrailTextBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     text: Schema_String,
-    qualifiers: Schema_optionalKey(
+    qualifiers: optionalKey(
       optionalRestJsonMember(Schema_Array(GuardrailContentQualifier)),
     ),
   }).annotate({ identifier: "GuardrailTextBlock" }),
@@ -2150,7 +2151,7 @@ export type GuardrailTextBlock = {
 };
 
 export const GuardrailImageBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     format: GuardrailImageFormat,
     source: GuardrailImageSource,
   }).annotate({ identifier: "GuardrailImageBlock", format: "password" }),
@@ -2162,26 +2163,24 @@ export type GuardrailImageBlock = {
 };
 
 export const AppliedGuardrailDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    guardrailId: Schema_optionalKey(
+  Struct({
+    guardrailId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(2048), schemaPattern_14),
+        Schema_String.check(isMaxCodePoints(2048), schemaPattern_15),
       ),
     ),
-    guardrailVersion: Schema_optionalKey(
+    guardrailVersion: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
     ),
-    guardrailArn: Schema_optionalKey(
+    guardrailArn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(2048), schemaPattern_15),
+        Schema_String.check(isMaxCodePoints(2048), schemaPattern_16),
       ),
     ),
-    guardrailOrigin: Schema_optionalKey(
+    guardrailOrigin: optionalKey(
       optionalRestJsonMember(Schema_Array(GuardrailOrigin)),
     ),
-    guardrailOwnership: Schema_optionalKey(
-      optionalRestJsonMember(GuardrailOwnership),
-    ),
+    guardrailOwnership: optionalKey(optionalRestJsonMember(GuardrailOwnership)),
   }).annotate({ identifier: "AppliedGuardrailDetails" }),
 );
 
@@ -2194,9 +2193,9 @@ export type AppliedGuardrailDetails = {
 };
 
 export const CachePointBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: CachePointType,
-    ttl: Schema_optionalKey(optionalRestJsonMember(CacheTTL)),
+    ttl: optionalKey(optionalRestJsonMember(CacheTTL)),
   }).annotate({ identifier: "CachePointBlock" }),
 );
 
@@ -2206,11 +2205,11 @@ export type CachePointBlock = {
 };
 
 export const CacheDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ttl: CacheTTL,
     inputTokens: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -2223,15 +2222,15 @@ export type CacheDetail = {
 };
 
 export const ToolChoice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         auto: AutoToolChoice,
       }).annotate({ title: "auto" }),
-      Schema_Struct({
+      Struct({
         any: AnyToolChoice,
       }).annotate({ title: "any" }),
-      Schema_Struct({
+      Struct({
         tool: SpecificToolChoice,
       }).annotate({ title: "tool" }),
     ],
@@ -2253,11 +2252,11 @@ export type ToolChoice =
     };
 
 export const GuardrailTopic = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     type: GuardrailTopicType,
     action: GuardrailTopicPolicyAction,
-    detected: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    detected: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "GuardrailTopic" }),
 );
 
@@ -2269,14 +2268,14 @@ export type GuardrailTopic = {
 };
 
 export const GuardrailContentFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: GuardrailContentFilterType,
     confidence: GuardrailContentFilterConfidence,
-    filterStrength: Schema_optionalKey(
+    filterStrength: optionalKey(
       optionalRestJsonMember(GuardrailContentFilterStrength),
     ),
     action: GuardrailContentPolicyAction,
-    detected: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    detected: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "GuardrailContentFilter" }),
 );
 
@@ -2289,10 +2288,10 @@ export type GuardrailContentFilter = {
 };
 
 export const GuardrailCustomWord = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     match: Schema_String,
     action: GuardrailWordPolicyAction,
-    detected: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    detected: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "GuardrailCustomWord" }),
 );
 
@@ -2303,11 +2302,11 @@ export type GuardrailCustomWord = {
 };
 
 export const GuardrailManagedWord = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     match: Schema_String,
     type: GuardrailManagedWordType,
     action: GuardrailWordPolicyAction,
-    detected: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    detected: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "GuardrailManagedWord" }),
 );
 
@@ -2319,11 +2318,11 @@ export type GuardrailManagedWord = {
 };
 
 export const GuardrailPiiEntityFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     match: Schema_String,
     type: GuardrailPiiEntityType,
     action: GuardrailSensitiveInformationPolicyAction,
-    detected: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    detected: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "GuardrailPiiEntityFilter" }),
 );
 
@@ -2335,12 +2334,12 @@ export type GuardrailPiiEntityFilter = {
 };
 
 export const GuardrailRegexFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    match: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    regex: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    match: optionalKey(optionalRestJsonMember(Schema_String)),
+    regex: optionalKey(optionalRestJsonMember(Schema_String)),
     action: GuardrailSensitiveInformationPolicyAction,
-    detected: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    detected: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "GuardrailRegexFilter" }),
 );
 
@@ -2354,28 +2353,28 @@ export type GuardrailRegexFilter = {
 
 export const GuardrailContextualGroundingFilter =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       type: GuardrailContextualGroundingFilterType,
       threshold: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(1).annotate({
+        isLessThanOrEqualTo(1).annotate({
           expected: "a value less than or equal to 1",
         }),
       ),
       score: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(1).annotate({
+        isLessThanOrEqualTo(1).annotate({
           expected: "a value less than or equal to 1",
         }),
       ),
       action: GuardrailContextualGroundingPolicyAction,
-      detected: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      detected: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "GuardrailContextualGroundingFilter" }),
   );
 
@@ -2388,7 +2387,7 @@ export type GuardrailContextualGroundingFilter = {
 };
 
 export const ImageBlockStart = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     format: ImageFormat,
   }).annotate({ identifier: "ImageBlockStart" }),
 );
@@ -2398,42 +2397,42 @@ export type ImageBlockStart = {
 };
 
 export const ToolUseBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     toolUseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_20,
-    ),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_21,
     ),
-    input: Schema_Json.annotate({ expected: "JSON value" }),
-    type: Schema_optionalKey(optionalRestJsonMember(ToolUseType)),
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_22,
+    ),
+    input: Json.annotate({ expected: "JSON value" }),
+    type: optionalKey(optionalRestJsonMember(ToolUseType)),
   }).annotate({ identifier: "ToolUseBlock" }),
 );
 
 export type ToolUseBlock = {
   readonly toolUseId: typeof Schema_String.Type;
   readonly name: typeof Schema_String.Type;
-  readonly input: typeof Schema_Json.Type;
+  readonly input: typeof Json.Type;
   readonly type?: ToolUseType;
 };
 
 export const ToolUseBlockStart = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     toolUseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_20,
-    ),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_21,
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(ToolUseType)),
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_22,
+    ),
+    type: optionalKey(optionalRestJsonMember(ToolUseType)),
   }).annotate({ identifier: "ToolUseBlockStart" }),
 );
 
@@ -2444,14 +2443,14 @@ export type ToolUseBlockStart = {
 };
 
 export const ToolResultBlockStart = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     toolUseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_20,
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_21,
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    status: Schema_optionalKey(optionalRestJsonMember(ToolResultStatus)),
+    type: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(ToolResultStatus)),
   }).annotate({ identifier: "ToolResultBlockStart" }),
 );
 
@@ -2462,12 +2461,12 @@ export type ToolResultBlockStart = {
 };
 
 export const ReasoningContentBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         reasoningText: ReasoningTextBlock,
       }).annotate({ title: "reasoningText" }),
-      Schema_Struct({
+      Struct({
         redactedContent: Schema_String,
       }).annotate({ title: "redactedContent" }),
     ],
@@ -2486,11 +2485,11 @@ export type ReasoningContentBlock =
     };
 
 export const SearchResultBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     source: Schema_String,
     title: Schema_String,
     content: Schema_Array(SearchResultContentBlock),
-    citations: Schema_optionalKey(optionalRestJsonMember(CitationsConfig)),
+    citations: optionalKey(optionalRestJsonMember(CitationsConfig)),
   }).annotate({ identifier: "SearchResultBlock" }),
 );
 
@@ -2502,7 +2501,7 @@ export type SearchResultBlock = {
 };
 
 export const ToolAdditionBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     tool: ToolReference,
   }).annotate({ identifier: "ToolAdditionBlock" }),
 );
@@ -2512,7 +2511,7 @@ export type ToolAdditionBlock = {
 };
 
 export const ToolRemovalBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     tool: ToolReference,
   }).annotate({ identifier: "ToolRemovalBlock" }),
 );
@@ -2522,9 +2521,9 @@ export type ToolRemovalBlock = {
 };
 
 export const GuardrailConverseTextBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     text: Schema_String,
-    qualifiers: Schema_optionalKey(
+    qualifiers: optionalKey(
       optionalRestJsonMember(Schema_Array(GuardrailConverseContentQualifier)),
     ),
   }).annotate({ identifier: "GuardrailConverseTextBlock" }),
@@ -2537,7 +2536,7 @@ export type GuardrailConverseTextBlock = {
 
 export const GuardrailConverseImageBlock = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       format: GuardrailConverseImageFormat,
       source: GuardrailConverseImageSource,
     }).annotate({
@@ -2552,17 +2551,17 @@ export type GuardrailConverseImageBlock = {
 };
 
 export const ToolSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_21,
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_22,
     ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+    description: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
     inputSchema: ToolInputSchema,
-    strict: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    strict: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "ToolSpecification" }),
 );
 
@@ -2574,9 +2573,9 @@ export type ToolSpecification = {
 };
 
 export const OutputFormatStructure = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         jsonSchema: JsonSchemaDefinition,
       }).annotate({ title: "jsonSchema" }),
     ],
@@ -2592,7 +2591,7 @@ export type OutputFormatStructure = {
 
 export const GuardrailChecksContentFilterCategoryConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       category: GuardrailChecksContentFilterCategory,
     }).annotate({ identifier: "GuardrailChecksContentFilterCategoryConfig" }),
   );
@@ -2603,14 +2602,14 @@ export type GuardrailChecksContentFilterCategoryConfig = {
 
 export const GuardrailChecksContentFilterResultEntry =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       category: GuardrailChecksContentFilterCategory,
       severityScore: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(1).annotate({
+        isLessThanOrEqualTo(1).annotate({
           expected: "a value less than or equal to 1",
         }),
       ),
@@ -2624,7 +2623,7 @@ export type GuardrailChecksContentFilterResultEntry = {
 
 export const GuardrailChecksPromptAttackCategoryConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       category: GuardrailChecksPromptAttackCategory,
     }).annotate({ identifier: "GuardrailChecksPromptAttackCategoryConfig" }),
   );
@@ -2635,14 +2634,14 @@ export type GuardrailChecksPromptAttackCategoryConfig = {
 
 export const GuardrailChecksPromptAttackResultEntry =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       category: GuardrailChecksPromptAttackCategory,
       severityScore: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(1).annotate({
+        isLessThanOrEqualTo(1).annotate({
           expected: "a value less than or equal to 1",
         }),
       ),
@@ -2656,7 +2655,7 @@ export type GuardrailChecksPromptAttackResultEntry = {
 
 export const GuardrailChecksSensitiveInformationEntityConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       type: GuardrailChecksSensitiveInformationEntityType,
     }).annotate({
       identifier: "GuardrailChecksSensitiveInformationEntityConfig",
@@ -2669,38 +2668,38 @@ export type GuardrailChecksSensitiveInformationEntityConfig = {
 
 export const GuardrailChecksSensitiveInformationResultEntry =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       type: GuardrailChecksSensitiveInformationEntityType,
       confidenceScore: Schema_Number.annotate({ format: "double" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(1).annotate({
+        isLessThanOrEqualTo(1).annotate({
           expected: "a value less than or equal to 1",
         }),
       ),
       beginOffset: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
       endOffset: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
       messageIndex: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
       contentIndex: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
@@ -2719,12 +2718,12 @@ export type GuardrailChecksSensitiveInformationResultEntry = {
 };
 
 export const ImageSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        bytes: Schema_String.check(Schema_isMinLength(1)),
+      Struct({
+        bytes: Schema_String.check(isMinLength(1)),
       }).annotate({ title: "bytes" }),
-      Schema_Struct({
+      Struct({
         s3Location: S3Location,
       }).annotate({ title: "s3Location" }),
     ],
@@ -2743,12 +2742,12 @@ export type ImageSource =
     };
 
 export const VideoSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        bytes: Schema_String.check(Schema_isMinLength(1)),
+      Struct({
+        bytes: Schema_String.check(isMinLength(1)),
       }).annotate({ title: "bytes" }),
-      Schema_Struct({
+      Struct({
         s3Location: S3Location,
       }).annotate({ title: "s3Location" }),
     ],
@@ -2767,12 +2766,12 @@ export type VideoSource =
     };
 
 export const AudioSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        bytes: Schema_String.check(Schema_isMinLength(1)),
+      Struct({
+        bytes: Schema_String.check(isMinLength(1)),
       }).annotate({ title: "bytes" }),
-      Schema_Struct({
+      Struct({
         s3Location: S3Location,
       }).annotate({ title: "s3Location" }),
     ],
@@ -2791,18 +2790,18 @@ export type AudioSource =
     };
 
 export const DocumentSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        bytes: Schema_String.check(Schema_isMinLength(1)),
+      Struct({
+        bytes: Schema_String.check(isMinLength(1)),
       }).annotate({ title: "bytes" }),
-      Schema_Struct({
+      Struct({
         s3Location: S3Location,
       }).annotate({ title: "s3Location" }),
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
-      Schema_Struct({
+      Struct({
         content: Schema_Array(DocumentContentBlock),
       }).annotate({ title: "content" }),
     ],
@@ -2827,21 +2826,21 @@ export type DocumentSource =
     };
 
 export const CitationLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         web: WebLocation,
       }).annotate({ title: "web" }),
-      Schema_Struct({
+      Struct({
         documentChar: DocumentCharLocation,
       }).annotate({ title: "documentChar" }),
-      Schema_Struct({
+      Struct({
         documentPage: DocumentPageLocation,
       }).annotate({ title: "documentPage" }),
-      Schema_Struct({
+      Struct({
         documentChunk: DocumentChunkLocation,
       }).annotate({ title: "documentChunk" }),
-      Schema_Struct({
+      Struct({
         searchResultLocation: SearchResultLocation,
       }).annotate({ title: "searchResultLocation" }),
     ],
@@ -2870,8 +2869,8 @@ export type CitationLocation =
 
 export const GuardrailAutomatedReasoningScenario =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      statements: Schema_optionalKey(
+    Struct({
+      statements: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningStatement),
         ),
@@ -2885,35 +2884,35 @@ export type GuardrailAutomatedReasoningScenario = {
 
 export const GuardrailAutomatedReasoningTranslation =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      premises: Schema_optionalKey(
+    Struct({
+      premises: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningStatement),
         ),
       ),
-      claims: Schema_optionalKey(
+      claims: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningStatement),
         ),
       ),
-      untranslatedPremises: Schema_optionalKey(
+      untranslatedPremises: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningInputTextReference),
         ),
       ),
-      untranslatedClaims: Schema_optionalKey(
+      untranslatedClaims: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningInputTextReference),
         ),
       ),
-      confidence: Schema_optionalKey(
+      confidence: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(1).annotate({
+            isLessThanOrEqualTo(1).annotate({
               expected: "a value less than or equal to 1",
             }),
           ),
@@ -2932,16 +2931,16 @@ export type GuardrailAutomatedReasoningTranslation = {
 
 export const GuardrailAutomatedReasoningLogicWarning =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      type: Schema_optionalKey(
+    Struct({
+      type: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningLogicWarningType),
       ),
-      premises: Schema_optionalKey(
+      premises: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningStatement),
         ),
       ),
-      claims: Schema_optionalKey(
+      claims: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningStatement),
         ),
@@ -2957,7 +2956,7 @@ export type GuardrailAutomatedReasoningLogicWarning = {
 
 export const InvokeModelWithBidirectionalStreamResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       body: InvokeModelWithBidirectionalStreamOutput,
     }),
   );
@@ -2968,13 +2967,13 @@ export type InvokeModelWithBidirectionalStreamResponse = {
 
 export const InvokeModelWithResponseStreamResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       body: ResponseStream,
       contentType: Schema_String,
-      performanceConfigLatency: Schema_optionalKey(
+      performanceConfigLatency: optionalKey(
         optionalRestJsonMember(PerformanceConfigLatency),
       ),
-      serviceTier: Schema_optionalKey(optionalRestJsonMember(ServiceTierType)),
+      serviceTier: optionalKey(optionalRestJsonMember(ServiceTierType)),
     }),
   );
 
@@ -2986,14 +2985,12 @@ export type InvokeModelWithResponseStreamResponse = {
 };
 
 export const GuardrailInvocationMetrics = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    guardrailProcessingLatency: Schema_optionalKey(
+  Struct({
+    guardrailProcessingLatency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    usage: Schema_optionalKey(optionalRestJsonMember(GuardrailUsage)),
-    guardrailCoverage: Schema_optionalKey(
-      optionalRestJsonMember(GuardrailCoverage),
-    ),
+    usage: optionalKey(optionalRestJsonMember(GuardrailUsage)),
+    guardrailCoverage: optionalKey(optionalRestJsonMember(GuardrailCoverage)),
   }).annotate({ identifier: "GuardrailInvocationMetrics" }),
 );
 
@@ -3005,39 +3002,39 @@ export type GuardrailInvocationMetrics = {
 
 export const GetAsyncInvokeResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       invocationArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
-        schemaPattern_6,
-      ),
-      modelArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern_7,
       ),
-      clientRequestToken: Schema_optionalKey(
+      modelArn: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_8,
+      ),
+      clientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-            schemaPattern_8,
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern_9,
           ),
         ),
       ),
       status: AsyncInvokeStatus,
-      failureMessage: Schema_optionalKey(
+      failureMessage: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMaxCodePoints(2048),
+            isMaxCodePoints(2048),
           ),
         ),
       ),
       submitTime: Schema_String.annotate({ format: "date-time" }),
-      lastModifiedTime: Schema_optionalKey(
+      lastModifiedTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      endTime: Schema_optionalKey(
+      endTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
       outputDataConfig: AsyncInvokeOutputDataConfig,
@@ -3057,29 +3054,26 @@ export type GetAsyncInvokeResponseContent = {
 };
 
 export const StartAsyncInvokeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientRequestToken: Schema_optionalKey(
+  Struct({
+    clientRequestToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
-          schemaPattern_8,
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_9,
         ),
       ),
     ),
     modelId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_5,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_6,
     ),
-    modelInput: Schema_Json.annotate({
-      expected: "JSON value",
-      format: "password",
-    }),
+    modelInput: Json.annotate({ expected: "JSON value", format: "password" }),
     outputDataConfig: AsyncInvokeOutputDataConfig,
-    tags: Schema_optionalKey(
+    tags: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
       ),
     ),
   }),
@@ -3088,45 +3082,45 @@ export const StartAsyncInvokeRequest = /* @__PURE__ */ initializeSchema(() =>
 export type StartAsyncInvokeRequest = {
   readonly clientRequestToken?: typeof Schema_String.Type;
   readonly modelId: typeof Schema_String.Type;
-  readonly modelInput: typeof Schema_Json.Type;
+  readonly modelInput: typeof Json.Type;
   readonly outputDataConfig: AsyncInvokeOutputDataConfig;
   readonly tags?: ReadonlyArray<Tag>;
 };
 
 export const AsyncInvokeSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     invocationArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern_6,
-    ),
-    modelArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_7,
     ),
-    clientRequestToken: Schema_optionalKey(
+    modelArn: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_8,
+    ),
+    clientRequestToken: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
-          schemaPattern_8,
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_9,
         ),
       ),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(AsyncInvokeStatus)),
-    failureMessage: Schema_optionalKey(
+    status: optionalKey(optionalRestJsonMember(AsyncInvokeStatus)),
+    failureMessage: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMaxCodePoints(2048),
+          isMaxCodePoints(2048),
         ),
       ),
     ),
     submitTime: Schema_String.annotate({ format: "date-time" }),
-    lastModifiedTime: Schema_optionalKey(
+    lastModifiedTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
     outputDataConfig: AsyncInvokeOutputDataConfig,
@@ -3147,11 +3141,11 @@ export type AsyncInvokeSummary = {
 
 export const InvokeModelWithBidirectionalStreamRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       modelId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
-        schemaPattern_9,
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_10,
       ),
       body: awsEventStreamInput(InvokeModelWithBidirectionalStreamInput),
     }),
@@ -3163,12 +3157,12 @@ export type InvokeModelWithBidirectionalStreamRequest = {
 };
 
 export const GuardrailContentBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: GuardrailTextBlock,
       }).annotate({ title: "text" }),
-      Schema_Struct({
+      Struct({
         image: GuardrailImageBlock,
       }).annotate({ title: "image" }),
     ],
@@ -3187,46 +3181,46 @@ export type GuardrailContentBlock =
     };
 
 export const TokenUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     inputTokens: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     outputTokens: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
     totalTokens: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
-    cacheReadInputTokens: Schema_optionalKey(
+    cacheReadInputTokens: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    cacheWriteInputTokens: Schema_optionalKey(
+    cacheWriteInputTokens: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    cacheDetails: Schema_optionalKey(
+    cacheDetails: optionalKey(
       optionalRestJsonMember(Schema_Array(CacheDetail)),
     ),
   }).annotate({ identifier: "TokenUsage" }),
@@ -3243,7 +3237,7 @@ export type TokenUsage = {
 
 export const GuardrailTopicPolicyAssessment = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       topics: Schema_Array(GuardrailTopic),
     }).annotate({ identifier: "GuardrailTopicPolicyAssessment" }),
 );
@@ -3254,7 +3248,7 @@ export type GuardrailTopicPolicyAssessment = {
 
 export const GuardrailContentPolicyAssessment =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       filters: Schema_Array(GuardrailContentFilter),
     }).annotate({ identifier: "GuardrailContentPolicyAssessment" }),
   );
@@ -3265,7 +3259,7 @@ export type GuardrailContentPolicyAssessment = {
 
 export const GuardrailWordPolicyAssessment = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       customWords: Schema_Array(GuardrailCustomWord),
       managedWordLists: Schema_Array(GuardrailManagedWord),
     }).annotate({ identifier: "GuardrailWordPolicyAssessment" }),
@@ -3278,7 +3272,7 @@ export type GuardrailWordPolicyAssessment = {
 
 export const GuardrailSensitiveInformationPolicyAssessment =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       piiEntities: Schema_Array(GuardrailPiiEntityFilter),
       regexes: Schema_Array(GuardrailRegexFilter),
     }).annotate({
@@ -3293,8 +3287,8 @@ export type GuardrailSensitiveInformationPolicyAssessment = {
 
 export const GuardrailContextualGroundingPolicyAssessment =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      filters: Schema_optionalKey(
+    Struct({
+      filters: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailContextualGroundingFilter),
         ),
@@ -3307,15 +3301,15 @@ export type GuardrailContextualGroundingPolicyAssessment = {
 };
 
 export const ContentBlockStart = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         toolUse: ToolUseBlockStart,
       }).annotate({ title: "toolUse" }),
-      Schema_Struct({
+      Struct({
         toolResult: ToolResultBlockStart,
       }).annotate({ title: "toolResult" }),
-      Schema_Struct({
+      Struct({
         image: ImageBlockStart,
       }).annotate({ title: "image" }),
     ],
@@ -3338,12 +3332,12 @@ export type ContentBlockStart =
 
 export const GuardrailConverseContentBlock = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           text: GuardrailConverseTextBlock,
         }).annotate({ title: "text" }),
-        Schema_Struct({
+        Struct({
           image: GuardrailConverseImageBlock,
         }).annotate({ title: "image" }),
       ],
@@ -3362,15 +3356,15 @@ export type GuardrailConverseContentBlock =
     };
 
 export const Tool = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         toolSpec: ToolSpecification,
       }).annotate({ title: "toolSpec" }),
-      Schema_Struct({
+      Struct({
         systemTool: SystemTool,
       }).annotate({ title: "systemTool" }),
-      Schema_Struct({
+      Struct({
         cachePoint: CachePointBlock,
       }).annotate({ title: "cachePoint" }),
     ],
@@ -3392,7 +3386,7 @@ export type Tool =
     };
 
 export const OutputFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: OutputFormatType,
     structure: OutputFormatStructure,
   }).annotate({ identifier: "OutputFormat" }),
@@ -3405,10 +3399,10 @@ export type OutputFormat = {
 
 export const GuardrailChecksContentFilterConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       categories: Schema_Array(
         GuardrailChecksContentFilterCategoryConfig,
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(5)),
+      ).check(isMinLength(1), isMaxLength(5)),
     }).annotate({ identifier: "GuardrailChecksContentFilterConfig" }),
   );
 
@@ -3418,7 +3412,7 @@ export type GuardrailChecksContentFilterConfig = {
 
 export const GuardrailChecksContentFilterResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       results: Schema_Array(GuardrailChecksContentFilterResultEntry),
     }).annotate({ identifier: "GuardrailChecksContentFilterResult" }),
   );
@@ -3429,10 +3423,10 @@ export type GuardrailChecksContentFilterResult = {
 
 export const GuardrailChecksPromptAttackConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       categories: Schema_Array(GuardrailChecksPromptAttackCategoryConfig).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(3),
+        isMinLength(1),
+        isMaxLength(3),
       ),
     }).annotate({ identifier: "GuardrailChecksPromptAttackConfig" }),
   );
@@ -3443,7 +3437,7 @@ export type GuardrailChecksPromptAttackConfig = {
 
 export const GuardrailChecksPromptAttackResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       results: Schema_Array(GuardrailChecksPromptAttackResultEntry),
     }).annotate({ identifier: "GuardrailChecksPromptAttackResult" }),
   );
@@ -3454,10 +3448,10 @@ export type GuardrailChecksPromptAttackResult = {
 
 export const GuardrailChecksSensitiveInformationConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       entities: Schema_Array(
         GuardrailChecksSensitiveInformationEntityConfig,
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(31)),
+      ).check(isMinLength(1), isMaxLength(31)),
     }).annotate({ identifier: "GuardrailChecksSensitiveInformationConfig" }),
   );
 
@@ -3467,9 +3461,9 @@ export type GuardrailChecksSensitiveInformationConfig = {
 
 export const GuardrailChecksSensitiveInformationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       results: Schema_Array(GuardrailChecksSensitiveInformationResultEntry),
-      truncated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      truncated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "GuardrailChecksSensitiveInformationResult" }),
   );
 
@@ -3479,10 +3473,10 @@ export type GuardrailChecksSensitiveInformationResult = {
 };
 
 export const ImageBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     format: ImageFormat,
     source: ImageSource,
-    error: Schema_optionalKey(optionalRestJsonMember(ErrorBlock)),
+    error: optionalKey(optionalRestJsonMember(ErrorBlock)),
   }).annotate({ identifier: "ImageBlock" }),
 );
 
@@ -3493,9 +3487,9 @@ export type ImageBlock = {
 };
 
 export const ImageBlockDelta = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    source: Schema_optionalKey(optionalRestJsonMember(ImageSource)),
-    error: Schema_optionalKey(optionalRestJsonMember(ErrorBlock)),
+  Struct({
+    source: optionalKey(optionalRestJsonMember(ImageSource)),
+    error: optionalKey(optionalRestJsonMember(ErrorBlock)),
   }).annotate({ identifier: "ImageBlockDelta" }),
 );
 
@@ -3505,7 +3499,7 @@ export type ImageBlockDelta = {
 };
 
 export const VideoBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     format: VideoFormat,
     source: VideoSource,
   }).annotate({ identifier: "VideoBlock" }),
@@ -3517,10 +3511,10 @@ export type VideoBlock = {
 };
 
 export const AudioBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     format: AudioFormat,
     source: AudioSource,
-    error: Schema_optionalKey(optionalRestJsonMember(ErrorBlock)),
+    error: optionalKey(optionalRestJsonMember(ErrorBlock)),
   }).annotate({ identifier: "AudioBlock" }),
 );
 
@@ -3531,21 +3525,18 @@ export type AudioBlock = {
 };
 
 export const DocumentBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    format: Schema_optionalKey(
+  Struct({
+    format: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<DocumentFormat> => DocumentFormat,
-        ).annotate({ default: "txt" }),
+        suspend((): Codec<DocumentFormat> => DocumentFormat).annotate({
+          default: "txt",
+        }),
       ),
     ),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(200),
-    ),
+    name: Schema_String.check(isMinLength(1), isMaxCodePoints(200)),
     source: DocumentSource,
-    context: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    citations: Schema_optionalKey(optionalRestJsonMember(CitationsConfig)),
+    context: optionalKey(optionalRestJsonMember(Schema_String)),
+    citations: optionalKey(optionalRestJsonMember(CitationsConfig)),
   }).annotate({ identifier: "DocumentBlock" }),
 );
 
@@ -3558,13 +3549,13 @@ export type DocumentBlock = {
 };
 
 export const CitationsDelta = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    title: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    source: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sourceContent: Schema_optionalKey(
+  Struct({
+    title: optionalKey(optionalRestJsonMember(Schema_String)),
+    source: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceContent: optionalKey(
       optionalRestJsonMember(Schema_Array(CitationSourceContentDelta)),
     ),
-    location: Schema_optionalKey(optionalRestJsonMember(CitationLocation)),
+    location: optionalKey(optionalRestJsonMember(CitationLocation)),
   }).annotate({ identifier: "CitationsDelta" }),
 );
 
@@ -3576,13 +3567,13 @@ export type CitationsDelta = {
 };
 
 export const Citation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    title: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    source: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sourceContent: Schema_optionalKey(
+  Struct({
+    title: optionalKey(optionalRestJsonMember(Schema_String)),
+    source: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceContent: optionalKey(
       optionalRestJsonMember(Schema_Array(CitationSourceContent)),
     ),
-    location: Schema_optionalKey(optionalRestJsonMember(CitationLocation)),
+    location: optionalKey(optionalRestJsonMember(CitationLocation)),
   }).annotate({ identifier: "Citation" }),
 );
 
@@ -3595,8 +3586,8 @@ export type Citation = {
 
 export const GuardrailAutomatedReasoningTranslationOption =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      translations: Schema_optionalKey(
+    Struct({
+      translations: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningTranslation),
         ),
@@ -3610,17 +3601,17 @@ export type GuardrailAutomatedReasoningTranslationOption = {
 
 export const GuardrailAutomatedReasoningValidFinding =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      translation: Schema_optionalKey(
+    Struct({
+      translation: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningTranslation),
       ),
-      claimsTrueScenario: Schema_optionalKey(
+      claimsTrueScenario: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningScenario),
       ),
-      supportingRules: Schema_optionalKey(
+      supportingRules: optionalKey(
         optionalRestJsonMember(Schema_Array(GuardrailAutomatedReasoningRule)),
       ),
-      logicWarning: Schema_optionalKey(
+      logicWarning: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningLogicWarning),
       ),
     }).annotate({ identifier: "GuardrailAutomatedReasoningValidFinding" }),
@@ -3635,14 +3626,14 @@ export type GuardrailAutomatedReasoningValidFinding = {
 
 export const GuardrailAutomatedReasoningInvalidFinding =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      translation: Schema_optionalKey(
+    Struct({
+      translation: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningTranslation),
       ),
-      contradictingRules: Schema_optionalKey(
+      contradictingRules: optionalKey(
         optionalRestJsonMember(Schema_Array(GuardrailAutomatedReasoningRule)),
       ),
-      logicWarning: Schema_optionalKey(
+      logicWarning: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningLogicWarning),
       ),
     }).annotate({ identifier: "GuardrailAutomatedReasoningInvalidFinding" }),
@@ -3656,17 +3647,17 @@ export type GuardrailAutomatedReasoningInvalidFinding = {
 
 export const GuardrailAutomatedReasoningSatisfiableFinding =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      translation: Schema_optionalKey(
+    Struct({
+      translation: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningTranslation),
       ),
-      claimsTrueScenario: Schema_optionalKey(
+      claimsTrueScenario: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningScenario),
       ),
-      claimsFalseScenario: Schema_optionalKey(
+      claimsFalseScenario: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningScenario),
       ),
-      logicWarning: Schema_optionalKey(
+      logicWarning: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningLogicWarning),
       ),
     }).annotate({
@@ -3683,14 +3674,14 @@ export type GuardrailAutomatedReasoningSatisfiableFinding = {
 
 export const GuardrailAutomatedReasoningImpossibleFinding =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      translation: Schema_optionalKey(
+    Struct({
+      translation: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningTranslation),
       ),
-      contradictingRules: Schema_optionalKey(
+      contradictingRules: optionalKey(
         optionalRestJsonMember(Schema_Array(GuardrailAutomatedReasoningRule)),
       ),
-      logicWarning: Schema_optionalKey(
+      logicWarning: optionalKey(
         optionalRestJsonMember(GuardrailAutomatedReasoningLogicWarning),
       ),
     }).annotate({ identifier: "GuardrailAutomatedReasoningImpossibleFinding" }),
@@ -3704,17 +3695,17 @@ export type GuardrailAutomatedReasoningImpossibleFinding = {
 
 export const ListAsyncInvokesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-            schemaPattern_10,
+            isMinLength(1),
+            isMaxCodePoints(2048),
+            schemaPattern_11,
           ),
         ),
       ),
-      asyncInvokeSummaries: Schema_optionalKey(
+      asyncInvokeSummaries: optionalKey(
         optionalRestJsonMember(Schema_Array(AsyncInvokeSummary)),
       ),
     }),
@@ -3726,17 +3717,15 @@ export type ListAsyncInvokesResponseContent = {
 };
 
 export const ApplyGuardrailRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     guardrailIdentifier: Schema_String.check(
-      Schema_isMaxCodePoints(2048),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     guardrailVersion: Schema_String.check(schemaPattern_2),
     source: GuardrailContentSource,
     content: Schema_Array(GuardrailContentBlock),
-    outputScope: Schema_optionalKey(
-      optionalRestJsonMember(GuardrailOutputScope),
-    ),
+    outputScope: optionalKey(optionalRestJsonMember(GuardrailOutputScope)),
   }),
 );
 
@@ -3749,11 +3738,11 @@ export type ApplyGuardrailRequest = {
 };
 
 export const ContentBlockStartEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     start: ContentBlockStart,
     contentBlockIndex: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -3766,15 +3755,15 @@ export type ContentBlockStartEvent = {
 };
 
 export const SystemContentBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        text: Schema_String.check(Schema_isMinLength(1)),
+      Struct({
+        text: Schema_String.check(isMinLength(1)),
       }).annotate({ title: "text" }),
-      Schema_Struct({
+      Struct({
         guardContent: GuardrailConverseContentBlock,
       }).annotate({ title: "guardContent" }),
-      Schema_Struct({
+      Struct({
         cachePoint: CachePointBlock,
       }).annotate({ title: "cachePoint" }),
     ],
@@ -3796,9 +3785,9 @@ export type SystemContentBlock =
     };
 
 export const ToolConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    tools: Schema_Array(Tool).check(Schema_isMinLength(1)),
-    toolChoice: Schema_optionalKey(optionalRestJsonMember(ToolChoice)),
+  Struct({
+    tools: Schema_Array(Tool).check(isMinLength(1)),
+    toolChoice: optionalKey(optionalRestJsonMember(ToolChoice)),
   }).annotate({ identifier: "ToolConfiguration" }),
 );
 
@@ -3808,10 +3797,10 @@ export type ToolConfiguration = {
 };
 
 export const OutputConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    textFormat: Schema_optionalKey(optionalRestJsonMember(OutputFormat)),
-    effort: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMaxCodePoints(16))),
+  Struct({
+    textFormat: optionalKey(optionalRestJsonMember(OutputFormat)),
+    effort: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(16))),
     ),
   }).annotate({ identifier: "OutputConfig" }),
 );
@@ -3822,14 +3811,14 @@ export type OutputConfig = {
 };
 
 export const GuardrailChecksConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    contentFilter: Schema_optionalKey(
+  Struct({
+    contentFilter: optionalKey(
       optionalRestJsonMember(GuardrailChecksContentFilterConfig),
     ),
-    promptAttack: Schema_optionalKey(
+    promptAttack: optionalKey(
       optionalRestJsonMember(GuardrailChecksPromptAttackConfig),
     ),
-    sensitiveInformation: Schema_optionalKey(
+    sensitiveInformation: optionalKey(
       optionalRestJsonMember(GuardrailChecksSensitiveInformationConfig),
     ),
   }).annotate({ identifier: "GuardrailChecksConfig" }),
@@ -3842,14 +3831,14 @@ export type GuardrailChecksConfig = {
 };
 
 export const GuardrailChecksResults = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    contentFilter: Schema_optionalKey(
+  Struct({
+    contentFilter: optionalKey(
       optionalRestJsonMember(GuardrailChecksContentFilterResult),
     ),
-    promptAttack: Schema_optionalKey(
+    promptAttack: optionalKey(
       optionalRestJsonMember(GuardrailChecksPromptAttackResult),
     ),
-    sensitiveInformation: Schema_optionalKey(
+    sensitiveInformation: optionalKey(
       optionalRestJsonMember(GuardrailChecksSensitiveInformationResult),
     ),
   }).annotate({ identifier: "GuardrailChecksResults" }),
@@ -3862,24 +3851,24 @@ export type GuardrailChecksResults = {
 };
 
 export const ToolResultContentBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
-        json: Schema_Json.annotate({ expected: "JSON value" }),
+      Struct({
+        json: Json.annotate({ expected: "JSON value" }),
       }).annotate({ title: "json" }),
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
-      Schema_Struct({
+      Struct({
         image: ImageBlock,
       }).annotate({ title: "image" }),
-      Schema_Struct({
+      Struct({
         document: DocumentBlock,
       }).annotate({ title: "document" }),
-      Schema_Struct({
+      Struct({
         video: VideoBlock,
       }).annotate({ title: "video" }),
-      Schema_Struct({
+      Struct({
         searchResult: SearchResultBlock,
       }).annotate({ title: "searchResult" }),
     ],
@@ -3891,7 +3880,7 @@ export const ToolResultContentBlock = /* @__PURE__ */ initializeSchema(() =>
 
 export type ToolResultContentBlock =
   | {
-      readonly json: typeof Schema_Json.Type;
+      readonly json: typeof Json.Type;
     }
   | {
       readonly text: typeof Schema_String.Type;
@@ -3910,24 +3899,24 @@ export type ToolResultContentBlock =
     };
 
 export const ContentBlockDelta = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
-      Schema_Struct({
+      Struct({
         toolUse: ToolUseBlockDelta,
       }).annotate({ title: "toolUse" }),
-      Schema_Struct({
+      Struct({
         toolResult: Schema_Array(ToolResultBlockDelta),
       }).annotate({ title: "toolResult" }),
-      Schema_Struct({
+      Struct({
         reasoningContent: ReasoningContentBlockDelta,
       }).annotate({ title: "reasoningContent" }),
-      Schema_Struct({
+      Struct({
         citation: CitationsDelta,
       }).annotate({ title: "citation" }),
-      Schema_Struct({
+      Struct({
         image: ImageBlockDelta,
       }).annotate({ title: "image" }),
     ],
@@ -3958,13 +3947,11 @@ export type ContentBlockDelta =
     };
 
 export const CitationsContentBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    content: Schema_optionalKey(
+  Struct({
+    content: optionalKey(
       optionalRestJsonMember(Schema_Array(CitationGeneratedContent)),
     ),
-    citations: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Citation)),
-    ),
+    citations: optionalKey(optionalRestJsonMember(Schema_Array(Citation))),
   }).annotate({ identifier: "CitationsContentBlock" }),
 );
 
@@ -3975,18 +3962,18 @@ export type CitationsContentBlock = {
 
 export const GuardrailAutomatedReasoningTranslationAmbiguousFinding =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      options: Schema_optionalKey(
+    Struct({
+      options: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningTranslationOption).check(
-            Schema_isMaxLength(2),
+            isMaxLength(2),
           ),
         ),
       ),
-      differenceScenarios: Schema_optionalKey(
+      differenceScenarios: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningScenario).check(
-            Schema_isMaxLength(2),
+            isMaxLength(2),
           ),
         ),
       ),
@@ -4002,10 +3989,8 @@ export type GuardrailAutomatedReasoningTranslationAmbiguousFinding = {
 
 export const InvokeGuardrailChecksRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      messages: Schema_Array(GuardrailChecksMessage).check(
-        Schema_isMinLength(1),
-      ),
+    Struct({
+      messages: Schema_Array(GuardrailChecksMessage).check(isMinLength(1)),
       checks: GuardrailChecksConfig,
     }),
 );
@@ -4017,7 +4002,7 @@ export type InvokeGuardrailChecksRequest = {
 
 export const InvokeGuardrailChecksResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       results: GuardrailChecksResults,
       usage: GuardrailChecksUsageResults,
     }),
@@ -4029,15 +4014,15 @@ export type InvokeGuardrailChecksResponseContent = {
 };
 
 export const ToolResultBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     toolUseId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_20,
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_21,
     ),
     content: Schema_Array(ToolResultContentBlock),
-    status: Schema_optionalKey(optionalRestJsonMember(ToolResultStatus)),
-    type: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(ToolResultStatus)),
+    type: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ToolResultBlock" }),
 );
 
@@ -4049,11 +4034,11 @@ export type ToolResultBlock = {
 };
 
 export const ContentBlockDeltaEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     delta: ContentBlockDelta,
     contentBlockIndex: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -4067,28 +4052,28 @@ export type ContentBlockDeltaEvent = {
 
 export const GuardrailAutomatedReasoningFinding =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           valid: GuardrailAutomatedReasoningValidFinding,
         }).annotate({ title: "valid" }),
-        Schema_Struct({
+        Struct({
           invalid: GuardrailAutomatedReasoningInvalidFinding,
         }).annotate({ title: "invalid" }),
-        Schema_Struct({
+        Struct({
           satisfiable: GuardrailAutomatedReasoningSatisfiableFinding,
         }).annotate({ title: "satisfiable" }),
-        Schema_Struct({
+        Struct({
           impossible: GuardrailAutomatedReasoningImpossibleFinding,
         }).annotate({ title: "impossible" }),
-        Schema_Struct({
+        Struct({
           translationAmbiguous:
             GuardrailAutomatedReasoningTranslationAmbiguousFinding,
         }).annotate({ title: "translationAmbiguous" }),
-        Schema_Struct({
+        Struct({
           tooComplex: GuardrailAutomatedReasoningTooComplexFinding,
         }).annotate({ title: "tooComplex" }),
-        Schema_Struct({
+        Struct({
           noTranslations: GuardrailAutomatedReasoningNoTranslationsFinding,
         }).annotate({ title: "noTranslations" }),
       ],
@@ -4122,48 +4107,48 @@ export type GuardrailAutomatedReasoningFinding =
     };
 
 export const ContentBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         text: Schema_String,
       }).annotate({ title: "text" }),
-      Schema_Struct({
+      Struct({
         image: ImageBlock,
       }).annotate({ title: "image" }),
-      Schema_Struct({
+      Struct({
         document: DocumentBlock,
       }).annotate({ title: "document" }),
-      Schema_Struct({
+      Struct({
         video: VideoBlock,
       }).annotate({ title: "video" }),
-      Schema_Struct({
+      Struct({
         audio: AudioBlock,
       }).annotate({ title: "audio" }),
-      Schema_Struct({
+      Struct({
         toolUse: ToolUseBlock,
       }).annotate({ title: "toolUse" }),
-      Schema_Struct({
+      Struct({
         toolResult: ToolResultBlock,
       }).annotate({ title: "toolResult" }),
-      Schema_Struct({
+      Struct({
         guardContent: GuardrailConverseContentBlock,
       }).annotate({ title: "guardContent" }),
-      Schema_Struct({
+      Struct({
         cachePoint: CachePointBlock,
       }).annotate({ title: "cachePoint" }),
-      Schema_Struct({
+      Struct({
         reasoningContent: ReasoningContentBlock,
       }).annotate({ title: "reasoningContent" }),
-      Schema_Struct({
+      Struct({
         citationsContent: CitationsContentBlock,
       }).annotate({ title: "citationsContent" }),
-      Schema_Struct({
+      Struct({
         searchResult: SearchResultBlock,
       }).annotate({ title: "searchResult" }),
-      Schema_Struct({
+      Struct({
         toolAddition: ToolAdditionBlock,
       }).annotate({ title: "toolAddition" }),
-      Schema_Struct({
+      Struct({
         toolRemoval: ToolRemovalBlock,
       }).annotate({ title: "toolRemoval" }),
     ],
@@ -4219,8 +4204,8 @@ export type ContentBlock =
 
 export const GuardrailAutomatedReasoningPolicyAssessment =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      findings: Schema_optionalKey(
+    Struct({
+      findings: optionalKey(
         optionalRestJsonMember(
           Schema_Array(GuardrailAutomatedReasoningFinding),
         ),
@@ -4233,7 +4218,7 @@ export type GuardrailAutomatedReasoningPolicyAssessment = {
 };
 
 export const Message = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     role: ConversationRole,
     content: Schema_Array(ContentBlock),
   }).annotate({ identifier: "Message" }),
@@ -4245,29 +4230,29 @@ export type Message = {
 };
 
 export const GuardrailAssessment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    topicPolicy: Schema_optionalKey(
+  Struct({
+    topicPolicy: optionalKey(
       optionalRestJsonMember(GuardrailTopicPolicyAssessment),
     ),
-    contentPolicy: Schema_optionalKey(
+    contentPolicy: optionalKey(
       optionalRestJsonMember(GuardrailContentPolicyAssessment),
     ),
-    wordPolicy: Schema_optionalKey(
+    wordPolicy: optionalKey(
       optionalRestJsonMember(GuardrailWordPolicyAssessment),
     ),
-    sensitiveInformationPolicy: Schema_optionalKey(
+    sensitiveInformationPolicy: optionalKey(
       optionalRestJsonMember(GuardrailSensitiveInformationPolicyAssessment),
     ),
-    contextualGroundingPolicy: Schema_optionalKey(
+    contextualGroundingPolicy: optionalKey(
       optionalRestJsonMember(GuardrailContextualGroundingPolicyAssessment),
     ),
-    automatedReasoningPolicy: Schema_optionalKey(
+    automatedReasoningPolicy: optionalKey(
       optionalRestJsonMember(GuardrailAutomatedReasoningPolicyAssessment),
     ),
-    invocationMetrics: Schema_optionalKey(
+    invocationMetrics: optionalKey(
       optionalRestJsonMember(GuardrailInvocationMetrics),
     ),
-    appliedGuardrailDetails: Schema_optionalKey(
+    appliedGuardrailDetails: optionalKey(
       optionalRestJsonMember(AppliedGuardrailDetails),
     ),
   }).annotate({ identifier: "GuardrailAssessment" }),
@@ -4285,47 +4270,49 @@ export type GuardrailAssessment = {
 };
 
 export const ConverseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     modelId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
-    messages: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Message))),
-    system: Schema_optionalKey(
+    messages: optionalKey(optionalRestJsonMember(Schema_Array(Message))),
+    system: optionalKey(
       optionalRestJsonMember(Schema_Array(SystemContentBlock)),
     ),
-    inferenceConfig: Schema_optionalKey(
+    inferenceConfig: optionalKey(
       optionalRestJsonMember(InferenceConfiguration),
     ),
-    toolConfig: Schema_optionalKey(optionalRestJsonMember(ToolConfiguration)),
-    guardrailConfig: Schema_optionalKey(
+    toolConfig: optionalKey(optionalRestJsonMember(ToolConfiguration)),
+    guardrailConfig: optionalKey(
       optionalRestJsonMember(GuardrailConfiguration),
     ),
-    additionalModelRequestFields: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Json.annotate({ expected: "JSON value" })),
-    ),
-    promptVariables: Schema_optionalKey(
-      optionalRestJsonMember(PromptVariableMap),
-    ),
-    additionalModelResponseFieldPaths: Schema_optionalKey(
+    projectIdentifier: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
-        ).check(Schema_isMaxLength(10)),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_5,
+        ),
       ),
     ),
-    requestMetadata: Schema_optionalKey(
-      optionalRestJsonMember(RequestMetadata),
+    additionalModelRequestFields: optionalKey(
+      optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
     ),
-    performanceConfig: Schema_optionalKey(
+    promptVariables: optionalKey(optionalRestJsonMember(PromptVariableMap)),
+    additionalModelResponseFieldPaths: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ).check(isMaxLength(10)),
+      ),
+    ),
+    requestMetadata: optionalKey(optionalRestJsonMember(RequestMetadata)),
+    performanceConfig: optionalKey(
       optionalRestJsonMember(PerformanceConfiguration),
     ),
-    serviceTier: Schema_optionalKey(optionalRestJsonMember(ServiceTier)),
-    outputConfig: Schema_optionalKey(optionalRestJsonMember(OutputConfig)),
+    serviceTier: optionalKey(optionalRestJsonMember(ServiceTier)),
+    outputConfig: optionalKey(optionalRestJsonMember(OutputConfig)),
   }),
 );
 
@@ -4336,7 +4323,8 @@ export type ConverseRequest = {
   readonly inferenceConfig?: InferenceConfiguration;
   readonly toolConfig?: ToolConfiguration;
   readonly guardrailConfig?: GuardrailConfiguration;
-  readonly additionalModelRequestFields?: typeof Schema_Json.Type;
+  readonly projectIdentifier?: typeof Schema_String.Type;
+  readonly additionalModelRequestFields?: typeof Json.Type;
   readonly promptVariables?: PromptVariableMap;
   readonly additionalModelResponseFieldPaths?: ReadonlyArray<
     typeof Schema_String.Type
@@ -4348,47 +4336,49 @@ export type ConverseRequest = {
 };
 
 export const ConverseStreamRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     modelId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
-    messages: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Message))),
-    system: Schema_optionalKey(
+    messages: optionalKey(optionalRestJsonMember(Schema_Array(Message))),
+    system: optionalKey(
       optionalRestJsonMember(Schema_Array(SystemContentBlock)),
     ),
-    inferenceConfig: Schema_optionalKey(
+    inferenceConfig: optionalKey(
       optionalRestJsonMember(InferenceConfiguration),
     ),
-    toolConfig: Schema_optionalKey(optionalRestJsonMember(ToolConfiguration)),
-    guardrailConfig: Schema_optionalKey(
+    toolConfig: optionalKey(optionalRestJsonMember(ToolConfiguration)),
+    guardrailConfig: optionalKey(
       optionalRestJsonMember(GuardrailStreamConfiguration),
     ),
-    additionalModelRequestFields: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Json.annotate({ expected: "JSON value" })),
-    ),
-    promptVariables: Schema_optionalKey(
-      optionalRestJsonMember(PromptVariableMap),
-    ),
-    additionalModelResponseFieldPaths: Schema_optionalKey(
+    projectIdentifier: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
-        ).check(Schema_isMaxLength(10)),
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_5,
+        ),
       ),
     ),
-    requestMetadata: Schema_optionalKey(
-      optionalRestJsonMember(RequestMetadata),
+    additionalModelRequestFields: optionalKey(
+      optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
     ),
-    performanceConfig: Schema_optionalKey(
+    promptVariables: optionalKey(optionalRestJsonMember(PromptVariableMap)),
+    additionalModelResponseFieldPaths: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ).check(isMaxLength(10)),
+      ),
+    ),
+    requestMetadata: optionalKey(optionalRestJsonMember(RequestMetadata)),
+    performanceConfig: optionalKey(
       optionalRestJsonMember(PerformanceConfiguration),
     ),
-    serviceTier: Schema_optionalKey(optionalRestJsonMember(ServiceTier)),
-    outputConfig: Schema_optionalKey(optionalRestJsonMember(OutputConfig)),
+    serviceTier: optionalKey(optionalRestJsonMember(ServiceTier)),
+    outputConfig: optionalKey(optionalRestJsonMember(OutputConfig)),
   }),
 );
 
@@ -4399,7 +4389,8 @@ export type ConverseStreamRequest = {
   readonly inferenceConfig?: InferenceConfiguration;
   readonly toolConfig?: ToolConfiguration;
   readonly guardrailConfig?: GuardrailStreamConfiguration;
-  readonly additionalModelRequestFields?: typeof Schema_Json.Type;
+  readonly projectIdentifier?: typeof Schema_String.Type;
+  readonly additionalModelRequestFields?: typeof Json.Type;
   readonly promptVariables?: PromptVariableMap;
   readonly additionalModelResponseFieldPaths?: ReadonlyArray<
     typeof Schema_String.Type
@@ -4411,9 +4402,9 @@ export type ConverseStreamRequest = {
 };
 
 export const ConverseOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         message: Message,
       }).annotate({ title: "message" }),
     ],
@@ -4428,14 +4419,14 @@ export type ConverseOutput = {
 };
 
 export const ConverseTokensRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    messages: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Message))),
-    system: Schema_optionalKey(
+  Struct({
+    messages: optionalKey(optionalRestJsonMember(Schema_Array(Message))),
+    system: optionalKey(
       optionalRestJsonMember(Schema_Array(SystemContentBlock)),
     ),
-    toolConfig: Schema_optionalKey(optionalRestJsonMember(ToolConfiguration)),
-    additionalModelRequestFields: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Json.annotate({ expected: "JSON value" })),
+    toolConfig: optionalKey(optionalRestJsonMember(ToolConfiguration)),
+    additionalModelRequestFields: optionalKey(
+      optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
     ),
   }).annotate({ identifier: "ConverseTokensRequest" }),
 );
@@ -4444,20 +4435,18 @@ export type ConverseTokensRequest = {
   readonly messages?: ReadonlyArray<Message>;
   readonly system?: ReadonlyArray<SystemContentBlock>;
   readonly toolConfig?: ToolConfiguration;
-  readonly additionalModelRequestFields?: typeof Schema_Json.Type;
+  readonly additionalModelRequestFields?: typeof Json.Type;
 };
 
 export const ApplyGuardrailResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       usage: GuardrailUsage,
       action: GuardrailAction,
-      actionReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      actionReason: optionalKey(optionalRestJsonMember(Schema_String)),
       outputs: Schema_Array(GuardrailOutputContent),
       assessments: Schema_Array(GuardrailAssessment),
-      guardrailCoverage: Schema_optionalKey(
-        optionalRestJsonMember(GuardrailCoverage),
-      ),
+      guardrailCoverage: optionalKey(optionalRestJsonMember(GuardrailCoverage)),
     }),
 );
 
@@ -4472,7 +4461,7 @@ export type ApplyGuardrailResponseContent = {
 
 export const GuardrailAssessmentMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, GuardrailAssessment).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "GuardrailAssessmentMap",
       expected: "an object with property names matching the schema",
     }),
@@ -4485,7 +4474,7 @@ export type GuardrailAssessmentMap = Readonly<
 
 export const GuardrailAssessmentListMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_Array(GuardrailAssessment)).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "GuardrailAssessmentListMap",
       expected: "an object with property names matching the schema",
     }),
@@ -4497,12 +4486,12 @@ export type GuardrailAssessmentListMap = Readonly<
 >;
 
 export const CountTokensInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         invokeModel: InvokeModelTokensRequest,
       }).annotate({ title: "invokeModel" }),
-      Schema_Struct({
+      Struct({
         converse: ConverseTokensRequest,
       }).annotate({ title: "converse" }),
     ],
@@ -4521,17 +4510,17 @@ export type CountTokensInput =
     };
 
 export const GuardrailTraceAssessment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    modelOutput: Schema_optionalKey(
+  Struct({
+    modelOutput: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    inputAssessment: Schema_optionalKey(
+    inputAssessment: optionalKey(
       optionalRestJsonMember(GuardrailAssessmentMap),
     ),
-    outputAssessments: Schema_optionalKey(
+    outputAssessments: optionalKey(
       optionalRestJsonMember(GuardrailAssessmentListMap),
     ),
-    actionReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    actionReason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "GuardrailTraceAssessment" }),
 );
 
@@ -4543,11 +4532,11 @@ export type GuardrailTraceAssessment = {
 };
 
 export const CountTokensRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     modelId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-      schemaPattern_5,
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_6,
     ),
     input: CountTokensInput,
   }),
@@ -4559,11 +4548,9 @@ export type CountTokensRequest = {
 };
 
 export const ConverseTrace = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    guardrail: Schema_optionalKey(
-      optionalRestJsonMember(GuardrailTraceAssessment),
-    ),
-    promptRouter: Schema_optionalKey(optionalRestJsonMember(PromptRouterTrace)),
+  Struct({
+    guardrail: optionalKey(optionalRestJsonMember(GuardrailTraceAssessment)),
+    promptRouter: optionalKey(optionalRestJsonMember(PromptRouterTrace)),
   }).annotate({ identifier: "ConverseTrace" }),
 );
 
@@ -4573,11 +4560,9 @@ export type ConverseTrace = {
 };
 
 export const ConverseStreamTrace = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    guardrail: Schema_optionalKey(
-      optionalRestJsonMember(GuardrailTraceAssessment),
-    ),
-    promptRouter: Schema_optionalKey(optionalRestJsonMember(PromptRouterTrace)),
+  Struct({
+    guardrail: optionalKey(optionalRestJsonMember(GuardrailTraceAssessment)),
+    promptRouter: optionalKey(optionalRestJsonMember(PromptRouterTrace)),
   }).annotate({ identifier: "ConverseStreamTrace" }),
 );
 
@@ -4587,19 +4572,19 @@ export type ConverseStreamTrace = {
 };
 
 export const ConverseResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     output: ConverseOutput,
     stopReason: StopReason,
     usage: TokenUsage,
     metrics: ConverseMetrics,
-    additionalModelResponseFields: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Json.annotate({ expected: "JSON value" })),
+    additionalModelResponseFields: optionalKey(
+      optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
     ),
-    trace: Schema_optionalKey(optionalRestJsonMember(ConverseTrace)),
-    performanceConfig: Schema_optionalKey(
+    trace: optionalKey(optionalRestJsonMember(ConverseTrace)),
+    performanceConfig: optionalKey(
       optionalRestJsonMember(PerformanceConfiguration),
     ),
-    serviceTier: Schema_optionalKey(optionalRestJsonMember(ServiceTier)),
+    serviceTier: optionalKey(optionalRestJsonMember(ServiceTier)),
   }),
 );
 
@@ -4608,7 +4593,7 @@ export type ConverseResponseContent = {
   readonly stopReason: StopReason;
   readonly usage: TokenUsage;
   readonly metrics: ConverseMetrics;
-  readonly additionalModelResponseFields?: typeof Schema_Json.Type;
+  readonly additionalModelResponseFields?: typeof Json.Type;
   readonly trace?: ConverseTrace;
   readonly performanceConfig?: PerformanceConfiguration;
   readonly serviceTier?: ServiceTier;
@@ -4616,14 +4601,14 @@ export type ConverseResponseContent = {
 
 export const ConverseStreamMetadataEvent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       usage: TokenUsage,
       metrics: ConverseStreamMetrics,
-      trace: Schema_optionalKey(optionalRestJsonMember(ConverseStreamTrace)),
-      performanceConfig: Schema_optionalKey(
+      trace: optionalKey(optionalRestJsonMember(ConverseStreamTrace)),
+      performanceConfig: optionalKey(
         optionalRestJsonMember(PerformanceConfiguration),
       ),
-      serviceTier: Schema_optionalKey(optionalRestJsonMember(ServiceTier)),
+      serviceTier: optionalKey(optionalRestJsonMember(ServiceTier)),
     }).annotate({ identifier: "ConverseStreamMetadataEvent" }),
 );
 
@@ -4636,39 +4621,39 @@ export type ConverseStreamMetadataEvent = {
 };
 
 export const ConverseStreamOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         messageStart: MessageStartEvent,
       }).annotate({ title: "messageStart" }),
-      Schema_Struct({
+      Struct({
         contentBlockStart: ContentBlockStartEvent,
       }).annotate({ title: "contentBlockStart" }),
-      Schema_Struct({
+      Struct({
         contentBlockDelta: ContentBlockDeltaEvent,
       }).annotate({ title: "contentBlockDelta" }),
-      Schema_Struct({
+      Struct({
         contentBlockStop: ContentBlockStopEvent,
       }).annotate({ title: "contentBlockStop" }),
-      Schema_Struct({
+      Struct({
         messageStop: MessageStopEvent,
       }).annotate({ title: "messageStop" }),
-      Schema_Struct({
+      Struct({
         metadata: ConverseStreamMetadataEvent,
       }).annotate({ title: "metadata" }),
-      Schema_Struct({
+      Struct({
         internalServerException: InternalServerException,
       }).annotate({ title: "internalServerException" }),
-      Schema_Struct({
+      Struct({
         modelStreamErrorException: ModelStreamErrorException,
       }).annotate({ title: "modelStreamErrorException" }),
-      Schema_Struct({
+      Struct({
         validationException: ValidationException,
       }).annotate({ title: "validationException" }),
-      Schema_Struct({
+      Struct({
         throttlingException: ThrottlingException,
       }).annotate({ title: "throttlingException" }),
-      Schema_Struct({
+      Struct({
         serviceUnavailableException: ServiceUnavailableException,
       }).annotate({ title: "serviceUnavailableException" }),
     ],
@@ -4714,8 +4699,8 @@ export type ConverseStreamOutput =
     };
 
 export const ConverseStreamResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    stream: Schema_optionalKey(optionalRestJsonMember(ConverseStreamOutput)),
+  Struct({
+    stream: optionalKey(optionalRestJsonMember(ConverseStreamOutput)),
   }),
 );
 

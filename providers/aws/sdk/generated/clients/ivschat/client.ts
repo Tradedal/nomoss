@@ -3,47 +3,47 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateChatTokenRequest as Schemas_CreateChatTokenRequest,
-  CreateChatTokenResponseContent as Schemas_CreateChatTokenResponseContent,
-  CreateLoggingConfigurationRequest as Schemas_CreateLoggingConfigurationRequest,
-  CreateLoggingConfigurationResponseContent as Schemas_CreateLoggingConfigurationResponseContent,
-  CreateRoomRequest as Schemas_CreateRoomRequest,
-  CreateRoomResponseContent as Schemas_CreateRoomResponseContent,
-  DeleteLoggingConfigurationRequest as Schemas_DeleteLoggingConfigurationRequest,
-  DeleteMessageRequest as Schemas_DeleteMessageRequest,
-  DeleteMessageResponseContent as Schemas_DeleteMessageResponseContent,
-  DeleteRoomRequest as Schemas_DeleteRoomRequest,
-  DisconnectUserRequest as Schemas_DisconnectUserRequest,
-  GetLoggingConfigurationRequest as Schemas_GetLoggingConfigurationRequest,
-  GetLoggingConfigurationResponseContent as Schemas_GetLoggingConfigurationResponseContent,
-  GetRoomRequest as Schemas_GetRoomRequest,
-  GetRoomResponseContent as Schemas_GetRoomResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListLoggingConfigurationsRequest as Schemas_ListLoggingConfigurationsRequest,
-  ListLoggingConfigurationsResponseContent as Schemas_ListLoggingConfigurationsResponseContent,
-  ListRoomsRequest as Schemas_ListRoomsRequest,
-  ListRoomsResponseContent as Schemas_ListRoomsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PendingVerification as Schemas_PendingVerification,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SendEventRequest as Schemas_SendEventRequest,
-  SendEventResponseContent as Schemas_SendEventResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateLoggingConfigurationRequest as Schemas_UpdateLoggingConfigurationRequest,
-  UpdateLoggingConfigurationResponseContent as Schemas_UpdateLoggingConfigurationResponseContent,
-  UpdateRoomRequest as Schemas_UpdateRoomRequest,
-  UpdateRoomResponseContent as Schemas_UpdateRoomResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateChatTokenRequest,
+  CreateChatTokenResponseContent,
+  CreateLoggingConfigurationRequest,
+  CreateLoggingConfigurationResponseContent,
+  CreateRoomRequest,
+  CreateRoomResponseContent,
+  DeleteLoggingConfigurationRequest,
+  DeleteMessageRequest,
+  DeleteMessageResponseContent,
+  DeleteRoomRequest,
+  DisconnectUserRequest,
+  GetLoggingConfigurationRequest,
+  GetLoggingConfigurationResponseContent,
+  GetRoomRequest,
+  GetRoomResponseContent,
+  InternalServerException,
+  ListLoggingConfigurationsRequest,
+  ListLoggingConfigurationsResponseContent,
+  ListRoomsRequest,
+  ListRoomsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  PendingVerification,
+  ResourceNotFoundException,
+  SendEventRequest,
+  SendEventResponseContent,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateLoggingConfigurationRequest,
+  UpdateLoggingConfigurationResponseContent,
+  UpdateRoomRequest,
+  UpdateRoomResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const ivsChatService: AwsServiceDefinition = {
@@ -176,49 +176,49 @@ export const ivsChatService: AwsServiceDefinition = {
 const ivsChatErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const ivsChatErrorPendingVerification = {
   name: "PendingVerification",
   retryable: null,
-  schema: Schemas_PendingVerification,
+  schema: PendingVerification,
 };
 
 const ivsChatErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const ivsChatErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const ivsChatErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const ivsChatErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const ivsChatErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const ivsChatErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const createChatTokenOperation = () =>
@@ -230,8 +230,8 @@ const createChatTokenOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateChatTokenRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateChatTokenRequest.mapFields(
+        pick([
           "roomIdentifier",
           "sessionDurationInMinutes",
           "capabilities",
@@ -240,8 +240,8 @@ const createChatTokenOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateChatTokenRequest,
-    output: Schemas_CreateChatTokenResponseContent,
+    input: CreateChatTokenRequest,
+    output: CreateChatTokenResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorPendingVerification,
@@ -259,12 +259,12 @@ const createLoggingConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateLoggingConfigurationRequest.mapFields(
-        FxStruct_pick(["destinationConfiguration", "name", "tags"]),
+      payload: CreateLoggingConfigurationRequest.mapFields(
+        pick(["destinationConfiguration", "name", "tags"]),
       ),
     },
-    input: Schemas_CreateLoggingConfigurationRequest,
-    output: Schemas_CreateLoggingConfigurationResponseContent,
+    input: CreateLoggingConfigurationRequest,
+    output: CreateLoggingConfigurationResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorConflictException,
@@ -284,8 +284,8 @@ const createRoomOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateRoomRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateRoomRequest.mapFields(
+        pick([
           "maximumMessageRatePerSecond",
           "messageReviewHandler",
           "name",
@@ -295,8 +295,8 @@ const createRoomOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateRoomRequest,
-    output: Schemas_CreateRoomResponseContent,
+    input: CreateRoomRequest,
+    output: CreateRoomResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorConflictException,
@@ -316,12 +316,12 @@ const deleteLoggingConfigurationOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteLoggingConfigurationRequest.mapFields(
-        FxStruct_pick(["identifier"]),
+      payload: DeleteLoggingConfigurationRequest.mapFields(
+        pick(["identifier"]),
       ),
     },
-    input: Schemas_DeleteLoggingConfigurationRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteLoggingConfigurationRequest,
+    output: Empty(204),
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorConflictException,
@@ -340,12 +340,12 @@ const deleteMessageOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteMessageRequest.mapFields(
-        FxStruct_pick(["roomIdentifier", "reason", "id"]),
+      payload: DeleteMessageRequest.mapFields(
+        pick(["roomIdentifier", "reason", "id"]),
       ),
     },
-    input: Schemas_DeleteMessageRequest,
-    output: Schemas_DeleteMessageResponseContent,
+    input: DeleteMessageRequest,
+    output: DeleteMessageResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorPendingVerification,
@@ -364,12 +364,10 @@ const deleteRoomOperation = () =>
       status: 204,
     },
     requestFields: {
-      payload: Schemas_DeleteRoomRequest.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
+      payload: DeleteRoomRequest.mapFields(pick(["identifier"])),
     },
-    input: Schemas_DeleteRoomRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteRoomRequest,
+    output: Empty(204),
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorPendingVerification,
@@ -387,12 +385,12 @@ const disconnectUserOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DisconnectUserRequest.mapFields(
-        FxStruct_pick(["roomIdentifier", "reason", "userId"]),
+      payload: DisconnectUserRequest.mapFields(
+        pick(["roomIdentifier", "reason", "userId"]),
       ),
     },
-    input: Schemas_DisconnectUserRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DisconnectUserRequest,
+    output: Empty(200),
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorPendingVerification,
@@ -411,12 +409,10 @@ const getLoggingConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetLoggingConfigurationRequest.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
+      payload: GetLoggingConfigurationRequest.mapFields(pick(["identifier"])),
     },
-    input: Schemas_GetLoggingConfigurationRequest,
-    output: Schemas_GetLoggingConfigurationResponseContent,
+    input: GetLoggingConfigurationRequest,
+    output: GetLoggingConfigurationResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorResourceNotFoundException,
@@ -433,10 +429,10 @@ const getRoomOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetRoomRequest.mapFields(FxStruct_pick(["identifier"])),
+      payload: GetRoomRequest.mapFields(pick(["identifier"])),
     },
-    input: Schemas_GetRoomRequest,
-    output: Schemas_GetRoomResponseContent,
+    input: GetRoomRequest,
+    output: GetRoomResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorResourceNotFoundException,
@@ -457,12 +453,12 @@ const listLoggingConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListLoggingConfigurationsRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      payload: ListLoggingConfigurationsRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListLoggingConfigurationsRequest,
-    output: Schemas_ListLoggingConfigurationsResponseContent,
+    input: ListLoggingConfigurationsRequest,
+    output: ListLoggingConfigurationsResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorValidationException,
@@ -482,8 +478,8 @@ const listRoomsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListRoomsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListRoomsRequest.mapFields(
+        pick([
           "nextToken",
           "maxResults",
           "loggingConfigurationIdentifier",
@@ -492,8 +488,8 @@ const listRoomsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListRoomsRequest,
-    output: Schemas_ListRoomsResponseContent,
+    input: ListRoomsRequest,
+    output: ListRoomsResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorResourceNotFoundException,
@@ -510,12 +506,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       ivsChatErrorInternalServerException,
       ivsChatErrorResourceNotFoundException,
@@ -532,12 +526,12 @@ const sendEventOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SendEventRequest.mapFields(
-        FxStruct_pick(["roomIdentifier", "eventName", "attributes"]),
+      payload: SendEventRequest.mapFields(
+        pick(["roomIdentifier", "eventName", "attributes"]),
       ),
     },
-    input: Schemas_SendEventRequest,
-    output: Schemas_SendEventResponseContent,
+    input: SendEventRequest,
+    output: SendEventResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorPendingVerification,
@@ -556,13 +550,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       ivsChatErrorInternalServerException,
       ivsChatErrorResourceNotFoundException,
@@ -579,13 +571,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       ivsChatErrorInternalServerException,
       ivsChatErrorResourceNotFoundException,
@@ -602,12 +592,12 @@ const updateLoggingConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateLoggingConfigurationRequest.mapFields(
-        FxStruct_pick(["identifier", "destinationConfiguration", "name"]),
+      payload: UpdateLoggingConfigurationRequest.mapFields(
+        pick(["identifier", "destinationConfiguration", "name"]),
       ),
     },
-    input: Schemas_UpdateLoggingConfigurationRequest,
-    output: Schemas_UpdateLoggingConfigurationResponseContent,
+    input: UpdateLoggingConfigurationRequest,
+    output: UpdateLoggingConfigurationResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorConflictException,
@@ -626,8 +616,8 @@ const updateRoomOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateRoomRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateRoomRequest.mapFields(
+        pick([
           "identifier",
           "maximumMessageRatePerSecond",
           "messageReviewHandler",
@@ -637,8 +627,8 @@ const updateRoomOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateRoomRequest,
-    output: Schemas_UpdateRoomResponseContent,
+    input: UpdateRoomRequest,
+    output: UpdateRoomResponseContent,
     errors: [
       ivsChatErrorAccessDeniedException,
       ivsChatErrorPendingVerification,
@@ -649,166 +639,161 @@ const updateRoomOperation = () =>
 
 /** Creates an encrypted token that is used by a chat participant to establish an individual WebSocket chat connection to a room. When the token is used to connect to chat, the connection is valid for the session duration specified in the request. The token becomes invalid at the token-expiration timestamp included in the response. */
 export const makeCreateChatToken = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(createChatTokenOperation()),
   );
 
 /** Creates a logging configuration that allows clients to store and record sent messages. */
 export const makeCreateLoggingConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(createLoggingConfigurationOperation()),
   );
 
 /** Creates a room that allows clients to connect and pass messages. */
 export const makeCreateRoom = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(createRoomOperation()),
   );
 
 /** Deletes the specified logging configuration. Success means AWS accepted the request. */
 export const makeDeleteLoggingConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(deleteLoggingConfigurationOperation()),
   );
 
 /** Sends an event to a specific room which directs clients to delete a specific message; that is, unrender it from view and delete it from the client’s chat history. This event’s EventName is aws:DELETE_MESSAGE. This replicates the DeleteMessage WebSocket operation in the Amazon IVS Chat Messaging API. */
 export const makeDeleteMessage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(deleteMessageOperation()),
   );
 
 /** Deletes the specified room. Success means AWS accepted the request. */
 export const makeDeleteRoom = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(deleteRoomOperation()),
   );
 
 /** Disconnects all connections using a specified user ID from a room. This replicates the DisconnectUser WebSocket operation in the Amazon IVS Chat Messaging API. Success means AWS accepted the request. */
 export const makeDisconnectUser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(disconnectUserOperation()),
   );
 
 /** Gets the specified logging configuration. */
 export const makeGetLoggingConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(getLoggingConfigurationOperation()),
   );
 
 /** Gets the specified room. */
 export const makeGetRoom = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(getRoomOperation()),
   );
 
 /** Gets summary information about all your logging configurations in the AWS region where the API request is processed. This call returns one page. Use listLoggingConfigurationsPages to read subsequent pages. */
 export const makeListLoggingConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(listLoggingConfigurationsOperation()),
   );
 
 /** Gets summary information about all your rooms in the AWS region where the API request is processed. Results are sorted in descending order of updateTime. This call returns one page. Use listRoomsPages to read subsequent pages. */
 export const makeListRooms = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(listRoomsOperation()),
   );
 
 /** Gets information about AWS tags for the specified ARN. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(listTagsForResourceOperation()),
   );
 
 /** Sends an event to a room. Use this within your application’s business logic to send events to clients of a room; e.g., to notify clients to change the way the chat UI is rendered. */
 export const makeSendEvent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(sendEventOperation()),
   );
 
 /** Adds or updates tags for the AWS resource with the specified ARN. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(tagResourceOperation()),
   );
 
 /** Removes tags from the resource with the specified ARN. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(untagResourceOperation()),
   );
 
 /** Updates a specified logging configuration. */
 export const makeUpdateLoggingConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(updateLoggingConfigurationOperation()),
   );
 
 /** Updates a room’s configuration. */
 export const makeUpdateRoom = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(ivsChatService)(updateRoomOperation()),
   );
 
 /** The makeIVSChatClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeIVSChatClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(ivsChatService);
-    const bindOperationPages = aws.bindOperationPages(ivsChatService);
-    const listLoggingConfigurationsOperationDefinition =
-      listLoggingConfigurationsOperation();
-    const listRoomsOperationDefinition = listRoomsOperation();
-    return {
-      /** Creates an encrypted token that is used by a chat participant to establish an individual WebSocket chat connection to a room. When the token is used to connect to chat, the connection is valid for the session duration specified in the request. The token becomes invalid at the token-expiration timestamp included in the response. */
-      createChatToken: bindOperation(createChatTokenOperation()),
-      /** Creates a logging configuration that allows clients to store and record sent messages. */
-      createLoggingConfiguration: bindOperation(
-        createLoggingConfigurationOperation(),
-      ),
-      /** Creates a room that allows clients to connect and pass messages. */
-      createRoom: bindOperation(createRoomOperation()),
-      /** Deletes the specified logging configuration. Success means AWS accepted the request. */
-      deleteLoggingConfiguration: bindOperation(
-        deleteLoggingConfigurationOperation(),
-      ),
-      /** Sends an event to a specific room which directs clients to delete a specific message; that is, unrender it from view and delete it from the client’s chat history. This event’s EventName is aws:DELETE_MESSAGE. This replicates the DeleteMessage WebSocket operation in the Amazon IVS Chat Messaging API. */
-      deleteMessage: bindOperation(deleteMessageOperation()),
-      /** Deletes the specified room. Success means AWS accepted the request. */
-      deleteRoom: bindOperation(deleteRoomOperation()),
-      /** Disconnects all connections using a specified user ID from a room. This replicates the DisconnectUser WebSocket operation in the Amazon IVS Chat Messaging API. Success means AWS accepted the request. */
-      disconnectUser: bindOperation(disconnectUserOperation()),
-      /** Gets the specified logging configuration. */
-      getLoggingConfiguration: bindOperation(
-        getLoggingConfigurationOperation(),
-      ),
-      /** Gets the specified room. */
-      getRoom: bindOperation(getRoomOperation()),
-      /** Gets summary information about all your logging configurations in the AWS region where the API request is processed. This call returns one page. Use listLoggingConfigurationsPages to read subsequent pages. */
-      listLoggingConfigurations: bindOperation(
-        listLoggingConfigurationsOperationDefinition,
-      ),
-      /** Gets summary information about all your rooms in the AWS region where the API request is processed. Results are sorted in descending order of updateTime. This call returns one page. Use listRoomsPages to read subsequent pages. */
-      listRooms: bindOperation(listRoomsOperationDefinition),
-      /** Gets information about AWS tags for the specified ARN. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Sends an event to a room. Use this within your application’s business logic to send events to clients of a room; e.g., to notify clients to change the way the chat UI is rendered. */
-      sendEvent: bindOperation(sendEventOperation()),
-      /** Adds or updates tags for the AWS resource with the specified ARN. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes tags from the resource with the specified ARN. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates a specified logging configuration. */
-      updateLoggingConfiguration: bindOperation(
-        updateLoggingConfigurationOperation(),
-      ),
-      /** Updates a room’s configuration. */
-      updateRoom: bindOperation(updateRoomOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLoggingConfigurationsPages: bindOperationPages(
-        listLoggingConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRoomsPages: bindOperationPages(listRoomsOperationDefinition),
-    };
-  },
-);
+export const makeIVSChatClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(ivsChatService);
+  const bindOperationPages = aws.bindOperationPages(ivsChatService);
+  const listLoggingConfigurationsOperationDefinition =
+    listLoggingConfigurationsOperation();
+  const listRoomsOperationDefinition = listRoomsOperation();
+  return {
+    /** Creates an encrypted token that is used by a chat participant to establish an individual WebSocket chat connection to a room. When the token is used to connect to chat, the connection is valid for the session duration specified in the request. The token becomes invalid at the token-expiration timestamp included in the response. */
+    createChatToken: bindOperation(createChatTokenOperation()),
+    /** Creates a logging configuration that allows clients to store and record sent messages. */
+    createLoggingConfiguration: bindOperation(
+      createLoggingConfigurationOperation(),
+    ),
+    /** Creates a room that allows clients to connect and pass messages. */
+    createRoom: bindOperation(createRoomOperation()),
+    /** Deletes the specified logging configuration. Success means AWS accepted the request. */
+    deleteLoggingConfiguration: bindOperation(
+      deleteLoggingConfigurationOperation(),
+    ),
+    /** Sends an event to a specific room which directs clients to delete a specific message; that is, unrender it from view and delete it from the client’s chat history. This event’s EventName is aws:DELETE_MESSAGE. This replicates the DeleteMessage WebSocket operation in the Amazon IVS Chat Messaging API. */
+    deleteMessage: bindOperation(deleteMessageOperation()),
+    /** Deletes the specified room. Success means AWS accepted the request. */
+    deleteRoom: bindOperation(deleteRoomOperation()),
+    /** Disconnects all connections using a specified user ID from a room. This replicates the DisconnectUser WebSocket operation in the Amazon IVS Chat Messaging API. Success means AWS accepted the request. */
+    disconnectUser: bindOperation(disconnectUserOperation()),
+    /** Gets the specified logging configuration. */
+    getLoggingConfiguration: bindOperation(getLoggingConfigurationOperation()),
+    /** Gets the specified room. */
+    getRoom: bindOperation(getRoomOperation()),
+    /** Gets summary information about all your logging configurations in the AWS region where the API request is processed. This call returns one page. Use listLoggingConfigurationsPages to read subsequent pages. */
+    listLoggingConfigurations: bindOperation(
+      listLoggingConfigurationsOperationDefinition,
+    ),
+    /** Gets summary information about all your rooms in the AWS region where the API request is processed. Results are sorted in descending order of updateTime. This call returns one page. Use listRoomsPages to read subsequent pages. */
+    listRooms: bindOperation(listRoomsOperationDefinition),
+    /** Gets information about AWS tags for the specified ARN. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Sends an event to a room. Use this within your application’s business logic to send events to clients of a room; e.g., to notify clients to change the way the chat UI is rendered. */
+    sendEvent: bindOperation(sendEventOperation()),
+    /** Adds or updates tags for the AWS resource with the specified ARN. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes tags from the resource with the specified ARN. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates a specified logging configuration. */
+    updateLoggingConfiguration: bindOperation(
+      updateLoggingConfigurationOperation(),
+    ),
+    /** Updates a room’s configuration. */
+    updateRoom: bindOperation(updateRoomOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLoggingConfigurationsPages: bindOperationPages(
+      listLoggingConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRoomsPages: bindOperationPages(listRoomsOperationDefinition),
+  };
+});

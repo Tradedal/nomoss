@@ -2,8 +2,8 @@
   "serviceName": "Health",
   "smithy": {
     "specification": "refs/aws-api-models/models/health/service/2016-08-04/health-2016-08-04.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "f7933fbf8a3e6ac87916b0407785fe68f8de39ec6eec7cbbdc86719e8dd62c8c",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "c7ce84cc6b942c9a3af770176b16393af2bfa5ffb489650afa95cc5cb169c70c",
     "serviceId": "com.amazonaws.health#AWSHealth_20160804",
     "corrections": [
       {

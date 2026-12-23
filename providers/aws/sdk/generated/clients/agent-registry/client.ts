@@ -3,21 +3,21 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  BatchGetDiscoverableRegistryRecordRequest as Schemas_BatchGetDiscoverableRegistryRecordRequest,
-  BatchGetDiscoverableRegistryRecordResponseContent as Schemas_BatchGetDiscoverableRegistryRecordResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListDiscoverableRegistryRecordsRequest as Schemas_ListDiscoverableRegistryRecordsRequest,
-  ListDiscoverableRegistryRecordsResponseContent as Schemas_ListDiscoverableRegistryRecordsResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SearchDiscoverableRegistryRecordsRequest as Schemas_SearchDiscoverableRegistryRecordsRequest,
-  SearchDiscoverableRegistryRecordsResponseContent as Schemas_SearchDiscoverableRegistryRecordsResponseContent,
-  ThrottlingException as Schemas_ThrottlingException,
-  UnauthorizedException as Schemas_UnauthorizedException,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  BatchGetDiscoverableRegistryRecordRequest,
+  BatchGetDiscoverableRegistryRecordResponseContent,
+  InternalServerException,
+  ListDiscoverableRegistryRecordsRequest,
+  ListDiscoverableRegistryRecordsResponseContent,
+  ResourceNotFoundException,
+  SearchDiscoverableRegistryRecordsRequest,
+  SearchDiscoverableRegistryRecordsResponseContent,
+  ThrottlingException,
+  UnauthorizedException,
+  ValidationException,
 } from "./schemas.js";
 
 export const agentRegistryService: AwsServiceDefinition = {
@@ -63,37 +63,37 @@ export const agentRegistryService: AwsServiceDefinition = {
 const agentRegistryErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const agentRegistryErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const agentRegistryErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const agentRegistryErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const agentRegistryErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas_UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const agentRegistryErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const batchGetDiscoverableRegistryRecordOperation = () =>
@@ -105,12 +105,12 @@ const batchGetDiscoverableRegistryRecordOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchGetDiscoverableRegistryRecordRequest.mapFields(
-        FxStruct_pick(["entries"]),
+      payload: BatchGetDiscoverableRegistryRecordRequest.mapFields(
+        pick(["entries"]),
       ),
     },
-    input: Schemas_BatchGetDiscoverableRegistryRecordRequest,
-    output: Schemas_BatchGetDiscoverableRegistryRecordResponseContent,
+    input: BatchGetDiscoverableRegistryRecordRequest,
+    output: BatchGetDiscoverableRegistryRecordResponseContent,
     errors: [
       agentRegistryErrorAccessDeniedException,
       agentRegistryErrorInternalServerException,
@@ -134,15 +134,15 @@ const listDiscoverableRegistryRecordsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDiscoverableRegistryRecordsRequest.mapFields(
-        FxStruct_pick(["registryId"]),
+      params: ListDiscoverableRegistryRecordsRequest.mapFields(
+        pick(["registryId"]),
       ),
-      payload: Schemas_ListDiscoverableRegistryRecordsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      payload: ListDiscoverableRegistryRecordsRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListDiscoverableRegistryRecordsRequest,
-    output: Schemas_ListDiscoverableRegistryRecordsResponseContent,
+    input: ListDiscoverableRegistryRecordsRequest,
+    output: ListDiscoverableRegistryRecordsResponseContent,
     errors: [
       agentRegistryErrorAccessDeniedException,
       agentRegistryErrorInternalServerException,
@@ -158,16 +158,27 @@ const searchDiscoverableRegistryRecordsOperation = () =>
     name: "SearchDiscoverableRegistryRecords",
     method: "POST",
     path: "/discoverable-records-search",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
     rest: {
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchDiscoverableRegistryRecordsRequest.mapFields(
-        FxStruct_pick(["maxResults", "searchQuery", "registryIds", "filters"]),
+      payload: SearchDiscoverableRegistryRecordsRequest.mapFields(
+        pick([
+          "searchType",
+          "maxResults",
+          "nextToken",
+          "searchQuery",
+          "registryIds",
+          "filters",
+        ]),
       ),
     },
-    input: Schemas_SearchDiscoverableRegistryRecordsRequest,
-    output: Schemas_SearchDiscoverableRegistryRecordsResponseContent,
+    input: SearchDiscoverableRegistryRecordsRequest,
+    output: SearchDiscoverableRegistryRecordsResponseContent,
     errors: [
       agentRegistryErrorAccessDeniedException,
       agentRegistryErrorInternalServerException,
@@ -178,9 +189,9 @@ const searchDiscoverableRegistryRecordsOperation = () =>
     ],
   }) as const;
 
-/** Retrieves multiple discoverable registry records by ID from a single registry. Records that cannot be retrieved are reported individually in the errors list rather than failing the entire request. */
+/** Retrieves multiple discoverable registry records by ID from a single registry. Records that cannot be retrieved are reported individually in the errors list rather than failing the entire request. For each skill record that has a skill package, the operation also returns artifact. It contains a short-lived download URL and a SHA-256 checksum for the package of the record's latest approved revision. If the registry can't create a download URL for a package, the whole request fails. */
 export const makeBatchGetDiscoverableRegistryRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryService)(
       batchGetDiscoverableRegistryRecordOperation(),
     ),
@@ -188,45 +199,48 @@ export const makeBatchGetDiscoverableRegistryRecord = () =>
 
 /** Lists the discoverable registry records in a registry. You can optionally filter and paginate the results. This call returns one page. Use listDiscoverableRegistryRecordsPages to read subsequent pages. */
 export const makeListDiscoverableRegistryRecords = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryService)(
       listDiscoverableRegistryRecordsOperation(),
     ),
   );
 
-/** Searches the discoverable registry records in a registry using a natural language query. Returns metadata for the matching records ordered by relevance. */
+/** Searches the discoverable registry records in a registry using a natural language query. Returns metadata for the matching records ordered by relevance. This call returns one page. Use searchDiscoverableRegistryRecordsPages to read subsequent pages. */
 export const makeSearchDiscoverableRegistryRecords = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryService)(
       searchDiscoverableRegistryRecordsOperation(),
     ),
   );
 
 /** The makeAgentRegistryClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeAgentRegistryClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(agentRegistryService);
-    const bindOperationPages = aws.bindOperationPages(agentRegistryService);
-    const listDiscoverableRegistryRecordsOperationDefinition =
-      listDiscoverableRegistryRecordsOperation();
-    return {
-      /** Retrieves multiple discoverable registry records by ID from a single registry. Records that cannot be retrieved are reported individually in the errors list rather than failing the entire request. */
-      batchGetDiscoverableRegistryRecord: bindOperation(
-        batchGetDiscoverableRegistryRecordOperation(),
-      ),
-      /** Lists the discoverable registry records in a registry. You can optionally filter and paginate the results. This call returns one page. Use listDiscoverableRegistryRecordsPages to read subsequent pages. */
-      listDiscoverableRegistryRecords: bindOperation(
-        listDiscoverableRegistryRecordsOperationDefinition,
-      ),
-      /** Searches the discoverable registry records in a registry using a natural language query. Returns metadata for the matching records ordered by relevance. */
-      searchDiscoverableRegistryRecords: bindOperation(
-        searchDiscoverableRegistryRecordsOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDiscoverableRegistryRecordsPages: bindOperationPages(
-        listDiscoverableRegistryRecordsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeAgentRegistryClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(agentRegistryService);
+  const bindOperationPages = aws.bindOperationPages(agentRegistryService);
+  const listDiscoverableRegistryRecordsOperationDefinition =
+    listDiscoverableRegistryRecordsOperation();
+  const searchDiscoverableRegistryRecordsOperationDefinition =
+    searchDiscoverableRegistryRecordsOperation();
+  return {
+    /** Retrieves multiple discoverable registry records by ID from a single registry. Records that cannot be retrieved are reported individually in the errors list rather than failing the entire request. For each skill record that has a skill package, the operation also returns artifact. It contains a short-lived download URL and a SHA-256 checksum for the package of the record's latest approved revision. If the registry can't create a download URL for a package, the whole request fails. */
+    batchGetDiscoverableRegistryRecord: bindOperation(
+      batchGetDiscoverableRegistryRecordOperation(),
+    ),
+    /** Lists the discoverable registry records in a registry. You can optionally filter and paginate the results. This call returns one page. Use listDiscoverableRegistryRecordsPages to read subsequent pages. */
+    listDiscoverableRegistryRecords: bindOperation(
+      listDiscoverableRegistryRecordsOperationDefinition,
+    ),
+    /** Searches the discoverable registry records in a registry using a natural language query. Returns metadata for the matching records ordered by relevance. This call returns one page. Use searchDiscoverableRegistryRecordsPages to read subsequent pages. */
+    searchDiscoverableRegistryRecords: bindOperation(
+      searchDiscoverableRegistryRecordsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDiscoverableRegistryRecordsPages: bindOperationPages(
+      listDiscoverableRegistryRecordsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchDiscoverableRegistryRecordsPages: bindOperationPages(
+      searchDiscoverableRegistryRecordsOperationDefinition,
+    ),
+  };
+});

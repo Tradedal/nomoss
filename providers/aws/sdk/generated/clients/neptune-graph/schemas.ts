@@ -4,44 +4,44 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  isUnique,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  isUnique as Schema_isUnique,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
   Uint8Array as Schema_Uint8Array,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^t-[a-z0-9]{10}$", "u")),
+  isPattern(new globalThis.RegExp("^t-[a-z0-9]{10}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^g-[a-z0-9]{10}$", "u")),
+  isPattern(new globalThis.RegExp("^g-[a-z0-9]{10}$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[^:]*:iam::\\d{12}:(role|role\\/service-role)(\\/[\\w+=,.@-]+)+$",
       "u",
@@ -50,7 +50,7 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key\\/[a-zA-Z0-9-]{36}$",
       "u",
@@ -59,51 +59,47 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^(?!g-)[a-z][a-z0-9]*(-[a-z0-9]+)*$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^(?!g-)[a-z][a-z0-9]*(-[a-z0-9]+)*$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^gs-[a-z0-9]{10}$", "u")),
+  isPattern(new globalThis.RegExp("^gs-[a-z0-9]{10}$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^(?!gs-)[a-z][a-z0-9]*(-[a-z0-9]+)*$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^(?!gs-)[a-z][a-z0-9]*(-[a-z0-9]+)*$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^vpc-[a-z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^vpc-[a-z0-9]+$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^subnet-[a-z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^subnet-[a-z0-9]+$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^sg-[a-z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^sg-[a-z0-9]+$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^vpce-[0-9a-f]{17}$", "u")),
+  isPattern(new globalThis.RegExp("^vpce-[0-9a-f]{17}$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^arn:.+$", "u")),
+  isPattern(new globalThis.RegExp("^arn:.+$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z+-=._:/]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z+-=._:/]+$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_]+$", "u")),
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(Any|Byte|Short|Int|Long|Float|Double|String|Bool|Boolean|Float\\[\\]|Double\\[\\])$",
       "u",
@@ -112,7 +108,7 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export const CancelExportTaskInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     taskIdentifier: Schema_String.check(schemaPattern),
   }),
 );
@@ -122,7 +118,7 @@ export type CancelExportTaskInput = {
 };
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -150,7 +146,7 @@ export type CancelImportTaskInput = {
 };
 
 export const CancelQueryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     graphIdentifier: Schema_String.check(schemaPattern_2),
     queryId: Schema_String,
   }),
@@ -169,12 +165,12 @@ export type AccessDeniedException = {
 
 export const ServiceQuotaExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       message: Schema_String,
-      resourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      resourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      serviceCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      quotaCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      serviceCode: optionalKey(optionalRestJsonMember(Schema_String)),
+      quotaCode: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -188,30 +184,26 @@ export type ServiceQuotaExceededException = {
 
 export const CreatePrivateGraphEndpointInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       graphIdentifier: Schema_String.check(schemaPattern_2),
-      vpcId: Schema_optionalKey(
+      vpcId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_8)),
       ),
-      subnetIds: Schema_optionalKey(
+      subnetIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern_9)).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(6),
-            Schema_isUnique().annotate({
-              expected: "an array with unique items",
-            }),
+            isMinLength(1),
+            isMaxLength(6),
+            isUnique().annotate({ expected: "an array with unique items" }),
           ),
         ),
       ),
-      vpcSecurityGroupIds: Schema_optionalKey(
+      vpcSecurityGroupIds: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern_10)).check(
-            Schema_isMinLength(1),
-            Schema_isMaxLength(10),
-            Schema_isUnique().annotate({
-              expected: "an array with unique items",
-            }),
+            isMinLength(1),
+            isMaxLength(10),
+            isUnique().annotate({ expected: "an array with unique items" }),
           ),
         ),
       ),
@@ -226,7 +218,7 @@ export type CreatePrivateGraphEndpointInput = {
 };
 
 export const DeleteGraphInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     graphIdentifier: Schema_String.check(schemaPattern_2),
     skipSnapshot: Schema_Boolean,
   }),
@@ -238,7 +230,7 @@ export type DeleteGraphInput = {
 };
 
 export const DeleteGraphSnapshotInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     snapshotIdentifier: Schema_String.check(schemaPattern_6),
   }),
 );
@@ -249,7 +241,7 @@ export type DeleteGraphSnapshotInput = {
 
 export const DeletePrivateGraphEndpointInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       graphIdentifier: Schema_String.check(schemaPattern_2),
       vpcId: Schema_String.check(schemaPattern_8),
     }),
@@ -261,7 +253,7 @@ export type DeletePrivateGraphEndpointInput = {
 };
 
 export const ExecuteQueryOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     payload: Schema_Uint8Array.annotate({ expected: "Uint8Array" }),
   }),
 );
@@ -277,7 +269,7 @@ export type GetExportTaskInput = {
 };
 
 export const GetGraphInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     graphIdentifier: Schema_String.check(schemaPattern_2),
   }),
 );
@@ -313,26 +305,23 @@ export type GetQueryInput = {
 };
 
 export const ListExportTasksInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    graphIdentifier: Schema_optionalKey(
+  Struct({
+    graphIdentifier: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(8192),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
       ),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -356,23 +345,20 @@ export type ListGraphSnapshotsInput = {
 };
 
 export const ListGraphsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(8192),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
       ),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -396,24 +382,21 @@ export type ListImportTasksInput = {
 
 export const ListPrivateGraphEndpointsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       graphIdentifier: Schema_String.check(schemaPattern_2),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(8192),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
         ),
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
@@ -429,10 +412,10 @@ export type ListPrivateGraphEndpointsInput = {
 };
 
 export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
+      isMinLength(1),
+      isMaxCodePoints(1011),
       schemaPattern_12,
     ),
   }),
@@ -462,57 +445,25 @@ export type StopGraphInput = {
 };
 
 export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
+      isMinLength(1),
+      isMaxCodePoints(1011),
       schemaPattern_12,
     ),
     tagKeys: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_13,
       ),
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+    ).check(isMinLength(0), isMaxLength(50)),
   }),
 );
 
 export type UntagResourceInput = {
   readonly resourceArn: typeof Schema_String.Type;
   readonly tagKeys: ReadonlyArray<typeof Schema_String.Type>;
-};
-
-export const UpdateGraphInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    graphIdentifier: Schema_String.check(schemaPattern_2),
-    publicConnectivity: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    provisionedMemory: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.check(
-          Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(16).annotate({
-            expected: "a value greater than or equal to 16",
-          }),
-          Schema_isLessThanOrEqualTo(24576).annotate({
-            expected: "a value less than or equal to 24576",
-          }),
-        ),
-      ),
-    ),
-    deletionProtection: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-  }),
-);
-
-export type UpdateGraphInput = {
-  readonly graphIdentifier: typeof Schema_String.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
 };
 
 export const ExportTaskStatus = /* @__PURE__ */ initializeSchema(() =>
@@ -560,18 +511,18 @@ export type ImportTaskStatus = typeof Schema_String.Type;
 export const TagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(50).annotate({
+    isMaxProperties(50).annotate({
       expected: "a value with at most 50 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_13,
       ),
     ).annotate({
@@ -586,13 +537,13 @@ export type TagMap = Readonly<
 >;
 
 export const VectorSearchConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     dimension: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65536).annotate({
+      isLessThanOrEqualTo(65536).annotate({
         expected: "a value less than or equal to 65536",
       }),
     ),
@@ -634,11 +585,8 @@ export const QueryLanguage = /* @__PURE__ */ initializeSchema(() =>
 export type QueryLanguage = typeof Schema_String.Type;
 
 export const DocumentValuedMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(
-    Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
-  ).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+  Schema_Record(Schema_String, Json.annotate({ expected: "JSON value" })).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "DocumentValuedMap",
       expected: "an object with property names matching the schema",
     }),
@@ -646,7 +594,7 @@ export const DocumentValuedMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type DocumentValuedMap = Readonly<
-  Record<typeof Schema_String.Type, typeof Schema_Json.Type>
+  Record<typeof Schema_String.Type, typeof Json.Type>
 >;
 
 export const PlanCacheType = /* @__PURE__ */ initializeSchema(() =>
@@ -668,16 +616,16 @@ export const UnprocessableExceptionReason = /* @__PURE__ */ initializeSchema(
 export type UnprocessableExceptionReason = typeof Schema_String.Type;
 
 export const ExportTaskDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     startTime: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
     timeElapsedSeconds: Schema_Number.check(Schema_isFinite()),
     progressPercentage: Schema_Number.check(Schema_isFinite()),
-    numVerticesWritten: Schema_optionalKey(
+    numVerticesWritten: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    numEdgesWritten: Schema_optionalKey(
+    numEdgesWritten: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ExportTaskDetails" }),
@@ -698,7 +646,7 @@ export const GraphSummaryMode = /* @__PURE__ */ initializeSchema(() =>
 export type GraphSummaryMode = typeof Schema_String.Type;
 
 export const ImportTaskDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     status: Schema_String,
     startTime: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
@@ -706,7 +654,7 @@ export const ImportTaskDetails = /* @__PURE__ */ initializeSchema(() =>
     timeElapsedSeconds: Schema_Number.check(Schema_isFinite()),
     progressPercentage: Schema_Number.check(Schema_isFinite()),
     errorCount: Schema_Number.check(Schema_isFinite()),
-    errorDetails: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    errorDetails: optionalKey(optionalRestJsonMember(Schema_String)),
     statementCount: Schema_Number.check(Schema_isFinite()),
     dictionaryEntryCount: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "ImportTaskDetails" }),
@@ -735,20 +683,58 @@ export const QueryStateInput = /* @__PURE__ */ initializeSchema(() =>
 
 export type QueryStateInput = typeof Schema_String.Type;
 
+export const ProvisionedGraphConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      memory: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(24576).annotate({
+          expected: "a value less than or equal to 24576",
+        }),
+      ),
+    }).annotate({ identifier: "ProvisionedGraphConfiguration" }),
+);
+
+export type ProvisionedGraphConfiguration = {
+  readonly memory: typeof Schema_Number.Type;
+};
+
+export const GraphSessionConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    minMemory: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(4).annotate({
+            expected: "a value greater than or equal to 4",
+          }),
+          isLessThanOrEqualTo(8).annotate({
+            expected: "a value less than or equal to 8",
+          }),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "GraphSessionConfiguration" }),
+);
+
+export type GraphSessionConfiguration = {
+  readonly minMemory?: typeof Schema_Number.Type;
+};
+
 export const NeptuneImportOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    s3ExportPath: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    s3ExportPath: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     s3ExportKmsKeyId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
     ),
-    preserveDefaultVertexLabels: Schema_optionalKey(
+    preserveDefaultVertexLabels: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    preserveEdgeIds: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    preserveEdgeIds: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "NeptuneImportOptions" }),
 );
 
@@ -761,7 +747,7 @@ export type NeptuneImportOptions = {
 
 export const LongValuedMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_Number.check(Schema_isFinite())).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "LongValuedMap",
       expected: "an object with property names matching the schema",
     }),
@@ -773,14 +759,14 @@ export type LongValuedMap = Readonly<
 >;
 
 export const NodeStructure = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    count: Schema_optionalKey(
+  Struct({
+    count: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nodeProperties: Schema_optionalKey(
+    nodeProperties: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    distinctOutgoingEdgeLabels: Schema_optionalKey(
+    distinctOutgoingEdgeLabels: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "NodeStructure" }),
@@ -795,11 +781,11 @@ export type NodeStructure = {
 };
 
 export const EdgeStructure = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    count: Schema_optionalKey(
+  Struct({
+    count: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    edgeProperties: Schema_optionalKey(
+    edgeProperties: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "EdgeStructure" }),
@@ -812,22 +798,19 @@ export type EdgeStructure = {
 
 export const ExportFilterPropertyAttributes = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      outputType: Schema_optionalKey(
+    Struct({
+      outputType: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_15)),
       ),
-      sourcePropertyName: Schema_optionalKey(
+      sourcePropertyName: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
         ),
       ),
-      multiValueHandling: Schema_optionalKey(
+      multiValueHandling: optionalKey(
         optionalRestJsonMember(
-          Schema_suspend(
-            (): Schema_Codec<MultiValueHandlingType> => MultiValueHandlingType,
+          suspend(
+            (): Codec<MultiValueHandlingType> => MultiValueHandlingType,
           ).annotate({ default: "PICK_FIRST" }),
         ),
       ),
@@ -840,7 +823,7 @@ export type ExportFilterPropertyAttributes = {
   readonly multiValueHandling?: MultiValueHandlingType;
 };
 
-export const MultiValueHandlingType: Schema_Codec<MultiValueHandlingType> =
+export const MultiValueHandlingType: Codec<MultiValueHandlingType> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "MultiValueHandlingType" }),
   );
@@ -849,23 +832,20 @@ export type MultiValueHandlingType = typeof Schema_String.Type;
 
 export const CancelExportTaskResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       graphId: Schema_String.check(schemaPattern_2),
       roleArn: Schema_String.check(schemaPattern_3),
       taskId: Schema_String.check(schemaPattern),
       status: ExportTaskStatus,
       format: ExportFormat,
-      destination: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
-      ),
+      destination: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       kmsKeyIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern_4,
       ),
-      parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
-      statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
+      statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -882,23 +862,20 @@ export type CancelExportTaskResponseContent = {
 };
 
 export const ExportTaskSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     graphId: Schema_String.check(schemaPattern_2),
     roleArn: Schema_String.check(schemaPattern_3),
     taskId: Schema_String.check(schemaPattern),
     status: ExportTaskStatus,
     format: ExportFormat,
-    destination: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+    destination: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     kmsKeyIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_4,
     ),
-    parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ExportTaskSummary" }),
 );
 
@@ -915,9 +892,9 @@ export type ExportTaskSummary = {
 };
 
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    reason: Schema_optionalKey(optionalRestJsonMember(ConflictExceptionReason)),
+    reason: optionalKey(optionalRestJsonMember(ConflictExceptionReason)),
   }),
 );
 
@@ -927,11 +904,9 @@ export type ConflictException = {
 };
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    reason: Schema_optionalKey(
-      optionalRestJsonMember(ValidationExceptionReason),
-    ),
+    reason: optionalKey(optionalRestJsonMember(ValidationExceptionReason)),
   }),
 );
 
@@ -942,14 +917,14 @@ export type ValidationException = {
 
 export const CancelImportTaskResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      graphId: Schema_optionalKey(
+    Struct({
+      graphId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
       ),
       taskId: Schema_String.check(schemaPattern),
       source: Schema_String,
-      format: Schema_optionalKey(optionalRestJsonMember(Format)),
-      parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
+      format: optionalKey(optionalRestJsonMember(Format)),
+      parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
       roleArn: Schema_String.check(schemaPattern_3),
       status: ImportTaskStatus,
     }),
@@ -966,14 +941,14 @@ export type CancelImportTaskResponseContent = {
 };
 
 export const ImportTaskSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    graphId: Schema_optionalKey(
+  Struct({
+    graphId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
     ),
     taskId: Schema_String.check(schemaPattern),
     source: Schema_String,
-    format: Schema_optionalKey(optionalRestJsonMember(Format)),
-    parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
+    format: optionalKey(optionalRestJsonMember(Format)),
+    parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
     roleArn: Schema_String.check(schemaPattern_3),
     status: ImportTaskStatus,
   }).annotate({ identifier: "ImportTaskSummary" }),
@@ -990,14 +965,14 @@ export type ImportTaskSummary = {
 };
 
 export const CreateGraphSnapshotInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     graphIdentifier: Schema_String.check(schemaPattern_2),
     snapshotName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(63),
+      isMinLength(1),
+      isMaxCodePoints(63),
       schemaPattern_7,
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }),
 );
 
@@ -1009,8 +984,8 @@ export type CreateGraphSnapshotInput = {
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
     }),
   );
 
@@ -1018,66 +993,11 @@ export type ListTagsForResourceResponseContent = {
   readonly tags?: TagMap;
 };
 
-export const RestoreGraphFromSnapshotInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      snapshotIdentifier: Schema_String.check(schemaPattern_6),
-      graphName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(63),
-        schemaPattern_5,
-      ),
-      provisionedMemory: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Number.check(
-            Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(16).annotate({
-              expected: "a value greater than or equal to 16",
-            }),
-            Schema_isLessThanOrEqualTo(24576).annotate({
-              expected: "a value less than or equal to 24576",
-            }),
-          ),
-        ),
-      ),
-      deletionProtection: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-      replicaCount: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Number.check(
-            Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
-              expected: "a value greater than or equal to 0",
-            }),
-            Schema_isLessThanOrEqualTo(2).annotate({
-              expected: "a value less than or equal to 2",
-            }),
-          ),
-        ),
-      ),
-      publicConnectivity: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-    }),
-);
-
-export type RestoreGraphFromSnapshotInput = {
-  readonly snapshotIdentifier: typeof Schema_String.Type;
-  readonly graphName: typeof Schema_String.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly tags?: TagMap;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-};
-
 export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
+      isMinLength(1),
+      isMaxCodePoints(1011),
       schemaPattern_12,
     ),
     tags: TagMap,
@@ -1089,379 +1009,30 @@ export type TagResourceInput = {
   readonly tags: TagMap;
 };
 
-export const CreateGraphInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    graphName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(63),
-      schemaPattern_5,
-    ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-    publicConnectivity: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    kmsKeyIdentifier: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
-          schemaPattern_4,
-        ),
-      ),
-    ),
-    vectorSearchConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(VectorSearchConfiguration),
-    ),
-    replicaCount: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.check(
-          Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-          Schema_isLessThanOrEqualTo(2).annotate({
-            expected: "a value less than or equal to 2",
-          }),
-        ),
-      ),
-    ),
-    deletionProtection: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    provisionedMemory: Schema_Number.check(
-      Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(16).annotate({
-        expected: "a value greater than or equal to 16",
-      }),
-      Schema_isLessThanOrEqualTo(24576).annotate({
-        expected: "a value less than or equal to 24576",
-      }),
-    ),
-  }),
-);
-
-export type CreateGraphInput = {
-  readonly graphName: typeof Schema_String.Type;
-  readonly tags?: TagMap;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly provisionedMemory: typeof Schema_Number.Type;
-};
-
-export const CreateGraphResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(schemaPattern_2),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(63),
-      schemaPattern_5,
-    ),
-    arn: Schema_String,
-    status: Schema_optionalKey(optionalRestJsonMember(GraphStatus)),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    createTime: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
-    ),
-    provisionedMemory: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.check(
-          Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(16).annotate({
-            expected: "a value greater than or equal to 16",
-          }),
-          Schema_isLessThanOrEqualTo(24576).annotate({
-            expected: "a value less than or equal to 24576",
-          }),
-        ),
-      ),
-    ),
-    endpoint: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    publicConnectivity: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    vectorSearchConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(VectorSearchConfiguration),
-    ),
-    replicaCount: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.check(
-          Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-          Schema_isLessThanOrEqualTo(2).annotate({
-            expected: "a value less than or equal to 2",
-          }),
-        ),
-      ),
-    ),
-    kmsKeyIdentifier: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
-          schemaPattern_4,
-        ),
-      ),
-    ),
-    sourceSnapshotId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
-    ),
-    deletionProtection: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    buildNumber: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-  }),
-);
-
-export type CreateGraphResponseContent = {
-  readonly id: typeof Schema_String.Type;
-  readonly name: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly status?: GraphStatus;
-  readonly statusReason?: typeof Schema_String.Type;
-  readonly createTime?: typeof Schema_Number.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly endpoint?: typeof Schema_String.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly sourceSnapshotId?: typeof Schema_String.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly buildNumber?: typeof Schema_String.Type;
-};
-
-export const DeleteGraphResponseContent = CreateGraphResponseContent;
-
-export type DeleteGraphResponseContent = {
-  readonly id: typeof Schema_String.Type;
-  readonly name: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly status?: GraphStatus;
-  readonly statusReason?: typeof Schema_String.Type;
-  readonly createTime?: typeof Schema_Number.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly endpoint?: typeof Schema_String.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly sourceSnapshotId?: typeof Schema_String.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly buildNumber?: typeof Schema_String.Type;
-};
-
-export const GetGraphResponseContent = CreateGraphResponseContent;
-
-export type GetGraphResponseContent = {
-  readonly id: typeof Schema_String.Type;
-  readonly name: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly status?: GraphStatus;
-  readonly statusReason?: typeof Schema_String.Type;
-  readonly createTime?: typeof Schema_Number.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly endpoint?: typeof Schema_String.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly sourceSnapshotId?: typeof Schema_String.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly buildNumber?: typeof Schema_String.Type;
-};
-
-export const ResetGraphResponseContent = CreateGraphResponseContent;
-
-export type ResetGraphResponseContent = {
-  readonly id: typeof Schema_String.Type;
-  readonly name: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly status?: GraphStatus;
-  readonly statusReason?: typeof Schema_String.Type;
-  readonly createTime?: typeof Schema_Number.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly endpoint?: typeof Schema_String.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly sourceSnapshotId?: typeof Schema_String.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly buildNumber?: typeof Schema_String.Type;
-};
-
-export const RestoreGraphFromSnapshotResponseContent =
-  CreateGraphResponseContent;
-
-export type RestoreGraphFromSnapshotResponseContent = {
-  readonly id: typeof Schema_String.Type;
-  readonly name: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly status?: GraphStatus;
-  readonly statusReason?: typeof Schema_String.Type;
-  readonly createTime?: typeof Schema_Number.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly endpoint?: typeof Schema_String.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly sourceSnapshotId?: typeof Schema_String.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly buildNumber?: typeof Schema_String.Type;
-};
-
-export const StartGraphResponseContent = CreateGraphResponseContent;
-
-export type StartGraphResponseContent = {
-  readonly id: typeof Schema_String.Type;
-  readonly name: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly status?: GraphStatus;
-  readonly statusReason?: typeof Schema_String.Type;
-  readonly createTime?: typeof Schema_Number.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly endpoint?: typeof Schema_String.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly sourceSnapshotId?: typeof Schema_String.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly buildNumber?: typeof Schema_String.Type;
-};
-
-export const StopGraphResponseContent = CreateGraphResponseContent;
-
-export type StopGraphResponseContent = {
-  readonly id: typeof Schema_String.Type;
-  readonly name: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly status?: GraphStatus;
-  readonly statusReason?: typeof Schema_String.Type;
-  readonly createTime?: typeof Schema_Number.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly endpoint?: typeof Schema_String.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly sourceSnapshotId?: typeof Schema_String.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly buildNumber?: typeof Schema_String.Type;
-};
-
-export const UpdateGraphResponseContent = CreateGraphResponseContent;
-
-export type UpdateGraphResponseContent = {
-  readonly id: typeof Schema_String.Type;
-  readonly name: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly status?: GraphStatus;
-  readonly statusReason?: typeof Schema_String.Type;
-  readonly createTime?: typeof Schema_Number.Type;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly endpoint?: typeof Schema_String.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly sourceSnapshotId?: typeof Schema_String.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-  readonly buildNumber?: typeof Schema_String.Type;
-};
-
-export const GraphSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_String.check(schemaPattern_2),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(63),
-      schemaPattern_5,
-    ),
-    arn: Schema_String,
-    status: Schema_optionalKey(optionalRestJsonMember(GraphStatus)),
-    provisionedMemory: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.check(
-          Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(16).annotate({
-            expected: "a value greater than or equal to 16",
-          }),
-          Schema_isLessThanOrEqualTo(24576).annotate({
-            expected: "a value less than or equal to 24576",
-          }),
-        ),
-      ),
-    ),
-    publicConnectivity: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    endpoint: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    replicaCount: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.check(
-          Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-          Schema_isLessThanOrEqualTo(2).annotate({
-            expected: "a value less than or equal to 2",
-          }),
-        ),
-      ),
-    ),
-    kmsKeyIdentifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    deletionProtection: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-  }).annotate({ identifier: "GraphSummary" }),
-);
-
-export type GraphSummary = {
-  readonly id: typeof Schema_String.Type;
-  readonly name: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly status?: GraphStatus;
-  readonly provisionedMemory?: typeof Schema_Number.Type;
-  readonly publicConnectivity?: typeof Schema_Boolean.Type;
-  readonly endpoint?: typeof Schema_String.Type;
-  readonly replicaCount?: typeof Schema_Number.Type;
-  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
-  readonly deletionProtection?: typeof Schema_Boolean.Type;
-};
-
 export const CreateGraphSnapshotResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(schemaPattern_6),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(63),
+        isMinLength(1),
+        isMaxCodePoints(63),
         schemaPattern_7,
       ),
       arn: Schema_String,
-      sourceGraphId: Schema_optionalKey(
+      sourceGraphId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
       ),
-      snapshotCreateTime: Schema_optionalKey(
+      snapshotCreateTime: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      status: Schema_optionalKey(optionalRestJsonMember(SnapshotStatus)),
-      kmsKeyIdentifier: Schema_optionalKey(
+      status: optionalKey(optionalRestJsonMember(SnapshotStatus)),
+      kmsKeyIdentifier: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern_4,
           ),
         ),
@@ -1506,28 +1077,28 @@ export type GetGraphSnapshotResponseContent = {
 };
 
 export const GraphSnapshotSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(schemaPattern_6),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(63),
+      isMinLength(1),
+      isMaxCodePoints(63),
       schemaPattern_7,
     ),
     arn: Schema_String,
-    sourceGraphId: Schema_optionalKey(
+    sourceGraphId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
     ),
-    snapshotCreateTime: Schema_optionalKey(
+    snapshotCreateTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(SnapshotStatus)),
-    kmsKeyIdentifier: Schema_optionalKey(
+    status: optionalKey(optionalRestJsonMember(SnapshotStatus)),
+    kmsKeyIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
           schemaPattern_4,
         ),
       ),
@@ -1547,15 +1118,15 @@ export type GraphSnapshotSummary = {
 
 export const CreatePrivateGraphEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       vpcId: Schema_String.check(schemaPattern_8),
       subnetIds: Schema_Array(Schema_String.check(schemaPattern_9)).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(6),
-        Schema_isUnique().annotate({ expected: "an array with unique items" }),
+        isMinLength(1),
+        isMaxLength(6),
+        isUnique().annotate({ expected: "an array with unique items" }),
       ),
       status: PrivateGraphEndpointStatus,
-      vpcEndpointId: Schema_optionalKey(
+      vpcEndpointId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
       ),
     }),
@@ -1590,15 +1161,15 @@ export type GetPrivateGraphEndpointResponseContent = {
 
 export const PrivateGraphEndpointSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       vpcId: Schema_String.check(schemaPattern_8),
       subnetIds: Schema_Array(Schema_String.check(schemaPattern_9)).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(6),
-        Schema_isUnique().annotate({ expected: "an array with unique items" }),
+        isMinLength(1),
+        isMaxLength(6),
+        isUnique().annotate({ expected: "an array with unique items" }),
       ),
       status: PrivateGraphEndpointStatus,
-      vpcEndpointId: Schema_optionalKey(
+      vpcEndpointId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
       ),
     }).annotate({ identifier: "PrivateGraphEndpointSummary" }),
@@ -1612,14 +1183,14 @@ export type PrivateGraphEndpointSummary = {
 };
 
 export const ExecuteQueryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     graphIdentifier: Schema_String.check(schemaPattern_2),
     query: Schema_String,
     language: QueryLanguage,
-    parameters: Schema_optionalKey(optionalRestJsonMember(DocumentValuedMap)),
-    planCache: Schema_optionalKey(optionalRestJsonMember(PlanCacheType)),
-    explain: Schema_optionalKey(optionalRestJsonMember(ExplainMode)),
-    queryTimeoutMilliseconds: Schema_optionalKey(
+    parameters: optionalKey(optionalRestJsonMember(DocumentValuedMap)),
+    planCache: optionalKey(optionalRestJsonMember(PlanCacheType)),
+    explain: optionalKey(optionalRestJsonMember(ExplainMode)),
+    queryTimeoutMilliseconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -1636,7 +1207,7 @@ export type ExecuteQueryInput = {
 };
 
 export const UnprocessableException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     reason: UnprocessableExceptionReason,
   }),
@@ -1648,9 +1219,9 @@ export type UnprocessableException = {
 };
 
 export const GetGraphSummaryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     graphIdentifier: Schema_String.check(schemaPattern_2),
-    mode: Schema_optionalKey(optionalRestJsonMember(GraphSummaryMode)),
+    mode: optionalKey(optionalRestJsonMember(GraphSummaryMode)),
   }),
 );
 
@@ -1660,16 +1231,16 @@ export type GetGraphSummaryInput = {
 };
 
 export const GetQueryResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    queryString: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    waited: Schema_optionalKey(
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    queryString: optionalKey(optionalRestJsonMember(Schema_String)),
+    waited: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    elapsed: Schema_optionalKey(
+    elapsed: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(QueryState)),
+    state: optionalKey(optionalRestJsonMember(QueryState)),
   }),
 );
 
@@ -1682,16 +1253,16 @@ export type GetQueryResponseContent = {
 };
 
 export const QuerySummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    queryString: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    waited: Schema_optionalKey(
+  Struct({
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    queryString: optionalKey(optionalRestJsonMember(Schema_String)),
+    waited: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    elapsed: Schema_optionalKey(
+    elapsed: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(QueryState)),
+    state: optionalKey(optionalRestJsonMember(QueryState)),
   }).annotate({ identifier: "QuerySummary" }),
 );
 
@@ -1704,10 +1275,10 @@ export type QuerySummary = {
 };
 
 export const ListQueriesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     graphIdentifier: Schema_String.check(schemaPattern_2),
     maxResults: Schema_Number.check(Schema_isFinite()),
-    state: Schema_optionalKey(optionalRestJsonMember(QueryStateInput)),
+    state: optionalKey(optionalRestJsonMember(QueryStateInput)),
   }),
 );
 
@@ -1717,10 +1288,34 @@ export type ListQueriesInput = {
   readonly state?: QueryStateInput;
 };
 
-export const ImportOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+export const ComputeConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Union(
     [
-      Schema_Struct({
+      Struct({
+        provisionedGraph: ProvisionedGraphConfiguration,
+      }).annotate({ title: "provisionedGraph" }),
+      Struct({
+        graphSession: GraphSessionConfiguration,
+      }).annotate({ title: "graphSession" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ComputeConfiguration" }),
+);
+
+export type ComputeConfiguration =
+  | {
+      readonly provisionedGraph: ProvisionedGraphConfiguration;
+    }
+  | {
+      readonly graphSession: GraphSessionConfiguration;
+    };
+
+export const ImportOptions = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
         neptune: NeptuneImportOptions,
       }).annotate({ title: "neptune" }),
     ],
@@ -1735,47 +1330,47 @@ export type ImportOptions = {
 };
 
 export const GraphDataSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    numNodes: Schema_optionalKey(
+  Struct({
+    numNodes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    numEdges: Schema_optionalKey(
+    numEdges: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    numNodeLabels: Schema_optionalKey(
+    numNodeLabels: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    numEdgeLabels: Schema_optionalKey(
+    numEdgeLabels: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nodeLabels: Schema_optionalKey(
+    nodeLabels: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    edgeLabels: Schema_optionalKey(
+    edgeLabels: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    numNodeProperties: Schema_optionalKey(
+    numNodeProperties: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    numEdgeProperties: Schema_optionalKey(
+    numEdgeProperties: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nodeProperties: Schema_optionalKey(
+    nodeProperties: optionalKey(
       optionalRestJsonMember(Schema_Array(LongValuedMap)),
     ),
-    edgeProperties: Schema_optionalKey(
+    edgeProperties: optionalKey(
       optionalRestJsonMember(Schema_Array(LongValuedMap)),
     ),
-    totalNodePropertyValues: Schema_optionalKey(
+    totalNodePropertyValues: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    totalEdgePropertyValues: Schema_optionalKey(
+    totalEdgePropertyValues: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nodeStructures: Schema_optionalKey(
+    nodeStructures: optionalKey(
       optionalRestJsonMember(Schema_Array(NodeStructure)),
     ),
-    edgeStructures: Schema_optionalKey(
+    edgeStructures: optionalKey(
       optionalRestJsonMember(Schema_Array(EdgeStructure)),
     ),
   }).annotate({ identifier: "GraphDataSummary" }),
@@ -1800,10 +1395,10 @@ export type GraphDataSummary = {
 
 export const ExportFilterPropertyMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, ExportFilterPropertyAttributes).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_14,
       ),
     ).annotate({
@@ -1819,14 +1414,11 @@ export type ExportFilterPropertyMap = Readonly<
 
 export const ListExportTasksResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       tasks: Schema_Array(ExportTaskSummary),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(8192),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
         ),
       ),
     }),
@@ -1839,14 +1431,11 @@ export type ListExportTasksResponseContent = {
 
 export const ListImportTasksResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       tasks: Schema_Array(ImportTaskSummary),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(8192),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
         ),
       ),
     }),
@@ -1857,35 +1446,13 @@ export type ListImportTasksResponseContent = {
   readonly nextToken?: typeof Schema_String.Type;
 };
 
-export const ListGraphsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    graphs: Schema_Array(GraphSummary),
-    nextToken: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(8192),
-        ),
-      ),
-    ),
-  }),
-);
-
-export type ListGraphsResponseContent = {
-  readonly graphs: ReadonlyArray<GraphSummary>;
-  readonly nextToken?: typeof Schema_String.Type;
-};
-
 export const ListGraphSnapshotsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       graphSnapshots: Schema_Array(GraphSnapshotSummary),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(8192),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
         ),
       ),
     }),
@@ -1898,14 +1465,11 @@ export type ListGraphSnapshotsResponseContent = {
 
 export const ListPrivateGraphEndpointsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       privateGraphEndpoints: Schema_Array(PrivateGraphEndpointSummary),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(8192),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
         ),
       ),
     }),
@@ -1917,7 +1481,7 @@ export type ListPrivateGraphEndpointsResponseContent = {
 };
 
 export const ListQueriesResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     queries: Schema_Array(QuerySummary),
   }),
 );
@@ -1926,80 +1490,521 @@ export type ListQueriesResponseContent = {
   readonly queries: ReadonlyArray<QuerySummary>;
 };
 
-export const CreateGraphUsingImportTaskInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      graphName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(63),
-        schemaPattern_5,
-      ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
-      publicConnectivity: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      kmsKeyIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
-            schemaPattern_4,
-          ),
+export const CreateGraphInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    graphName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(63),
+      schemaPattern_5,
+    ),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
+    publicConnectivity: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    kmsKeyIdentifier: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(1024),
+          schemaPattern_4,
         ),
       ),
-      vectorSearchConfiguration: Schema_optionalKey(
-        optionalRestJsonMember(VectorSearchConfiguration),
+    ),
+    vectorSearchConfiguration: optionalKey(
+      optionalRestJsonMember(VectorSearchConfiguration),
+    ),
+    replicaCount: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          isLessThanOrEqualTo(2).annotate({
+            expected: "a value less than or equal to 2",
+          }),
+        ),
       ),
-      replicaCount: Schema_optionalKey(
+    ),
+    deletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    provisionedMemory: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(24576).annotate({
+            expected: "a value less than or equal to 24576",
+          }),
+        ),
+      ),
+    ),
+    computeConfiguration: optionalKey(
+      optionalRestJsonMember(ComputeConfiguration),
+    ),
+  }),
+);
+
+export type CreateGraphInput = {
+  readonly graphName: typeof Schema_String.Type;
+  readonly tags?: TagMap;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+};
+
+export const CreateGraphResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: Schema_String.check(schemaPattern_2),
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(63),
+      schemaPattern_5,
+    ),
+    arn: Schema_String,
+    status: optionalKey(optionalRestJsonMember(GraphStatus)),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    createTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    provisionedMemory: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(24576).annotate({
+            expected: "a value less than or equal to 24576",
+          }),
+        ),
+      ),
+    ),
+    computeConfiguration: optionalKey(
+      optionalRestJsonMember(ComputeConfiguration),
+    ),
+    endpoint: optionalKey(optionalRestJsonMember(Schema_String)),
+    publicConnectivity: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    vectorSearchConfiguration: optionalKey(
+      optionalRestJsonMember(VectorSearchConfiguration),
+    ),
+    replicaCount: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          isLessThanOrEqualTo(2).annotate({
+            expected: "a value less than or equal to 2",
+          }),
+        ),
+      ),
+    ),
+    kmsKeyIdentifier: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(1024),
+          schemaPattern_4,
+        ),
+      ),
+    ),
+    sourceSnapshotId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
+    ),
+    deletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    buildNumber: optionalKey(optionalRestJsonMember(Schema_String)),
+  }),
+);
+
+export type CreateGraphResponseContent = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly status?: GraphStatus;
+  readonly statusReason?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly endpoint?: typeof Schema_String.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly sourceSnapshotId?: typeof Schema_String.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly buildNumber?: typeof Schema_String.Type;
+};
+
+export const DeleteGraphResponseContent = CreateGraphResponseContent;
+
+export type DeleteGraphResponseContent = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly status?: GraphStatus;
+  readonly statusReason?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly endpoint?: typeof Schema_String.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly sourceSnapshotId?: typeof Schema_String.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly buildNumber?: typeof Schema_String.Type;
+};
+
+export const GetGraphResponseContent = CreateGraphResponseContent;
+
+export type GetGraphResponseContent = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly status?: GraphStatus;
+  readonly statusReason?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly endpoint?: typeof Schema_String.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly sourceSnapshotId?: typeof Schema_String.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly buildNumber?: typeof Schema_String.Type;
+};
+
+export const ResetGraphResponseContent = CreateGraphResponseContent;
+
+export type ResetGraphResponseContent = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly status?: GraphStatus;
+  readonly statusReason?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly endpoint?: typeof Schema_String.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly sourceSnapshotId?: typeof Schema_String.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly buildNumber?: typeof Schema_String.Type;
+};
+
+export const RestoreGraphFromSnapshotInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      snapshotIdentifier: Schema_String.check(schemaPattern_6),
+      graphName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(63),
+        schemaPattern_5,
+      ),
+      provisionedMemory: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(24576).annotate({
+              expected: "a value less than or equal to 24576",
+            }),
+          ),
+        ),
+      ),
+      computeConfiguration: optionalKey(
+        optionalRestJsonMember(ComputeConfiguration),
+      ),
+      deletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+      replicaCount: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(2).annotate({
+            isLessThanOrEqualTo(2).annotate({
               expected: "a value less than or equal to 2",
             }),
           ),
         ),
       ),
-      deletionProtection: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
+      publicConnectivity: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    }),
+);
+
+export type RestoreGraphFromSnapshotInput = {
+  readonly snapshotIdentifier: typeof Schema_String.Type;
+  readonly graphName: typeof Schema_String.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly tags?: TagMap;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+};
+
+export const RestoreGraphFromSnapshotResponseContent =
+  CreateGraphResponseContent;
+
+export type RestoreGraphFromSnapshotResponseContent = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly status?: GraphStatus;
+  readonly statusReason?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly endpoint?: typeof Schema_String.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly sourceSnapshotId?: typeof Schema_String.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly buildNumber?: typeof Schema_String.Type;
+};
+
+export const StartGraphResponseContent = CreateGraphResponseContent;
+
+export type StartGraphResponseContent = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly status?: GraphStatus;
+  readonly statusReason?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly endpoint?: typeof Schema_String.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly sourceSnapshotId?: typeof Schema_String.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly buildNumber?: typeof Schema_String.Type;
+};
+
+export const StopGraphResponseContent = CreateGraphResponseContent;
+
+export type StopGraphResponseContent = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly status?: GraphStatus;
+  readonly statusReason?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly endpoint?: typeof Schema_String.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly sourceSnapshotId?: typeof Schema_String.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly buildNumber?: typeof Schema_String.Type;
+};
+
+export const UpdateGraphInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    graphIdentifier: Schema_String.check(schemaPattern_2),
+    publicConnectivity: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    provisionedMemory: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(24576).annotate({
+            expected: "a value less than or equal to 24576",
+          }),
+        ),
       ),
-      importOptions: Schema_optionalKey(optionalRestJsonMember(ImportOptions)),
-      maxProvisionedMemory: Schema_optionalKey(
+    ),
+    computeConfiguration: optionalKey(
+      optionalRestJsonMember(ComputeConfiguration),
+    ),
+    deletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  }),
+);
+
+export type UpdateGraphInput = {
+  readonly graphIdentifier: typeof Schema_String.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+};
+
+export const UpdateGraphResponseContent = CreateGraphResponseContent;
+
+export type UpdateGraphResponseContent = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly status?: GraphStatus;
+  readonly statusReason?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+  readonly endpoint?: typeof Schema_String.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly vectorSearchConfiguration?: VectorSearchConfiguration;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly sourceSnapshotId?: typeof Schema_String.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly buildNumber?: typeof Schema_String.Type;
+};
+
+export const GraphSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    id: Schema_String.check(schemaPattern_2),
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(63),
+      schemaPattern_5,
+    ),
+    arn: Schema_String,
+    status: optionalKey(optionalRestJsonMember(GraphStatus)),
+    provisionedMemory: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(24576).annotate({
+            expected: "a value less than or equal to 24576",
+          }),
+        ),
+      ),
+    ),
+    publicConnectivity: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    endpoint: optionalKey(optionalRestJsonMember(Schema_String)),
+    replicaCount: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          isLessThanOrEqualTo(2).annotate({
+            expected: "a value less than or equal to 2",
+          }),
+        ),
+      ),
+    ),
+    kmsKeyIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    deletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    computeConfiguration: optionalKey(
+      optionalRestJsonMember(ComputeConfiguration),
+    ),
+  }).annotate({ identifier: "GraphSummary" }),
+);
+
+export type GraphSummary = {
+  readonly id: typeof Schema_String.Type;
+  readonly name: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly status?: GraphStatus;
+  readonly provisionedMemory?: typeof Schema_Number.Type;
+  readonly publicConnectivity?: typeof Schema_Boolean.Type;
+  readonly endpoint?: typeof Schema_String.Type;
+  readonly replicaCount?: typeof Schema_Number.Type;
+  readonly kmsKeyIdentifier?: typeof Schema_String.Type;
+  readonly deletionProtection?: typeof Schema_Boolean.Type;
+  readonly computeConfiguration?: ComputeConfiguration;
+};
+
+export const CreateGraphUsingImportTaskInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      graphName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(63),
+        schemaPattern_5,
+      ),
+      tags: optionalKey(optionalRestJsonMember(TagMap)),
+      publicConnectivity: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      kmsKeyIdentifier: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(1024),
+            schemaPattern_4,
+          ),
+        ),
+      ),
+      vectorSearchConfiguration: optionalKey(
+        optionalRestJsonMember(VectorSearchConfiguration),
+      ),
+      replicaCount: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(16).annotate({
-              expected: "a value greater than or equal to 16",
+            isGreaterThanOrEqualTo(0).annotate({
+              expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(24576).annotate({
+            isLessThanOrEqualTo(2).annotate({
+              expected: "a value less than or equal to 2",
+            }),
+          ),
+        ),
+      ),
+      deletionProtection: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      importOptions: optionalKey(optionalRestJsonMember(ImportOptions)),
+      maxProvisionedMemory: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(24576).annotate({
               expected: "a value less than or equal to 24576",
             }),
           ),
         ),
       ),
-      minProvisionedMemory: Schema_optionalKey(
+      minProvisionedMemory: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(16).annotate({
-              expected: "a value greater than or equal to 16",
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(24576).annotate({
+            isLessThanOrEqualTo(24576).annotate({
               expected: "a value less than or equal to 24576",
             }),
           ),
         ),
       ),
-      failOnError: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      failOnError: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       source: Schema_String,
-      format: Schema_optionalKey(optionalRestJsonMember(Format)),
-      parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
-      blankNodeHandling: Schema_optionalKey(
-        optionalRestJsonMember(BlankNodeHandling),
-      ),
+      format: optionalKey(optionalRestJsonMember(Format)),
+      parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
+      blankNodeHandling: optionalKey(optionalRestJsonMember(BlankNodeHandling)),
       roleArn: Schema_String.check(schemaPattern_3),
     }),
 );
@@ -2025,17 +2030,17 @@ export type CreateGraphUsingImportTaskInput = {
 
 export const CreateGraphUsingImportTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      graphId: Schema_optionalKey(
+    Struct({
+      graphId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
       ),
       taskId: Schema_String.check(schemaPattern),
       source: Schema_String,
-      format: Schema_optionalKey(optionalRestJsonMember(Format)),
-      parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
+      format: optionalKey(optionalRestJsonMember(Format)),
+      parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
       roleArn: Schema_String.check(schemaPattern_3),
       status: ImportTaskStatus,
-      importOptions: Schema_optionalKey(optionalRestJsonMember(ImportOptions)),
+      importOptions: optionalKey(optionalRestJsonMember(ImportOptions)),
     }),
   );
 
@@ -2052,24 +2057,22 @@ export type CreateGraphUsingImportTaskResponseContent = {
 
 export const GetImportTaskResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      graphId: Schema_optionalKey(
+    Struct({
+      graphId: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
       ),
       taskId: Schema_String.check(schemaPattern),
       source: Schema_String,
-      format: Schema_optionalKey(optionalRestJsonMember(Format)),
-      parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
+      format: optionalKey(optionalRestJsonMember(Format)),
+      parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
       roleArn: Schema_String.check(schemaPattern_3),
       status: ImportTaskStatus,
-      importOptions: Schema_optionalKey(optionalRestJsonMember(ImportOptions)),
-      importTaskDetails: Schema_optionalKey(
-        optionalRestJsonMember(ImportTaskDetails),
-      ),
-      attemptNumber: Schema_optionalKey(
+      importOptions: optionalKey(optionalRestJsonMember(ImportOptions)),
+      importTaskDetails: optionalKey(optionalRestJsonMember(ImportTaskDetails)),
+      attemptNumber: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -2088,15 +2091,13 @@ export type GetImportTaskResponseContent = {
 };
 
 export const StartImportTaskInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    importOptions: Schema_optionalKey(optionalRestJsonMember(ImportOptions)),
-    failOnError: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    importOptions: optionalKey(optionalRestJsonMember(ImportOptions)),
+    failOnError: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     source: Schema_String,
-    format: Schema_optionalKey(optionalRestJsonMember(Format)),
-    parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
-    blankNodeHandling: Schema_optionalKey(
-      optionalRestJsonMember(BlankNodeHandling),
-    ),
+    format: optionalKey(optionalRestJsonMember(Format)),
+    parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
+    blankNodeHandling: optionalKey(optionalRestJsonMember(BlankNodeHandling)),
     graphIdentifier: Schema_String.check(schemaPattern_2),
     roleArn: Schema_String.check(schemaPattern_3),
   }),
@@ -2129,14 +2130,12 @@ export type StartImportTaskResponseContent = {
 
 export const GetGraphSummaryResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      version: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      lastStatisticsComputationTime: Schema_optionalKey(
+    Struct({
+      version: optionalKey(optionalRestJsonMember(Schema_String)),
+      lastStatisticsComputationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      graphSummary: Schema_optionalKey(
-        optionalRestJsonMember(GraphDataSummary),
-      ),
+      graphSummary: optionalKey(optionalRestJsonMember(GraphDataSummary)),
     }),
 );
 
@@ -2147,10 +2146,8 @@ export type GetGraphSummaryResponseContent = {
 };
 
 export const ExportFilterElement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    properties: Schema_optionalKey(
-      optionalRestJsonMember(ExportFilterPropertyMap),
-    ),
+  Struct({
+    properties: optionalKey(optionalRestJsonMember(ExportFilterPropertyMap)),
   }).annotate({ identifier: "ExportFilterElement" }),
 );
 
@@ -2158,10 +2155,26 @@ export type ExportFilterElement = {
   readonly properties?: ExportFilterPropertyMap;
 };
 
+export const ListGraphsResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    graphs: Schema_Array(GraphSummary),
+    nextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(8192)),
+      ),
+    ),
+  }),
+);
+
+export type ListGraphsResponseContent = {
+  readonly graphs: ReadonlyArray<GraphSummary>;
+  readonly nextToken?: typeof Schema_String.Type;
+};
+
 export const ExportFilterPerLabelMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, ExportFilterElement).check(
-    Schema_isPropertyNames(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     ).annotate({
       identifier: "ExportFilterPerLabelMap",
       expected: "an object with property names matching the schema",
@@ -2174,13 +2187,9 @@ export type ExportFilterPerLabelMap = Readonly<
 >;
 
 export const ExportFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    vertexFilter: Schema_optionalKey(
-      optionalRestJsonMember(ExportFilterPerLabelMap),
-    ),
-    edgeFilter: Schema_optionalKey(
-      optionalRestJsonMember(ExportFilterPerLabelMap),
-    ),
+  Struct({
+    vertexFilter: optionalKey(optionalRestJsonMember(ExportFilterPerLabelMap)),
+    edgeFilter: optionalKey(optionalRestJsonMember(ExportFilterPerLabelMap)),
   }).annotate({ identifier: "ExportFilter" }),
 );
 
@@ -2191,27 +2200,22 @@ export type ExportFilter = {
 
 export const GetExportTaskResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       graphId: Schema_String.check(schemaPattern_2),
       roleArn: Schema_String.check(schemaPattern_3),
       taskId: Schema_String.check(schemaPattern),
       status: ExportTaskStatus,
       format: ExportFormat,
-      destination: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
-      ),
+      destination: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       kmsKeyIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern_4,
       ),
-      parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
-      statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      exportTaskDetails: Schema_optionalKey(
-        optionalRestJsonMember(ExportTaskDetails),
-      ),
-      exportFilter: Schema_optionalKey(optionalRestJsonMember(ExportFilter)),
+      parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
+      statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+      exportTaskDetails: optionalKey(optionalRestJsonMember(ExportTaskDetails)),
+      exportFilter: optionalKey(optionalRestJsonMember(ExportFilter)),
     }),
 );
 
@@ -2230,22 +2234,19 @@ export type GetExportTaskResponseContent = {
 };
 
 export const StartExportTaskInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     graphIdentifier: Schema_String.check(schemaPattern_2),
     roleArn: Schema_String.check(schemaPattern_3),
     format: ExportFormat,
-    destination: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+    destination: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     kmsKeyIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
       schemaPattern_4,
     ),
-    parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
-    exportFilter: Schema_optionalKey(optionalRestJsonMember(ExportFilter)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagMap)),
+    parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
+    exportFilter: optionalKey(optionalRestJsonMember(ExportFilter)),
+    tags: optionalKey(optionalRestJsonMember(TagMap)),
   }),
 );
 
@@ -2262,24 +2263,21 @@ export type StartExportTaskInput = {
 
 export const StartExportTaskResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       graphId: Schema_String.check(schemaPattern_2),
       roleArn: Schema_String.check(schemaPattern_3),
       taskId: Schema_String.check(schemaPattern),
       status: ExportTaskStatus,
       format: ExportFormat,
-      destination: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
-      ),
+      destination: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       kmsKeyIdentifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern_4,
       ),
-      parquetType: Schema_optionalKey(optionalRestJsonMember(ParquetType)),
-      statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      exportFilter: Schema_optionalKey(optionalRestJsonMember(ExportFilter)),
+      parquetType: optionalKey(optionalRestJsonMember(ParquetType)),
+      statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+      exportFilter: optionalKey(optionalRestJsonMember(ExportFilter)),
     }),
 );
 

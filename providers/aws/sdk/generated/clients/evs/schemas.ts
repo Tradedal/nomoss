@@ -3,74 +3,70 @@
 
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Literal as Schema_Literal,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[!-~]+$", "u")),
+  isPattern(new globalThis.RegExp("^[!-~]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(env-[a-zA-Z0-9]{10})$", "u")),
+  isPattern(new globalThis.RegExp("^(env-[a-zA-Z0-9]{10})$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^eipalloc-[a-zA-Z0-9_-]+$", "u")),
+  isPattern(new globalThis.RegExp("^eipalloc-[a-zA-Z0-9_-]+$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(cnctr-[a-zA-Z0-9]{10})$", "u")),
+  isPattern(new globalThis.RegExp("^(cnctr-[a-zA-Z0-9]{10})$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^vm-[0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^vm-[0-9]+$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w.:/=+-@]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w.:/=+-@]+$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^vpc-[a-f0-9]{8}([a-f0-9]{9})?$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^vpc-[a-f0-9]{8}([a-f0-9]{9})?$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^subnet-[a-f0-9]{8}([a-f0-9]{9})?$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^subnet-[a-f0-9]{8}([a-f0-9]{9})?$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$",
       "u",
@@ -79,7 +75,7 @@ const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@!-]+|[a-zA-Z0-9/_+=.@!-]+)$",
       "u",
@@ -88,15 +84,15 @@ const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^([a-zA-Z0-9\\-]*)$", "u")),
+  isPattern(new globalThis.RegExp("^([a-zA-Z0-9\\-]*)$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^eipassoc-[a-zA-Z0-9_-]+$", "u")),
+  isPattern(new globalThis.RegExp("^eipassoc-[a-zA-Z0-9_-]+$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:evs:[a-z]{2}-[a-z]+-[0-9]:[0-9]{12}:environment\\/[a-zA-Z0-9_-]+$",
       "u",
@@ -105,7 +101,7 @@ const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\/(3[0-2]|[1-2][0-9]|[0-9])$",
       "u",
@@ -114,19 +110,19 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^acl-[a-zA-Z0-9_-]+$", "u")),
+  isPattern(new globalThis.RegExp("^acl-[a-zA-Z0-9_-]+$", "u")),
 );
 
 const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w.:/=+-@]+|$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w.:/=+-@]+|$", "u")),
 );
 
 const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^sg-[0-9a-zA-Z]*$", "u")),
+  isPattern(new globalThis.RegExp("^sg-[0-9a-zA-Z]*$", "u")),
 );
 
 const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-zA-Z0-9]{5}-[a-zA-Z0-9]{5}-[a-zA-Z0-9]{5}-[a-zA-Z0-9]{5}-[a-zA-Z0-9]{5}$",
       "u",
@@ -135,25 +131,23 @@ const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^pg-[a-f0-9]{8}([a-f0-9]{9})?$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^pg-[a-f0-9]{8}([a-f0-9]{9})?$", "u")),
 );
 
 const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^h-[a-f0-9]{8}([a-f0-9]{9})?$", "u")),
+  isPattern(new globalThis.RegExp("^h-[a-f0-9]{8}([a-f0-9]{9})?$", "u")),
 );
 
 const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(\\d{1,3}\\.){3}\\d{1,3}$", "u")),
+  isPattern(new globalThis.RegExp("^(\\d{1,3}\\.){3}\\d{1,3}$", "u")),
 );
 
 const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9]+$", "u")),
 );
 
 export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     resourceId: Schema_String,
     resourceType: Schema_String,
@@ -163,10 +157,10 @@ export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    retryAfterSeconds: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    retryAfterSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }),
 );
@@ -174,13 +168,13 @@ export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
 export type ThrottlingException = typeof ThrottlingException.Type;
 
 export const GetAccountSettingsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type GetAccountSettingsRequest = typeof GetAccountSettingsRequest.Type;
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -188,7 +182,7 @@ export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
 export type InternalServerException = typeof InternalServerException.Type;
 
 export const GetDepotUrlResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     depotUrl: Schema_String,
     token: Schema_String,
   }),
@@ -215,8 +209,8 @@ export type ServiceQuotaExceededException =
 
 export const ClientToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern.annotate({ identifier: "ClientToken" }),
   ),
 );
@@ -233,8 +227,8 @@ export type EnvironmentId = typeof EnvironmentId.Type;
 
 export const AllocationId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(9),
-    Schema_isMaxCodePoints(26),
+    isMinCodePoints(9),
+    isMaxCodePoints(26),
     schemaPattern_3.annotate({ identifier: "AllocationId" }),
   ),
 );
@@ -242,18 +236,18 @@ export const AllocationId = /* @__PURE__ */ initializeSchema(() =>
 export type AllocationId = typeof AllocationId.Type;
 
 export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("unknownOperation"),
-    Schema_Literal("cannotParse"),
-    Schema_Literal("fieldValidationFailed"),
-    Schema_Literal("other"),
+  Union([
+    Literal("unknownOperation"),
+    Literal("cannotParse"),
+    Literal("fieldValidationFailed"),
+    Literal("other"),
   ]).annotate({ identifier: "ValidationExceptionReason" }),
 );
 
 export type ValidationExceptionReason = typeof ValidationExceptionReason.Type;
 
 export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "ValidationExceptionField" }),
@@ -268,15 +262,15 @@ export const ConnectorId = /* @__PURE__ */ initializeSchema(() =>
 export type ConnectorId = typeof ConnectorId.Type;
 
 export const EntitlementType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("WINDOWS_SERVER").annotate({ identifier: "EntitlementType" }),
+  Literal("WINDOWS_SERVER").annotate({ identifier: "EntitlementType" }),
 );
 
 export type EntitlementType = typeof EntitlementType.Type;
 
 export const VmId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(4),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(4),
+    isMaxCodePoints(1024),
     schemaPattern_5.annotate({ identifier: "VmId" }),
   ),
 );
@@ -285,8 +279,8 @@ export type VmId = typeof VmId.Type;
 
 export const EnvironmentName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern_6.annotate({ identifier: "EnvironmentName" }),
   ),
 );
@@ -295,8 +289,8 @@ export type EnvironmentName = typeof EnvironmentName.Type;
 
 export const VpcId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(12),
-    Schema_isMaxCodePoints(21),
+    isMinCodePoints(12),
+    isMaxCodePoints(21),
     schemaPattern_8.annotate({ identifier: "VpcId" }),
   ),
 );
@@ -305,8 +299,8 @@ export type VpcId = typeof VpcId.Type;
 
 export const SubnetId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(15),
-    Schema_isMaxCodePoints(24),
+    isMinCodePoints(15),
+    isMaxCodePoints(24),
     schemaPattern_9.annotate({ identifier: "SubnetId" }),
   ),
 );
@@ -314,20 +308,20 @@ export const SubnetId = /* @__PURE__ */ initializeSchema(() =>
 export type SubnetId = typeof SubnetId.Type;
 
 export const VcfVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("VCF-5.2.1"),
-    Schema_Literal("VCF-5.2.2"),
-    Schema_Literal("SELF_DEPLOYED"),
+  Union([
+    Literal("VCF-5.2.1"),
+    Literal("VCF-5.2.2"),
+    Literal("SELF_DEPLOYED"),
   ]).annotate({ identifier: "VcfVersion" }),
 );
 
 export type VcfVersion = typeof VcfVersion.Type;
 
 export const ConnectorType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("OPERATIONS_MANAGER"),
-    Schema_Literal("SDDC_MANAGER"),
-    Schema_Literal("VCENTER"),
+  Union([
+    Literal("OPERATIONS_MANAGER"),
+    Literal("SDDC_MANAGER"),
+    Literal("VCENTER"),
   ]).annotate({ identifier: "ConnectorType" }),
 );
 
@@ -335,8 +329,8 @@ export type ConnectorType = typeof ConnectorType.Type;
 
 export const ApplianceFqdn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(253),
+    isMinLength(1),
+    isMaxCodePoints(253),
     schemaPattern_10.annotate({ identifier: "ApplianceFqdn" }),
   ),
 );
@@ -345,8 +339,8 @@ export type ApplianceFqdn = typeof ApplianceFqdn.Type;
 
 export const SecretIdentifier = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2048),
+    isMinLength(1),
+    isMaxCodePoints(2048),
     schemaPattern_11.annotate({ identifier: "SecretIdentifier" }),
   ),
 );
@@ -355,7 +349,7 @@ export type SecretIdentifier = typeof SecretIdentifier.Type;
 
 export const EsxVersion = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMaxCodePoints(128).annotate({ identifier: "EsxVersion" }),
+    isMaxCodePoints(128).annotate({ identifier: "EsxVersion" }),
   ),
 );
 
@@ -369,8 +363,8 @@ export type HostName = typeof HostName.Type;
 
 export const AssociationId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(9),
-    Schema_isMaxCodePoints(26),
+    isMinCodePoints(9),
+    isMaxCodePoints(26),
     schemaPattern_13.annotate({ identifier: "AssociationId" }),
   ),
 );
@@ -378,12 +372,12 @@ export const AssociationId = /* @__PURE__ */ initializeSchema(() =>
 export type AssociationId = typeof AssociationId.Type;
 
 export const EnvironmentState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("CREATED"),
-    Schema_Literal("DELETING"),
-    Schema_Literal("DELETED"),
-    Schema_Literal("CREATE_FAILED"),
+  Union([
+    Literal("CREATING"),
+    Literal("CREATED"),
+    Literal("DELETING"),
+    Literal("DELETED"),
+    Literal("CREATE_FAILED"),
   ]).annotate({ identifier: "EnvironmentState" }),
 );
 
@@ -391,8 +385,8 @@ export type EnvironmentState = typeof EnvironmentState.Type;
 
 export const Arn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1011),
+    isMinLength(1),
+    isMaxCodePoints(1011),
     schemaPattern_14.annotate({ identifier: "Arn" }),
   ),
 );
@@ -401,8 +395,8 @@ export type Arn = typeof Arn.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_7.annotate({ identifier: "TagKey" }),
   ),
 );
@@ -416,12 +410,12 @@ export const Cidr = /* @__PURE__ */ initializeSchema(() =>
 export type Cidr = typeof Cidr.Type;
 
 export const VlanState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("CREATED"),
-    Schema_Literal("DELETING"),
-    Schema_Literal("DELETED"),
-    Schema_Literal("CREATE_FAILED"),
+  Union([
+    Literal("CREATING"),
+    Literal("CREATED"),
+    Literal("DELETING"),
+    Literal("DELETED"),
+    Literal("CREATE_FAILED"),
   ]).annotate({ identifier: "VlanState" }),
 );
 
@@ -429,8 +423,8 @@ export type VlanState = typeof VlanState.Type;
 
 export const NetworkAclId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(4),
-    Schema_isMaxCodePoints(21),
+    isMinCodePoints(4),
+    isMaxCodePoints(21),
     schemaPattern_16.annotate({ identifier: "NetworkAclId" }),
   ),
 );
@@ -439,28 +433,28 @@ export type NetworkAclId = typeof NetworkAclId.Type;
 
 export const VmName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1024).annotate({ identifier: "VmName" }),
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "VmName" }),
   ),
 );
 
 export type VmName = typeof VmName.Type;
 
 export const EntitlementStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("CREATED"),
-    Schema_Literal("DELETED"),
-    Schema_Literal("AT_RISK"),
-    Schema_Literal("ENTITLEMENT_REMOVED"),
-    Schema_Literal("CREATE_FAILED"),
+  Union([
+    Literal("CREATING"),
+    Literal("CREATED"),
+    Literal("DELETED"),
+    Literal("AT_RISK"),
+    Literal("ENTITLEMENT_REMOVED"),
+    Literal("CREATE_FAILED"),
   ]).annotate({ identifier: "EntitlementStatus" }),
 );
 
 export type EntitlementStatus = typeof EntitlementStatus.Type;
 
 export const ErrorDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     errorCode: Schema_String,
     errorMessage: Schema_String,
   }).annotate({ identifier: "ErrorDetail" }),
@@ -470,8 +464,8 @@ export type ErrorDetail = typeof ErrorDetail.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_17.annotate({ identifier: "TagValue" }),
   ),
 );
@@ -480,8 +474,8 @@ export type TagValue = typeof TagValue.Type;
 
 export const SecurityGroupId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(25),
+    isMinCodePoints(3),
+    isMaxCodePoints(25),
     schemaPattern_18.annotate({ identifier: "SecurityGroupId" }),
   ),
 );
@@ -490,8 +484,8 @@ export type SecurityGroupId = typeof SecurityGroupId.Type;
 
 export const RouteServerPeering = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(21).annotate({ identifier: "RouteServerPeering" }),
+    isMinCodePoints(3),
+    isMaxCodePoints(21).annotate({ identifier: "RouteServerPeering" }),
   ),
 );
 
@@ -515,8 +509,8 @@ export type VSanLicenseKey = typeof VSanLicenseKey.Type;
 
 export const KeyName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
+    isMinLength(1),
+    isMaxCodePoints(255),
     schemaPattern_6.annotate({ identifier: "KeyName" }),
   ),
 );
@@ -524,10 +518,13 @@ export const KeyName = /* @__PURE__ */ initializeSchema(() =>
 export type KeyName = typeof KeyName.Type;
 
 export const InstanceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("i4i.metal"),
-    Schema_Literal("i7i.metal-24xl"),
-    Schema_Literal("i7i.metal-48xl"),
+  Union([
+    Literal("i4i.metal"),
+    Literal("i7i.metal-24xl"),
+    Literal("i7i.metal-48xl"),
+    Literal("r7i.metal-24xl"),
+    Literal("r7i.metal-48xl"),
+    Literal("i7ie.metal-24xl"),
   ]).annotate({ identifier: "InstanceType" }),
 );
 
@@ -535,8 +532,8 @@ export type InstanceType = typeof InstanceType.Type;
 
 export const PlacementGroupId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(25),
+    isMinLength(1),
+    isMaxCodePoints(25),
     schemaPattern_20.annotate({ identifier: "PlacementGroupId" }),
   ),
 );
@@ -545,8 +542,8 @@ export type PlacementGroupId = typeof PlacementGroupId.Type;
 
 export const DedicatedHostId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(25),
+    isMinLength(1),
+    isMaxCodePoints(25),
     schemaPattern_21.annotate({ identifier: "DedicatedHostId" }),
   ),
 );
@@ -554,32 +551,30 @@ export const DedicatedHostId = /* @__PURE__ */ initializeSchema(() =>
 export type DedicatedHostId = typeof DedicatedHostId.Type;
 
 export const CheckResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PASSED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("UNKNOWN"),
-  ]).annotate({ identifier: "CheckResult" }),
+  Union([Literal("PASSED"), Literal("FAILED"), Literal("UNKNOWN")]).annotate({
+    identifier: "CheckResult",
+  }),
 );
 
 export type CheckResult = typeof CheckResult.Type;
 
 export const Secret = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    secretArn: Schema_optionalKey(Schema_String),
+  Struct({
+    secretArn: optionalKey(Schema_String),
   }).annotate({ identifier: "Secret" }),
 );
 
 export type Secret = typeof Secret.Type;
 
 export const ConnectorState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("CREATE_FAILED"),
-    Schema_Literal("ACTIVE"),
-    Schema_Literal("UPDATING"),
-    Schema_Literal("UPDATE_FAILED"),
-    Schema_Literal("DELETING"),
-    Schema_Literal("DELETED"),
+  Union([
+    Literal("CREATING"),
+    Literal("CREATE_FAILED"),
+    Literal("ACTIVE"),
+    Literal("UPDATING"),
+    Literal("UPDATE_FAILED"),
+    Literal("DELETING"),
+    Literal("DELETED"),
   ]).annotate({ identifier: "ConnectorState" }),
 );
 
@@ -592,14 +587,14 @@ export const IpAddress = /* @__PURE__ */ initializeSchema(() =>
 export type IpAddress = typeof IpAddress.Type;
 
 export const HostState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("CREATED"),
-    Schema_Literal("UPDATING"),
-    Schema_Literal("DELETING"),
-    Schema_Literal("DELETED"),
-    Schema_Literal("CREATE_FAILED"),
-    Schema_Literal("UPDATE_FAILED"),
+  Union([
+    Literal("CREATING"),
+    Literal("CREATED"),
+    Literal("UPDATING"),
+    Literal("DELETING"),
+    Literal("DELETED"),
+    Literal("CREATE_FAILED"),
+    Literal("UPDATE_FAILED"),
   ]).annotate({ identifier: "HostState" }),
 );
 
@@ -607,8 +602,8 @@ export type HostState = typeof HostState.Type;
 
 export const SettingName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_23.annotate({ identifier: "SettingName" }),
   ),
 );
@@ -617,8 +612,8 @@ export type SettingName = typeof SettingName.Type;
 
 export const SettingValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_23.annotate({ identifier: "SettingValue" }),
   ),
 );
@@ -626,20 +621,20 @@ export const SettingValue = /* @__PURE__ */ initializeSchema(() =>
 export type SettingValue = typeof SettingValue.Type;
 
 export const CheckType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("KEY_REUSE"),
-    Schema_Literal("KEY_COVERAGE"),
-    Schema_Literal("REACHABILITY"),
-    Schema_Literal("HOST_COUNT"),
-    Schema_Literal("VCENTER_REACHABILITY"),
-    Schema_Literal("VCENTER_VM_SYNC"),
-    Schema_Literal("VCENTER_VM_EVENT"),
-    Schema_Literal("OPERATIONS_MANAGER_REACHABILITY"),
-    Schema_Literal("SDDC_MANAGER_REACHABILITY"),
-    Schema_Literal("SDDC_MANAGER_HOST_COUNT"),
-    Schema_Literal("SDDC_MANAGER_KEY_COVERAGE"),
-    Schema_Literal("SDDC_MANAGER_KEY_REUSE"),
-    Schema_Literal("CONNECTOR_HEALTH"),
+  Union([
+    Literal("KEY_REUSE"),
+    Literal("KEY_COVERAGE"),
+    Literal("REACHABILITY"),
+    Literal("HOST_COUNT"),
+    Literal("VCENTER_REACHABILITY"),
+    Literal("VCENTER_VM_SYNC"),
+    Literal("VCENTER_VM_EVENT"),
+    Literal("OPERATIONS_MANAGER_REACHABILITY"),
+    Literal("SDDC_MANAGER_REACHABILITY"),
+    Literal("SDDC_MANAGER_HOST_COUNT"),
+    Literal("SDDC_MANAGER_KEY_COVERAGE"),
+    Literal("SDDC_MANAGER_KEY_REUSE"),
+    Literal("CONNECTOR_HEALTH"),
   ]).annotate({ identifier: "CheckType" }),
 );
 
@@ -647,16 +642,16 @@ export type CheckType = typeof CheckType.Type;
 
 export const NetworkInterfaceId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100).annotate({ identifier: "NetworkInterfaceId" }),
+    isMinLength(1),
+    isMaxCodePoints(100).annotate({ identifier: "NetworkInterfaceId" }),
   ),
 );
 
 export type NetworkInterfaceId = typeof NetworkInterfaceId.Type;
 
 export const DeleteEnvironmentRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientToken: Schema_optionalKey(ClientToken),
+  Struct({
+    clientToken: optionalKey(ClientToken),
     environmentId: EnvironmentId,
   }),
 );
@@ -664,16 +659,16 @@ export const DeleteEnvironmentRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteEnvironmentRequest = typeof DeleteEnvironmentRequest.Type;
 
 export const GetDepotUrlRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     environmentId: EnvironmentId,
-    rotate: Schema_optionalKey(Schema_Boolean),
+    rotate: optionalKey(Schema_Boolean),
   }),
 );
 
 export type GetDepotUrlRequest = typeof GetDepotUrlRequest.Type;
 
 export const GetEnvironmentRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     environmentId: EnvironmentId,
   }),
 );
@@ -682,15 +677,15 @@ export type GetEnvironmentRequest = typeof GetEnvironmentRequest.Type;
 
 export const ListEnvironmentConnectorsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(Schema_String),
-      maxResults: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(Schema_String),
+      maxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -713,13 +708,10 @@ export type ListEnvironmentVlansRequest =
   typeof ListEnvironmentVlansRequest.Type;
 
 export const AssociateEipToVlanRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientToken: Schema_optionalKey(ClientToken),
+  Struct({
+    clientToken: optionalKey(ClientToken),
     environmentId: EnvironmentId,
-    vlanName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(200),
-    ),
+    vlanName: Schema_String.check(isMinLength(1), isMaxCodePoints(200)),
     allocationId: AllocationId,
   }),
 );
@@ -727,10 +719,10 @@ export const AssociateEipToVlanRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AssociateEipToVlanRequest = typeof AssociateEipToVlanRequest.Type;
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     reason: ValidationExceptionReason,
-    fieldList: Schema_optionalKey(Schema_Array(ValidationExceptionField)),
+    fieldList: optionalKey(Schema_Array(ValidationExceptionField)),
   }),
 );
 
@@ -738,8 +730,8 @@ export type ValidationException = typeof ValidationException.Type;
 
 export const DeleteEnvironmentConnectorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(ClientToken),
+    Struct({
+      clientToken: optionalKey(ClientToken),
       environmentId: EnvironmentId,
       connectorId: ConnectorId,
     }),
@@ -749,15 +741,15 @@ export type DeleteEnvironmentConnectorRequest =
   typeof DeleteEnvironmentConnectorRequest.Type;
 
 export const ListVmEntitlementsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(Schema_String),
-    maxResults: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -771,15 +763,12 @@ export const ListVmEntitlementsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListVmEntitlementsRequest = typeof ListVmEntitlementsRequest.Type;
 
 export const CreateEntitlementRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientToken: Schema_optionalKey(ClientToken),
+  Struct({
+    clientToken: optionalKey(ClientToken),
     environmentId: EnvironmentId,
     connectorId: ConnectorId,
     entitlementType: EntitlementType,
-    vmIds: Schema_Array(VmId).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(100),
-    ),
+    vmIds: Schema_Array(VmId).check(isMinLength(1), isMaxLength(100)),
   }),
 );
 
@@ -791,8 +780,8 @@ export type DeleteEntitlementRequest = typeof DeleteEntitlementRequest.Type;
 
 export const CreateEnvironmentConnectorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(ClientToken),
+    Struct({
+      clientToken: optionalKey(ClientToken),
       environmentId: EnvironmentId,
       type: ConnectorType,
       applianceFqdn: ApplianceFqdn,
@@ -805,12 +794,12 @@ export type CreateEnvironmentConnectorRequest =
 
 export const UpdateEnvironmentConnectorRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(ClientToken),
+    Struct({
+      clientToken: optionalKey(ClientToken),
       environmentId: EnvironmentId,
       connectorId: ConnectorId,
-      applianceFqdn: Schema_optionalKey(ApplianceFqdn),
-      secretIdentifier: Schema_optionalKey(SecretIdentifier),
+      applianceFqdn: optionalKey(ApplianceFqdn),
+      secretIdentifier: optionalKey(SecretIdentifier),
     }),
   );
 
@@ -819,8 +808,8 @@ export type UpdateEnvironmentConnectorRequest =
 
 export const DeleteEnvironmentHostRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(ClientToken),
+    Struct({
+      clientToken: optionalKey(ClientToken),
       environmentId: EnvironmentId,
       hostName: HostName,
     }),
@@ -830,7 +819,7 @@ export type DeleteEnvironmentHostRequest =
   typeof DeleteEnvironmentHostRequest.Type;
 
 export const VcfHostnames = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     vCenter: HostName,
     nsx: HostName,
     nsxManager1: HostName,
@@ -847,13 +836,10 @@ export type VcfHostnames = typeof VcfHostnames.Type;
 
 export const DisassociateEipFromVlanRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(ClientToken),
+    Struct({
+      clientToken: optionalKey(ClientToken),
       environmentId: EnvironmentId,
-      vlanName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(200),
-      ),
+      vlanName: Schema_String.check(isMinLength(1), isMaxCodePoints(200)),
       associationId: AssociationId,
     }),
 );
@@ -862,27 +848,27 @@ export type DisassociateEipFromVlanRequest =
   typeof DisassociateEipFromVlanRequest.Type;
 
 export const ListEnvironmentsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(Schema_String),
-    maxResults: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(Schema_String),
+    maxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    state: Schema_optionalKey(Schema_Array(EnvironmentState)),
+    state: optionalKey(Schema_Array(EnvironmentState)),
   }),
 );
 
 export type ListEnvironmentsRequest = typeof ListEnvironmentsRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Arn,
   }),
 );
@@ -890,19 +876,16 @@ export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Arn,
-    tagKeys: Schema_Array(TagKey).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(200),
-    ),
+    tagKeys: Schema_Array(TagKey).check(isMinLength(1), isMaxLength(200)),
   }),
 );
 
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const InitialVlanInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     cidr: Cidr,
   }).annotate({ identifier: "InitialVlanInfo" }),
 );
@@ -910,23 +893,23 @@ export const InitialVlanInfo = /* @__PURE__ */ initializeSchema(() =>
 export type InitialVlanInfo = typeof InitialVlanInfo.Type;
 
 export const VmEntitlement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    vmId: Schema_optionalKey(VmId),
-    environmentId: Schema_optionalKey(EnvironmentId),
-    connectorId: Schema_optionalKey(ConnectorId),
-    vmName: Schema_optionalKey(VmName),
-    type: Schema_optionalKey(EntitlementType),
-    status: Schema_optionalKey(EntitlementStatus),
-    lastSyncedAt: Schema_optionalKey(
+  Struct({
+    vmId: optionalKey(VmId),
+    environmentId: optionalKey(EnvironmentId),
+    connectorId: optionalKey(ConnectorId),
+    vmName: optionalKey(VmName),
+    type: optionalKey(EntitlementType),
+    status: optionalKey(EntitlementStatus),
+    lastSyncedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    startedAt: Schema_optionalKey(
+    startedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    stoppedAt: Schema_optionalKey(
+    stoppedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    errorDetail: Schema_optionalKey(ErrorDetail),
+    errorDetail: optionalKey(ErrorDetail),
   }).annotate({ identifier: "VmEntitlement" }),
 );
 
@@ -934,16 +917,14 @@ export type VmEntitlement = typeof VmEntitlement.Type;
 
 export const RequestTagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, TagValue).check(
-    Schema_isMinProperties(1).annotate({
-      expected: "a value with at least 1 entry",
-    }),
-    Schema_isMaxProperties(200).annotate({
+    isMinProperties(1).annotate({ expected: "a value with at least 1 entry" }),
+    isMaxProperties(200).annotate({
       expected: "a value with at most 200 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_7,
       ),
     ).annotate({
@@ -957,10 +938,10 @@ export type RequestTagMap = typeof RequestTagMap.Type;
 
 export const ResponseTagMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, TagValue).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_7,
       ),
     ).annotate({
@@ -974,9 +955,9 @@ export type ResponseTagMap = typeof ResponseTagMap.Type;
 
 export const ServiceAccessSecurityGroups = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      securityGroups: Schema_optionalKey(
-        Schema_Array(SecurityGroupId).check(Schema_isMaxLength(2)),
+    Struct({
+      securityGroups: optionalKey(
+        Schema_Array(SecurityGroupId).check(isMaxLength(2)),
       ),
     }).annotate({ identifier: "ServiceAccessSecurityGroups" }),
 );
@@ -985,10 +966,10 @@ export type ServiceAccessSecurityGroups =
   typeof ServiceAccessSecurityGroups.Type;
 
 export const ConnectivityInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     privateRouteServerPeerings: Schema_Array(RouteServerPeering).check(
-      Schema_isMinLength(2),
-      Schema_isMaxLength(2),
+      isMinLength(2),
+      isMaxLength(2),
     ),
   }).annotate({ identifier: "ConnectivityInfo" }),
 );
@@ -996,7 +977,7 @@ export const ConnectivityInfo = /* @__PURE__ */ initializeSchema(() =>
 export type ConnectivityInfo = typeof ConnectivityInfo.Type;
 
 export const LicenseInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     solutionKey: SolutionKey,
     vsanKey: VSanLicenseKey,
   }).annotate({ identifier: "LicenseInfo" }),
@@ -1005,7 +986,7 @@ export const LicenseInfo = /* @__PURE__ */ initializeSchema(() =>
 export type LicenseInfo = typeof LicenseInfo.Type;
 
 export const VcfVersionInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     vcfVersion: VcfVersion,
     status: Schema_String,
     defaultEsxVersion: Schema_String,
@@ -1017,7 +998,7 @@ export type VcfVersionInfo = typeof VcfVersionInfo.Type;
 
 export const InstanceTypeEsxVersionsInfo = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       instanceType: InstanceType,
       esxVersions: Schema_Array(Schema_String),
     }).annotate({ identifier: "InstanceTypeEsxVersionsInfo" }),
@@ -1027,48 +1008,48 @@ export type InstanceTypeEsxVersionsInfo =
   typeof InstanceTypeEsxVersionsInfo.Type;
 
 export const HostInfoForCreate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     hostName: HostName,
     keyName: KeyName,
     instanceType: InstanceType,
-    placementGroupId: Schema_optionalKey(PlacementGroupId),
-    dedicatedHostId: Schema_optionalKey(DedicatedHostId),
+    placementGroupId: optionalKey(PlacementGroupId),
+    dedicatedHostId: optionalKey(DedicatedHostId),
   }).annotate({ identifier: "HostInfoForCreate" }),
 );
 
 export type HostInfoForCreate = typeof HostInfoForCreate.Type;
 
 export const EnvironmentSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    environmentId: Schema_optionalKey(EnvironmentId),
-    environmentName: Schema_optionalKey(EnvironmentName),
-    vcfVersion: Schema_optionalKey(VcfVersion),
-    environmentStatus: Schema_optionalKey(CheckResult),
-    environmentState: Schema_optionalKey(EnvironmentState),
-    createdAt: Schema_optionalKey(
+  Struct({
+    environmentId: optionalKey(EnvironmentId),
+    environmentName: optionalKey(EnvironmentName),
+    vcfVersion: optionalKey(VcfVersion),
+    environmentStatus: optionalKey(CheckResult),
+    environmentState: optionalKey(EnvironmentState),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    modifiedAt: Schema_optionalKey(
+    modifiedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    environmentArn: Schema_optionalKey(Arn),
+    environmentArn: optionalKey(Arn),
   }).annotate({ identifier: "EnvironmentSummary" }),
 );
 
 export type EnvironmentSummary = typeof EnvironmentSummary.Type;
 
 export const EipAssociation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    associationId: Schema_optionalKey(AssociationId),
-    allocationId: Schema_optionalKey(AllocationId),
-    ipAddress: Schema_optionalKey(IpAddress),
+  Struct({
+    associationId: optionalKey(AssociationId),
+    allocationId: optionalKey(AllocationId),
+    ipAddress: optionalKey(IpAddress),
   }).annotate({ identifier: "EipAssociation" }),
 );
 
 export type EipAssociation = typeof EipAssociation.Type;
 
 export const AccountSetting = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: SettingName,
     value: SettingValue,
   }).annotate({ identifier: "AccountSetting" }),
@@ -1077,11 +1058,11 @@ export const AccountSetting = /* @__PURE__ */ initializeSchema(() =>
 export type AccountSetting = typeof AccountSetting.Type;
 
 export const Check = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    type: Schema_optionalKey(CheckType),
-    id: Schema_optionalKey(Schema_String),
-    result: Schema_optionalKey(CheckResult),
-    impairedSince: Schema_optionalKey(
+  Struct({
+    type: optionalKey(CheckType),
+    id: optionalKey(Schema_String),
+    result: optionalKey(CheckResult),
+    impairedSince: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Check" }),
@@ -1090,13 +1071,13 @@ export const Check = /* @__PURE__ */ initializeSchema(() =>
 export type Check = typeof Check.Type;
 
 export const ConnectorCheck = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    type: Schema_optionalKey(CheckType),
-    result: Schema_optionalKey(CheckResult),
-    lastCheckAttempt: Schema_optionalKey(
+  Struct({
+    type: optionalKey(CheckType),
+    result: optionalKey(CheckResult),
+    lastCheckAttempt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    impairedSince: Schema_optionalKey(
+    impairedSince: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ConnectorCheck" }),
@@ -1105,15 +1086,15 @@ export const ConnectorCheck = /* @__PURE__ */ initializeSchema(() =>
 export type ConnectorCheck = typeof ConnectorCheck.Type;
 
 export const NetworkInterface = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    networkInterfaceId: Schema_optionalKey(NetworkInterfaceId),
+  Struct({
+    networkInterfaceId: optionalKey(NetworkInterfaceId),
   }).annotate({ identifier: "NetworkInterface" }),
 );
 
 export type NetworkInterface = typeof NetworkInterface.Type;
 
 export const InitialVlans = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     vmkManagement: InitialVlanInfo,
     vmManagement: InitialVlanInfo,
     vMotion: InitialVlanInfo,
@@ -1124,18 +1105,16 @@ export const InitialVlans = /* @__PURE__ */ initializeSchema(() =>
     hcx: InitialVlanInfo,
     expansionVlan1: InitialVlanInfo,
     expansionVlan2: InitialVlanInfo,
-    isHcxPublic: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
-    hcxNetworkAclId: Schema_optionalKey(NetworkAclId),
+    isHcxPublic: optionalKey(Schema_Boolean.annotate({ default: false })),
+    hcxNetworkAclId: optionalKey(NetworkAclId),
   }).annotate({ identifier: "InitialVlans" }),
 );
 
 export type InitialVlans = typeof InitialVlans.Type;
 
 export const CreateEntitlementResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    entitlements: Schema_optionalKey(Schema_Array(VmEntitlement)),
+  Struct({
+    entitlements: optionalKey(Schema_Array(VmEntitlement)),
   }),
 );
 
@@ -1146,16 +1125,16 @@ export const DeleteEntitlementResponse = CreateEntitlementResponse;
 export type DeleteEntitlementResponse = typeof DeleteEntitlementResponse.Type;
 
 export const ListVmEntitlementsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(Schema_String),
-    entitlements: Schema_optionalKey(Schema_Array(VmEntitlement)),
+  Struct({
+    nextToken: optionalKey(Schema_String),
+    entitlements: optionalKey(Schema_Array(VmEntitlement)),
   }),
 );
 
 export type ListVmEntitlementsResponse = typeof ListVmEntitlementsResponse.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Arn,
     tags: RequestTagMap,
   }),
@@ -1165,8 +1144,8 @@ export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      tags: Schema_optionalKey(ResponseTagMap),
+    Struct({
+      tags: optionalKey(ResponseTagMap),
     }),
 );
 
@@ -1174,7 +1153,7 @@ export type ListTagsForResourceResponse =
   typeof ListTagsForResourceResponse.Type;
 
 export const GetVersionsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     vcfVersions: Schema_Array(VcfVersionInfo),
     instanceTypeEsxVersions: Schema_Array(InstanceTypeEsxVersionsInfo),
   }),
@@ -1184,11 +1163,11 @@ export type GetVersionsResponse = typeof GetVersionsResponse.Type;
 
 export const CreateEnvironmentHostRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(ClientToken),
+    Struct({
+      clientToken: optionalKey(ClientToken),
       environmentId: EnvironmentId,
       host: HostInfoForCreate,
-      esxVersion: Schema_optionalKey(EsxVersion),
+      esxVersion: optionalKey(EsxVersion),
     }),
 );
 
@@ -1196,46 +1175,43 @@ export type CreateEnvironmentHostRequest =
   typeof CreateEnvironmentHostRequest.Type;
 
 export const ListEnvironmentsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(Schema_String),
-    environmentSummaries: Schema_optionalKey(Schema_Array(EnvironmentSummary)),
+  Struct({
+    nextToken: optionalKey(Schema_String),
+    environmentSummaries: optionalKey(Schema_Array(EnvironmentSummary)),
   }),
 );
 
 export type ListEnvironmentsResponse = typeof ListEnvironmentsResponse.Type;
 
 export const Vlan = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    vlanId: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    vlanId: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    cidr: Schema_optionalKey(Cidr),
-    availabilityZone: Schema_optionalKey(Schema_String),
-    functionName: Schema_optionalKey(Schema_String),
-    subnetId: Schema_optionalKey(SubnetId),
-    createdAt: Schema_optionalKey(
+    cidr: optionalKey(Cidr),
+    availabilityZone: optionalKey(Schema_String),
+    functionName: optionalKey(Schema_String),
+    subnetId: optionalKey(SubnetId),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    modifiedAt: Schema_optionalKey(
+    modifiedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    vlanState: Schema_optionalKey(VlanState),
-    stateDetails: Schema_optionalKey(Schema_String),
-    eipAssociations: Schema_optionalKey(Schema_Array(EipAssociation)),
-    isPublic: Schema_optionalKey(Schema_Boolean),
-    networkAclId: Schema_optionalKey(NetworkAclId),
+    vlanState: optionalKey(VlanState),
+    stateDetails: optionalKey(Schema_String),
+    eipAssociations: optionalKey(Schema_Array(EipAssociation)),
+    isPublic: optionalKey(Schema_Boolean),
+    networkAclId: optionalKey(NetworkAclId),
   }).annotate({ identifier: "Vlan" }),
 );
 
 export type Vlan = typeof Vlan.Type;
 
 export const GetAccountSettingsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    settings: Schema_optionalKey(
-      Schema_Array(AccountSetting).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(100),
-      ),
+  Struct({
+    settings: optionalKey(
+      Schema_Array(AccountSetting).check(isMinLength(0), isMaxLength(100)),
     ),
   }),
 );
@@ -1243,10 +1219,10 @@ export const GetAccountSettingsResponse = /* @__PURE__ */ initializeSchema(() =>
 export type GetAccountSettingsResponse = typeof GetAccountSettingsResponse.Type;
 
 export const PutAccountSettingsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     settings: Schema_Array(AccountSetting).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(100),
+      isMinLength(0),
+      isMaxLength(100),
     ),
   }),
 );
@@ -1258,58 +1234,53 @@ export const PutAccountSettingsResponse = GetAccountSettingsResponse;
 export type PutAccountSettingsResponse = typeof PutAccountSettingsResponse.Type;
 
 export const Environment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    environmentId: Schema_optionalKey(EnvironmentId),
-    environmentState: Schema_optionalKey(EnvironmentState),
-    stateDetails: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    environmentId: optionalKey(EnvironmentId),
+    environmentState: optionalKey(EnvironmentState),
+    stateDetails: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    modifiedAt: Schema_optionalKey(
+    modifiedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    environmentArn: Schema_optionalKey(Arn),
-    environmentName: Schema_optionalKey(EnvironmentName),
-    vpcId: Schema_optionalKey(VpcId),
-    serviceAccessSubnetId: Schema_optionalKey(SubnetId),
-    vcfVersion: Schema_optionalKey(VcfVersion),
-    termsAccepted: Schema_optionalKey(Schema_Boolean),
-    licenseInfo: Schema_optionalKey(
-      Schema_Array(LicenseInfo).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1),
-      ),
+    environmentArn: optionalKey(Arn),
+    environmentName: optionalKey(EnvironmentName),
+    vpcId: optionalKey(VpcId),
+    serviceAccessSubnetId: optionalKey(SubnetId),
+    vcfVersion: optionalKey(VcfVersion),
+    termsAccepted: optionalKey(Schema_Boolean),
+    licenseInfo: optionalKey(
+      Schema_Array(LicenseInfo).check(isMinLength(1), isMaxLength(1)),
     ),
-    siteId: Schema_optionalKey(Schema_String),
-    environmentStatus: Schema_optionalKey(CheckResult),
-    checks: Schema_optionalKey(Schema_Array(Check)),
-    connectivityInfo: Schema_optionalKey(ConnectivityInfo),
-    vcfHostnames: Schema_optionalKey(VcfHostnames),
-    kmsKeyId: Schema_optionalKey(Schema_String),
-    serviceAccessSecurityGroups: Schema_optionalKey(
-      ServiceAccessSecurityGroups,
-    ),
-    credentials: Schema_optionalKey(Schema_Array(Secret)),
+    siteId: optionalKey(Schema_String),
+    environmentStatus: optionalKey(CheckResult),
+    checks: optionalKey(Schema_Array(Check)),
+    connectivityInfo: optionalKey(ConnectivityInfo),
+    vcfHostnames: optionalKey(VcfHostnames),
+    kmsKeyId: optionalKey(Schema_String),
+    serviceAccessSecurityGroups: optionalKey(ServiceAccessSecurityGroups),
+    credentials: optionalKey(Schema_Array(Secret)),
   }).annotate({ identifier: "Environment" }),
 );
 
 export type Environment = typeof Environment.Type;
 
 export const Connector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    environmentId: Schema_optionalKey(EnvironmentId),
-    connectorId: Schema_optionalKey(ConnectorId),
-    type: Schema_optionalKey(ConnectorType),
-    applianceFqdn: Schema_optionalKey(ApplianceFqdn),
-    secretArn: Schema_optionalKey(SecretIdentifier),
-    state: Schema_optionalKey(ConnectorState),
-    stateDetails: Schema_optionalKey(Schema_String),
-    status: Schema_optionalKey(CheckResult),
-    checks: Schema_optionalKey(Schema_Array(ConnectorCheck)),
-    createdAt: Schema_optionalKey(
+  Struct({
+    environmentId: optionalKey(EnvironmentId),
+    connectorId: optionalKey(ConnectorId),
+    type: optionalKey(ConnectorType),
+    applianceFqdn: optionalKey(ApplianceFqdn),
+    secretArn: optionalKey(SecretIdentifier),
+    state: optionalKey(ConnectorState),
+    stateDetails: optionalKey(Schema_String),
+    status: optionalKey(CheckResult),
+    checks: optionalKey(Schema_Array(ConnectorCheck)),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    modifiedAt: Schema_optionalKey(
+    modifiedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Connector" }),
@@ -1318,24 +1289,24 @@ export const Connector = /* @__PURE__ */ initializeSchema(() =>
 export type Connector = typeof Connector.Type;
 
 export const Host = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    hostName: Schema_optionalKey(HostName),
-    ipAddress: Schema_optionalKey(IpAddress),
-    keyName: Schema_optionalKey(KeyName),
-    instanceType: Schema_optionalKey(InstanceType),
-    placementGroupId: Schema_optionalKey(PlacementGroupId),
-    dedicatedHostId: Schema_optionalKey(DedicatedHostId),
-    createdAt: Schema_optionalKey(
+  Struct({
+    hostName: optionalKey(HostName),
+    ipAddress: optionalKey(IpAddress),
+    keyName: optionalKey(KeyName),
+    instanceType: optionalKey(InstanceType),
+    placementGroupId: optionalKey(PlacementGroupId),
+    dedicatedHostId: optionalKey(DedicatedHostId),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    modifiedAt: Schema_optionalKey(
+    modifiedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    hostState: Schema_optionalKey(HostState),
-    stateDetails: Schema_optionalKey(Schema_String),
-    ec2InstanceId: Schema_optionalKey(Schema_String),
-    networkInterfaces: Schema_optionalKey(
-      Schema_Array(NetworkInterface).check(Schema_isMaxLength(2)),
+    hostState: optionalKey(HostState),
+    stateDetails: optionalKey(Schema_String),
+    ec2InstanceId: optionalKey(Schema_String),
+    networkInterfaces: optionalKey(
+      Schema_Array(NetworkInterface).check(isMaxLength(2)),
     ),
   }).annotate({ identifier: "Host" }),
 );
@@ -1343,42 +1314,34 @@ export const Host = /* @__PURE__ */ initializeSchema(() =>
 export type Host = typeof Host.Type;
 
 export const CreateEnvironmentRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientToken: Schema_optionalKey(ClientToken),
-    environmentName: Schema_optionalKey(EnvironmentName),
-    kmsKeyId: Schema_optionalKey(Schema_String),
-    tags: Schema_optionalKey(RequestTagMap),
-    serviceAccessSecurityGroups: Schema_optionalKey(
-      ServiceAccessSecurityGroups,
-    ),
+  Struct({
+    clientToken: optionalKey(ClientToken),
+    environmentName: optionalKey(EnvironmentName),
+    kmsKeyId: optionalKey(Schema_String),
+    tags: optionalKey(RequestTagMap),
+    serviceAccessSecurityGroups: optionalKey(ServiceAccessSecurityGroups),
     vpcId: VpcId,
     serviceAccessSubnetId: SubnetId,
     vcfVersion: VcfVersion,
     termsAccepted: Schema_Boolean,
     initialVlans: InitialVlans,
-    connectivityInfo: Schema_optionalKey(ConnectivityInfo),
-    licenseInfo: Schema_optionalKey(
-      Schema_Array(LicenseInfo).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1),
-      ),
+    connectivityInfo: optionalKey(ConnectivityInfo),
+    licenseInfo: optionalKey(
+      Schema_Array(LicenseInfo).check(isMinLength(1), isMaxLength(1)),
     ),
-    hosts: Schema_optionalKey(
-      Schema_Array(HostInfoForCreate).check(
-        Schema_isMinLength(4),
-        Schema_isMaxLength(4),
-      ),
+    hosts: optionalKey(
+      Schema_Array(HostInfoForCreate).check(isMinLength(4), isMaxLength(4)),
     ),
-    vcfHostnames: Schema_optionalKey(VcfHostnames),
-    siteId: Schema_optionalKey(Schema_String),
+    vcfHostnames: optionalKey(VcfHostnames),
+    siteId: optionalKey(Schema_String),
   }),
 );
 
 export type CreateEnvironmentRequest = typeof CreateEnvironmentRequest.Type;
 
 export const AssociateEipToVlanResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    vlan: Schema_optionalKey(Vlan),
+  Struct({
+    vlan: optionalKey(Vlan),
   }),
 );
 
@@ -1391,9 +1354,9 @@ export type DisassociateEipFromVlanResponse =
 
 export const ListEnvironmentVlansResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(Schema_String),
-      environmentVlans: Schema_optionalKey(Schema_Array(Vlan)),
+    Struct({
+      nextToken: optionalKey(Schema_String),
+      environmentVlans: optionalKey(Schema_Array(Vlan)),
     }),
 );
 
@@ -1401,8 +1364,8 @@ export type ListEnvironmentVlansResponse =
   typeof ListEnvironmentVlansResponse.Type;
 
 export const CreateEnvironmentResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    environment: Schema_optionalKey(Environment),
+  Struct({
+    environment: optionalKey(Environment),
   }),
 );
 
@@ -1418,8 +1381,8 @@ export type GetEnvironmentResponse = typeof GetEnvironmentResponse.Type;
 
 export const CreateEnvironmentConnectorResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      connector: Schema_optionalKey(Connector),
+    Struct({
+      connector: optionalKey(Connector),
     }),
   );
 
@@ -1428,9 +1391,9 @@ export type CreateEnvironmentConnectorResponse =
 
 export const DeleteEnvironmentConnectorResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      connector: Schema_optionalKey(Connector),
-      environmentSummary: Schema_optionalKey(EnvironmentSummary),
+    Struct({
+      connector: optionalKey(Connector),
+      environmentSummary: optionalKey(EnvironmentSummary),
     }),
   );
 
@@ -1439,9 +1402,9 @@ export type DeleteEnvironmentConnectorResponse =
 
 export const ListEnvironmentConnectorsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(Schema_String),
-      connectors: Schema_optionalKey(Schema_Array(Connector)),
+    Struct({
+      nextToken: optionalKey(Schema_String),
+      connectors: optionalKey(Schema_Array(Connector)),
     }),
   );
 
@@ -1456,9 +1419,9 @@ export type UpdateEnvironmentConnectorResponse =
 
 export const CreateEnvironmentHostResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      environmentSummary: Schema_optionalKey(EnvironmentSummary),
-      host: Schema_optionalKey(Host),
+    Struct({
+      environmentSummary: optionalKey(EnvironmentSummary),
+      host: optionalKey(Host),
     }),
 );
 
@@ -1472,9 +1435,9 @@ export type DeleteEnvironmentHostResponse =
 
 export const ListEnvironmentHostsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(Schema_String),
-      environmentHosts: Schema_optionalKey(Schema_Array(Host)),
+    Struct({
+      nextToken: optionalKey(Schema_String),
+      environmentHosts: optionalKey(Schema_Array(Host)),
     }),
 );
 

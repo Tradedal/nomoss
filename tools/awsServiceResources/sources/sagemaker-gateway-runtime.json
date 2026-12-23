@@ -1,0 +1,9 @@
+{
+  "serviceName": "SageMakerGatewayRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/sagemaker-gateway-runtime/service/2026-10-01/sagemaker-gateway-runtime-2026-10-01.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "d386a88023c0ed9998ced3d8ecafb0b6cdb59ab13b639c27f613b2790a83cfbf",
+    "serviceId": "com.amazonaws.sagemakergatewayruntime#GlobalInferenceGatewayRuntime"
+  }
+}

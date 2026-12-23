@@ -4,50 +4,52 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateMarketplaceRevenueShareAllocationInput as Schemas_CreateMarketplaceRevenueShareAllocationInput,
-  CreateMarketplaceRevenueShareAllocationOutput as Schemas_CreateMarketplaceRevenueShareAllocationOutput,
-  CreateMarketplaceRevenueShareInput as Schemas_CreateMarketplaceRevenueShareInput,
-  CreateMarketplaceRevenueShareOutput as Schemas_CreateMarketplaceRevenueShareOutput,
-  CreateRevenueAttributionInput as Schemas_CreateRevenueAttributionInput,
-  CreateRevenueAttributionOutput as Schemas_CreateRevenueAttributionOutput,
-  GetMarketplaceRevenueShareAllocationInput as Schemas_GetMarketplaceRevenueShareAllocationInput,
-  GetMarketplaceRevenueShareAllocationOutput as Schemas_GetMarketplaceRevenueShareAllocationOutput,
-  GetMarketplaceRevenueShareInput as Schemas_GetMarketplaceRevenueShareInput,
-  GetMarketplaceRevenueShareOutput as Schemas_GetMarketplaceRevenueShareOutput,
-  GetRevenueAttributionAllocationInput as Schemas_GetRevenueAttributionAllocationInput,
-  GetRevenueAttributionAllocationOutput as Schemas_GetRevenueAttributionAllocationOutput,
-  GetRevenueAttributionAllocationsTaskInput as Schemas_GetRevenueAttributionAllocationsTaskInput,
-  GetRevenueAttributionAllocationsTaskOutput as Schemas_GetRevenueAttributionAllocationsTaskOutput,
-  GetRevenueAttributionInput as Schemas_GetRevenueAttributionInput,
-  GetRevenueAttributionOutput as Schemas_GetRevenueAttributionOutput,
-  InternalServerException as Schemas_InternalServerException,
-  ListMarketplaceRevenueShareAllocationsInput as Schemas_ListMarketplaceRevenueShareAllocationsInput,
-  ListMarketplaceRevenueShareAllocationsOutput as Schemas_ListMarketplaceRevenueShareAllocationsOutput,
-  ListMarketplaceRevenueSharesInput as Schemas_ListMarketplaceRevenueSharesInput,
-  ListMarketplaceRevenueSharesOutput as Schemas_ListMarketplaceRevenueSharesOutput,
-  ListRevenueAttributionAllocationsInput as Schemas_ListRevenueAttributionAllocationsInput,
-  ListRevenueAttributionAllocationsOutput as Schemas_ListRevenueAttributionAllocationsOutput,
-  ListRevenueAttributionsInput as Schemas_ListRevenueAttributionsInput,
-  ListRevenueAttributionsOutput as Schemas_ListRevenueAttributionsOutput,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceOutput as Schemas_ListTagsForResourceOutput,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartRevenueAttributionAllocationsTaskInput as Schemas_StartRevenueAttributionAllocationsTaskInput,
-  StartRevenueAttributionAllocationsTaskOutput as Schemas_StartRevenueAttributionAllocationsTaskOutput,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateMarketplaceRevenueShareAllocationInput as Schemas_UpdateMarketplaceRevenueShareAllocationInput,
-  UpdateMarketplaceRevenueShareAllocationOutput as Schemas_UpdateMarketplaceRevenueShareAllocationOutput,
-  UpdateRevenueAttributionInput as Schemas_UpdateRevenueAttributionInput,
-  UpdateRevenueAttributionOutput as Schemas_UpdateRevenueAttributionOutput,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateMarketplaceRevenueShareAllocationInput,
+  CreateMarketplaceRevenueShareAllocationOutput,
+  CreateMarketplaceRevenueShareInput,
+  CreateMarketplaceRevenueShareOutput,
+  CreateRevenueAttributionInput,
+  CreateRevenueAttributionOutput,
+  GetMarketplaceRevenueShareAllocationInput,
+  GetMarketplaceRevenueShareAllocationOutput,
+  GetMarketplaceRevenueShareInput,
+  GetMarketplaceRevenueShareOutput,
+  GetRevenueAttributionAllocationInput,
+  GetRevenueAttributionAllocationOutput,
+  GetRevenueAttributionAllocationsTaskInput,
+  GetRevenueAttributionAllocationsTaskOutput,
+  GetRevenueAttributionInput,
+  GetRevenueAttributionOutput,
+  InternalServerException,
+  ListMarketplaceRevenueShareAllocationsInput,
+  ListMarketplaceRevenueShareAllocationsOutput,
+  ListMarketplaceRevenueSharesInput,
+  ListMarketplaceRevenueSharesOutput,
+  ListRevenueAttributionAllocationsInput,
+  ListRevenueAttributionAllocationsOutput,
+  ListRevenueAttributionsInput,
+  ListRevenueAttributionsOutput,
+  ListTagsForResourceInput,
+  ListTagsForResourceOutput,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartRevenueAttributionAllocationsTaskInput,
+  StartRevenueAttributionAllocationsTaskOutput,
+  TagResourceInput,
+  ThrottlingException,
+  UntagResourceInput,
+  UpdateMarketplaceRevenueShareAllocationInput,
+  UpdateMarketplaceRevenueShareAllocationOutput,
+  UpdateMarketplaceRevenueShareInput,
+  UpdateMarketplaceRevenueShareOutput,
+  UpdateRevenueAttributionInput,
+  UpdateRevenueAttributionOutput,
+  ValidationException,
 } from "./schemas.js";
 
 export const partnerCentralRevenueMeasurementService: AwsServiceDefinition = {
@@ -169,43 +171,43 @@ export const partnerCentralRevenueMeasurementService: AwsServiceDefinition = {
 const partnerCentralRevenueMeasurementErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const partnerCentralRevenueMeasurementErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const partnerCentralRevenueMeasurementErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const partnerCentralRevenueMeasurementErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const partnerCentralRevenueMeasurementErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const partnerCentralRevenueMeasurementErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: {},
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const partnerCentralRevenueMeasurementErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const createMarketplaceRevenueShareOperation = () =>
@@ -220,10 +222,10 @@ const createMarketplaceRevenueShareOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: awsCborPayload(Schemas_CreateMarketplaceRevenueShareInput),
+      payload: awsCborPayload(CreateMarketplaceRevenueShareInput),
     },
-    input: Schemas_CreateMarketplaceRevenueShareInput,
-    output: awsCborPayload(Schemas_CreateMarketplaceRevenueShareOutput),
+    input: CreateMarketplaceRevenueShareInput,
+    output: awsCborPayload(CreateMarketplaceRevenueShareOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorServiceQuotaExceededException,
@@ -247,16 +249,13 @@ const createMarketplaceRevenueShareAllocationOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: awsCborPayload(
-        Schemas_CreateMarketplaceRevenueShareAllocationInput,
-      ),
+      payload: awsCborPayload(CreateMarketplaceRevenueShareAllocationInput),
     },
-    input: Schemas_CreateMarketplaceRevenueShareAllocationInput,
-    output: awsCborPayload(
-      Schemas_CreateMarketplaceRevenueShareAllocationOutput,
-    ),
+    input: CreateMarketplaceRevenueShareAllocationInput,
+    output: awsCborPayload(CreateMarketplaceRevenueShareAllocationOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
+      partnerCentralRevenueMeasurementErrorServiceQuotaExceededException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
       partnerCentralRevenueMeasurementErrorResourceNotFoundException,
       partnerCentralRevenueMeasurementErrorConflictException,
@@ -276,11 +275,9 @@ const createRevenueAttributionOperation = () =>
       "content-type": "application/cbor",
     },
     idempotencyTokens: ["ClientToken"],
-    requestFields: {
-      payload: awsCborPayload(Schemas_CreateRevenueAttributionInput),
-    },
-    input: Schemas_CreateRevenueAttributionInput,
-    output: awsCborPayload(Schemas_CreateRevenueAttributionOutput),
+    requestFields: { payload: awsCborPayload(CreateRevenueAttributionInput) },
+    input: CreateRevenueAttributionInput,
+    output: awsCborPayload(CreateRevenueAttributionOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorServiceQuotaExceededException,
@@ -302,11 +299,9 @@ const getMarketplaceRevenueShareOperation = () =>
       accept: "application/cbor",
       "content-type": "application/cbor",
     },
-    requestFields: {
-      payload: awsCborPayload(Schemas_GetMarketplaceRevenueShareInput),
-    },
-    input: Schemas_GetMarketplaceRevenueShareInput,
-    output: awsCborPayload(Schemas_GetMarketplaceRevenueShareOutput),
+    requestFields: { payload: awsCborPayload(GetMarketplaceRevenueShareInput) },
+    input: GetMarketplaceRevenueShareInput,
+    output: awsCborPayload(GetMarketplaceRevenueShareOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -328,12 +323,10 @@ const getMarketplaceRevenueShareAllocationOperation = () =>
       "content-type": "application/cbor",
     },
     requestFields: {
-      payload: awsCborPayload(
-        Schemas_GetMarketplaceRevenueShareAllocationInput,
-      ),
+      payload: awsCborPayload(GetMarketplaceRevenueShareAllocationInput),
     },
-    input: Schemas_GetMarketplaceRevenueShareAllocationInput,
-    output: awsCborPayload(Schemas_GetMarketplaceRevenueShareAllocationOutput),
+    input: GetMarketplaceRevenueShareAllocationInput,
+    output: awsCborPayload(GetMarketplaceRevenueShareAllocationOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -353,11 +346,9 @@ const getRevenueAttributionOperation = () =>
       accept: "application/cbor",
       "content-type": "application/cbor",
     },
-    requestFields: {
-      payload: awsCborPayload(Schemas_GetRevenueAttributionInput),
-    },
-    input: Schemas_GetRevenueAttributionInput,
-    output: awsCborPayload(Schemas_GetRevenueAttributionOutput),
+    requestFields: { payload: awsCborPayload(GetRevenueAttributionInput) },
+    input: GetRevenueAttributionInput,
+    output: awsCborPayload(GetRevenueAttributionOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -378,10 +369,10 @@ const getRevenueAttributionAllocationOperation = () =>
       "content-type": "application/cbor",
     },
     requestFields: {
-      payload: awsCborPayload(Schemas_GetRevenueAttributionAllocationInput),
+      payload: awsCborPayload(GetRevenueAttributionAllocationInput),
     },
-    input: Schemas_GetRevenueAttributionAllocationInput,
-    output: awsCborPayload(Schemas_GetRevenueAttributionAllocationOutput),
+    input: GetRevenueAttributionAllocationInput,
+    output: awsCborPayload(GetRevenueAttributionAllocationOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -402,12 +393,10 @@ const getRevenueAttributionAllocationsTaskOperation = () =>
       "content-type": "application/cbor",
     },
     requestFields: {
-      payload: awsCborPayload(
-        Schemas_GetRevenueAttributionAllocationsTaskInput,
-      ),
+      payload: awsCborPayload(GetRevenueAttributionAllocationsTaskInput),
     },
-    input: Schemas_GetRevenueAttributionAllocationsTaskInput,
-    output: awsCborPayload(Schemas_GetRevenueAttributionAllocationsTaskOutput),
+    input: GetRevenueAttributionAllocationsTaskInput,
+    output: awsCborPayload(GetRevenueAttributionAllocationsTaskOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -432,14 +421,10 @@ const listMarketplaceRevenueShareAllocationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: awsCborPayload(
-        Schemas_ListMarketplaceRevenueShareAllocationsInput,
-      ),
+      payload: awsCborPayload(ListMarketplaceRevenueShareAllocationsInput),
     },
-    input: Schemas_ListMarketplaceRevenueShareAllocationsInput,
-    output: awsCborPayload(
-      Schemas_ListMarketplaceRevenueShareAllocationsOutput,
-    ),
+    input: ListMarketplaceRevenueShareAllocationsInput,
+    output: awsCborPayload(ListMarketplaceRevenueShareAllocationsOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -464,13 +449,14 @@ const listMarketplaceRevenueSharesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: awsCborPayload(Schemas_ListMarketplaceRevenueSharesInput),
+      payload: awsCborPayload(ListMarketplaceRevenueSharesInput),
     },
-    input: Schemas_ListMarketplaceRevenueSharesInput,
-    output: awsCborPayload(Schemas_ListMarketplaceRevenueSharesOutput),
+    input: ListMarketplaceRevenueSharesInput,
+    output: awsCborPayload(ListMarketplaceRevenueSharesOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
+      partnerCentralRevenueMeasurementErrorResourceNotFoundException,
       partnerCentralRevenueMeasurementErrorThrottlingException,
       partnerCentralRevenueMeasurementErrorInternalServerException,
     ],
@@ -491,10 +477,10 @@ const listRevenueAttributionAllocationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: awsCborPayload(Schemas_ListRevenueAttributionAllocationsInput),
+      payload: awsCborPayload(ListRevenueAttributionAllocationsInput),
     },
-    input: Schemas_ListRevenueAttributionAllocationsInput,
-    output: awsCborPayload(Schemas_ListRevenueAttributionAllocationsOutput),
+    input: ListRevenueAttributionAllocationsInput,
+    output: awsCborPayload(ListRevenueAttributionAllocationsOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -518,11 +504,9 @@ const listRevenueAttributionsOperation = () =>
       inputToken: "NextToken",
       outputToken: "NextToken",
     },
-    requestFields: {
-      payload: awsCborPayload(Schemas_ListRevenueAttributionsInput),
-    },
-    input: Schemas_ListRevenueAttributionsInput,
-    output: awsCborPayload(Schemas_ListRevenueAttributionsOutput),
+    requestFields: { payload: awsCborPayload(ListRevenueAttributionsInput) },
+    input: ListRevenueAttributionsInput,
+    output: awsCborPayload(ListRevenueAttributionsOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -542,11 +526,9 @@ const listTagsForResourceOperation = () =>
       accept: "application/cbor",
       "content-type": "application/cbor",
     },
-    requestFields: {
-      payload: awsCborPayload(Schemas_ListTagsForResourceInput),
-    },
-    input: Schemas_ListTagsForResourceInput,
-    output: awsCborPayload(Schemas_ListTagsForResourceOutput),
+    requestFields: { payload: awsCborPayload(ListTagsForResourceInput) },
+    input: ListTagsForResourceInput,
+    output: awsCborPayload(ListTagsForResourceOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -568,14 +550,10 @@ const startRevenueAttributionAllocationsTaskOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: awsCborPayload(
-        Schemas_StartRevenueAttributionAllocationsTaskInput,
-      ),
+      payload: awsCborPayload(StartRevenueAttributionAllocationsTaskInput),
     },
-    input: Schemas_StartRevenueAttributionAllocationsTaskInput,
-    output: awsCborPayload(
-      Schemas_StartRevenueAttributionAllocationsTaskOutput,
-    ),
+    input: StartRevenueAttributionAllocationsTaskInput,
+    output: awsCborPayload(StartRevenueAttributionAllocationsTaskOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -596,9 +574,9 @@ const tagResourceOperation = () =>
       accept: "application/cbor",
       "content-type": "application/cbor",
     },
-    requestFields: { payload: awsCborPayload(Schemas_TagResourceInput) },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    requestFields: { payload: awsCborPayload(TagResourceInput) },
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -619,11 +597,38 @@ const untagResourceOperation = () =>
       accept: "application/cbor",
       "content-type": "application/cbor",
     },
-    requestFields: { payload: awsCborPayload(Schemas_UntagResourceInput) },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    requestFields: { payload: awsCborPayload(UntagResourceInput) },
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
+      partnerCentralRevenueMeasurementErrorAccessDeniedException,
+      partnerCentralRevenueMeasurementErrorResourceNotFoundException,
+      partnerCentralRevenueMeasurementErrorConflictException,
+      partnerCentralRevenueMeasurementErrorThrottlingException,
+      partnerCentralRevenueMeasurementErrorInternalServerException,
+    ],
+  }) as const;
+
+const updateMarketplaceRevenueShareOperation = () =>
+  ({
+    name: "UpdateMarketplaceRevenueShare",
+    method: "POST",
+    path: "/service/PartnerCentralRevenueMeasurement/operation/UpdateMarketplaceRevenueShare",
+    headers: {
+      "smithy-protocol": "rpc-v2-cbor",
+      accept: "application/cbor",
+      "content-type": "application/cbor",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: awsCborPayload(UpdateMarketplaceRevenueShareInput),
+    },
+    input: UpdateMarketplaceRevenueShareInput,
+    output: awsCborPayload(UpdateMarketplaceRevenueShareOutput),
+    errors: [
+      partnerCentralRevenueMeasurementErrorValidationException,
+      partnerCentralRevenueMeasurementErrorServiceQuotaExceededException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
       partnerCentralRevenueMeasurementErrorResourceNotFoundException,
       partnerCentralRevenueMeasurementErrorConflictException,
@@ -644,14 +649,10 @@ const updateMarketplaceRevenueShareAllocationOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: awsCborPayload(
-        Schemas_UpdateMarketplaceRevenueShareAllocationInput,
-      ),
+      payload: awsCborPayload(UpdateMarketplaceRevenueShareAllocationInput),
     },
-    input: Schemas_UpdateMarketplaceRevenueShareAllocationInput,
-    output: awsCborPayload(
-      Schemas_UpdateMarketplaceRevenueShareAllocationOutput,
-    ),
+    input: UpdateMarketplaceRevenueShareAllocationInput,
+    output: awsCborPayload(UpdateMarketplaceRevenueShareAllocationOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -673,11 +674,9 @@ const updateRevenueAttributionOperation = () =>
       "content-type": "application/cbor",
     },
     idempotencyTokens: ["ClientToken"],
-    requestFields: {
-      payload: awsCborPayload(Schemas_UpdateRevenueAttributionInput),
-    },
-    input: Schemas_UpdateRevenueAttributionInput,
-    output: awsCborPayload(Schemas_UpdateRevenueAttributionOutput),
+    requestFields: { payload: awsCborPayload(UpdateRevenueAttributionInput) },
+    input: UpdateRevenueAttributionInput,
+    output: awsCborPayload(UpdateRevenueAttributionOutput),
     errors: [
       partnerCentralRevenueMeasurementErrorValidationException,
       partnerCentralRevenueMeasurementErrorAccessDeniedException,
@@ -690,15 +689,15 @@ const updateRevenueAttributionOperation = () =>
 
 /** Creates a new marketplace revenue share resource in the specified catalog. */
 export const makeCreateMarketplaceRevenueShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       createMarketplaceRevenueShareOperation(),
     ),
   );
 
-/** Creates a new marketplace revenue share allocation for the specified product. */
+/** Creates a new allocation under the specified marketplace revenue share. */
 export const makeCreateMarketplaceRevenueShareAllocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       createMarketplaceRevenueShareAllocationOperation(),
     ),
@@ -706,7 +705,7 @@ export const makeCreateMarketplaceRevenueShareAllocation = () =>
 
 /** Creates a new revenue attribution record in the specified catalog. */
 export const makeCreateRevenueAttribution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       createRevenueAttributionOperation(),
     ),
@@ -714,7 +713,7 @@ export const makeCreateRevenueAttribution = () =>
 
 /** Retrieves the details of a specific marketplace revenue share. */
 export const makeGetMarketplaceRevenueShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       getMarketplaceRevenueShareOperation(),
     ),
@@ -722,7 +721,7 @@ export const makeGetMarketplaceRevenueShare = () =>
 
 /** Retrieves the details of a specific marketplace revenue share allocation. */
 export const makeGetMarketplaceRevenueShareAllocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       getMarketplaceRevenueShareAllocationOperation(),
     ),
@@ -730,7 +729,7 @@ export const makeGetMarketplaceRevenueShareAllocation = () =>
 
 /** Retrieves the details of a specific revenue attribution. */
 export const makeGetRevenueAttribution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       getRevenueAttributionOperation(),
     ),
@@ -738,7 +737,7 @@ export const makeGetRevenueAttribution = () =>
 
 /** Retrieves a single allocation by its RevenueAttributionAllocationId. Supports optional point-in-time version queries. */
 export const makeGetRevenueAttributionAllocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       getRevenueAttributionAllocationOperation(),
     ),
@@ -746,7 +745,7 @@ export const makeGetRevenueAttributionAllocation = () =>
 
 /** Retrieves the current status of a previously submitted allocations task. When COMPLETE, includes the latest revision. When FAILED, includes error details. */
 export const makeGetRevenueAttributionAllocationsTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       getRevenueAttributionAllocationsTaskOperation(),
     ),
@@ -754,7 +753,7 @@ export const makeGetRevenueAttributionAllocationsTask = () =>
 
 /** Returns a paginated list of allocations under a marketplace revenue share, with optional filtering by status and effective date range. Supports historical reads at a specific share revision. This call returns one page. Use listMarketplaceRevenueShareAllocationsPages to read subsequent pages. */
 export const makeListMarketplaceRevenueShareAllocations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       listMarketplaceRevenueShareAllocationsOperation(),
     ),
@@ -762,7 +761,7 @@ export const makeListMarketplaceRevenueShareAllocations = () =>
 
 /** Returns a paginated list of marketplace revenue shares with optional filters. This call returns one page. Use listMarketplaceRevenueSharesPages to read subsequent pages. */
 export const makeListMarketplaceRevenueShares = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       listMarketplaceRevenueSharesOperation(),
     ),
@@ -770,7 +769,7 @@ export const makeListMarketplaceRevenueShares = () =>
 
 /** Returns a paginated list of committed allocations with support for filtering by entity, customer, status, or date range. This call returns one page. Use listRevenueAttributionAllocationsPages to read subsequent pages. */
 export const makeListRevenueAttributionAllocations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       listRevenueAttributionAllocationsOperation(),
     ),
@@ -778,7 +777,7 @@ export const makeListRevenueAttributionAllocations = () =>
 
 /** Returns a paginated list of revenue attributions with optional filters. This call returns one page. Use listRevenueAttributionsPages to read subsequent pages. */
 export const makeListRevenueAttributions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       listRevenueAttributionsOperation(),
     ),
@@ -786,7 +785,7 @@ export const makeListRevenueAttributions = () =>
 
 /** Returns the tags associated with the specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       listTagsForResourceOperation(),
     ),
@@ -794,7 +793,7 @@ export const makeListTagsForResource = () =>
 
 /** Submits a batch of up to 250 allocation changes (CREATE and/or UPDATE) for asynchronous processing. Returns a TaskId for tracking. */
 export const makeStartRevenueAttributionAllocationsTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       startRevenueAttributionAllocationsTaskOperation(),
     ),
@@ -802,7 +801,7 @@ export const makeStartRevenueAttributionAllocationsTask = () =>
 
 /** Adds or overwrites one or more tags for the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       tagResourceOperation(),
     ),
@@ -810,15 +809,23 @@ export const makeTagResource = () =>
 
 /** Removes one or more tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       untagResourceOperation(),
     ),
   );
 
-/** Updates an existing marketplace revenue share allocation. Supports modifying effective dates, revenue share percentage, and status with time-based mutability rules. */
+/** Replaces the products of a marketplace revenue share. The request carries the complete desired set of products and their typed account lists; a product not listed is removed and its account lists cleared, and an empty Products list closes the marketplace revenue share. Closing is one-way. */
+export const makeUpdateMarketplaceRevenueShare = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralRevenueMeasurementService)(
+      updateMarketplaceRevenueShareOperation(),
+    ),
+  );
+
+/** Updates an existing marketplace revenue share allocation. Supports modifying the revenue share percentage and status only, with time-based mutability rules. */
 export const makeUpdateMarketplaceRevenueShareAllocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       updateMarketplaceRevenueShareAllocationOperation(),
     ),
@@ -826,15 +833,16 @@ export const makeUpdateMarketplaceRevenueShareAllocation = () =>
 
 /** Updates an existing revenue attribution record. */
 export const makeUpdateRevenueAttribution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralRevenueMeasurementService)(
       updateRevenueAttributionOperation(),
     ),
   );
 
 /** The makePartnerCentralRevenueMeasurementClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makePartnerCentralRevenueMeasurementClient =
-  /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makePartnerCentralRevenueMeasurementClient = /* @__PURE__ */ map(
+  AwsClient,
+  (aws) => {
     const bindOperation = aws.bindOperation(
       partnerCentralRevenueMeasurementService,
     );
@@ -854,7 +862,7 @@ export const makePartnerCentralRevenueMeasurementClient =
       createMarketplaceRevenueShare: bindOperation(
         createMarketplaceRevenueShareOperation(),
       ),
-      /** Creates a new marketplace revenue share allocation for the specified product. */
+      /** Creates a new allocation under the specified marketplace revenue share. */
       createMarketplaceRevenueShareAllocation: bindOperation(
         createMarketplaceRevenueShareAllocationOperation(),
       ),
@@ -906,7 +914,11 @@ export const makePartnerCentralRevenueMeasurementClient =
       tagResource: bindOperation(tagResourceOperation()),
       /** Removes one or more tags from the specified resource. Success means AWS accepted the request. */
       untagResource: bindOperation(untagResourceOperation()),
-      /** Updates an existing marketplace revenue share allocation. Supports modifying effective dates, revenue share percentage, and status with time-based mutability rules. */
+      /** Replaces the products of a marketplace revenue share. The request carries the complete desired set of products and their typed account lists; a product not listed is removed and its account lists cleared, and an empty Products list closes the marketplace revenue share. Closing is one-way. */
+      updateMarketplaceRevenueShare: bindOperation(
+        updateMarketplaceRevenueShareOperation(),
+      ),
+      /** Updates an existing marketplace revenue share allocation. Supports modifying the revenue share percentage and status only, with time-based mutability rules. */
       updateMarketplaceRevenueShareAllocation: bindOperation(
         updateMarketplaceRevenueShareAllocationOperation(),
       ),
@@ -931,4 +943,5 @@ export const makePartnerCentralRevenueMeasurementClient =
         listRevenueAttributionsOperationDefinition,
       ),
     };
-  });
+  },
+);

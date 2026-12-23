@@ -3,69 +3,69 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateCampaignRequest as Schemas_CreateCampaignRequest,
-  CreateCampaignResponseContent as Schemas_CreateCampaignResponseContent,
-  DeleteCampaignChannelSubtypeConfigRequest as Schemas_DeleteCampaignChannelSubtypeConfigRequest,
-  DeleteCampaignCommunicationLimitsRequest as Schemas_DeleteCampaignCommunicationLimitsRequest,
-  DeleteCampaignCommunicationTimeRequest as Schemas_DeleteCampaignCommunicationTimeRequest,
-  DeleteCampaignEntryLimitsRequest as Schemas_DeleteCampaignEntryLimitsRequest,
-  DeleteCampaignRequest as Schemas_DeleteCampaignRequest,
-  DeleteConnectInstanceConfigRequest as Schemas_DeleteConnectInstanceConfigRequest,
-  DeleteConnectInstanceIntegrationRequest as Schemas_DeleteConnectInstanceIntegrationRequest,
-  DeleteInstanceOnboardingJobRequest as Schemas_DeleteInstanceOnboardingJobRequest,
-  DescribeCampaignRequest as Schemas_DescribeCampaignRequest,
-  DescribeCampaignResponseContent as Schemas_DescribeCampaignResponseContent,
-  GetCampaignStateBatchRequest as Schemas_GetCampaignStateBatchRequest,
-  GetCampaignStateBatchResponseContent as Schemas_GetCampaignStateBatchResponseContent,
-  GetCampaignStateRequest as Schemas_GetCampaignStateRequest,
-  GetCampaignStateResponseContent as Schemas_GetCampaignStateResponseContent,
-  GetConnectInstanceConfigRequest as Schemas_GetConnectInstanceConfigRequest,
-  GetConnectInstanceConfigResponseContent as Schemas_GetConnectInstanceConfigResponseContent,
-  GetInstanceCommunicationLimitsRequest as Schemas_GetInstanceCommunicationLimitsRequest,
-  GetInstanceCommunicationLimitsResponseContent as Schemas_GetInstanceCommunicationLimitsResponseContent,
-  GetInstanceOnboardingJobStatusRequest as Schemas_GetInstanceOnboardingJobStatusRequest,
-  GetInstanceOnboardingJobStatusResponseContent as Schemas_GetInstanceOnboardingJobStatusResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidCampaignStateException as Schemas_InvalidCampaignStateException,
-  InvalidStateException as Schemas_InvalidStateException,
-  ListCampaignsRequest as Schemas_ListCampaignsRequest,
-  ListCampaignsResponseContent as Schemas_ListCampaignsResponseContent,
-  ListConnectInstanceIntegrationsRequest as Schemas_ListConnectInstanceIntegrationsRequest,
-  ListConnectInstanceIntegrationsResponseContent as Schemas_ListConnectInstanceIntegrationsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PauseCampaignRequest as Schemas_PauseCampaignRequest,
-  PutConnectInstanceIntegrationRequest as Schemas_PutConnectInstanceIntegrationRequest,
-  PutInstanceCommunicationLimitsRequest as Schemas_PutInstanceCommunicationLimitsRequest,
-  PutOutboundRequestBatchRequest as Schemas_PutOutboundRequestBatchRequest,
-  PutOutboundRequestBatchResponseContent as Schemas_PutOutboundRequestBatchResponseContent,
-  PutProfileOutboundRequestBatchRequest as Schemas_PutProfileOutboundRequestBatchRequest,
-  PutProfileOutboundRequestBatchResponseContent as Schemas_PutProfileOutboundRequestBatchResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResumeCampaignRequest as Schemas_ResumeCampaignRequest,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartCampaignRequest as Schemas_StartCampaignRequest,
-  StartInstanceOnboardingJobRequest as Schemas_StartInstanceOnboardingJobRequest,
-  StartInstanceOnboardingJobResponseContent as Schemas_StartInstanceOnboardingJobResponseContent,
-  StopCampaignRequest as Schemas_StopCampaignRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateCampaignChannelSubtypeConfigRequest as Schemas_UpdateCampaignChannelSubtypeConfigRequest,
-  UpdateCampaignCommunicationLimitsRequest as Schemas_UpdateCampaignCommunicationLimitsRequest,
-  UpdateCampaignCommunicationTimeRequest as Schemas_UpdateCampaignCommunicationTimeRequest,
-  UpdateCampaignEntryLimitsRequest as Schemas_UpdateCampaignEntryLimitsRequest,
-  UpdateCampaignFlowAssociationRequest as Schemas_UpdateCampaignFlowAssociationRequest,
-  UpdateCampaignNameRequest as Schemas_UpdateCampaignNameRequest,
-  UpdateCampaignScheduleRequest as Schemas_UpdateCampaignScheduleRequest,
-  UpdateCampaignSourceRequest as Schemas_UpdateCampaignSourceRequest,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateCampaignRequest,
+  CreateCampaignResponseContent,
+  DeleteCampaignChannelSubtypeConfigRequest,
+  DeleteCampaignCommunicationLimitsRequest,
+  DeleteCampaignCommunicationTimeRequest,
+  DeleteCampaignEntryLimitsRequest,
+  DeleteCampaignRequest,
+  DeleteConnectInstanceConfigRequest,
+  DeleteConnectInstanceIntegrationRequest,
+  DeleteInstanceOnboardingJobRequest,
+  DescribeCampaignRequest,
+  DescribeCampaignResponseContent,
+  GetCampaignStateBatchRequest,
+  GetCampaignStateBatchResponseContent,
+  GetCampaignStateRequest,
+  GetCampaignStateResponseContent,
+  GetConnectInstanceConfigRequest,
+  GetConnectInstanceConfigResponseContent,
+  GetInstanceCommunicationLimitsRequest,
+  GetInstanceCommunicationLimitsResponseContent,
+  GetInstanceOnboardingJobStatusRequest,
+  GetInstanceOnboardingJobStatusResponseContent,
+  InternalServerException,
+  InvalidCampaignStateException,
+  InvalidStateException,
+  ListCampaignsRequest,
+  ListCampaignsResponseContent,
+  ListConnectInstanceIntegrationsRequest,
+  ListConnectInstanceIntegrationsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  PauseCampaignRequest,
+  PutConnectInstanceIntegrationRequest,
+  PutInstanceCommunicationLimitsRequest,
+  PutOutboundRequestBatchRequest,
+  PutOutboundRequestBatchResponseContent,
+  PutProfileOutboundRequestBatchRequest,
+  PutProfileOutboundRequestBatchResponseContent,
+  ResourceNotFoundException,
+  ResumeCampaignRequest,
+  ServiceQuotaExceededException,
+  StartCampaignRequest,
+  StartInstanceOnboardingJobRequest,
+  StartInstanceOnboardingJobResponseContent,
+  StopCampaignRequest,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateCampaignChannelSubtypeConfigRequest,
+  UpdateCampaignCommunicationLimitsRequest,
+  UpdateCampaignCommunicationTimeRequest,
+  UpdateCampaignEntryLimitsRequest,
+  UpdateCampaignFlowAssociationRequest,
+  UpdateCampaignNameRequest,
+  UpdateCampaignScheduleRequest,
+  UpdateCampaignSourceRequest,
+  ValidationException,
 } from "./schemas.js";
 
 export const connectCampaignsV2Service: AwsServiceDefinition = {
@@ -198,55 +198,55 @@ export const connectCampaignsV2Service: AwsServiceDefinition = {
 const connectCampaignsV2ErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const connectCampaignsV2ErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const connectCampaignsV2ErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const connectCampaignsV2ErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const connectCampaignsV2ErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const connectCampaignsV2ErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: {},
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const connectCampaignsV2ErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const connectCampaignsV2ErrorInvalidCampaignStateException = {
   name: "InvalidCampaignStateException",
   retryable: null,
-  schema: Schemas_InvalidCampaignStateException,
+  schema: InvalidCampaignStateException,
 };
 
 const connectCampaignsV2ErrorInvalidStateException = {
   name: "InvalidStateException",
   retryable: null,
-  schema: Schemas_InvalidStateException,
+  schema: InvalidStateException,
 };
 
 const createCampaignOperation = () =>
@@ -258,8 +258,8 @@ const createCampaignOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateCampaignRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateCampaignRequest.mapFields(
+        pick([
           "schedule",
           "communicationTimeConfig",
           "connectInstanceId",
@@ -274,8 +274,8 @@ const createCampaignOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateCampaignRequest,
-    output: Schemas_CreateCampaignResponseContent,
+    input: CreateCampaignRequest,
+    output: CreateCampaignResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -296,10 +296,10 @@ const deleteCampaignOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCampaignRequest.mapFields(FxStruct_pick(["id"])),
+      params: DeleteCampaignRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DeleteCampaignRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteCampaignRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -317,15 +317,13 @@ const deleteCampaignChannelSubtypeConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCampaignChannelSubtypeConfigRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      query: Schemas_DeleteCampaignChannelSubtypeConfigRequest.mapFields(
-        FxStruct_pick(["channelSubtype"]),
+      params: DeleteCampaignChannelSubtypeConfigRequest.mapFields(pick(["id"])),
+      query: DeleteCampaignChannelSubtypeConfigRequest.mapFields(
+        pick(["channelSubtype"]),
       ),
     },
-    input: Schemas_DeleteCampaignChannelSubtypeConfigRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteCampaignChannelSubtypeConfigRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -344,15 +342,13 @@ const deleteCampaignCommunicationLimitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCampaignCommunicationLimitsRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      query: Schemas_DeleteCampaignCommunicationLimitsRequest.mapFields(
-        FxStruct_pick(["config"]),
+      params: DeleteCampaignCommunicationLimitsRequest.mapFields(pick(["id"])),
+      query: DeleteCampaignCommunicationLimitsRequest.mapFields(
+        pick(["config"]),
       ),
     },
-    input: Schemas_DeleteCampaignCommunicationLimitsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteCampaignCommunicationLimitsRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -372,15 +368,11 @@ const deleteCampaignCommunicationTimeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCampaignCommunicationTimeRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      query: Schemas_DeleteCampaignCommunicationTimeRequest.mapFields(
-        FxStruct_pick(["config"]),
-      ),
+      params: DeleteCampaignCommunicationTimeRequest.mapFields(pick(["id"])),
+      query: DeleteCampaignCommunicationTimeRequest.mapFields(pick(["config"])),
     },
-    input: Schemas_DeleteCampaignCommunicationTimeRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteCampaignCommunicationTimeRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -400,12 +392,10 @@ const deleteCampaignEntryLimitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCampaignEntryLimitsRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      params: DeleteCampaignEntryLimitsRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DeleteCampaignEntryLimitsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteCampaignEntryLimitsRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -425,15 +415,15 @@ const deleteConnectInstanceConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteConnectInstanceConfigRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: DeleteConnectInstanceConfigRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
-      query: Schemas_DeleteConnectInstanceConfigRequest.mapFields(
-        FxStruct_pick(["campaignDeletionPolicy"]),
+      query: DeleteConnectInstanceConfigRequest.mapFields(
+        pick(["campaignDeletionPolicy"]),
       ),
     },
-    input: Schemas_DeleteConnectInstanceConfigRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteConnectInstanceConfigRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -453,15 +443,15 @@ const deleteConnectInstanceIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteConnectInstanceIntegrationRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: DeleteConnectInstanceIntegrationRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
-      payload: Schemas_DeleteConnectInstanceIntegrationRequest.mapFields(
-        FxStruct_pick(["integrationIdentifier"]),
+      payload: DeleteConnectInstanceIntegrationRequest.mapFields(
+        pick(["integrationIdentifier"]),
       ),
     },
-    input: Schemas_DeleteConnectInstanceIntegrationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteConnectInstanceIntegrationRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -480,12 +470,12 @@ const deleteInstanceOnboardingJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteInstanceOnboardingJobRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: DeleteInstanceOnboardingJobRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
     },
-    input: Schemas_DeleteInstanceOnboardingJobRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteInstanceOnboardingJobRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -504,10 +494,10 @@ const describeCampaignOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeCampaignRequest.mapFields(FxStruct_pick(["id"])),
+      params: DescribeCampaignRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DescribeCampaignRequest,
-    output: Schemas_DescribeCampaignResponseContent,
+    input: DescribeCampaignRequest,
+    output: DescribeCampaignResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -525,10 +515,10 @@ const getCampaignStateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCampaignStateRequest.mapFields(FxStruct_pick(["id"])),
+      params: GetCampaignStateRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_GetCampaignStateRequest,
-    output: Schemas_GetCampaignStateResponseContent,
+    input: GetCampaignStateRequest,
+    output: GetCampaignStateResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -547,12 +537,10 @@ const getCampaignStateBatchOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetCampaignStateBatchRequest.mapFields(
-        FxStruct_pick(["campaignIds"]),
-      ),
+      payload: GetCampaignStateBatchRequest.mapFields(pick(["campaignIds"])),
     },
-    input: Schemas_GetCampaignStateBatchRequest,
-    output: Schemas_GetCampaignStateBatchResponseContent,
+    input: GetCampaignStateBatchRequest,
+    output: GetCampaignStateBatchResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -570,12 +558,12 @@ const getConnectInstanceConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConnectInstanceConfigRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: GetConnectInstanceConfigRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
     },
-    input: Schemas_GetConnectInstanceConfigRequest,
-    output: Schemas_GetConnectInstanceConfigResponseContent,
+    input: GetConnectInstanceConfigRequest,
+    output: GetConnectInstanceConfigResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -593,12 +581,12 @@ const getInstanceCommunicationLimitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetInstanceCommunicationLimitsRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: GetInstanceCommunicationLimitsRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
     },
-    input: Schemas_GetInstanceCommunicationLimitsRequest,
-    output: Schemas_GetInstanceCommunicationLimitsResponseContent,
+    input: GetInstanceCommunicationLimitsRequest,
+    output: GetInstanceCommunicationLimitsResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -616,12 +604,12 @@ const getInstanceOnboardingJobStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetInstanceOnboardingJobStatusRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: GetInstanceOnboardingJobStatusRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
     },
-    input: Schemas_GetInstanceOnboardingJobStatusRequest,
-    output: Schemas_GetInstanceOnboardingJobStatusResponseContent,
+    input: GetInstanceOnboardingJobStatusRequest,
+    output: GetInstanceOnboardingJobStatusResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -643,12 +631,12 @@ const listCampaignsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListCampaignsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      payload: ListCampaignsRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListCampaignsRequest,
-    output: Schemas_ListCampaignsResponseContent,
+    input: ListCampaignsRequest,
+    output: ListCampaignsResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -669,15 +657,15 @@ const listConnectInstanceIntegrationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListConnectInstanceIntegrationsRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: ListConnectInstanceIntegrationsRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
-      query: Schemas_ListConnectInstanceIntegrationsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListConnectInstanceIntegrationsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListConnectInstanceIntegrationsRequest,
-    output: Schemas_ListConnectInstanceIntegrationsResponseContent,
+    input: ListConnectInstanceIntegrationsRequest,
+    output: ListConnectInstanceIntegrationsResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -696,12 +684,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["arn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["arn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -720,10 +706,10 @@ const pauseCampaignOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PauseCampaignRequest.mapFields(FxStruct_pick(["id"])),
+      params: PauseCampaignRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_PauseCampaignRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PauseCampaignRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -744,15 +730,15 @@ const putConnectInstanceIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutConnectInstanceIntegrationRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: PutConnectInstanceIntegrationRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
-      payload: Schemas_PutConnectInstanceIntegrationRequest.mapFields(
-        FxStruct_pick(["integrationConfig"]),
+      payload: PutConnectInstanceIntegrationRequest.mapFields(
+        pick(["integrationConfig"]),
       ),
     },
-    input: Schemas_PutConnectInstanceIntegrationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutConnectInstanceIntegrationRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -772,15 +758,15 @@ const putInstanceCommunicationLimitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutInstanceCommunicationLimitsRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: PutInstanceCommunicationLimitsRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
-      payload: Schemas_PutInstanceCommunicationLimitsRequest.mapFields(
-        FxStruct_pick(["communicationLimitsConfig"]),
+      payload: PutInstanceCommunicationLimitsRequest.mapFields(
+        pick(["communicationLimitsConfig"]),
       ),
     },
-    input: Schemas_PutInstanceCommunicationLimitsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutInstanceCommunicationLimitsRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -799,15 +785,13 @@ const putOutboundRequestBatchOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutOutboundRequestBatchRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_PutOutboundRequestBatchRequest.mapFields(
-        FxStruct_pick(["outboundRequests"]),
+      params: PutOutboundRequestBatchRequest.mapFields(pick(["id"])),
+      payload: PutOutboundRequestBatchRequest.mapFields(
+        pick(["outboundRequests"]),
       ),
     },
-    input: Schemas_PutOutboundRequestBatchRequest,
-    output: Schemas_PutOutboundRequestBatchResponseContent,
+    input: PutOutboundRequestBatchRequest,
+    output: PutOutboundRequestBatchResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -828,15 +812,13 @@ const putProfileOutboundRequestBatchOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutProfileOutboundRequestBatchRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_PutProfileOutboundRequestBatchRequest.mapFields(
-        FxStruct_pick(["profileOutboundRequests"]),
+      params: PutProfileOutboundRequestBatchRequest.mapFields(pick(["id"])),
+      payload: PutProfileOutboundRequestBatchRequest.mapFields(
+        pick(["profileOutboundRequests"]),
       ),
     },
-    input: Schemas_PutProfileOutboundRequestBatchRequest,
-    output: Schemas_PutProfileOutboundRequestBatchResponseContent,
+    input: PutProfileOutboundRequestBatchRequest,
+    output: PutProfileOutboundRequestBatchResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -857,10 +839,10 @@ const resumeCampaignOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ResumeCampaignRequest.mapFields(FxStruct_pick(["id"])),
+      params: ResumeCampaignRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_ResumeCampaignRequest,
-    output: HttpApiSchema_Empty(200),
+    input: ResumeCampaignRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -881,10 +863,10 @@ const startCampaignOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartCampaignRequest.mapFields(FxStruct_pick(["id"])),
+      params: StartCampaignRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_StartCampaignRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StartCampaignRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -905,15 +887,15 @@ const startInstanceOnboardingJobOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartInstanceOnboardingJobRequest.mapFields(
-        FxStruct_pick(["connectInstanceId"]),
+      params: StartInstanceOnboardingJobRequest.mapFields(
+        pick(["connectInstanceId"]),
       ),
-      payload: Schemas_StartInstanceOnboardingJobRequest.mapFields(
-        FxStruct_pick(["encryptionConfig"]),
+      payload: StartInstanceOnboardingJobRequest.mapFields(
+        pick(["encryptionConfig"]),
       ),
     },
-    input: Schemas_StartInstanceOnboardingJobRequest,
-    output: Schemas_StartInstanceOnboardingJobResponseContent,
+    input: StartInstanceOnboardingJobRequest,
+    output: StartInstanceOnboardingJobResponseContent,
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -933,10 +915,10 @@ const stopCampaignOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StopCampaignRequest.mapFields(FxStruct_pick(["id"])),
+      params: StopCampaignRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_StopCampaignRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StopCampaignRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -957,11 +939,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["arn"])),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["arn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -980,11 +962,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["arn"])),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["arn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorInternalServerException,
@@ -1003,15 +985,13 @@ const updateCampaignChannelSubtypeConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCampaignChannelSubtypeConfigRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_UpdateCampaignChannelSubtypeConfigRequest.mapFields(
-        FxStruct_pick(["channelSubtypeConfig"]),
+      params: UpdateCampaignChannelSubtypeConfigRequest.mapFields(pick(["id"])),
+      payload: UpdateCampaignChannelSubtypeConfigRequest.mapFields(
+        pick(["channelSubtypeConfig"]),
       ),
     },
-    input: Schemas_UpdateCampaignChannelSubtypeConfigRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCampaignChannelSubtypeConfigRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -1030,15 +1010,13 @@ const updateCampaignCommunicationLimitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCampaignCommunicationLimitsRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_UpdateCampaignCommunicationLimitsRequest.mapFields(
-        FxStruct_pick(["communicationLimitsOverride"]),
+      params: UpdateCampaignCommunicationLimitsRequest.mapFields(pick(["id"])),
+      payload: UpdateCampaignCommunicationLimitsRequest.mapFields(
+        pick(["communicationLimitsOverride"]),
       ),
     },
-    input: Schemas_UpdateCampaignCommunicationLimitsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCampaignCommunicationLimitsRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -1058,15 +1036,13 @@ const updateCampaignCommunicationTimeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCampaignCommunicationTimeRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_UpdateCampaignCommunicationTimeRequest.mapFields(
-        FxStruct_pick(["communicationTimeConfig"]),
+      params: UpdateCampaignCommunicationTimeRequest.mapFields(pick(["id"])),
+      payload: UpdateCampaignCommunicationTimeRequest.mapFields(
+        pick(["communicationTimeConfig"]),
       ),
     },
-    input: Schemas_UpdateCampaignCommunicationTimeRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCampaignCommunicationTimeRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -1086,15 +1062,13 @@ const updateCampaignEntryLimitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCampaignEntryLimitsRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_UpdateCampaignEntryLimitsRequest.mapFields(
-        FxStruct_pick(["entryLimitsConfig"]),
+      params: UpdateCampaignEntryLimitsRequest.mapFields(pick(["id"])),
+      payload: UpdateCampaignEntryLimitsRequest.mapFields(
+        pick(["entryLimitsConfig"]),
       ),
     },
-    input: Schemas_UpdateCampaignEntryLimitsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCampaignEntryLimitsRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -1114,15 +1088,13 @@ const updateCampaignFlowAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCampaignFlowAssociationRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_UpdateCampaignFlowAssociationRequest.mapFields(
-        FxStruct_pick(["connectCampaignFlowArn"]),
+      params: UpdateCampaignFlowAssociationRequest.mapFields(pick(["id"])),
+      payload: UpdateCampaignFlowAssociationRequest.mapFields(
+        pick(["connectCampaignFlowArn"]),
       ),
     },
-    input: Schemas_UpdateCampaignFlowAssociationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCampaignFlowAssociationRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -1142,15 +1114,11 @@ const updateCampaignNameOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCampaignNameRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_UpdateCampaignNameRequest.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      params: UpdateCampaignNameRequest.mapFields(pick(["id"])),
+      payload: UpdateCampaignNameRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_UpdateCampaignNameRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCampaignNameRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -1169,15 +1137,11 @@ const updateCampaignScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCampaignScheduleRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_UpdateCampaignScheduleRequest.mapFields(
-        FxStruct_pick(["schedule"]),
-      ),
+      params: UpdateCampaignScheduleRequest.mapFields(pick(["id"])),
+      payload: UpdateCampaignScheduleRequest.mapFields(pick(["schedule"])),
     },
-    input: Schemas_UpdateCampaignScheduleRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCampaignScheduleRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -1197,15 +1161,11 @@ const updateCampaignSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCampaignSourceRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_UpdateCampaignSourceRequest.mapFields(
-        FxStruct_pick(["source"]),
-      ),
+      params: UpdateCampaignSourceRequest.mapFields(pick(["id"])),
+      payload: UpdateCampaignSourceRequest.mapFields(pick(["source"])),
     },
-    input: Schemas_UpdateCampaignSourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCampaignSourceRequest,
+    output: Empty(200),
     errors: [
       connectCampaignsV2ErrorAccessDeniedException,
       connectCampaignsV2ErrorConflictException,
@@ -1218,19 +1178,19 @@ const updateCampaignSourceOperation = () =>
 
 /** Creates a campaign for the specified Amazon Connect account. This API is idempotent. */
 export const makeCreateCampaign = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(createCampaignOperation()),
   );
 
 /** Deletes a campaign from the specified Amazon Connect account. Success means AWS accepted the request. */
 export const makeDeleteCampaign = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(deleteCampaignOperation()),
   );
 
 /** Deletes the channel subtype config of a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeDeleteCampaignChannelSubtypeConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       deleteCampaignChannelSubtypeConfigOperation(),
     ),
@@ -1238,7 +1198,7 @@ export const makeDeleteCampaignChannelSubtypeConfig = () =>
 
 /** Deletes the communication limits config for a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeDeleteCampaignCommunicationLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       deleteCampaignCommunicationLimitsOperation(),
     ),
@@ -1246,7 +1206,7 @@ export const makeDeleteCampaignCommunicationLimits = () =>
 
 /** Deletes the communication time config for a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeDeleteCampaignCommunicationTime = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       deleteCampaignCommunicationTimeOperation(),
     ),
@@ -1254,7 +1214,7 @@ export const makeDeleteCampaignCommunicationTime = () =>
 
 /** Deletes the entry limits config for a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeDeleteCampaignEntryLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       deleteCampaignEntryLimitsOperation(),
     ),
@@ -1262,7 +1222,7 @@ export const makeDeleteCampaignEntryLimits = () =>
 
 /** Deletes a connect instance config from the specified AWS account. Success means AWS accepted the request. */
 export const makeDeleteConnectInstanceConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       deleteConnectInstanceConfigOperation(),
     ),
@@ -1270,7 +1230,7 @@ export const makeDeleteConnectInstanceConfig = () =>
 
 /** Delete the integration for the specified Amazon Connect instance. Success means AWS accepted the request. */
 export const makeDeleteConnectInstanceIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       deleteConnectInstanceIntegrationOperation(),
     ),
@@ -1278,7 +1238,7 @@ export const makeDeleteConnectInstanceIntegration = () =>
 
 /** Delete the Connect Campaigns onboarding job for the specified Amazon Connect instance. Success means AWS accepted the request. */
 export const makeDeleteInstanceOnboardingJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       deleteInstanceOnboardingJobOperation(),
     ),
@@ -1286,19 +1246,19 @@ export const makeDeleteInstanceOnboardingJob = () =>
 
 /** Describes the specific campaign. */
 export const makeDescribeCampaign = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(describeCampaignOperation()),
   );
 
 /** Get state of a campaign for the specified Amazon Connect account. */
 export const makeGetCampaignState = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(getCampaignStateOperation()),
   );
 
 /** Get state of campaigns for the specified Amazon Connect account. */
 export const makeGetCampaignStateBatch = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       getCampaignStateBatchOperation(),
     ),
@@ -1306,7 +1266,7 @@ export const makeGetCampaignStateBatch = () =>
 
 /** Get the specific Connect instance config. */
 export const makeGetConnectInstanceConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       getConnectInstanceConfigOperation(),
     ),
@@ -1314,7 +1274,7 @@ export const makeGetConnectInstanceConfig = () =>
 
 /** Get the instance communication limits. */
 export const makeGetInstanceCommunicationLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       getInstanceCommunicationLimitsOperation(),
     ),
@@ -1322,7 +1282,7 @@ export const makeGetInstanceCommunicationLimits = () =>
 
 /** Get the specific instance onboarding job status. */
 export const makeGetInstanceOnboardingJobStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       getInstanceOnboardingJobStatusOperation(),
     ),
@@ -1330,13 +1290,13 @@ export const makeGetInstanceOnboardingJobStatus = () =>
 
 /** Provides summary information about the campaigns under the specified Amazon Connect account. This call returns one page. Use listCampaignsPages to read subsequent pages. */
 export const makeListCampaigns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(listCampaignsOperation()),
   );
 
 /** Provides summary information about the integration under the specified Connect instance. This call returns one page. Use listConnectInstanceIntegrationsPages to read subsequent pages. */
 export const makeListConnectInstanceIntegrations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       listConnectInstanceIntegrationsOperation(),
     ),
@@ -1344,7 +1304,7 @@ export const makeListConnectInstanceIntegrations = () =>
 
 /** List tags for a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       listTagsForResourceOperation(),
     ),
@@ -1352,13 +1312,13 @@ export const makeListTagsForResource = () =>
 
 /** Pauses a campaign for the specified Amazon Connect account. Success means AWS accepted the request. */
 export const makePauseCampaign = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(pauseCampaignOperation()),
   );
 
 /** Put or update the integration for the specified Amazon Connect instance. Success means AWS accepted the request. */
 export const makePutConnectInstanceIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       putConnectInstanceIntegrationOperation(),
     ),
@@ -1366,7 +1326,7 @@ export const makePutConnectInstanceIntegration = () =>
 
 /** Put the instance communication limits. This API is idempotent. Success means AWS accepted the request. */
 export const makePutInstanceCommunicationLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       putInstanceCommunicationLimitsOperation(),
     ),
@@ -1374,7 +1334,7 @@ export const makePutInstanceCommunicationLimits = () =>
 
 /** Creates outbound requests for the specified campaign Amazon Connect account. This API is idempotent. */
 export const makePutOutboundRequestBatch = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       putOutboundRequestBatchOperation(),
     ),
@@ -1382,7 +1342,7 @@ export const makePutOutboundRequestBatch = () =>
 
 /** Takes in a list of profile outbound requests to be placed as part of an outbound campaign. This API is idempotent. */
 export const makePutProfileOutboundRequestBatch = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       putProfileOutboundRequestBatchOperation(),
     ),
@@ -1390,19 +1350,19 @@ export const makePutProfileOutboundRequestBatch = () =>
 
 /** Stops a campaign for the specified Amazon Connect account. Success means AWS accepted the request. */
 export const makeResumeCampaign = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(resumeCampaignOperation()),
   );
 
 /** Starts a campaign for the specified Amazon Connect account. Success means AWS accepted the request. */
 export const makeStartCampaign = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(startCampaignOperation()),
   );
 
 /** Onboard the specific Amazon Connect instance to Connect Campaigns. */
 export const makeStartInstanceOnboardingJob = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       startInstanceOnboardingJobOperation(),
     ),
@@ -1410,25 +1370,25 @@ export const makeStartInstanceOnboardingJob = () =>
 
 /** Stops a campaign for the specified Amazon Connect account. Success means AWS accepted the request. */
 export const makeStopCampaign = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(stopCampaignOperation()),
   );
 
 /** Tag a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(tagResourceOperation()),
   );
 
 /** Untag a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(untagResourceOperation()),
   );
 
 /** Updates the channel subtype config of a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeUpdateCampaignChannelSubtypeConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       updateCampaignChannelSubtypeConfigOperation(),
     ),
@@ -1436,7 +1396,7 @@ export const makeUpdateCampaignChannelSubtypeConfig = () =>
 
 /** Updates the communication limits config for a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeUpdateCampaignCommunicationLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       updateCampaignCommunicationLimitsOperation(),
     ),
@@ -1444,7 +1404,7 @@ export const makeUpdateCampaignCommunicationLimits = () =>
 
 /** Updates the communication time config for a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeUpdateCampaignCommunicationTime = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       updateCampaignCommunicationTimeOperation(),
     ),
@@ -1452,7 +1412,7 @@ export const makeUpdateCampaignCommunicationTime = () =>
 
 /** Updates the entry limits config for a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeUpdateCampaignEntryLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       updateCampaignEntryLimitsOperation(),
     ),
@@ -1460,7 +1420,7 @@ export const makeUpdateCampaignEntryLimits = () =>
 
 /** Updates the campaign flow associated with a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeUpdateCampaignFlowAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       updateCampaignFlowAssociationOperation(),
     ),
@@ -1468,13 +1428,13 @@ export const makeUpdateCampaignFlowAssociation = () =>
 
 /** Updates the name of a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeUpdateCampaignName = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(updateCampaignNameOperation()),
   );
 
 /** Updates the schedule for a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeUpdateCampaignSchedule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       updateCampaignScheduleOperation(),
     ),
@@ -1482,14 +1442,14 @@ export const makeUpdateCampaignSchedule = () =>
 
 /** Updates the campaign source with a campaign. This API is idempotent. Success means AWS accepted the request. */
 export const makeUpdateCampaignSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCampaignsV2Service)(
       updateCampaignSourceOperation(),
     ),
   );
 
 /** The makeConnectCampaignsV2Client Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeConnectCampaignsV2Client = /* @__PURE__ */ FxEffect_map(
+export const makeConnectCampaignsV2Client = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(connectCampaignsV2Service);

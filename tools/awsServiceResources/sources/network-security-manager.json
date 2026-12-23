@@ -2,8 +2,8 @@
   "serviceName": "NetworkSecurityManager",
   "smithy": {
     "specification": "refs/aws-api-models/models/network-security-manager/service/2025-10-30/network-security-manager-2025-10-30.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "2f43244cfa6971298f9331aac8aa6796ec089f73cc75eb9ffcabffefe3425afc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "7ad9d6b12a5737b8907a8d57238696d29ca50225655fb3e8ecd476f772f41c08",
     "serviceId": "com.amazonaws.networksecuritymanager#PiccoloCustomerAPIService",
     "corrections": [
       {

@@ -3,156 +3,156 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  ACLAlreadyExistsFault as Schemas_ACLAlreadyExistsFault,
-  ACLNotFoundFault as Schemas_ACLNotFoundFault,
-  ACLQuotaExceededFault as Schemas_ACLQuotaExceededFault,
-  APICallRateForCustomerExceededFault as Schemas_APICallRateForCustomerExceededFault,
-  BatchUpdateClusterRequest as Schemas_BatchUpdateClusterRequest,
-  BatchUpdateClusterResponse as Schemas_BatchUpdateClusterResponse,
-  ClusterAlreadyExistsFault as Schemas_ClusterAlreadyExistsFault,
-  ClusterNotFoundFault as Schemas_ClusterNotFoundFault,
-  ClusterQuotaForCustomerExceededFault as Schemas_ClusterQuotaForCustomerExceededFault,
-  CopySnapshotRequest as Schemas_CopySnapshotRequest,
-  CopySnapshotResponse as Schemas_CopySnapshotResponse,
-  CreateACLRequest as Schemas_CreateACLRequest,
-  CreateACLResponse as Schemas_CreateACLResponse,
-  CreateClusterRequest as Schemas_CreateClusterRequest,
-  CreateClusterResponse as Schemas_CreateClusterResponse,
-  CreateMultiRegionClusterRequest as Schemas_CreateMultiRegionClusterRequest,
-  CreateMultiRegionClusterResponse as Schemas_CreateMultiRegionClusterResponse,
-  CreateParameterGroupRequest as Schemas_CreateParameterGroupRequest,
-  CreateParameterGroupResponse as Schemas_CreateParameterGroupResponse,
-  CreateSnapshotRequest as Schemas_CreateSnapshotRequest,
-  CreateSnapshotResponse as Schemas_CreateSnapshotResponse,
-  CreateSubnetGroupRequest as Schemas_CreateSubnetGroupRequest,
-  CreateSubnetGroupResponse as Schemas_CreateSubnetGroupResponse,
-  CreateUserRequest as Schemas_CreateUserRequest,
-  CreateUserResponse as Schemas_CreateUserResponse,
-  DefaultUserRequired as Schemas_DefaultUserRequired,
-  DeleteACLRequest as Schemas_DeleteACLRequest,
-  DeleteACLResponse as Schemas_DeleteACLResponse,
-  DeleteClusterRequest as Schemas_DeleteClusterRequest,
-  DeleteClusterResponse as Schemas_DeleteClusterResponse,
-  DeleteMultiRegionClusterRequest as Schemas_DeleteMultiRegionClusterRequest,
-  DeleteMultiRegionClusterResponse as Schemas_DeleteMultiRegionClusterResponse,
-  DeleteParameterGroupRequest as Schemas_DeleteParameterGroupRequest,
-  DeleteParameterGroupResponse as Schemas_DeleteParameterGroupResponse,
-  DeleteSnapshotRequest as Schemas_DeleteSnapshotRequest,
-  DeleteSnapshotResponse as Schemas_DeleteSnapshotResponse,
-  DeleteSubnetGroupRequest as Schemas_DeleteSubnetGroupRequest,
-  DeleteSubnetGroupResponse as Schemas_DeleteSubnetGroupResponse,
-  DeleteUserRequest as Schemas_DeleteUserRequest,
-  DeleteUserResponse as Schemas_DeleteUserResponse,
-  DescribeACLsRequest as Schemas_DescribeACLsRequest,
-  DescribeACLsResponse as Schemas_DescribeACLsResponse,
-  DescribeClustersRequest as Schemas_DescribeClustersRequest,
-  DescribeClustersResponse as Schemas_DescribeClustersResponse,
-  DescribeEngineVersionsRequest as Schemas_DescribeEngineVersionsRequest,
-  DescribeEngineVersionsResponse as Schemas_DescribeEngineVersionsResponse,
-  DescribeEventsRequest as Schemas_DescribeEventsRequest,
-  DescribeEventsResponse as Schemas_DescribeEventsResponse,
-  DescribeMultiRegionClustersRequest as Schemas_DescribeMultiRegionClustersRequest,
-  DescribeMultiRegionClustersResponse as Schemas_DescribeMultiRegionClustersResponse,
-  DescribeMultiRegionParameterGroupsRequest as Schemas_DescribeMultiRegionParameterGroupsRequest,
-  DescribeMultiRegionParameterGroupsResponse as Schemas_DescribeMultiRegionParameterGroupsResponse,
-  DescribeMultiRegionParametersRequest as Schemas_DescribeMultiRegionParametersRequest,
-  DescribeMultiRegionParametersResponse as Schemas_DescribeMultiRegionParametersResponse,
-  DescribeParameterGroupsRequest as Schemas_DescribeParameterGroupsRequest,
-  DescribeParameterGroupsResponse as Schemas_DescribeParameterGroupsResponse,
-  DescribeParametersRequest as Schemas_DescribeParametersRequest,
-  DescribeParametersResponse as Schemas_DescribeParametersResponse,
-  DescribeReservedNodesOfferingsRequest as Schemas_DescribeReservedNodesOfferingsRequest,
-  DescribeReservedNodesOfferingsResponse as Schemas_DescribeReservedNodesOfferingsResponse,
-  DescribeReservedNodesRequest as Schemas_DescribeReservedNodesRequest,
-  DescribeReservedNodesResponse as Schemas_DescribeReservedNodesResponse,
-  DescribeServiceUpdatesRequest as Schemas_DescribeServiceUpdatesRequest,
-  DescribeServiceUpdatesResponse as Schemas_DescribeServiceUpdatesResponse,
-  DescribeSnapshotsRequest as Schemas_DescribeSnapshotsRequest,
-  DescribeSnapshotsResponse as Schemas_DescribeSnapshotsResponse,
-  DescribeSubnetGroupsRequest as Schemas_DescribeSubnetGroupsRequest,
-  DescribeSubnetGroupsResponse as Schemas_DescribeSubnetGroupsResponse,
-  DescribeUsersRequest as Schemas_DescribeUsersRequest,
-  DescribeUsersResponse as Schemas_DescribeUsersResponse,
-  DuplicateUserNameFault as Schemas_DuplicateUserNameFault,
-  FailoverShardRequest as Schemas_FailoverShardRequest,
-  FailoverShardResponse as Schemas_FailoverShardResponse,
-  InsufficientClusterCapacityFault as Schemas_InsufficientClusterCapacityFault,
-  InvalidACLStateFault as Schemas_InvalidACLStateFault,
-  InvalidARNFault as Schemas_InvalidARNFault,
-  InvalidClusterStateFault as Schemas_InvalidClusterStateFault,
-  InvalidCredentialsException as Schemas_InvalidCredentialsException,
-  InvalidKMSKeyFault as Schemas_InvalidKMSKeyFault,
-  InvalidMultiRegionClusterStateFault as Schemas_InvalidMultiRegionClusterStateFault,
-  InvalidNodeStateFault as Schemas_InvalidNodeStateFault,
-  InvalidParameterCombinationException as Schemas_InvalidParameterCombinationException,
-  InvalidParameterGroupStateFault as Schemas_InvalidParameterGroupStateFault,
-  InvalidParameterValueException as Schemas_InvalidParameterValueException,
-  InvalidSnapshotStateFault as Schemas_InvalidSnapshotStateFault,
-  InvalidSubnet as Schemas_InvalidSubnet,
-  InvalidUserStateFault as Schemas_InvalidUserStateFault,
-  InvalidVPCNetworkStateFault as Schemas_InvalidVPCNetworkStateFault,
-  ListAllowedMultiRegionClusterUpdatesRequest as Schemas_ListAllowedMultiRegionClusterUpdatesRequest,
-  ListAllowedMultiRegionClusterUpdatesResponse as Schemas_ListAllowedMultiRegionClusterUpdatesResponse,
-  ListAllowedNodeTypeUpdatesRequest as Schemas_ListAllowedNodeTypeUpdatesRequest,
-  ListAllowedNodeTypeUpdatesResponse as Schemas_ListAllowedNodeTypeUpdatesResponse,
-  ListTagsRequest as Schemas_ListTagsRequest,
-  ListTagsResponse as Schemas_ListTagsResponse,
-  MultiRegionClusterAlreadyExistsFault as Schemas_MultiRegionClusterAlreadyExistsFault,
-  MultiRegionClusterNotFoundFault as Schemas_MultiRegionClusterNotFoundFault,
-  MultiRegionParameterGroupNotFoundFault as Schemas_MultiRegionParameterGroupNotFoundFault,
-  NodeQuotaForClusterExceededFault as Schemas_NodeQuotaForClusterExceededFault,
-  NodeQuotaForCustomerExceededFault as Schemas_NodeQuotaForCustomerExceededFault,
-  NoOperationFault as Schemas_NoOperationFault,
-  ParameterGroupAlreadyExistsFault as Schemas_ParameterGroupAlreadyExistsFault,
-  ParameterGroupNotFoundFault as Schemas_ParameterGroupNotFoundFault,
-  ParameterGroupQuotaExceededFault as Schemas_ParameterGroupQuotaExceededFault,
-  PurchaseReservedNodesOfferingRequest as Schemas_PurchaseReservedNodesOfferingRequest,
-  PurchaseReservedNodesOfferingResponse as Schemas_PurchaseReservedNodesOfferingResponse,
-  ReservedNodeAlreadyExistsFault as Schemas_ReservedNodeAlreadyExistsFault,
-  ReservedNodeNotFoundFault as Schemas_ReservedNodeNotFoundFault,
-  ReservedNodeQuotaExceededFault as Schemas_ReservedNodeQuotaExceededFault,
-  ReservedNodesOfferingNotFoundFault as Schemas_ReservedNodesOfferingNotFoundFault,
-  ResetParameterGroupRequest as Schemas_ResetParameterGroupRequest,
-  ResetParameterGroupResponse as Schemas_ResetParameterGroupResponse,
-  ServiceLinkedRoleNotFoundFault as Schemas_ServiceLinkedRoleNotFoundFault,
-  ServiceUpdateNotFoundFault as Schemas_ServiceUpdateNotFoundFault,
-  ShardNotFoundFault as Schemas_ShardNotFoundFault,
-  ShardsPerClusterQuotaExceededFault as Schemas_ShardsPerClusterQuotaExceededFault,
-  SnapshotAlreadyExistsFault as Schemas_SnapshotAlreadyExistsFault,
-  SnapshotNotFoundFault as Schemas_SnapshotNotFoundFault,
-  SnapshotQuotaExceededFault as Schemas_SnapshotQuotaExceededFault,
-  SubnetGroupAlreadyExistsFault as Schemas_SubnetGroupAlreadyExistsFault,
-  SubnetGroupInUseFault as Schemas_SubnetGroupInUseFault,
-  SubnetGroupNotFoundFault as Schemas_SubnetGroupNotFoundFault,
-  SubnetGroupQuotaExceededFault as Schemas_SubnetGroupQuotaExceededFault,
-  SubnetInUse as Schemas_SubnetInUse,
-  SubnetNotAllowedFault as Schemas_SubnetNotAllowedFault,
-  SubnetQuotaExceededFault as Schemas_SubnetQuotaExceededFault,
-  TagNotFoundFault as Schemas_TagNotFoundFault,
-  TagQuotaPerResourceExceeded as Schemas_TagQuotaPerResourceExceeded,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TagResourceResponse as Schemas_TagResourceResponse,
-  TestFailoverNotAvailableFault as Schemas_TestFailoverNotAvailableFault,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UntagResourceResponse as Schemas_UntagResourceResponse,
-  UpdateACLRequest as Schemas_UpdateACLRequest,
-  UpdateACLResponse as Schemas_UpdateACLResponse,
-  UpdateClusterRequest as Schemas_UpdateClusterRequest,
-  UpdateClusterResponse as Schemas_UpdateClusterResponse,
-  UpdateMultiRegionClusterRequest as Schemas_UpdateMultiRegionClusterRequest,
-  UpdateMultiRegionClusterResponse as Schemas_UpdateMultiRegionClusterResponse,
-  UpdateParameterGroupRequest as Schemas_UpdateParameterGroupRequest,
-  UpdateParameterGroupResponse as Schemas_UpdateParameterGroupResponse,
-  UpdateSubnetGroupRequest as Schemas_UpdateSubnetGroupRequest,
-  UpdateSubnetGroupResponse as Schemas_UpdateSubnetGroupResponse,
-  UpdateUserRequest as Schemas_UpdateUserRequest,
-  UpdateUserResponse as Schemas_UpdateUserResponse,
-  UserAlreadyExistsFault as Schemas_UserAlreadyExistsFault,
-  UserNotFoundFault as Schemas_UserNotFoundFault,
-  UserQuotaExceededFault as Schemas_UserQuotaExceededFault,
+  ACLAlreadyExistsFault,
+  ACLNotFoundFault,
+  ACLQuotaExceededFault,
+  APICallRateForCustomerExceededFault,
+  BatchUpdateClusterRequest,
+  BatchUpdateClusterResponse,
+  ClusterAlreadyExistsFault,
+  ClusterNotFoundFault,
+  ClusterQuotaForCustomerExceededFault,
+  CopySnapshotRequest,
+  CopySnapshotResponse,
+  CreateACLRequest,
+  CreateACLResponse,
+  CreateClusterRequest,
+  CreateClusterResponse,
+  CreateMultiRegionClusterRequest,
+  CreateMultiRegionClusterResponse,
+  CreateParameterGroupRequest,
+  CreateParameterGroupResponse,
+  CreateSnapshotRequest,
+  CreateSnapshotResponse,
+  CreateSubnetGroupRequest,
+  CreateSubnetGroupResponse,
+  CreateUserRequest,
+  CreateUserResponse,
+  DefaultUserRequired,
+  DeleteACLRequest,
+  DeleteACLResponse,
+  DeleteClusterRequest,
+  DeleteClusterResponse,
+  DeleteMultiRegionClusterRequest,
+  DeleteMultiRegionClusterResponse,
+  DeleteParameterGroupRequest,
+  DeleteParameterGroupResponse,
+  DeleteSnapshotRequest,
+  DeleteSnapshotResponse,
+  DeleteSubnetGroupRequest,
+  DeleteSubnetGroupResponse,
+  DeleteUserRequest,
+  DeleteUserResponse,
+  DescribeACLsRequest,
+  DescribeACLsResponse,
+  DescribeClustersRequest,
+  DescribeClustersResponse,
+  DescribeEngineVersionsRequest,
+  DescribeEngineVersionsResponse,
+  DescribeEventsRequest,
+  DescribeEventsResponse,
+  DescribeMultiRegionClustersRequest,
+  DescribeMultiRegionClustersResponse,
+  DescribeMultiRegionParameterGroupsRequest,
+  DescribeMultiRegionParameterGroupsResponse,
+  DescribeMultiRegionParametersRequest,
+  DescribeMultiRegionParametersResponse,
+  DescribeParameterGroupsRequest,
+  DescribeParameterGroupsResponse,
+  DescribeParametersRequest,
+  DescribeParametersResponse,
+  DescribeReservedNodesOfferingsRequest,
+  DescribeReservedNodesOfferingsResponse,
+  DescribeReservedNodesRequest,
+  DescribeReservedNodesResponse,
+  DescribeServiceUpdatesRequest,
+  DescribeServiceUpdatesResponse,
+  DescribeSnapshotsRequest,
+  DescribeSnapshotsResponse,
+  DescribeSubnetGroupsRequest,
+  DescribeSubnetGroupsResponse,
+  DescribeUsersRequest,
+  DescribeUsersResponse,
+  DuplicateUserNameFault,
+  FailoverShardRequest,
+  FailoverShardResponse,
+  InsufficientClusterCapacityFault,
+  InvalidACLStateFault,
+  InvalidARNFault,
+  InvalidClusterStateFault,
+  InvalidCredentialsException,
+  InvalidKMSKeyFault,
+  InvalidMultiRegionClusterStateFault,
+  InvalidNodeStateFault,
+  InvalidParameterCombinationException,
+  InvalidParameterGroupStateFault,
+  InvalidParameterValueException,
+  InvalidSnapshotStateFault,
+  InvalidSubnet,
+  InvalidUserStateFault,
+  InvalidVPCNetworkStateFault,
+  ListAllowedMultiRegionClusterUpdatesRequest,
+  ListAllowedMultiRegionClusterUpdatesResponse,
+  ListAllowedNodeTypeUpdatesRequest,
+  ListAllowedNodeTypeUpdatesResponse,
+  ListTagsRequest,
+  ListTagsResponse,
+  MultiRegionClusterAlreadyExistsFault,
+  MultiRegionClusterNotFoundFault,
+  MultiRegionParameterGroupNotFoundFault,
+  NodeQuotaForClusterExceededFault,
+  NodeQuotaForCustomerExceededFault,
+  NoOperationFault,
+  ParameterGroupAlreadyExistsFault,
+  ParameterGroupNotFoundFault,
+  ParameterGroupQuotaExceededFault,
+  PurchaseReservedNodesOfferingRequest,
+  PurchaseReservedNodesOfferingResponse,
+  ReservedNodeAlreadyExistsFault,
+  ReservedNodeNotFoundFault,
+  ReservedNodeQuotaExceededFault,
+  ReservedNodesOfferingNotFoundFault,
+  ResetParameterGroupRequest,
+  ResetParameterGroupResponse,
+  ServiceLinkedRoleNotFoundFault,
+  ServiceUpdateNotFoundFault,
+  ShardNotFoundFault,
+  ShardsPerClusterQuotaExceededFault,
+  SnapshotAlreadyExistsFault,
+  SnapshotNotFoundFault,
+  SnapshotQuotaExceededFault,
+  SubnetGroupAlreadyExistsFault,
+  SubnetGroupInUseFault,
+  SubnetGroupNotFoundFault,
+  SubnetGroupQuotaExceededFault,
+  SubnetInUse,
+  SubnetNotAllowedFault,
+  SubnetQuotaExceededFault,
+  TagNotFoundFault,
+  TagQuotaPerResourceExceeded,
+  TagResourceRequest,
+  TagResourceResponse,
+  TestFailoverNotAvailableFault,
+  UntagResourceRequest,
+  UntagResourceResponse,
+  UpdateACLRequest,
+  UpdateACLResponse,
+  UpdateClusterRequest,
+  UpdateClusterResponse,
+  UpdateMultiRegionClusterRequest,
+  UpdateMultiRegionClusterResponse,
+  UpdateParameterGroupRequest,
+  UpdateParameterGroupResponse,
+  UpdateSubnetGroupRequest,
+  UpdateSubnetGroupResponse,
+  UpdateUserRequest,
+  UpdateUserResponse,
+  UserAlreadyExistsFault,
+  UserNotFoundFault,
+  UserQuotaExceededFault,
 } from "./schemas.js";
 
 export const memoryDbService: AwsServiceDefinition = {
@@ -286,399 +286,399 @@ const memoryDbErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   code: "InvalidParameterValue",
   retryable: null,
-  schema: Schemas_InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const memoryDbErrorServiceUpdateNotFoundFault = {
   name: "ServiceUpdateNotFoundFault",
   code: "ServiceUpdateNotFoundFault",
   retryable: null,
-  schema: Schemas_ServiceUpdateNotFoundFault,
+  schema: ServiceUpdateNotFoundFault,
 };
 
 const memoryDbErrorInvalidParameterCombinationException = {
   name: "InvalidParameterCombinationException",
   code: "InvalidParameterCombination",
   retryable: null,
-  schema: Schemas_InvalidParameterCombinationException,
+  schema: InvalidParameterCombinationException,
 };
 
 const memoryDbErrorInvalidSnapshotStateFault = {
   name: "InvalidSnapshotStateFault",
   code: "InvalidSnapshotState",
   retryable: null,
-  schema: Schemas_InvalidSnapshotStateFault,
+  schema: InvalidSnapshotStateFault,
 };
 
 const memoryDbErrorServiceLinkedRoleNotFoundFault = {
   name: "ServiceLinkedRoleNotFoundFault",
   code: "ServiceLinkedRoleNotFoundFault",
   retryable: null,
-  schema: Schemas_ServiceLinkedRoleNotFoundFault,
+  schema: ServiceLinkedRoleNotFoundFault,
 };
 
 const memoryDbErrorSnapshotAlreadyExistsFault = {
   name: "SnapshotAlreadyExistsFault",
   code: "SnapshotAlreadyExistsFault",
   retryable: null,
-  schema: Schemas_SnapshotAlreadyExistsFault,
+  schema: SnapshotAlreadyExistsFault,
 };
 
 const memoryDbErrorSnapshotQuotaExceededFault = {
   name: "SnapshotQuotaExceededFault",
   code: "SnapshotQuotaExceededFault",
   retryable: null,
-  schema: Schemas_SnapshotQuotaExceededFault,
+  schema: SnapshotQuotaExceededFault,
 };
 
 const memoryDbErrorTagQuotaPerResourceExceeded = {
   name: "TagQuotaPerResourceExceeded",
   code: "TagQuotaPerResourceExceeded",
   retryable: null,
-  schema: Schemas_TagQuotaPerResourceExceeded,
+  schema: TagQuotaPerResourceExceeded,
 };
 
 const memoryDbErrorSnapshotNotFoundFault = {
   name: "SnapshotNotFoundFault",
   code: "SnapshotNotFoundFault",
   retryable: null,
-  schema: Schemas_SnapshotNotFoundFault,
+  schema: SnapshotNotFoundFault,
 };
 
 const memoryDbErrorACLAlreadyExistsFault = {
   name: "ACLAlreadyExistsFault",
   code: "ACLAlreadyExists",
   retryable: null,
-  schema: Schemas_ACLAlreadyExistsFault,
+  schema: ACLAlreadyExistsFault,
 };
 
 const memoryDbErrorACLQuotaExceededFault = {
   name: "ACLQuotaExceededFault",
   code: "ACLQuotaExceeded",
   retryable: null,
-  schema: Schemas_ACLQuotaExceededFault,
+  schema: ACLQuotaExceededFault,
 };
 
 const memoryDbErrorDefaultUserRequired = {
   name: "DefaultUserRequired",
   code: "DefaultUserRequired",
   retryable: null,
-  schema: Schemas_DefaultUserRequired,
+  schema: DefaultUserRequired,
 };
 
 const memoryDbErrorDuplicateUserNameFault = {
   name: "DuplicateUserNameFault",
   code: "DuplicateUserName",
   retryable: null,
-  schema: Schemas_DuplicateUserNameFault,
+  schema: DuplicateUserNameFault,
 };
 
 const memoryDbErrorUserNotFoundFault = {
   name: "UserNotFoundFault",
   code: "UserNotFound",
   retryable: null,
-  schema: Schemas_UserNotFoundFault,
+  schema: UserNotFoundFault,
 };
 
 const memoryDbErrorClusterAlreadyExistsFault = {
   name: "ClusterAlreadyExistsFault",
   code: "ClusterAlreadyExists",
   retryable: null,
-  schema: Schemas_ClusterAlreadyExistsFault,
+  schema: ClusterAlreadyExistsFault,
 };
 
 const memoryDbErrorClusterQuotaForCustomerExceededFault = {
   name: "ClusterQuotaForCustomerExceededFault",
   code: "ClusterQuotaForCustomerExceeded",
   retryable: null,
-  schema: Schemas_ClusterQuotaForCustomerExceededFault,
+  schema: ClusterQuotaForCustomerExceededFault,
 };
 
 const memoryDbErrorInsufficientClusterCapacityFault = {
   name: "InsufficientClusterCapacityFault",
   code: "InsufficientClusterCapacity",
   retryable: null,
-  schema: Schemas_InsufficientClusterCapacityFault,
+  schema: InsufficientClusterCapacityFault,
 };
 
 const memoryDbErrorInvalidACLStateFault = {
   name: "InvalidACLStateFault",
   code: "InvalidACLState",
   retryable: null,
-  schema: Schemas_InvalidACLStateFault,
+  schema: InvalidACLStateFault,
 };
 
 const memoryDbErrorInvalidMultiRegionClusterStateFault = {
   name: "InvalidMultiRegionClusterStateFault",
   code: "InvalidMultiRegionClusterState",
   retryable: null,
-  schema: Schemas_InvalidMultiRegionClusterStateFault,
+  schema: InvalidMultiRegionClusterStateFault,
 };
 
 const memoryDbErrorInvalidVPCNetworkStateFault = {
   name: "InvalidVPCNetworkStateFault",
   code: "InvalidVPCNetworkStateFault",
   retryable: null,
-  schema: Schemas_InvalidVPCNetworkStateFault,
+  schema: InvalidVPCNetworkStateFault,
 };
 
 const memoryDbErrorNodeQuotaForClusterExceededFault = {
   name: "NodeQuotaForClusterExceededFault",
   code: "NodeQuotaForClusterExceeded",
   retryable: null,
-  schema: Schemas_NodeQuotaForClusterExceededFault,
+  schema: NodeQuotaForClusterExceededFault,
 };
 
 const memoryDbErrorNodeQuotaForCustomerExceededFault = {
   name: "NodeQuotaForCustomerExceededFault",
   code: "NodeQuotaForCustomerExceeded",
   retryable: null,
-  schema: Schemas_NodeQuotaForCustomerExceededFault,
+  schema: NodeQuotaForCustomerExceededFault,
 };
 
 const memoryDbErrorShardsPerClusterQuotaExceededFault = {
   name: "ShardsPerClusterQuotaExceededFault",
   code: "ShardsPerClusterQuotaExceeded",
   retryable: null,
-  schema: Schemas_ShardsPerClusterQuotaExceededFault,
+  schema: ShardsPerClusterQuotaExceededFault,
 };
 
 const memoryDbErrorACLNotFoundFault = {
   name: "ACLNotFoundFault",
   code: "ACLNotFound",
   retryable: null,
-  schema: Schemas_ACLNotFoundFault,
+  schema: ACLNotFoundFault,
 };
 
 const memoryDbErrorMultiRegionClusterNotFoundFault = {
   name: "MultiRegionClusterNotFoundFault",
   code: "MultiRegionClusterNotFound",
   retryable: null,
-  schema: Schemas_MultiRegionClusterNotFoundFault,
+  schema: MultiRegionClusterNotFoundFault,
 };
 
 const memoryDbErrorParameterGroupNotFoundFault = {
   name: "ParameterGroupNotFoundFault",
   code: "ParameterGroupNotFound",
   retryable: null,
-  schema: Schemas_ParameterGroupNotFoundFault,
+  schema: ParameterGroupNotFoundFault,
 };
 
 const memoryDbErrorSubnetGroupNotFoundFault = {
   name: "SubnetGroupNotFoundFault",
   code: "SubnetGroupNotFoundFault",
   retryable: null,
-  schema: Schemas_SubnetGroupNotFoundFault,
+  schema: SubnetGroupNotFoundFault,
 };
 
 const memoryDbErrorInvalidCredentialsException = {
   name: "InvalidCredentialsException",
   code: "InvalidCredentialsException",
   retryable: null,
-  schema: Schemas_InvalidCredentialsException,
+  schema: InvalidCredentialsException,
 };
 
 const memoryDbErrorMultiRegionClusterAlreadyExistsFault = {
   name: "MultiRegionClusterAlreadyExistsFault",
   code: "MultiRegionClusterAlreadyExistsFault",
   retryable: null,
-  schema: Schemas_MultiRegionClusterAlreadyExistsFault,
+  schema: MultiRegionClusterAlreadyExistsFault,
 };
 
 const memoryDbErrorMultiRegionParameterGroupNotFoundFault = {
   name: "MultiRegionParameterGroupNotFoundFault",
   code: "MultiRegionParameterGroupNotFoundFault",
   retryable: null,
-  schema: Schemas_MultiRegionParameterGroupNotFoundFault,
+  schema: MultiRegionParameterGroupNotFoundFault,
 };
 
 const memoryDbErrorInvalidParameterGroupStateFault = {
   name: "InvalidParameterGroupStateFault",
   code: "InvalidParameterGroupState",
   retryable: null,
-  schema: Schemas_InvalidParameterGroupStateFault,
+  schema: InvalidParameterGroupStateFault,
 };
 
 const memoryDbErrorParameterGroupAlreadyExistsFault = {
   name: "ParameterGroupAlreadyExistsFault",
   code: "ParameterGroupAlreadyExists",
   retryable: null,
-  schema: Schemas_ParameterGroupAlreadyExistsFault,
+  schema: ParameterGroupAlreadyExistsFault,
 };
 
 const memoryDbErrorParameterGroupQuotaExceededFault = {
   name: "ParameterGroupQuotaExceededFault",
   code: "ParameterGroupQuotaExceeded",
   retryable: null,
-  schema: Schemas_ParameterGroupQuotaExceededFault,
+  schema: ParameterGroupQuotaExceededFault,
 };
 
 const memoryDbErrorInvalidClusterStateFault = {
   name: "InvalidClusterStateFault",
   code: "InvalidClusterState",
   retryable: null,
-  schema: Schemas_InvalidClusterStateFault,
+  schema: InvalidClusterStateFault,
 };
 
 const memoryDbErrorClusterNotFoundFault = {
   name: "ClusterNotFoundFault",
   code: "ClusterNotFound",
   retryable: null,
-  schema: Schemas_ClusterNotFoundFault,
+  schema: ClusterNotFoundFault,
 };
 
 const memoryDbErrorInvalidSubnet = {
   name: "InvalidSubnet",
   code: "InvalidSubnet",
   retryable: null,
-  schema: Schemas_InvalidSubnet,
+  schema: InvalidSubnet,
 };
 
 const memoryDbErrorSubnetGroupAlreadyExistsFault = {
   name: "SubnetGroupAlreadyExistsFault",
   code: "SubnetGroupAlreadyExists",
   retryable: null,
-  schema: Schemas_SubnetGroupAlreadyExistsFault,
+  schema: SubnetGroupAlreadyExistsFault,
 };
 
 const memoryDbErrorSubnetGroupQuotaExceededFault = {
   name: "SubnetGroupQuotaExceededFault",
   code: "SubnetGroupQuotaExceeded",
   retryable: null,
-  schema: Schemas_SubnetGroupQuotaExceededFault,
+  schema: SubnetGroupQuotaExceededFault,
 };
 
 const memoryDbErrorSubnetNotAllowedFault = {
   name: "SubnetNotAllowedFault",
   code: "SubnetNotAllowedFault",
   retryable: null,
-  schema: Schemas_SubnetNotAllowedFault,
+  schema: SubnetNotAllowedFault,
 };
 
 const memoryDbErrorSubnetQuotaExceededFault = {
   name: "SubnetQuotaExceededFault",
   code: "SubnetQuotaExceededFault",
   retryable: null,
-  schema: Schemas_SubnetQuotaExceededFault,
+  schema: SubnetQuotaExceededFault,
 };
 
 const memoryDbErrorUserAlreadyExistsFault = {
   name: "UserAlreadyExistsFault",
   code: "UserAlreadyExists",
   retryable: null,
-  schema: Schemas_UserAlreadyExistsFault,
+  schema: UserAlreadyExistsFault,
 };
 
 const memoryDbErrorUserQuotaExceededFault = {
   name: "UserQuotaExceededFault",
   code: "UserQuotaExceeded",
   retryable: null,
-  schema: Schemas_UserQuotaExceededFault,
+  schema: UserQuotaExceededFault,
 };
 
 const memoryDbErrorSubnetGroupInUseFault = {
   name: "SubnetGroupInUseFault",
   code: "SubnetGroupInUse",
   retryable: null,
-  schema: Schemas_SubnetGroupInUseFault,
+  schema: SubnetGroupInUseFault,
 };
 
 const memoryDbErrorInvalidUserStateFault = {
   name: "InvalidUserStateFault",
   code: "InvalidUserState",
   retryable: null,
-  schema: Schemas_InvalidUserStateFault,
+  schema: InvalidUserStateFault,
 };
 
 const memoryDbErrorReservedNodeNotFoundFault = {
   name: "ReservedNodeNotFoundFault",
   code: "ReservedNodeNotFound",
   retryable: null,
-  schema: Schemas_ReservedNodeNotFoundFault,
+  schema: ReservedNodeNotFoundFault,
 };
 
 const memoryDbErrorReservedNodesOfferingNotFoundFault = {
   name: "ReservedNodesOfferingNotFoundFault",
   code: "ReservedNodesOfferingNotFound",
   retryable: null,
-  schema: Schemas_ReservedNodesOfferingNotFoundFault,
+  schema: ReservedNodesOfferingNotFoundFault,
 };
 
 const memoryDbErrorAPICallRateForCustomerExceededFault = {
   name: "APICallRateForCustomerExceededFault",
   code: "APICallRateForCustomerExceeded",
   retryable: null,
-  schema: Schemas_APICallRateForCustomerExceededFault,
+  schema: APICallRateForCustomerExceededFault,
 };
 
 const memoryDbErrorInvalidKMSKeyFault = {
   name: "InvalidKMSKeyFault",
   code: "InvalidKMSKeyFault",
   retryable: null,
-  schema: Schemas_InvalidKMSKeyFault,
+  schema: InvalidKMSKeyFault,
 };
 
 const memoryDbErrorTestFailoverNotAvailableFault = {
   name: "TestFailoverNotAvailableFault",
   code: "TestFailoverNotAvailableFault",
   retryable: null,
-  schema: Schemas_TestFailoverNotAvailableFault,
+  schema: TestFailoverNotAvailableFault,
 };
 
 const memoryDbErrorShardNotFoundFault = {
   name: "ShardNotFoundFault",
   code: "ShardNotFoundFault",
   retryable: null,
-  schema: Schemas_ShardNotFoundFault,
+  schema: ShardNotFoundFault,
 };
 
 const memoryDbErrorInvalidARNFault = {
   name: "InvalidARNFault",
   code: "InvalidARN",
   retryable: null,
-  schema: Schemas_InvalidARNFault,
+  schema: InvalidARNFault,
 };
 
 const memoryDbErrorReservedNodeQuotaExceededFault = {
   name: "ReservedNodeQuotaExceededFault",
   code: "ReservedNodeQuotaExceeded",
   retryable: null,
-  schema: Schemas_ReservedNodeQuotaExceededFault,
+  schema: ReservedNodeQuotaExceededFault,
 };
 
 const memoryDbErrorReservedNodeAlreadyExistsFault = {
   name: "ReservedNodeAlreadyExistsFault",
   code: "ReservedNodeAlreadyExists",
   retryable: null,
-  schema: Schemas_ReservedNodeAlreadyExistsFault,
+  schema: ReservedNodeAlreadyExistsFault,
 };
 
 const memoryDbErrorTagNotFoundFault = {
   name: "TagNotFoundFault",
   code: "TagNotFound",
   retryable: null,
-  schema: Schemas_TagNotFoundFault,
+  schema: TagNotFoundFault,
 };
 
 const memoryDbErrorInvalidNodeStateFault = {
   name: "InvalidNodeStateFault",
   code: "InvalidNodeState",
   retryable: null,
-  schema: Schemas_InvalidNodeStateFault,
+  schema: InvalidNodeStateFault,
 };
 
 const memoryDbErrorNoOperationFault = {
   name: "NoOperationFault",
   code: "NoOperationFault",
   retryable: null,
-  schema: Schemas_NoOperationFault,
+  schema: NoOperationFault,
 };
 
 const memoryDbErrorSubnetInUse = {
   name: "SubnetInUse",
   code: "SubnetInUse",
   retryable: null,
-  schema: Schemas_SubnetInUse,
+  schema: SubnetInUse,
 };
 
 const batchUpdateClusterOperation = () =>
@@ -691,14 +691,14 @@ const batchUpdateClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_BatchUpdateClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchUpdateClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_BatchUpdateClusterRequest,
-    output: Schemas_BatchUpdateClusterResponse,
+    input: BatchUpdateClusterRequest,
+    output: BatchUpdateClusterResponse,
     errors: [
       memoryDbErrorInvalidParameterValueException,
       memoryDbErrorServiceUpdateNotFoundFault,
@@ -715,14 +715,14 @@ const copySnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CopySnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CopySnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CopySnapshotRequest,
-    output: Schemas_CopySnapshotResponse,
+    input: CopySnapshotRequest,
+    output: CopySnapshotResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -745,14 +745,14 @@ const createACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateACLRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateACLRequest,
-    output: Schemas_CreateACLResponse,
+    input: CreateACLRequest,
+    output: CreateACLResponse,
     errors: [
       memoryDbErrorACLAlreadyExistsFault,
       memoryDbErrorACLQuotaExceededFault,
@@ -774,14 +774,14 @@ const createClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateClusterRequest,
-    output: Schemas_CreateClusterResponse,
+    input: CreateClusterRequest,
+    output: CreateClusterResponse,
     errors: [
       memoryDbErrorClusterAlreadyExistsFault,
       memoryDbErrorClusterQuotaForCustomerExceededFault,
@@ -814,14 +814,14 @@ const createMultiRegionClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateMultiRegionClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateMultiRegionClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateMultiRegionClusterRequest,
-    output: Schemas_CreateMultiRegionClusterResponse,
+    input: CreateMultiRegionClusterRequest,
+    output: CreateMultiRegionClusterResponse,
     errors: [
       memoryDbErrorClusterQuotaForCustomerExceededFault,
       memoryDbErrorInvalidParameterCombinationException,
@@ -842,14 +842,14 @@ const createParameterGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateParameterGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateParameterGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateParameterGroupRequest,
-    output: Schemas_CreateParameterGroupResponse,
+    input: CreateParameterGroupRequest,
+    output: CreateParameterGroupResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterGroupStateFault,
@@ -871,14 +871,14 @@ const createSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateSnapshotRequest,
-    output: Schemas_CreateSnapshotResponse,
+    input: CreateSnapshotRequest,
+    output: CreateSnapshotResponse,
     errors: [
       memoryDbErrorInvalidClusterStateFault,
       memoryDbErrorInvalidParameterCombinationException,
@@ -901,14 +901,14 @@ const createSubnetGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateSubnetGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateSubnetGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateSubnetGroupRequest,
-    output: Schemas_CreateSubnetGroupResponse,
+    input: CreateSubnetGroupRequest,
+    output: CreateSubnetGroupResponse,
     errors: [
       memoryDbErrorInvalidSubnet,
       memoryDbErrorServiceLinkedRoleNotFoundFault,
@@ -930,14 +930,14 @@ const createUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateUserRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateUserRequest,
-    output: Schemas_CreateUserResponse,
+    input: CreateUserRequest,
+    output: CreateUserResponse,
     errors: [
       memoryDbErrorDuplicateUserNameFault,
       memoryDbErrorInvalidParameterCombinationException,
@@ -958,14 +958,14 @@ const deleteACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteACLRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteACLRequest,
-    output: Schemas_DeleteACLResponse,
+    input: DeleteACLRequest,
+    output: DeleteACLResponse,
     errors: [
       memoryDbErrorInvalidACLStateFault,
       memoryDbErrorInvalidParameterValueException,
@@ -983,14 +983,14 @@ const deleteClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteClusterRequest,
-    output: Schemas_DeleteClusterResponse,
+    input: DeleteClusterRequest,
+    output: DeleteClusterResponse,
     errors: [
       memoryDbErrorInvalidClusterStateFault,
       memoryDbErrorInvalidParameterCombinationException,
@@ -1011,14 +1011,14 @@ const deleteMultiRegionClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteMultiRegionClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteMultiRegionClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteMultiRegionClusterRequest,
-    output: Schemas_DeleteMultiRegionClusterResponse,
+    input: DeleteMultiRegionClusterRequest,
+    output: DeleteMultiRegionClusterResponse,
     errors: [
       memoryDbErrorInvalidMultiRegionClusterStateFault,
       memoryDbErrorInvalidParameterValueException,
@@ -1036,14 +1036,14 @@ const deleteParameterGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteParameterGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteParameterGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteParameterGroupRequest,
-    output: Schemas_DeleteParameterGroupResponse,
+    input: DeleteParameterGroupRequest,
+    output: DeleteParameterGroupResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterGroupStateFault,
@@ -1063,14 +1063,14 @@ const deleteSnapshotOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteSnapshotRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteSnapshotRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteSnapshotRequest,
-    output: Schemas_DeleteSnapshotResponse,
+    input: DeleteSnapshotRequest,
+    output: DeleteSnapshotResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1090,14 +1090,14 @@ const deleteSubnetGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteSubnetGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteSubnetGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteSubnetGroupRequest,
-    output: Schemas_DeleteSubnetGroupResponse,
+    input: DeleteSubnetGroupRequest,
+    output: DeleteSubnetGroupResponse,
     errors: [
       memoryDbErrorServiceLinkedRoleNotFoundFault,
       memoryDbErrorSubnetGroupInUseFault,
@@ -1115,14 +1115,14 @@ const deleteUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteUserRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteUserRequest,
-    output: Schemas_DeleteUserResponse,
+    input: DeleteUserRequest,
+    output: DeleteUserResponse,
     errors: [
       memoryDbErrorInvalidParameterValueException,
       memoryDbErrorInvalidUserStateFault,
@@ -1144,14 +1144,14 @@ const describeACLsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeACLsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeACLsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeACLsRequest,
-    output: Schemas_DescribeACLsResponse,
+    input: DescribeACLsRequest,
+    output: DescribeACLsResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorACLNotFoundFault,
@@ -1172,14 +1172,14 @@ const describeClustersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeClustersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeClustersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeClustersRequest,
-    output: Schemas_DescribeClustersResponse,
+    input: DescribeClustersRequest,
+    output: DescribeClustersResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1202,14 +1202,14 @@ const describeEngineVersionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeEngineVersionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeEngineVersionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeEngineVersionsRequest,
-    output: Schemas_DescribeEngineVersionsResponse,
+    input: DescribeEngineVersionsRequest,
+    output: DescribeEngineVersionsResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1231,14 +1231,14 @@ const describeEventsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeEventsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeEventsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeEventsRequest,
-    output: Schemas_DescribeEventsResponse,
+    input: DescribeEventsRequest,
+    output: DescribeEventsResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1260,14 +1260,14 @@ const describeMultiRegionClustersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeMultiRegionClustersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeMultiRegionClustersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeMultiRegionClustersRequest,
-    output: Schemas_DescribeMultiRegionClustersResponse,
+    input: DescribeMultiRegionClustersRequest,
+    output: DescribeMultiRegionClustersResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1286,14 +1286,14 @@ const describeMultiRegionParameterGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeMultiRegionParameterGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeMultiRegionParameterGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeMultiRegionParameterGroupsRequest,
-    output: Schemas_DescribeMultiRegionParameterGroupsResponse,
+    input: DescribeMultiRegionParameterGroupsRequest,
+    output: DescribeMultiRegionParameterGroupsResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1312,14 +1312,14 @@ const describeMultiRegionParametersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeMultiRegionParametersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeMultiRegionParametersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeMultiRegionParametersRequest,
-    output: Schemas_DescribeMultiRegionParametersResponse,
+    input: DescribeMultiRegionParametersRequest,
+    output: DescribeMultiRegionParametersResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1342,14 +1342,14 @@ const describeParameterGroupsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeParameterGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeParameterGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeParameterGroupsRequest,
-    output: Schemas_DescribeParameterGroupsResponse,
+    input: DescribeParameterGroupsRequest,
+    output: DescribeParameterGroupsResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1372,14 +1372,14 @@ const describeParametersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeParametersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeParametersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeParametersRequest,
-    output: Schemas_DescribeParametersResponse,
+    input: DescribeParametersRequest,
+    output: DescribeParametersResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1402,14 +1402,14 @@ const describeReservedNodesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeReservedNodesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeReservedNodesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeReservedNodesRequest,
-    output: Schemas_DescribeReservedNodesResponse,
+    input: DescribeReservedNodesRequest,
+    output: DescribeReservedNodesResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1432,14 +1432,14 @@ const describeReservedNodesOfferingsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeReservedNodesOfferingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeReservedNodesOfferingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeReservedNodesOfferingsRequest,
-    output: Schemas_DescribeReservedNodesOfferingsResponse,
+    input: DescribeReservedNodesOfferingsRequest,
+    output: DescribeReservedNodesOfferingsResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1462,14 +1462,14 @@ const describeServiceUpdatesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeServiceUpdatesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeServiceUpdatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeServiceUpdatesRequest,
-    output: Schemas_DescribeServiceUpdatesResponse,
+    input: DescribeServiceUpdatesRequest,
+    output: DescribeServiceUpdatesResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1490,14 +1490,14 @@ const describeSnapshotsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeSnapshotsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeSnapshotsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeSnapshotsRequest,
-    output: Schemas_DescribeSnapshotsResponse,
+    input: DescribeSnapshotsRequest,
+    output: DescribeSnapshotsResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1520,14 +1520,14 @@ const describeSubnetGroupsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeSubnetGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeSubnetGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeSubnetGroupsRequest,
-    output: Schemas_DescribeSubnetGroupsResponse,
+    input: DescribeSubnetGroupsRequest,
+    output: DescribeSubnetGroupsResponse,
     errors: [
       memoryDbErrorServiceLinkedRoleNotFoundFault,
       memoryDbErrorSubnetGroupNotFoundFault,
@@ -1548,14 +1548,14 @@ const describeUsersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeUsersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeUsersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeUsersRequest,
-    output: Schemas_DescribeUsersResponse,
+    input: DescribeUsersRequest,
+    output: DescribeUsersResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorUserNotFoundFault,
@@ -1572,14 +1572,14 @@ const failoverShardOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_FailoverShardRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: FailoverShardRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_FailoverShardRequest,
-    output: Schemas_FailoverShardResponse,
+    input: FailoverShardRequest,
+    output: FailoverShardResponse,
     errors: [
       memoryDbErrorAPICallRateForCustomerExceededFault,
       memoryDbErrorInvalidClusterStateFault,
@@ -1602,14 +1602,14 @@ const listAllowedMultiRegionClusterUpdatesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListAllowedMultiRegionClusterUpdatesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAllowedMultiRegionClusterUpdatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAllowedMultiRegionClusterUpdatesRequest,
-    output: Schemas_ListAllowedMultiRegionClusterUpdatesResponse,
+    input: ListAllowedMultiRegionClusterUpdatesRequest,
+    output: ListAllowedMultiRegionClusterUpdatesResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1627,14 +1627,14 @@ const listAllowedNodeTypeUpdatesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListAllowedNodeTypeUpdatesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAllowedNodeTypeUpdatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAllowedNodeTypeUpdatesRequest,
-    output: Schemas_ListAllowedNodeTypeUpdatesResponse,
+    input: ListAllowedNodeTypeUpdatesRequest,
+    output: ListAllowedNodeTypeUpdatesResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1653,14 +1653,14 @@ const listTagsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsRequest,
-    output: Schemas_ListTagsResponse,
+    input: ListTagsRequest,
+    output: ListTagsResponse,
     errors: [
       memoryDbErrorInvalidARNFault,
       memoryDbErrorInvalidClusterStateFault,
@@ -1686,14 +1686,14 @@ const purchaseReservedNodesOfferingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PurchaseReservedNodesOfferingRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PurchaseReservedNodesOfferingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PurchaseReservedNodesOfferingRequest,
-    output: Schemas_PurchaseReservedNodesOfferingResponse,
+    input: PurchaseReservedNodesOfferingRequest,
+    output: PurchaseReservedNodesOfferingResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1715,14 +1715,14 @@ const resetParameterGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ResetParameterGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ResetParameterGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ResetParameterGroupRequest,
-    output: Schemas_ResetParameterGroupResponse,
+    input: ResetParameterGroupRequest,
+    output: ResetParameterGroupResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterGroupStateFault,
@@ -1742,14 +1742,14 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
-    output: Schemas_TagResourceResponse,
+    input: TagResourceRequest,
+    output: TagResourceResponse,
     errors: [
       memoryDbErrorInvalidARNFault,
       memoryDbErrorInvalidClusterStateFault,
@@ -1777,14 +1777,14 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: Schemas_UntagResourceResponse,
+    input: UntagResourceRequest,
+    output: UntagResourceResponse,
     errors: [
       memoryDbErrorInvalidARNFault,
       memoryDbErrorInvalidClusterStateFault,
@@ -1812,14 +1812,14 @@ const updateACLOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateACLRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateACLRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateACLRequest,
-    output: Schemas_UpdateACLResponse,
+    input: UpdateACLRequest,
+    output: UpdateACLResponse,
     errors: [
       memoryDbErrorDefaultUserRequired,
       memoryDbErrorDuplicateUserNameFault,
@@ -1841,14 +1841,14 @@ const updateClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateClusterRequest,
-    output: Schemas_UpdateClusterResponse,
+    input: UpdateClusterRequest,
+    output: UpdateClusterResponse,
     errors: [
       memoryDbErrorClusterQuotaForCustomerExceededFault,
       memoryDbErrorInvalidACLStateFault,
@@ -1879,14 +1879,14 @@ const updateMultiRegionClusterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateMultiRegionClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateMultiRegionClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateMultiRegionClusterRequest,
-    output: Schemas_UpdateMultiRegionClusterResponse,
+    input: UpdateMultiRegionClusterRequest,
+    output: UpdateMultiRegionClusterResponse,
     errors: [
       memoryDbErrorInvalidMultiRegionClusterStateFault,
       memoryDbErrorInvalidParameterCombinationException,
@@ -1906,14 +1906,14 @@ const updateParameterGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateParameterGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateParameterGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateParameterGroupRequest,
-    output: Schemas_UpdateParameterGroupResponse,
+    input: UpdateParameterGroupRequest,
+    output: UpdateParameterGroupResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterGroupStateFault,
@@ -1933,14 +1933,14 @@ const updateSubnetGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateSubnetGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateSubnetGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateSubnetGroupRequest,
-    output: Schemas_UpdateSubnetGroupResponse,
+    input: UpdateSubnetGroupRequest,
+    output: UpdateSubnetGroupResponse,
     errors: [
       memoryDbErrorInvalidSubnet,
       memoryDbErrorServiceLinkedRoleNotFoundFault,
@@ -1961,14 +1961,14 @@ const updateUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateUserRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateUserRequest,
-    output: Schemas_UpdateUserResponse,
+    input: UpdateUserRequest,
+    output: UpdateUserResponse,
     errors: [
       memoryDbErrorInvalidParameterCombinationException,
       memoryDbErrorInvalidParameterValueException,
@@ -1979,133 +1979,133 @@ const updateUserOperation = () =>
 
 /** Apply the service update to a list of clusters supplied. For more information on service updates and applying them, see Applying the service updates. */
 export const makeBatchUpdateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(batchUpdateClusterOperation()),
   );
 
 /** Makes a copy of an existing snapshot. */
 export const makeCopySnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(copySnapshotOperation()),
   );
 
 /** Creates an Access Control List. For more information, see Authenticating users with Access Contol Lists (ACLs). */
 export const makeCreateACL = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(createACLOperation()),
   );
 
 /** Creates a cluster. All nodes in the cluster run the same protocol-compliant engine software. */
 export const makeCreateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(createClusterOperation()),
   );
 
 /** Creates a new multi-Region cluster. */
 export const makeCreateMultiRegionCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(createMultiRegionClusterOperation()),
   );
 
 /** Creates a new MemoryDB parameter group. A parameter group is a collection of parameters and their values that are applied to all of the nodes in any cluster. For more information, see Configuring engine parameters using parameter groups. */
 export const makeCreateParameterGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(createParameterGroupOperation()),
   );
 
 /** Creates a copy of an entire cluster at a specific moment in time. */
 export const makeCreateSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(createSnapshotOperation()),
   );
 
 /** Creates a subnet group. A subnet group is a collection of subnets (typically private) that you can designate for your clusters running in an Amazon Virtual Private Cloud (VPC) environment. When you create a cluster in an Amazon VPC, you must specify a subnet group. MemoryDB uses that subnet group to choose a subnet and IP addresses within that subnet to associate with your nodes. For more information, see Subnets and subnet groups. */
 export const makeCreateSubnetGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(createSubnetGroupOperation()),
   );
 
 /** Creates a MemoryDB user. For more information, see Authenticating users with Access Contol Lists (ACLs). */
 export const makeCreateUser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(createUserOperation()),
   );
 
 /** Deletes an Access Control List. The ACL must first be disassociated from the cluster before it can be deleted. For more information, see Authenticating users with Access Contol Lists (ACLs). */
 export const makeDeleteACL = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(deleteACLOperation()),
   );
 
 /** Deletes a cluster. It also deletes all associated nodes and node endpoints. */
 export const makeDeleteCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(deleteClusterOperation()),
   );
 
 /** Deletes an existing multi-Region cluster. */
 export const makeDeleteMultiRegionCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(deleteMultiRegionClusterOperation()),
   );
 
 /** Deletes the specified parameter group. You cannot delete a parameter group if it is associated with any clusters. You cannot delete the default parameter groups in your account. */
 export const makeDeleteParameterGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(deleteParameterGroupOperation()),
   );
 
 /** Deletes an existing snapshot. When you receive a successful response from this operation, MemoryDB immediately begins deleting the snapshot; you cannot cancel or revert this operation. */
 export const makeDeleteSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(deleteSnapshotOperation()),
   );
 
 /** Deletes a subnet group. You cannot delete a default subnet group or one that is associated with any clusters. */
 export const makeDeleteSubnetGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(deleteSubnetGroupOperation()),
   );
 
 /** Deletes a user. The user will be removed from all ACLs and in turn removed from all clusters. */
 export const makeDeleteUser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(deleteUserOperation()),
   );
 
 /** Returns a list of ACLs. This call returns one page. Use describeACLsPages to read subsequent pages. */
 export const makeDescribeACLs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeACLsOperation()),
   );
 
 /** Returns information about all provisioned clusters if no cluster identifier is specified, or about a specific cluster if a cluster name is supplied. This call returns one page. Use describeClustersPages to read subsequent pages. */
 export const makeDescribeClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeClustersOperation()),
   );
 
 /** Returns a list of the available Redis OSS engine versions. This call returns one page. Use describeEngineVersionsPages to read subsequent pages. */
 export const makeDescribeEngineVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeEngineVersionsOperation()),
   );
 
 /** Returns events related to clusters, security groups, and parameter groups. You can obtain events specific to a particular cluster, security group, or parameter group by providing the name as a parameter. By default, only the events occurring within the last hour are returned; however, you can retrieve up to 14 days' worth of events if necessary. This call returns one page. Use describeEventsPages to read subsequent pages. */
 export const makeDescribeEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeEventsOperation()),
   );
 
 /** Returns details about one or more multi-Region clusters. This call returns one page. Use describeMultiRegionClustersPages to read subsequent pages. */
 export const makeDescribeMultiRegionClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeMultiRegionClustersOperation()),
   );
 
 /** Returns a list of multi-region parameter groups. */
 export const makeDescribeMultiRegionParameterGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(
       describeMultiRegionParameterGroupsOperation(),
     ),
@@ -2113,7 +2113,7 @@ export const makeDescribeMultiRegionParameterGroups = () =>
 
 /** Returns the detailed parameter list for a particular multi-region parameter group. */
 export const makeDescribeMultiRegionParameters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(
       describeMultiRegionParametersOperation(),
     ),
@@ -2121,25 +2121,25 @@ export const makeDescribeMultiRegionParameters = () =>
 
 /** Returns a list of parameter group descriptions. If a parameter group name is specified, the list contains only the descriptions for that group. This call returns one page. Use describeParameterGroupsPages to read subsequent pages. */
 export const makeDescribeParameterGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeParameterGroupsOperation()),
   );
 
 /** Returns the detailed parameter list for a particular parameter group. This call returns one page. Use describeParametersPages to read subsequent pages. */
 export const makeDescribeParameters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeParametersOperation()),
   );
 
 /** Returns information about reserved nodes for this account, or about a specified reserved node. This call returns one page. Use describeReservedNodesPages to read subsequent pages. */
 export const makeDescribeReservedNodes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeReservedNodesOperation()),
   );
 
 /** Lists available reserved node offerings. This call returns one page. Use describeReservedNodesOfferingsPages to read subsequent pages. */
 export const makeDescribeReservedNodesOfferings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(
       describeReservedNodesOfferingsOperation(),
     ),
@@ -2147,37 +2147,37 @@ export const makeDescribeReservedNodesOfferings = () =>
 
 /** Returns details of the service updates. This call returns one page. Use describeServiceUpdatesPages to read subsequent pages. */
 export const makeDescribeServiceUpdates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeServiceUpdatesOperation()),
   );
 
 /** Returns information about cluster snapshots. By default, DescribeSnapshots lists all of your snapshots; it can optionally describe a single snapshot, or just the snapshots associated with a particular cluster. This call returns one page. Use describeSnapshotsPages to read subsequent pages. */
 export const makeDescribeSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeSnapshotsOperation()),
   );
 
 /** Returns a list of subnet group descriptions. If a subnet group name is specified, the list contains only the description of that group. This call returns one page. Use describeSubnetGroupsPages to read subsequent pages. */
 export const makeDescribeSubnetGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeSubnetGroupsOperation()),
   );
 
 /** Returns a list of users. This call returns one page. Use describeUsersPages to read subsequent pages. */
 export const makeDescribeUsers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(describeUsersOperation()),
   );
 
 /** Used to failover a shard. This API is designed for testing the behavior of your application in case of MemoryDB failover. It is not designed to be used as a production-level tool for initiating a failover to overcome a problem you may have with the cluster. Moreover, in certain conditions such as large scale operational events, Amazon may block this API. */
 export const makeFailoverShard = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(failoverShardOperation()),
   );
 
 /** Lists the allowed updates for a multi-Region cluster. */
 export const makeListAllowedMultiRegionClusterUpdates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(
       listAllowedMultiRegionClusterUpdatesOperation(),
     ),
@@ -2185,19 +2185,19 @@ export const makeListAllowedMultiRegionClusterUpdates = () =>
 
 /** Lists all available node types that you can scale to from your cluster's current node type. When you use the UpdateCluster operation to scale your cluster, the value of the NodeType parameter must be one of the node types returned by this operation. */
 export const makeListAllowedNodeTypeUpdates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(listAllowedNodeTypeUpdatesOperation()),
   );
 
 /** Lists all tags currently on a named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track your MemoryDB resources. For more information, see Tagging your MemoryDB resources. */
 export const makeListTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(listTagsOperation()),
   );
 
 /** Allows you to purchase a reserved node offering. Reserved nodes are not eligible for cancellation and are non-refundable. */
 export const makePurchaseReservedNodesOffering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(
       purchaseReservedNodesOfferingOperation(),
     ),
@@ -2205,253 +2205,248 @@ export const makePurchaseReservedNodesOffering = () =>
 
 /** Modifies the parameters of a parameter group to the engine or system default value. You can reset specific parameters by submitting a list of parameter names. To reset the entire parameter group, specify the AllParameters and ParameterGroupName parameters. */
 export const makeResetParameterGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(resetParameterGroupOperation()),
   );
 
 /** Use this operation to add tags to a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see Tagging your MemoryDB resources. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(tagResourceOperation()),
   );
 
 /** Use this operation to remove tags on a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see Tagging your MemoryDB resources. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(untagResourceOperation()),
   );
 
 /** Changes the list of users that belong to the Access Control List. */
 export const makeUpdateACL = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(updateACLOperation()),
   );
 
 /** Modifies the settings for a cluster. You can use this operation to change one or more cluster configuration settings by specifying the settings and the new values. */
 export const makeUpdateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(updateClusterOperation()),
   );
 
 /** Updates the configuration of an existing multi-Region cluster. */
 export const makeUpdateMultiRegionCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(updateMultiRegionClusterOperation()),
   );
 
 /** Updates the parameters of a parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs. */
 export const makeUpdateParameterGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(updateParameterGroupOperation()),
   );
 
 /** Updates a subnet group. For more information, see Updating a subnet group */
 export const makeUpdateSubnetGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(updateSubnetGroupOperation()),
   );
 
 /** Changes user password(s) and/or access string. */
 export const makeUpdateUser = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(memoryDbService)(updateUserOperation()),
   );
 
 /** The makeMemoryDBClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMemoryDBClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(memoryDbService);
-    const bindOperationPages = aws.bindOperationPages(memoryDbService);
-    const describeACLsOperationDefinition = describeACLsOperation();
-    const describeClustersOperationDefinition = describeClustersOperation();
-    const describeEngineVersionsOperationDefinition =
-      describeEngineVersionsOperation();
-    const describeEventsOperationDefinition = describeEventsOperation();
-    const describeMultiRegionClustersOperationDefinition =
-      describeMultiRegionClustersOperation();
-    const describeParameterGroupsOperationDefinition =
-      describeParameterGroupsOperation();
-    const describeParametersOperationDefinition = describeParametersOperation();
-    const describeReservedNodesOperationDefinition =
-      describeReservedNodesOperation();
-    const describeReservedNodesOfferingsOperationDefinition =
-      describeReservedNodesOfferingsOperation();
-    const describeServiceUpdatesOperationDefinition =
-      describeServiceUpdatesOperation();
-    const describeSnapshotsOperationDefinition = describeSnapshotsOperation();
-    const describeSubnetGroupsOperationDefinition =
-      describeSubnetGroupsOperation();
-    const describeUsersOperationDefinition = describeUsersOperation();
-    return {
-      /** Apply the service update to a list of clusters supplied. For more information on service updates and applying them, see Applying the service updates. */
-      batchUpdateCluster: bindOperation(batchUpdateClusterOperation()),
-      /** Makes a copy of an existing snapshot. */
-      copySnapshot: bindOperation(copySnapshotOperation()),
-      /** Creates an Access Control List. For more information, see Authenticating users with Access Contol Lists (ACLs). */
-      createACL: bindOperation(createACLOperation()),
-      /** Creates a cluster. All nodes in the cluster run the same protocol-compliant engine software. */
-      createCluster: bindOperation(createClusterOperation()),
-      /** Creates a new multi-Region cluster. */
-      createMultiRegionCluster: bindOperation(
-        createMultiRegionClusterOperation(),
-      ),
-      /** Creates a new MemoryDB parameter group. A parameter group is a collection of parameters and their values that are applied to all of the nodes in any cluster. For more information, see Configuring engine parameters using parameter groups. */
-      createParameterGroup: bindOperation(createParameterGroupOperation()),
-      /** Creates a copy of an entire cluster at a specific moment in time. */
-      createSnapshot: bindOperation(createSnapshotOperation()),
-      /** Creates a subnet group. A subnet group is a collection of subnets (typically private) that you can designate for your clusters running in an Amazon Virtual Private Cloud (VPC) environment. When you create a cluster in an Amazon VPC, you must specify a subnet group. MemoryDB uses that subnet group to choose a subnet and IP addresses within that subnet to associate with your nodes. For more information, see Subnets and subnet groups. */
-      createSubnetGroup: bindOperation(createSubnetGroupOperation()),
-      /** Creates a MemoryDB user. For more information, see Authenticating users with Access Contol Lists (ACLs). */
-      createUser: bindOperation(createUserOperation()),
-      /** Deletes an Access Control List. The ACL must first be disassociated from the cluster before it can be deleted. For more information, see Authenticating users with Access Contol Lists (ACLs). */
-      deleteACL: bindOperation(deleteACLOperation()),
-      /** Deletes a cluster. It also deletes all associated nodes and node endpoints. */
-      deleteCluster: bindOperation(deleteClusterOperation()),
-      /** Deletes an existing multi-Region cluster. */
-      deleteMultiRegionCluster: bindOperation(
-        deleteMultiRegionClusterOperation(),
-      ),
-      /** Deletes the specified parameter group. You cannot delete a parameter group if it is associated with any clusters. You cannot delete the default parameter groups in your account. */
-      deleteParameterGroup: bindOperation(deleteParameterGroupOperation()),
-      /** Deletes an existing snapshot. When you receive a successful response from this operation, MemoryDB immediately begins deleting the snapshot; you cannot cancel or revert this operation. */
-      deleteSnapshot: bindOperation(deleteSnapshotOperation()),
-      /** Deletes a subnet group. You cannot delete a default subnet group or one that is associated with any clusters. */
-      deleteSubnetGroup: bindOperation(deleteSubnetGroupOperation()),
-      /** Deletes a user. The user will be removed from all ACLs and in turn removed from all clusters. */
-      deleteUser: bindOperation(deleteUserOperation()),
-      /** Returns a list of ACLs. This call returns one page. Use describeACLsPages to read subsequent pages. */
-      describeACLs: bindOperation(describeACLsOperationDefinition),
-      /** Returns information about all provisioned clusters if no cluster identifier is specified, or about a specific cluster if a cluster name is supplied. This call returns one page. Use describeClustersPages to read subsequent pages. */
-      describeClusters: bindOperation(describeClustersOperationDefinition),
-      /** Returns a list of the available Redis OSS engine versions. This call returns one page. Use describeEngineVersionsPages to read subsequent pages. */
-      describeEngineVersions: bindOperation(
-        describeEngineVersionsOperationDefinition,
-      ),
-      /** Returns events related to clusters, security groups, and parameter groups. You can obtain events specific to a particular cluster, security group, or parameter group by providing the name as a parameter. By default, only the events occurring within the last hour are returned; however, you can retrieve up to 14 days' worth of events if necessary. This call returns one page. Use describeEventsPages to read subsequent pages. */
-      describeEvents: bindOperation(describeEventsOperationDefinition),
-      /** Returns details about one or more multi-Region clusters. This call returns one page. Use describeMultiRegionClustersPages to read subsequent pages. */
-      describeMultiRegionClusters: bindOperation(
-        describeMultiRegionClustersOperationDefinition,
-      ),
-      /** Returns a list of multi-region parameter groups. */
-      describeMultiRegionParameterGroups: bindOperation(
-        describeMultiRegionParameterGroupsOperation(),
-      ),
-      /** Returns the detailed parameter list for a particular multi-region parameter group. */
-      describeMultiRegionParameters: bindOperation(
-        describeMultiRegionParametersOperation(),
-      ),
-      /** Returns a list of parameter group descriptions. If a parameter group name is specified, the list contains only the descriptions for that group. This call returns one page. Use describeParameterGroupsPages to read subsequent pages. */
-      describeParameterGroups: bindOperation(
-        describeParameterGroupsOperationDefinition,
-      ),
-      /** Returns the detailed parameter list for a particular parameter group. This call returns one page. Use describeParametersPages to read subsequent pages. */
-      describeParameters: bindOperation(describeParametersOperationDefinition),
-      /** Returns information about reserved nodes for this account, or about a specified reserved node. This call returns one page. Use describeReservedNodesPages to read subsequent pages. */
-      describeReservedNodes: bindOperation(
-        describeReservedNodesOperationDefinition,
-      ),
-      /** Lists available reserved node offerings. This call returns one page. Use describeReservedNodesOfferingsPages to read subsequent pages. */
-      describeReservedNodesOfferings: bindOperation(
-        describeReservedNodesOfferingsOperationDefinition,
-      ),
-      /** Returns details of the service updates. This call returns one page. Use describeServiceUpdatesPages to read subsequent pages. */
-      describeServiceUpdates: bindOperation(
-        describeServiceUpdatesOperationDefinition,
-      ),
-      /** Returns information about cluster snapshots. By default, DescribeSnapshots lists all of your snapshots; it can optionally describe a single snapshot, or just the snapshots associated with a particular cluster. This call returns one page. Use describeSnapshotsPages to read subsequent pages. */
-      describeSnapshots: bindOperation(describeSnapshotsOperationDefinition),
-      /** Returns a list of subnet group descriptions. If a subnet group name is specified, the list contains only the description of that group. This call returns one page. Use describeSubnetGroupsPages to read subsequent pages. */
-      describeSubnetGroups: bindOperation(
-        describeSubnetGroupsOperationDefinition,
-      ),
-      /** Returns a list of users. This call returns one page. Use describeUsersPages to read subsequent pages. */
-      describeUsers: bindOperation(describeUsersOperationDefinition),
-      /** Used to failover a shard. This API is designed for testing the behavior of your application in case of MemoryDB failover. It is not designed to be used as a production-level tool for initiating a failover to overcome a problem you may have with the cluster. Moreover, in certain conditions such as large scale operational events, Amazon may block this API. */
-      failoverShard: bindOperation(failoverShardOperation()),
-      /** Lists the allowed updates for a multi-Region cluster. */
-      listAllowedMultiRegionClusterUpdates: bindOperation(
-        listAllowedMultiRegionClusterUpdatesOperation(),
-      ),
-      /** Lists all available node types that you can scale to from your cluster's current node type. When you use the UpdateCluster operation to scale your cluster, the value of the NodeType parameter must be one of the node types returned by this operation. */
-      listAllowedNodeTypeUpdates: bindOperation(
-        listAllowedNodeTypeUpdatesOperation(),
-      ),
-      /** Lists all tags currently on a named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track your MemoryDB resources. For more information, see Tagging your MemoryDB resources. */
-      listTags: bindOperation(listTagsOperation()),
-      /** Allows you to purchase a reserved node offering. Reserved nodes are not eligible for cancellation and are non-refundable. */
-      purchaseReservedNodesOffering: bindOperation(
-        purchaseReservedNodesOfferingOperation(),
-      ),
-      /** Modifies the parameters of a parameter group to the engine or system default value. You can reset specific parameters by submitting a list of parameter names. To reset the entire parameter group, specify the AllParameters and ParameterGroupName parameters. */
-      resetParameterGroup: bindOperation(resetParameterGroupOperation()),
-      /** Use this operation to add tags to a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see Tagging your MemoryDB resources. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Use this operation to remove tags on a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see Tagging your MemoryDB resources. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Changes the list of users that belong to the Access Control List. */
-      updateACL: bindOperation(updateACLOperation()),
-      /** Modifies the settings for a cluster. You can use this operation to change one or more cluster configuration settings by specifying the settings and the new values. */
-      updateCluster: bindOperation(updateClusterOperation()),
-      /** Updates the configuration of an existing multi-Region cluster. */
-      updateMultiRegionCluster: bindOperation(
-        updateMultiRegionClusterOperation(),
-      ),
-      /** Updates the parameters of a parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs. */
-      updateParameterGroup: bindOperation(updateParameterGroupOperation()),
-      /** Updates a subnet group. For more information, see Updating a subnet group */
-      updateSubnetGroup: bindOperation(updateSubnetGroupOperation()),
-      /** Changes user password(s) and/or access string. */
-      updateUser: bindOperation(updateUserOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeACLsPages: bindOperationPages(describeACLsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeClustersPages: bindOperationPages(
-        describeClustersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeEngineVersionsPages: bindOperationPages(
-        describeEngineVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeEventsPages: bindOperationPages(
-        describeEventsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeMultiRegionClustersPages: bindOperationPages(
-        describeMultiRegionClustersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeParameterGroupsPages: bindOperationPages(
-        describeParameterGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeParametersPages: bindOperationPages(
-        describeParametersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeReservedNodesPages: bindOperationPages(
-        describeReservedNodesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeReservedNodesOfferingsPages: bindOperationPages(
-        describeReservedNodesOfferingsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeServiceUpdatesPages: bindOperationPages(
-        describeServiceUpdatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeSnapshotsPages: bindOperationPages(
-        describeSnapshotsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeSubnetGroupsPages: bindOperationPages(
-        describeSubnetGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeUsersPages: bindOperationPages(describeUsersOperationDefinition),
-    };
-  },
-);
+export const makeMemoryDBClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(memoryDbService);
+  const bindOperationPages = aws.bindOperationPages(memoryDbService);
+  const describeACLsOperationDefinition = describeACLsOperation();
+  const describeClustersOperationDefinition = describeClustersOperation();
+  const describeEngineVersionsOperationDefinition =
+    describeEngineVersionsOperation();
+  const describeEventsOperationDefinition = describeEventsOperation();
+  const describeMultiRegionClustersOperationDefinition =
+    describeMultiRegionClustersOperation();
+  const describeParameterGroupsOperationDefinition =
+    describeParameterGroupsOperation();
+  const describeParametersOperationDefinition = describeParametersOperation();
+  const describeReservedNodesOperationDefinition =
+    describeReservedNodesOperation();
+  const describeReservedNodesOfferingsOperationDefinition =
+    describeReservedNodesOfferingsOperation();
+  const describeServiceUpdatesOperationDefinition =
+    describeServiceUpdatesOperation();
+  const describeSnapshotsOperationDefinition = describeSnapshotsOperation();
+  const describeSubnetGroupsOperationDefinition =
+    describeSubnetGroupsOperation();
+  const describeUsersOperationDefinition = describeUsersOperation();
+  return {
+    /** Apply the service update to a list of clusters supplied. For more information on service updates and applying them, see Applying the service updates. */
+    batchUpdateCluster: bindOperation(batchUpdateClusterOperation()),
+    /** Makes a copy of an existing snapshot. */
+    copySnapshot: bindOperation(copySnapshotOperation()),
+    /** Creates an Access Control List. For more information, see Authenticating users with Access Contol Lists (ACLs). */
+    createACL: bindOperation(createACLOperation()),
+    /** Creates a cluster. All nodes in the cluster run the same protocol-compliant engine software. */
+    createCluster: bindOperation(createClusterOperation()),
+    /** Creates a new multi-Region cluster. */
+    createMultiRegionCluster: bindOperation(
+      createMultiRegionClusterOperation(),
+    ),
+    /** Creates a new MemoryDB parameter group. A parameter group is a collection of parameters and their values that are applied to all of the nodes in any cluster. For more information, see Configuring engine parameters using parameter groups. */
+    createParameterGroup: bindOperation(createParameterGroupOperation()),
+    /** Creates a copy of an entire cluster at a specific moment in time. */
+    createSnapshot: bindOperation(createSnapshotOperation()),
+    /** Creates a subnet group. A subnet group is a collection of subnets (typically private) that you can designate for your clusters running in an Amazon Virtual Private Cloud (VPC) environment. When you create a cluster in an Amazon VPC, you must specify a subnet group. MemoryDB uses that subnet group to choose a subnet and IP addresses within that subnet to associate with your nodes. For more information, see Subnets and subnet groups. */
+    createSubnetGroup: bindOperation(createSubnetGroupOperation()),
+    /** Creates a MemoryDB user. For more information, see Authenticating users with Access Contol Lists (ACLs). */
+    createUser: bindOperation(createUserOperation()),
+    /** Deletes an Access Control List. The ACL must first be disassociated from the cluster before it can be deleted. For more information, see Authenticating users with Access Contol Lists (ACLs). */
+    deleteACL: bindOperation(deleteACLOperation()),
+    /** Deletes a cluster. It also deletes all associated nodes and node endpoints. */
+    deleteCluster: bindOperation(deleteClusterOperation()),
+    /** Deletes an existing multi-Region cluster. */
+    deleteMultiRegionCluster: bindOperation(
+      deleteMultiRegionClusterOperation(),
+    ),
+    /** Deletes the specified parameter group. You cannot delete a parameter group if it is associated with any clusters. You cannot delete the default parameter groups in your account. */
+    deleteParameterGroup: bindOperation(deleteParameterGroupOperation()),
+    /** Deletes an existing snapshot. When you receive a successful response from this operation, MemoryDB immediately begins deleting the snapshot; you cannot cancel or revert this operation. */
+    deleteSnapshot: bindOperation(deleteSnapshotOperation()),
+    /** Deletes a subnet group. You cannot delete a default subnet group or one that is associated with any clusters. */
+    deleteSubnetGroup: bindOperation(deleteSubnetGroupOperation()),
+    /** Deletes a user. The user will be removed from all ACLs and in turn removed from all clusters. */
+    deleteUser: bindOperation(deleteUserOperation()),
+    /** Returns a list of ACLs. This call returns one page. Use describeACLsPages to read subsequent pages. */
+    describeACLs: bindOperation(describeACLsOperationDefinition),
+    /** Returns information about all provisioned clusters if no cluster identifier is specified, or about a specific cluster if a cluster name is supplied. This call returns one page. Use describeClustersPages to read subsequent pages. */
+    describeClusters: bindOperation(describeClustersOperationDefinition),
+    /** Returns a list of the available Redis OSS engine versions. This call returns one page. Use describeEngineVersionsPages to read subsequent pages. */
+    describeEngineVersions: bindOperation(
+      describeEngineVersionsOperationDefinition,
+    ),
+    /** Returns events related to clusters, security groups, and parameter groups. You can obtain events specific to a particular cluster, security group, or parameter group by providing the name as a parameter. By default, only the events occurring within the last hour are returned; however, you can retrieve up to 14 days' worth of events if necessary. This call returns one page. Use describeEventsPages to read subsequent pages. */
+    describeEvents: bindOperation(describeEventsOperationDefinition),
+    /** Returns details about one or more multi-Region clusters. This call returns one page. Use describeMultiRegionClustersPages to read subsequent pages. */
+    describeMultiRegionClusters: bindOperation(
+      describeMultiRegionClustersOperationDefinition,
+    ),
+    /** Returns a list of multi-region parameter groups. */
+    describeMultiRegionParameterGroups: bindOperation(
+      describeMultiRegionParameterGroupsOperation(),
+    ),
+    /** Returns the detailed parameter list for a particular multi-region parameter group. */
+    describeMultiRegionParameters: bindOperation(
+      describeMultiRegionParametersOperation(),
+    ),
+    /** Returns a list of parameter group descriptions. If a parameter group name is specified, the list contains only the descriptions for that group. This call returns one page. Use describeParameterGroupsPages to read subsequent pages. */
+    describeParameterGroups: bindOperation(
+      describeParameterGroupsOperationDefinition,
+    ),
+    /** Returns the detailed parameter list for a particular parameter group. This call returns one page. Use describeParametersPages to read subsequent pages. */
+    describeParameters: bindOperation(describeParametersOperationDefinition),
+    /** Returns information about reserved nodes for this account, or about a specified reserved node. This call returns one page. Use describeReservedNodesPages to read subsequent pages. */
+    describeReservedNodes: bindOperation(
+      describeReservedNodesOperationDefinition,
+    ),
+    /** Lists available reserved node offerings. This call returns one page. Use describeReservedNodesOfferingsPages to read subsequent pages. */
+    describeReservedNodesOfferings: bindOperation(
+      describeReservedNodesOfferingsOperationDefinition,
+    ),
+    /** Returns details of the service updates. This call returns one page. Use describeServiceUpdatesPages to read subsequent pages. */
+    describeServiceUpdates: bindOperation(
+      describeServiceUpdatesOperationDefinition,
+    ),
+    /** Returns information about cluster snapshots. By default, DescribeSnapshots lists all of your snapshots; it can optionally describe a single snapshot, or just the snapshots associated with a particular cluster. This call returns one page. Use describeSnapshotsPages to read subsequent pages. */
+    describeSnapshots: bindOperation(describeSnapshotsOperationDefinition),
+    /** Returns a list of subnet group descriptions. If a subnet group name is specified, the list contains only the description of that group. This call returns one page. Use describeSubnetGroupsPages to read subsequent pages. */
+    describeSubnetGroups: bindOperation(
+      describeSubnetGroupsOperationDefinition,
+    ),
+    /** Returns a list of users. This call returns one page. Use describeUsersPages to read subsequent pages. */
+    describeUsers: bindOperation(describeUsersOperationDefinition),
+    /** Used to failover a shard. This API is designed for testing the behavior of your application in case of MemoryDB failover. It is not designed to be used as a production-level tool for initiating a failover to overcome a problem you may have with the cluster. Moreover, in certain conditions such as large scale operational events, Amazon may block this API. */
+    failoverShard: bindOperation(failoverShardOperation()),
+    /** Lists the allowed updates for a multi-Region cluster. */
+    listAllowedMultiRegionClusterUpdates: bindOperation(
+      listAllowedMultiRegionClusterUpdatesOperation(),
+    ),
+    /** Lists all available node types that you can scale to from your cluster's current node type. When you use the UpdateCluster operation to scale your cluster, the value of the NodeType parameter must be one of the node types returned by this operation. */
+    listAllowedNodeTypeUpdates: bindOperation(
+      listAllowedNodeTypeUpdatesOperation(),
+    ),
+    /** Lists all tags currently on a named resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track your MemoryDB resources. For more information, see Tagging your MemoryDB resources. */
+    listTags: bindOperation(listTagsOperation()),
+    /** Allows you to purchase a reserved node offering. Reserved nodes are not eligible for cancellation and are non-refundable. */
+    purchaseReservedNodesOffering: bindOperation(
+      purchaseReservedNodesOfferingOperation(),
+    ),
+    /** Modifies the parameters of a parameter group to the engine or system default value. You can reset specific parameters by submitting a list of parameter names. To reset the entire parameter group, specify the AllParameters and ParameterGroupName parameters. */
+    resetParameterGroup: bindOperation(resetParameterGroupOperation()),
+    /** Use this operation to add tags to a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see Tagging your MemoryDB resources. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Use this operation to remove tags on a resource. A tag is a key-value pair where the key and value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For more information, see Tagging your MemoryDB resources. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Changes the list of users that belong to the Access Control List. */
+    updateACL: bindOperation(updateACLOperation()),
+    /** Modifies the settings for a cluster. You can use this operation to change one or more cluster configuration settings by specifying the settings and the new values. */
+    updateCluster: bindOperation(updateClusterOperation()),
+    /** Updates the configuration of an existing multi-Region cluster. */
+    updateMultiRegionCluster: bindOperation(
+      updateMultiRegionClusterOperation(),
+    ),
+    /** Updates the parameters of a parameter group. You can modify up to 20 parameters in a single request by submitting a list parameter name and value pairs. */
+    updateParameterGroup: bindOperation(updateParameterGroupOperation()),
+    /** Updates a subnet group. For more information, see Updating a subnet group */
+    updateSubnetGroup: bindOperation(updateSubnetGroupOperation()),
+    /** Changes user password(s) and/or access string. */
+    updateUser: bindOperation(updateUserOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeACLsPages: bindOperationPages(describeACLsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeClustersPages: bindOperationPages(
+      describeClustersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeEngineVersionsPages: bindOperationPages(
+      describeEngineVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeEventsPages: bindOperationPages(describeEventsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeMultiRegionClustersPages: bindOperationPages(
+      describeMultiRegionClustersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeParameterGroupsPages: bindOperationPages(
+      describeParameterGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeParametersPages: bindOperationPages(
+      describeParametersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeReservedNodesPages: bindOperationPages(
+      describeReservedNodesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeReservedNodesOfferingsPages: bindOperationPages(
+      describeReservedNodesOfferingsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeServiceUpdatesPages: bindOperationPages(
+      describeServiceUpdatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeSnapshotsPages: bindOperationPages(
+      describeSnapshotsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeSubnetGroupsPages: bindOperationPages(
+      describeSubnetGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeUsersPages: bindOperationPages(describeUsersOperationDefinition),
+  };
+});

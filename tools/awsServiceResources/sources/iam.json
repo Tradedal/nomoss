@@ -1,8 +1,8 @@
 {
   "smithy": {
     "specification": "refs/aws-api-models/models/iam/service/2010-05-08/iam-2010-05-08.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "c1f74d3eda269e4fa2f00b57d57ed19c0e0a6d7fc7c70d4e351e319d178430f9",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "ae3d050512e56577af160b5fc759524ca5ff8cb23e7cbfe66ede80078587bd9e",
     "serviceId": "com.amazonaws.iam#AWSIdentityManagementV20100508",
     "corrections": [
       {

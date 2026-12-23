@@ -4,32 +4,32 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Json,
+  optionalKey,
   Array as Schema_Array,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
+  Struct,
+  suspend,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\s\\S]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\s\\S]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry\\/)?[a-zA-Z0-9]{12,16}$",
       "u",
@@ -38,7 +38,7 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry\\/[a-zA-Z0-9]{12,16}\\/record\\/)?[a-zA-Z0-9]{12}$",
       "u",
@@ -47,7 +47,7 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry\\/[a-zA-Z0-9]{12,16}$",
       "u",
@@ -56,7 +56,7 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:agent-registry:[a-z0-9-]+:[0-9]{12}:registry\\/[a-zA-Z0-9]{12,16}\\/record\\/[a-zA-Z0-9]{12}$",
       "u",
@@ -65,30 +65,32 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9]{12}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9]{12}$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-zA-Z0-9][a-zA-Z0-9_\\-\\.\\/]*$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9][a-zA-Z0-9_\\-\\.\\/]*$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9.-]+$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^https:\\/\\/.*$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9a-f]{64}$", "u")),
+);
+
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^(https|s3):\\/\\/.*$", "u")),
 );
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(
+  Struct({
+    message: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern,
         ),
       ),
@@ -124,62 +126,20 @@ export type UnauthorizedException = {
   readonly message?: typeof Schema_String.Type;
 };
 
-export const SearchDiscoverableRegistryRecordsRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      searchQuery: Schema_String.annotate({ format: "password" }).check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
-      registryIds: Schema_Array(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_2,
-        ),
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(1)),
-      maxResults: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Number.annotate({ default: 10 }).check(
-            Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
-              expected: "a value greater than or equal to 1",
-            }),
-            Schema_isLessThanOrEqualTo(20).annotate({
-              expected: "a value less than or equal to 20",
-            }),
-          ),
-        ),
-      ),
-      filters: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Json.annotate({ expected: "JSON value", format: "password" }),
-        ),
-      ),
-    }),
-  );
-
-export type SearchDiscoverableRegistryRecordsRequest = {
-  readonly searchQuery: typeof Schema_String.Type;
-  readonly registryIds: ReadonlyArray<typeof Schema_String.Type>;
-  readonly maxResults?: typeof Schema_Number.Type;
-  readonly filters?: typeof Schema_Json.Type;
-};
-
 export const RegistryRecordsEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     registryId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_2,
     ),
     recordIds: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern_3,
       ),
-    ).check(Schema_isMinLength(1), Schema_isMaxLength(100)),
+    ).check(isMinLength(1), isMaxLength(100)),
   }).annotate({ identifier: "RegistryRecordsEntry" }),
 );
 
@@ -188,7 +148,7 @@ export type RegistryRecordsEntry = {
   readonly recordIds: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const ValidationExceptionReason: Schema_Codec<ValidationExceptionReason> =
+export const ValidationExceptionReason: Codec<ValidationExceptionReason> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "ValidationExceptionReason" }),
   );
@@ -196,7 +156,7 @@ export const ValidationExceptionReason: Schema_Codec<ValidationExceptionReason> 
 export type ValidationExceptionReason = typeof Schema_String.Type;
 
 export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "ValidationExceptionField" }),
@@ -206,6 +166,12 @@ export type ValidationExceptionField = {
   readonly name: typeof Schema_String.Type;
   readonly message: typeof Schema_String.Type;
 };
+
+export const SearchType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SearchType" }),
+);
+
+export type SearchType = typeof Schema_String.Type;
 
 export const RecordType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "RecordType" }),
@@ -218,6 +184,34 @@ export const RegistryRecordStatus = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type RegistryRecordStatus = typeof Schema_String.Type;
+
+export const RegistryRecordArtifactDownload = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      sha256: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(64),
+            isMaxCodePoints(64),
+            schemaPattern_9,
+          ),
+        ),
+      ),
+      downloadUrl: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(4096),
+          ),
+        ),
+      ),
+    }).annotate({ identifier: "RegistryRecordArtifactDownload" }),
+);
+
+export type RegistryRecordArtifactDownload = {
+  readonly sha256?: typeof Schema_String.Type;
+  readonly downloadUrl?: typeof Schema_String.Type;
+};
 
 export const BatchGetDiscoverableRegistryRecordErrorCode =
   /* @__PURE__ */ initializeSchema(() =>
@@ -236,12 +230,12 @@ export const RegistryRecordFilterName = /* @__PURE__ */ initializeSchema(() =>
 export type RegistryRecordFilterName = typeof Schema_String.Type;
 
 export const CustomDescriptor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    data: Schema_optionalKey(
+  Struct({
+    data: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(102400),
+          isMinLength(1),
+          isMaxCodePoints(102400),
         ),
       ),
     ),
@@ -253,18 +247,18 @@ export type CustomDescriptor = {
 };
 
 export const McpToolsDescriptor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    data: Schema_optionalKey(
+  Struct({
+    data: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(102400),
+          isMinLength(1),
+          isMaxCodePoints(102400),
         ),
       ),
     ),
-    dataSchemaVersion: Schema_optionalKey(
+    dataSchemaVersion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     ),
   }).annotate({ identifier: "McpToolsDescriptor" }),
@@ -276,11 +270,11 @@ export type McpToolsDescriptor = {
 };
 
 export const DescriptorSourceFromUrl = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     url: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern_9,
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_10,
     ),
   }).annotate({ identifier: "DescriptorSourceFromUrl" }),
 );
@@ -289,12 +283,18 @@ export type DescriptorSourceFromUrl = {
   readonly url: typeof Schema_String.Type;
 };
 
+export const BotCategory = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "BotCategory" }),
+);
+
+export type BotCategory = typeof Schema_String.Type;
+
 export const BatchGetDiscoverableRegistryRecordRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       entries: Schema_Array(RegistryRecordsEntry).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(1),
+        isMinLength(1),
+        isMaxLength(1),
       ),
     }),
   );
@@ -304,12 +304,12 @@ export type BatchGetDiscoverableRegistryRecordRequest = {
 };
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    reason: Schema_suspend(
-      (): Schema_Codec<ValidationExceptionReason> => ValidationExceptionReason,
+    reason: suspend(
+      (): Codec<ValidationExceptionReason> => ValidationExceptionReason,
     ).annotate({ default: "FieldValidationFailed" }),
-    fieldList: Schema_optionalKey(
+    fieldList: optionalKey(
       optionalRestJsonMember(Schema_Array(ValidationExceptionField)),
     ),
   }),
@@ -321,57 +321,104 @@ export type ValidationException = {
   readonly fieldList?: ReadonlyArray<ValidationExceptionField>;
 };
 
-export const DiscoverableRegistryRecordSummary =
+export const SearchDiscoverableRegistryRecordsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      registryArn: Schema_String.check(
-        Schema_isMinCodePoints(46),
-        Schema_isMaxCodePoints(2048),
-        schemaPattern_4,
+    Struct({
+      searchQuery: Schema_String.annotate({ format: "password" }).check(
+        isMinCodePoints(0),
+        isMaxCodePoints(256),
       ),
-      recordArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
-        schemaPattern_5,
-      ),
-      recordId: Schema_String.check(
-        Schema_isMinCodePoints(12),
-        Schema_isMaxCodePoints(12),
-        schemaPattern_6,
-      ),
-      name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
-        schemaPattern_7,
-      ),
-      description: Schema_optionalKey(
+      registryIds: Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_2,
+        ),
+      ).check(isMinLength(1), isMaxLength(1)),
+      maxResults: optionalKey(
         optionalRestJsonMember(
-          Schema_String.annotate({ format: "password" }).check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
+          Schema_Number.annotate({ default: 10 }).check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(50).annotate({
+              expected: "a value less than or equal to 50",
+            }),
           ),
         ),
       ),
-      displayName: Schema_optionalKey(
+      filters: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(255),
+          Json.annotate({ expected: "JSON value", format: "password" }),
+        ),
+      ),
+      searchType: optionalKey(optionalRestJsonMember(SearchType)),
+      nextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
+        ),
+      ),
+    }),
+  );
+
+export type SearchDiscoverableRegistryRecordsRequest = {
+  readonly searchQuery: typeof Schema_String.Type;
+  readonly registryIds: ReadonlyArray<typeof Schema_String.Type>;
+  readonly maxResults?: typeof Schema_Number.Type;
+  readonly filters?: typeof Json.Type;
+  readonly searchType?: SearchType;
+  readonly nextToken?: typeof Schema_String.Type;
+};
+
+export const DiscoverableRegistryRecordSummary =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      registryArn: Schema_String.check(
+        isMinCodePoints(46),
+        isMaxCodePoints(2048),
+        schemaPattern_4,
+      ),
+      recordArn: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_5,
+      ),
+      recordId: Schema_String.check(
+        isMinCodePoints(12),
+        isMaxCodePoints(12),
+        schemaPattern_6,
+      ),
+      name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern_7,
+      ),
+      description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(4096),
           ),
+        ),
+      ),
+      displayName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
         ),
       ),
       recordType: RecordType,
       recordVersion: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
+        isMinLength(1),
+        isMaxCodePoints(255),
         schemaPattern_8,
       ),
       status: RegistryRecordStatus,
       createdAt: Schema_String.annotate({ format: "date-time" }),
       updatedAt: Schema_String.annotate({ format: "date-time" }),
-      descriptorTypes: Schema_optionalKey(
+      descriptorTypes: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Schema_String).check(Schema_isMaxLength(10)),
+          Schema_Array(Schema_String).check(isMaxLength(10)),
         ),
       ),
     }).annotate({ identifier: "DiscoverableRegistryRecordSummary" }),
@@ -394,19 +441,19 @@ export type DiscoverableRegistryRecordSummary = {
 
 export const BatchGetDiscoverableRegistryRecordError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       registryId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
       recordId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern_3,
       ),
       errorCode: BatchGetDiscoverableRegistryRecordErrorCode,
-      message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "BatchGetDiscoverableRegistryRecordError" }),
   );
 
@@ -418,11 +465,11 @@ export type BatchGetDiscoverableRegistryRecordError = {
 };
 
 export const RegistryRecordFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: RegistryRecordFilterName,
     values: Schema_Array(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
-    ).check(Schema_isMinLength(1), Schema_isMaxLength(10)),
+      Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+    ).check(isMinLength(1), isMaxLength(10)),
   }).annotate({ identifier: "RegistryRecordFilter" }),
 );
 
@@ -432,8 +479,8 @@ export type RegistryRecordFilter = {
 };
 
 export const McpServerAdditionalData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    tools: Schema_optionalKey(optionalRestJsonMember(McpToolsDescriptor)),
+  Struct({
+    tools: optionalKey(optionalRestJsonMember(McpToolsDescriptor)),
   }).annotate({ identifier: "McpServerAdditionalData" }),
 );
 
@@ -442,10 +489,8 @@ export type McpServerAdditionalData = {
 };
 
 export const DescriptorSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fromUrl: Schema_optionalKey(
-      optionalRestJsonMember(DescriptorSourceFromUrl),
-    ),
+  Struct({
+    fromUrl: optionalKey(optionalRestJsonMember(DescriptorSourceFromUrl)),
   }).annotate({ identifier: "DescriptorSource" }),
 );
 
@@ -453,11 +498,22 @@ export type DescriptorSource = {
   readonly fromUrl?: DescriptorSourceFromUrl;
 };
 
+export const SignatureAgentCardAdditionalData =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      category: optionalKey(optionalRestJsonMember(BotCategory)),
+    }).annotate({ identifier: "SignatureAgentCardAdditionalData" }),
+  );
+
+export type SignatureAgentCardAdditionalData = {
+  readonly category?: BotCategory;
+};
+
 export const ListDiscoverableRegistryRecordsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       registryRecords: Schema_Array(DiscoverableRegistryRecordSummary),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -468,36 +524,33 @@ export type ListDiscoverableRegistryRecordsResponseContent = {
 
 export const ListDiscoverableRegistryRecordsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       registryId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
-      filters: Schema_optionalKey(
+      filters: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(RegistryRecordFilter).check(Schema_isMaxLength(10)),
+          Schema_Array(RegistryRecordFilter).check(isMaxLength(10)),
         ),
       ),
     }),
@@ -511,24 +564,24 @@ export type ListDiscoverableRegistryRecordsRequest = {
 };
 
 export const McpServerDescriptor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    data: Schema_optionalKey(
+  Struct({
+    data: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(102400),
+          isMinLength(1),
+          isMaxCodePoints(102400),
         ),
       ),
     ),
-    dataSchemaVersion: Schema_optionalKey(
+    dataSchemaVersion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     ),
-    additionalData: Schema_optionalKey(
+    additionalData: optionalKey(
       optionalRestJsonMember(McpServerAdditionalData),
     ),
-    source: Schema_optionalKey(optionalRestJsonMember(DescriptorSource)),
+    source: optionalKey(optionalRestJsonMember(DescriptorSource)),
   }).annotate({ identifier: "McpServerDescriptor" }),
 );
 
@@ -540,21 +593,21 @@ export type McpServerDescriptor = {
 };
 
 export const A2aAgentCardDescriptor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    data: Schema_optionalKey(
+  Struct({
+    data: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(102400),
+          isMinLength(1),
+          isMaxCodePoints(102400),
         ),
       ),
     ),
-    dataSchemaVersion: Schema_optionalKey(
+    dataSchemaVersion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     ),
-    source: Schema_optionalKey(optionalRestJsonMember(DescriptorSource)),
+    source: optionalKey(optionalRestJsonMember(DescriptorSource)),
   }).annotate({ identifier: "A2aAgentCardDescriptor" }),
 );
 
@@ -565,8 +618,8 @@ export type A2aAgentCardDescriptor = {
 };
 
 export const HttpDescriptor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    source: Schema_optionalKey(optionalRestJsonMember(DescriptorSource)),
+  Struct({
+    source: optionalKey(optionalRestJsonMember(DescriptorSource)),
   }).annotate({ identifier: "HttpDescriptor" }),
 );
 
@@ -575,8 +628,8 @@ export type HttpDescriptor = {
 };
 
 export const AgUiDescriptor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    source: Schema_optionalKey(optionalRestJsonMember(DescriptorSource)),
+  Struct({
+    source: optionalKey(optionalRestJsonMember(DescriptorSource)),
   }).annotate({ identifier: "AgUiDescriptor" }),
 );
 
@@ -585,21 +638,21 @@ export type AgUiDescriptor = {
 };
 
 export const AgentSkillsMdDescriptor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    data: Schema_optionalKey(
+  Struct({
+    data: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(102400),
+          isMinLength(1),
+          isMaxCodePoints(102400),
         ),
       ),
     ),
-    dataSchemaVersion: Schema_optionalKey(
+    dataSchemaVersion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     ),
-    source: Schema_optionalKey(optionalRestJsonMember(DescriptorSource)),
+    source: optionalKey(optionalRestJsonMember(DescriptorSource)),
   }).annotate({ identifier: "AgentSkillsMdDescriptor" }),
 );
 
@@ -609,11 +662,39 @@ export type AgentSkillsMdDescriptor = {
   readonly source?: DescriptorSource;
 };
 
+export const SignatureAgentCardDescriptor = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      data: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(102400),
+          ),
+        ),
+      ),
+      dataSchemaVersion: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+        ),
+      ),
+      source: optionalKey(optionalRestJsonMember(DescriptorSource)),
+      additionalData: optionalKey(
+        optionalRestJsonMember(SignatureAgentCardAdditionalData),
+      ),
+    }).annotate({ identifier: "SignatureAgentCardDescriptor" }),
+);
+
+export type SignatureAgentCardDescriptor = {
+  readonly data?: typeof Schema_String.Type;
+  readonly dataSchemaVersion?: typeof Schema_String.Type;
+  readonly source?: DescriptorSource;
+  readonly additionalData?: SignatureAgentCardAdditionalData;
+};
+
 export const AgentSkillsAdditionalData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    skillMd: Schema_optionalKey(
-      optionalRestJsonMember(AgentSkillsMdDescriptor),
-    ),
+  Struct({
+    skillMd: optionalKey(optionalRestJsonMember(AgentSkillsMdDescriptor)),
   }).annotate({ identifier: "AgentSkillsAdditionalData" }),
 );
 
@@ -623,24 +704,21 @@ export type AgentSkillsAdditionalData = {
 
 export const AgentSkillsDefinitionDescriptor = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      data: Schema_optionalKey(
+    Struct({
+      data: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(102400),
+            isMinLength(1),
+            isMaxCodePoints(102400),
           ),
         ),
       ),
-      dataSchemaVersion: Schema_optionalKey(
+      dataSchemaVersion: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(255),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
         ),
       ),
-      additionalData: Schema_optionalKey(
+      additionalData: optionalKey(
         optionalRestJsonMember(AgentSkillsAdditionalData),
       ),
     }).annotate({ identifier: "AgentSkillsDefinitionDescriptor" }),
@@ -653,17 +731,18 @@ export type AgentSkillsDefinitionDescriptor = {
 };
 
 export const Descriptors = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    mcpServer: Schema_optionalKey(optionalRestJsonMember(McpServerDescriptor)),
-    a2aAgentCard: Schema_optionalKey(
-      optionalRestJsonMember(A2aAgentCardDescriptor),
-    ),
-    agentSkillsDefinition: Schema_optionalKey(
+  Struct({
+    mcpServer: optionalKey(optionalRestJsonMember(McpServerDescriptor)),
+    a2aAgentCard: optionalKey(optionalRestJsonMember(A2aAgentCardDescriptor)),
+    agentSkillsDefinition: optionalKey(
       optionalRestJsonMember(AgentSkillsDefinitionDescriptor),
     ),
-    custom: Schema_optionalKey(optionalRestJsonMember(CustomDescriptor)),
-    http: Schema_optionalKey(optionalRestJsonMember(HttpDescriptor)),
-    agui: Schema_optionalKey(optionalRestJsonMember(AgUiDescriptor)),
+    custom: optionalKey(optionalRestJsonMember(CustomDescriptor)),
+    http: optionalKey(optionalRestJsonMember(HttpDescriptor)),
+    agui: optionalKey(optionalRestJsonMember(AgUiDescriptor)),
+    signatureAgentCard: optionalKey(
+      optionalRestJsonMember(SignatureAgentCardDescriptor),
+    ),
   }).annotate({ identifier: "Descriptors" }),
 );
 
@@ -674,57 +753,61 @@ export type Descriptors = {
   readonly custom?: CustomDescriptor;
   readonly http?: HttpDescriptor;
   readonly agui?: AgUiDescriptor;
+  readonly signatureAgentCard?: SignatureAgentCardDescriptor;
 };
 
 export const RegistryRecordSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     registryArn: Schema_String.check(
-      Schema_isMinCodePoints(46),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(46),
+      isMaxCodePoints(2048),
       schemaPattern_4,
     ),
     recordArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern_5,
     ),
     recordId: Schema_String.check(
-      Schema_isMinCodePoints(12),
-      Schema_isMaxCodePoints(12),
+      isMinCodePoints(12),
+      isMaxCodePoints(12),
       schemaPattern_6,
     ),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_7,
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
+          isMinLength(1),
+          isMaxCodePoints(4096),
         ),
       ),
     ),
-    displayName: Schema_optionalKey(
+    displayName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(255)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
       ),
     ),
     recordType: RecordType,
     descriptors: Descriptors,
     recordVersion: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(255),
+      isMinLength(1),
+      isMaxCodePoints(255),
       schemaPattern_8,
     ),
     status: RegistryRecordStatus,
     createdAt: Schema_String.annotate({ format: "date-time" }),
     updatedAt: Schema_String.annotate({ format: "date-time" }),
-    customMetadata: Schema_optionalKey(
+    customMetadata: optionalKey(
       optionalRestJsonMember(
-        Schema_Json.annotate({ expected: "JSON value", format: "password" }),
+        Json.annotate({ expected: "JSON value", format: "password" }),
       ),
+    ),
+    artifact: optionalKey(
+      optionalRestJsonMember(RegistryRecordArtifactDownload),
     ),
   }).annotate({ identifier: "RegistryRecordSummary" }),
 );
@@ -742,12 +825,13 @@ export type RegistryRecordSummary = {
   readonly status: RegistryRecordStatus;
   readonly createdAt: typeof Schema_String.Type;
   readonly updatedAt: typeof Schema_String.Type;
-  readonly customMetadata?: typeof Schema_Json.Type;
+  readonly customMetadata?: typeof Json.Type;
+  readonly artifact?: RegistryRecordArtifactDownload;
 };
 
 export const BatchGetDiscoverableRegistryRecordResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       registryRecords: Schema_Array(RegistryRecordSummary),
       errors: Schema_Array(BatchGetDiscoverableRegistryRecordError),
     }),
@@ -760,11 +844,15 @@ export type BatchGetDiscoverableRegistryRecordResponseContent = {
 
 export const SearchDiscoverableRegistryRecordsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       registryRecords: Schema_Array(RegistryRecordSummary),
+      searchType: optionalKey(optionalRestJsonMember(SearchType)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
 export type SearchDiscoverableRegistryRecordsResponseContent = {
   readonly registryRecords: ReadonlyArray<RegistryRecordSummary>;
+  readonly searchType?: SearchType;
+  readonly nextToken?: typeof Schema_String.Type;
 };

@@ -2,8 +2,8 @@
   "serviceName": "StorageGateway",
   "smithy": {
     "specification": "refs/aws-api-models/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "f9ef5fbb6f41ea6f18c4366b22004c9445c9de8fed15916eeb34067cb2ad14c6",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "f9c5e3adb1a7fa7626b6a36c0f74223c80f25f3ad480a9400ad644ae6d08ee72",
     "serviceId": "com.amazonaws.storagegateway#StorageGateway_20130630",
     "corrections": [
       {

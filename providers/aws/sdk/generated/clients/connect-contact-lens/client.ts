@@ -3,16 +3,16 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  InternalServiceException as Schemas_InternalServiceException,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  ListRealtimeContactAnalysisSegmentsRequest as Schemas_ListRealtimeContactAnalysisSegmentsRequest,
-  ListRealtimeContactAnalysisSegmentsResponseContent as Schemas_ListRealtimeContactAnalysisSegmentsResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ThrottlingException as Schemas_ThrottlingException,
+  AccessDeniedException,
+  InternalServiceException,
+  InvalidRequestException,
+  ListRealtimeContactAnalysisSegmentsRequest,
+  ListRealtimeContactAnalysisSegmentsResponseContent,
+  ResourceNotFoundException,
+  ThrottlingException,
 } from "./schemas.js";
 
 export const connectContactLensService: AwsServiceDefinition = {
@@ -145,31 +145,31 @@ export const connectContactLensService: AwsServiceDefinition = {
 const connectContactLensErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const connectContactLensErrorInternalServiceException = {
   name: "InternalServiceException",
   retryable: null,
-  schema: Schemas_InternalServiceException,
+  schema: InternalServiceException,
 };
 
 const connectContactLensErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const connectContactLensErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const connectContactLensErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const listRealtimeContactAnalysisSegmentsOperation = () =>
@@ -185,12 +185,18 @@ const listRealtimeContactAnalysisSegmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListRealtimeContactAnalysisSegmentsRequest.mapFields(
-        FxStruct_pick(["NextToken", "InstanceId", "MaxResults", "ContactId"]),
+      payload: ListRealtimeContactAnalysisSegmentsRequest.mapFields(
+        pick([
+          "ListFilter",
+          "NextToken",
+          "InstanceId",
+          "MaxResults",
+          "ContactId",
+        ]),
       ),
     },
-    input: Schemas_ListRealtimeContactAnalysisSegmentsRequest,
-    output: Schemas_ListRealtimeContactAnalysisSegmentsResponseContent,
+    input: ListRealtimeContactAnalysisSegmentsRequest,
+    output: ListRealtimeContactAnalysisSegmentsResponseContent,
     errors: [
       connectContactLensErrorAccessDeniedException,
       connectContactLensErrorInternalServiceException,
@@ -202,14 +208,14 @@ const listRealtimeContactAnalysisSegmentsOperation = () =>
 
 /** Provides a list of analysis segments for a real-time analysis session for voice. This call returns one page. Use listRealtimeContactAnalysisSegmentsPages to read subsequent pages. */
 export const makeListRealtimeContactAnalysisSegments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectContactLensService)(
       listRealtimeContactAnalysisSegmentsOperation(),
     ),
   );
 
 /** The makeConnectContactLensClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeConnectContactLensClient = /* @__PURE__ */ FxEffect_map(
+export const makeConnectContactLensClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(connectContactLensService);

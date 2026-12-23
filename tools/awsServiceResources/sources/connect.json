@@ -2,8 +2,8 @@
   "serviceName": "Connect",
   "smithy": {
     "specification": "refs/aws-api-models/models/connect/service/2017-08-08/connect-2017-08-08.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "714517a5719a0065bbe2679d662e2699a4ff772f49c9c9692894e695bf9aa68b",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "d1c1cf9b4cc7fb4acc277dcb2b88fb21b7d985d38cb5f119c29c06fde18fc8cd",
     "serviceId": "com.amazonaws.connect#AmazonConnectService",
     "corrections": [
       {
@@ -31,6 +31,110 @@
         ],
         "expected": "^[a-zA-Z0-9\\_\\-:\\/]+$",
         "value": "^[a-zA-Z0-9_\\-:\\/]+$"
+      },
+      {
+        "id": "analyticsdashboardid-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.connect#AnalyticsDashboardId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]+$",
+        "value": "^[a-zA-Z0-9_\\-]+$"
+      },
+      {
+        "id": "analyticsdashboardownerid-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.connect#AnalyticsDashboardOwnerId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]*$",
+        "value": "^[a-zA-Z0-9_\\-]*$"
+      },
+      {
+        "id": "analyticsfilterkeytype-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.connect#AnalyticsFilterKeyType",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]+$",
+        "value": "^[a-zA-Z0-9_\\-]+$"
+      },
+      {
+        "id": "analyticswidgetcategory-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.connect#AnalyticsWidgetCategory",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]+$",
+        "value": "^[a-zA-Z0-9_\\-]+$"
+      },
+      {
+        "id": "analyticswidgetdefaultresourcetype-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.connect#AnalyticsWidgetDefaultResourceType",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]+$",
+        "value": "^[a-zA-Z0-9_\\-]+$"
+      },
+      {
+        "id": "analyticswidgetid-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.connect#AnalyticsWidgetId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]+$",
+        "value": "^[a-zA-Z0-9_\\-]+$"
+      },
+      {
+        "id": "analyticswidgetmetricvisibility-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.connect#AnalyticsWidgetMetricVisibility",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-]+$",
+        "value": "^[a-zA-Z0-9_\\-]+$"
+      },
+      {
+        "id": "analyticswidgetrefid-unicode-pattern",
+        "reason": "Remove redundant escapes from literal punctuation so ECMAScript Unicode mode accepts the provider pattern.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.connect#AnalyticsWidgetRefId",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^[a-zA-Z0-9\\_\\-:/$]+$",
+        "value": "^[a-zA-Z0-9_\\-:/$]+$"
       }
     ]
   }

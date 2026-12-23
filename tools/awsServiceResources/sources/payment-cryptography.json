@@ -2,8 +2,8 @@
   "serviceName": "PaymentCryptography",
   "smithy": {
     "specification": "refs/aws-api-models/models/payment-cryptography/service/2021-09-14/payment-cryptography-2021-09-14.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "4aa023efb919d68df4c06aeed23a26c0fe05ec864b3e08a16e9be2908db8575d",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "9f7470039309ad434303da578ec87b031df47caf646e9193fa47f34c602db466",
     "serviceId": "com.amazonaws.paymentcryptography#PaymentCryptographyControlPlane",
     "corrections": [
       {

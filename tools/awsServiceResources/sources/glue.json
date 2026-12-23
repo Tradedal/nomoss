@@ -2,8 +2,8 @@
   "serviceName": "Glue",
   "smithy": {
     "specification": "refs/aws-api-models/models/glue/service/2017-03-31/glue-2017-03-31.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "2c73bc1562aa4c07fb20f36edd8c4098f3b793ff88c7ba240c188415e44dea39",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "2e45fb8cce792b3750bae8fe0b01da76759adbd3aaa745152557a8273bf77a5a",
     "serviceId": "com.amazonaws.glue#AWSGlue",
     "corrections": [
       {

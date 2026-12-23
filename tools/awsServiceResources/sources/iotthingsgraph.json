@@ -2,7 +2,7 @@
   "serviceName": "IoTThingsGraph",
   "smithy": {
     "specification": "refs/aws-api-models/models/iotthingsgraph/service/2018-09-06/iotthingsgraph-2018-09-06.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "d14687211900646bb522f267a3d659644fa388bc637158f68fff7cbebe3eb791",
     "serviceId": "com.amazonaws.iotthingsgraph#IotThingsGraphFrontEndService",
     "corrections": [

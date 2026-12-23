@@ -1,424 +1,699 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
-import * as AwsXml from "@nomoss/aws-sdk/rest-xml-codecs";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import {
+  awsRestXmlDocument,
+  awsRestXmlRequest,
+  readWrappedRestXmlErrorDocument,
+} from "@nomoss/aws-sdk/rest-xml-codecs";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
+import { map } from "effect/Effect";
+import { Empty, encodeToWithHeaders } from "effect/http-api/HttpApiSchema";
+import { encodeKeys, toCodecStringTree } from "effect/Schema";
+import { assign, pick, renameKeys } from "effect/Struct";
+import {
+  ActivateKeySigningKeyRequest,
+  ActivateKeySigningKeyResponse,
+  AssociateVPCWithHostedZoneRequest,
+  AssociateVPCWithHostedZoneResponse,
+  ChangeCidrCollectionRequest,
+  ChangeCidrCollectionResponse,
+  ChangeResourceRecordSetsRequest,
+  ChangeResourceRecordSetsResponse,
+  ChangeTagsForResourceRequest,
+  CidrBlockInUseException,
+  CidrCollectionAlreadyExistsException,
+  CidrCollectionInUseException,
+  CidrCollectionVersionMismatchException,
+  ConcurrentModification,
+  ConflictingDomainExists,
+  ConflictingTypes,
+  CreateCidrCollectionRequest,
+  CreateCidrCollectionResponse,
+  CreateHealthCheckRequest,
+  CreateHealthCheckResponse,
+  CreateHealthCheckSourceRequest,
+  CreateHealthCheckSourceResponse,
+  CreateHostedZoneRequest,
+  CreateHostedZoneResponse,
+  CreateKeySigningKeyRequest,
+  CreateKeySigningKeyResponse,
+  CreateQueryLoggingConfigRequest,
+  CreateQueryLoggingConfigResponse,
+  CreateResourceRecordSetProtectionsRequest,
+  CreateReusableDelegationSetRequest,
+  CreateReusableDelegationSetResponse,
+  CreateTrafficPolicyInstanceRequest,
+  CreateTrafficPolicyInstanceResponse,
+  CreateTrafficPolicyRequest,
+  CreateTrafficPolicyResponse,
+  CreateTrafficPolicyVersionRequest,
+  CreateTrafficPolicyVersionResponse,
+  CreateVPCAssociationAuthorizationRequest,
+  CreateVPCAssociationAuthorizationResponse,
+  DeactivateKeySigningKeyRequest,
+  DeactivateKeySigningKeyResponse,
+  DelegationSetAlreadyCreated,
+  DelegationSetAlreadyReusable,
+  DelegationSetInUse,
+  DelegationSetNotAvailable,
+  DelegationSetNotReusable,
+  DeleteCidrCollectionRequest,
+  DeleteHealthCheckRequest,
+  DeleteHealthCheckSourceRequest,
+  DeleteHealthCheckSourceResponse,
+  DeleteHostedZoneRequest,
+  DeleteHostedZoneResponse,
+  DeleteKeySigningKeyRequest,
+  DeleteKeySigningKeyResponse,
+  DeleteQueryLoggingConfigRequest,
+  DeleteResourceRecordSetProtectionsRequest,
+  DeleteReusableDelegationSetRequest,
+  DeleteTrafficPolicyInstanceRequest,
+  DeleteTrafficPolicyRequest,
+  DeleteVPCAssociationAuthorizationRequest,
+  DisableHostedZoneDNSSECRequest,
+  DisableHostedZoneDNSSECResponse,
+  DisassociateVPCFromHostedZoneRequest,
+  DisassociateVPCFromHostedZoneResponse,
+  DNSSECNotFound,
+  EnableHostedZoneDNSSECRequest,
+  EnableHostedZoneDNSSECResponse,
+  FeatureNotEnabled,
+  GetAccountLimitRequest,
+  GetAccountLimitResponse,
+  GetChangeRequest,
+  GetChangeResponse,
+  GetCheckerIpRangesRequest,
+  GetCheckerIpRangesResponse,
+  GetDNSSECRequest,
+  GetDNSSECResponse,
+  GetGeoLocationRequest,
+  GetGeoLocationResponse,
+  GetHealthCheckCountRequest,
+  GetHealthCheckCountResponse,
+  GetHealthCheckLastFailureReasonRequest,
+  GetHealthCheckLastFailureReasonResponse,
+  GetHealthCheckRequest,
+  GetHealthCheckResponse,
+  GetHealthCheckSourceRequest,
+  GetHealthCheckSourceResponse,
+  GetHealthCheckStatusRequest,
+  GetHealthCheckStatusResponse,
+  GetHostedZoneChangeBatchRequest,
+  GetHostedZoneChangeBatchResponse,
+  GetHostedZoneCountRequest,
+  GetHostedZoneCountResponse,
+  GetHostedZoneLimitRequest,
+  GetHostedZoneLimitResponse,
+  GetHostedZoneRequest,
+  GetHostedZoneResponse,
+  GetQueryLoggingConfigRequest,
+  GetQueryLoggingConfigResponse,
+  GetReusableDelegationSetLimitRequest,
+  GetReusableDelegationSetLimitResponse,
+  GetReusableDelegationSetRequest,
+  GetReusableDelegationSetResponse,
+  GetTrafficPolicyInstanceCountRequest,
+  GetTrafficPolicyInstanceCountResponse,
+  GetTrafficPolicyInstanceRequest,
+  GetTrafficPolicyInstanceResponse,
+  GetTrafficPolicyRequest,
+  GetTrafficPolicyResponse,
+  HealthCheckAlreadyExists,
+  HealthCheckInUse,
+  HealthCheckSourceAlreadyExists,
+  HealthCheckVersionMismatch,
+  HostedZoneAlreadyExists,
+  HostedZoneNotEmpty,
+  HostedZoneNotFound,
+  HostedZoneNotPrivate,
+  HostedZonePartiallyDelegated,
+  IncompatibleVersion,
+  InsufficientCloudWatchLogsResourcePolicy,
+  InvalidArgument,
+  InvalidChangeBatch,
+  InvalidDomainName,
+  InvalidInput,
+  InvalidKeySigningKeyName,
+  InvalidKeySigningKeyStatus,
+  InvalidKMSArn,
+  InvalidPaginationToken,
+  InvalidResourceRecordSetProtectionBatch,
+  InvalidSigningStatus,
+  InvalidTrafficPolicyDocument,
+  InvalidVPCId,
+  KeySigningKeyAlreadyExists,
+  KeySigningKeyInParentDSRecord,
+  KeySigningKeyInUse,
+  KeySigningKeyWithActiveStatusNotFound,
+  LastVPCAssociation,
+  LimitsExceeded,
+  ListCidrBlocksRequest,
+  ListCidrBlocksResponse,
+  ListCidrCollectionsRequest,
+  ListCidrCollectionsResponse,
+  ListCidrLocationsRequest,
+  ListCidrLocationsResponse,
+  ListGeoLocationsRequest,
+  ListGeoLocationsResponse,
+  ListHealthCheckSourcesRequest,
+  ListHealthCheckSourcesResponse,
+  ListHealthChecksBySourceRequest,
+  ListHealthChecksBySourceResponse,
+  ListHealthChecksRequest,
+  ListHealthChecksResponse,
+  ListHostedZoneChangeBatchesRequest,
+  ListHostedZoneChangeBatchesResponse,
+  ListHostedZonesByNameRequest,
+  ListHostedZonesByNameResponse,
+  ListHostedZonesByVPCRequest,
+  ListHostedZonesByVPCResponse,
+  ListHostedZonesRequest,
+  ListHostedZonesResponse,
+  ListQueryLoggingConfigsRequest,
+  ListQueryLoggingConfigsResponse,
+  ListResourceRecordSetChangesRequest,
+  ListResourceRecordSetChangesResponse,
+  ListResourceRecordSetProtectionsRequest,
+  ListResourceRecordSetProtectionsResponse,
+  ListResourceRecordSetsRequest,
+  ListResourceRecordSetsResponse,
+  ListReusableDelegationSetsRequest,
+  ListReusableDelegationSetsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListTagsForResourcesRequest,
+  ListTagsForResourcesResponse,
+  ListTrafficPoliciesRequest,
+  ListTrafficPoliciesResponse,
+  ListTrafficPolicyInstancesByHostedZoneRequest,
+  ListTrafficPolicyInstancesByHostedZoneResponse,
+  ListTrafficPolicyInstancesByPolicyRequest,
+  ListTrafficPolicyInstancesByPolicyResponse,
+  ListTrafficPolicyInstancesRequest,
+  ListTrafficPolicyInstancesResponse,
+  ListTrafficPolicyVersionsRequest,
+  ListTrafficPolicyVersionsResponse,
+  ListVPCAssociationAuthorizationsRequest,
+  ListVPCAssociationAuthorizationsResponse,
+  NoSuchChange,
+  NoSuchCidrCollectionException,
+  NoSuchCidrLocationException,
+  NoSuchCloudWatchLogsLogGroup,
+  NoSuchDelegationSet,
+  NoSuchGeoLocation,
+  NoSuchHealthCheck,
+  NoSuchHealthCheckSource,
+  NoSuchHostedZone,
+  NoSuchKeySigningKey,
+  NoSuchQueryLoggingConfig,
+  NoSuchTrafficPolicy,
+  NoSuchTrafficPolicyInstance,
+  NotAuthorizedException,
+  PriorRequestNotComplete,
+  ProtectionAlreadyExists,
+  PublicZoneVPCAssociation,
+  QueryLoggingConfigAlreadyExists,
+  TestDNSAnswerRequest,
+  TestDNSAnswerResponse,
+  ThrottlingException,
+  TooManyHealthCheckSources,
+  TooManyHealthChecks,
+  TooManyHostedZones,
+  TooManyKeySigningKeys,
+  TooManyTrafficPolicies,
+  TooManyTrafficPolicyInstances,
+  TooManyTrafficPolicyVersionsForCurrentPolicy,
+  TooManyVPCAssociationAuthorizations,
+  TrafficPolicyAlreadyExists,
+  TrafficPolicyInstanceAlreadyExists,
+  TrafficPolicyInUse,
+  UpdateHealthCheckRequest,
+  UpdateHealthCheckResponse,
+  UpdateHostedZoneCommentRequest,
+  UpdateHostedZoneCommentResponse,
+  UpdateHostedZoneFeaturesRequest,
+  UpdateHostedZoneTierRequest,
+  UpdateTrafficPolicyCommentRequest,
+  UpdateTrafficPolicyCommentResponse,
+  UpdateTrafficPolicyInstanceRequest,
+  UpdateTrafficPolicyInstanceResponse,
+  VPCAssociationAuthorizationNotFound,
+  VPCAssociationNotFound,
+} from "./schemas.js";
 import { route53Service } from "./service.js";
 
 const route53ErrorConcurrentModification = {
   name: "ConcurrentModification",
   retryable: null,
-  schema: Schemas.ConcurrentModification,
+  schema: ConcurrentModification,
 };
 
 const route53ErrorInvalidInput = {
   name: "InvalidInput",
   retryable: null,
-  schema: Schemas.InvalidInput,
+  schema: InvalidInput,
 };
 
 const route53ErrorInvalidKeySigningKeyStatus = {
   name: "InvalidKeySigningKeyStatus",
   retryable: null,
-  schema: Schemas.InvalidKeySigningKeyStatus,
+  schema: InvalidKeySigningKeyStatus,
 };
 
 const route53ErrorInvalidKMSArn = {
   name: "InvalidKMSArn",
   retryable: null,
-  schema: Schemas.InvalidKMSArn,
+  schema: InvalidKMSArn,
 };
 
 const route53ErrorInvalidSigningStatus = {
   name: "InvalidSigningStatus",
   retryable: null,
-  schema: Schemas.InvalidSigningStatus,
+  schema: InvalidSigningStatus,
 };
 
 const route53ErrorNoSuchKeySigningKey = {
   name: "NoSuchKeySigningKey",
   retryable: null,
-  schema: Schemas.NoSuchKeySigningKey,
+  schema: NoSuchKeySigningKey,
 };
 
 const route53ErrorConflictingDomainExists = {
   name: "ConflictingDomainExists",
   retryable: null,
-  schema: Schemas.ConflictingDomainExists,
+  schema: ConflictingDomainExists,
 };
 
 const route53ErrorInvalidVPCId = {
   name: "InvalidVPCId",
   retryable: null,
-  schema: Schemas.InvalidVPCId,
+  schema: InvalidVPCId,
 };
 
 const route53ErrorLimitsExceeded = {
   name: "LimitsExceeded",
   retryable: null,
-  schema: Schemas.LimitsExceeded,
+  schema: LimitsExceeded,
 };
 
 const route53ErrorNoSuchHostedZone = {
   name: "NoSuchHostedZone",
   retryable: null,
-  schema: Schemas.NoSuchHostedZone,
+  schema: NoSuchHostedZone,
 };
 
 const route53ErrorNotAuthorizedException = {
   name: "NotAuthorizedException",
   retryable: null,
-  schema: Schemas.NotAuthorizedException,
+  schema: NotAuthorizedException,
 };
 
 const route53ErrorPriorRequestNotComplete = {
   name: "PriorRequestNotComplete",
   retryable: null,
-  schema: Schemas.PriorRequestNotComplete,
+  schema: PriorRequestNotComplete,
 };
 
 const route53ErrorPublicZoneVPCAssociation = {
   name: "PublicZoneVPCAssociation",
   retryable: null,
-  schema: Schemas.PublicZoneVPCAssociation,
+  schema: PublicZoneVPCAssociation,
 };
 
 const route53ErrorCidrBlockInUseException = {
   name: "CidrBlockInUseException",
   retryable: null,
-  schema: Schemas.CidrBlockInUseException,
+  schema: CidrBlockInUseException,
 };
 
 const route53ErrorCidrCollectionVersionMismatchException = {
   name: "CidrCollectionVersionMismatchException",
   retryable: null,
-  schema: Schemas.CidrCollectionVersionMismatchException,
+  schema: CidrCollectionVersionMismatchException,
 };
 
 const route53ErrorNoSuchCidrCollectionException = {
   name: "NoSuchCidrCollectionException",
   retryable: null,
-  schema: Schemas.NoSuchCidrCollectionException,
+  schema: NoSuchCidrCollectionException,
 };
 
 const route53ErrorInvalidChangeBatch = {
   name: "InvalidChangeBatch",
   retryable: null,
-  schema: Schemas.InvalidChangeBatch,
+  schema: InvalidChangeBatch,
 };
 
 const route53ErrorNoSuchHealthCheck = {
   name: "NoSuchHealthCheck",
   retryable: null,
-  schema: Schemas.NoSuchHealthCheck,
+  schema: NoSuchHealthCheck,
+};
+
+const route53ErrorNoSuchHealthCheckSource = {
+  name: "NoSuchHealthCheckSource",
+  retryable: null,
+  schema: NoSuchHealthCheckSource,
 };
 
 const route53ErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const route53ErrorCidrCollectionAlreadyExistsException = {
   name: "CidrCollectionAlreadyExistsException",
   retryable: null,
-  schema: Schemas.CidrCollectionAlreadyExistsException,
+  schema: CidrCollectionAlreadyExistsException,
 };
 
 const route53ErrorHealthCheckAlreadyExists = {
   name: "HealthCheckAlreadyExists",
   retryable: null,
-  schema: Schemas.HealthCheckAlreadyExists,
+  schema: HealthCheckAlreadyExists,
 };
 
 const route53ErrorTooManyHealthChecks = {
   name: "TooManyHealthChecks",
   retryable: null,
-  schema: Schemas.TooManyHealthChecks,
+  schema: TooManyHealthChecks,
+};
+
+const route53ErrorHealthCheckSourceAlreadyExists = {
+  name: "HealthCheckSourceAlreadyExists",
+  retryable: null,
+  schema: HealthCheckSourceAlreadyExists,
+};
+
+const route53ErrorTooManyHealthCheckSources = {
+  name: "TooManyHealthCheckSources",
+  retryable: null,
+  schema: TooManyHealthCheckSources,
 };
 
 const route53ErrorDelegationSetNotAvailable = {
   name: "DelegationSetNotAvailable",
   retryable: null,
-  schema: Schemas.DelegationSetNotAvailable,
+  schema: DelegationSetNotAvailable,
 };
 
 const route53ErrorDelegationSetNotReusable = {
   name: "DelegationSetNotReusable",
   retryable: null,
-  schema: Schemas.DelegationSetNotReusable,
+  schema: DelegationSetNotReusable,
 };
 
 const route53ErrorHostedZoneAlreadyExists = {
   name: "HostedZoneAlreadyExists",
   retryable: null,
-  schema: Schemas.HostedZoneAlreadyExists,
+  schema: HostedZoneAlreadyExists,
 };
 
 const route53ErrorInvalidDomainName = {
   name: "InvalidDomainName",
   retryable: null,
-  schema: Schemas.InvalidDomainName,
+  schema: InvalidDomainName,
 };
 
 const route53ErrorNoSuchDelegationSet = {
   name: "NoSuchDelegationSet",
   retryable: null,
-  schema: Schemas.NoSuchDelegationSet,
+  schema: NoSuchDelegationSet,
 };
 
 const route53ErrorTooManyHostedZones = {
   name: "TooManyHostedZones",
   retryable: null,
-  schema: Schemas.TooManyHostedZones,
+  schema: TooManyHostedZones,
 };
 
 const route53ErrorInvalidArgument = {
   name: "InvalidArgument",
   retryable: null,
-  schema: Schemas.InvalidArgument,
+  schema: InvalidArgument,
 };
 
 const route53ErrorInvalidKeySigningKeyName = {
   name: "InvalidKeySigningKeyName",
   retryable: null,
-  schema: Schemas.InvalidKeySigningKeyName,
+  schema: InvalidKeySigningKeyName,
 };
 
 const route53ErrorKeySigningKeyAlreadyExists = {
   name: "KeySigningKeyAlreadyExists",
   retryable: null,
-  schema: Schemas.KeySigningKeyAlreadyExists,
+  schema: KeySigningKeyAlreadyExists,
 };
 
 const route53ErrorTooManyKeySigningKeys = {
   name: "TooManyKeySigningKeys",
   retryable: null,
-  schema: Schemas.TooManyKeySigningKeys,
+  schema: TooManyKeySigningKeys,
 };
 
 const route53ErrorInsufficientCloudWatchLogsResourcePolicy = {
   name: "InsufficientCloudWatchLogsResourcePolicy",
   retryable: null,
-  schema: Schemas.InsufficientCloudWatchLogsResourcePolicy,
+  schema: InsufficientCloudWatchLogsResourcePolicy,
 };
 
 const route53ErrorNoSuchCloudWatchLogsLogGroup = {
   name: "NoSuchCloudWatchLogsLogGroup",
   retryable: null,
-  schema: Schemas.NoSuchCloudWatchLogsLogGroup,
+  schema: NoSuchCloudWatchLogsLogGroup,
 };
 
 const route53ErrorQueryLoggingConfigAlreadyExists = {
   name: "QueryLoggingConfigAlreadyExists",
   retryable: null,
-  schema: Schemas.QueryLoggingConfigAlreadyExists,
+  schema: QueryLoggingConfigAlreadyExists,
+};
+
+const route53ErrorInvalidResourceRecordSetProtectionBatch = {
+  name: "InvalidResourceRecordSetProtectionBatch",
+  code: "InvalidResourceRecordSetProtectionBatch",
+  retryable: null,
+  schema: InvalidResourceRecordSetProtectionBatch,
+};
+
+const route53ErrorProtectionAlreadyExists = {
+  name: "ProtectionAlreadyExists",
+  code: "ProtectionAlreadyExists",
+  retryable: null,
+  schema: ProtectionAlreadyExists,
 };
 
 const route53ErrorDelegationSetAlreadyCreated = {
   name: "DelegationSetAlreadyCreated",
   retryable: null,
-  schema: Schemas.DelegationSetAlreadyCreated,
+  schema: DelegationSetAlreadyCreated,
 };
 
 const route53ErrorDelegationSetAlreadyReusable = {
   name: "DelegationSetAlreadyReusable",
   retryable: null,
-  schema: Schemas.DelegationSetAlreadyReusable,
+  schema: DelegationSetAlreadyReusable,
 };
 
 const route53ErrorHostedZoneNotFound = {
   name: "HostedZoneNotFound",
   retryable: null,
-  schema: Schemas.HostedZoneNotFound,
+  schema: HostedZoneNotFound,
 };
 
 const route53ErrorInvalidTrafficPolicyDocument = {
   name: "InvalidTrafficPolicyDocument",
   retryable: null,
-  schema: Schemas.InvalidTrafficPolicyDocument,
+  schema: InvalidTrafficPolicyDocument,
 };
 
 const route53ErrorTooManyTrafficPolicies = {
   name: "TooManyTrafficPolicies",
   retryable: null,
-  schema: Schemas.TooManyTrafficPolicies,
+  schema: TooManyTrafficPolicies,
 };
 
 const route53ErrorTrafficPolicyAlreadyExists = {
   name: "TrafficPolicyAlreadyExists",
   retryable: null,
-  schema: Schemas.TrafficPolicyAlreadyExists,
+  schema: TrafficPolicyAlreadyExists,
 };
 
 const route53ErrorNoSuchTrafficPolicy = {
   name: "NoSuchTrafficPolicy",
   retryable: null,
-  schema: Schemas.NoSuchTrafficPolicy,
+  schema: NoSuchTrafficPolicy,
 };
 
 const route53ErrorTooManyTrafficPolicyInstances = {
   name: "TooManyTrafficPolicyInstances",
   retryable: null,
-  schema: Schemas.TooManyTrafficPolicyInstances,
+  schema: TooManyTrafficPolicyInstances,
 };
 
 const route53ErrorTrafficPolicyInstanceAlreadyExists = {
   name: "TrafficPolicyInstanceAlreadyExists",
   retryable: null,
-  schema: Schemas.TrafficPolicyInstanceAlreadyExists,
+  schema: TrafficPolicyInstanceAlreadyExists,
 };
 
 const route53ErrorTooManyTrafficPolicyVersionsForCurrentPolicy = {
   name: "TooManyTrafficPolicyVersionsForCurrentPolicy",
   retryable: null,
-  schema: Schemas.TooManyTrafficPolicyVersionsForCurrentPolicy,
+  schema: TooManyTrafficPolicyVersionsForCurrentPolicy,
 };
 
 const route53ErrorTooManyVPCAssociationAuthorizations = {
   name: "TooManyVPCAssociationAuthorizations",
   retryable: null,
-  schema: Schemas.TooManyVPCAssociationAuthorizations,
+  schema: TooManyVPCAssociationAuthorizations,
 };
 
 const route53ErrorKeySigningKeyInParentDSRecord = {
   name: "KeySigningKeyInParentDSRecord",
   retryable: null,
-  schema: Schemas.KeySigningKeyInParentDSRecord,
+  schema: KeySigningKeyInParentDSRecord,
 };
 
 const route53ErrorKeySigningKeyInUse = {
   name: "KeySigningKeyInUse",
   retryable: null,
-  schema: Schemas.KeySigningKeyInUse,
+  schema: KeySigningKeyInUse,
 };
 
 const route53ErrorCidrCollectionInUseException = {
   name: "CidrCollectionInUseException",
   retryable: null,
-  schema: Schemas.CidrCollectionInUseException,
+  schema: CidrCollectionInUseException,
 };
 
 const route53ErrorHealthCheckInUse = {
   name: "HealthCheckInUse",
   retryable: null,
-  schema: Schemas.HealthCheckInUse,
+  schema: HealthCheckInUse,
 };
 
 const route53ErrorHostedZoneNotEmpty = {
   name: "HostedZoneNotEmpty",
   retryable: null,
-  schema: Schemas.HostedZoneNotEmpty,
+  schema: HostedZoneNotEmpty,
 };
 
 const route53ErrorNoSuchQueryLoggingConfig = {
   name: "NoSuchQueryLoggingConfig",
   retryable: null,
-  schema: Schemas.NoSuchQueryLoggingConfig,
+  schema: NoSuchQueryLoggingConfig,
 };
 
 const route53ErrorDelegationSetInUse = {
   name: "DelegationSetInUse",
   retryable: null,
-  schema: Schemas.DelegationSetInUse,
+  schema: DelegationSetInUse,
 };
 
 const route53ErrorTrafficPolicyInUse = {
   name: "TrafficPolicyInUse",
   retryable: null,
-  schema: Schemas.TrafficPolicyInUse,
+  schema: TrafficPolicyInUse,
 };
 
 const route53ErrorNoSuchTrafficPolicyInstance = {
   name: "NoSuchTrafficPolicyInstance",
   retryable: null,
-  schema: Schemas.NoSuchTrafficPolicyInstance,
+  schema: NoSuchTrafficPolicyInstance,
 };
 
 const route53ErrorVPCAssociationAuthorizationNotFound = {
   name: "VPCAssociationAuthorizationNotFound",
   retryable: null,
-  schema: Schemas.VPCAssociationAuthorizationNotFound,
+  schema: VPCAssociationAuthorizationNotFound,
 };
 
 const route53ErrorDNSSECNotFound = {
   name: "DNSSECNotFound",
   retryable: null,
-  schema: Schemas.DNSSECNotFound,
+  schema: DNSSECNotFound,
 };
 
 const route53ErrorLastVPCAssociation = {
   name: "LastVPCAssociation",
   retryable: null,
-  schema: Schemas.LastVPCAssociation,
+  schema: LastVPCAssociation,
 };
 
 const route53ErrorVPCAssociationNotFound = {
   name: "VPCAssociationNotFound",
   retryable: null,
-  schema: Schemas.VPCAssociationNotFound,
+  schema: VPCAssociationNotFound,
 };
 
 const route53ErrorHostedZonePartiallyDelegated = {
   name: "HostedZonePartiallyDelegated",
   retryable: null,
-  schema: Schemas.HostedZonePartiallyDelegated,
+  schema: HostedZonePartiallyDelegated,
 };
 
 const route53ErrorKeySigningKeyWithActiveStatusNotFound = {
   name: "KeySigningKeyWithActiveStatusNotFound",
   retryable: null,
-  schema: Schemas.KeySigningKeyWithActiveStatusNotFound,
+  schema: KeySigningKeyWithActiveStatusNotFound,
 };
 
 const route53ErrorNoSuchChange = {
   name: "NoSuchChange",
   retryable: null,
-  schema: Schemas.NoSuchChange,
+  schema: NoSuchChange,
 };
 
 const route53ErrorNoSuchGeoLocation = {
   name: "NoSuchGeoLocation",
   retryable: null,
-  schema: Schemas.NoSuchGeoLocation,
+  schema: NoSuchGeoLocation,
 };
 
 const route53ErrorIncompatibleVersion = {
   name: "IncompatibleVersion",
   retryable: null,
-  schema: Schemas.IncompatibleVersion,
+  schema: IncompatibleVersion,
+};
+
+const route53ErrorFeatureNotEnabled = {
+  name: "FeatureNotEnabled",
+  retryable: null,
+  schema: FeatureNotEnabled,
 };
 
 const route53ErrorHostedZoneNotPrivate = {
   name: "HostedZoneNotPrivate",
   retryable: null,
-  schema: Schemas.HostedZoneNotPrivate,
+  schema: HostedZoneNotPrivate,
 };
 
 const route53ErrorNoSuchCidrLocationException = {
   name: "NoSuchCidrLocationException",
   retryable: null,
-  schema: Schemas.NoSuchCidrLocationException,
+  schema: NoSuchCidrLocationException,
 };
 
 const route53ErrorInvalidPaginationToken = {
   name: "InvalidPaginationToken",
   retryable: null,
-  schema: Schemas.InvalidPaginationToken,
+  schema: InvalidPaginationToken,
 };
 
 const route53ErrorHealthCheckVersionMismatch = {
   name: "HealthCheckVersionMismatch",
   retryable: null,
-  schema: Schemas.HealthCheckVersionMismatch,
+  schema: HealthCheckVersionMismatch,
 };
 
 const route53ErrorConflictingTypes = {
   name: "ConflictingTypes",
   retryable: null,
-  schema: Schemas.ConflictingTypes,
+  schema: ConflictingTypes,
 };
 
 const activateKeySigningKeyOperation = () =>
@@ -427,8 +702,8 @@ const activateKeySigningKeyOperation = () =>
     method: "POST",
     path: "/2013-04-01/keysigningkey/:HostedZoneId/:Name/activate",
     requestFields: {
-      params: Schemas.ActivateKeySigningKeyRequest.mapFields(
-        FxStruct.pick(["HostedZoneId", "Name"]),
+      params: ActivateKeySigningKeyRequest.mapFields(
+        pick(["HostedZoneId", "Name"]),
       ),
     },
     restXml: {
@@ -436,10 +711,10 @@ const activateKeySigningKeyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ActivateKeySigningKeyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ActivateKeySigningKeyRequest,
+    output: awsRestXmlDocument(
       "ActivateKeySigningKeyResponse",
-      Schemas.ActivateKeySigningKeyResponse,
+      ActivateKeySigningKeyResponse,
     ),
     errors: [
       route53ErrorConcurrentModification,
@@ -449,7 +724,7 @@ const activateKeySigningKeyOperation = () =>
       route53ErrorInvalidSigningStatus,
       route53ErrorNoSuchKeySigningKey,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const associateVPCWithHostedZoneOperation = () =>
@@ -458,14 +733,12 @@ const associateVPCWithHostedZoneOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone/:HostedZoneId/associatevpc",
     requestFields: {
-      params: Schemas.AssociateVPCWithHostedZoneRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
+      params: AssociateVPCWithHostedZoneRequest.mapFields(
+        pick(["HostedZoneId"]),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.AssociateVPCWithHostedZoneRequest.mapFields(
-          FxStruct.pick(["Comment", "VPC"]),
-        ),
-        Schemas.AssociateVPCWithHostedZoneRequest.xmlFields(["Comment", "VPC"]),
+      payload: awsRestXmlRequest(
+        AssociateVPCWithHostedZoneRequest.mapFields(pick(["Comment", "VPC"])),
+        AssociateVPCWithHostedZoneRequest.xmlFields(["Comment", "VPC"]),
         {
           name: "AssociateVPCWithHostedZoneRequest",
           namespace: {
@@ -480,10 +753,10 @@ const associateVPCWithHostedZoneOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.AssociateVPCWithHostedZoneRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: AssociateVPCWithHostedZoneRequest,
+    output: awsRestXmlDocument(
       "AssociateVPCWithHostedZoneResponse",
-      Schemas.AssociateVPCWithHostedZoneResponse,
+      AssociateVPCWithHostedZoneResponse,
     ),
     errors: [
       route53ErrorConflictingDomainExists,
@@ -495,7 +768,7 @@ const associateVPCWithHostedZoneOperation = () =>
       route53ErrorPriorRequestNotComplete,
       route53ErrorPublicZoneVPCAssociation,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const changeCidrCollectionOperation = () =>
@@ -504,17 +777,12 @@ const changeCidrCollectionOperation = () =>
     method: "POST",
     path: "/2013-04-01/cidrcollection/:Id",
     requestFields: {
-      params: Schemas.ChangeCidrCollectionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ChangeCidrCollectionRequest.mapFields(
-          FxStruct.pick(["Changes", "CollectionVersion"]),
+      params: ChangeCidrCollectionRequest.mapFields(pick(["Id"])),
+      payload: awsRestXmlRequest(
+        ChangeCidrCollectionRequest.mapFields(
+          pick(["Changes", "CollectionVersion"]),
         ),
-        Schemas.ChangeCidrCollectionRequest.xmlFields([
-          "Changes",
-          "CollectionVersion",
-        ]),
+        ChangeCidrCollectionRequest.xmlFields(["Changes", "CollectionVersion"]),
         {
           name: "ChangeCidrCollectionRequest",
           namespace: {
@@ -529,10 +797,10 @@ const changeCidrCollectionOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ChangeCidrCollectionRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ChangeCidrCollectionRequest,
+    output: awsRestXmlDocument(
       "ChangeCidrCollectionResponse",
-      Schemas.ChangeCidrCollectionResponse,
+      ChangeCidrCollectionResponse,
     ),
     errors: [
       route53ErrorCidrBlockInUseException,
@@ -542,7 +810,7 @@ const changeCidrCollectionOperation = () =>
       route53ErrorLimitsExceeded,
       route53ErrorNoSuchCidrCollectionException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const changeResourceRecordSetsOperation = () =>
@@ -551,14 +819,10 @@ const changeResourceRecordSetsOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone/:HostedZoneId/rrset",
     requestFields: {
-      params: Schemas.ChangeResourceRecordSetsRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ChangeResourceRecordSetsRequest.mapFields(
-          FxStruct.pick(["ChangeBatch"]),
-        ),
-        Schemas.ChangeResourceRecordSetsRequest.xmlFields(["ChangeBatch"]),
+      params: ChangeResourceRecordSetsRequest.mapFields(pick(["HostedZoneId"])),
+      payload: awsRestXmlRequest(
+        ChangeResourceRecordSetsRequest.mapFields(pick(["ChangeBatch"])),
+        ChangeResourceRecordSetsRequest.xmlFields(["ChangeBatch"]),
         {
           name: "ChangeResourceRecordSetsRequest",
           namespace: {
@@ -573,10 +837,10 @@ const changeResourceRecordSetsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ChangeResourceRecordSetsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ChangeResourceRecordSetsRequest,
+    output: awsRestXmlDocument(
       "ChangeResourceRecordSetsResponse",
-      Schemas.ChangeResourceRecordSetsResponse,
+      ChangeResourceRecordSetsResponse,
     ),
     errors: [
       route53ErrorInvalidChangeBatch,
@@ -585,7 +849,7 @@ const changeResourceRecordSetsOperation = () =>
       route53ErrorNoSuchHostedZone,
       route53ErrorPriorRequestNotComplete,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const changeTagsForResourceOperation = () =>
@@ -594,17 +858,14 @@ const changeTagsForResourceOperation = () =>
     method: "POST",
     path: "/2013-04-01/tags/:ResourceType/:ResourceId",
     requestFields: {
-      params: Schemas.ChangeTagsForResourceRequest.mapFields(
-        FxStruct.pick(["ResourceId", "ResourceType"]),
+      params: ChangeTagsForResourceRequest.mapFields(
+        pick(["ResourceId", "ResourceType"]),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ChangeTagsForResourceRequest.mapFields(
-          FxStruct.pick(["RemoveTagKeys", "AddTags"]),
+      payload: awsRestXmlRequest(
+        ChangeTagsForResourceRequest.mapFields(
+          pick(["RemoveTagKeys", "AddTags"]),
         ),
-        Schemas.ChangeTagsForResourceRequest.xmlFields([
-          "RemoveTagKeys",
-          "AddTags",
-        ]),
+        ChangeTagsForResourceRequest.xmlFields(["RemoveTagKeys", "AddTags"]),
         {
           name: "ChangeTagsForResourceRequest",
           namespace: {
@@ -619,16 +880,17 @@ const changeTagsForResourceOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.ChangeTagsForResourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: ChangeTagsForResourceRequest,
+    output: Empty(200),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorNoSuchHealthCheck,
+      route53ErrorNoSuchHealthCheckSource,
       route53ErrorNoSuchHostedZone,
       route53ErrorPriorRequestNotComplete,
       route53ErrorThrottlingException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createCidrCollectionOperation = () =>
@@ -637,14 +899,11 @@ const createCidrCollectionOperation = () =>
     method: "POST",
     path: "/2013-04-01/cidrcollection",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateCidrCollectionRequest.mapFields(
-          FxStruct.pick(["CallerReference", "Name"]),
+      payload: awsRestXmlRequest(
+        CreateCidrCollectionRequest.mapFields(
+          pick(["CallerReference", "Name"]),
         ),
-        Schemas.CreateCidrCollectionRequest.xmlFields([
-          "CallerReference",
-          "Name",
-        ]),
+        CreateCidrCollectionRequest.xmlFields(["CallerReference", "Name"]),
         {
           name: "CreateCidrCollectionRequest",
           namespace: {
@@ -659,31 +918,31 @@ const createCidrCollectionOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateCidrCollectionRequest,
-    output: Schemas.CreateCidrCollectionResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateCidrCollectionRequest,
+    output: CreateCidrCollectionResponse.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateCidrCollectionResponse",
-            Schemas.CreateCidrCollectionResponse.xmlFields(["Collection"]),
+            CreateCidrCollectionResponse.xmlFields(["Collection"]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateCidrCollectionResponse.fields.Location,
+            location: toCodecStringTree(
+              CreateCidrCollectionResponse.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Collection"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Collection"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -696,7 +955,7 @@ const createCidrCollectionOperation = () =>
       route53ErrorInvalidInput,
       route53ErrorLimitsExceeded,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createHealthCheckOperation = () =>
@@ -705,11 +964,11 @@ const createHealthCheckOperation = () =>
     method: "POST",
     path: "/2013-04-01/healthcheck",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateHealthCheckRequest.mapFields(
-          FxStruct.pick(["CallerReference", "HealthCheckConfig"]),
+      payload: awsRestXmlRequest(
+        CreateHealthCheckRequest.mapFields(
+          pick(["CallerReference", "HealthCheckConfig"]),
         ),
-        Schemas.CreateHealthCheckRequest.xmlFields([
+        CreateHealthCheckRequest.xmlFields([
           "CallerReference",
           "HealthCheckConfig",
         ]),
@@ -727,31 +986,31 @@ const createHealthCheckOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateHealthCheckRequest,
-    output: Schemas.CreateHealthCheckResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateHealthCheckRequest,
+    output: CreateHealthCheckResponse.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateHealthCheckResponse",
-            Schemas.CreateHealthCheckResponse.xmlFields(["HealthCheck"]),
+            CreateHealthCheckResponse.xmlFields(["HealthCheck"]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateHealthCheckResponse.fields.Location,
+            location: toCodecStringTree(
+              CreateHealthCheckResponse.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["HealthCheck"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["HealthCheck"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -763,7 +1022,83 @@ const createHealthCheckOperation = () =>
       route53ErrorInvalidInput,
       route53ErrorTooManyHealthChecks,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const createHealthCheckSourceOperation = () =>
+  ({
+    name: "CreateHealthCheckSource",
+    method: "POST",
+    path: "/2013-04-01/healthchecksource",
+    idempotencyTokens: ["CallerReference"],
+    requestFields: {
+      payload: awsRestXmlRequest(
+        CreateHealthCheckSourceRequest.mapFields(
+          pick(["CallerReference", "HealthCheckSourceConfig", "Tags"]),
+        ),
+        CreateHealthCheckSourceRequest.xmlFields([
+          "CallerReference",
+          "HealthCheckSourceConfig",
+          "Tags",
+        ]),
+        {
+          name: "CreateHealthCheckSourceRequest",
+          namespace: {
+            uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+          },
+        },
+        "application/xml",
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 201,
+    },
+    input: CreateHealthCheckSourceRequest,
+    output: CreateHealthCheckSourceResponse.pipe(
+      encodeToWithHeaders(
+        {
+          body: awsRestXmlDocument(
+            "CreateHealthCheckSourceResponse",
+            CreateHealthCheckSourceResponse.xmlFields([
+              "HealthCheckSourceId",
+              "HealthCheckSourceStatus",
+            ]),
+          ),
+          headers: {
+            location: toCodecStringTree(
+              CreateHealthCheckSourceResponse.fields.Location,
+            ),
+          },
+        },
+        {
+          decode: (response) =>
+            assign(
+              response.body,
+              renameKeys(response.headers, {
+                location: "Location",
+              }),
+            ),
+          encode: (value) => ({
+            body: pick(value, [
+              "HealthCheckSourceId",
+              "HealthCheckSourceStatus",
+            ]),
+            headers: renameKeys(value, {
+              Location: "location",
+            }),
+          }),
+        },
+      ),
+    ),
+    errors: [
+      route53ErrorHealthCheckSourceAlreadyExists,
+      route53ErrorInvalidInput,
+      route53ErrorInvalidVPCId,
+      route53ErrorTooManyHealthCheckSources,
+    ],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createHostedZoneOperation = () =>
@@ -772,21 +1107,25 @@ const createHostedZoneOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateHostedZoneRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateHostedZoneRequest.mapFields(
+          pick([
             "DelegationSetId",
             "VPC",
+            "EnablePublicDNSFallback",
             "CallerReference",
             "HostedZoneConfig",
+            "ChangeGuardrails",
             "Name",
           ]),
         ),
-        Schemas.CreateHostedZoneRequest.xmlFields([
+        CreateHostedZoneRequest.xmlFields([
           "DelegationSetId",
           "VPC",
+          "EnablePublicDNSFallback",
           "CallerReference",
           "HostedZoneConfig",
+          "ChangeGuardrails",
           "Name",
         ]),
         {
@@ -803,13 +1142,13 @@ const createHostedZoneOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateHostedZoneRequest,
-    output: Schemas.CreateHostedZoneResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateHostedZoneRequest,
+    output: CreateHostedZoneResponse.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateHostedZoneResponse",
-            Schemas.CreateHostedZoneResponse.xmlFields([
+            CreateHostedZoneResponse.xmlFields([
               "HostedZone",
               "ChangeInfo",
               "DelegationSet",
@@ -817,27 +1156,27 @@ const createHostedZoneOperation = () =>
             ]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateHostedZoneResponse.fields.Location,
+            location: toCodecStringTree(
+              CreateHostedZoneResponse.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, [
+            body: pick(value, [
               "HostedZone",
               "ChangeInfo",
               "DelegationSet",
               "VPC",
             ]),
-            headers: FxStruct.renameKeys(value, {
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -855,7 +1194,7 @@ const createHostedZoneOperation = () =>
       route53ErrorNoSuchDelegationSet,
       route53ErrorTooManyHostedZones,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createKeySigningKeyOperation = () =>
@@ -864,9 +1203,9 @@ const createKeySigningKeyOperation = () =>
     method: "POST",
     path: "/2013-04-01/keysigningkey",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateKeySigningKeyRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateKeySigningKeyRequest.mapFields(
+          pick([
             "KeyManagementServiceArn",
             "Status",
             "HostedZoneId",
@@ -874,7 +1213,7 @@ const createKeySigningKeyOperation = () =>
             "Name",
           ]),
         ),
-        Schemas.CreateKeySigningKeyRequest.xmlFields([
+        CreateKeySigningKeyRequest.xmlFields([
           "KeyManagementServiceArn",
           "Status",
           "HostedZoneId",
@@ -895,34 +1234,34 @@ const createKeySigningKeyOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateKeySigningKeyRequest,
-    output: Schemas.CreateKeySigningKeyResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateKeySigningKeyRequest,
+    output: CreateKeySigningKeyResponse.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateKeySigningKeyResponse",
-            Schemas.CreateKeySigningKeyResponse.xmlFields([
+            CreateKeySigningKeyResponse.xmlFields([
               "ChangeInfo",
               "KeySigningKey",
             ]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateKeySigningKeyResponse.fields.Location,
+            location: toCodecStringTree(
+              CreateKeySigningKeyResponse.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["ChangeInfo", "KeySigningKey"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["ChangeInfo", "KeySigningKey"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -941,7 +1280,7 @@ const createKeySigningKeyOperation = () =>
       route53ErrorNoSuchHostedZone,
       route53ErrorTooManyKeySigningKeys,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createQueryLoggingConfigOperation = () =>
@@ -950,11 +1289,11 @@ const createQueryLoggingConfigOperation = () =>
     method: "POST",
     path: "/2013-04-01/queryloggingconfig",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateQueryLoggingConfigRequest.mapFields(
-          FxStruct.pick(["CloudWatchLogsLogGroupArn", "HostedZoneId"]),
+      payload: awsRestXmlRequest(
+        CreateQueryLoggingConfigRequest.mapFields(
+          pick(["CloudWatchLogsLogGroupArn", "HostedZoneId"]),
         ),
-        Schemas.CreateQueryLoggingConfigRequest.xmlFields([
+        CreateQueryLoggingConfigRequest.xmlFields([
           "CloudWatchLogsLogGroupArn",
           "HostedZoneId",
         ]),
@@ -972,33 +1311,31 @@ const createQueryLoggingConfigOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateQueryLoggingConfigRequest,
-    output: Schemas.CreateQueryLoggingConfigResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateQueryLoggingConfigRequest,
+    output: CreateQueryLoggingConfigResponse.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateQueryLoggingConfigResponse",
-            Schemas.CreateQueryLoggingConfigResponse.xmlFields([
-              "QueryLoggingConfig",
-            ]),
+            CreateQueryLoggingConfigResponse.xmlFields(["QueryLoggingConfig"]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateQueryLoggingConfigResponse.fields.Location,
+            location: toCodecStringTree(
+              CreateQueryLoggingConfigResponse.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["QueryLoggingConfig"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["QueryLoggingConfig"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -1013,7 +1350,48 @@ const createQueryLoggingConfigOperation = () =>
       route53ErrorNoSuchHostedZone,
       route53ErrorQueryLoggingConfigAlreadyExists,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const createResourceRecordSetProtectionsOperation = () =>
+  ({
+    name: "CreateResourceRecordSetProtections",
+    method: "POST",
+    path: "/2013-04-01/hostedzone/:HostedZoneId/rrsetprotection",
+    requestFields: {
+      params: CreateResourceRecordSetProtectionsRequest.mapFields(
+        pick(["HostedZoneId"]),
+      ),
+      payload: awsRestXmlRequest(
+        CreateResourceRecordSetProtectionsRequest.mapFields(
+          pick(["Protections"]),
+        ),
+        CreateResourceRecordSetProtectionsRequest.xmlFields(["Protections"]),
+        {
+          name: "CreateResourceRecordSetProtectionsRequest",
+          namespace: {
+            uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+          },
+        },
+        "application/xml",
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "empty",
+      status: 200,
+    },
+    input: CreateResourceRecordSetProtectionsRequest,
+    output: Empty(200),
+    errors: [
+      route53ErrorInvalidInput,
+      route53ErrorInvalidResourceRecordSetProtectionBatch,
+      route53ErrorLimitsExceeded,
+      route53ErrorNoSuchHostedZone,
+      route53ErrorPriorRequestNotComplete,
+      route53ErrorProtectionAlreadyExists,
+    ],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createReusableDelegationSetOperation = () =>
@@ -1022,11 +1400,11 @@ const createReusableDelegationSetOperation = () =>
     method: "POST",
     path: "/2013-04-01/delegationset",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateReusableDelegationSetRequest.mapFields(
-          FxStruct.pick(["HostedZoneId", "CallerReference"]),
+      payload: awsRestXmlRequest(
+        CreateReusableDelegationSetRequest.mapFields(
+          pick(["HostedZoneId", "CallerReference"]),
         ),
-        Schemas.CreateReusableDelegationSetRequest.xmlFields([
+        CreateReusableDelegationSetRequest.xmlFields([
           "HostedZoneId",
           "CallerReference",
         ]),
@@ -1044,33 +1422,31 @@ const createReusableDelegationSetOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateReusableDelegationSetRequest,
-    output: Schemas.CreateReusableDelegationSetResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateReusableDelegationSetRequest,
+    output: CreateReusableDelegationSetResponse.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateReusableDelegationSetResponse",
-            Schemas.CreateReusableDelegationSetResponse.xmlFields([
-              "DelegationSet",
-            ]),
+            CreateReusableDelegationSetResponse.xmlFields(["DelegationSet"]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateReusableDelegationSetResponse.fields.Location,
+            location: toCodecStringTree(
+              CreateReusableDelegationSetResponse.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["DelegationSet"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["DelegationSet"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -1086,7 +1462,7 @@ const createReusableDelegationSetOperation = () =>
       route53ErrorInvalidInput,
       route53ErrorLimitsExceeded,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createTrafficPolicyOperation = () =>
@@ -1095,15 +1471,11 @@ const createTrafficPolicyOperation = () =>
     method: "POST",
     path: "/2013-04-01/trafficpolicy",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateTrafficPolicyRequest.mapFields(
-          FxStruct.pick(["Comment", "Document", "Name"]),
+      payload: awsRestXmlRequest(
+        CreateTrafficPolicyRequest.mapFields(
+          pick(["Comment", "Document", "Name"]),
         ),
-        Schemas.CreateTrafficPolicyRequest.xmlFields([
-          "Comment",
-          "Document",
-          "Name",
-        ]),
+        CreateTrafficPolicyRequest.xmlFields(["Comment", "Document", "Name"]),
         {
           name: "CreateTrafficPolicyRequest",
           namespace: {
@@ -1118,31 +1490,31 @@ const createTrafficPolicyOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateTrafficPolicyRequest,
-    output: Schemas.CreateTrafficPolicyResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateTrafficPolicyRequest,
+    output: CreateTrafficPolicyResponse.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateTrafficPolicyResponse",
-            Schemas.CreateTrafficPolicyResponse.xmlFields(["TrafficPolicy"]),
+            CreateTrafficPolicyResponse.xmlFields(["TrafficPolicy"]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateTrafficPolicyResponse.fields.Location,
+            location: toCodecStringTree(
+              CreateTrafficPolicyResponse.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["TrafficPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["TrafficPolicy"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -1155,7 +1527,7 @@ const createTrafficPolicyOperation = () =>
       route53ErrorTooManyTrafficPolicies,
       route53ErrorTrafficPolicyAlreadyExists,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createTrafficPolicyInstanceOperation = () =>
@@ -1164,9 +1536,9 @@ const createTrafficPolicyInstanceOperation = () =>
     method: "POST",
     path: "/2013-04-01/trafficpolicyinstance",
     requestFields: {
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateTrafficPolicyInstanceRequest.mapFields(
-          FxStruct.pick([
+      payload: awsRestXmlRequest(
+        CreateTrafficPolicyInstanceRequest.mapFields(
+          pick([
             "TrafficPolicyId",
             "HostedZoneId",
             "TTL",
@@ -1174,7 +1546,7 @@ const createTrafficPolicyInstanceOperation = () =>
             "Name",
           ]),
         ),
-        Schemas.CreateTrafficPolicyInstanceRequest.xmlFields([
+        CreateTrafficPolicyInstanceRequest.xmlFields([
           "TrafficPolicyId",
           "HostedZoneId",
           "TTL",
@@ -1195,33 +1567,33 @@ const createTrafficPolicyInstanceOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateTrafficPolicyInstanceRequest,
-    output: Schemas.CreateTrafficPolicyInstanceResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateTrafficPolicyInstanceRequest,
+    output: CreateTrafficPolicyInstanceResponse.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateTrafficPolicyInstanceResponse",
-            Schemas.CreateTrafficPolicyInstanceResponse.xmlFields([
+            CreateTrafficPolicyInstanceResponse.xmlFields([
               "TrafficPolicyInstance",
             ]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateTrafficPolicyInstanceResponse.fields.Location,
+            location: toCodecStringTree(
+              CreateTrafficPolicyInstanceResponse.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["TrafficPolicyInstance"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["TrafficPolicyInstance"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -1235,7 +1607,7 @@ const createTrafficPolicyInstanceOperation = () =>
       route53ErrorTooManyTrafficPolicyInstances,
       route53ErrorTrafficPolicyInstanceAlreadyExists,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createTrafficPolicyVersionOperation = () =>
@@ -1244,17 +1616,12 @@ const createTrafficPolicyVersionOperation = () =>
     method: "POST",
     path: "/2013-04-01/trafficpolicy/:Id",
     requestFields: {
-      params: Schemas.CreateTrafficPolicyVersionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateTrafficPolicyVersionRequest.mapFields(
-          FxStruct.pick(["Comment", "Document"]),
+      params: CreateTrafficPolicyVersionRequest.mapFields(pick(["Id"])),
+      payload: awsRestXmlRequest(
+        CreateTrafficPolicyVersionRequest.mapFields(
+          pick(["Comment", "Document"]),
         ),
-        Schemas.CreateTrafficPolicyVersionRequest.xmlFields([
-          "Comment",
-          "Document",
-        ]),
+        CreateTrafficPolicyVersionRequest.xmlFields(["Comment", "Document"]),
         {
           name: "CreateTrafficPolicyVersionRequest",
           namespace: {
@@ -1269,33 +1636,31 @@ const createTrafficPolicyVersionOperation = () =>
       successBody: "application/xml",
       status: 201,
     },
-    input: Schemas.CreateTrafficPolicyVersionRequest,
-    output: Schemas.CreateTrafficPolicyVersionResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: CreateTrafficPolicyVersionRequest,
+    output: CreateTrafficPolicyVersionResponse.pipe(
+      encodeToWithHeaders(
         {
-          body: AwsXml.awsRestXmlDocument(
+          body: awsRestXmlDocument(
             "CreateTrafficPolicyVersionResponse",
-            Schemas.CreateTrafficPolicyVersionResponse.xmlFields([
-              "TrafficPolicy",
-            ]),
+            CreateTrafficPolicyVersionResponse.xmlFields(["TrafficPolicy"]),
           ),
           headers: {
-            location: FxSchema.toCodecStringTree(
-              Schemas.CreateTrafficPolicyVersionResponse.fields.Location,
+            location: toCodecStringTree(
+              CreateTrafficPolicyVersionResponse.fields.Location,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 location: "Location",
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["TrafficPolicy"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["TrafficPolicy"]),
+            headers: renameKeys(value, {
               Location: "location",
             }),
           }),
@@ -1309,7 +1674,7 @@ const createTrafficPolicyVersionOperation = () =>
       route53ErrorNoSuchTrafficPolicy,
       route53ErrorTooManyTrafficPolicyVersionsForCurrentPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const createVPCAssociationAuthorizationOperation = () =>
@@ -1318,14 +1683,12 @@ const createVPCAssociationAuthorizationOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone/:HostedZoneId/authorizevpcassociation",
     requestFields: {
-      params: Schemas.CreateVPCAssociationAuthorizationRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
+      params: CreateVPCAssociationAuthorizationRequest.mapFields(
+        pick(["HostedZoneId"]),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.CreateVPCAssociationAuthorizationRequest.mapFields(
-          FxStruct.pick(["VPC"]),
-        ),
-        Schemas.CreateVPCAssociationAuthorizationRequest.xmlFields(["VPC"]),
+      payload: awsRestXmlRequest(
+        CreateVPCAssociationAuthorizationRequest.mapFields(pick(["VPC"])),
+        CreateVPCAssociationAuthorizationRequest.xmlFields(["VPC"]),
         {
           name: "CreateVPCAssociationAuthorizationRequest",
           namespace: {
@@ -1340,10 +1703,10 @@ const createVPCAssociationAuthorizationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.CreateVPCAssociationAuthorizationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: CreateVPCAssociationAuthorizationRequest,
+    output: awsRestXmlDocument(
       "CreateVPCAssociationAuthorizationResponse",
-      Schemas.CreateVPCAssociationAuthorizationResponse,
+      CreateVPCAssociationAuthorizationResponse,
     ),
     errors: [
       route53ErrorConcurrentModification,
@@ -1352,7 +1715,7 @@ const createVPCAssociationAuthorizationOperation = () =>
       route53ErrorNoSuchHostedZone,
       route53ErrorTooManyVPCAssociationAuthorizations,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deactivateKeySigningKeyOperation = () =>
@@ -1361,8 +1724,8 @@ const deactivateKeySigningKeyOperation = () =>
     method: "POST",
     path: "/2013-04-01/keysigningkey/:HostedZoneId/:Name/deactivate",
     requestFields: {
-      params: Schemas.DeactivateKeySigningKeyRequest.mapFields(
-        FxStruct.pick(["HostedZoneId", "Name"]),
+      params: DeactivateKeySigningKeyRequest.mapFields(
+        pick(["HostedZoneId", "Name"]),
       ),
     },
     restXml: {
@@ -1370,10 +1733,10 @@ const deactivateKeySigningKeyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DeactivateKeySigningKeyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: DeactivateKeySigningKeyRequest,
+    output: awsRestXmlDocument(
       "DeactivateKeySigningKeyResponse",
-      Schemas.DeactivateKeySigningKeyResponse,
+      DeactivateKeySigningKeyResponse,
     ),
     errors: [
       route53ErrorConcurrentModification,
@@ -1384,7 +1747,7 @@ const deactivateKeySigningKeyOperation = () =>
       route53ErrorKeySigningKeyInUse,
       route53ErrorNoSuchKeySigningKey,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteCidrCollectionOperation = () =>
@@ -1393,24 +1756,22 @@ const deleteCidrCollectionOperation = () =>
     method: "DELETE",
     path: "/2013-04-01/cidrcollection/:Id",
     requestFields: {
-      params: Schemas.DeleteCidrCollectionRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: DeleteCidrCollectionRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteCidrCollectionRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteCidrCollectionRequest,
+    output: Empty(200),
     errors: [
       route53ErrorCidrCollectionInUseException,
       route53ErrorConcurrentModification,
       route53ErrorInvalidInput,
       route53ErrorNoSuchCidrCollectionException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteHealthCheckOperation = () =>
@@ -1419,23 +1780,49 @@ const deleteHealthCheckOperation = () =>
     method: "DELETE",
     path: "/2013-04-01/healthcheck/:HealthCheckId",
     requestFields: {
-      params: Schemas.DeleteHealthCheckRequest.mapFields(
-        FxStruct.pick(["HealthCheckId"]),
-      ),
+      params: DeleteHealthCheckRequest.mapFields(pick(["HealthCheckId"])),
     },
     restXml: {
       query: {},
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteHealthCheckRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteHealthCheckRequest,
+    output: Empty(200),
     errors: [
       route53ErrorHealthCheckInUse,
       route53ErrorInvalidInput,
       route53ErrorNoSuchHealthCheck,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const deleteHealthCheckSourceOperation = () =>
+  ({
+    name: "DeleteHealthCheckSource",
+    method: "DELETE",
+    path: "/2013-04-01/healthchecksource/:HealthCheckSourceId",
+    requestFields: {
+      params: DeleteHealthCheckSourceRequest.mapFields(
+        pick(["HealthCheckSourceId"]),
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: DeleteHealthCheckSourceRequest,
+    output: awsRestXmlDocument(
+      "DeleteHealthCheckSourceResponse",
+      DeleteHealthCheckSourceResponse,
+    ),
+    errors: [
+      route53ErrorInvalidInput,
+      route53ErrorNoSuchHealthCheckSource,
+      route53ErrorPriorRequestNotComplete,
+    ],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteHostedZoneOperation = () =>
@@ -1444,17 +1831,17 @@ const deleteHostedZoneOperation = () =>
     method: "DELETE",
     path: "/2013-04-01/hostedzone/:Id",
     requestFields: {
-      params: Schemas.DeleteHostedZoneRequest.mapFields(FxStruct.pick(["Id"])),
+      params: DeleteHostedZoneRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DeleteHostedZoneRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: DeleteHostedZoneRequest,
+    output: awsRestXmlDocument(
       "DeleteHostedZoneResponse",
-      Schemas.DeleteHostedZoneResponse,
+      DeleteHostedZoneResponse,
     ),
     errors: [
       route53ErrorHostedZoneNotEmpty,
@@ -1463,7 +1850,7 @@ const deleteHostedZoneOperation = () =>
       route53ErrorNoSuchHostedZone,
       route53ErrorPriorRequestNotComplete,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteKeySigningKeyOperation = () =>
@@ -1472,8 +1859,8 @@ const deleteKeySigningKeyOperation = () =>
     method: "DELETE",
     path: "/2013-04-01/keysigningkey/:HostedZoneId/:Name",
     requestFields: {
-      params: Schemas.DeleteKeySigningKeyRequest.mapFields(
-        FxStruct.pick(["HostedZoneId", "Name"]),
+      params: DeleteKeySigningKeyRequest.mapFields(
+        pick(["HostedZoneId", "Name"]),
       ),
     },
     restXml: {
@@ -1481,10 +1868,10 @@ const deleteKeySigningKeyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DeleteKeySigningKeyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: DeleteKeySigningKeyRequest,
+    output: awsRestXmlDocument(
       "DeleteKeySigningKeyResponse",
-      Schemas.DeleteKeySigningKeyResponse,
+      DeleteKeySigningKeyResponse,
     ),
     errors: [
       route53ErrorConcurrentModification,
@@ -1494,7 +1881,7 @@ const deleteKeySigningKeyOperation = () =>
       route53ErrorInvalidSigningStatus,
       route53ErrorNoSuchKeySigningKey,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteQueryLoggingConfigOperation = () =>
@@ -1503,8 +1890,44 @@ const deleteQueryLoggingConfigOperation = () =>
     method: "DELETE",
     path: "/2013-04-01/queryloggingconfig/:Id",
     requestFields: {
-      params: Schemas.DeleteQueryLoggingConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
+      params: DeleteQueryLoggingConfigRequest.mapFields(pick(["Id"])),
+    },
+    restXml: {
+      query: {},
+      successBody: "empty",
+      status: 200,
+    },
+    input: DeleteQueryLoggingConfigRequest,
+    output: Empty(200),
+    errors: [
+      route53ErrorConcurrentModification,
+      route53ErrorInvalidInput,
+      route53ErrorNoSuchQueryLoggingConfig,
+    ],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const deleteResourceRecordSetProtectionsOperation = () =>
+  ({
+    name: "DeleteResourceRecordSetProtections",
+    method: "POST",
+    path: "/2013-04-01/hostedzone/:HostedZoneId/rrsetprotection/delete",
+    requestFields: {
+      params: DeleteResourceRecordSetProtectionsRequest.mapFields(
+        pick(["HostedZoneId"]),
+      ),
+      payload: awsRestXmlRequest(
+        DeleteResourceRecordSetProtectionsRequest.mapFields(
+          pick(["Protections"]),
+        ),
+        DeleteResourceRecordSetProtectionsRequest.xmlFields(["Protections"]),
+        {
+          name: "DeleteResourceRecordSetProtectionsRequest",
+          namespace: {
+            uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+          },
+        },
+        "application/xml",
       ),
     },
     restXml: {
@@ -1512,14 +1935,15 @@ const deleteQueryLoggingConfigOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteQueryLoggingConfigRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteResourceRecordSetProtectionsRequest,
+    output: Empty(200),
     errors: [
-      route53ErrorConcurrentModification,
       route53ErrorInvalidInput,
-      route53ErrorNoSuchQueryLoggingConfig,
+      route53ErrorInvalidResourceRecordSetProtectionBatch,
+      route53ErrorNoSuchHostedZone,
+      route53ErrorPriorRequestNotComplete,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteReusableDelegationSetOperation = () =>
@@ -1528,24 +1952,22 @@ const deleteReusableDelegationSetOperation = () =>
     method: "DELETE",
     path: "/2013-04-01/delegationset/:Id",
     requestFields: {
-      params: Schemas.DeleteReusableDelegationSetRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: DeleteReusableDelegationSetRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteReusableDelegationSetRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteReusableDelegationSetRequest,
+    output: Empty(200),
     errors: [
       route53ErrorDelegationSetInUse,
       route53ErrorDelegationSetNotReusable,
       route53ErrorInvalidInput,
       route53ErrorNoSuchDelegationSet,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteTrafficPolicyOperation = () =>
@@ -1554,24 +1976,22 @@ const deleteTrafficPolicyOperation = () =>
     method: "DELETE",
     path: "/2013-04-01/trafficpolicy/:Id/:Version",
     requestFields: {
-      params: Schemas.DeleteTrafficPolicyRequest.mapFields(
-        FxStruct.pick(["Version", "Id"]),
-      ),
+      params: DeleteTrafficPolicyRequest.mapFields(pick(["Version", "Id"])),
     },
     restXml: {
       query: {},
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteTrafficPolicyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteTrafficPolicyRequest,
+    output: Empty(200),
     errors: [
       route53ErrorConcurrentModification,
       route53ErrorInvalidInput,
       route53ErrorNoSuchTrafficPolicy,
       route53ErrorTrafficPolicyInUse,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteTrafficPolicyInstanceOperation = () =>
@@ -1580,23 +2000,21 @@ const deleteTrafficPolicyInstanceOperation = () =>
     method: "DELETE",
     path: "/2013-04-01/trafficpolicyinstance/:Id",
     requestFields: {
-      params: Schemas.DeleteTrafficPolicyInstanceRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: DeleteTrafficPolicyInstanceRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteTrafficPolicyInstanceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteTrafficPolicyInstanceRequest,
+    output: Empty(200),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorNoSuchTrafficPolicyInstance,
       route53ErrorPriorRequestNotComplete,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const deleteVPCAssociationAuthorizationOperation = () =>
@@ -1605,14 +2023,12 @@ const deleteVPCAssociationAuthorizationOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone/:HostedZoneId/deauthorizevpcassociation",
     requestFields: {
-      params: Schemas.DeleteVPCAssociationAuthorizationRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
+      params: DeleteVPCAssociationAuthorizationRequest.mapFields(
+        pick(["HostedZoneId"]),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.DeleteVPCAssociationAuthorizationRequest.mapFields(
-          FxStruct.pick(["VPC"]),
-        ),
-        Schemas.DeleteVPCAssociationAuthorizationRequest.xmlFields(["VPC"]),
+      payload: awsRestXmlRequest(
+        DeleteVPCAssociationAuthorizationRequest.mapFields(pick(["VPC"])),
+        DeleteVPCAssociationAuthorizationRequest.xmlFields(["VPC"]),
         {
           name: "DeleteVPCAssociationAuthorizationRequest",
           namespace: {
@@ -1627,8 +2043,8 @@ const deleteVPCAssociationAuthorizationOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.DeleteVPCAssociationAuthorizationRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteVPCAssociationAuthorizationRequest,
+    output: Empty(200),
     errors: [
       route53ErrorConcurrentModification,
       route53ErrorInvalidInput,
@@ -1636,7 +2052,7 @@ const deleteVPCAssociationAuthorizationOperation = () =>
       route53ErrorNoSuchHostedZone,
       route53ErrorVPCAssociationAuthorizationNotFound,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const disableHostedZoneDNSSECOperation = () =>
@@ -1645,19 +2061,17 @@ const disableHostedZoneDNSSECOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone/:HostedZoneId/disable-dnssec",
     requestFields: {
-      params: Schemas.DisableHostedZoneDNSSECRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
-      ),
+      params: DisableHostedZoneDNSSECRequest.mapFields(pick(["HostedZoneId"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DisableHostedZoneDNSSECRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: DisableHostedZoneDNSSECRequest,
+    output: awsRestXmlDocument(
       "DisableHostedZoneDNSSECResponse",
-      Schemas.DisableHostedZoneDNSSECResponse,
+      DisableHostedZoneDNSSECResponse,
     ),
     errors: [
       route53ErrorConcurrentModification,
@@ -1669,7 +2083,7 @@ const disableHostedZoneDNSSECOperation = () =>
       route53ErrorKeySigningKeyInParentDSRecord,
       route53ErrorNoSuchHostedZone,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const disassociateVPCFromHostedZoneOperation = () =>
@@ -1678,17 +2092,14 @@ const disassociateVPCFromHostedZoneOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone/:HostedZoneId/disassociatevpc",
     requestFields: {
-      params: Schemas.DisassociateVPCFromHostedZoneRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
+      params: DisassociateVPCFromHostedZoneRequest.mapFields(
+        pick(["HostedZoneId"]),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.DisassociateVPCFromHostedZoneRequest.mapFields(
-          FxStruct.pick(["Comment", "VPC"]),
+      payload: awsRestXmlRequest(
+        DisassociateVPCFromHostedZoneRequest.mapFields(
+          pick(["Comment", "VPC"]),
         ),
-        Schemas.DisassociateVPCFromHostedZoneRequest.xmlFields([
-          "Comment",
-          "VPC",
-        ]),
+        DisassociateVPCFromHostedZoneRequest.xmlFields(["Comment", "VPC"]),
         {
           name: "DisassociateVPCFromHostedZoneRequest",
           namespace: {
@@ -1703,10 +2114,10 @@ const disassociateVPCFromHostedZoneOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.DisassociateVPCFromHostedZoneRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: DisassociateVPCFromHostedZoneRequest,
+    output: awsRestXmlDocument(
       "DisassociateVPCFromHostedZoneResponse",
-      Schemas.DisassociateVPCFromHostedZoneResponse,
+      DisassociateVPCFromHostedZoneResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
@@ -1715,7 +2126,7 @@ const disassociateVPCFromHostedZoneOperation = () =>
       route53ErrorNoSuchHostedZone,
       route53ErrorVPCAssociationNotFound,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const enableHostedZoneDNSSECOperation = () =>
@@ -1724,19 +2135,17 @@ const enableHostedZoneDNSSECOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone/:HostedZoneId/enable-dnssec",
     requestFields: {
-      params: Schemas.EnableHostedZoneDNSSECRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
-      ),
+      params: EnableHostedZoneDNSSECRequest.mapFields(pick(["HostedZoneId"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.EnableHostedZoneDNSSECRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: EnableHostedZoneDNSSECRequest,
+    output: awsRestXmlDocument(
       "EnableHostedZoneDNSSECResponse",
-      Schemas.EnableHostedZoneDNSSECResponse,
+      EnableHostedZoneDNSSECResponse,
     ),
     errors: [
       route53ErrorConcurrentModification,
@@ -1749,7 +2158,7 @@ const enableHostedZoneDNSSECOperation = () =>
       route53ErrorKeySigningKeyWithActiveStatusNotFound,
       route53ErrorNoSuchHostedZone,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getAccountLimitOperation = () =>
@@ -1758,20 +2167,20 @@ const getAccountLimitOperation = () =>
     method: "GET",
     path: "/2013-04-01/accountlimit/:Type",
     requestFields: {
-      params: Schemas.GetAccountLimitRequest.mapFields(FxStruct.pick(["Type"])),
+      params: GetAccountLimitRequest.mapFields(pick(["Type"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetAccountLimitRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetAccountLimitRequest,
+    output: awsRestXmlDocument(
       "GetAccountLimitResponse",
-      Schemas.GetAccountLimitResponse,
+      GetAccountLimitResponse,
     ),
     errors: [route53ErrorInvalidInput],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getChangeOperation = () =>
@@ -1780,20 +2189,17 @@ const getChangeOperation = () =>
     method: "GET",
     path: "/2013-04-01/change/:Id",
     requestFields: {
-      params: Schemas.GetChangeRequest.mapFields(FxStruct.pick(["Id"])),
+      params: GetChangeRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetChangeRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetChangeResponse",
-      Schemas.GetChangeResponse,
-    ),
+    input: GetChangeRequest,
+    output: awsRestXmlDocument("GetChangeResponse", GetChangeResponse),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchChange],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getCheckerIpRangesOperation = () =>
@@ -1807,13 +2213,13 @@ const getCheckerIpRangesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetCheckerIpRangesRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetCheckerIpRangesRequest,
+    output: awsRestXmlDocument(
       "GetCheckerIpRangesResponse",
-      Schemas.GetCheckerIpRangesResponse,
+      GetCheckerIpRangesResponse,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getDNSSECOperation = () =>
@@ -1822,26 +2228,21 @@ const getDNSSECOperation = () =>
     method: "GET",
     path: "/2013-04-01/hostedzone/:HostedZoneId/dnssec",
     requestFields: {
-      params: Schemas.GetDNSSECRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
-      ),
+      params: GetDNSSECRequest.mapFields(pick(["HostedZoneId"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetDNSSECRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetDNSSECResponse",
-      Schemas.GetDNSSECResponse,
-    ),
+    input: GetDNSSECRequest,
+    output: awsRestXmlDocument("GetDNSSECResponse", GetDNSSECResponse),
     errors: [
       route53ErrorInvalidArgument,
       route53ErrorInvalidInput,
       route53ErrorNoSuchHostedZone,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getGeoLocationOperation = () =>
@@ -1850,10 +2251,10 @@ const getGeoLocationOperation = () =>
     method: "GET",
     path: "/2013-04-01/geolocation",
     requestFields: {
-      query: Schemas.GetGeoLocationRequest.mapFields(
-        FxStruct.pick(["ContinentCode", "CountryCode", "SubdivisionCode"]),
+      query: GetGeoLocationRequest.mapFields(
+        pick(["ContinentCode", "CountryCode", "SubdivisionCode"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           ContinentCode: "continentcode",
           CountryCode: "countrycode",
           SubdivisionCode: "subdivisioncode",
@@ -1865,13 +2266,13 @@ const getGeoLocationOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetGeoLocationRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetGeoLocationRequest,
+    output: awsRestXmlDocument(
       "GetGeoLocationResponse",
-      Schemas.GetGeoLocationResponse,
+      GetGeoLocationResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchGeoLocation],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getHealthCheckOperation = () =>
@@ -1880,26 +2281,24 @@ const getHealthCheckOperation = () =>
     method: "GET",
     path: "/2013-04-01/healthcheck/:HealthCheckId",
     requestFields: {
-      params: Schemas.GetHealthCheckRequest.mapFields(
-        FxStruct.pick(["HealthCheckId"]),
-      ),
+      params: GetHealthCheckRequest.mapFields(pick(["HealthCheckId"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetHealthCheckRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetHealthCheckRequest,
+    output: awsRestXmlDocument(
       "GetHealthCheckResponse",
-      Schemas.GetHealthCheckResponse,
+      GetHealthCheckResponse,
     ),
     errors: [
       route53ErrorIncompatibleVersion,
       route53ErrorInvalidInput,
       route53ErrorNoSuchHealthCheck,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getHealthCheckCountOperation = () =>
@@ -1913,13 +2312,13 @@ const getHealthCheckCountOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetHealthCheckCountRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetHealthCheckCountRequest,
+    output: awsRestXmlDocument(
       "GetHealthCheckCountResponse",
-      Schemas.GetHealthCheckCountResponse,
+      GetHealthCheckCountResponse,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getHealthCheckLastFailureReasonOperation = () =>
@@ -1928,8 +2327,8 @@ const getHealthCheckLastFailureReasonOperation = () =>
     method: "GET",
     path: "/2013-04-01/healthcheck/:HealthCheckId/lastfailurereason",
     requestFields: {
-      params: Schemas.GetHealthCheckLastFailureReasonRequest.mapFields(
-        FxStruct.pick(["HealthCheckId"]),
+      params: GetHealthCheckLastFailureReasonRequest.mapFields(
+        pick(["HealthCheckId"]),
       ),
     },
     restXml: {
@@ -1937,13 +2336,37 @@ const getHealthCheckLastFailureReasonOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetHealthCheckLastFailureReasonRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetHealthCheckLastFailureReasonRequest,
+    output: awsRestXmlDocument(
       "GetHealthCheckLastFailureReasonResponse",
-      Schemas.GetHealthCheckLastFailureReasonResponse,
+      GetHealthCheckLastFailureReasonResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchHealthCheck],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const getHealthCheckSourceOperation = () =>
+  ({
+    name: "GetHealthCheckSource",
+    method: "GET",
+    path: "/2013-04-01/healthchecksource/:HealthCheckSourceId",
+    requestFields: {
+      params: GetHealthCheckSourceRequest.mapFields(
+        pick(["HealthCheckSourceId"]),
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: GetHealthCheckSourceRequest,
+    output: awsRestXmlDocument(
+      "GetHealthCheckSourceResponse",
+      GetHealthCheckSourceResponse,
+    ),
+    errors: [route53ErrorInvalidInput, route53ErrorNoSuchHealthCheckSource],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getHealthCheckStatusOperation = () =>
@@ -1952,22 +2375,20 @@ const getHealthCheckStatusOperation = () =>
     method: "GET",
     path: "/2013-04-01/healthcheck/:HealthCheckId/status",
     requestFields: {
-      params: Schemas.GetHealthCheckStatusRequest.mapFields(
-        FxStruct.pick(["HealthCheckId"]),
-      ),
+      params: GetHealthCheckStatusRequest.mapFields(pick(["HealthCheckId"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetHealthCheckStatusRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetHealthCheckStatusRequest,
+    output: awsRestXmlDocument(
       "GetHealthCheckStatusResponse",
-      Schemas.GetHealthCheckStatusResponse,
+      GetHealthCheckStatusResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchHealthCheck],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getHostedZoneOperation = () =>
@@ -1976,20 +2397,46 @@ const getHostedZoneOperation = () =>
     method: "GET",
     path: "/2013-04-01/hostedzone/:Id",
     requestFields: {
-      params: Schemas.GetHostedZoneRequest.mapFields(FxStruct.pick(["Id"])),
+      params: GetHostedZoneRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetHostedZoneRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "GetHostedZoneResponse",
-      Schemas.GetHostedZoneResponse,
-    ),
+    input: GetHostedZoneRequest,
+    output: awsRestXmlDocument("GetHostedZoneResponse", GetHostedZoneResponse),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchHostedZone],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const getHostedZoneChangeBatchOperation = () =>
+  ({
+    name: "GetHostedZoneChangeBatch",
+    method: "GET",
+    path: "/2013-04-01/hostedzone/:HostedZoneId/changebatches/:ChangeId",
+    requestFields: {
+      params: GetHostedZoneChangeBatchRequest.mapFields(
+        pick(["ChangeId", "HostedZoneId"]),
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: GetHostedZoneChangeBatchRequest,
+    output: awsRestXmlDocument(
+      "GetHostedZoneChangeBatchResponse",
+      GetHostedZoneChangeBatchResponse,
+    ),
+    errors: [
+      route53ErrorFeatureNotEnabled,
+      route53ErrorInvalidInput,
+      route53ErrorNoSuchChange,
+      route53ErrorNoSuchHostedZone,
+    ],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getHostedZoneCountOperation = () =>
@@ -2003,13 +2450,13 @@ const getHostedZoneCountOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetHostedZoneCountRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetHostedZoneCountRequest,
+    output: awsRestXmlDocument(
       "GetHostedZoneCountResponse",
-      Schemas.GetHostedZoneCountResponse,
+      GetHostedZoneCountResponse,
     ),
     errors: [route53ErrorInvalidInput],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getHostedZoneLimitOperation = () =>
@@ -2018,8 +2465,8 @@ const getHostedZoneLimitOperation = () =>
     method: "GET",
     path: "/2013-04-01/hostedzonelimit/:HostedZoneId/:Type",
     requestFields: {
-      params: Schemas.GetHostedZoneLimitRequest.mapFields(
-        FxStruct.pick(["Type", "HostedZoneId"]),
+      params: GetHostedZoneLimitRequest.mapFields(
+        pick(["Type", "HostedZoneId"]),
       ),
     },
     restXml: {
@@ -2027,17 +2474,17 @@ const getHostedZoneLimitOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetHostedZoneLimitRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetHostedZoneLimitRequest,
+    output: awsRestXmlDocument(
       "GetHostedZoneLimitResponse",
-      Schemas.GetHostedZoneLimitResponse,
+      GetHostedZoneLimitResponse,
     ),
     errors: [
       route53ErrorHostedZoneNotPrivate,
       route53ErrorInvalidInput,
       route53ErrorNoSuchHostedZone,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getQueryLoggingConfigOperation = () =>
@@ -2046,22 +2493,20 @@ const getQueryLoggingConfigOperation = () =>
     method: "GET",
     path: "/2013-04-01/queryloggingconfig/:Id",
     requestFields: {
-      params: Schemas.GetQueryLoggingConfigRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetQueryLoggingConfigRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetQueryLoggingConfigRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetQueryLoggingConfigRequest,
+    output: awsRestXmlDocument(
       "GetQueryLoggingConfigResponse",
-      Schemas.GetQueryLoggingConfigResponse,
+      GetQueryLoggingConfigResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchQueryLoggingConfig],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getReusableDelegationSetOperation = () =>
@@ -2070,26 +2515,24 @@ const getReusableDelegationSetOperation = () =>
     method: "GET",
     path: "/2013-04-01/delegationset/:Id",
     requestFields: {
-      params: Schemas.GetReusableDelegationSetRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetReusableDelegationSetRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetReusableDelegationSetRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetReusableDelegationSetRequest,
+    output: awsRestXmlDocument(
       "GetReusableDelegationSetResponse",
-      Schemas.GetReusableDelegationSetResponse,
+      GetReusableDelegationSetResponse,
     ),
     errors: [
       route53ErrorDelegationSetNotReusable,
       route53ErrorInvalidInput,
       route53ErrorNoSuchDelegationSet,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getReusableDelegationSetLimitOperation = () =>
@@ -2098,8 +2541,8 @@ const getReusableDelegationSetLimitOperation = () =>
     method: "GET",
     path: "/2013-04-01/reusabledelegationsetlimit/:DelegationSetId/:Type",
     requestFields: {
-      params: Schemas.GetReusableDelegationSetLimitRequest.mapFields(
-        FxStruct.pick(["DelegationSetId", "Type"]),
+      params: GetReusableDelegationSetLimitRequest.mapFields(
+        pick(["DelegationSetId", "Type"]),
       ),
     },
     restXml: {
@@ -2107,13 +2550,13 @@ const getReusableDelegationSetLimitOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetReusableDelegationSetLimitRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetReusableDelegationSetLimitRequest,
+    output: awsRestXmlDocument(
       "GetReusableDelegationSetLimitResponse",
-      Schemas.GetReusableDelegationSetLimitResponse,
+      GetReusableDelegationSetLimitResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchDelegationSet],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getTrafficPolicyOperation = () =>
@@ -2122,22 +2565,20 @@ const getTrafficPolicyOperation = () =>
     method: "GET",
     path: "/2013-04-01/trafficpolicy/:Id/:Version",
     requestFields: {
-      params: Schemas.GetTrafficPolicyRequest.mapFields(
-        FxStruct.pick(["Version", "Id"]),
-      ),
+      params: GetTrafficPolicyRequest.mapFields(pick(["Version", "Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetTrafficPolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetTrafficPolicyRequest,
+    output: awsRestXmlDocument(
       "GetTrafficPolicyResponse",
-      Schemas.GetTrafficPolicyResponse,
+      GetTrafficPolicyResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchTrafficPolicy],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getTrafficPolicyInstanceOperation = () =>
@@ -2146,22 +2587,20 @@ const getTrafficPolicyInstanceOperation = () =>
     method: "GET",
     path: "/2013-04-01/trafficpolicyinstance/:Id",
     requestFields: {
-      params: Schemas.GetTrafficPolicyInstanceRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
+      params: GetTrafficPolicyInstanceRequest.mapFields(pick(["Id"])),
     },
     restXml: {
       query: {},
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetTrafficPolicyInstanceRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetTrafficPolicyInstanceRequest,
+    output: awsRestXmlDocument(
       "GetTrafficPolicyInstanceResponse",
-      Schemas.GetTrafficPolicyInstanceResponse,
+      GetTrafficPolicyInstanceResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchTrafficPolicyInstance],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const getTrafficPolicyInstanceCountOperation = () =>
@@ -2175,13 +2614,13 @@ const getTrafficPolicyInstanceCountOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.GetTrafficPolicyInstanceCountRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: GetTrafficPolicyInstanceCountRequest,
+    output: awsRestXmlDocument(
       "GetTrafficPolicyInstanceCountResponse",
-      Schemas.GetTrafficPolicyInstanceCountResponse,
+      GetTrafficPolicyInstanceCountResponse,
     ),
     errors: [],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listCidrBlocksOperation = () =>
@@ -2194,13 +2633,11 @@ const listCidrBlocksOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      params: Schemas.ListCidrBlocksRequest.mapFields(
-        FxStruct.pick(["CollectionId"]),
-      ),
-      query: Schemas.ListCidrBlocksRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults", "LocationName"]),
+      params: ListCidrBlocksRequest.mapFields(pick(["CollectionId"])),
+      query: ListCidrBlocksRequest.mapFields(
+        pick(["NextToken", "MaxResults", "LocationName"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nexttoken",
           MaxResults: "maxresults",
           LocationName: "location",
@@ -2212,17 +2649,17 @@ const listCidrBlocksOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListCidrBlocksRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListCidrBlocksRequest,
+    output: awsRestXmlDocument(
       "ListCidrBlocksResponse",
-      Schemas.ListCidrBlocksResponse,
+      ListCidrBlocksResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorNoSuchCidrCollectionException,
       route53ErrorNoSuchCidrLocationException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listCidrCollectionsOperation = () =>
@@ -2235,10 +2672,10 @@ const listCidrCollectionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListCidrCollectionsRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListCidrCollectionsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nexttoken",
           MaxResults: "maxresults",
         }),
@@ -2249,13 +2686,13 @@ const listCidrCollectionsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListCidrCollectionsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListCidrCollectionsRequest,
+    output: awsRestXmlDocument(
       "ListCidrCollectionsResponse",
-      Schemas.ListCidrCollectionsResponse,
+      ListCidrCollectionsResponse,
     ),
     errors: [route53ErrorInvalidInput],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listCidrLocationsOperation = () =>
@@ -2268,13 +2705,11 @@ const listCidrLocationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      params: Schemas.ListCidrLocationsRequest.mapFields(
-        FxStruct.pick(["CollectionId"]),
-      ),
-      query: Schemas.ListCidrLocationsRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      params: ListCidrLocationsRequest.mapFields(pick(["CollectionId"])),
+      query: ListCidrLocationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nexttoken",
           MaxResults: "maxresults",
         }),
@@ -2285,16 +2720,16 @@ const listCidrLocationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListCidrLocationsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListCidrLocationsRequest,
+    output: awsRestXmlDocument(
       "ListCidrLocationsResponse",
-      Schemas.ListCidrLocationsResponse,
+      ListCidrLocationsResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorNoSuchCidrCollectionException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listGeoLocationsOperation = () =>
@@ -2303,15 +2738,15 @@ const listGeoLocationsOperation = () =>
     method: "GET",
     path: "/2013-04-01/geolocations",
     requestFields: {
-      query: Schemas.ListGeoLocationsRequest.mapFields(
-        FxStruct.pick([
+      query: ListGeoLocationsRequest.mapFields(
+        pick([
           "StartContinentCode",
           "StartCountryCode",
           "MaxItems",
           "StartSubdivisionCode",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           StartContinentCode: "startcontinentcode",
           StartCountryCode: "startcountrycode",
           MaxItems: "maxitems",
@@ -2324,13 +2759,46 @@ const listGeoLocationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListGeoLocationsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListGeoLocationsRequest,
+    output: awsRestXmlDocument(
       "ListGeoLocationsResponse",
-      Schemas.ListGeoLocationsResponse,
+      ListGeoLocationsResponse,
     ),
     errors: [route53ErrorInvalidInput],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const listHealthCheckSourcesOperation = () =>
+  ({
+    name: "ListHealthCheckSources",
+    method: "GET",
+    path: "/2013-04-01/healthchecksource",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      query: ListHealthCheckSourcesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nexttoken",
+          MaxResults: "maxresults",
+        }),
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: ListHealthCheckSourcesRequest,
+    output: awsRestXmlDocument(
+      "ListHealthCheckSourcesResponse",
+      ListHealthCheckSourcesResponse,
+    ),
+    errors: [route53ErrorInvalidInput],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listHealthChecksOperation = () =>
@@ -2343,10 +2811,10 @@ const listHealthChecksOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      query: Schemas.ListHealthChecksRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListHealthChecksRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Marker: "marker",
           MaxItems: "maxitems",
         }),
@@ -2357,13 +2825,101 @@ const listHealthChecksOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListHealthChecksRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListHealthChecksRequest,
+    output: awsRestXmlDocument(
       "ListHealthChecksResponse",
-      Schemas.ListHealthChecksResponse,
+      ListHealthChecksResponse,
     ),
     errors: [route53ErrorIncompatibleVersion, route53ErrorInvalidInput],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const listHealthChecksBySourceOperation = () =>
+  ({
+    name: "ListHealthChecksBySource",
+    method: "GET",
+    path: "/2013-04-01/healthchecks/source/:HealthCheckSourceId",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "NextMarker",
+    },
+    requestFields: {
+      params: ListHealthChecksBySourceRequest.mapFields(
+        pick(["HealthCheckSourceId"]),
+      ),
+      query: ListHealthChecksBySourceRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
+      ).pipe(
+        encodeKeys({
+          Marker: "marker",
+          MaxItems: "maxitems",
+        }),
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: ListHealthChecksBySourceRequest,
+    output: awsRestXmlDocument(
+      "ListHealthChecksBySourceResponse",
+      ListHealthChecksBySourceResponse,
+    ),
+    errors: [route53ErrorInvalidInput, route53ErrorNoSuchHealthCheckSource],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const listHostedZoneChangeBatchesOperation = () =>
+  ({
+    name: "ListHostedZoneChangeBatches",
+    method: "GET",
+    path: "/2013-04-01/hostedzone/:HostedZoneId/changebatches",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      params: ListHostedZoneChangeBatchesRequest.mapFields(
+        pick(["HostedZoneId"]),
+      ),
+      query: ListHostedZoneChangeBatchesRequest.mapFields(
+        pick([
+          "SubmittedAfter",
+          "SubmittedBefore",
+          "NextToken",
+          "MaxResults",
+          "SortOrder",
+          "StartAfterChangeId",
+        ]),
+      ).pipe(
+        encodeKeys({
+          SubmittedAfter: "submittedafter",
+          SubmittedBefore: "submittedbefore",
+          NextToken: "nexttoken",
+          MaxResults: "maxresults",
+          SortOrder: "sortorder",
+          StartAfterChangeId: "startafterchangeid",
+        }),
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: ListHostedZoneChangeBatchesRequest,
+    output: awsRestXmlDocument(
+      "ListHostedZoneChangeBatchesResponse",
+      ListHostedZoneChangeBatchesResponse,
+    ),
+    errors: [
+      route53ErrorFeatureNotEnabled,
+      route53ErrorInvalidInput,
+      route53ErrorInvalidPaginationToken,
+      route53ErrorNoSuchHostedZone,
+    ],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listHostedZonesOperation = () =>
@@ -2376,15 +2932,10 @@ const listHostedZonesOperation = () =>
       outputToken: "NextMarker",
     },
     requestFields: {
-      query: Schemas.ListHostedZonesRequest.mapFields(
-        FxStruct.pick([
-          "DelegationSetId",
-          "HostedZoneType",
-          "Marker",
-          "MaxItems",
-        ]),
+      query: ListHostedZonesRequest.mapFields(
+        pick(["DelegationSetId", "HostedZoneType", "Marker", "MaxItems"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           DelegationSetId: "delegationsetid",
           HostedZoneType: "hostedzonetype",
           Marker: "marker",
@@ -2397,17 +2948,17 @@ const listHostedZonesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListHostedZonesRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListHostedZonesRequest,
+    output: awsRestXmlDocument(
       "ListHostedZonesResponse",
-      Schemas.ListHostedZonesResponse,
+      ListHostedZonesResponse,
     ),
     errors: [
       route53ErrorDelegationSetNotReusable,
       route53ErrorInvalidInput,
       route53ErrorNoSuchDelegationSet,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listHostedZonesByNameOperation = () =>
@@ -2416,10 +2967,10 @@ const listHostedZonesByNameOperation = () =>
     method: "GET",
     path: "/2013-04-01/hostedzonesbyname",
     requestFields: {
-      query: Schemas.ListHostedZonesByNameRequest.mapFields(
-        FxStruct.pick(["HostedZoneId", "MaxItems", "DNSName"]),
+      query: ListHostedZonesByNameRequest.mapFields(
+        pick(["HostedZoneId", "MaxItems", "DNSName"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           HostedZoneId: "hostedzoneid",
           MaxItems: "maxitems",
           DNSName: "dnsname",
@@ -2431,13 +2982,13 @@ const listHostedZonesByNameOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListHostedZonesByNameRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListHostedZonesByNameRequest,
+    output: awsRestXmlDocument(
       "ListHostedZonesByNameResponse",
-      Schemas.ListHostedZonesByNameResponse,
+      ListHostedZonesByNameResponse,
     ),
     errors: [route53ErrorInvalidDomainName, route53ErrorInvalidInput],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listHostedZonesByVPCOperation = () =>
@@ -2445,11 +2996,15 @@ const listHostedZonesByVPCOperation = () =>
     name: "ListHostedZonesByVPC",
     method: "GET",
     path: "/2013-04-01/hostedzonesbyvpc",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
     requestFields: {
-      query: Schemas.ListHostedZonesByVPCRequest.mapFields(
-        FxStruct.pick(["VPCRegion", "NextToken", "VPCId", "MaxItems"]),
+      query: ListHostedZonesByVPCRequest.mapFields(
+        pick(["VPCRegion", "NextToken", "VPCId", "MaxItems"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           VPCRegion: "vpcregion",
           NextToken: "nexttoken",
           VPCId: "vpcid",
@@ -2462,13 +3017,13 @@ const listHostedZonesByVPCOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListHostedZonesByVPCRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListHostedZonesByVPCRequest,
+    output: awsRestXmlDocument(
       "ListHostedZonesByVPCResponse",
-      Schemas.ListHostedZonesByVPCResponse,
+      ListHostedZonesByVPCResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorInvalidPaginationToken],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listQueryLoggingConfigsOperation = () =>
@@ -2481,10 +3036,10 @@ const listQueryLoggingConfigsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      query: Schemas.ListQueryLoggingConfigsRequest.mapFields(
-        FxStruct.pick(["NextToken", "HostedZoneId", "MaxResults"]),
+      query: ListQueryLoggingConfigsRequest.mapFields(
+        pick(["NextToken", "HostedZoneId", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nexttoken",
           HostedZoneId: "hostedzoneid",
           MaxResults: "maxresults",
@@ -2496,17 +3051,113 @@ const listQueryLoggingConfigsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListQueryLoggingConfigsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListQueryLoggingConfigsRequest,
+    output: awsRestXmlDocument(
       "ListQueryLoggingConfigsResponse",
-      Schemas.ListQueryLoggingConfigsResponse,
+      ListQueryLoggingConfigsResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorInvalidPaginationToken,
       route53ErrorNoSuchHostedZone,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const listResourceRecordSetChangesOperation = () =>
+  ({
+    name: "ListResourceRecordSetChanges",
+    method: "GET",
+    path: "/2013-04-01/hostedzone/:HostedZoneId/rrsetchanges",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      params: ListResourceRecordSetChangesRequest.mapFields(
+        pick(["HostedZoneId"]),
+      ),
+      query: ListResourceRecordSetChangesRequest.mapFields(
+        pick([
+          "RecordName",
+          "SubmittedAfter",
+          "SubmittedBefore",
+          "RecordType",
+          "NextToken",
+          "MaxResults",
+          "SortOrder",
+        ]),
+      ).pipe(
+        encodeKeys({
+          RecordName: "recordname",
+          SubmittedAfter: "submittedafter",
+          SubmittedBefore: "submittedbefore",
+          RecordType: "recordtype",
+          NextToken: "nexttoken",
+          MaxResults: "maxresults",
+          SortOrder: "sortorder",
+        }),
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: ListResourceRecordSetChangesRequest,
+    output: awsRestXmlDocument(
+      "ListResourceRecordSetChangesResponse",
+      ListResourceRecordSetChangesResponse,
+    ),
+    errors: [
+      route53ErrorFeatureNotEnabled,
+      route53ErrorInvalidInput,
+      route53ErrorInvalidPaginationToken,
+      route53ErrorNoSuchHostedZone,
+    ],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const listResourceRecordSetProtectionsOperation = () =>
+  ({
+    name: "ListResourceRecordSetProtections",
+    method: "GET",
+    path: "/2013-04-01/hostedzone/:HostedZoneId/rrsetprotection",
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      params: ListResourceRecordSetProtectionsRequest.mapFields(
+        pick(["HostedZoneId"]),
+      ),
+      query: ListResourceRecordSetProtectionsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "StartRecordType", "StartRecordName"]),
+      ).pipe(
+        encodeKeys({
+          NextToken: "nexttoken",
+          MaxResults: "maxresults",
+          StartRecordType: "type",
+          StartRecordName: "name",
+        }),
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "application/xml",
+      status: 200,
+    },
+    input: ListResourceRecordSetProtectionsRequest,
+    output: awsRestXmlDocument(
+      "ListResourceRecordSetProtectionsResponse",
+      ListResourceRecordSetProtectionsResponse,
+    ),
+    errors: [
+      route53ErrorInvalidInput,
+      route53ErrorInvalidPaginationToken,
+      route53ErrorNoSuchHostedZone,
+    ],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listResourceRecordSetsOperation = () =>
@@ -2515,18 +3166,16 @@ const listResourceRecordSetsOperation = () =>
     method: "GET",
     path: "/2013-04-01/hostedzone/:HostedZoneId/rrset",
     requestFields: {
-      params: Schemas.ListResourceRecordSetsRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
-      ),
-      query: Schemas.ListResourceRecordSetsRequest.mapFields(
-        FxStruct.pick([
+      params: ListResourceRecordSetsRequest.mapFields(pick(["HostedZoneId"])),
+      query: ListResourceRecordSetsRequest.mapFields(
+        pick([
           "StartRecordType",
           "StartRecordIdentifier",
           "MaxItems",
           "StartRecordName",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           StartRecordType: "type",
           StartRecordIdentifier: "identifier",
           MaxItems: "maxitems",
@@ -2539,13 +3188,13 @@ const listResourceRecordSetsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListResourceRecordSetsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListResourceRecordSetsRequest,
+    output: awsRestXmlDocument(
       "ListResourceRecordSetsResponse",
-      Schemas.ListResourceRecordSetsResponse,
+      ListResourceRecordSetsResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchHostedZone],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listReusableDelegationSetsOperation = () =>
@@ -2554,10 +3203,10 @@ const listReusableDelegationSetsOperation = () =>
     method: "GET",
     path: "/2013-04-01/delegationset",
     requestFields: {
-      query: Schemas.ListReusableDelegationSetsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListReusableDelegationSetsRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           Marker: "marker",
           MaxItems: "maxitems",
         }),
@@ -2568,13 +3217,13 @@ const listReusableDelegationSetsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListReusableDelegationSetsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListReusableDelegationSetsRequest,
+    output: awsRestXmlDocument(
       "ListReusableDelegationSetsResponse",
-      Schemas.ListReusableDelegationSetsResponse,
+      ListReusableDelegationSetsResponse,
     ),
     errors: [route53ErrorInvalidInput],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTagsForResourceOperation = () =>
@@ -2583,8 +3232,8 @@ const listTagsForResourceOperation = () =>
     method: "GET",
     path: "/2013-04-01/tags/:ResourceType/:ResourceId",
     requestFields: {
-      params: Schemas.ListTagsForResourceRequest.mapFields(
-        FxStruct.pick(["ResourceId", "ResourceType"]),
+      params: ListTagsForResourceRequest.mapFields(
+        pick(["ResourceId", "ResourceType"]),
       ),
     },
     restXml: {
@@ -2592,19 +3241,20 @@ const listTagsForResourceOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListTagsForResourceRequest,
+    output: awsRestXmlDocument(
       "ListTagsForResourceResponse",
-      Schemas.ListTagsForResourceResponse,
+      ListTagsForResourceResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorNoSuchHealthCheck,
+      route53ErrorNoSuchHealthCheckSource,
       route53ErrorNoSuchHostedZone,
       route53ErrorPriorRequestNotComplete,
       route53ErrorThrottlingException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTagsForResourcesOperation = () =>
@@ -2613,14 +3263,10 @@ const listTagsForResourcesOperation = () =>
     method: "POST",
     path: "/2013-04-01/tags/:ResourceType",
     requestFields: {
-      params: Schemas.ListTagsForResourcesRequest.mapFields(
-        FxStruct.pick(["ResourceType"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.ListTagsForResourcesRequest.mapFields(
-          FxStruct.pick(["ResourceIds"]),
-        ),
-        Schemas.ListTagsForResourcesRequest.xmlFields(["ResourceIds"]),
+      params: ListTagsForResourcesRequest.mapFields(pick(["ResourceType"])),
+      payload: awsRestXmlRequest(
+        ListTagsForResourcesRequest.mapFields(pick(["ResourceIds"])),
+        ListTagsForResourcesRequest.xmlFields(["ResourceIds"]),
         {
           name: "ListTagsForResourcesRequest",
           namespace: {
@@ -2635,19 +3281,20 @@ const listTagsForResourcesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTagsForResourcesRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListTagsForResourcesRequest,
+    output: awsRestXmlDocument(
       "ListTagsForResourcesResponse",
-      Schemas.ListTagsForResourcesResponse,
+      ListTagsForResourcesResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorNoSuchHealthCheck,
+      route53ErrorNoSuchHealthCheckSource,
       route53ErrorNoSuchHostedZone,
       route53ErrorPriorRequestNotComplete,
       route53ErrorThrottlingException,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTrafficPoliciesOperation = () =>
@@ -2656,10 +3303,10 @@ const listTrafficPoliciesOperation = () =>
     method: "GET",
     path: "/2013-04-01/trafficpolicies",
     requestFields: {
-      query: Schemas.ListTrafficPoliciesRequest.mapFields(
-        FxStruct.pick(["TrafficPolicyIdMarker", "MaxItems"]),
+      query: ListTrafficPoliciesRequest.mapFields(
+        pick(["TrafficPolicyIdMarker", "MaxItems"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           TrafficPolicyIdMarker: "trafficpolicyid",
           MaxItems: "maxitems",
         }),
@@ -2670,13 +3317,13 @@ const listTrafficPoliciesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTrafficPoliciesRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListTrafficPoliciesRequest,
+    output: awsRestXmlDocument(
       "ListTrafficPoliciesResponse",
-      Schemas.ListTrafficPoliciesResponse,
+      ListTrafficPoliciesResponse,
     ),
     errors: [route53ErrorInvalidInput],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTrafficPolicyInstancesOperation = () =>
@@ -2685,15 +3332,15 @@ const listTrafficPolicyInstancesOperation = () =>
     method: "GET",
     path: "/2013-04-01/trafficpolicyinstances",
     requestFields: {
-      query: Schemas.ListTrafficPolicyInstancesRequest.mapFields(
-        FxStruct.pick([
+      query: ListTrafficPolicyInstancesRequest.mapFields(
+        pick([
           "TrafficPolicyInstanceNameMarker",
           "TrafficPolicyInstanceTypeMarker",
           "HostedZoneIdMarker",
           "MaxItems",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           TrafficPolicyInstanceNameMarker: "trafficpolicyinstancename",
           TrafficPolicyInstanceTypeMarker: "trafficpolicyinstancetype",
           HostedZoneIdMarker: "hostedzoneid",
@@ -2706,13 +3353,13 @@ const listTrafficPolicyInstancesOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTrafficPolicyInstancesRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListTrafficPolicyInstancesRequest,
+    output: awsRestXmlDocument(
       "ListTrafficPolicyInstancesResponse",
-      Schemas.ListTrafficPolicyInstancesResponse,
+      ListTrafficPolicyInstancesResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchTrafficPolicyInstance],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTrafficPolicyInstancesByHostedZoneOperation = () =>
@@ -2721,15 +3368,15 @@ const listTrafficPolicyInstancesByHostedZoneOperation = () =>
     method: "GET",
     path: "/2013-04-01/trafficpolicyinstances/hostedzone",
     requestFields: {
-      query: Schemas.ListTrafficPolicyInstancesByHostedZoneRequest.mapFields(
-        FxStruct.pick([
+      query: ListTrafficPolicyInstancesByHostedZoneRequest.mapFields(
+        pick([
           "TrafficPolicyInstanceNameMarker",
           "HostedZoneId",
           "TrafficPolicyInstanceTypeMarker",
           "MaxItems",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           TrafficPolicyInstanceNameMarker: "trafficpolicyinstancename",
           HostedZoneId: "id",
           TrafficPolicyInstanceTypeMarker: "trafficpolicyinstancetype",
@@ -2742,17 +3389,17 @@ const listTrafficPolicyInstancesByHostedZoneOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTrafficPolicyInstancesByHostedZoneRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListTrafficPolicyInstancesByHostedZoneRequest,
+    output: awsRestXmlDocument(
       "ListTrafficPolicyInstancesByHostedZoneResponse",
-      Schemas.ListTrafficPolicyInstancesByHostedZoneResponse,
+      ListTrafficPolicyInstancesByHostedZoneResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorNoSuchHostedZone,
       route53ErrorNoSuchTrafficPolicyInstance,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTrafficPolicyInstancesByPolicyOperation = () =>
@@ -2761,8 +3408,8 @@ const listTrafficPolicyInstancesByPolicyOperation = () =>
     method: "GET",
     path: "/2013-04-01/trafficpolicyinstances/trafficpolicy",
     requestFields: {
-      query: Schemas.ListTrafficPolicyInstancesByPolicyRequest.mapFields(
-        FxStruct.pick([
+      query: ListTrafficPolicyInstancesByPolicyRequest.mapFields(
+        pick([
           "TrafficPolicyInstanceNameMarker",
           "TrafficPolicyId",
           "TrafficPolicyInstanceTypeMarker",
@@ -2771,7 +3418,7 @@ const listTrafficPolicyInstancesByPolicyOperation = () =>
           "TrafficPolicyVersion",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           TrafficPolicyInstanceNameMarker: "trafficpolicyinstancename",
           TrafficPolicyId: "id",
           TrafficPolicyInstanceTypeMarker: "trafficpolicyinstancetype",
@@ -2786,17 +3433,17 @@ const listTrafficPolicyInstancesByPolicyOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTrafficPolicyInstancesByPolicyRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListTrafficPolicyInstancesByPolicyRequest,
+    output: awsRestXmlDocument(
       "ListTrafficPolicyInstancesByPolicyResponse",
-      Schemas.ListTrafficPolicyInstancesByPolicyResponse,
+      ListTrafficPolicyInstancesByPolicyResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorNoSuchTrafficPolicy,
       route53ErrorNoSuchTrafficPolicyInstance,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listTrafficPolicyVersionsOperation = () =>
@@ -2805,13 +3452,11 @@ const listTrafficPolicyVersionsOperation = () =>
     method: "GET",
     path: "/2013-04-01/trafficpolicies/:Id/versions",
     requestFields: {
-      params: Schemas.ListTrafficPolicyVersionsRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      query: Schemas.ListTrafficPolicyVersionsRequest.mapFields(
-        FxStruct.pick(["TrafficPolicyVersionMarker", "MaxItems"]),
+      params: ListTrafficPolicyVersionsRequest.mapFields(pick(["Id"])),
+      query: ListTrafficPolicyVersionsRequest.mapFields(
+        pick(["TrafficPolicyVersionMarker", "MaxItems"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           TrafficPolicyVersionMarker: "trafficpolicyversion",
           MaxItems: "maxitems",
         }),
@@ -2822,13 +3467,13 @@ const listTrafficPolicyVersionsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListTrafficPolicyVersionsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListTrafficPolicyVersionsRequest,
+    output: awsRestXmlDocument(
       "ListTrafficPolicyVersionsResponse",
-      Schemas.ListTrafficPolicyVersionsResponse,
+      ListTrafficPolicyVersionsResponse,
     ),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchTrafficPolicy],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const listVPCAssociationAuthorizationsOperation = () =>
@@ -2837,13 +3482,13 @@ const listVPCAssociationAuthorizationsOperation = () =>
     method: "GET",
     path: "/2013-04-01/hostedzone/:HostedZoneId/authorizevpcassociation",
     requestFields: {
-      params: Schemas.ListVPCAssociationAuthorizationsRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
+      params: ListVPCAssociationAuthorizationsRequest.mapFields(
+        pick(["HostedZoneId"]),
       ),
-      query: Schemas.ListVPCAssociationAuthorizationsRequest.mapFields(
-        FxStruct.pick(["NextToken", "MaxResults"]),
+      query: ListVPCAssociationAuthorizationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           NextToken: "nexttoken",
           MaxResults: "maxresults",
         }),
@@ -2854,17 +3499,17 @@ const listVPCAssociationAuthorizationsOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.ListVPCAssociationAuthorizationsRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: ListVPCAssociationAuthorizationsRequest,
+    output: awsRestXmlDocument(
       "ListVPCAssociationAuthorizationsResponse",
-      Schemas.ListVPCAssociationAuthorizationsResponse,
+      ListVPCAssociationAuthorizationsResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorInvalidPaginationToken,
       route53ErrorNoSuchHostedZone,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const testDNSAnswerOperation = () =>
@@ -2873,8 +3518,8 @@ const testDNSAnswerOperation = () =>
     method: "GET",
     path: "/2013-04-01/testdnsanswer",
     requestFields: {
-      query: Schemas.TestDNSAnswerRequest.mapFields(
-        FxStruct.pick([
+      query: TestDNSAnswerRequest.mapFields(
+        pick([
           "RecordName",
           "EDNS0ClientSubnetIP",
           "RecordType",
@@ -2883,7 +3528,7 @@ const testDNSAnswerOperation = () =>
           "EDNS0ClientSubnetMask",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           RecordName: "recordname",
           EDNS0ClientSubnetIP: "edns0clientsubnetip",
           RecordType: "recordtype",
@@ -2898,13 +3543,10 @@ const testDNSAnswerOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.TestDNSAnswerRequest,
-    output: AwsXml.awsRestXmlDocument(
-      "TestDNSAnswerResponse",
-      Schemas.TestDNSAnswerResponse,
-    ),
+    input: TestDNSAnswerRequest,
+    output: awsRestXmlDocument("TestDNSAnswerResponse", TestDNSAnswerResponse),
     errors: [route53ErrorInvalidInput, route53ErrorNoSuchHostedZone],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateHealthCheckOperation = () =>
@@ -2913,17 +3555,16 @@ const updateHealthCheckOperation = () =>
     method: "POST",
     path: "/2013-04-01/healthcheck/:HealthCheckId",
     requestFields: {
-      params: Schemas.UpdateHealthCheckRequest.mapFields(
-        FxStruct.pick(["HealthCheckId"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateHealthCheckRequest.mapFields(
-          FxStruct.pick([
+      params: UpdateHealthCheckRequest.mapFields(pick(["HealthCheckId"])),
+      payload: awsRestXmlRequest(
+        UpdateHealthCheckRequest.mapFields(
+          pick([
             "EnableSNI",
             "ChildHealthChecks",
             "Port",
             "ResetElements",
             "Regions",
+            "HealthCheckSourceId",
             "SearchString",
             "InsufficientDataHealthStatus",
             "HealthCheckVersion",
@@ -2937,12 +3578,13 @@ const updateHealthCheckOperation = () =>
             "Disabled",
           ]),
         ),
-        Schemas.UpdateHealthCheckRequest.xmlFields([
+        UpdateHealthCheckRequest.xmlFields([
           "EnableSNI",
           "ChildHealthChecks",
           "Port",
           "ResetElements",
           "Regions",
+          "HealthCheckSourceId",
           "SearchString",
           "InsufficientDataHealthStatus",
           "HealthCheckVersion",
@@ -2969,17 +3611,17 @@ const updateHealthCheckOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateHealthCheckRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: UpdateHealthCheckRequest,
+    output: awsRestXmlDocument(
       "UpdateHealthCheckResponse",
-      Schemas.UpdateHealthCheckResponse,
+      UpdateHealthCheckResponse,
     ),
     errors: [
       route53ErrorHealthCheckVersionMismatch,
       route53ErrorInvalidInput,
       route53ErrorNoSuchHealthCheck,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateHostedZoneCommentOperation = () =>
@@ -2988,14 +3630,10 @@ const updateHostedZoneCommentOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone/:Id",
     requestFields: {
-      params: Schemas.UpdateHostedZoneCommentRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateHostedZoneCommentRequest.mapFields(
-          FxStruct.pick(["Comment"]),
-        ),
-        Schemas.UpdateHostedZoneCommentRequest.xmlFields(["Comment"]),
+      params: UpdateHostedZoneCommentRequest.mapFields(pick(["Id"])),
+      payload: awsRestXmlRequest(
+        UpdateHostedZoneCommentRequest.mapFields(pick(["Comment"])),
+        UpdateHostedZoneCommentRequest.xmlFields(["Comment"]),
         {
           name: "UpdateHostedZoneCommentRequest",
           namespace: {
@@ -3010,17 +3648,17 @@ const updateHostedZoneCommentOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateHostedZoneCommentRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: UpdateHostedZoneCommentRequest,
+    output: awsRestXmlDocument(
       "UpdateHostedZoneCommentResponse",
-      Schemas.UpdateHostedZoneCommentResponse,
+      UpdateHostedZoneCommentResponse,
     ),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorNoSuchHostedZone,
       route53ErrorPriorRequestNotComplete,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateHostedZoneFeaturesOperation = () =>
@@ -3029,15 +3667,21 @@ const updateHostedZoneFeaturesOperation = () =>
     method: "POST",
     path: "/2013-04-01/hostedzone/:HostedZoneId/features",
     requestFields: {
-      params: Schemas.UpdateHostedZoneFeaturesRequest.mapFields(
-        FxStruct.pick(["HostedZoneId"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateHostedZoneFeaturesRequest.mapFields(
-          FxStruct.pick(["EnableAcceleratedRecovery"]),
+      params: UpdateHostedZoneFeaturesRequest.mapFields(pick(["HostedZoneId"])),
+      payload: awsRestXmlRequest(
+        UpdateHostedZoneFeaturesRequest.mapFields(
+          pick([
+            "EnableAcceleratedRecovery",
+            "EnablePublicDNSFallback",
+            "DryRun",
+            "ChangeGuardrails",
+          ]),
         ),
-        Schemas.UpdateHostedZoneFeaturesRequest.xmlFields([
+        UpdateHostedZoneFeaturesRequest.xmlFields([
           "EnableAcceleratedRecovery",
+          "EnablePublicDNSFallback",
+          "DryRun",
+          "ChangeGuardrails",
         ]),
         {
           name: "UpdateHostedZoneFeaturesRequest",
@@ -3053,15 +3697,51 @@ const updateHostedZoneFeaturesOperation = () =>
       successBody: "empty",
       status: 200,
     },
-    input: Schemas.UpdateHostedZoneFeaturesRequest,
-    output: HttpApiSchema.Empty(200),
+    input: UpdateHostedZoneFeaturesRequest,
+    output: Empty(200),
     errors: [
       route53ErrorInvalidInput,
       route53ErrorLimitsExceeded,
       route53ErrorNoSuchHostedZone,
       route53ErrorPriorRequestNotComplete,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
+  }) as const;
+
+const updateHostedZoneTierOperation = () =>
+  ({
+    name: "UpdateHostedZoneTier",
+    method: "POST",
+    path: "/2013-04-01/hostedzone/:HostedZoneId/tier",
+    requestFields: {
+      params: UpdateHostedZoneTierRequest.mapFields(pick(["HostedZoneId"])),
+      payload: awsRestXmlRequest(
+        UpdateHostedZoneTierRequest.mapFields(
+          pick(["HostedZoneTier", "DryRun"]),
+        ),
+        UpdateHostedZoneTierRequest.xmlFields(["HostedZoneTier", "DryRun"]),
+        {
+          name: "UpdateHostedZoneTierRequest",
+          namespace: {
+            uri: "https://route53.amazonaws.com/doc/2013-04-01/",
+          },
+        },
+        "application/xml",
+      ),
+    },
+    restXml: {
+      query: {},
+      successBody: "empty",
+      status: 200,
+    },
+    input: UpdateHostedZoneTierRequest,
+    output: Empty(200),
+    errors: [
+      route53ErrorInvalidInput,
+      route53ErrorNoSuchHostedZone,
+      route53ErrorPriorRequestNotComplete,
+    ],
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateTrafficPolicyCommentOperation = () =>
@@ -3070,14 +3750,12 @@ const updateTrafficPolicyCommentOperation = () =>
     method: "POST",
     path: "/2013-04-01/trafficpolicy/:Id/:Version",
     requestFields: {
-      params: Schemas.UpdateTrafficPolicyCommentRequest.mapFields(
-        FxStruct.pick(["Version", "Id"]),
+      params: UpdateTrafficPolicyCommentRequest.mapFields(
+        pick(["Version", "Id"]),
       ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateTrafficPolicyCommentRequest.mapFields(
-          FxStruct.pick(["Comment"]),
-        ),
-        Schemas.UpdateTrafficPolicyCommentRequest.xmlFields(["Comment"]),
+      payload: awsRestXmlRequest(
+        UpdateTrafficPolicyCommentRequest.mapFields(pick(["Comment"])),
+        UpdateTrafficPolicyCommentRequest.xmlFields(["Comment"]),
         {
           name: "UpdateTrafficPolicyCommentRequest",
           namespace: {
@@ -3092,17 +3770,17 @@ const updateTrafficPolicyCommentOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateTrafficPolicyCommentRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: UpdateTrafficPolicyCommentRequest,
+    output: awsRestXmlDocument(
       "UpdateTrafficPolicyCommentResponse",
-      Schemas.UpdateTrafficPolicyCommentResponse,
+      UpdateTrafficPolicyCommentResponse,
     ),
     errors: [
       route53ErrorConcurrentModification,
       route53ErrorInvalidInput,
       route53ErrorNoSuchTrafficPolicy,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 const updateTrafficPolicyInstanceOperation = () =>
@@ -3111,14 +3789,12 @@ const updateTrafficPolicyInstanceOperation = () =>
     method: "POST",
     path: "/2013-04-01/trafficpolicyinstance/:Id",
     requestFields: {
-      params: Schemas.UpdateTrafficPolicyInstanceRequest.mapFields(
-        FxStruct.pick(["Id"]),
-      ),
-      payload: AwsXml.awsRestXmlRequest(
-        Schemas.UpdateTrafficPolicyInstanceRequest.mapFields(
-          FxStruct.pick(["TrafficPolicyId", "TTL", "TrafficPolicyVersion"]),
+      params: UpdateTrafficPolicyInstanceRequest.mapFields(pick(["Id"])),
+      payload: awsRestXmlRequest(
+        UpdateTrafficPolicyInstanceRequest.mapFields(
+          pick(["TrafficPolicyId", "TTL", "TrafficPolicyVersion"]),
         ),
-        Schemas.UpdateTrafficPolicyInstanceRequest.xmlFields([
+        UpdateTrafficPolicyInstanceRequest.xmlFields([
           "TrafficPolicyId",
           "TTL",
           "TrafficPolicyVersion",
@@ -3137,10 +3813,10 @@ const updateTrafficPolicyInstanceOperation = () =>
       successBody: "application/xml",
       status: 200,
     },
-    input: Schemas.UpdateTrafficPolicyInstanceRequest,
-    output: AwsXml.awsRestXmlDocument(
+    input: UpdateTrafficPolicyInstanceRequest,
+    output: awsRestXmlDocument(
       "UpdateTrafficPolicyInstanceResponse",
-      Schemas.UpdateTrafficPolicyInstanceResponse,
+      UpdateTrafficPolicyInstanceResponse,
     ),
     errors: [
       route53ErrorConflictingTypes,
@@ -3149,96 +3825,110 @@ const updateTrafficPolicyInstanceOperation = () =>
       route53ErrorNoSuchTrafficPolicyInstance,
       route53ErrorPriorRequestNotComplete,
     ],
-    readErrorDocument: AwsXml.readWrappedRestXmlErrorDocument,
+    readErrorDocument: readWrappedRestXmlErrorDocument,
   }) as const;
 
 /** Activates a key-signing key (KSK) so that it can be used for signing by DNSSEC. This operation changes the KSK status to ACTIVE. */
 export const makeActivateKeySigningKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(activateKeySigningKeyOperation()),
   );
 
 /** Associates an Amazon VPC with a private hosted zone. */
 export const makeAssociateVPCWithHostedZone = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(associateVPCWithHostedZoneOperation()),
   );
 
 /** Creates, changes, or deletes CIDR blocks within a collection. Contains authoritative IP information mapping blocks to one or multiple locations. */
 export const makeChangeCidrCollection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(changeCidrCollectionOperation()),
   );
 
 /** Creates, changes, or deletes a resource record set, which contains authoritative DNS information for a specified domain name or subdomain name. For example, you can use ChangeResourceRecordSets to create a resource record set that routes traffic for test.example.com to a web server that has an IP address of 192.0.2.44. */
 export const makeChangeResourceRecordSets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(changeResourceRecordSetsOperation()),
   );
 
-/** Adds, edits, or deletes tags for a health check or a hosted zone. */
+/** Adds, edits, or deletes tags for a health check, a health check source, or a hosted zone. */
 export const makeChangeTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(changeTagsForResourceOperation()),
   );
 
 /** Creates a CIDR collection in the current Amazon Web Services account. */
 export const makeCreateCidrCollection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(createCidrCollectionOperation()),
   );
 
 /** Creates a new health check. */
 export const makeCreateHealthCheck = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(createHealthCheckOperation()),
+  );
+
+/** Creates a health check source, which defines the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends private endpoint health check requests. To use this operation, you must have the route53:CreateHealthCheckSource permission. You must also have permission to create a service-linked role. */
+export const makeCreateHealthCheckSource = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(createHealthCheckSourceOperation()),
   );
 
 /** Creates a new public or private hosted zone. You create records in a public hosted zone to define how you want to route traffic on the internet for a domain, such as example.com, and its subdomains (apex.example.com, acme.example.com). You create records in a private hosted zone to define how you want to route traffic for a domain and its subdomains within one or more Amazon Virtual Private Clouds (Amazon VPCs). */
 export const makeCreateHostedZone = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(createHostedZoneOperation()),
   );
 
 /** Creates a new key-signing key (KSK) associated with a hosted zone. You can only have two KSKs per hosted zone. */
 export const makeCreateKeySigningKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(createKeySigningKeyOperation()),
   );
 
 /** Creates a configuration for DNS query logging. After you create a query logging configuration, Amazon Route 53 begins to publish log data to an Amazon CloudWatch Logs log group. */
 export const makeCreateQueryLoggingConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(createQueryLoggingConfigOperation()),
+  );
+
+/** Creates one or more resource record set protections in a hosted zone. A protection applies to every resource record set in the hosted zone that has the specified name and type. While a protection exists, Route 53 rejects any ChangeResourceRecordSets request that creates, updates, or deletes a resource record set with that name and type, and returns an InvalidChangeBatch error. To change a protected resource record set, first delete its protection by using DeleteResourceRecordSetProtections. */
+export const makeCreateResourceRecordSetProtections = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(
+      createResourceRecordSetProtectionsOperation(),
+    ),
   );
 
 /** Creates a delegation set (a group of four name servers) that can be reused by multiple hosted zones that were created by the same Amazon Web Services account. */
 export const makeCreateReusableDelegationSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(createReusableDelegationSetOperation()),
   );
 
 /** Creates a traffic policy, which you use to create multiple DNS resource record sets for one domain name (such as example.com) or one subdomain name (such as www.example.com). */
 export const makeCreateTrafficPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(createTrafficPolicyOperation()),
   );
 
 /** Creates resource record sets in a specified hosted zone based on the settings in a specified traffic policy version. In addition, CreateTrafficPolicyInstance associates the resource record sets with a specified domain name (such as example.com) or subdomain name (such as www.example.com). Amazon Route 53 responds to DNS queries for the domain or subdomain name by using the resource record sets that CreateTrafficPolicyInstance created. */
 export const makeCreateTrafficPolicyInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(createTrafficPolicyInstanceOperation()),
   );
 
 /** Creates a new version of an existing traffic policy. When you create a new version of a traffic policy, you specify the ID of the traffic policy that you want to update and a JSON-formatted document that describes the new version. You use traffic policies to create multiple DNS resource record sets for one domain name (such as example.com) or one subdomain name (such as www.example.com). You can create a maximum of 1000 versions of a traffic policy. If you reach the limit and need to create another version, you'll need to start a new traffic policy. */
 export const makeCreateTrafficPolicyVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(createTrafficPolicyVersionOperation()),
   );
 
 /** Authorizes the Amazon Web Services account that created a specified VPC to submit an AssociateVPCWithHostedZone request to associate the VPC with a specified hosted zone that was created by a different account. To submit a CreateVPCAssociationAuthorization request, you must use the account that created the hosted zone. After you authorize the association, use the account that created the VPC to submit an AssociateVPCWithHostedZone request. */
 export const makeCreateVPCAssociationAuthorization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(
       createVPCAssociationAuthorizationOperation(),
     ),
@@ -3246,61 +3936,75 @@ export const makeCreateVPCAssociationAuthorization = () =>
 
 /** Deactivates a key-signing key (KSK) so that it will not be used for signing by DNSSEC. This operation changes the KSK status to INACTIVE. */
 export const makeDeactivateKeySigningKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(deactivateKeySigningKeyOperation()),
   );
 
 /** Deletes a CIDR collection in the current Amazon Web Services account. The collection must be empty before it can be deleted. */
 export const makeDeleteCidrCollection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(deleteCidrCollectionOperation()),
   );
 
 /** Deletes a health check. */
 export const makeDeleteHealthCheck = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(deleteHealthCheckOperation()),
+  );
+
+/** Deletes a health check source. Before you delete a health check source, delete or update any health checks that reference it. Otherwise, the request fails with InvalidInput. The request also fails with InvalidInput if the status of the health check source is CREATE_PENDING or CREATE_IN_PROGRESS. Wait until the status is CREATE_COMPLETED or CREATE_FAILED, and then try again. */
+export const makeDeleteHealthCheckSource = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(deleteHealthCheckSourceOperation()),
   );
 
 /** Deletes a hosted zone. */
 export const makeDeleteHostedZone = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(deleteHostedZoneOperation()),
   );
 
 /** Deletes a key-signing key (KSK). Before you can delete a KSK, you must deactivate it. The KSK must be deactivated before you can delete it regardless of whether the hosted zone is enabled for DNSSEC signing. */
 export const makeDeleteKeySigningKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(deleteKeySigningKeyOperation()),
   );
 
 /** Deletes a configuration for DNS query logging. If you delete a configuration, Amazon Route 53 stops sending query logs to CloudWatch Logs. Route 53 doesn't delete any logs that are already in CloudWatch Logs. */
 export const makeDeleteQueryLoggingConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(deleteQueryLoggingConfigOperation()),
+  );
+
+/** Deletes one or more resource record set protections from a hosted zone. After a protection is deleted, you can change the resource record sets that have that name and type by using ChangeResourceRecordSets. */
+export const makeDeleteResourceRecordSetProtections = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(
+      deleteResourceRecordSetProtectionsOperation(),
+    ),
   );
 
 /** Deletes a reusable delegation set. */
 export const makeDeleteReusableDelegationSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(deleteReusableDelegationSetOperation()),
   );
 
 /** Deletes a traffic policy. */
 export const makeDeleteTrafficPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(deleteTrafficPolicyOperation()),
   );
 
 /** Deletes a traffic policy instance and all of the resource record sets that Amazon Route 53 created when you created the instance. */
 export const makeDeleteTrafficPolicyInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(deleteTrafficPolicyInstanceOperation()),
   );
 
 /** Removes authorization to submit an AssociateVPCWithHostedZone request to associate a specified VPC with a hosted zone that was created by a different account. You must use the account that created the hosted zone to submit a DeleteVPCAssociationAuthorization request. */
 export const makeDeleteVPCAssociationAuthorization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(
       deleteVPCAssociationAuthorizationOperation(),
     ),
@@ -3308,225 +4012,269 @@ export const makeDeleteVPCAssociationAuthorization = () =>
 
 /** Disables DNSSEC signing in a specific hosted zone. This action does not deactivate any key-signing keys (KSKs) that are active in the hosted zone. */
 export const makeDisableHostedZoneDNSSEC = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(disableHostedZoneDNSSECOperation()),
   );
 
 /** Disassociates an Amazon Virtual Private Cloud (Amazon VPC) from an Amazon Route 53 private hosted zone. Note the following: */
 export const makeDisassociateVPCFromHostedZone = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(disassociateVPCFromHostedZoneOperation()),
   );
 
 /** Enables DNSSEC signing in a specific hosted zone. */
 export const makeEnableHostedZoneDNSSEC = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(enableHostedZoneDNSSECOperation()),
   );
 
 /** Gets the specified limit for the current account, for example, the maximum number of health checks that you can create using the account. */
 export const makeGetAccountLimit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getAccountLimitOperation()),
   );
 
 /** Returns the current status of a change batch request. The status is one of the following values: */
 export const makeGetChange = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getChangeOperation()),
   );
 
 /** Route 53 does not perform authorization for this API because it retrieves information that is already available to the public. */
 export const makeGetCheckerIpRanges = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getCheckerIpRangesOperation()),
   );
 
 /** Returns information about DNSSEC for a specific hosted zone, including the key-signing keys (KSKs) in the hosted zone. */
 export const makeGetDNSSEC = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getDNSSECOperation()),
   );
 
 /** Gets information about whether a specified geographic location is supported for Amazon Route 53 geolocation resource record sets. */
 export const makeGetGeoLocation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getGeoLocationOperation()),
   );
 
 /** Gets information about a specified health check. */
 export const makeGetHealthCheck = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getHealthCheckOperation()),
   );
 
 /** Retrieves the number of health checks that are associated with the current Amazon Web Services account. */
 export const makeGetHealthCheckCount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getHealthCheckCountOperation()),
   );
 
 /** Gets the reason that a specified health check failed most recently. */
 export const makeGetHealthCheckLastFailureReason = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(
       getHealthCheckLastFailureReasonOperation(),
     ),
   );
 
+/** Gets information about a specified health check source, including its status and the virtual private cloud (VPC), subnets, and security groups that it uses. */
+export const makeGetHealthCheckSource = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(getHealthCheckSourceOperation()),
+  );
+
 /** Gets status of a specified health check. */
 export const makeGetHealthCheckStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getHealthCheckStatusOperation()),
   );
 
 /** Gets information about a specified hosted zone including the four name servers assigned to the hosted zone. */
 export const makeGetHostedZone = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getHostedZoneOperation()),
+  );
+
+/** Returns one change batch from the change history of a hosted zone, including every change in the batch. Each resource record set is in the same form that ListResourceRecordSets returns. For example, the name is in lowercase and ends with a dot. For an UPSERT or a DELETE, the response doesn't contain the values that the resource record set had before the change. */
+export const makeGetHostedZoneChangeBatch = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(getHostedZoneChangeBatchOperation()),
   );
 
 /** Retrieves the number of hosted zones that are associated with the current Amazon Web Services account. */
 export const makeGetHostedZoneCount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getHostedZoneCountOperation()),
   );
 
 /** Gets the specified limit for a specified hosted zone, for example, the maximum number of records that you can create in the hosted zone. */
 export const makeGetHostedZoneLimit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getHostedZoneLimitOperation()),
   );
 
 /** Gets information about a specified configuration for DNS query logging. */
 export const makeGetQueryLoggingConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getQueryLoggingConfigOperation()),
   );
 
 /** Retrieves information about a specified reusable delegation set, including the four name servers that are assigned to the delegation set. */
 export const makeGetReusableDelegationSet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getReusableDelegationSetOperation()),
   );
 
 /** Gets the maximum number of hosted zones that you can associate with the specified reusable delegation set. */
 export const makeGetReusableDelegationSetLimit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getReusableDelegationSetLimitOperation()),
   );
 
 /** Gets information about a specific traffic policy version. */
 export const makeGetTrafficPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getTrafficPolicyOperation()),
   );
 
 /** Gets information about a specified traffic policy instance. */
 export const makeGetTrafficPolicyInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getTrafficPolicyInstanceOperation()),
   );
 
 /** Gets the number of traffic policy instances that are associated with the current Amazon Web Services account. */
 export const makeGetTrafficPolicyInstanceCount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(getTrafficPolicyInstanceCountOperation()),
   );
 
 /** Returns a paginated list of location objects and their CIDR blocks. This call returns one page. Use listCidrBlocksPages to read subsequent pages. */
 export const makeListCidrBlocks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listCidrBlocksOperation()),
   );
 
 /** Returns a paginated list of CIDR collections in the Amazon Web Services account (metadata only). This call returns one page. Use listCidrCollectionsPages to read subsequent pages. */
 export const makeListCidrCollections = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listCidrCollectionsOperation()),
   );
 
 /** Returns a paginated list of CIDR locations for the given collection (metadata only, does not include CIDR blocks). This call returns one page. Use listCidrLocationsPages to read subsequent pages. */
 export const makeListCidrLocations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listCidrLocationsOperation()),
   );
 
 /** Retrieves a list of supported geographic locations. */
 export const makeListGeoLocations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listGeoLocationsOperation()),
+  );
+
+/** Retrieves a list of the health check sources that are associated with the current Amazon Web Services account. This call returns one page. Use listHealthCheckSourcesPages to read subsequent pages. */
+export const makeListHealthCheckSources = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(listHealthCheckSourcesOperation()),
   );
 
 /** Retrieve a list of the health checks that are associated with the current Amazon Web Services account. This call returns one page. Use listHealthChecksPages to read subsequent pages. */
 export const makeListHealthChecks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listHealthChecksOperation()),
+  );
+
+/** Retrieves a list of the health checks that use a specified health check source. This call returns one page. Use listHealthChecksBySourcePages to read subsequent pages. */
+export const makeListHealthChecksBySource = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(listHealthChecksBySourceOperation()),
+  );
+
+/** Lists the change batches in an Amazon Route 53 hosted zone. For each change batch, the response contains its change ID, the operation that submitted it, and when and by whom it was submitted. It also contains the request ID, the comment if there is one, and the number of changes. Use this list to review who changed the hosted zone and when. This call returns one page. Use listHostedZoneChangeBatchesPages to read subsequent pages. */
+export const makeListHostedZoneChangeBatches = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(listHostedZoneChangeBatchesOperation()),
   );
 
 /** Retrieves a list of the public and private hosted zones that are associated with the current Amazon Web Services account. The response includes a HostedZones child element for each hosted zone. This call returns one page. Use listHostedZonesPages to read subsequent pages. */
 export const makeListHostedZones = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listHostedZonesOperation()),
   );
 
 /** Retrieves a list of your hosted zones in lexicographic order. The response includes a HostedZones child element for each hosted zone created by the current Amazon Web Services account. */
 export const makeListHostedZonesByName = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listHostedZonesByNameOperation()),
   );
 
-/** Lists all the private hosted zones that a specified VPC is associated with, regardless of which Amazon Web Services account or Amazon Web Services service owns the hosted zones. The HostedZoneOwner structure in the response contains one of the following values: */
+/** Lists all the private hosted zones that a specified VPC is associated with, regardless of which Amazon Web Services account or Amazon Web Services service owns the hosted zones. The HostedZoneOwner structure in the response contains one of the following values: This call returns one page. Use listHostedZonesByVPCPages to read subsequent pages. */
 export const makeListHostedZonesByVPC = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listHostedZonesByVPCOperation()),
   );
 
 /** Lists the configurations for DNS query logging that are associated with the current Amazon Web Services account or the configuration that is associated with a specified hosted zone. This call returns one page. Use listQueryLoggingConfigsPages to read subsequent pages. */
 export const makeListQueryLoggingConfigs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listQueryLoggingConfigsOperation()),
+  );
+
+/** Lists the individual changes in the change history of a hosted zone. Each entry is one change, with the full resource record set that the change wrote or deleted. To list only the changes to the resource record sets that have a specific name and type, specify RecordName and RecordType. Weighted, latency, and other resource record sets that have the same name and type appear as separate entries, each with its SetIdentifier. This call returns one page. Use listResourceRecordSetChangesPages to read subsequent pages. */
+export const makeListResourceRecordSetChanges = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(listResourceRecordSetChangesOperation()),
+  );
+
+/** Lists the resource record set protections in a hosted zone. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listResourceRecordSetProtectionsPages to read subsequent pages. */
+export const makeListResourceRecordSetProtections = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(
+      listResourceRecordSetProtectionsOperation(),
+    ),
   );
 
 /** Lists the resource record sets in a specified hosted zone. */
 export const makeListResourceRecordSets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listResourceRecordSetsOperation()),
   );
 
 /** Retrieves a list of the reusable delegation sets that are associated with the current Amazon Web Services account. */
 export const makeListReusableDelegationSets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listReusableDelegationSetsOperation()),
   );
 
 /** Lists tags for one health check or hosted zone. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listTagsForResourceOperation()),
   );
 
 /** Lists tags for up to 10 health checks or hosted zones. */
 export const makeListTagsForResources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listTagsForResourcesOperation()),
   );
 
 /** Gets information about the latest version for every traffic policy that is associated with the current Amazon Web Services account. Policies are listed in the order that they were created in. */
 export const makeListTrafficPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listTrafficPoliciesOperation()),
   );
 
 /** Gets information about the traffic policy instances that you created by using the current Amazon Web Services account. */
 export const makeListTrafficPolicyInstances = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listTrafficPolicyInstancesOperation()),
   );
 
 /** Gets information about the traffic policy instances that you created in a specified hosted zone. */
 export const makeListTrafficPolicyInstancesByHostedZone = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(
       listTrafficPolicyInstancesByHostedZoneOperation(),
     ),
@@ -3534,7 +4282,7 @@ export const makeListTrafficPolicyInstancesByHostedZone = () =>
 
 /** Gets information about the traffic policy instances that you created by using a specify traffic policy version. */
 export const makeListTrafficPolicyInstancesByPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(
       listTrafficPolicyInstancesByPolicyOperation(),
     ),
@@ -3542,13 +4290,13 @@ export const makeListTrafficPolicyInstancesByPolicy = () =>
 
 /** Gets information about all of the versions for a specified traffic policy. */
 export const makeListTrafficPolicyVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(listTrafficPolicyVersionsOperation()),
   );
 
 /** Gets a list of the VPCs that were created by other accounts and that can be associated with a specified hosted zone because you've submitted one or more CreateVPCAssociationAuthorization requests. */
 export const makeListVPCAssociationAuthorizations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(
       listVPCAssociationAuthorizationsOperation(),
     ),
@@ -3556,283 +4304,353 @@ export const makeListVPCAssociationAuthorizations = () =>
 
 /** Gets the value that Amazon Route 53 returns in response to a DNS request for a specified record name and type. You can optionally specify the IP address of a DNS resolver, an EDNS0 client subnet IP address, and a subnet mask. */
 export const makeTestDNSAnswer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(testDNSAnswerOperation()),
   );
 
 /** Updates an existing health check. Note that some values can't be updated. */
 export const makeUpdateHealthCheck = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(updateHealthCheckOperation()),
   );
 
 /** Updates the comment for a specified hosted zone. */
 export const makeUpdateHostedZoneComment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(updateHostedZoneCommentOperation()),
   );
 
-/** Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery. */
+/** Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery and public DNS fallback. */
 export const makeUpdateHostedZoneFeatures = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(updateHostedZoneFeaturesOperation()),
+  );
+
+/** Changes the tier of a hosted zone. The tier determines which features the hosted zone includes and which optional features you can turn on. For pricing information, see Amazon Route 53 pricing on the AWS website. */
+export const makeUpdateHostedZoneTier = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53Service)(updateHostedZoneTierOperation()),
   );
 
 /** Updates the comment for a specified traffic policy version. */
 export const makeUpdateTrafficPolicyComment = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(updateTrafficPolicyCommentOperation()),
   );
 
 /** After you submit a UpdateTrafficPolicyInstance request, there's a brief delay while Route 53 creates the resource record sets that are specified in the traffic policy definition. Use GetTrafficPolicyInstance with the id of updated traffic policy instance confirm that the UpdateTrafficPolicyInstance request completed successfully. For more information, see the State response element. */
 export const makeUpdateTrafficPolicyInstance = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53Service)(updateTrafficPolicyInstanceOperation()),
   );
 
 /** The makeRoute53Client Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeRoute53Client = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(route53Service);
-    const bindOperationPages = aws.bindOperationPages(route53Service);
-    const listCidrBlocksOperationDefinition = listCidrBlocksOperation();
-    const listCidrCollectionsOperationDefinition =
-      listCidrCollectionsOperation();
-    const listCidrLocationsOperationDefinition = listCidrLocationsOperation();
-    const listHealthChecksOperationDefinition = listHealthChecksOperation();
-    const listHostedZonesOperationDefinition = listHostedZonesOperation();
-    const listQueryLoggingConfigsOperationDefinition =
-      listQueryLoggingConfigsOperation();
-    return {
-      /** Activates a key-signing key (KSK) so that it can be used for signing by DNSSEC. This operation changes the KSK status to ACTIVE. */
-      activateKeySigningKey: bindOperation(activateKeySigningKeyOperation()),
-      /** Associates an Amazon VPC with a private hosted zone. */
-      associateVPCWithHostedZone: bindOperation(
-        associateVPCWithHostedZoneOperation(),
-      ),
-      /** Creates, changes, or deletes CIDR blocks within a collection. Contains authoritative IP information mapping blocks to one or multiple locations. */
-      changeCidrCollection: bindOperation(changeCidrCollectionOperation()),
-      /** Creates, changes, or deletes a resource record set, which contains authoritative DNS information for a specified domain name or subdomain name. For example, you can use ChangeResourceRecordSets to create a resource record set that routes traffic for test.example.com to a web server that has an IP address of 192.0.2.44. */
-      changeResourceRecordSets: bindOperation(
-        changeResourceRecordSetsOperation(),
-      ),
-      /** Adds, edits, or deletes tags for a health check or a hosted zone. */
-      changeTagsForResource: bindOperation(changeTagsForResourceOperation()),
-      /** Creates a CIDR collection in the current Amazon Web Services account. */
-      createCidrCollection: bindOperation(createCidrCollectionOperation()),
-      /** Creates a new health check. */
-      createHealthCheck: bindOperation(createHealthCheckOperation()),
-      /** Creates a new public or private hosted zone. You create records in a public hosted zone to define how you want to route traffic on the internet for a domain, such as example.com, and its subdomains (apex.example.com, acme.example.com). You create records in a private hosted zone to define how you want to route traffic for a domain and its subdomains within one or more Amazon Virtual Private Clouds (Amazon VPCs). */
-      createHostedZone: bindOperation(createHostedZoneOperation()),
-      /** Creates a new key-signing key (KSK) associated with a hosted zone. You can only have two KSKs per hosted zone. */
-      createKeySigningKey: bindOperation(createKeySigningKeyOperation()),
-      /** Creates a configuration for DNS query logging. After you create a query logging configuration, Amazon Route 53 begins to publish log data to an Amazon CloudWatch Logs log group. */
-      createQueryLoggingConfig: bindOperation(
-        createQueryLoggingConfigOperation(),
-      ),
-      /** Creates a delegation set (a group of four name servers) that can be reused by multiple hosted zones that were created by the same Amazon Web Services account. */
-      createReusableDelegationSet: bindOperation(
-        createReusableDelegationSetOperation(),
-      ),
-      /** Creates a traffic policy, which you use to create multiple DNS resource record sets for one domain name (such as example.com) or one subdomain name (such as www.example.com). */
-      createTrafficPolicy: bindOperation(createTrafficPolicyOperation()),
-      /** Creates resource record sets in a specified hosted zone based on the settings in a specified traffic policy version. In addition, CreateTrafficPolicyInstance associates the resource record sets with a specified domain name (such as example.com) or subdomain name (such as www.example.com). Amazon Route 53 responds to DNS queries for the domain or subdomain name by using the resource record sets that CreateTrafficPolicyInstance created. */
-      createTrafficPolicyInstance: bindOperation(
-        createTrafficPolicyInstanceOperation(),
-      ),
-      /** Creates a new version of an existing traffic policy. When you create a new version of a traffic policy, you specify the ID of the traffic policy that you want to update and a JSON-formatted document that describes the new version. You use traffic policies to create multiple DNS resource record sets for one domain name (such as example.com) or one subdomain name (such as www.example.com). You can create a maximum of 1000 versions of a traffic policy. If you reach the limit and need to create another version, you'll need to start a new traffic policy. */
-      createTrafficPolicyVersion: bindOperation(
-        createTrafficPolicyVersionOperation(),
-      ),
-      /** Authorizes the Amazon Web Services account that created a specified VPC to submit an AssociateVPCWithHostedZone request to associate the VPC with a specified hosted zone that was created by a different account. To submit a CreateVPCAssociationAuthorization request, you must use the account that created the hosted zone. After you authorize the association, use the account that created the VPC to submit an AssociateVPCWithHostedZone request. */
-      createVPCAssociationAuthorization: bindOperation(
-        createVPCAssociationAuthorizationOperation(),
-      ),
-      /** Deactivates a key-signing key (KSK) so that it will not be used for signing by DNSSEC. This operation changes the KSK status to INACTIVE. */
-      deactivateKeySigningKey: bindOperation(
-        deactivateKeySigningKeyOperation(),
-      ),
-      /** Deletes a CIDR collection in the current Amazon Web Services account. The collection must be empty before it can be deleted. */
-      deleteCidrCollection: bindOperation(deleteCidrCollectionOperation()),
-      /** Deletes a health check. */
-      deleteHealthCheck: bindOperation(deleteHealthCheckOperation()),
-      /** Deletes a hosted zone. */
-      deleteHostedZone: bindOperation(deleteHostedZoneOperation()),
-      /** Deletes a key-signing key (KSK). Before you can delete a KSK, you must deactivate it. The KSK must be deactivated before you can delete it regardless of whether the hosted zone is enabled for DNSSEC signing. */
-      deleteKeySigningKey: bindOperation(deleteKeySigningKeyOperation()),
-      /** Deletes a configuration for DNS query logging. If you delete a configuration, Amazon Route 53 stops sending query logs to CloudWatch Logs. Route 53 doesn't delete any logs that are already in CloudWatch Logs. */
-      deleteQueryLoggingConfig: bindOperation(
-        deleteQueryLoggingConfigOperation(),
-      ),
-      /** Deletes a reusable delegation set. */
-      deleteReusableDelegationSet: bindOperation(
-        deleteReusableDelegationSetOperation(),
-      ),
-      /** Deletes a traffic policy. */
-      deleteTrafficPolicy: bindOperation(deleteTrafficPolicyOperation()),
-      /** Deletes a traffic policy instance and all of the resource record sets that Amazon Route 53 created when you created the instance. */
-      deleteTrafficPolicyInstance: bindOperation(
-        deleteTrafficPolicyInstanceOperation(),
-      ),
-      /** Removes authorization to submit an AssociateVPCWithHostedZone request to associate a specified VPC with a hosted zone that was created by a different account. You must use the account that created the hosted zone to submit a DeleteVPCAssociationAuthorization request. */
-      deleteVPCAssociationAuthorization: bindOperation(
-        deleteVPCAssociationAuthorizationOperation(),
-      ),
-      /** Disables DNSSEC signing in a specific hosted zone. This action does not deactivate any key-signing keys (KSKs) that are active in the hosted zone. */
-      disableHostedZoneDNSSEC: bindOperation(
-        disableHostedZoneDNSSECOperation(),
-      ),
-      /** Disassociates an Amazon Virtual Private Cloud (Amazon VPC) from an Amazon Route 53 private hosted zone. Note the following: */
-      disassociateVPCFromHostedZone: bindOperation(
-        disassociateVPCFromHostedZoneOperation(),
-      ),
-      /** Enables DNSSEC signing in a specific hosted zone. */
-      enableHostedZoneDNSSEC: bindOperation(enableHostedZoneDNSSECOperation()),
-      /** Gets the specified limit for the current account, for example, the maximum number of health checks that you can create using the account. */
-      getAccountLimit: bindOperation(getAccountLimitOperation()),
-      /** Returns the current status of a change batch request. The status is one of the following values: */
-      getChange: bindOperation(getChangeOperation()),
-      /** Route 53 does not perform authorization for this API because it retrieves information that is already available to the public. */
-      getCheckerIpRanges: bindOperation(getCheckerIpRangesOperation()),
-      /** Returns information about DNSSEC for a specific hosted zone, including the key-signing keys (KSKs) in the hosted zone. */
-      getDNSSEC: bindOperation(getDNSSECOperation()),
-      /** Gets information about whether a specified geographic location is supported for Amazon Route 53 geolocation resource record sets. */
-      getGeoLocation: bindOperation(getGeoLocationOperation()),
-      /** Gets information about a specified health check. */
-      getHealthCheck: bindOperation(getHealthCheckOperation()),
-      /** Retrieves the number of health checks that are associated with the current Amazon Web Services account. */
-      getHealthCheckCount: bindOperation(getHealthCheckCountOperation()),
-      /** Gets the reason that a specified health check failed most recently. */
-      getHealthCheckLastFailureReason: bindOperation(
-        getHealthCheckLastFailureReasonOperation(),
-      ),
-      /** Gets status of a specified health check. */
-      getHealthCheckStatus: bindOperation(getHealthCheckStatusOperation()),
-      /** Gets information about a specified hosted zone including the four name servers assigned to the hosted zone. */
-      getHostedZone: bindOperation(getHostedZoneOperation()),
-      /** Retrieves the number of hosted zones that are associated with the current Amazon Web Services account. */
-      getHostedZoneCount: bindOperation(getHostedZoneCountOperation()),
-      /** Gets the specified limit for a specified hosted zone, for example, the maximum number of records that you can create in the hosted zone. */
-      getHostedZoneLimit: bindOperation(getHostedZoneLimitOperation()),
-      /** Gets information about a specified configuration for DNS query logging. */
-      getQueryLoggingConfig: bindOperation(getQueryLoggingConfigOperation()),
-      /** Retrieves information about a specified reusable delegation set, including the four name servers that are assigned to the delegation set. */
-      getReusableDelegationSet: bindOperation(
-        getReusableDelegationSetOperation(),
-      ),
-      /** Gets the maximum number of hosted zones that you can associate with the specified reusable delegation set. */
-      getReusableDelegationSetLimit: bindOperation(
-        getReusableDelegationSetLimitOperation(),
-      ),
-      /** Gets information about a specific traffic policy version. */
-      getTrafficPolicy: bindOperation(getTrafficPolicyOperation()),
-      /** Gets information about a specified traffic policy instance. */
-      getTrafficPolicyInstance: bindOperation(
-        getTrafficPolicyInstanceOperation(),
-      ),
-      /** Gets the number of traffic policy instances that are associated with the current Amazon Web Services account. */
-      getTrafficPolicyInstanceCount: bindOperation(
-        getTrafficPolicyInstanceCountOperation(),
-      ),
-      /** Returns a paginated list of location objects and their CIDR blocks. This call returns one page. Use listCidrBlocksPages to read subsequent pages. */
-      listCidrBlocks: bindOperation(listCidrBlocksOperationDefinition),
-      /** Returns a paginated list of CIDR collections in the Amazon Web Services account (metadata only). This call returns one page. Use listCidrCollectionsPages to read subsequent pages. */
-      listCidrCollections: bindOperation(
-        listCidrCollectionsOperationDefinition,
-      ),
-      /** Returns a paginated list of CIDR locations for the given collection (metadata only, does not include CIDR blocks). This call returns one page. Use listCidrLocationsPages to read subsequent pages. */
-      listCidrLocations: bindOperation(listCidrLocationsOperationDefinition),
-      /** Retrieves a list of supported geographic locations. */
-      listGeoLocations: bindOperation(listGeoLocationsOperation()),
-      /** Retrieve a list of the health checks that are associated with the current Amazon Web Services account. This call returns one page. Use listHealthChecksPages to read subsequent pages. */
-      listHealthChecks: bindOperation(listHealthChecksOperationDefinition),
-      /** Retrieves a list of the public and private hosted zones that are associated with the current Amazon Web Services account. The response includes a HostedZones child element for each hosted zone. This call returns one page. Use listHostedZonesPages to read subsequent pages. */
-      listHostedZones: bindOperation(listHostedZonesOperationDefinition),
-      /** Retrieves a list of your hosted zones in lexicographic order. The response includes a HostedZones child element for each hosted zone created by the current Amazon Web Services account. */
-      listHostedZonesByName: bindOperation(listHostedZonesByNameOperation()),
-      /** Lists all the private hosted zones that a specified VPC is associated with, regardless of which Amazon Web Services account or Amazon Web Services service owns the hosted zones. The HostedZoneOwner structure in the response contains one of the following values: */
-      listHostedZonesByVPC: bindOperation(listHostedZonesByVPCOperation()),
-      /** Lists the configurations for DNS query logging that are associated with the current Amazon Web Services account or the configuration that is associated with a specified hosted zone. This call returns one page. Use listQueryLoggingConfigsPages to read subsequent pages. */
-      listQueryLoggingConfigs: bindOperation(
-        listQueryLoggingConfigsOperationDefinition,
-      ),
-      /** Lists the resource record sets in a specified hosted zone. */
-      listResourceRecordSets: bindOperation(listResourceRecordSetsOperation()),
-      /** Retrieves a list of the reusable delegation sets that are associated with the current Amazon Web Services account. */
-      listReusableDelegationSets: bindOperation(
-        listReusableDelegationSetsOperation(),
-      ),
-      /** Lists tags for one health check or hosted zone. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists tags for up to 10 health checks or hosted zones. */
-      listTagsForResources: bindOperation(listTagsForResourcesOperation()),
-      /** Gets information about the latest version for every traffic policy that is associated with the current Amazon Web Services account. Policies are listed in the order that they were created in. */
-      listTrafficPolicies: bindOperation(listTrafficPoliciesOperation()),
-      /** Gets information about the traffic policy instances that you created by using the current Amazon Web Services account. */
-      listTrafficPolicyInstances: bindOperation(
-        listTrafficPolicyInstancesOperation(),
-      ),
-      /** Gets information about the traffic policy instances that you created in a specified hosted zone. */
-      listTrafficPolicyInstancesByHostedZone: bindOperation(
-        listTrafficPolicyInstancesByHostedZoneOperation(),
-      ),
-      /** Gets information about the traffic policy instances that you created by using a specify traffic policy version. */
-      listTrafficPolicyInstancesByPolicy: bindOperation(
-        listTrafficPolicyInstancesByPolicyOperation(),
-      ),
-      /** Gets information about all of the versions for a specified traffic policy. */
-      listTrafficPolicyVersions: bindOperation(
-        listTrafficPolicyVersionsOperation(),
-      ),
-      /** Gets a list of the VPCs that were created by other accounts and that can be associated with a specified hosted zone because you've submitted one or more CreateVPCAssociationAuthorization requests. */
-      listVPCAssociationAuthorizations: bindOperation(
-        listVPCAssociationAuthorizationsOperation(),
-      ),
-      /** Gets the value that Amazon Route 53 returns in response to a DNS request for a specified record name and type. You can optionally specify the IP address of a DNS resolver, an EDNS0 client subnet IP address, and a subnet mask. */
-      testDNSAnswer: bindOperation(testDNSAnswerOperation()),
-      /** Updates an existing health check. Note that some values can't be updated. */
-      updateHealthCheck: bindOperation(updateHealthCheckOperation()),
-      /** Updates the comment for a specified hosted zone. */
-      updateHostedZoneComment: bindOperation(
-        updateHostedZoneCommentOperation(),
-      ),
-      /** Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery. */
-      updateHostedZoneFeatures: bindOperation(
-        updateHostedZoneFeaturesOperation(),
-      ),
-      /** Updates the comment for a specified traffic policy version. */
-      updateTrafficPolicyComment: bindOperation(
-        updateTrafficPolicyCommentOperation(),
-      ),
-      /** After you submit a UpdateTrafficPolicyInstance request, there's a brief delay while Route 53 creates the resource record sets that are specified in the traffic policy definition. Use GetTrafficPolicyInstance with the id of updated traffic policy instance confirm that the UpdateTrafficPolicyInstance request completed successfully. For more information, see the State response element. */
-      updateTrafficPolicyInstance: bindOperation(
-        updateTrafficPolicyInstanceOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCidrBlocksPages: bindOperationPages(
-        listCidrBlocksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCidrCollectionsPages: bindOperationPages(
-        listCidrCollectionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCidrLocationsPages: bindOperationPages(
-        listCidrLocationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listHealthChecksPages: bindOperationPages(
-        listHealthChecksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listHostedZonesPages: bindOperationPages(
-        listHostedZonesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listQueryLoggingConfigsPages: bindOperationPages(
-        listQueryLoggingConfigsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeRoute53Client = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(route53Service);
+  const bindOperationPages = aws.bindOperationPages(route53Service);
+  const listCidrBlocksOperationDefinition = listCidrBlocksOperation();
+  const listCidrCollectionsOperationDefinition = listCidrCollectionsOperation();
+  const listCidrLocationsOperationDefinition = listCidrLocationsOperation();
+  const listHealthCheckSourcesOperationDefinition =
+    listHealthCheckSourcesOperation();
+  const listHealthChecksOperationDefinition = listHealthChecksOperation();
+  const listHealthChecksBySourceOperationDefinition =
+    listHealthChecksBySourceOperation();
+  const listHostedZoneChangeBatchesOperationDefinition =
+    listHostedZoneChangeBatchesOperation();
+  const listHostedZonesOperationDefinition = listHostedZonesOperation();
+  const listHostedZonesByVPCOperationDefinition =
+    listHostedZonesByVPCOperation();
+  const listQueryLoggingConfigsOperationDefinition =
+    listQueryLoggingConfigsOperation();
+  const listResourceRecordSetChangesOperationDefinition =
+    listResourceRecordSetChangesOperation();
+  const listResourceRecordSetProtectionsOperationDefinition =
+    listResourceRecordSetProtectionsOperation();
+  return {
+    /** Activates a key-signing key (KSK) so that it can be used for signing by DNSSEC. This operation changes the KSK status to ACTIVE. */
+    activateKeySigningKey: bindOperation(activateKeySigningKeyOperation()),
+    /** Associates an Amazon VPC with a private hosted zone. */
+    associateVPCWithHostedZone: bindOperation(
+      associateVPCWithHostedZoneOperation(),
+    ),
+    /** Creates, changes, or deletes CIDR blocks within a collection. Contains authoritative IP information mapping blocks to one or multiple locations. */
+    changeCidrCollection: bindOperation(changeCidrCollectionOperation()),
+    /** Creates, changes, or deletes a resource record set, which contains authoritative DNS information for a specified domain name or subdomain name. For example, you can use ChangeResourceRecordSets to create a resource record set that routes traffic for test.example.com to a web server that has an IP address of 192.0.2.44. */
+    changeResourceRecordSets: bindOperation(
+      changeResourceRecordSetsOperation(),
+    ),
+    /** Adds, edits, or deletes tags for a health check, a health check source, or a hosted zone. */
+    changeTagsForResource: bindOperation(changeTagsForResourceOperation()),
+    /** Creates a CIDR collection in the current Amazon Web Services account. */
+    createCidrCollection: bindOperation(createCidrCollectionOperation()),
+    /** Creates a new health check. */
+    createHealthCheck: bindOperation(createHealthCheckOperation()),
+    /** Creates a health check source, which defines the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends private endpoint health check requests. To use this operation, you must have the route53:CreateHealthCheckSource permission. You must also have permission to create a service-linked role. */
+    createHealthCheckSource: bindOperation(createHealthCheckSourceOperation()),
+    /** Creates a new public or private hosted zone. You create records in a public hosted zone to define how you want to route traffic on the internet for a domain, such as example.com, and its subdomains (apex.example.com, acme.example.com). You create records in a private hosted zone to define how you want to route traffic for a domain and its subdomains within one or more Amazon Virtual Private Clouds (Amazon VPCs). */
+    createHostedZone: bindOperation(createHostedZoneOperation()),
+    /** Creates a new key-signing key (KSK) associated with a hosted zone. You can only have two KSKs per hosted zone. */
+    createKeySigningKey: bindOperation(createKeySigningKeyOperation()),
+    /** Creates a configuration for DNS query logging. After you create a query logging configuration, Amazon Route 53 begins to publish log data to an Amazon CloudWatch Logs log group. */
+    createQueryLoggingConfig: bindOperation(
+      createQueryLoggingConfigOperation(),
+    ),
+    /** Creates one or more resource record set protections in a hosted zone. A protection applies to every resource record set in the hosted zone that has the specified name and type. While a protection exists, Route 53 rejects any ChangeResourceRecordSets request that creates, updates, or deletes a resource record set with that name and type, and returns an InvalidChangeBatch error. To change a protected resource record set, first delete its protection by using DeleteResourceRecordSetProtections. */
+    createResourceRecordSetProtections: bindOperation(
+      createResourceRecordSetProtectionsOperation(),
+    ),
+    /** Creates a delegation set (a group of four name servers) that can be reused by multiple hosted zones that were created by the same Amazon Web Services account. */
+    createReusableDelegationSet: bindOperation(
+      createReusableDelegationSetOperation(),
+    ),
+    /** Creates a traffic policy, which you use to create multiple DNS resource record sets for one domain name (such as example.com) or one subdomain name (such as www.example.com). */
+    createTrafficPolicy: bindOperation(createTrafficPolicyOperation()),
+    /** Creates resource record sets in a specified hosted zone based on the settings in a specified traffic policy version. In addition, CreateTrafficPolicyInstance associates the resource record sets with a specified domain name (such as example.com) or subdomain name (such as www.example.com). Amazon Route 53 responds to DNS queries for the domain or subdomain name by using the resource record sets that CreateTrafficPolicyInstance created. */
+    createTrafficPolicyInstance: bindOperation(
+      createTrafficPolicyInstanceOperation(),
+    ),
+    /** Creates a new version of an existing traffic policy. When you create a new version of a traffic policy, you specify the ID of the traffic policy that you want to update and a JSON-formatted document that describes the new version. You use traffic policies to create multiple DNS resource record sets for one domain name (such as example.com) or one subdomain name (such as www.example.com). You can create a maximum of 1000 versions of a traffic policy. If you reach the limit and need to create another version, you'll need to start a new traffic policy. */
+    createTrafficPolicyVersion: bindOperation(
+      createTrafficPolicyVersionOperation(),
+    ),
+    /** Authorizes the Amazon Web Services account that created a specified VPC to submit an AssociateVPCWithHostedZone request to associate the VPC with a specified hosted zone that was created by a different account. To submit a CreateVPCAssociationAuthorization request, you must use the account that created the hosted zone. After you authorize the association, use the account that created the VPC to submit an AssociateVPCWithHostedZone request. */
+    createVPCAssociationAuthorization: bindOperation(
+      createVPCAssociationAuthorizationOperation(),
+    ),
+    /** Deactivates a key-signing key (KSK) so that it will not be used for signing by DNSSEC. This operation changes the KSK status to INACTIVE. */
+    deactivateKeySigningKey: bindOperation(deactivateKeySigningKeyOperation()),
+    /** Deletes a CIDR collection in the current Amazon Web Services account. The collection must be empty before it can be deleted. */
+    deleteCidrCollection: bindOperation(deleteCidrCollectionOperation()),
+    /** Deletes a health check. */
+    deleteHealthCheck: bindOperation(deleteHealthCheckOperation()),
+    /** Deletes a health check source. Before you delete a health check source, delete or update any health checks that reference it. Otherwise, the request fails with InvalidInput. The request also fails with InvalidInput if the status of the health check source is CREATE_PENDING or CREATE_IN_PROGRESS. Wait until the status is CREATE_COMPLETED or CREATE_FAILED, and then try again. */
+    deleteHealthCheckSource: bindOperation(deleteHealthCheckSourceOperation()),
+    /** Deletes a hosted zone. */
+    deleteHostedZone: bindOperation(deleteHostedZoneOperation()),
+    /** Deletes a key-signing key (KSK). Before you can delete a KSK, you must deactivate it. The KSK must be deactivated before you can delete it regardless of whether the hosted zone is enabled for DNSSEC signing. */
+    deleteKeySigningKey: bindOperation(deleteKeySigningKeyOperation()),
+    /** Deletes a configuration for DNS query logging. If you delete a configuration, Amazon Route 53 stops sending query logs to CloudWatch Logs. Route 53 doesn't delete any logs that are already in CloudWatch Logs. */
+    deleteQueryLoggingConfig: bindOperation(
+      deleteQueryLoggingConfigOperation(),
+    ),
+    /** Deletes one or more resource record set protections from a hosted zone. After a protection is deleted, you can change the resource record sets that have that name and type by using ChangeResourceRecordSets. */
+    deleteResourceRecordSetProtections: bindOperation(
+      deleteResourceRecordSetProtectionsOperation(),
+    ),
+    /** Deletes a reusable delegation set. */
+    deleteReusableDelegationSet: bindOperation(
+      deleteReusableDelegationSetOperation(),
+    ),
+    /** Deletes a traffic policy. */
+    deleteTrafficPolicy: bindOperation(deleteTrafficPolicyOperation()),
+    /** Deletes a traffic policy instance and all of the resource record sets that Amazon Route 53 created when you created the instance. */
+    deleteTrafficPolicyInstance: bindOperation(
+      deleteTrafficPolicyInstanceOperation(),
+    ),
+    /** Removes authorization to submit an AssociateVPCWithHostedZone request to associate a specified VPC with a hosted zone that was created by a different account. You must use the account that created the hosted zone to submit a DeleteVPCAssociationAuthorization request. */
+    deleteVPCAssociationAuthorization: bindOperation(
+      deleteVPCAssociationAuthorizationOperation(),
+    ),
+    /** Disables DNSSEC signing in a specific hosted zone. This action does not deactivate any key-signing keys (KSKs) that are active in the hosted zone. */
+    disableHostedZoneDNSSEC: bindOperation(disableHostedZoneDNSSECOperation()),
+    /** Disassociates an Amazon Virtual Private Cloud (Amazon VPC) from an Amazon Route 53 private hosted zone. Note the following: */
+    disassociateVPCFromHostedZone: bindOperation(
+      disassociateVPCFromHostedZoneOperation(),
+    ),
+    /** Enables DNSSEC signing in a specific hosted zone. */
+    enableHostedZoneDNSSEC: bindOperation(enableHostedZoneDNSSECOperation()),
+    /** Gets the specified limit for the current account, for example, the maximum number of health checks that you can create using the account. */
+    getAccountLimit: bindOperation(getAccountLimitOperation()),
+    /** Returns the current status of a change batch request. The status is one of the following values: */
+    getChange: bindOperation(getChangeOperation()),
+    /** Route 53 does not perform authorization for this API because it retrieves information that is already available to the public. */
+    getCheckerIpRanges: bindOperation(getCheckerIpRangesOperation()),
+    /** Returns information about DNSSEC for a specific hosted zone, including the key-signing keys (KSKs) in the hosted zone. */
+    getDNSSEC: bindOperation(getDNSSECOperation()),
+    /** Gets information about whether a specified geographic location is supported for Amazon Route 53 geolocation resource record sets. */
+    getGeoLocation: bindOperation(getGeoLocationOperation()),
+    /** Gets information about a specified health check. */
+    getHealthCheck: bindOperation(getHealthCheckOperation()),
+    /** Retrieves the number of health checks that are associated with the current Amazon Web Services account. */
+    getHealthCheckCount: bindOperation(getHealthCheckCountOperation()),
+    /** Gets the reason that a specified health check failed most recently. */
+    getHealthCheckLastFailureReason: bindOperation(
+      getHealthCheckLastFailureReasonOperation(),
+    ),
+    /** Gets information about a specified health check source, including its status and the virtual private cloud (VPC), subnets, and security groups that it uses. */
+    getHealthCheckSource: bindOperation(getHealthCheckSourceOperation()),
+    /** Gets status of a specified health check. */
+    getHealthCheckStatus: bindOperation(getHealthCheckStatusOperation()),
+    /** Gets information about a specified hosted zone including the four name servers assigned to the hosted zone. */
+    getHostedZone: bindOperation(getHostedZoneOperation()),
+    /** Returns one change batch from the change history of a hosted zone, including every change in the batch. Each resource record set is in the same form that ListResourceRecordSets returns. For example, the name is in lowercase and ends with a dot. For an UPSERT or a DELETE, the response doesn't contain the values that the resource record set had before the change. */
+    getHostedZoneChangeBatch: bindOperation(
+      getHostedZoneChangeBatchOperation(),
+    ),
+    /** Retrieves the number of hosted zones that are associated with the current Amazon Web Services account. */
+    getHostedZoneCount: bindOperation(getHostedZoneCountOperation()),
+    /** Gets the specified limit for a specified hosted zone, for example, the maximum number of records that you can create in the hosted zone. */
+    getHostedZoneLimit: bindOperation(getHostedZoneLimitOperation()),
+    /** Gets information about a specified configuration for DNS query logging. */
+    getQueryLoggingConfig: bindOperation(getQueryLoggingConfigOperation()),
+    /** Retrieves information about a specified reusable delegation set, including the four name servers that are assigned to the delegation set. */
+    getReusableDelegationSet: bindOperation(
+      getReusableDelegationSetOperation(),
+    ),
+    /** Gets the maximum number of hosted zones that you can associate with the specified reusable delegation set. */
+    getReusableDelegationSetLimit: bindOperation(
+      getReusableDelegationSetLimitOperation(),
+    ),
+    /** Gets information about a specific traffic policy version. */
+    getTrafficPolicy: bindOperation(getTrafficPolicyOperation()),
+    /** Gets information about a specified traffic policy instance. */
+    getTrafficPolicyInstance: bindOperation(
+      getTrafficPolicyInstanceOperation(),
+    ),
+    /** Gets the number of traffic policy instances that are associated with the current Amazon Web Services account. */
+    getTrafficPolicyInstanceCount: bindOperation(
+      getTrafficPolicyInstanceCountOperation(),
+    ),
+    /** Returns a paginated list of location objects and their CIDR blocks. This call returns one page. Use listCidrBlocksPages to read subsequent pages. */
+    listCidrBlocks: bindOperation(listCidrBlocksOperationDefinition),
+    /** Returns a paginated list of CIDR collections in the Amazon Web Services account (metadata only). This call returns one page. Use listCidrCollectionsPages to read subsequent pages. */
+    listCidrCollections: bindOperation(listCidrCollectionsOperationDefinition),
+    /** Returns a paginated list of CIDR locations for the given collection (metadata only, does not include CIDR blocks). This call returns one page. Use listCidrLocationsPages to read subsequent pages. */
+    listCidrLocations: bindOperation(listCidrLocationsOperationDefinition),
+    /** Retrieves a list of supported geographic locations. */
+    listGeoLocations: bindOperation(listGeoLocationsOperation()),
+    /** Retrieves a list of the health check sources that are associated with the current Amazon Web Services account. This call returns one page. Use listHealthCheckSourcesPages to read subsequent pages. */
+    listHealthCheckSources: bindOperation(
+      listHealthCheckSourcesOperationDefinition,
+    ),
+    /** Retrieve a list of the health checks that are associated with the current Amazon Web Services account. This call returns one page. Use listHealthChecksPages to read subsequent pages. */
+    listHealthChecks: bindOperation(listHealthChecksOperationDefinition),
+    /** Retrieves a list of the health checks that use a specified health check source. This call returns one page. Use listHealthChecksBySourcePages to read subsequent pages. */
+    listHealthChecksBySource: bindOperation(
+      listHealthChecksBySourceOperationDefinition,
+    ),
+    /** Lists the change batches in an Amazon Route 53 hosted zone. For each change batch, the response contains its change ID, the operation that submitted it, and when and by whom it was submitted. It also contains the request ID, the comment if there is one, and the number of changes. Use this list to review who changed the hosted zone and when. This call returns one page. Use listHostedZoneChangeBatchesPages to read subsequent pages. */
+    listHostedZoneChangeBatches: bindOperation(
+      listHostedZoneChangeBatchesOperationDefinition,
+    ),
+    /** Retrieves a list of the public and private hosted zones that are associated with the current Amazon Web Services account. The response includes a HostedZones child element for each hosted zone. This call returns one page. Use listHostedZonesPages to read subsequent pages. */
+    listHostedZones: bindOperation(listHostedZonesOperationDefinition),
+    /** Retrieves a list of your hosted zones in lexicographic order. The response includes a HostedZones child element for each hosted zone created by the current Amazon Web Services account. */
+    listHostedZonesByName: bindOperation(listHostedZonesByNameOperation()),
+    /** Lists all the private hosted zones that a specified VPC is associated with, regardless of which Amazon Web Services account or Amazon Web Services service owns the hosted zones. The HostedZoneOwner structure in the response contains one of the following values: This call returns one page. Use listHostedZonesByVPCPages to read subsequent pages. */
+    listHostedZonesByVPC: bindOperation(
+      listHostedZonesByVPCOperationDefinition,
+    ),
+    /** Lists the configurations for DNS query logging that are associated with the current Amazon Web Services account or the configuration that is associated with a specified hosted zone. This call returns one page. Use listQueryLoggingConfigsPages to read subsequent pages. */
+    listQueryLoggingConfigs: bindOperation(
+      listQueryLoggingConfigsOperationDefinition,
+    ),
+    /** Lists the individual changes in the change history of a hosted zone. Each entry is one change, with the full resource record set that the change wrote or deleted. To list only the changes to the resource record sets that have a specific name and type, specify RecordName and RecordType. Weighted, latency, and other resource record sets that have the same name and type appear as separate entries, each with its SetIdentifier. This call returns one page. Use listResourceRecordSetChangesPages to read subsequent pages. */
+    listResourceRecordSetChanges: bindOperation(
+      listResourceRecordSetChangesOperationDefinition,
+    ),
+    /** Lists the resource record set protections in a hosted zone. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listResourceRecordSetProtectionsPages to read subsequent pages. */
+    listResourceRecordSetProtections: bindOperation(
+      listResourceRecordSetProtectionsOperationDefinition,
+    ),
+    /** Lists the resource record sets in a specified hosted zone. */
+    listResourceRecordSets: bindOperation(listResourceRecordSetsOperation()),
+    /** Retrieves a list of the reusable delegation sets that are associated with the current Amazon Web Services account. */
+    listReusableDelegationSets: bindOperation(
+      listReusableDelegationSetsOperation(),
+    ),
+    /** Lists tags for one health check or hosted zone. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists tags for up to 10 health checks or hosted zones. */
+    listTagsForResources: bindOperation(listTagsForResourcesOperation()),
+    /** Gets information about the latest version for every traffic policy that is associated with the current Amazon Web Services account. Policies are listed in the order that they were created in. */
+    listTrafficPolicies: bindOperation(listTrafficPoliciesOperation()),
+    /** Gets information about the traffic policy instances that you created by using the current Amazon Web Services account. */
+    listTrafficPolicyInstances: bindOperation(
+      listTrafficPolicyInstancesOperation(),
+    ),
+    /** Gets information about the traffic policy instances that you created in a specified hosted zone. */
+    listTrafficPolicyInstancesByHostedZone: bindOperation(
+      listTrafficPolicyInstancesByHostedZoneOperation(),
+    ),
+    /** Gets information about the traffic policy instances that you created by using a specify traffic policy version. */
+    listTrafficPolicyInstancesByPolicy: bindOperation(
+      listTrafficPolicyInstancesByPolicyOperation(),
+    ),
+    /** Gets information about all of the versions for a specified traffic policy. */
+    listTrafficPolicyVersions: bindOperation(
+      listTrafficPolicyVersionsOperation(),
+    ),
+    /** Gets a list of the VPCs that were created by other accounts and that can be associated with a specified hosted zone because you've submitted one or more CreateVPCAssociationAuthorization requests. */
+    listVPCAssociationAuthorizations: bindOperation(
+      listVPCAssociationAuthorizationsOperation(),
+    ),
+    /** Gets the value that Amazon Route 53 returns in response to a DNS request for a specified record name and type. You can optionally specify the IP address of a DNS resolver, an EDNS0 client subnet IP address, and a subnet mask. */
+    testDNSAnswer: bindOperation(testDNSAnswerOperation()),
+    /** Updates an existing health check. Note that some values can't be updated. */
+    updateHealthCheck: bindOperation(updateHealthCheckOperation()),
+    /** Updates the comment for a specified hosted zone. */
+    updateHostedZoneComment: bindOperation(updateHostedZoneCommentOperation()),
+    /** Updates the features configuration for a hosted zone. This operation allows you to enable or disable specific features for your hosted zone, such as accelerated recovery and public DNS fallback. */
+    updateHostedZoneFeatures: bindOperation(
+      updateHostedZoneFeaturesOperation(),
+    ),
+    /** Changes the tier of a hosted zone. The tier determines which features the hosted zone includes and which optional features you can turn on. For pricing information, see Amazon Route 53 pricing on the AWS website. */
+    updateHostedZoneTier: bindOperation(updateHostedZoneTierOperation()),
+    /** Updates the comment for a specified traffic policy version. */
+    updateTrafficPolicyComment: bindOperation(
+      updateTrafficPolicyCommentOperation(),
+    ),
+    /** After you submit a UpdateTrafficPolicyInstance request, there's a brief delay while Route 53 creates the resource record sets that are specified in the traffic policy definition. Use GetTrafficPolicyInstance with the id of updated traffic policy instance confirm that the UpdateTrafficPolicyInstance request completed successfully. For more information, see the State response element. */
+    updateTrafficPolicyInstance: bindOperation(
+      updateTrafficPolicyInstanceOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCidrBlocksPages: bindOperationPages(listCidrBlocksOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCidrCollectionsPages: bindOperationPages(
+      listCidrCollectionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCidrLocationsPages: bindOperationPages(
+      listCidrLocationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listHealthCheckSourcesPages: bindOperationPages(
+      listHealthCheckSourcesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listHealthChecksPages: bindOperationPages(
+      listHealthChecksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listHealthChecksBySourcePages: bindOperationPages(
+      listHealthChecksBySourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listHostedZoneChangeBatchesPages: bindOperationPages(
+      listHostedZoneChangeBatchesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listHostedZonesPages: bindOperationPages(
+      listHostedZonesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listHostedZonesByVPCPages: bindOperationPages(
+      listHostedZonesByVPCOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listQueryLoggingConfigsPages: bindOperationPages(
+      listQueryLoggingConfigsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listResourceRecordSetChangesPages: bindOperationPages(
+      listResourceRecordSetChangesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listResourceRecordSetProtectionsPages: bindOperationPages(
+      listResourceRecordSetProtectionsOperationDefinition,
+    ),
+  };
+});

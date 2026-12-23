@@ -3,94 +3,94 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  CancelContactRequest as Schemas_CancelContactRequest,
-  CancelContactResponseContent as Schemas_CancelContactResponseContent,
-  CreateConfigRequest as Schemas_CreateConfigRequest,
-  CreateConfigResponseContent as Schemas_CreateConfigResponseContent,
-  CreateDataflowEndpointGroupRequest as Schemas_CreateDataflowEndpointGroupRequest,
-  CreateDataflowEndpointGroupResponseContent as Schemas_CreateDataflowEndpointGroupResponseContent,
-  CreateDataflowEndpointGroupV2Request as Schemas_CreateDataflowEndpointGroupV2Request,
-  CreateDataflowEndpointGroupV2ResponseContent as Schemas_CreateDataflowEndpointGroupV2ResponseContent,
-  CreateEphemerisRequest as Schemas_CreateEphemerisRequest,
-  CreateEphemerisResponseContent as Schemas_CreateEphemerisResponseContent,
-  CreateMissionProfileRequest as Schemas_CreateMissionProfileRequest,
-  CreateMissionProfileResponseContent as Schemas_CreateMissionProfileResponseContent,
-  DeleteConfigRequest as Schemas_DeleteConfigRequest,
-  DeleteConfigResponseContent as Schemas_DeleteConfigResponseContent,
-  DeleteDataflowEndpointGroupRequest as Schemas_DeleteDataflowEndpointGroupRequest,
-  DeleteDataflowEndpointGroupResponseContent as Schemas_DeleteDataflowEndpointGroupResponseContent,
-  DeleteEphemerisRequest as Schemas_DeleteEphemerisRequest,
-  DeleteEphemerisResponseContent as Schemas_DeleteEphemerisResponseContent,
-  DeleteMissionProfileRequest as Schemas_DeleteMissionProfileRequest,
-  DeleteMissionProfileResponseContent as Schemas_DeleteMissionProfileResponseContent,
-  DependencyException as Schemas_DependencyException,
-  DescribeContactRequest as Schemas_DescribeContactRequest,
-  DescribeContactResponseContent as Schemas_DescribeContactResponseContent,
-  DescribeContactVersionRequest as Schemas_DescribeContactVersionRequest,
-  DescribeContactVersionResponseContent as Schemas_DescribeContactVersionResponseContent,
-  DescribeEphemerisRequest as Schemas_DescribeEphemerisRequest,
-  DescribeEphemerisResponseContent as Schemas_DescribeEphemerisResponseContent,
-  GetAgentConfigurationRequest as Schemas_GetAgentConfigurationRequest,
-  GetAgentConfigurationResponseContent as Schemas_GetAgentConfigurationResponseContent,
-  GetAgentTaskResponseUrlRequest as Schemas_GetAgentTaskResponseUrlRequest,
-  GetAgentTaskResponseUrlResponseContent as Schemas_GetAgentTaskResponseUrlResponseContent,
-  GetConfigRequest as Schemas_GetConfigRequest,
-  GetConfigResponseContent as Schemas_GetConfigResponseContent,
-  GetDataflowEndpointGroupRequest as Schemas_GetDataflowEndpointGroupRequest,
-  GetDataflowEndpointGroupResponseContent as Schemas_GetDataflowEndpointGroupResponseContent,
-  GetMinuteUsageRequest as Schemas_GetMinuteUsageRequest,
-  GetMinuteUsageResponseContent as Schemas_GetMinuteUsageResponseContent,
-  GetMissionProfileRequest as Schemas_GetMissionProfileRequest,
-  GetMissionProfileResponseContent as Schemas_GetMissionProfileResponseContent,
-  GetSatelliteRequest as Schemas_GetSatelliteRequest,
-  GetSatelliteResponseContent as Schemas_GetSatelliteResponseContent,
-  InvalidParameterException as Schemas_InvalidParameterException,
-  ListAntennasRequest as Schemas_ListAntennasRequest,
-  ListAntennasResponseContent as Schemas_ListAntennasResponseContent,
-  ListConfigsRequest as Schemas_ListConfigsRequest,
-  ListConfigsResponseContent as Schemas_ListConfigsResponseContent,
-  ListContactsRequest as Schemas_ListContactsRequest,
-  ListContactsResponseContent as Schemas_ListContactsResponseContent,
-  ListContactVersionsRequest as Schemas_ListContactVersionsRequest,
-  ListContactVersionsResponseContent as Schemas_ListContactVersionsResponseContent,
-  ListDataflowEndpointGroupsRequest as Schemas_ListDataflowEndpointGroupsRequest,
-  ListDataflowEndpointGroupsResponseContent as Schemas_ListDataflowEndpointGroupsResponseContent,
-  ListEphemeridesRequest as Schemas_ListEphemeridesRequest,
-  ListEphemeridesResponseContent as Schemas_ListEphemeridesResponseContent,
-  ListGroundStationReservationsRequest as Schemas_ListGroundStationReservationsRequest,
-  ListGroundStationReservationsResponseContent as Schemas_ListGroundStationReservationsResponseContent,
-  ListGroundStationsRequest as Schemas_ListGroundStationsRequest,
-  ListGroundStationsResponseContent as Schemas_ListGroundStationsResponseContent,
-  ListMissionProfilesRequest as Schemas_ListMissionProfilesRequest,
-  ListMissionProfilesResponseContent as Schemas_ListMissionProfilesResponseContent,
-  ListSatellitesRequest as Schemas_ListSatellitesRequest,
-  ListSatellitesResponseContent as Schemas_ListSatellitesResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  RegisterAgentRequest as Schemas_RegisterAgentRequest,
-  RegisterAgentResponseContent as Schemas_RegisterAgentResponseContent,
-  ReserveContactRequest as Schemas_ReserveContactRequest,
-  ReserveContactResponseContent as Schemas_ReserveContactResponseContent,
-  ResourceInUseException as Schemas_ResourceInUseException,
-  ResourceLimitExceededException as Schemas_ResourceLimitExceededException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAgentStatusRequest as Schemas_UpdateAgentStatusRequest,
-  UpdateAgentStatusResponseContent as Schemas_UpdateAgentStatusResponseContent,
-  UpdateConfigRequest as Schemas_UpdateConfigRequest,
-  UpdateConfigResponseContent as Schemas_UpdateConfigResponseContent,
-  UpdateContactRequest as Schemas_UpdateContactRequest,
-  UpdateContactResponseContent as Schemas_UpdateContactResponseContent,
-  UpdateEphemerisRequest as Schemas_UpdateEphemerisRequest,
-  UpdateEphemerisResponseContent as Schemas_UpdateEphemerisResponseContent,
-  UpdateMissionProfileRequest as Schemas_UpdateMissionProfileRequest,
-  UpdateMissionProfileResponseContent as Schemas_UpdateMissionProfileResponseContent,
+  CancelContactRequest,
+  CancelContactResponseContent,
+  CreateConfigRequest,
+  CreateConfigResponseContent,
+  CreateDataflowEndpointGroupRequest,
+  CreateDataflowEndpointGroupResponseContent,
+  CreateDataflowEndpointGroupV2Request,
+  CreateDataflowEndpointGroupV2ResponseContent,
+  CreateEphemerisRequest,
+  CreateEphemerisResponseContent,
+  CreateMissionProfileRequest,
+  CreateMissionProfileResponseContent,
+  DeleteConfigRequest,
+  DeleteConfigResponseContent,
+  DeleteDataflowEndpointGroupRequest,
+  DeleteDataflowEndpointGroupResponseContent,
+  DeleteEphemerisRequest,
+  DeleteEphemerisResponseContent,
+  DeleteMissionProfileRequest,
+  DeleteMissionProfileResponseContent,
+  DependencyException,
+  DescribeContactRequest,
+  DescribeContactResponseContent,
+  DescribeContactVersionRequest,
+  DescribeContactVersionResponseContent,
+  DescribeEphemerisRequest,
+  DescribeEphemerisResponseContent,
+  GetAgentConfigurationRequest,
+  GetAgentConfigurationResponseContent,
+  GetAgentTaskResponseUrlRequest,
+  GetAgentTaskResponseUrlResponseContent,
+  GetConfigRequest,
+  GetConfigResponseContent,
+  GetDataflowEndpointGroupRequest,
+  GetDataflowEndpointGroupResponseContent,
+  GetMinuteUsageRequest,
+  GetMinuteUsageResponseContent,
+  GetMissionProfileRequest,
+  GetMissionProfileResponseContent,
+  GetSatelliteRequest,
+  GetSatelliteResponseContent,
+  InvalidParameterException,
+  ListAntennasRequest,
+  ListAntennasResponseContent,
+  ListConfigsRequest,
+  ListConfigsResponseContent,
+  ListContactsRequest,
+  ListContactsResponseContent,
+  ListContactVersionsRequest,
+  ListContactVersionsResponseContent,
+  ListDataflowEndpointGroupsRequest,
+  ListDataflowEndpointGroupsResponseContent,
+  ListEphemeridesRequest,
+  ListEphemeridesResponseContent,
+  ListGroundStationReservationsRequest,
+  ListGroundStationReservationsResponseContent,
+  ListGroundStationsRequest,
+  ListGroundStationsResponseContent,
+  ListMissionProfilesRequest,
+  ListMissionProfilesResponseContent,
+  ListSatellitesRequest,
+  ListSatellitesResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  RegisterAgentRequest,
+  RegisterAgentResponseContent,
+  ReserveContactRequest,
+  ReserveContactResponseContent,
+  ResourceInUseException,
+  ResourceLimitExceededException,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  UntagResourceRequest,
+  UpdateAgentStatusRequest,
+  UpdateAgentStatusResponseContent,
+  UpdateConfigRequest,
+  UpdateConfigResponseContent,
+  UpdateContactRequest,
+  UpdateContactResponseContent,
+  UpdateEphemerisRequest,
+  UpdateEphemerisResponseContent,
+  UpdateMissionProfileRequest,
+  UpdateMissionProfileResponseContent,
 } from "./schemas.js";
 
 export const groundStationService: AwsServiceDefinition = {
@@ -223,37 +223,37 @@ export const groundStationService: AwsServiceDefinition = {
 const groundStationErrorDependencyException = {
   name: "DependencyException",
   retryable: null,
-  schema: Schemas_DependencyException,
+  schema: DependencyException,
 };
 
 const groundStationErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas_InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const groundStationErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const groundStationErrorResourceLimitExceededException = {
   name: "ResourceLimitExceededException",
   retryable: null,
-  schema: Schemas_ResourceLimitExceededException,
+  schema: ResourceLimitExceededException,
 };
 
 const groundStationErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const groundStationErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas_ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const cancelContactOperation = () =>
@@ -265,12 +265,10 @@ const cancelContactOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelContactRequest.mapFields(
-        FxStruct_pick(["contactId"]),
-      ),
+      params: CancelContactRequest.mapFields(pick(["contactId"])),
     },
-    input: Schemas_CancelContactRequest,
-    output: Schemas_CancelContactResponseContent,
+    input: CancelContactRequest,
+    output: CancelContactResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -287,12 +285,12 @@ const createConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateConfigRequest.mapFields(
-        FxStruct_pick(["configData", "name", "tags"]),
+      payload: CreateConfigRequest.mapFields(
+        pick(["configData", "name", "tags"]),
       ),
     },
-    input: Schemas_CreateConfigRequest,
-    output: Schemas_CreateConfigResponseContent,
+    input: CreateConfigRequest,
+    output: CreateConfigResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -310,8 +308,8 @@ const createDataflowEndpointGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateDataflowEndpointGroupRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateDataflowEndpointGroupRequest.mapFields(
+        pick([
           "endpointDetails",
           "contactPrePassDurationSeconds",
           "tags",
@@ -319,8 +317,8 @@ const createDataflowEndpointGroupOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDataflowEndpointGroupRequest,
-    output: Schemas_CreateDataflowEndpointGroupResponseContent,
+    input: CreateDataflowEndpointGroupRequest,
+    output: CreateDataflowEndpointGroupResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -337,8 +335,8 @@ const createDataflowEndpointGroupV2Operation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateDataflowEndpointGroupV2Request.mapFields(
-        FxStruct_pick([
+      payload: CreateDataflowEndpointGroupV2Request.mapFields(
+        pick([
           "endpoints",
           "contactPrePassDurationSeconds",
           "contactPostPassDurationSeconds",
@@ -346,8 +344,8 @@ const createDataflowEndpointGroupV2Operation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDataflowEndpointGroupV2Request,
-    output: Schemas_CreateDataflowEndpointGroupV2ResponseContent,
+    input: CreateDataflowEndpointGroupV2Request,
+    output: CreateDataflowEndpointGroupV2ResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -365,8 +363,8 @@ const createEphemerisOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateEphemerisRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateEphemerisRequest.mapFields(
+        pick([
           "satelliteId",
           "expirationTime",
           "kmsKeyArn",
@@ -378,8 +376,8 @@ const createEphemerisOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateEphemerisRequest,
-    output: Schemas_CreateEphemerisResponseContent,
+    input: CreateEphemerisRequest,
+    output: CreateEphemerisResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -396,8 +394,8 @@ const createMissionProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateMissionProfileRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateMissionProfileRequest.mapFields(
+        pick([
           "streamsKmsRole",
           "minimumViableContactDurationSeconds",
           "trackingConfigArn",
@@ -411,8 +409,8 @@ const createMissionProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateMissionProfileRequest,
-    output: Schemas_CreateMissionProfileResponseContent,
+    input: CreateMissionProfileRequest,
+    output: CreateMissionProfileResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -429,12 +427,10 @@ const deleteConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteConfigRequest.mapFields(
-        FxStruct_pick(["configId", "configType"]),
-      ),
+      params: DeleteConfigRequest.mapFields(pick(["configId", "configType"])),
     },
-    input: Schemas_DeleteConfigRequest,
-    output: Schemas_DeleteConfigResponseContent,
+    input: DeleteConfigRequest,
+    output: DeleteConfigResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -451,12 +447,12 @@ const deleteDataflowEndpointGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteDataflowEndpointGroupRequest.mapFields(
-        FxStruct_pick(["dataflowEndpointGroupId"]),
+      params: DeleteDataflowEndpointGroupRequest.mapFields(
+        pick(["dataflowEndpointGroupId"]),
       ),
     },
-    input: Schemas_DeleteDataflowEndpointGroupRequest,
-    output: Schemas_DeleteDataflowEndpointGroupResponseContent,
+    input: DeleteDataflowEndpointGroupRequest,
+    output: DeleteDataflowEndpointGroupResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -473,12 +469,10 @@ const deleteEphemerisOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteEphemerisRequest.mapFields(
-        FxStruct_pick(["ephemerisId"]),
-      ),
+      params: DeleteEphemerisRequest.mapFields(pick(["ephemerisId"])),
     },
-    input: Schemas_DeleteEphemerisRequest,
-    output: Schemas_DeleteEphemerisResponseContent,
+    input: DeleteEphemerisRequest,
+    output: DeleteEphemerisResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -496,12 +490,10 @@ const deleteMissionProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteMissionProfileRequest.mapFields(
-        FxStruct_pick(["missionProfileId"]),
-      ),
+      params: DeleteMissionProfileRequest.mapFields(pick(["missionProfileId"])),
     },
-    input: Schemas_DeleteMissionProfileRequest,
-    output: Schemas_DeleteMissionProfileResponseContent,
+    input: DeleteMissionProfileRequest,
+    output: DeleteMissionProfileResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -518,12 +510,10 @@ const describeContactOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeContactRequest.mapFields(
-        FxStruct_pick(["contactId"]),
-      ),
+      params: DescribeContactRequest.mapFields(pick(["contactId"])),
     },
-    input: Schemas_DescribeContactRequest,
-    output: Schemas_DescribeContactResponseContent,
+    input: DescribeContactRequest,
+    output: DescribeContactResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -540,12 +530,12 @@ const describeContactVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeContactVersionRequest.mapFields(
-        FxStruct_pick(["versionId", "contactId"]),
+      params: DescribeContactVersionRequest.mapFields(
+        pick(["versionId", "contactId"]),
       ),
     },
-    input: Schemas_DescribeContactVersionRequest,
-    output: Schemas_DescribeContactVersionResponseContent,
+    input: DescribeContactVersionRequest,
+    output: DescribeContactVersionResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -562,12 +552,10 @@ const describeEphemerisOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeEphemerisRequest.mapFields(
-        FxStruct_pick(["ephemerisId"]),
-      ),
+      params: DescribeEphemerisRequest.mapFields(pick(["ephemerisId"])),
     },
-    input: Schemas_DescribeEphemerisRequest,
-    output: Schemas_DescribeEphemerisResponseContent,
+    input: DescribeEphemerisRequest,
+    output: DescribeEphemerisResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -584,12 +572,10 @@ const getAgentConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentConfigurationRequest.mapFields(
-        FxStruct_pick(["agentId"]),
-      ),
+      params: GetAgentConfigurationRequest.mapFields(pick(["agentId"])),
     },
-    input: Schemas_GetAgentConfigurationRequest,
-    output: Schemas_GetAgentConfigurationResponseContent,
+    input: GetAgentConfigurationRequest,
+    output: GetAgentConfigurationResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -606,12 +592,12 @@ const getAgentTaskResponseUrlOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentTaskResponseUrlRequest.mapFields(
-        FxStruct_pick(["agentId", "taskId"]),
+      params: GetAgentTaskResponseUrlRequest.mapFields(
+        pick(["agentId", "taskId"]),
       ),
     },
-    input: Schemas_GetAgentTaskResponseUrlRequest,
-    output: Schemas_GetAgentTaskResponseUrlResponseContent,
+    input: GetAgentTaskResponseUrlRequest,
+    output: GetAgentTaskResponseUrlResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -628,12 +614,10 @@ const getConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConfigRequest.mapFields(
-        FxStruct_pick(["configId", "configType"]),
-      ),
+      params: GetConfigRequest.mapFields(pick(["configId", "configType"])),
     },
-    input: Schemas_GetConfigRequest,
-    output: Schemas_GetConfigResponseContent,
+    input: GetConfigRequest,
+    output: GetConfigResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -650,12 +634,12 @@ const getDataflowEndpointGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDataflowEndpointGroupRequest.mapFields(
-        FxStruct_pick(["dataflowEndpointGroupId"]),
+      params: GetDataflowEndpointGroupRequest.mapFields(
+        pick(["dataflowEndpointGroupId"]),
       ),
     },
-    input: Schemas_GetDataflowEndpointGroupRequest,
-    output: Schemas_GetDataflowEndpointGroupResponseContent,
+    input: GetDataflowEndpointGroupRequest,
+    output: GetDataflowEndpointGroupResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -672,12 +656,10 @@ const getMinuteUsageOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetMinuteUsageRequest.mapFields(
-        FxStruct_pick(["month", "year"]),
-      ),
+      payload: GetMinuteUsageRequest.mapFields(pick(["month", "year"])),
     },
-    input: Schemas_GetMinuteUsageRequest,
-    output: Schemas_GetMinuteUsageResponseContent,
+    input: GetMinuteUsageRequest,
+    output: GetMinuteUsageResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -694,12 +676,10 @@ const getMissionProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMissionProfileRequest.mapFields(
-        FxStruct_pick(["missionProfileId"]),
-      ),
+      params: GetMissionProfileRequest.mapFields(pick(["missionProfileId"])),
     },
-    input: Schemas_GetMissionProfileRequest,
-    output: Schemas_GetMissionProfileResponseContent,
+    input: GetMissionProfileRequest,
+    output: GetMissionProfileResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -716,12 +696,10 @@ const getSatelliteOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSatelliteRequest.mapFields(
-        FxStruct_pick(["satelliteId"]),
-      ),
+      params: GetSatelliteRequest.mapFields(pick(["satelliteId"])),
     },
-    input: Schemas_GetSatelliteRequest,
-    output: Schemas_GetSatelliteResponseContent,
+    input: GetSatelliteRequest,
+    output: GetSatelliteResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -742,15 +720,11 @@ const listAntennasOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAntennasRequest.mapFields(
-        FxStruct_pick(["groundStationId"]),
-      ),
-      query: Schemas_ListAntennasRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      params: ListAntennasRequest.mapFields(pick(["groundStationId"])),
+      query: ListAntennasRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListAntennasRequest,
-    output: Schemas_ListAntennasResponseContent,
+    input: ListAntennasRequest,
+    output: ListAntennasResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -770,12 +744,10 @@ const listConfigsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListConfigsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      query: ListConfigsRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListConfigsRequest,
-    output: Schemas_ListConfigsResponseContent,
+    input: ListConfigsRequest,
+    output: ListConfigsResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -796,15 +768,13 @@ const listContactVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListContactVersionsRequest.mapFields(
-        FxStruct_pick(["contactId"]),
-      ),
-      query: Schemas_ListContactVersionsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListContactVersionsRequest.mapFields(pick(["contactId"])),
+      query: ListContactVersionsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListContactVersionsRequest,
-    output: Schemas_ListContactVersionsResponseContent,
+    input: ListContactVersionsRequest,
+    output: ListContactVersionsResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -825,8 +795,8 @@ const listContactsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListContactsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListContactsRequest.mapFields(
+        pick([
           "groundStation",
           "statusList",
           "maxResults",
@@ -839,8 +809,8 @@ const listContactsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListContactsRequest,
-    output: Schemas_ListContactsResponseContent,
+    input: ListContactsRequest,
+    output: ListContactsResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -861,12 +831,12 @@ const listDataflowEndpointGroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDataflowEndpointGroupsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListDataflowEndpointGroupsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListDataflowEndpointGroupsRequest,
-    output: Schemas_ListDataflowEndpointGroupsResponseContent,
+    input: ListDataflowEndpointGroupsRequest,
+    output: ListDataflowEndpointGroupsResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -887,11 +857,11 @@ const listEphemeridesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListEphemeridesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListEphemeridesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
-      payload: Schemas_ListEphemeridesRequest.mapFields(
-        FxStruct_pick([
+      payload: ListEphemeridesRequest.mapFields(
+        pick([
           "ephemerisType",
           "statusList",
           "satelliteId",
@@ -900,8 +870,8 @@ const listEphemeridesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListEphemeridesRequest,
-    output: Schemas_ListEphemeridesResponseContent,
+    input: ListEphemeridesRequest,
+    output: ListEphemeridesResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -922,11 +892,11 @@ const listGroundStationReservationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListGroundStationReservationsRequest.mapFields(
-        FxStruct_pick(["groundStationId"]),
+      params: ListGroundStationReservationsRequest.mapFields(
+        pick(["groundStationId"]),
       ),
-      query: Schemas_ListGroundStationReservationsRequest.mapFields(
-        FxStruct_pick([
+      query: ListGroundStationReservationsRequest.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "startTime",
@@ -935,8 +905,8 @@ const listGroundStationReservationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListGroundStationReservationsRequest,
-    output: Schemas_ListGroundStationReservationsResponseContent,
+    input: ListGroundStationReservationsRequest,
+    output: ListGroundStationReservationsResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -956,12 +926,12 @@ const listGroundStationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListGroundStationsRequest.mapFields(
-        FxStruct_pick(["satelliteId", "maxResults", "nextToken"]),
+      query: ListGroundStationsRequest.mapFields(
+        pick(["satelliteId", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListGroundStationsRequest,
-    output: Schemas_ListGroundStationsResponseContent,
+    input: ListGroundStationsRequest,
+    output: ListGroundStationsResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -982,12 +952,12 @@ const listMissionProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListMissionProfilesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListMissionProfilesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListMissionProfilesRequest,
-    output: Schemas_ListMissionProfilesResponseContent,
+    input: ListMissionProfilesRequest,
+    output: ListMissionProfilesResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1008,12 +978,10 @@ const listSatellitesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListSatellitesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      query: ListSatellitesRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListSatellitesRequest,
-    output: Schemas_ListSatellitesResponseContent,
+    input: ListSatellitesRequest,
+    output: ListSatellitesResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1030,12 +998,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1052,12 +1018,12 @@ const registerAgentOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_RegisterAgentRequest.mapFields(
-        FxStruct_pick(["agentDetails", "discoveryData", "tags"]),
+      payload: RegisterAgentRequest.mapFields(
+        pick(["agentDetails", "discoveryData", "tags"]),
       ),
     },
-    input: Schemas_RegisterAgentRequest,
-    output: Schemas_RegisterAgentResponseContent,
+    input: RegisterAgentRequest,
+    output: RegisterAgentResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1074,8 +1040,8 @@ const reserveContactOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ReserveContactRequest.mapFields(
-        FxStruct_pick([
+      payload: ReserveContactRequest.mapFields(
+        pick([
           "groundStation",
           "trackingOverrides",
           "satelliteArn",
@@ -1086,8 +1052,8 @@ const reserveContactOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ReserveContactRequest,
-    output: Schemas_ReserveContactResponseContent,
+    input: ReserveContactRequest,
+    output: ReserveContactResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1105,13 +1071,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1128,13 +1092,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1151,15 +1113,13 @@ const updateAgentStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAgentStatusRequest.mapFields(
-        FxStruct_pick(["agentId"]),
-      ),
-      payload: Schemas_UpdateAgentStatusRequest.mapFields(
-        FxStruct_pick(["componentStatuses", "aggregateStatus", "taskId"]),
+      params: UpdateAgentStatusRequest.mapFields(pick(["agentId"])),
+      payload: UpdateAgentStatusRequest.mapFields(
+        pick(["componentStatuses", "aggregateStatus", "taskId"]),
       ),
     },
-    input: Schemas_UpdateAgentStatusRequest,
-    output: Schemas_UpdateAgentStatusResponseContent,
+    input: UpdateAgentStatusRequest,
+    output: UpdateAgentStatusResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1176,15 +1136,11 @@ const updateConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConfigRequest.mapFields(
-        FxStruct_pick(["configId", "configType"]),
-      ),
-      payload: Schemas_UpdateConfigRequest.mapFields(
-        FxStruct_pick(["configData", "name"]),
-      ),
+      params: UpdateConfigRequest.mapFields(pick(["configId", "configType"])),
+      payload: UpdateConfigRequest.mapFields(pick(["configData", "name"])),
     },
-    input: Schemas_UpdateConfigRequest,
-    output: Schemas_UpdateConfigResponseContent,
+    input: UpdateConfigRequest,
+    output: UpdateConfigResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1202,15 +1158,13 @@ const updateContactOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateContactRequest.mapFields(
-        FxStruct_pick(["contactId"]),
-      ),
-      payload: Schemas_UpdateContactRequest.mapFields(
-        FxStruct_pick(["trackingOverrides", "clientToken", "satelliteArn"]),
+      params: UpdateContactRequest.mapFields(pick(["contactId"])),
+      payload: UpdateContactRequest.mapFields(
+        pick(["trackingOverrides", "clientToken", "satelliteArn"]),
       ),
     },
-    input: Schemas_UpdateContactRequest,
-    output: Schemas_UpdateContactResponseContent,
+    input: UpdateContactRequest,
+    output: UpdateContactResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1228,15 +1182,13 @@ const updateEphemerisOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateEphemerisRequest.mapFields(
-        FxStruct_pick(["ephemerisId"]),
-      ),
-      payload: Schemas_UpdateEphemerisRequest.mapFields(
-        FxStruct_pick(["name", "priority", "enabled"]),
+      params: UpdateEphemerisRequest.mapFields(pick(["ephemerisId"])),
+      payload: UpdateEphemerisRequest.mapFields(
+        pick(["name", "priority", "enabled"]),
       ),
     },
-    input: Schemas_UpdateEphemerisRequest,
-    output: Schemas_UpdateEphemerisResponseContent,
+    input: UpdateEphemerisRequest,
+    output: UpdateEphemerisResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1253,11 +1205,9 @@ const updateMissionProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMissionProfileRequest.mapFields(
-        FxStruct_pick(["missionProfileId"]),
-      ),
-      payload: Schemas_UpdateMissionProfileRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateMissionProfileRequest.mapFields(pick(["missionProfileId"])),
+      payload: UpdateMissionProfileRequest.mapFields(
+        pick([
           "streamsKmsRole",
           "minimumViableContactDurationSeconds",
           "trackingConfigArn",
@@ -1270,8 +1220,8 @@ const updateMissionProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateMissionProfileRequest,
-    output: Schemas_UpdateMissionProfileResponseContent,
+    input: UpdateMissionProfileRequest,
+    output: UpdateMissionProfileResponseContent,
     errors: [
       groundStationErrorDependencyException,
       groundStationErrorInvalidParameterException,
@@ -1281,19 +1231,19 @@ const updateMissionProfileOperation = () =>
 
 /** Cancels or stops a contact with a specified contact ID based on its position in the contact lifecycle. */
 export const makeCancelContact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(cancelContactOperation()),
   );
 
 /** Creates a Config with the specified configData parameters. */
 export const makeCreateConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(createConfigOperation()),
   );
 
 /** Creates a DataflowEndpoint group containing the specified list of DataflowEndpoint objects. */
 export const makeCreateDataflowEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(
       createDataflowEndpointGroupOperation(),
     ),
@@ -1301,7 +1251,7 @@ export const makeCreateDataflowEndpointGroup = () =>
 
 /** Creates a DataflowEndpoint group containing the specified list of Ground Station Agent based endpoints. */
 export const makeCreateDataflowEndpointGroupV2 = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(
       createDataflowEndpointGroupV2Operation(),
     ),
@@ -1309,25 +1259,25 @@ export const makeCreateDataflowEndpointGroupV2 = () =>
 
 /** Create an ephemeris with your specified EphemerisData. */
 export const makeCreateEphemeris = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(createEphemerisOperation()),
   );
 
 /** Creates a mission profile. */
 export const makeCreateMissionProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(createMissionProfileOperation()),
   );
 
 /** Deletes a Config. */
 export const makeDeleteConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(deleteConfigOperation()),
   );
 
 /** Deletes a dataflow endpoint group. */
 export const makeDeleteDataflowEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(
       deleteDataflowEndpointGroupOperation(),
     ),
@@ -1335,55 +1285,55 @@ export const makeDeleteDataflowEndpointGroup = () =>
 
 /** Delete an ephemeris. */
 export const makeDeleteEphemeris = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(deleteEphemerisOperation()),
   );
 
 /** Deletes a mission profile. */
 export const makeDeleteMissionProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(deleteMissionProfileOperation()),
   );
 
 /** Describes an existing contact. */
 export const makeDescribeContact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(describeContactOperation()),
   );
 
 /** Describes a specific version of a contact. */
 export const makeDescribeContactVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(describeContactVersionOperation()),
   );
 
 /** Retrieve information about an existing ephemeris. */
 export const makeDescribeEphemeris = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(describeEphemerisOperation()),
   );
 
 /** For use by AWS Ground Station Agent and shouldn't be called directly. */
 export const makeGetAgentConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(getAgentConfigurationOperation()),
   );
 
 /** For use by AWS Ground Station Agent and shouldn't be called directly. */
 export const makeGetAgentTaskResponseUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(getAgentTaskResponseUrlOperation()),
   );
 
 /** Returns Config information. */
 export const makeGetConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(getConfigOperation()),
   );
 
 /** Returns the dataflow endpoint group. */
 export const makeGetDataflowEndpointGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(
       getDataflowEndpointGroupOperation(),
     ),
@@ -1391,49 +1341,49 @@ export const makeGetDataflowEndpointGroup = () =>
 
 /** Returns the number of reserved minutes used by account. */
 export const makeGetMinuteUsage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(getMinuteUsageOperation()),
   );
 
 /** Returns a mission profile. */
 export const makeGetMissionProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(getMissionProfileOperation()),
   );
 
 /** Returns a satellite. */
 export const makeGetSatellite = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(getSatelliteOperation()),
   );
 
 /** Returns a list of antennas at a specified ground station. This call returns one page. Use listAntennasPages to read subsequent pages. */
 export const makeListAntennas = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(listAntennasOperation()),
   );
 
 /** Returns a list of Config objects. This call returns one page. Use listConfigsPages to read subsequent pages. */
 export const makeListConfigs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(listConfigsOperation()),
   );
 
 /** Returns a list of versions for a specified contact. This call returns one page. Use listContactVersionsPages to read subsequent pages. */
 export const makeListContactVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(listContactVersionsOperation()),
   );
 
 /** Returns a list of contacts. This call returns one page. Use listContactsPages to read subsequent pages. */
 export const makeListContacts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(listContactsOperation()),
   );
 
 /** Returns a list of DataflowEndpoint groups. This call returns one page. Use listDataflowEndpointGroupsPages to read subsequent pages. */
 export const makeListDataflowEndpointGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(
       listDataflowEndpointGroupsOperation(),
     ),
@@ -1441,13 +1391,13 @@ export const makeListDataflowEndpointGroups = () =>
 
 /** List your existing ephemerides. This call returns one page. Use listEphemeridesPages to read subsequent pages. */
 export const makeListEphemerides = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(listEphemeridesOperation()),
   );
 
 /** Returns a list of reservations for a specified ground station. This call returns one page. Use listGroundStationReservationsPages to read subsequent pages. */
 export const makeListGroundStationReservations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(
       listGroundStationReservationsOperation(),
     ),
@@ -1455,235 +1405,222 @@ export const makeListGroundStationReservations = () =>
 
 /** Returns a list of ground stations. This call returns one page. Use listGroundStationsPages to read subsequent pages. */
 export const makeListGroundStations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(listGroundStationsOperation()),
   );
 
 /** Returns a list of mission profiles. This call returns one page. Use listMissionProfilesPages to read subsequent pages. */
 export const makeListMissionProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(listMissionProfilesOperation()),
   );
 
 /** Returns a list of satellites. This call returns one page. Use listSatellitesPages to read subsequent pages. */
 export const makeListSatellites = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(listSatellitesOperation()),
   );
 
 /** Returns a list of tags for a specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(listTagsForResourceOperation()),
   );
 
 /** For use by AWS Ground Station Agent and shouldn't be called directly. */
 export const makeRegisterAgent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(registerAgentOperation()),
   );
 
 /** Reserves a contact using specified parameters. */
 export const makeReserveContact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(reserveContactOperation()),
   );
 
 /** Assigns a tag to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(tagResourceOperation()),
   );
 
 /** Deassigns a resource tag. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(untagResourceOperation()),
   );
 
 /** For use by AWS Ground Station Agent and shouldn't be called directly. */
 export const makeUpdateAgentStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(updateAgentStatusOperation()),
   );
 
 /** Updates the Config used when scheduling contacts. */
 export const makeUpdateConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(updateConfigOperation()),
   );
 
 /** Updates a specific contact. */
 export const makeUpdateContact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(updateContactOperation()),
   );
 
 /** Update an existing ephemeris. */
 export const makeUpdateEphemeris = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(updateEphemerisOperation()),
   );
 
 /** Updates a mission profile. */
 export const makeUpdateMissionProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(groundStationService)(updateMissionProfileOperation()),
   );
 
 /** The makeGroundStationClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeGroundStationClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(groundStationService);
-    const bindOperationPages = aws.bindOperationPages(groundStationService);
-    const listAntennasOperationDefinition = listAntennasOperation();
-    const listConfigsOperationDefinition = listConfigsOperation();
-    const listContactVersionsOperationDefinition =
-      listContactVersionsOperation();
-    const listContactsOperationDefinition = listContactsOperation();
-    const listDataflowEndpointGroupsOperationDefinition =
-      listDataflowEndpointGroupsOperation();
-    const listEphemeridesOperationDefinition = listEphemeridesOperation();
-    const listGroundStationReservationsOperationDefinition =
-      listGroundStationReservationsOperation();
-    const listGroundStationsOperationDefinition = listGroundStationsOperation();
-    const listMissionProfilesOperationDefinition =
-      listMissionProfilesOperation();
-    const listSatellitesOperationDefinition = listSatellitesOperation();
-    return {
-      /** Cancels or stops a contact with a specified contact ID based on its position in the contact lifecycle. */
-      cancelContact: bindOperation(cancelContactOperation()),
-      /** Creates a Config with the specified configData parameters. */
-      createConfig: bindOperation(createConfigOperation()),
-      /** Creates a DataflowEndpoint group containing the specified list of DataflowEndpoint objects. */
-      createDataflowEndpointGroup: bindOperation(
-        createDataflowEndpointGroupOperation(),
-      ),
-      /** Creates a DataflowEndpoint group containing the specified list of Ground Station Agent based endpoints. */
-      createDataflowEndpointGroupV2: bindOperation(
-        createDataflowEndpointGroupV2Operation(),
-      ),
-      /** Create an ephemeris with your specified EphemerisData. */
-      createEphemeris: bindOperation(createEphemerisOperation()),
-      /** Creates a mission profile. */
-      createMissionProfile: bindOperation(createMissionProfileOperation()),
-      /** Deletes a Config. */
-      deleteConfig: bindOperation(deleteConfigOperation()),
-      /** Deletes a dataflow endpoint group. */
-      deleteDataflowEndpointGroup: bindOperation(
-        deleteDataflowEndpointGroupOperation(),
-      ),
-      /** Delete an ephemeris. */
-      deleteEphemeris: bindOperation(deleteEphemerisOperation()),
-      /** Deletes a mission profile. */
-      deleteMissionProfile: bindOperation(deleteMissionProfileOperation()),
-      /** Describes an existing contact. */
-      describeContact: bindOperation(describeContactOperation()),
-      /** Describes a specific version of a contact. */
-      describeContactVersion: bindOperation(describeContactVersionOperation()),
-      /** Retrieve information about an existing ephemeris. */
-      describeEphemeris: bindOperation(describeEphemerisOperation()),
-      /** For use by AWS Ground Station Agent and shouldn't be called directly. */
-      getAgentConfiguration: bindOperation(getAgentConfigurationOperation()),
-      /** For use by AWS Ground Station Agent and shouldn't be called directly. */
-      getAgentTaskResponseUrl: bindOperation(
-        getAgentTaskResponseUrlOperation(),
-      ),
-      /** Returns Config information. */
-      getConfig: bindOperation(getConfigOperation()),
-      /** Returns the dataflow endpoint group. */
-      getDataflowEndpointGroup: bindOperation(
-        getDataflowEndpointGroupOperation(),
-      ),
-      /** Returns the number of reserved minutes used by account. */
-      getMinuteUsage: bindOperation(getMinuteUsageOperation()),
-      /** Returns a mission profile. */
-      getMissionProfile: bindOperation(getMissionProfileOperation()),
-      /** Returns a satellite. */
-      getSatellite: bindOperation(getSatelliteOperation()),
-      /** Returns a list of antennas at a specified ground station. This call returns one page. Use listAntennasPages to read subsequent pages. */
-      listAntennas: bindOperation(listAntennasOperationDefinition),
-      /** Returns a list of Config objects. This call returns one page. Use listConfigsPages to read subsequent pages. */
-      listConfigs: bindOperation(listConfigsOperationDefinition),
-      /** Returns a list of versions for a specified contact. This call returns one page. Use listContactVersionsPages to read subsequent pages. */
-      listContactVersions: bindOperation(
-        listContactVersionsOperationDefinition,
-      ),
-      /** Returns a list of contacts. This call returns one page. Use listContactsPages to read subsequent pages. */
-      listContacts: bindOperation(listContactsOperationDefinition),
-      /** Returns a list of DataflowEndpoint groups. This call returns one page. Use listDataflowEndpointGroupsPages to read subsequent pages. */
-      listDataflowEndpointGroups: bindOperation(
-        listDataflowEndpointGroupsOperationDefinition,
-      ),
-      /** List your existing ephemerides. This call returns one page. Use listEphemeridesPages to read subsequent pages. */
-      listEphemerides: bindOperation(listEphemeridesOperationDefinition),
-      /** Returns a list of reservations for a specified ground station. This call returns one page. Use listGroundStationReservationsPages to read subsequent pages. */
-      listGroundStationReservations: bindOperation(
-        listGroundStationReservationsOperationDefinition,
-      ),
-      /** Returns a list of ground stations. This call returns one page. Use listGroundStationsPages to read subsequent pages. */
-      listGroundStations: bindOperation(listGroundStationsOperationDefinition),
-      /** Returns a list of mission profiles. This call returns one page. Use listMissionProfilesPages to read subsequent pages. */
-      listMissionProfiles: bindOperation(
-        listMissionProfilesOperationDefinition,
-      ),
-      /** Returns a list of satellites. This call returns one page. Use listSatellitesPages to read subsequent pages. */
-      listSatellites: bindOperation(listSatellitesOperationDefinition),
-      /** Returns a list of tags for a specified resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** For use by AWS Ground Station Agent and shouldn't be called directly. */
-      registerAgent: bindOperation(registerAgentOperation()),
-      /** Reserves a contact using specified parameters. */
-      reserveContact: bindOperation(reserveContactOperation()),
-      /** Assigns a tag to a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Deassigns a resource tag. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** For use by AWS Ground Station Agent and shouldn't be called directly. */
-      updateAgentStatus: bindOperation(updateAgentStatusOperation()),
-      /** Updates the Config used when scheduling contacts. */
-      updateConfig: bindOperation(updateConfigOperation()),
-      /** Updates a specific contact. */
-      updateContact: bindOperation(updateContactOperation()),
-      /** Update an existing ephemeris. */
-      updateEphemeris: bindOperation(updateEphemerisOperation()),
-      /** Updates a mission profile. */
-      updateMissionProfile: bindOperation(updateMissionProfileOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAntennasPages: bindOperationPages(listAntennasOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConfigsPages: bindOperationPages(listConfigsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContactVersionsPages: bindOperationPages(
-        listContactVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContactsPages: bindOperationPages(listContactsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDataflowEndpointGroupsPages: bindOperationPages(
-        listDataflowEndpointGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEphemeridesPages: bindOperationPages(
-        listEphemeridesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGroundStationReservationsPages: bindOperationPages(
-        listGroundStationReservationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGroundStationsPages: bindOperationPages(
-        listGroundStationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMissionProfilesPages: bindOperationPages(
-        listMissionProfilesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSatellitesPages: bindOperationPages(
-        listSatellitesOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeGroundStationClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(groundStationService);
+  const bindOperationPages = aws.bindOperationPages(groundStationService);
+  const listAntennasOperationDefinition = listAntennasOperation();
+  const listConfigsOperationDefinition = listConfigsOperation();
+  const listContactVersionsOperationDefinition = listContactVersionsOperation();
+  const listContactsOperationDefinition = listContactsOperation();
+  const listDataflowEndpointGroupsOperationDefinition =
+    listDataflowEndpointGroupsOperation();
+  const listEphemeridesOperationDefinition = listEphemeridesOperation();
+  const listGroundStationReservationsOperationDefinition =
+    listGroundStationReservationsOperation();
+  const listGroundStationsOperationDefinition = listGroundStationsOperation();
+  const listMissionProfilesOperationDefinition = listMissionProfilesOperation();
+  const listSatellitesOperationDefinition = listSatellitesOperation();
+  return {
+    /** Cancels or stops a contact with a specified contact ID based on its position in the contact lifecycle. */
+    cancelContact: bindOperation(cancelContactOperation()),
+    /** Creates a Config with the specified configData parameters. */
+    createConfig: bindOperation(createConfigOperation()),
+    /** Creates a DataflowEndpoint group containing the specified list of DataflowEndpoint objects. */
+    createDataflowEndpointGroup: bindOperation(
+      createDataflowEndpointGroupOperation(),
+    ),
+    /** Creates a DataflowEndpoint group containing the specified list of Ground Station Agent based endpoints. */
+    createDataflowEndpointGroupV2: bindOperation(
+      createDataflowEndpointGroupV2Operation(),
+    ),
+    /** Create an ephemeris with your specified EphemerisData. */
+    createEphemeris: bindOperation(createEphemerisOperation()),
+    /** Creates a mission profile. */
+    createMissionProfile: bindOperation(createMissionProfileOperation()),
+    /** Deletes a Config. */
+    deleteConfig: bindOperation(deleteConfigOperation()),
+    /** Deletes a dataflow endpoint group. */
+    deleteDataflowEndpointGroup: bindOperation(
+      deleteDataflowEndpointGroupOperation(),
+    ),
+    /** Delete an ephemeris. */
+    deleteEphemeris: bindOperation(deleteEphemerisOperation()),
+    /** Deletes a mission profile. */
+    deleteMissionProfile: bindOperation(deleteMissionProfileOperation()),
+    /** Describes an existing contact. */
+    describeContact: bindOperation(describeContactOperation()),
+    /** Describes a specific version of a contact. */
+    describeContactVersion: bindOperation(describeContactVersionOperation()),
+    /** Retrieve information about an existing ephemeris. */
+    describeEphemeris: bindOperation(describeEphemerisOperation()),
+    /** For use by AWS Ground Station Agent and shouldn't be called directly. */
+    getAgentConfiguration: bindOperation(getAgentConfigurationOperation()),
+    /** For use by AWS Ground Station Agent and shouldn't be called directly. */
+    getAgentTaskResponseUrl: bindOperation(getAgentTaskResponseUrlOperation()),
+    /** Returns Config information. */
+    getConfig: bindOperation(getConfigOperation()),
+    /** Returns the dataflow endpoint group. */
+    getDataflowEndpointGroup: bindOperation(
+      getDataflowEndpointGroupOperation(),
+    ),
+    /** Returns the number of reserved minutes used by account. */
+    getMinuteUsage: bindOperation(getMinuteUsageOperation()),
+    /** Returns a mission profile. */
+    getMissionProfile: bindOperation(getMissionProfileOperation()),
+    /** Returns a satellite. */
+    getSatellite: bindOperation(getSatelliteOperation()),
+    /** Returns a list of antennas at a specified ground station. This call returns one page. Use listAntennasPages to read subsequent pages. */
+    listAntennas: bindOperation(listAntennasOperationDefinition),
+    /** Returns a list of Config objects. This call returns one page. Use listConfigsPages to read subsequent pages. */
+    listConfigs: bindOperation(listConfigsOperationDefinition),
+    /** Returns a list of versions for a specified contact. This call returns one page. Use listContactVersionsPages to read subsequent pages. */
+    listContactVersions: bindOperation(listContactVersionsOperationDefinition),
+    /** Returns a list of contacts. This call returns one page. Use listContactsPages to read subsequent pages. */
+    listContacts: bindOperation(listContactsOperationDefinition),
+    /** Returns a list of DataflowEndpoint groups. This call returns one page. Use listDataflowEndpointGroupsPages to read subsequent pages. */
+    listDataflowEndpointGroups: bindOperation(
+      listDataflowEndpointGroupsOperationDefinition,
+    ),
+    /** List your existing ephemerides. This call returns one page. Use listEphemeridesPages to read subsequent pages. */
+    listEphemerides: bindOperation(listEphemeridesOperationDefinition),
+    /** Returns a list of reservations for a specified ground station. This call returns one page. Use listGroundStationReservationsPages to read subsequent pages. */
+    listGroundStationReservations: bindOperation(
+      listGroundStationReservationsOperationDefinition,
+    ),
+    /** Returns a list of ground stations. This call returns one page. Use listGroundStationsPages to read subsequent pages. */
+    listGroundStations: bindOperation(listGroundStationsOperationDefinition),
+    /** Returns a list of mission profiles. This call returns one page. Use listMissionProfilesPages to read subsequent pages. */
+    listMissionProfiles: bindOperation(listMissionProfilesOperationDefinition),
+    /** Returns a list of satellites. This call returns one page. Use listSatellitesPages to read subsequent pages. */
+    listSatellites: bindOperation(listSatellitesOperationDefinition),
+    /** Returns a list of tags for a specified resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** For use by AWS Ground Station Agent and shouldn't be called directly. */
+    registerAgent: bindOperation(registerAgentOperation()),
+    /** Reserves a contact using specified parameters. */
+    reserveContact: bindOperation(reserveContactOperation()),
+    /** Assigns a tag to a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Deassigns a resource tag. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** For use by AWS Ground Station Agent and shouldn't be called directly. */
+    updateAgentStatus: bindOperation(updateAgentStatusOperation()),
+    /** Updates the Config used when scheduling contacts. */
+    updateConfig: bindOperation(updateConfigOperation()),
+    /** Updates a specific contact. */
+    updateContact: bindOperation(updateContactOperation()),
+    /** Update an existing ephemeris. */
+    updateEphemeris: bindOperation(updateEphemerisOperation()),
+    /** Updates a mission profile. */
+    updateMissionProfile: bindOperation(updateMissionProfileOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAntennasPages: bindOperationPages(listAntennasOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConfigsPages: bindOperationPages(listConfigsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContactVersionsPages: bindOperationPages(
+      listContactVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContactsPages: bindOperationPages(listContactsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataflowEndpointGroupsPages: bindOperationPages(
+      listDataflowEndpointGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEphemeridesPages: bindOperationPages(
+      listEphemeridesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGroundStationReservationsPages: bindOperationPages(
+      listGroundStationReservationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGroundStationsPages: bindOperationPages(
+      listGroundStationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMissionProfilesPages: bindOperationPages(
+      listMissionProfilesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSatellitesPages: bindOperationPages(listSatellitesOperationDefinition),
+  };
+});

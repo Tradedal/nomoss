@@ -176,7 +176,7 @@ export const cloudFrontService: AwsServiceDefinition = {
       },
       {
         locations: ["aws-eusc"],
-        url: "https://cloudfront.api.amazonwebservices.eu",
+        url: "https://cloudfront.global.api.amazonwebservices.eu",
       },
     ],
     fipsDualStack: [

@@ -4,29 +4,29 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  optionalKey,
   Array as Schema_Array,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
+  Struct,
+  suspend,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:[-.a-z0-9]{1,63}:[-.a-z0-9]{1,63}:[-.a-z0-9]{0,63}:[-.a-z0-9]{0,63}:[^/].{0,1023}$",
       "u",
@@ -35,17 +35,15 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9-_/' ']+)$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^(?!^[0-9]+$)([a-zA-Z0-9-_/' ']+)$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[-.a-zA-Z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[-.a-zA-Z0-9]+$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^\\*?[a-zA-Z0-9!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]+$",
       "u",
@@ -54,7 +52,7 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.?\\b){4}$",
       "u",
@@ -63,35 +61,30 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^(?:[A-Fa-f0-9]{0,4}:){2,7}[A-Fa-f0-9]{1,4}$", "u"),
   ),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]+$", "u")),
 );
 
 export const AssociateHostedZoneInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    hostedZoneId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(32),
-    ),
+  Struct({
+    hostedZoneId: Schema_String.check(isMinLength(1), isMaxCodePoints(32)),
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
   }),
@@ -104,7 +97,7 @@ export type AssociateHostedZoneInput = {
 };
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -114,9 +107,9 @@ export type AccessDeniedException = {
 };
 
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    resourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceId: optionalKey(optionalRestJsonMember(Schema_String)),
     resourceType: Schema_String,
   }),
 );
@@ -128,9 +121,9 @@ export type ConflictException = {
 };
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    retryAfterSeconds: Schema_optionalKey(
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -151,12 +144,12 @@ export type ResourceNotFoundException = {
 
 export const ServiceQuotaExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       message: Schema_String,
-      resourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceId: optionalKey(optionalRestJsonMember(Schema_String)),
       resourceType: Schema_String,
-      serviceCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      quotaCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      serviceCode: optionalKey(optionalRestJsonMember(Schema_String)),
+      quotaCode: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -169,11 +162,11 @@ export type ServiceQuotaExceededException = {
 };
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    serviceCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quotaCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    retryAfterSeconds: Schema_optionalKey(
+    serviceCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    quotaCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -187,10 +180,10 @@ export type ThrottlingException = {
 };
 
 export const DeleteAccessSourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     accessSourceId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
   }),
@@ -201,10 +194,10 @@ export type DeleteAccessSourceInput = {
 };
 
 export const DeleteAccessTokenInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     accessTokenId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
   }),
@@ -214,11 +207,26 @@ export type DeleteAccessTokenInput = {
   readonly accessTokenId: typeof Schema_String.Type;
 };
 
+export const DeleteCoreNetworkEndpointInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      coreNetworkEndpointId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_3,
+      ),
+    }),
+);
+
+export type DeleteCoreNetworkEndpointInput = {
+  readonly coreNetworkEndpointId: typeof Schema_String.Type;
+};
+
 export const DeleteDNSViewInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     dnsViewId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
   }),
@@ -230,10 +238,10 @@ export type DeleteDNSViewInput = {
 
 export const DeleteFirewallDomainListInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       firewallDomainListId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
     }),
@@ -244,10 +252,10 @@ export type DeleteFirewallDomainListInput = {
 };
 
 export const DeleteFirewallRuleInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     firewallRuleId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
   }),
@@ -258,10 +266,10 @@ export type DeleteFirewallRuleInput = {
 };
 
 export const DeleteGlobalResolverInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     globalResolverId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
   }),
@@ -279,14 +287,11 @@ export type DisableDNSViewInput = {
 
 export const DisassociateHostedZoneInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      hostedZoneId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(32),
-      ),
+    Struct({
+      hostedZoneId: Schema_String.check(isMinLength(1), isMaxCodePoints(32)),
       resourceArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
     }),
@@ -315,6 +320,12 @@ export type GetAccessTokenInput = {
   readonly accessTokenId: typeof Schema_String.Type;
 };
 
+export const GetCoreNetworkEndpointInput = DeleteCoreNetworkEndpointInput;
+
+export type GetCoreNetworkEndpointInput = {
+  readonly coreNetworkEndpointId: typeof Schema_String.Type;
+};
+
 export const GetDNSViewInput = DeleteDNSViewInput;
 
 export type GetDNSViewInput = {
@@ -341,10 +352,10 @@ export type GetGlobalResolverInput = {
 
 export const GetHostedZoneAssociationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       hostedZoneAssociationId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
     }),
@@ -356,10 +367,10 @@ export type GetHostedZoneAssociationInput = {
 
 export const GetManagedFirewallDomainListInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       managedFirewallDomainListId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
     }),
@@ -371,23 +382,20 @@ export type GetManagedFirewallDomainListInput = {
 
 export const GetManagedFirewallDomainListResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      description: Schema_optionalKey(
+    Struct({
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       managedListType: Schema_String,
@@ -402,11 +410,11 @@ export type GetManagedFirewallDomainListResponseContent = {
 };
 
 export const ImportFirewallDomainsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     domainFileUrl: Schema_String,
     firewallDomainListId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     operation: Schema_String,
@@ -420,14 +428,14 @@ export type ImportFirewallDomainsInput = {
 };
 
 export const ListDNSViewsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     globalResolverId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
   }),
@@ -441,16 +449,16 @@ export type ListDNSViewsInput = {
 
 export const ListFirewallDomainListsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      maxResults: Schema_optionalKey(
+    Struct({
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      globalResolverId: Schema_optionalKey(
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      globalResolverId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
@@ -465,14 +473,14 @@ export type ListFirewallDomainListsInput = {
 };
 
 export const ListFirewallDomainsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     firewallDomainListId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
   }),
@@ -486,12 +494,12 @@ export type ListFirewallDomainsInput = {
 
 export const ListFirewallDomainsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       domains: Schema_Array(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_4,
         ),
       ),
@@ -504,11 +512,11 @@ export type ListFirewallDomainsResponseContent = {
 };
 
 export const ListGlobalResolversInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -519,16 +527,16 @@ export type ListGlobalResolversInput = {
 
 export const ListHostedZoneAssociationsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      maxResults: Schema_optionalKey(
+    Struct({
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      resourceArn: Schema_optionalKey(
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      resourceArn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern,
           ),
         ),
@@ -544,11 +552,11 @@ export type ListHostedZoneAssociationsInput = {
 
 export const ListManagedFirewallDomainListsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      maxResults: Schema_optionalKey(
+    Struct({
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       managedFirewallDomainListType: Schema_String,
     }),
   );
@@ -567,10 +575,10 @@ export type ListSharedDNSViewsInput = {
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
   }),
@@ -581,16 +589,16 @@ export type ListTagsForResourceRequest = {
 };
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     tagKeys: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_7,
       ),
     ),
@@ -603,15 +611,15 @@ export type UntagResourceRequest = {
 };
 
 export const UpdateAccessTokenInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     accessTokenId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(32),
+      isMinLength(1),
+      isMaxCodePoints(32),
       schemaPattern_2,
     ),
   }),
@@ -624,15 +632,15 @@ export type UpdateAccessTokenInput = {
 
 export const UpdateAccessTokenResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(32),
+        isMinLength(1),
+        isMaxCodePoints(32),
         schemaPattern_2,
       ),
     }),
@@ -644,17 +652,17 @@ export type UpdateAccessTokenResponseContent = {
 };
 
 export const UpdateFirewallDomainsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     domains: Schema_Array(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
+        isMinLength(1),
+        isMaxCodePoints(256),
         schemaPattern_4,
       ),
     ),
     firewallDomainListId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     operation: Schema_String,
@@ -669,17 +677,17 @@ export type UpdateFirewallDomainsInput = {
 
 export const UpdateHostedZoneAssociationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       hostedZoneAssociationId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_2,
           ),
         ),
@@ -705,7 +713,7 @@ export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
 export type ValidationExceptionReason = typeof Schema_String.Type;
 
 export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "ValidationExceptionField" }),
@@ -718,10 +726,10 @@ export type ValidationExceptionField = {
 
 export const BatchDeleteFirewallRuleInputItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       firewallRuleId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
     }).annotate({ identifier: "BatchDeleteFirewallRuleInputItem" }),
@@ -731,7 +739,7 @@ export type BatchDeleteFirewallRuleInputItem = {
   readonly firewallRuleId: typeof Schema_String.Type;
 };
 
-export const IpAddressType: Schema_Codec<IpAddressType> =
+export const IpAddressType: Codec<IpAddressType> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "IpAddressType" }),
   );
@@ -747,15 +755,15 @@ export type DnsProtocol = typeof Schema_String.Type;
 export const Tags = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMaxCodePoints(256), schemaPattern_7),
+    Schema_String.check(isMaxCodePoints(256), schemaPattern_7),
   ).check(
-    Schema_isMaxProperties(50).annotate({
+    isMaxProperties(50).annotate({
       expected: "a value with at most 50 entries",
     }),
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_7,
       ),
     ).annotate({
@@ -781,21 +789,21 @@ export const TokenStatus = /* @__PURE__ */ initializeSchema(() =>
 
 export type TokenStatus = typeof Schema_String.Type;
 
-export const DnsSecValidationType: Schema_Codec<DnsSecValidationType> =
+export const DnsSecValidationType: Codec<DnsSecValidationType> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "DnsSecValidationType" }),
   );
 
 export type DnsSecValidationType = typeof Schema_String.Type;
 
-export const EdnsClientSubnetType: Schema_Codec<EdnsClientSubnetType> =
+export const EdnsClientSubnetType: Codec<EdnsClientSubnetType> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "EdnsClientSubnetType" }),
   );
 
 export type EdnsClientSubnetType = typeof Schema_String.Type;
 
-export const FirewallRulesFailOpenType: Schema_Codec<FirewallRulesFailOpenType> =
+export const FirewallRulesFailOpenType: Codec<FirewallRulesFailOpenType> =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_String.annotate({ identifier: "FirewallRulesFailOpenType" }),
   );
@@ -844,9 +852,15 @@ export const GlobalResolverIpAddressType = /* @__PURE__ */ initializeSchema(
 
 export type GlobalResolverIpAddressType = typeof Schema_String.Type;
 
+export const PublicIpStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "PublicIpStatus" }),
+);
+
+export type PublicIpStatus = typeof Schema_String.Type;
+
 export const Filters = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_Array(Schema_String)).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "Filters",
       expected: "an object with property names matching the schema",
     }),
@@ -859,23 +873,20 @@ export type Filters = Readonly<
 
 export const ManagedFirewallDomainListsItem = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      description: Schema_optionalKey(
+    Struct({
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       managedListType: Schema_String,
@@ -889,30 +900,39 @@ export type ManagedFirewallDomainListsItem = {
   readonly managedListType: typeof Schema_String.Type;
 };
 
+export const RegionScopeType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "RegionScopeType" }),
+);
+
+export type RegionScopeType = typeof Schema_String.Type;
+
+export const UpdateIpAddressOperation = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "UpdateIpAddressOperation" }),
+);
+
+export type UpdateIpAddressOperation = typeof Schema_String.Type;
+
 export const AssociateHostedZoneResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       resourceArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      hostedZoneId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(32),
-      ),
+      hostedZoneId: Schema_String.check(isMinLength(1), isMaxCodePoints(32)),
       hostedZoneName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
@@ -976,28 +996,25 @@ export type UpdateHostedZoneAssociationResponseContent = {
 
 export const HostedZoneAssociationSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       resourceArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      hostedZoneId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(32),
-      ),
+      hostedZoneId: Schema_String.check(isMinLength(1), isMaxCodePoints(32)),
       hostedZoneName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
@@ -1018,10 +1035,10 @@ export type HostedZoneAssociationSummary = {
 };
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     reason: ValidationExceptionReason,
-    fieldList: Schema_optionalKey(
+    fieldList: optionalKey(
       optionalRestJsonMember(Schema_Array(ValidationExceptionField)),
     ),
   }),
@@ -1035,7 +1052,7 @@ export type ValidationException = {
 
 export const BatchDeleteFirewallRuleInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       firewallRules: Schema_Array(BatchDeleteFirewallRuleInputItem),
     }),
 );
@@ -1045,111 +1062,138 @@ export type BatchDeleteFirewallRuleInput = {
 };
 
 export const UpdateAccessSourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     accessSourceId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    cidr: Schema_optionalKey(
+    cidr: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(43)),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(43)),
       ),
     ),
-    ipAddressType: Schema_optionalKey(optionalRestJsonMember(IpAddressType)),
-    name: Schema_optionalKey(
+    dnsViewId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(32),
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    ipAddressType: optionalKey(optionalRestJsonMember(IpAddressType)),
+    name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(32),
           schemaPattern_2,
         ),
       ),
     ),
-    protocol: Schema_optionalKey(optionalRestJsonMember(DnsProtocol)),
+    protocol: optionalKey(optionalRestJsonMember(DnsProtocol)),
   }),
 );
 
 export type UpdateAccessSourceInput = {
   readonly accessSourceId: typeof Schema_String.Type;
   readonly cidr?: typeof Schema_String.Type;
+  readonly dnsViewId?: typeof Schema_String.Type;
   readonly ipAddressType?: IpAddressType;
   readonly name?: typeof Schema_String.Type;
   readonly protocol?: DnsProtocol;
 };
 
 export const CreateAccessSourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidr: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(43),
-    ),
-    clientToken: Schema_optionalKey(
+  Struct({
+    cidr: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(43)),
       ),
     ),
-    ipAddressType: Schema_optionalKey(
+    clientToken: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<IpAddressType> => IpAddressType,
-        ).annotate({ default: "IPV4" }),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    name: Schema_optionalKey(
+    ipAddressType: optionalKey(
+      optionalRestJsonMember(
+        suspend((): Codec<IpAddressType> => IpAddressType).annotate({
+          default: "IPV4",
+        }),
+      ),
+    ),
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(32),
+          isMinLength(1),
+          isMaxCodePoints(32),
           schemaPattern_2,
         ),
       ),
     ),
+    coreNetworkEndpointId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    segment: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
     dnsViewId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     protocol: DnsProtocol,
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
 export type CreateAccessSourceInput = {
-  readonly cidr: typeof Schema_String.Type;
+  readonly cidr?: typeof Schema_String.Type;
   readonly clientToken?: typeof Schema_String.Type;
   readonly ipAddressType?: IpAddressType;
   readonly name?: typeof Schema_String.Type;
+  readonly coreNetworkEndpointId?: typeof Schema_String.Type;
+  readonly segment?: typeof Schema_String.Type;
   readonly dnsViewId: typeof Schema_String.Type;
   readonly protocol: DnsProtocol;
   readonly tags?: Tags;
 };
 
 export const CreateAccessTokenInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientToken: Schema_optionalKey(
+  Struct({
+    clientToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
     dnsViewId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    expiresAt: Schema_optionalKey(
+    expiresAt: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(32),
+          isMinLength(1),
+          isMaxCodePoints(32),
           schemaPattern_2,
         ),
       ),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
@@ -1162,50 +1206,49 @@ export type CreateAccessTokenInput = {
 };
 
 export const CreateDNSViewInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     globalResolverId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    clientToken: Schema_optionalKey(
+    clientToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
-    dnssecValidation: Schema_optionalKey(
+    dnssecValidation: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<DnsSecValidationType> => DnsSecValidationType,
+        suspend(
+          (): Codec<DnsSecValidationType> => DnsSecValidationType,
         ).annotate({ default: "DISABLED" }),
       ),
     ),
-    ednsClientSubnet: Schema_optionalKey(
+    ednsClientSubnet: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<EdnsClientSubnetType> => EdnsClientSubnetType,
+        suspend(
+          (): Codec<EdnsClientSubnetType> => EdnsClientSubnetType,
         ).annotate({ default: "DISABLED" }),
       ),
     ),
-    firewallRulesFailOpen: Schema_optionalKey(
+    firewallRulesFailOpen: optionalKey(
       optionalRestJsonMember(
-        Schema_suspend(
-          (): Schema_Codec<FirewallRulesFailOpenType> =>
-            FirewallRulesFailOpenType,
+        suspend(
+          (): Codec<FirewallRulesFailOpenType> => FirewallRulesFailOpenType,
         ).annotate({ default: "DISABLED" }),
       ),
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
   }),
 );
 
@@ -1222,34 +1265,28 @@ export type CreateDNSViewInput = {
 
 export const CreateFirewallDomainListInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(
+    Struct({
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       globalResolverId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
 );
 
@@ -1263,8 +1300,8 @@ export type CreateFirewallDomainListInput = {
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -1273,10 +1310,10 @@ export type ListTagsForResourceResponseContent = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     tags: Tags,
@@ -1290,35 +1327,59 @@ export type TagResourceRequest = {
 
 export const CreateAccessSourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      cidr: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(43),
+      cidr: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ default: "" }).check(
+            isMinCodePoints(0),
+            isMaxCodePoints(43),
+          ),
+        ),
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      ipAddressType: IpAddressType,
-      name: Schema_optionalKey(
+      ipAddressType: optionalKey(
+        optionalRestJsonMember(
+          suspend((): Codec<IpAddressType> => IpAddressType).annotate({
+            default: "NONE",
+          }),
+        ),
+      ),
+      coreNetworkEndpointId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(32),
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+      segment: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(32),
             schemaPattern_2,
           ),
         ),
       ),
       dnsViewId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       protocol: DnsProtocol,
@@ -1329,10 +1390,12 @@ export const CreateAccessSourceResponseContent =
 
 export type CreateAccessSourceResponseContent = {
   readonly arn: typeof Schema_String.Type;
-  readonly cidr: typeof Schema_String.Type;
+  readonly cidr?: typeof Schema_String.Type;
   readonly createdAt: typeof Schema_String.Type;
   readonly id: typeof Schema_String.Type;
-  readonly ipAddressType: IpAddressType;
+  readonly ipAddressType?: IpAddressType;
+  readonly coreNetworkEndpointId?: typeof Schema_String.Type;
+  readonly segment?: typeof Schema_String.Type;
   readonly name?: typeof Schema_String.Type;
   readonly dnsViewId: typeof Schema_String.Type;
   readonly protocol: DnsProtocol;
@@ -1342,35 +1405,32 @@ export type CreateAccessSourceResponseContent = {
 
 export const CreateFirewallDomainListResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       globalResolverId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       domainCount: Schema_Number.check(Schema_isFinite()),
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       status: CRResourceStatus,
@@ -1391,37 +1451,99 @@ export type CreateFirewallDomainListResponseContent = {
 };
 
 export const DeleteAccessSourceResponseContent =
-  CreateAccessSourceResponseContent;
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      arn: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern,
+      ),
+      cidr: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ default: "" }).check(
+            isMinCodePoints(0),
+            isMaxCodePoints(43),
+          ),
+        ),
+      ),
+      coreNetworkEndpointId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+      createdAt: Schema_String.annotate({ format: "date-time" }),
+      id: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_3,
+      ),
+      ipAddressType: optionalKey(
+        optionalRestJsonMember(
+          suspend((): Codec<IpAddressType> => IpAddressType).annotate({
+            default: "NONE",
+          }),
+        ),
+      ),
+      name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(32),
+            schemaPattern_2,
+          ),
+        ),
+      ),
+      dnsViewId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_3,
+      ),
+      protocol: DnsProtocol,
+      segment: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      status: CRResourceStatus,
+      updatedAt: Schema_String.annotate({ format: "date-time" }),
+    }),
+  );
 
 export type DeleteAccessSourceResponseContent = {
   readonly arn: typeof Schema_String.Type;
-  readonly cidr: typeof Schema_String.Type;
+  readonly cidr?: typeof Schema_String.Type;
+  readonly coreNetworkEndpointId?: typeof Schema_String.Type;
   readonly createdAt: typeof Schema_String.Type;
   readonly id: typeof Schema_String.Type;
-  readonly ipAddressType: IpAddressType;
+  readonly ipAddressType?: IpAddressType;
   readonly name?: typeof Schema_String.Type;
   readonly dnsViewId: typeof Schema_String.Type;
   readonly protocol: DnsProtocol;
+  readonly segment?: typeof Schema_String.Type;
   readonly status: CRResourceStatus;
   readonly updatedAt: typeof Schema_String.Type;
 };
 
 export const DeleteFirewallDomainListResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       status: CRResourceStatus,
@@ -1435,64 +1557,60 @@ export type DeleteFirewallDomainListResponseContent = {
   readonly status: CRResourceStatus;
 };
 
-export const GetAccessSourceResponseContent = CreateAccessSourceResponseContent;
+export const GetAccessSourceResponseContent = DeleteAccessSourceResponseContent;
 
 export type GetAccessSourceResponseContent = {
   readonly arn: typeof Schema_String.Type;
-  readonly cidr: typeof Schema_String.Type;
+  readonly cidr?: typeof Schema_String.Type;
+  readonly coreNetworkEndpointId?: typeof Schema_String.Type;
   readonly createdAt: typeof Schema_String.Type;
   readonly id: typeof Schema_String.Type;
-  readonly ipAddressType: IpAddressType;
+  readonly ipAddressType?: IpAddressType;
   readonly name?: typeof Schema_String.Type;
   readonly dnsViewId: typeof Schema_String.Type;
   readonly protocol: DnsProtocol;
+  readonly segment?: typeof Schema_String.Type;
   readonly status: CRResourceStatus;
   readonly updatedAt: typeof Schema_String.Type;
 };
 
 export const GetFirewallDomainListResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
       globalResolverId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      clientToken: Schema_optionalKey(
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       domainCount: Schema_Number.check(Schema_isFinite()),
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       status: CRResourceStatus,
-      statusMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      statusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
       updatedAt: Schema_String.annotate({ format: "date-time" }),
     }),
   );
@@ -1513,15 +1631,15 @@ export type GetFirewallDomainListResponseContent = {
 
 export const ImportFirewallDomainsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       status: CRResourceStatus,
@@ -1535,17 +1653,19 @@ export type ImportFirewallDomainsResponseContent = {
 };
 
 export const UpdateAccessSourceResponseContent =
-  CreateAccessSourceResponseContent;
+  DeleteAccessSourceResponseContent;
 
 export type UpdateAccessSourceResponseContent = {
   readonly arn: typeof Schema_String.Type;
-  readonly cidr: typeof Schema_String.Type;
+  readonly cidr?: typeof Schema_String.Type;
+  readonly coreNetworkEndpointId?: typeof Schema_String.Type;
   readonly createdAt: typeof Schema_String.Type;
   readonly id: typeof Schema_String.Type;
-  readonly ipAddressType: IpAddressType;
+  readonly ipAddressType?: IpAddressType;
   readonly name?: typeof Schema_String.Type;
   readonly dnsViewId: typeof Schema_String.Type;
   readonly protocol: DnsProtocol;
+  readonly segment?: typeof Schema_String.Type;
   readonly status: CRResourceStatus;
   readonly updatedAt: typeof Schema_String.Type;
 };
@@ -1560,38 +1680,62 @@ export type UpdateFirewallDomainsResponseContent = {
 };
 
 export const AccessSourcesItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
-    cidr: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(43),
+    cidr: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ default: "" }).check(
+          isMinCodePoints(0),
+          isMaxCodePoints(43),
+        ),
+      ),
+    ),
+    coreNetworkEndpointId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_3,
+        ),
+      ),
     ),
     createdAt: Schema_String.annotate({ format: "date-time" }),
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    ipAddressType: IpAddressType,
-    name: Schema_optionalKey(
+    ipAddressType: optionalKey(
+      optionalRestJsonMember(
+        suspend((): Codec<IpAddressType> => IpAddressType).annotate({
+          default: "NONE",
+        }),
+      ),
+    ),
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(32),
+          isMinLength(1),
+          isMaxCodePoints(32),
           schemaPattern_2,
         ),
       ),
     ),
     dnsViewId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     protocol: DnsProtocol,
+    segment: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
     status: CRResourceStatus,
     updatedAt: Schema_String.annotate({ format: "date-time" }),
   }).annotate({ identifier: "AccessSourcesItem" }),
@@ -1599,43 +1743,45 @@ export const AccessSourcesItem = /* @__PURE__ */ initializeSchema(() =>
 
 export type AccessSourcesItem = {
   readonly arn: typeof Schema_String.Type;
-  readonly cidr: typeof Schema_String.Type;
+  readonly cidr?: typeof Schema_String.Type;
+  readonly coreNetworkEndpointId?: typeof Schema_String.Type;
   readonly createdAt: typeof Schema_String.Type;
   readonly id: typeof Schema_String.Type;
-  readonly ipAddressType: IpAddressType;
+  readonly ipAddressType?: IpAddressType;
   readonly name?: typeof Schema_String.Type;
   readonly dnsViewId: typeof Schema_String.Type;
   readonly protocol: DnsProtocol;
+  readonly segment?: typeof Schema_String.Type;
   readonly status: CRResourceStatus;
   readonly updatedAt: typeof Schema_String.Type;
 };
 
 export const FirewallDomainListsItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     globalResolverId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     createdAt: Schema_String.annotate({ format: "date-time" }),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
     status: CRResourceStatus,
@@ -1656,30 +1802,27 @@ export type FirewallDomainListsItem = {
 
 export const BatchDeleteFirewallRuleResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      clientToken: Schema_optionalKey(
+    Struct({
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_2,
           ),
         ),
       ),
-      status: Schema_optionalKey(optionalRestJsonMember(CRResourceStatus)),
+      status: optionalKey(optionalRestJsonMember(CRResourceStatus)),
     }).annotate({ identifier: "BatchDeleteFirewallRuleResult" }),
 );
 
@@ -1692,45 +1835,42 @@ export type BatchDeleteFirewallRuleResult = {
 
 export const CreateAccessTokenResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      clientToken: Schema_optionalKey(
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
       dnsViewId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       expiresAt: Schema_String.annotate({ format: "date-time" }),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(32),
+            isMinLength(1),
+            isMaxCodePoints(32),
             schemaPattern_2,
           ),
         ),
       ),
       status: TokenStatus,
       value: Schema_String.annotate({ format: "password" }).check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(100),
+        isMinCodePoints(0),
+        isMaxCodePoints(100),
       ),
     }),
   );
@@ -1749,10 +1889,10 @@ export type CreateAccessTokenResponseContent = {
 
 export const DeleteAccessTokenResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       status: TokenStatus,
@@ -1768,42 +1908,39 @@ export type DeleteAccessTokenResponseContent = {
 
 export const GetAccessTokenResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      clientToken: Schema_optionalKey(
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
       dnsViewId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       expiresAt: Schema_String.annotate({ format: "date-time" }),
       globalResolverId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(32),
+            isMinLength(1),
+            isMaxCodePoints(32),
             schemaPattern_2,
           ),
         ),
@@ -1811,8 +1948,8 @@ export const GetAccessTokenResponseContent = /* @__PURE__ */ initializeSchema(
       status: TokenStatus,
       updatedAt: Schema_String.annotate({ format: "date-time" }),
       value: Schema_String.annotate({ format: "password" }).check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(100),
+        isMinCodePoints(0),
+        isMaxCodePoints(100),
       ),
     }),
 );
@@ -1832,34 +1969,34 @@ export type GetAccessTokenResponseContent = {
 };
 
 export const AccessTokenItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
     createdAt: Schema_String.annotate({ format: "date-time" }),
     dnsViewId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     expiresAt: Schema_String.annotate({ format: "date-time" }),
     globalResolverId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(32),
+          isMinLength(1),
+          isMaxCodePoints(32),
           schemaPattern_2,
         ),
       ),
@@ -1882,33 +2019,29 @@ export type AccessTokenItem = {
 };
 
 export const UpdateDNSViewInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     dnsViewId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_2,
         ),
       ),
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    dnssecValidation: Schema_optionalKey(
-      optionalRestJsonMember(DnsSecValidationType),
-    ),
-    ednsClientSubnet: Schema_optionalKey(
-      optionalRestJsonMember(EdnsClientSubnetType),
-    ),
-    firewallRulesFailOpen: Schema_optionalKey(
+    dnssecValidation: optionalKey(optionalRestJsonMember(DnsSecValidationType)),
+    ednsClientSubnet: optionalKey(optionalRestJsonMember(EdnsClientSubnetType)),
+    firewallRulesFailOpen: optionalKey(
       optionalRestJsonMember(FirewallRulesFailOpenType),
     ),
   }),
@@ -1925,44 +2058,38 @@ export type UpdateDNSViewInput = {
 
 export const CreateDNSViewResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      clientToken: Schema_optionalKey(
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       dnssecValidation: DnsSecValidationType,
       ednsClientSubnet: EdnsClientSubnetType,
       firewallRulesFailOpen: FirewallRulesFailOpenType,
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       globalResolverId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
@@ -2072,37 +2199,34 @@ export type UpdateDNSViewResponseContent = {
 };
 
 export const DNSViewSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
-    clientToken: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+    clientToken: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     dnssecValidation: DnsSecValidationType,
     ednsClientSubnet: EdnsClientSubnetType,
     firewallRulesFailOpen: FirewallRulesFailOpenType,
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
     globalResolverId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     createdAt: Schema_String.annotate({ format: "date-time" }),
@@ -2127,45 +2251,42 @@ export type DNSViewSummary = {
 };
 
 export const SharedDNSViewSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
-    clientToken: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+    clientToken: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     dnssecValidation: DnsSecValidationType,
     ednsClientSubnet: EdnsClientSubnetType,
     firewallRulesFailOpen: FirewallRulesFailOpenType,
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
     globalResolverId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     createdAt: Schema_String.annotate({ format: "date-time" }),
     updatedAt: Schema_String.annotate({ format: "date-time" }),
     status: ProfileResourceStatus,
     ownerAccountId: Schema_String.check(
-      Schema_isMinCodePoints(12),
-      Schema_isMaxCodePoints(32),
+      isMinCodePoints(12),
+      isMaxCodePoints(32),
       schemaPattern_8,
     ),
   }).annotate({ identifier: "SharedDNSViewSummary" }),
@@ -2188,90 +2309,85 @@ export type SharedDNSViewSummary = {
 };
 
 export const CreateFirewallRuleInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     action: FirewallRuleAction,
-    blockOverrideDnsType: Schema_optionalKey(
+    blockOverrideDnsType: optionalKey(
       optionalRestJsonMember(BlockOverrideDnsQueryType),
     ),
-    blockOverrideDomain: Schema_optionalKey(
+    blockOverrideDomain: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_4,
         ),
       ),
     ),
-    blockOverrideTtl: Schema_optionalKey(
+    blockOverrideTtl: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(604800).annotate({
+          isLessThanOrEqualTo(604800).annotate({
             expected: "a value less than or equal to 604800",
           }),
         ),
       ),
     ),
-    blockResponse: Schema_optionalKey(
-      optionalRestJsonMember(FirewallBlockResponse),
-    ),
-    clientToken: Schema_optionalKey(
+    blockResponse: optionalKey(optionalRestJsonMember(FirewallBlockResponse)),
+    clientToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    confidenceThreshold: Schema_optionalKey(
+    confidenceThreshold: optionalKey(
       optionalRestJsonMember(ConfidenceThreshold),
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    dnsAdvancedProtection: Schema_optionalKey(
+    dnsAdvancedProtection: optionalKey(
       optionalRestJsonMember(DnsAdvancedProtection),
     ),
-    firewallDomainListId: Schema_optionalKey(
+    firewallDomainListId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
-    priority: Schema_optionalKey(
+    priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10000).annotate({
+          isLessThanOrEqualTo(10000).annotate({
             expected: "a value less than or equal to 10000",
           }),
         ),
       ),
     ),
     dnsViewId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    qType: Schema_optionalKey(
+    qType: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(16),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(16)),
       ),
     ),
   }),
@@ -2296,90 +2412,82 @@ export type CreateFirewallRuleInput = {
 
 export const CreateFirewallRuleResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       action: FirewallRuleAction,
-      blockOverrideDnsType: Schema_optionalKey(
+      blockOverrideDnsType: optionalKey(
         optionalRestJsonMember(BlockOverrideDnsQueryType),
       ),
-      blockOverrideDomain: Schema_optionalKey(
+      blockOverrideDomain: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_4,
           ),
         ),
       ),
-      blockOverrideTtl: Schema_optionalKey(
+      blockOverrideTtl: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(604800).annotate({
+            isLessThanOrEqualTo(604800).annotate({
               expected: "a value less than or equal to 604800",
             }),
           ),
         ),
       ),
-      blockResponse: Schema_optionalKey(
-        optionalRestJsonMember(FirewallBlockResponse),
-      ),
-      confidenceThreshold: Schema_optionalKey(
+      blockResponse: optionalKey(optionalRestJsonMember(FirewallBlockResponse)),
+      confidenceThreshold: optionalKey(
         optionalRestJsonMember(ConfidenceThreshold),
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
-      dnsAdvancedProtection: Schema_optionalKey(
+      dnsAdvancedProtection: optionalKey(
         optionalRestJsonMember(DnsAdvancedProtection),
       ),
-      firewallDomainListId: Schema_optionalKey(
+      firewallDomainListId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
       priority: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
       dnsViewId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      queryType: Schema_optionalKey(
+      queryType: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(16),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(16)),
         ),
       ),
       status: CRResourceStatus,
@@ -2453,73 +2561,68 @@ export type GetFirewallRuleResponseContent = {
 };
 
 export const UpdateFirewallRuleInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    action: Schema_optionalKey(optionalRestJsonMember(FirewallRuleAction)),
-    blockOverrideDnsType: Schema_optionalKey(
+  Struct({
+    action: optionalKey(optionalRestJsonMember(FirewallRuleAction)),
+    blockOverrideDnsType: optionalKey(
       optionalRestJsonMember(BlockOverrideDnsQueryType),
     ),
-    blockOverrideDomain: Schema_optionalKey(
+    blockOverrideDomain: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_4,
         ),
       ),
     ),
-    blockOverrideTtl: Schema_optionalKey(
+    blockOverrideTtl: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(604800).annotate({
+          isLessThanOrEqualTo(604800).annotate({
             expected: "a value less than or equal to 604800",
           }),
         ),
       ),
     ),
-    blockResponse: Schema_optionalKey(
-      optionalRestJsonMember(FirewallBlockResponse),
-    ),
-    clientToken: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
-    confidenceThreshold: Schema_optionalKey(
+    blockResponse: optionalKey(optionalRestJsonMember(FirewallBlockResponse)),
+    clientToken: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    confidenceThreshold: optionalKey(
       optionalRestJsonMember(ConfidenceThreshold),
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    dnsAdvancedProtection: Schema_optionalKey(
+    dnsAdvancedProtection: optionalKey(
       optionalRestJsonMember(DnsAdvancedProtection),
     ),
     firewallRuleId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_2,
         ),
       ),
     ),
-    priority: Schema_optionalKey(
+    priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10000).annotate({
+          isLessThanOrEqualTo(10000).annotate({
             expected: "a value less than or equal to 10000",
           }),
         ),
@@ -2568,92 +2671,81 @@ export type UpdateFirewallRuleResponseContent = {
 
 export const BatchCreateFirewallRuleInputItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       action: FirewallRuleAction,
-      blockOverrideDnsType: Schema_optionalKey(
+      blockOverrideDnsType: optionalKey(
         optionalRestJsonMember(BlockOverrideDnsQueryType),
       ),
-      blockOverrideDomain: Schema_optionalKey(
+      blockOverrideDomain: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_4,
           ),
         ),
       ),
-      blockOverrideTtl: Schema_optionalKey(
+      blockOverrideTtl: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(604800).annotate({
+            isLessThanOrEqualTo(604800).annotate({
               expected: "a value less than or equal to 604800",
             }),
           ),
         ),
       ),
-      blockResponse: Schema_optionalKey(
-        optionalRestJsonMember(FirewallBlockResponse),
-      ),
-      clientToken: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
-      ),
-      confidenceThreshold: Schema_optionalKey(
+      blockResponse: optionalKey(optionalRestJsonMember(FirewallBlockResponse)),
+      clientToken: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      confidenceThreshold: optionalKey(
         optionalRestJsonMember(ConfidenceThreshold),
       ),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
-      dnsAdvancedProtection: Schema_optionalKey(
+      dnsAdvancedProtection: optionalKey(
         optionalRestJsonMember(DnsAdvancedProtection),
       ),
-      firewallDomainListId: Schema_optionalKey(
+      firewallDomainListId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
-      priority: Schema_optionalKey(
+      priority: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(10000).annotate({
+            isLessThanOrEqualTo(10000).annotate({
               expected: "a value less than or equal to 10000",
             }),
           ),
         ),
       ),
       dnsViewId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      qType: Schema_optionalKey(
+      qType: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(16),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(16)),
         ),
       ),
     }).annotate({ identifier: "BatchCreateFirewallRuleInputItem" }),
@@ -2678,72 +2770,67 @@ export type BatchCreateFirewallRuleInputItem = {
 
 export const BatchUpdateFirewallRuleInputItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      action: Schema_optionalKey(optionalRestJsonMember(FirewallRuleAction)),
-      blockOverrideDnsType: Schema_optionalKey(
+    Struct({
+      action: optionalKey(optionalRestJsonMember(FirewallRuleAction)),
+      blockOverrideDnsType: optionalKey(
         optionalRestJsonMember(BlockOverrideDnsQueryType),
       ),
-      blockOverrideDomain: Schema_optionalKey(
+      blockOverrideDomain: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_4,
           ),
         ),
       ),
-      blockOverrideTtl: Schema_optionalKey(
+      blockOverrideTtl: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(604800).annotate({
+            isLessThanOrEqualTo(604800).annotate({
               expected: "a value less than or equal to 604800",
             }),
           ),
         ),
       ),
-      blockResponse: Schema_optionalKey(
-        optionalRestJsonMember(FirewallBlockResponse),
-      ),
-      confidenceThreshold: Schema_optionalKey(
+      blockResponse: optionalKey(optionalRestJsonMember(FirewallBlockResponse)),
+      confidenceThreshold: optionalKey(
         optionalRestJsonMember(ConfidenceThreshold),
       ),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
-      dnsAdvancedProtection: Schema_optionalKey(
+      dnsAdvancedProtection: optionalKey(
         optionalRestJsonMember(DnsAdvancedProtection),
       ),
       firewallRuleId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_2,
           ),
         ),
       ),
-      priority: Schema_optionalKey(
+      priority: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(10000).annotate({
+            isLessThanOrEqualTo(10000).annotate({
               expected: "a value less than or equal to 10000",
             }),
           ),
@@ -2767,87 +2854,82 @@ export type BatchUpdateFirewallRuleInputItem = {
 };
 
 export const FirewallRulesItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     action: FirewallRuleAction,
-    blockOverrideDnsType: Schema_optionalKey(
+    blockOverrideDnsType: optionalKey(
       optionalRestJsonMember(BlockOverrideDnsQueryType),
     ),
-    blockOverrideDomain: Schema_optionalKey(
+    blockOverrideDomain: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
           schemaPattern_4,
         ),
       ),
     ),
-    blockOverrideTtl: Schema_optionalKey(
+    blockOverrideTtl: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(604800).annotate({
+          isLessThanOrEqualTo(604800).annotate({
             expected: "a value less than or equal to 604800",
           }),
         ),
       ),
     ),
-    blockResponse: Schema_optionalKey(
-      optionalRestJsonMember(FirewallBlockResponse),
-    ),
-    confidenceThreshold: Schema_optionalKey(
+    blockResponse: optionalKey(optionalRestJsonMember(FirewallBlockResponse)),
+    confidenceThreshold: optionalKey(
       optionalRestJsonMember(ConfidenceThreshold),
     ),
     createdAt: Schema_String.annotate({ format: "date-time" }),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    dnsAdvancedProtection: Schema_optionalKey(
+    dnsAdvancedProtection: optionalKey(
       optionalRestJsonMember(DnsAdvancedProtection),
     ),
-    firewallDomainListId: Schema_optionalKey(
+    firewallDomainListId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_3,
         ),
       ),
     ),
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
     priority: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(10000).annotate({
+      isLessThanOrEqualTo(10000).annotate({
         expected: "a value less than or equal to 10000",
       }),
     ),
     dnsViewId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    queryType: Schema_optionalKey(
+    queryType: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(16),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(16)),
       ),
     ),
     status: CRResourceStatus,
@@ -2877,117 +2959,106 @@ export type FirewallRulesItem = {
 
 export const BatchCreateFirewallRuleResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       action: FirewallRuleAction,
-      blockOverrideDnsType: Schema_optionalKey(
+      blockOverrideDnsType: optionalKey(
         optionalRestJsonMember(BlockOverrideDnsQueryType),
       ),
-      blockOverrideDomain: Schema_optionalKey(
+      blockOverrideDomain: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_4,
           ),
         ),
       ),
-      blockOverrideTtl: Schema_optionalKey(
+      blockOverrideTtl: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(604800).annotate({
+            isLessThanOrEqualTo(604800).annotate({
               expected: "a value less than or equal to 604800",
             }),
           ),
         ),
       ),
-      blockResponse: Schema_optionalKey(
-        optionalRestJsonMember(FirewallBlockResponse),
-      ),
-      clientToken: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
-      ),
-      confidenceThreshold: Schema_optionalKey(
+      blockResponse: optionalKey(optionalRestJsonMember(FirewallBlockResponse)),
+      clientToken: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      confidenceThreshold: optionalKey(
         optionalRestJsonMember(ConfidenceThreshold),
       ),
-      createdAt: Schema_optionalKey(
+      createdAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
-      dnsAdvancedProtection: Schema_optionalKey(
+      dnsAdvancedProtection: optionalKey(
         optionalRestJsonMember(DnsAdvancedProtection),
       ),
-      firewallDomainListId: Schema_optionalKey(
+      firewallDomainListId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
-      id: Schema_optionalKey(
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
-      managedDomainListName: Schema_optionalKey(
+      managedDomainListName: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_2,
           ),
         ),
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
-      priority: Schema_optionalKey(
+      priority: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(10000).annotate({
+            isLessThanOrEqualTo(10000).annotate({
               expected: "a value less than or equal to 10000",
             }),
           ),
         ),
       ),
       dnsViewId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      queryType: Schema_optionalKey(
+      queryType: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(16),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(16)),
         ),
       ),
-      status: Schema_optionalKey(optionalRestJsonMember(CRResourceStatus)),
-      updatedAt: Schema_optionalKey(
+      status: optionalKey(optionalRestJsonMember(CRResourceStatus)),
+      updatedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
     }).annotate({ identifier: "BatchCreateFirewallRuleResult" }),
@@ -3017,116 +3088,105 @@ export type BatchCreateFirewallRuleResult = {
 
 export const BatchUpdateFirewallRuleResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      action: Schema_optionalKey(optionalRestJsonMember(FirewallRuleAction)),
-      blockOverrideDnsType: Schema_optionalKey(
+    Struct({
+      action: optionalKey(optionalRestJsonMember(FirewallRuleAction)),
+      blockOverrideDnsType: optionalKey(
         optionalRestJsonMember(BlockOverrideDnsQueryType),
       ),
-      blockOverrideDomain: Schema_optionalKey(
+      blockOverrideDomain: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
+            isMinLength(1),
+            isMaxCodePoints(256),
             schemaPattern_4,
           ),
         ),
       ),
-      blockOverrideTtl: Schema_optionalKey(
+      blockOverrideTtl: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(604800).annotate({
+            isLessThanOrEqualTo(604800).annotate({
               expected: "a value less than or equal to 604800",
             }),
           ),
         ),
       ),
-      blockResponse: Schema_optionalKey(
-        optionalRestJsonMember(FirewallBlockResponse),
-      ),
-      clientToken: Schema_optionalKey(
+      blockResponse: optionalKey(optionalRestJsonMember(FirewallBlockResponse)),
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
-      confidenceThreshold: Schema_optionalKey(
+      confidenceThreshold: optionalKey(
         optionalRestJsonMember(ConfidenceThreshold),
       ),
-      createdAt: Schema_optionalKey(
+      createdAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
-      dnsAdvancedProtection: Schema_optionalKey(
+      dnsAdvancedProtection: optionalKey(
         optionalRestJsonMember(DnsAdvancedProtection),
       ),
-      firewallDomainListId: Schema_optionalKey(
+      firewallDomainListId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_2,
           ),
         ),
       ),
-      priority: Schema_optionalKey(
+      priority: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(10000).annotate({
+            isLessThanOrEqualTo(10000).annotate({
               expected: "a value less than or equal to 10000",
             }),
           ),
         ),
       ),
-      dnsViewId: Schema_optionalKey(
+      dnsViewId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern_3,
           ),
         ),
       ),
-      queryType: Schema_optionalKey(
+      queryType: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(16),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(16)),
         ),
       ),
-      status: Schema_optionalKey(optionalRestJsonMember(CRResourceStatus)),
-      updatedAt: Schema_optionalKey(
+      status: optionalKey(optionalRestJsonMember(CRResourceStatus)),
+      updatedAt: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
     }).annotate({ identifier: "BatchUpdateFirewallRuleResult" }),
@@ -3153,216 +3213,61 @@ export type BatchUpdateFirewallRuleResult = {
   readonly updatedAt?: typeof Schema_String.Type;
 };
 
-export const CreateGlobalResolverInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clientToken: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
-      ),
-    ),
-    description: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
-      ),
-    ),
-    ipAddressType: Schema_optionalKey(
-      optionalRestJsonMember(GlobalResolverIpAddressType),
-    ),
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-      schemaPattern_2,
-    ),
-    observabilityRegion: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(32),
-        ),
-      ),
-    ),
-    regions: Schema_Array(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(32),
-      ),
-    ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-  }),
-);
-
-export type CreateGlobalResolverInput = {
-  readonly clientToken?: typeof Schema_String.Type;
-  readonly description?: typeof Schema_String.Type;
-  readonly ipAddressType?: GlobalResolverIpAddressType;
-  readonly name: typeof Schema_String.Type;
-  readonly observabilityRegion?: typeof Schema_String.Type;
-  readonly regions: ReadonlyArray<typeof Schema_String.Type>;
-  readonly tags?: Tags;
-};
-
-export const CreateGlobalResolverResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
-        schemaPattern_3,
-      ),
-      arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
-        schemaPattern,
-      ),
-      clientToken: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
-      ),
-      createdAt: Schema_String.annotate({ format: "date-time" }),
-      description: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
-        ),
-      ),
-      dnsName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-      ),
-      ipAddressType: Schema_optionalKey(
-        optionalRestJsonMember(GlobalResolverIpAddressType),
-      ),
-      ipv4Addresses: Schema_Array(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(15),
-          schemaPattern_5,
-        ),
-      ),
-      ipv6Addresses: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Array(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(39),
-              schemaPattern_6,
-            ),
-          ),
-        ),
-      ),
-      name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
-        schemaPattern_2,
-      ),
-      observabilityRegion: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(32),
-          ),
-        ),
-      ),
-      regions: Schema_Array(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(32),
-        ),
-      ),
-      status: CRResourceStatus,
-      updatedAt: Schema_String.annotate({ format: "date-time" }),
-    }),
-  );
-
-export type CreateGlobalResolverResponseContent = {
-  readonly id: typeof Schema_String.Type;
-  readonly arn: typeof Schema_String.Type;
-  readonly clientToken: typeof Schema_String.Type;
-  readonly createdAt: typeof Schema_String.Type;
-  readonly description?: typeof Schema_String.Type;
-  readonly dnsName: typeof Schema_String.Type;
-  readonly ipAddressType?: GlobalResolverIpAddressType;
-  readonly ipv4Addresses: ReadonlyArray<typeof Schema_String.Type>;
-  readonly ipv6Addresses?: ReadonlyArray<typeof Schema_String.Type>;
-  readonly name: typeof Schema_String.Type;
-  readonly observabilityRegion?: typeof Schema_String.Type;
-  readonly regions: ReadonlyArray<typeof Schema_String.Type>;
-  readonly status: CRResourceStatus;
-  readonly updatedAt: typeof Schema_String.Type;
-};
-
 export const DeleteGlobalResolverResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       id: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_3,
       ),
       arn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
+        isMinLength(1),
+        isMaxCodePoints(2048),
         schemaPattern,
       ),
-      clientToken: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(256),
-      ),
-      dnsName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
-      ),
-      observabilityRegion: Schema_optionalKey(
+      clientToken: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      dnsName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      observabilityRegion: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(32),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
         ),
       ),
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_2,
       ),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
       regions: Schema_Array(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(32),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
       ),
       createdAt: Schema_String.annotate({ format: "date-time" }),
       updatedAt: Schema_String.annotate({ format: "date-time" }),
       status: CRResourceStatus,
       ipv4Addresses: Schema_Array(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(15),
+          isMinLength(1),
+          isMaxCodePoints(15),
           schemaPattern_5,
         ),
       ),
-      ipv6Addresses: Schema_optionalKey(
+      ipv6Addresses: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(39),
+              isMinLength(1),
+              isMaxCodePoints(39),
               schemaPattern_6,
             ),
           ),
         ),
       ),
-      ipAddressType: Schema_optionalKey(
+      ipAddressType: optionalKey(
         optionalRestJsonMember(GlobalResolverIpAddressType),
       ),
     }),
@@ -3385,8 +3290,189 @@ export type DeleteGlobalResolverResponseContent = {
   readonly ipAddressType?: GlobalResolverIpAddressType;
 };
 
+export const CreateGlobalResolverInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    clientToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    ipAddressType: optionalKey(
+      optionalRestJsonMember(GlobalResolverIpAddressType),
+    ),
+    publicIpStatus: optionalKey(optionalRestJsonMember(PublicIpStatus)),
+    name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_2,
+    ),
+    observabilityRegion: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+      ),
+    ),
+    regions: Schema_Array(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+    ),
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+  }),
+);
+
+export type CreateGlobalResolverInput = {
+  readonly clientToken?: typeof Schema_String.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly ipAddressType?: GlobalResolverIpAddressType;
+  readonly publicIpStatus?: PublicIpStatus;
+  readonly name: typeof Schema_String.Type;
+  readonly observabilityRegion?: typeof Schema_String.Type;
+  readonly regions: ReadonlyArray<typeof Schema_String.Type>;
+  readonly tags?: Tags;
+};
+
+export const CreateGlobalResolverResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      id: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_3,
+      ),
+      arn: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern,
+      ),
+      clientToken: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      createdAt: Schema_String.annotate({ format: "date-time" }),
+      description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      dnsName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ipAddressType: optionalKey(
+        optionalRestJsonMember(GlobalResolverIpAddressType),
+      ),
+      publicIpStatus: optionalKey(optionalRestJsonMember(PublicIpStatus)),
+      ipv4Addresses: Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(15),
+          schemaPattern_5,
+        ),
+      ),
+      ipv6Addresses: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(
+              isMinLength(1),
+              isMaxCodePoints(39),
+              schemaPattern_6,
+            ),
+          ),
+        ),
+      ),
+      name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_2,
+      ),
+      observabilityRegion: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+        ),
+      ),
+      regions: Schema_Array(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+      ),
+      status: CRResourceStatus,
+      updatedAt: Schema_String.annotate({ format: "date-time" }),
+    }),
+  );
+
+export type CreateGlobalResolverResponseContent = {
+  readonly id: typeof Schema_String.Type;
+  readonly arn: typeof Schema_String.Type;
+  readonly clientToken: typeof Schema_String.Type;
+  readonly createdAt: typeof Schema_String.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly dnsName: typeof Schema_String.Type;
+  readonly ipAddressType?: GlobalResolverIpAddressType;
+  readonly publicIpStatus?: PublicIpStatus;
+  readonly ipv4Addresses: ReadonlyArray<typeof Schema_String.Type>;
+  readonly ipv6Addresses?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly name: typeof Schema_String.Type;
+  readonly observabilityRegion?: typeof Schema_String.Type;
+  readonly regions: ReadonlyArray<typeof Schema_String.Type>;
+  readonly status: CRResourceStatus;
+  readonly updatedAt: typeof Schema_String.Type;
+};
+
 export const GetGlobalResolverResponseContent =
-  DeleteGlobalResolverResponseContent;
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      id: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_3,
+      ),
+      arn: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern,
+      ),
+      clientToken: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      dnsName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      observabilityRegion: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+        ),
+      ),
+      name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_2,
+      ),
+      description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      regions: Schema_Array(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+      ),
+      createdAt: Schema_String.annotate({ format: "date-time" }),
+      updatedAt: Schema_String.annotate({ format: "date-time" }),
+      status: CRResourceStatus,
+      ipv4Addresses: Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(15),
+          schemaPattern_5,
+        ),
+      ),
+      ipv6Addresses: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(
+              isMinLength(1),
+              isMaxCodePoints(39),
+              schemaPattern_6,
+            ),
+          ),
+        ),
+      ),
+      ipAddressType: optionalKey(
+        optionalRestJsonMember(GlobalResolverIpAddressType),
+      ),
+      publicIpStatus: optionalKey(optionalRestJsonMember(PublicIpStatus)),
+    }),
+  );
 
 export type GetGlobalResolverResponseContent = {
   readonly id: typeof Schema_String.Type;
@@ -3403,47 +3489,43 @@ export type GetGlobalResolverResponseContent = {
   readonly ipv4Addresses: ReadonlyArray<typeof Schema_String.Type>;
   readonly ipv6Addresses?: ReadonlyArray<typeof Schema_String.Type>;
   readonly ipAddressType?: GlobalResolverIpAddressType;
+  readonly publicIpStatus?: PublicIpStatus;
 };
 
 export const UpdateGlobalResolverInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     globalResolverId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
           schemaPattern_2,
         ),
       ),
     ),
-    observabilityRegion: Schema_optionalKey(
+    observabilityRegion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(32),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
       ),
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    ipAddressType: Schema_optionalKey(
+    ipAddressType: optionalKey(
       optionalRestJsonMember(GlobalResolverIpAddressType),
     ),
-    regions: Schema_optionalKey(
+    publicIpStatus: optionalKey(optionalRestJsonMember(PublicIpStatus)),
+    regions: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(32),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
         ),
       ),
     ),
@@ -3456,11 +3538,12 @@ export type UpdateGlobalResolverInput = {
   readonly observabilityRegion?: typeof Schema_String.Type;
   readonly description?: typeof Schema_String.Type;
   readonly ipAddressType?: GlobalResolverIpAddressType;
+  readonly publicIpStatus?: PublicIpStatus;
   readonly regions?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
 export const UpdateGlobalResolverResponseContent =
-  DeleteGlobalResolverResponseContent;
+  GetGlobalResolverResponseContent;
 
 export type UpdateGlobalResolverResponseContent = {
   readonly id: typeof Schema_String.Type;
@@ -3477,76 +3560,62 @@ export type UpdateGlobalResolverResponseContent = {
   readonly ipv4Addresses: ReadonlyArray<typeof Schema_String.Type>;
   readonly ipv6Addresses?: ReadonlyArray<typeof Schema_String.Type>;
   readonly ipAddressType?: GlobalResolverIpAddressType;
+  readonly publicIpStatus?: PublicIpStatus;
 };
 
 export const GlobalResolversItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     id: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
     arn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
       schemaPattern,
     ),
-    clientToken: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
-    dnsName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
-    observabilityRegion: Schema_optionalKey(
+    clientToken: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    dnsName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    observabilityRegion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(32),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
       ),
     ),
     name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_2,
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
     regions: Schema_Array(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(32),
-      ),
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
     ),
     createdAt: Schema_String.annotate({ format: "date-time" }),
     updatedAt: Schema_String.annotate({ format: "date-time" }),
     status: CRResourceStatus,
     ipv4Addresses: Schema_Array(
-      Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(15),
-        schemaPattern_5,
-      ),
+      Schema_String.check(isMinLength(1), isMaxCodePoints(15), schemaPattern_5),
     ),
-    ipv6Addresses: Schema_optionalKey(
+    ipv6Addresses: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(39),
+            isMinLength(1),
+            isMaxCodePoints(39),
             schemaPattern_6,
           ),
         ),
       ),
     ),
-    ipAddressType: Schema_optionalKey(
+    ipAddressType: optionalKey(
       optionalRestJsonMember(GlobalResolverIpAddressType),
     ),
+    publicIpStatus: optionalKey(optionalRestJsonMember(PublicIpStatus)),
   }).annotate({ identifier: "GlobalResolversItem" }),
 );
 
@@ -3565,15 +3634,16 @@ export type GlobalResolversItem = {
   readonly ipv4Addresses: ReadonlyArray<typeof Schema_String.Type>;
   readonly ipv6Addresses?: ReadonlyArray<typeof Schema_String.Type>;
   readonly ipAddressType?: GlobalResolverIpAddressType;
+  readonly publicIpStatus?: PublicIpStatus;
 };
 
 export const ListAccessSourcesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    filters: Schema_optionalKey(optionalRestJsonMember(Filters)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    filters: optionalKey(optionalRestJsonMember(Filters)),
   }),
 );
 
@@ -3584,17 +3654,17 @@ export type ListAccessSourcesInput = {
 };
 
 export const ListAccessTokensInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     dnsViewId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
+      isMinLength(1),
+      isMaxCodePoints(64),
       schemaPattern_3,
     ),
-    filters: Schema_optionalKey(optionalRestJsonMember(Filters)),
+    filters: optionalKey(optionalRestJsonMember(Filters)),
   }),
 );
 
@@ -3602,6 +3672,14 @@ export type ListAccessTokensInput = {
   readonly maxResults?: typeof Schema_Number.Type;
   readonly nextToken?: typeof Schema_String.Type;
   readonly dnsViewId: typeof Schema_String.Type;
+  readonly filters?: Filters;
+};
+
+export const ListCoreNetworkEndpointsInput = ListAccessSourcesInput;
+
+export type ListCoreNetworkEndpointsInput = {
+  readonly maxResults?: typeof Schema_Number.Type;
+  readonly nextToken?: typeof Schema_String.Type;
   readonly filters?: Filters;
 };
 
@@ -3616,8 +3694,8 @@ export type ListFirewallRulesInput = {
 
 export const ListManagedFirewallDomainListsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       managedFirewallDomainLists: Schema_Array(ManagedFirewallDomainListsItem),
     }),
   );
@@ -3627,10 +3705,144 @@ export type ListManagedFirewallDomainListsResponseContent = {
   readonly managedFirewallDomainLists: ReadonlyArray<ManagedFirewallDomainListsItem>;
 };
 
+export const CoreNetworkEndpointDnsIpInputItem =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ipv4Address: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(15),
+            schemaPattern_5,
+          ),
+        ),
+      ),
+      ipv6Address: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(39),
+            schemaPattern_6,
+          ),
+        ),
+      ),
+      dnsLabel: Schema_String.check(isMinLength(1), isMaxCodePoints(32)),
+      regionScope: RegionScopeType,
+      regions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+          ),
+        ),
+      ),
+    }).annotate({ identifier: "CoreNetworkEndpointDnsIpInputItem" }),
+  );
+
+export type CoreNetworkEndpointDnsIpInputItem = {
+  readonly ipv4Address?: typeof Schema_String.Type;
+  readonly ipv6Address?: typeof Schema_String.Type;
+  readonly dnsLabel: typeof Schema_String.Type;
+  readonly regionScope: RegionScopeType;
+  readonly regions?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const CoreNetworkEndpointDnsIpItem = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ipv4Address: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(15),
+            schemaPattern_5,
+          ),
+        ),
+      ),
+      ipv6Address: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(39),
+            schemaPattern_6,
+          ),
+        ),
+      ),
+      dnsLabel: Schema_String.check(isMinLength(1), isMaxCodePoints(32)),
+      dnsName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      regionScope: RegionScopeType,
+      regions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+          ),
+        ),
+      ),
+    }).annotate({ identifier: "CoreNetworkEndpointDnsIpItem" }),
+);
+
+export type CoreNetworkEndpointDnsIpItem = {
+  readonly ipv4Address?: typeof Schema_String.Type;
+  readonly ipv6Address?: typeof Schema_String.Type;
+  readonly dnsLabel: typeof Schema_String.Type;
+  readonly dnsName?: typeof Schema_String.Type;
+  readonly regionScope: RegionScopeType;
+  readonly regions?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const UpdateIpAddressEntry = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    operation: UpdateIpAddressOperation,
+    ipv4Address: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(15),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    ipv6Address: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(39),
+          schemaPattern_6,
+        ),
+      ),
+    ),
+    dnsLabel: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(32)),
+      ),
+    ),
+    regionScope: optionalKey(optionalRestJsonMember(RegionScopeType)),
+    regions: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "UpdateIpAddressEntry" }),
+);
+
+export type UpdateIpAddressEntry = {
+  readonly operation: UpdateIpAddressOperation;
+  readonly ipv4Address?: typeof Schema_String.Type;
+  readonly ipv6Address?: typeof Schema_String.Type;
+  readonly dnsLabel?: typeof Schema_String.Type;
+  readonly regionScope?: RegionScopeType;
+  readonly regions?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
 export const ListHostedZoneAssociationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       hostedZoneAssociations: Schema_Array(HostedZoneAssociationSummary),
     }),
   );
@@ -3642,8 +3854,8 @@ export type ListHostedZoneAssociationsResponseContent = {
 
 export const ListAccessSourcesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       accessSources: Schema_Array(AccessSourcesItem),
     }),
   );
@@ -3655,8 +3867,8 @@ export type ListAccessSourcesResponseContent = {
 
 export const ListFirewallDomainListsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       firewallDomainLists: Schema_Array(FirewallDomainListsItem),
     }),
   );
@@ -3668,10 +3880,10 @@ export type ListFirewallDomainListsResponseContent = {
 
 export const BatchDeleteFirewallRuleOutputItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       firewallRule: BatchDeleteFirewallRuleResult,
       code: Schema_Number.check(Schema_isFinite()),
-      message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "BatchDeleteFirewallRuleOutputItem" }),
   );
 
@@ -3683,9 +3895,9 @@ export type BatchDeleteFirewallRuleOutputItem = {
 
 export const ListAccessTokensResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      accessTokens: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      accessTokens: optionalKey(
         optionalRestJsonMember(Schema_Array(AccessTokenItem)),
       ),
     }),
@@ -3698,8 +3910,8 @@ export type ListAccessTokensResponseContent = {
 
 export const ListDNSViewsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       dnsViews: Schema_Array(DNSViewSummary),
     }),
 );
@@ -3711,8 +3923,8 @@ export type ListDNSViewsResponseContent = {
 
 export const ListSharedDNSViewsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       dnsViews: Schema_Array(SharedDNSViewSummary),
     }),
   );
@@ -3724,7 +3936,7 @@ export type ListSharedDNSViewsResponseContent = {
 
 export const BatchCreateFirewallRuleInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       firewallRules: Schema_Array(BatchCreateFirewallRuleInputItem),
     }),
 );
@@ -3735,7 +3947,7 @@ export type BatchCreateFirewallRuleInput = {
 
 export const BatchUpdateFirewallRuleInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       firewallRules: Schema_Array(BatchUpdateFirewallRuleInputItem),
     }),
 );
@@ -3746,8 +3958,8 @@ export type BatchUpdateFirewallRuleInput = {
 
 export const ListFirewallRulesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       firewallRules: Schema_Array(FirewallRulesItem),
     }),
   );
@@ -3759,10 +3971,10 @@ export type ListFirewallRulesResponseContent = {
 
 export const BatchCreateFirewallRuleOutputItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       firewallRule: BatchCreateFirewallRuleResult,
       code: Schema_Number.check(Schema_isFinite()),
-      message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "BatchCreateFirewallRuleOutputItem" }),
   );
 
@@ -3774,10 +3986,10 @@ export type BatchCreateFirewallRuleOutputItem = {
 
 export const BatchUpdateFirewallRuleOutputItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       firewallRule: BatchUpdateFirewallRuleResult,
       code: Schema_Number.check(Schema_isFinite()),
-      message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "BatchUpdateFirewallRuleOutputItem" }),
   );
 
@@ -3789,8 +4001,8 @@ export type BatchUpdateFirewallRuleOutputItem = {
 
 export const ListGlobalResolversResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
       globalResolvers: Schema_Array(GlobalResolversItem),
     }),
   );
@@ -3800,9 +4012,236 @@ export type ListGlobalResolversResponseContent = {
   readonly globalResolvers: ReadonlyArray<GlobalResolversItem>;
 };
 
+export const CreateCoreNetworkEndpointInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      clientToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      coreNetworkArn: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern,
+      ),
+      globalResolverId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_3,
+      ),
+      ipAddresses: Schema_Array(CoreNetworkEndpointDnsIpInputItem),
+      name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_2,
+          ),
+        ),
+      ),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
+    }),
+);
+
+export type CreateCoreNetworkEndpointInput = {
+  readonly clientToken?: typeof Schema_String.Type;
+  readonly coreNetworkArn: typeof Schema_String.Type;
+  readonly globalResolverId: typeof Schema_String.Type;
+  readonly ipAddresses: ReadonlyArray<CoreNetworkEndpointDnsIpInputItem>;
+  readonly name?: typeof Schema_String.Type;
+  readonly tags?: Tags;
+};
+
+export const CreateCoreNetworkEndpointResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      arn: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern,
+      ),
+      availableRegions: Schema_Array(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+      ),
+      coreNetworkArn: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern,
+      ),
+      createdAt: Schema_String.annotate({ format: "date-time" }),
+      globalResolverId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_3,
+      ),
+      id: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_3,
+      ),
+      ipAddresses: Schema_Array(CoreNetworkEndpointDnsIpItem),
+      name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_2,
+          ),
+        ),
+      ),
+      status: CRResourceStatus,
+      updatedAt: Schema_String.annotate({ format: "date-time" }),
+    }),
+  );
+
+export type CreateCoreNetworkEndpointResponseContent = {
+  readonly arn: typeof Schema_String.Type;
+  readonly availableRegions: ReadonlyArray<typeof Schema_String.Type>;
+  readonly coreNetworkArn: typeof Schema_String.Type;
+  readonly createdAt: typeof Schema_String.Type;
+  readonly globalResolverId: typeof Schema_String.Type;
+  readonly id: typeof Schema_String.Type;
+  readonly ipAddresses: ReadonlyArray<CoreNetworkEndpointDnsIpItem>;
+  readonly name?: typeof Schema_String.Type;
+  readonly status: CRResourceStatus;
+  readonly updatedAt: typeof Schema_String.Type;
+};
+
+export const DeleteCoreNetworkEndpointResponseContent =
+  CreateCoreNetworkEndpointResponseContent;
+
+export type DeleteCoreNetworkEndpointResponseContent = {
+  readonly arn: typeof Schema_String.Type;
+  readonly availableRegions: ReadonlyArray<typeof Schema_String.Type>;
+  readonly coreNetworkArn: typeof Schema_String.Type;
+  readonly createdAt: typeof Schema_String.Type;
+  readonly globalResolverId: typeof Schema_String.Type;
+  readonly id: typeof Schema_String.Type;
+  readonly ipAddresses: ReadonlyArray<CoreNetworkEndpointDnsIpItem>;
+  readonly name?: typeof Schema_String.Type;
+  readonly status: CRResourceStatus;
+  readonly updatedAt: typeof Schema_String.Type;
+};
+
+export const GetCoreNetworkEndpointResponseContent =
+  CreateCoreNetworkEndpointResponseContent;
+
+export type GetCoreNetworkEndpointResponseContent = {
+  readonly arn: typeof Schema_String.Type;
+  readonly availableRegions: ReadonlyArray<typeof Schema_String.Type>;
+  readonly coreNetworkArn: typeof Schema_String.Type;
+  readonly createdAt: typeof Schema_String.Type;
+  readonly globalResolverId: typeof Schema_String.Type;
+  readonly id: typeof Schema_String.Type;
+  readonly ipAddresses: ReadonlyArray<CoreNetworkEndpointDnsIpItem>;
+  readonly name?: typeof Schema_String.Type;
+  readonly status: CRResourceStatus;
+  readonly updatedAt: typeof Schema_String.Type;
+};
+
+export const UpdateCoreNetworkEndpointResponseContent =
+  CreateCoreNetworkEndpointResponseContent;
+
+export type UpdateCoreNetworkEndpointResponseContent = {
+  readonly arn: typeof Schema_String.Type;
+  readonly availableRegions: ReadonlyArray<typeof Schema_String.Type>;
+  readonly coreNetworkArn: typeof Schema_String.Type;
+  readonly createdAt: typeof Schema_String.Type;
+  readonly globalResolverId: typeof Schema_String.Type;
+  readonly id: typeof Schema_String.Type;
+  readonly ipAddresses: ReadonlyArray<CoreNetworkEndpointDnsIpItem>;
+  readonly name?: typeof Schema_String.Type;
+  readonly status: CRResourceStatus;
+  readonly updatedAt: typeof Schema_String.Type;
+};
+
+export const CoreNetworkEndpointsItem = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    arn: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern,
+    ),
+    availableRegions: Schema_Array(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(32)),
+    ),
+    coreNetworkArn: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern,
+    ),
+    createdAt: Schema_String.annotate({ format: "date-time" }),
+    globalResolverId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_3,
+    ),
+    id: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern_3,
+    ),
+    ipAddresses: Schema_Array(CoreNetworkEndpointDnsIpItem),
+    name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_2,
+        ),
+      ),
+    ),
+    status: CRResourceStatus,
+    updatedAt: Schema_String.annotate({ format: "date-time" }),
+  }).annotate({ identifier: "CoreNetworkEndpointsItem" }),
+);
+
+export type CoreNetworkEndpointsItem = {
+  readonly arn: typeof Schema_String.Type;
+  readonly availableRegions: ReadonlyArray<typeof Schema_String.Type>;
+  readonly coreNetworkArn: typeof Schema_String.Type;
+  readonly createdAt: typeof Schema_String.Type;
+  readonly globalResolverId: typeof Schema_String.Type;
+  readonly id: typeof Schema_String.Type;
+  readonly ipAddresses: ReadonlyArray<CoreNetworkEndpointDnsIpItem>;
+  readonly name?: typeof Schema_String.Type;
+  readonly status: CRResourceStatus;
+  readonly updatedAt: typeof Schema_String.Type;
+};
+
+export const UpdateCoreNetworkEndpointInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      coreNetworkEndpointId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_3,
+      ),
+      name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_2,
+          ),
+        ),
+      ),
+      updateIpAddresses: optionalKey(
+        optionalRestJsonMember(Schema_Array(UpdateIpAddressEntry)),
+      ),
+    }),
+);
+
+export type UpdateCoreNetworkEndpointInput = {
+  readonly coreNetworkEndpointId: typeof Schema_String.Type;
+  readonly name?: typeof Schema_String.Type;
+  readonly updateIpAddresses?: ReadonlyArray<UpdateIpAddressEntry>;
+};
+
 export const BatchDeleteFirewallRuleResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       failures: Schema_Array(BatchDeleteFirewallRuleOutputItem),
       successes: Schema_Array(BatchDeleteFirewallRuleOutputItem),
     }),
@@ -3815,7 +4254,7 @@ export type BatchDeleteFirewallRuleResponseContent = {
 
 export const BatchCreateFirewallRuleResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       failures: Schema_Array(BatchCreateFirewallRuleOutputItem),
       successes: Schema_Array(BatchCreateFirewallRuleOutputItem),
     }),
@@ -3828,7 +4267,7 @@ export type BatchCreateFirewallRuleResponseContent = {
 
 export const BatchUpdateFirewallRuleResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       failures: Schema_Array(BatchUpdateFirewallRuleOutputItem),
       successes: Schema_Array(BatchUpdateFirewallRuleOutputItem),
     }),
@@ -3837,4 +4276,17 @@ export const BatchUpdateFirewallRuleResponseContent =
 export type BatchUpdateFirewallRuleResponseContent = {
   readonly failures: ReadonlyArray<BatchUpdateFirewallRuleOutputItem>;
   readonly successes: ReadonlyArray<BatchUpdateFirewallRuleOutputItem>;
+};
+
+export const ListCoreNetworkEndpointsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      coreNetworkEndpoints: Schema_Array(CoreNetworkEndpointsItem),
+    }),
+  );
+
+export type ListCoreNetworkEndpointsResponseContent = {
+  readonly nextToken?: typeof Schema_String.Type;
+  readonly coreNetworkEndpoints: ReadonlyArray<CoreNetworkEndpointsItem>;
 };

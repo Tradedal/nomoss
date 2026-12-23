@@ -2,8 +2,8 @@
   "serviceName": "InspectorScan",
   "smithy": {
     "specification": "refs/aws-api-models/models/inspector-scan/service/2023-08-08/inspector-scan-2023-08-08.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "b9d89dcd5e3b2d301c1319fa0ca0fc7d93a78efe64e903acb774a24cf5858f77",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "95be3eafe7728f14a46fd0ff720526fa2c273d851b6358cfc55616303694af86",
     "serviceId": "com.amazonaws.inspectorscan#InspectorScan"
   }
 }

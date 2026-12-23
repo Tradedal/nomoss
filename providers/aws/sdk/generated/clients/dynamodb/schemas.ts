@@ -2,40 +2,65 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+  suspend,
+  Union,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp("^[A-Za-z0-9][-A-Za-z0-9_.]{0,126}[A-Za-z0-9]$", "u"),
   ),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[^\\$]+$", "u")),
+  isPattern(new globalThis.RegExp("^[^\\$]+$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp("^[a-z0-9A-Z]+[\\.\\-\\w]*[a-z0-9A-Z]+$", "u"),
   ),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^([0-9a-f]{16})+$", "u")),
+  isPattern(new globalThis.RegExp("^([0-9a-f]{16})+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
       "u",
@@ -44,7 +69,7 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$",
       "u",
@@ -53,179 +78,179 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[,;:|\\t ]$", "u")),
+  isPattern(new globalThis.RegExp("^[,;:|\\t ]$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp("^[\\x20-\\x21\\x23-\\x2B\\x2D-\\x7E]*$", "u"),
   ),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[ -~]+$", "u")),
+  isPattern(new globalThis.RegExp("^[ -~]+$", "u")),
 );
 
 export const InternalServerError = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
+  Struct({
+    message: optionalKey(Schema_String),
   }),
 );
 
 export type InternalServerError = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ResourceNotFoundException = InternalServerError;
 
 export type ResourceNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const InvalidEndpointException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(Schema.String),
+  Struct({
+    Message: optionalKey(Schema_String),
   }),
 );
 
 export type InvalidEndpointException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ItemCollectionSizeLimitExceededException = InternalServerError;
 
 export type ItemCollectionSizeLimitExceededException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ReplicatedWriteConflictException = InternalServerError;
 
 export type ReplicatedWriteConflictException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const BackupInUseException = InternalServerError;
 
 export type BackupInUseException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ContinuousBackupsUnavailableException = InternalServerError;
 
 export type ContinuousBackupsUnavailableException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const LimitExceededException = InternalServerError;
 
 export type LimitExceededException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const TableInUseException = InternalServerError;
 
 export type TableInUseException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const TableNotFoundException = InternalServerError;
 
 export type TableNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const GlobalTableAlreadyExistsException = InternalServerError;
 
 export type GlobalTableAlreadyExistsException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ResourceInUseException = InternalServerError;
 
 export type ResourceInUseException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const BackupNotFoundException = InternalServerError;
 
 export type BackupNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const TransactionConflictException = InternalServerError;
 
 export type TransactionConflictException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const PolicyNotFoundException = InternalServerError;
 
 export type PolicyNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const DescribeEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type DescribeEndpointsRequest = Readonly<
-  Record<typeof Schema.String.Type, typeof Schema.Never.Type>
+  Record<typeof Schema_String.Type, typeof Never.Type>
 >;
 
 export const ExportNotFoundException = InternalServerError;
 
 export type ExportNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const GlobalTableNotFoundException = InternalServerError;
 
 export type GlobalTableNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ImportNotFoundException = InternalServerError;
 
 export type ImportNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const DescribeLimitsInput = DescribeEndpointsRequest;
 
 export type DescribeLimitsInput = Readonly<
-  Record<typeof Schema.String.Type, typeof Schema.Never.Type>
+  Record<typeof Schema_String.Type, typeof Never.Type>
 >;
 
 export const DescribeLimitsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountMaxReadCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    AccountMaxReadCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    AccountMaxWriteCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    AccountMaxWriteCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    TableMaxReadCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    TableMaxReadCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    TableMaxWriteCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    TableMaxWriteCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
@@ -234,187 +259,199 @@ export const DescribeLimitsOutput = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type DescribeLimitsOutput = {
-  readonly AccountMaxReadCapacityUnits?: typeof Schema.Number.Type;
-  readonly AccountMaxWriteCapacityUnits?: typeof Schema.Number.Type;
-  readonly TableMaxReadCapacityUnits?: typeof Schema.Number.Type;
-  readonly TableMaxWriteCapacityUnits?: typeof Schema.Number.Type;
+  readonly AccountMaxReadCapacityUnits?: typeof Schema_Number.Type;
+  readonly AccountMaxWriteCapacityUnits?: typeof Schema_Number.Type;
+  readonly TableMaxReadCapacityUnits?: typeof Schema_Number.Type;
+  readonly TableMaxWriteCapacityUnits?: typeof Schema_Number.Type;
 };
 
 export const DuplicateItemException = InternalServerError;
 
 export type DuplicateItemException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const IdempotentParameterMismatchException = InvalidEndpointException;
 
 export type IdempotentParameterMismatchException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const TransactionInProgressException = InvalidEndpointException;
 
 export type TransactionInProgressException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const ExportConflictException = InternalServerError;
 
 export type ExportConflictException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const InvalidExportTimeException = InternalServerError;
 
 export type InvalidExportTimeException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const PointInTimeRecoveryUnavailableException = InternalServerError;
 
 export type PointInTimeRecoveryUnavailableException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ImportConflictException = InternalServerError;
 
 export type ImportConflictException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const TableAlreadyExistsException = InternalServerError;
 
 export type TableAlreadyExistsException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const InvalidRestoreTimeException = InternalServerError;
 
 export type InvalidRestoreTimeException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ReplicaAlreadyExistsException = InternalServerError;
 
 export type ReplicaAlreadyExistsException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ReplicaNotFoundException = InternalServerError;
 
 export type ReplicaNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const IndexNotFoundException = InternalServerError;
 
 export type IndexNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ReturnConsumedCapacity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("INDEXES"),
-    Schema.Literal("TOTAL"),
-    Schema.Literal("NONE"),
-  ]).annotate({ identifier: "ReturnConsumedCapacity" }),
+  Union([Literal("INDEXES"), Literal("TOTAL"), Literal("NONE")]).annotate({
+    identifier: "ReturnConsumedCapacity",
+  }),
 );
 
 export type ReturnConsumedCapacity = "INDEXES" | "TOTAL" | "NONE";
 
 export const ThrottlingReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    reason: Schema.optionalKey(Schema.String),
-    resource: Schema.optionalKey(Schema.String),
+  Struct({
+    reason: optionalKey(Schema_String),
+    resource: optionalKey(Schema_String),
   }).annotate({ identifier: "ThrottlingReason" }),
 );
 
 export type ThrottlingReason = {
-  readonly reason?: typeof Schema.String.Type;
-  readonly resource?: typeof Schema.String.Type;
+  readonly reason?: typeof Schema_String.Type;
+  readonly resource?: typeof Schema_String.Type;
 };
 
 export const ReturnItemCollectionMetrics = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([Schema.Literal("SIZE"), Schema.Literal("NONE")]).annotate({
+    Union([Literal("SIZE"), Literal("NONE")]).annotate({
       identifier: "ReturnItemCollectionMetrics",
     }),
 );
 
 export type ReturnItemCollectionMetrics = "SIZE" | "NONE";
 
-export const TableArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "TableArn",
-      expected: "a string with at most 1024 code points",
-    }),
+export const BulkOperationArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(37),
+    isMaxCodePoints(1024).annotate({ identifier: "BulkOperationArn" }),
   ),
 );
 
-export type TableArn = typeof Schema.String.Type;
+export type BulkOperationArn = typeof Schema_String.Type;
+
+export const BulkOperationStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("IN_PROGRESS"),
+    Literal("COMPLETED"),
+    Literal("COMPLETED_WITH_ERRORS"),
+    Literal("CANCELLING"),
+    Literal("CANCELLED"),
+    Literal("FAILED"),
+  ]).annotate({ identifier: "BulkOperationStatus" }),
+);
+
+export type BulkOperationStatus =
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "COMPLETED_WITH_ERRORS"
+  | "CANCELLING"
+  | "CANCELLED"
+  | "FAILED";
+
+export const TableArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "TableArn" }),
+  ),
+);
+
+export type TableArn = typeof Schema_String.Type;
 
 export const BackupName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(3),
+    isMaxCodePoints(255),
     schemaPattern.annotate({ identifier: "BackupName" }),
   ),
 );
 
-export type BackupName = typeof Schema.String.Type;
+export type BackupName = typeof Schema_String.Type;
 
 export const TableName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(3),
+    isMaxCodePoints(255),
     schemaPattern.annotate({ identifier: "TableName" }),
   ),
 );
 
-export type TableName = typeof Schema.String.Type;
+export type TableName = typeof Schema_String.Type;
 
 export const Replica = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.optionalKey(Schema.String),
+  Struct({
+    RegionName: optionalKey(Schema_String),
   }).annotate({ identifier: "Replica" }),
 );
 
 export type Replica = {
-  readonly RegionName?: typeof Schema.String.Type;
+  readonly RegionName?: typeof Schema_String.Type;
 };
 
 export const BillingMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PROVISIONED"),
-    Schema.Literal("PAY_PER_REQUEST"),
-  ]).annotate({ identifier: "BillingMode" }),
+  Union([Literal("PROVISIONED"), Literal("PAY_PER_REQUEST")]).annotate({
+    identifier: "BillingMode",
+  }),
 );
 
 export type BillingMode = "PROVISIONED" | "PAY_PER_REQUEST";
 
 export const ProvisionedThroughput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReadCapacityUnits: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    ReadCapacityUnits: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
-    WriteCapacityUnits: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    WriteCapacityUnits: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
@@ -422,65 +459,56 @@ export const ProvisionedThroughput = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ProvisionedThroughput = {
-  readonly ReadCapacityUnits: typeof Schema.Number.Type;
-  readonly WriteCapacityUnits: typeof Schema.Number.Type;
+  readonly ReadCapacityUnits: typeof Schema_Number.Type;
+  readonly WriteCapacityUnits: typeof Schema_Number.Type;
 };
 
 export const TableClass = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("STANDARD"),
-    Schema.Literal("STANDARD_INFREQUENT_ACCESS"),
-  ]).annotate({ identifier: "TableClass" }),
+  Union([Literal("STANDARD"), Literal("STANDARD_INFREQUENT_ACCESS")]).annotate({
+    identifier: "TableClass",
+  }),
 );
 
 export type TableClass = "STANDARD" | "STANDARD_INFREQUENT_ACCESS";
 
 export const WarmThroughput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReadUnitsPerSecond: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    ReadUnitsPerSecond: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    WriteUnitsPerSecond: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    WriteUnitsPerSecond: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "WarmThroughput" }),
 );
 
 export type WarmThroughput = {
-  readonly ReadUnitsPerSecond?: typeof Schema.Number.Type;
-  readonly WriteUnitsPerSecond?: typeof Schema.Number.Type;
+  readonly ReadUnitsPerSecond?: typeof Schema_Number.Type;
+  readonly WriteUnitsPerSecond?: typeof Schema_Number.Type;
 };
 
 export const OnDemandThroughput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MaxReadRequestUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    MaxReadRequestUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    MaxWriteRequestUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    MaxWriteRequestUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "OnDemandThroughput" }),
 );
 
 export type OnDemandThroughput = {
-  readonly MaxReadRequestUnits?: typeof Schema.Number.Type;
-  readonly MaxWriteRequestUnits?: typeof Schema.Number.Type;
+  readonly MaxReadRequestUnits?: typeof Schema_Number.Type;
+  readonly MaxWriteRequestUnits?: typeof Schema_Number.Type;
 };
 
 export const GlobalTableSettingsReplicationMode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ENABLED"),
-      Schema.Literal("DISABLED"),
-      Schema.Literal("ENABLED_WITH_OVERRIDES"),
+    Union([
+      Literal("ENABLED"),
+      Literal("DISABLED"),
+      Literal("ENABLED_WITH_OVERRIDES"),
     ]).annotate({ identifier: "GlobalTableSettingsReplicationMode" }),
   );
 
@@ -490,21 +518,16 @@ export type GlobalTableSettingsReplicationMode =
   | "ENABLED_WITH_OVERRIDES";
 
 export const BackupArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(37).annotate({
-      expected: "a string with at least 37 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "BackupArn",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(37),
+    isMaxCodePoints(1024).annotate({ identifier: "BackupArn" }),
   ),
 );
 
-export type BackupArn = typeof Schema.String.Type;
+export type BackupArn = typeof Schema_String.Type;
 
 export const ConditionalOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("AND"), Schema.Literal("OR")]).annotate({
+  Union([Literal("AND"), Literal("OR")]).annotate({
     identifier: "ConditionalOperator",
   }),
 );
@@ -512,12 +535,12 @@ export const ConditionalOperator = /* @__PURE__ */ initializeSchema(() =>
 export type ConditionalOperator = "AND" | "OR";
 
 export const ReturnValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NONE"),
-    Schema.Literal("ALL_OLD"),
-    Schema.Literal("UPDATED_OLD"),
-    Schema.Literal("ALL_NEW"),
-    Schema.Literal("UPDATED_NEW"),
+  Union([
+    Literal("NONE"),
+    Literal("ALL_OLD"),
+    Literal("UPDATED_OLD"),
+    Literal("ALL_NEW"),
+    Literal("UPDATED_NEW"),
   ]).annotate({ identifier: "ReturnValue" }),
 );
 
@@ -530,7 +553,7 @@ export type ReturnValue =
 
 export const ReturnValuesOnConditionCheckFailure =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([Schema.Literal("ALL_OLD"), Schema.Literal("NONE")]).annotate({
+    Union([Literal("ALL_OLD"), Literal("NONE")]).annotate({
       identifier: "ReturnValuesOnConditionCheckFailure",
     }),
   );
@@ -538,62 +561,48 @@ export const ReturnValuesOnConditionCheckFailure =
 export type ReturnValuesOnConditionCheckFailure = "ALL_OLD" | "NONE";
 
 export const ResourceArnString = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1283).annotate({
-      identifier: "ResourceArnString",
-      expected: "a string with at most 1283 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1283).annotate({ identifier: "ResourceArnString" }),
   ),
 );
 
-export type ResourceArnString = typeof Schema.String.Type;
+export type ResourceArnString = typeof Schema_String.Type;
 
 export const PolicyRevisionId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "PolicyRevisionId",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "PolicyRevisionId" }),
   ),
 );
 
-export type PolicyRevisionId = typeof Schema.String.Type;
+export type PolicyRevisionId = typeof Schema_String.Type;
 
 export const IndexName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(3).annotate({
-      expected: "a string with at least 3 code points",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(3),
+    isMaxCodePoints(255),
     schemaPattern.annotate({ identifier: "IndexName" }),
   ),
 );
 
-export type IndexName = typeof Schema.String.Type;
+export type IndexName = typeof Schema_String.Type;
 
 export const ContributorInsightsRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
+  Schema_String.check(
     schemaPattern_2.annotate({ identifier: "ContributorInsightsRule" }),
   ),
 );
 
-export type ContributorInsightsRule = typeof Schema.String.Type;
+export type ContributorInsightsRule = typeof Schema_String.Type;
 
 export const ContributorInsightsStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLING"),
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLING"),
-    Schema.Literal("DISABLED"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("ENABLING"),
+    Literal("ENABLED"),
+    Literal("DISABLING"),
+    Literal("DISABLED"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "ContributorInsightsStatus" }),
 );
 
@@ -605,21 +614,21 @@ export type ContributorInsightsStatus =
   | "FAILED";
 
 export const FailureException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExceptionName: Schema.optionalKey(Schema.String),
-    ExceptionDescription: Schema.optionalKey(Schema.String),
+  Struct({
+    ExceptionName: optionalKey(Schema_String),
+    ExceptionDescription: optionalKey(Schema_String),
   }).annotate({ identifier: "FailureException" }),
 );
 
 export type FailureException = {
-  readonly ExceptionName?: typeof Schema.String.Type;
-  readonly ExceptionDescription?: typeof Schema.String.Type;
+  readonly ExceptionName?: typeof Schema_String.Type;
+  readonly ExceptionDescription?: typeof Schema_String.Type;
 };
 
 export const ContributorInsightsMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACCESSED_AND_THROTTLED_KEYS"),
-    Schema.Literal("THROTTLED_KEYS"),
+  Union([
+    Literal("ACCESSED_AND_THROTTLED_KEYS"),
+    Literal("THROTTLED_KEYS"),
   ]).annotate({ identifier: "ContributorInsightsMode" }),
 );
 
@@ -628,70 +637,55 @@ export type ContributorInsightsMode =
   | "THROTTLED_KEYS";
 
 export const Endpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Address: Schema.String,
-    CachePeriodInMinutes: Schema.Number.annotate({
+  Struct({
+    Address: Schema_String,
+    CachePeriodInMinutes: Schema_Number.annotate({
       format: "int64",
       default: 0,
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    }).check(isInt()),
   }).annotate({ identifier: "Endpoint" }),
 );
 
 export type Endpoint = {
-  readonly Address: typeof Schema.String.Type;
-  readonly CachePeriodInMinutes: typeof Schema.Number.Type;
+  readonly Address: typeof Schema_String.Type;
+  readonly CachePeriodInMinutes: typeof Schema_Number.Type;
 };
 
 export const ExportArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(37).annotate({
-      expected: "a string with at least 37 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "ExportArn",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(37),
+    isMaxCodePoints(1024).annotate({ identifier: "ExportArn" }),
   ),
 );
 
-export type ExportArn = typeof Schema.String.Type;
+export type ExportArn = typeof Schema_String.Type;
 
 export const ImportArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(37).annotate({
-      expected: "a string with at least 37 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "ImportArn",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(37),
+    isMaxCodePoints(1024).annotate({ identifier: "ImportArn" }),
   ),
 );
 
-export type ImportArn = typeof Schema.String.Type;
+export type ImportArn = typeof Schema_String.Type;
 
 export const StreamArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(37).annotate({
-      expected: "a string with at least 37 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "StreamArn",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(37),
+    isMaxCodePoints(1024).annotate({ identifier: "StreamArn" }),
   ),
 );
 
-export type StreamArn = typeof Schema.String.Type;
+export type StreamArn = typeof Schema_String.Type;
 
 export const DestinationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLING"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("DISABLING"),
-    Schema.Literal("DISABLED"),
-    Schema.Literal("ENABLE_FAILED"),
-    Schema.Literal("UPDATING"),
+  Union([
+    Literal("ENABLING"),
+    Literal("ACTIVE"),
+    Literal("DISABLING"),
+    Literal("DISABLED"),
+    Literal("ENABLE_FAILED"),
+    Literal("UPDATING"),
   ]).annotate({ identifier: "DestinationStatus" }),
 );
 
@@ -704,91 +698,67 @@ export type DestinationStatus =
   | "UPDATING";
 
 export const PartiQLStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(8192).annotate({
-      identifier: "PartiQLStatement",
-      expected: "a string with at most 8192 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(8192).annotate({ identifier: "PartiQLStatement" }),
   ),
 );
 
-export type PartiQLStatement = typeof Schema.String.Type;
+export type PartiQLStatement = typeof Schema_String.Type;
 
 export const PartiQLNextToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(32768).annotate({
-      identifier: "PartiQLNextToken",
-      expected: "a string with at most 32768 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32768).annotate({ identifier: "PartiQLNextToken" }),
   ),
 );
 
-export type PartiQLNextToken = typeof Schema.String.Type;
+export type PartiQLNextToken = typeof Schema_String.Type;
 
 export const ClientRequestToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(36).annotate({
-      identifier: "ClientRequestToken",
-      expected: "a string with at most 36 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(36).annotate({ identifier: "ClientRequestToken" }),
   ),
 );
 
-export type ClientRequestToken = typeof Schema.String.Type;
+export type ClientRequestToken = typeof Schema_String.Type;
 
 export const ClientToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_3.annotate({ identifier: "ClientToken" })),
+  Schema_String.check(schemaPattern_3.annotate({ identifier: "ClientToken" })),
 );
 
-export type ClientToken = typeof Schema.String.Type;
+export type ClientToken = typeof Schema_String.Type;
 
 export const S3Bucket = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(255),
     schemaPattern_4.annotate({ identifier: "S3Bucket" }),
   ),
 );
 
-export type S3Bucket = typeof Schema.String.Type;
+export type S3Bucket = typeof Schema_String.Type;
 
 export const S3BucketOwner = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
+  Schema_String.check(
     schemaPattern_5.annotate({ identifier: "S3BucketOwner" }),
   ),
 );
 
-export type S3BucketOwner = typeof Schema.String.Type;
+export type S3BucketOwner = typeof Schema_String.Type;
 
 export const S3Prefix = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "S3Prefix",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(1024).annotate({ identifier: "S3Prefix" }),
   ),
 );
 
-export type S3Prefix = typeof Schema.String.Type;
+export type S3Prefix = typeof Schema_String.Type;
 
 export const S3SseAlgorithm = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("AES256"), Schema.Literal("KMS")]).annotate({
+  Union([Literal("AES256"), Literal("KMS")]).annotate({
     identifier: "S3SseAlgorithm",
   }),
 );
@@ -796,102 +766,92 @@ export const S3SseAlgorithm = /* @__PURE__ */ initializeSchema(() =>
 export type S3SseAlgorithm = "AES256" | "KMS";
 
 export const S3SseKmsKeyId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      identifier: "S3SseKmsKeyId",
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "S3SseKmsKeyId" }),
   ),
 );
 
-export type S3SseKmsKeyId = typeof Schema.String.Type;
+export type S3SseKmsKeyId = typeof Schema_String.Type;
 
 export const ExportFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DYNAMODB_JSON"),
-    Schema.Literal("ION"),
-  ]).annotate({ identifier: "ExportFormat" }),
+  Union([Literal("DYNAMODB_JSON"), Literal("ION")]).annotate({
+    identifier: "ExportFormat",
+  }),
 );
 
 export type ExportFormat = "DYNAMODB_JSON" | "ION";
 
 export const ExportType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("FULL_EXPORT"),
-    Schema.Literal("INCREMENTAL_EXPORT"),
-  ]).annotate({ identifier: "ExportType" }),
+  Union([Literal("FULL_EXPORT"), Literal("INCREMENTAL_EXPORT")]).annotate({
+    identifier: "ExportType",
+  }),
 );
 
 export type ExportType = "FULL_EXPORT" | "INCREMENTAL_EXPORT";
 
 export const AttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(65535).annotate({
-      identifier: "AttributeName",
-      expected: "a string with at most 65535 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(65535).annotate({ identifier: "AttributeName" }),
   ),
 );
 
-export type AttributeName = typeof Schema.String.Type;
+export type AttributeName = typeof Schema_String.Type;
 
 export const InputFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DYNAMODB_JSON"),
-    Schema.Literal("ION"),
-    Schema.Literal("CSV"),
-  ]).annotate({ identifier: "InputFormat" }),
+  Union([Literal("DYNAMODB_JSON"), Literal("ION"), Literal("CSV")]).annotate({
+    identifier: "InputFormat",
+  }),
 );
 
 export type InputFormat = "DYNAMODB_JSON" | "ION" | "CSV";
 
 export const InputCompressionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("GZIP"),
-    Schema.Literal("ZSTD"),
-    Schema.Literal("NONE"),
-  ]).annotate({ identifier: "InputCompressionType" }),
+  Union([Literal("GZIP"), Literal("ZSTD"), Literal("NONE")]).annotate({
+    identifier: "InputCompressionType",
+  }),
 );
 
 export type InputCompressionType = "GZIP" | "ZSTD" | "NONE";
 
 export const BackupTypeFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("USER"),
-    Schema.Literal("SYSTEM"),
-    Schema.Literal("AWS_BACKUP"),
-    Schema.Literal("ALL"),
+  Union([
+    Literal("USER"),
+    Literal("SYSTEM"),
+    Literal("AWS_BACKUP"),
+    Literal("ALL"),
   ]).annotate({ identifier: "BackupTypeFilter" }),
 );
 
 export type BackupTypeFilter = "USER" | "SYSTEM" | "AWS_BACKUP" | "ALL";
 
+export const BulkOperationNextToken = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024),
+    schemaPattern_6.annotate({ identifier: "BulkOperationNextToken" }),
+  ),
+);
+
+export type BulkOperationNextToken = typeof Schema_String.Type;
+
 export const ImportNextToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(112).annotate({
-      expected: "a string with at least 112 code points",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(112),
+    isMaxCodePoints(1024),
     schemaPattern_6.annotate({ identifier: "ImportNextToken" }),
   ),
 );
 
-export type ImportNextToken = typeof Schema.String.Type;
+export type ImportNextToken = typeof Schema_String.Type;
 
 export const Select = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ALL_ATTRIBUTES"),
-    Schema.Literal("ALL_PROJECTED_ATTRIBUTES"),
-    Schema.Literal("SPECIFIC_ATTRIBUTES"),
-    Schema.Literal("COUNT"),
+  Union([
+    Literal("ALL_ATTRIBUTES"),
+    Literal("ALL_PROJECTED_ATTRIBUTES"),
+    Literal("SPECIFIC_ATTRIBUTES"),
+    Literal("COUNT"),
   ]).annotate({ identifier: "Select" }),
 );
 
@@ -902,50 +862,50 @@ export type Select =
   | "COUNT";
 
 export const VectorCapacity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VectorSearchRequestBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    VectorSearchRequestBytes: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    VectorWriteRequestBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    VectorWriteRequestBytes: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "VectorCapacity" }),
 );
 
 export type VectorCapacity = {
-  readonly VectorSearchRequestBytes?: typeof Schema.Number.Type;
-  readonly VectorWriteRequestBytes?: typeof Schema.Number.Type;
+  readonly VectorSearchRequestBytes?: typeof Schema_Number.Type;
+  readonly VectorWriteRequestBytes?: typeof Schema_Number.Type;
 };
 
+export const BulkOperationPerformanceTier = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([Literal("STANDARD"), Literal("ACCELERATED")]).annotate({
+      identifier: "BulkOperationPerformanceTier",
+    }),
+);
+
+export type BulkOperationPerformanceTier = "STANDARD" | "ACCELERATED";
+
 export const TagKeyString = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "TagKeyString",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "TagKeyString" }),
   ),
 );
 
-export type TagKeyString = typeof Schema.String.Type;
+export type TagKeyString = typeof Schema_String.Type;
 
 export const PointInTimeRecoverySpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PointInTimeRecoveryEnabled: Schema.Boolean,
-      RecoveryPeriodInDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      PointInTimeRecoveryEnabled: Schema_Boolean,
+      RecoveryPeriodInDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(35).annotate({
+          isLessThanOrEqualTo(35).annotate({
             expected: "a value less than or equal to 35",
           }),
         ),
@@ -954,12 +914,12 @@ export const PointInTimeRecoverySpecification =
   );
 
 export type PointInTimeRecoverySpecification = {
-  readonly PointInTimeRecoveryEnabled: typeof Schema.Boolean.Type;
-  readonly RecoveryPeriodInDays?: typeof Schema.Number.Type;
+  readonly PointInTimeRecoveryEnabled: typeof Schema_Boolean.Type;
+  readonly RecoveryPeriodInDays?: typeof Schema_Number.Type;
 };
 
 export const ContributorInsightsAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("ENABLE"), Schema.Literal("DISABLE")]).annotate({
+  Union([Literal("ENABLE"), Literal("DISABLE")]).annotate({
     identifier: "ContributorInsightsAction",
   }),
 );
@@ -967,96 +927,81 @@ export const ContributorInsightsAction = /* @__PURE__ */ initializeSchema(() =>
 export type ContributorInsightsAction = "ENABLE" | "DISABLE";
 
 export const MultiRegionConsistency = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("EVENTUAL"), Schema.Literal("STRONG")]).annotate(
-    { identifier: "MultiRegionConsistency" },
-  ),
+  Union([Literal("EVENTUAL"), Literal("STRONG")]).annotate({
+    identifier: "MultiRegionConsistency",
+  }),
 );
 
 export type MultiRegionConsistency = "EVENTUAL" | "STRONG";
 
 export const Capacity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReadCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ReadCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    WriteCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    WriteCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    CapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Capacity" }),
 );
 
 export type Capacity = {
-  readonly ReadCapacityUnits?: typeof Schema.Number.Type;
-  readonly WriteCapacityUnits?: typeof Schema.Number.Type;
-  readonly CapacityUnits?: typeof Schema.Number.Type;
+  readonly ReadCapacityUnits?: typeof Schema_Number.Type;
+  readonly WriteCapacityUnits?: typeof Schema_Number.Type;
+  readonly CapacityUnits?: typeof Schema_Number.Type;
 };
 
 export const BackupStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATING"),
-    Schema.Literal("DELETED"),
-    Schema.Literal("AVAILABLE"),
+  Union([
+    Literal("CREATING"),
+    Literal("DELETED"),
+    Literal("AVAILABLE"),
   ]).annotate({ identifier: "BackupStatus" }),
 );
 
 export type BackupStatus = "CREATING" | "DELETED" | "AVAILABLE";
 
 export const BackupType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("USER"),
-    Schema.Literal("SYSTEM"),
-    Schema.Literal("AWS_BACKUP"),
-  ]).annotate({ identifier: "BackupType" }),
+  Union([Literal("USER"), Literal("SYSTEM"), Literal("AWS_BACKUP")]).annotate({
+    identifier: "BackupType",
+  }),
 );
 
 export type BackupType = "USER" | "SYSTEM" | "AWS_BACKUP";
 
 export const GlobalTableStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATING"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("UPDATING"),
+  Union([
+    Literal("CREATING"),
+    Literal("ACTIVE"),
+    Literal("DELETING"),
+    Literal("UPDATING"),
   ]).annotate({ identifier: "GlobalTableStatus" }),
 );
 
 export type GlobalTableStatus = "CREATING" | "ACTIVE" | "DELETING" | "UPDATING";
 
 export const KeySchemaAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "KeySchemaAttributeName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "KeySchemaAttributeName" }),
   ),
 );
 
-export type KeySchemaAttributeName = typeof Schema.String.Type;
+export type KeySchemaAttributeName = typeof Schema_String.Type;
 
 export const ScalarAttributeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("S"),
-    Schema.Literal("N"),
-    Schema.Literal("B"),
-  ]).annotate({ identifier: "ScalarAttributeType" }),
+  Union([Literal("S"), Literal("N"), Literal("B")]).annotate({
+    identifier: "ScalarAttributeType",
+  }),
 );
 
 export type ScalarAttributeType = "S" | "N" | "B";
 
 export const KeyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("HASH"), Schema.Literal("RANGE")]).annotate({
+  Union([Literal("HASH"), Literal("RANGE")]).annotate({
     identifier: "KeyType",
   }),
 );
@@ -1064,11 +1009,11 @@ export const KeyType = /* @__PURE__ */ initializeSchema(() =>
 export type KeyType = "HASH" | "RANGE";
 
 export const StreamViewType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NEW_IMAGE"),
-    Schema.Literal("OLD_IMAGE"),
-    Schema.Literal("NEW_AND_OLD_IMAGES"),
-    Schema.Literal("KEYS_ONLY"),
+  Union([
+    Literal("NEW_IMAGE"),
+    Literal("OLD_IMAGE"),
+    Literal("NEW_AND_OLD_IMAGES"),
+    Literal("KEYS_ONLY"),
   ]).annotate({ identifier: "StreamViewType" }),
 );
 
@@ -1079,7 +1024,7 @@ export type StreamViewType =
   | "KEYS_ONLY";
 
 export const SSEType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("AES256"), Schema.Literal("KMS")]).annotate({
+  Union([Literal("AES256"), Literal("KMS")]).annotate({
     identifier: "SSEType",
   }),
 );
@@ -1087,39 +1032,34 @@ export const SSEType = /* @__PURE__ */ initializeSchema(() =>
 export type SSEType = "AES256" | "KMS";
 
 export const TagValueString = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "TagValueString",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "TagValueString" }),
   ),
 );
 
-export type TagValueString = typeof Schema.String.Type;
+export type TagValueString = typeof Schema_String.Type;
 
 export const VectorDistanceFunction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("COSINE"),
-    Schema.Literal("DOT_PRODUCT"),
-    Schema.Literal("EUCLIDEAN"),
+  Union([
+    Literal("COSINE"),
+    Literal("DOT_PRODUCT"),
+    Literal("EUCLIDEAN"),
   ]).annotate({ identifier: "VectorDistanceFunction" }),
 );
 
 export type VectorDistanceFunction = "COSINE" | "DOT_PRODUCT" | "EUCLIDEAN";
 
 export const TableStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATING"),
-    Schema.Literal("UPDATING"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("INACCESSIBLE_ENCRYPTION_CREDENTIALS"),
-    Schema.Literal("ARCHIVING"),
-    Schema.Literal("ARCHIVED"),
-    Schema.Literal("REPLICATION_NOT_AUTHORIZED"),
+  Union([
+    Literal("CREATING"),
+    Literal("UPDATING"),
+    Literal("DELETING"),
+    Literal("ACTIVE"),
+    Literal("INACCESSIBLE_ENCRYPTION_CREDENTIALS"),
+    Literal("ARCHIVING"),
+    Literal("ARCHIVED"),
+    Literal("REPLICATION_NOT_AUTHORIZED"),
   ]).annotate({ identifier: "TableStatus" }),
 );
 
@@ -1135,37 +1075,33 @@ export type TableStatus =
 
 export const ProvisionedThroughputDescription =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LastIncreaseDateTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      LastIncreaseDateTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      LastDecreaseDateTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      LastDecreaseDateTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      NumberOfDecreasesToday: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      NumberOfDecreasesToday: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
-      ReadCapacityUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      ReadCapacityUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
-      WriteCapacityUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      WriteCapacityUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -1174,50 +1110,49 @@ export const ProvisionedThroughputDescription =
   );
 
 export type ProvisionedThroughputDescription = {
-  readonly LastIncreaseDateTime?: typeof Schema.Number.Type;
-  readonly LastDecreaseDateTime?: typeof Schema.Number.Type;
-  readonly NumberOfDecreasesToday?: typeof Schema.Number.Type;
-  readonly ReadCapacityUnits?: typeof Schema.Number.Type;
-  readonly WriteCapacityUnits?: typeof Schema.Number.Type;
+  readonly LastIncreaseDateTime?: typeof Schema_Number.Type;
+  readonly LastDecreaseDateTime?: typeof Schema_Number.Type;
+  readonly NumberOfDecreasesToday?: typeof Schema_Number.Type;
+  readonly ReadCapacityUnits?: typeof Schema_Number.Type;
+  readonly WriteCapacityUnits?: typeof Schema_Number.Type;
 };
 
 export const TableId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(schemaPattern_7.annotate({ identifier: "TableId" })),
+  Schema_String.check(schemaPattern_7.annotate({ identifier: "TableId" })),
 );
 
-export type TableId = typeof Schema.String.Type;
+export type TableId = typeof Schema_String.Type;
 
 export const ContinuousBackupsStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "ContinuousBackupsStatus" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "ContinuousBackupsStatus",
+  }),
 );
 
 export type ContinuousBackupsStatus = "ENABLED" | "DISABLED";
 
 export const ExportStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("COMPLETED"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("IN_PROGRESS"),
+    Literal("COMPLETED"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "ExportStatus" }),
 );
 
 export type ExportStatus = "IN_PROGRESS" | "COMPLETED" | "FAILED";
 
 export const ReplicaStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATING"),
-    Schema.Literal("CREATION_FAILED"),
-    Schema.Literal("UPDATING"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("REGION_DISABLED"),
-    Schema.Literal("INACCESSIBLE_ENCRYPTION_CREDENTIALS"),
-    Schema.Literal("ARCHIVING"),
-    Schema.Literal("ARCHIVED"),
-    Schema.Literal("REPLICATION_NOT_AUTHORIZED"),
+  Union([
+    Literal("CREATING"),
+    Literal("CREATION_FAILED"),
+    Literal("UPDATING"),
+    Literal("DELETING"),
+    Literal("ACTIVE"),
+    Literal("REGION_DISABLED"),
+    Literal("INACCESSIBLE_ENCRYPTION_CREDENTIALS"),
+    Literal("ARCHIVING"),
+    Literal("ARCHIVED"),
+    Literal("REPLICATION_NOT_AUTHORIZED"),
   ]).annotate({ identifier: "ReplicaStatus" }),
 );
 
@@ -1234,12 +1169,12 @@ export type ReplicaStatus =
   | "REPLICATION_NOT_AUTHORIZED";
 
 export const ImportStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IN_PROGRESS"),
-    Schema.Literal("COMPLETED"),
-    Schema.Literal("CANCELLING"),
-    Schema.Literal("CANCELLED"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("IN_PROGRESS"),
+    Literal("COMPLETED"),
+    Literal("CANCELLING"),
+    Literal("CANCELLED"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "ImportStatus" }),
 );
 
@@ -1251,25 +1186,19 @@ export type ImportStatus =
   | "FAILED";
 
 export const CloudWatchLogGroupArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      identifier: "CloudWatchLogGroupArn",
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "CloudWatchLogGroupArn" }),
   ),
 );
 
-export type CloudWatchLogGroupArn = typeof Schema.String.Type;
+export type CloudWatchLogGroupArn = typeof Schema_String.Type;
 
 export const ApproximateCreationDateTimePrecision =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("MILLISECOND"),
-      Schema.Literal("MICROSECOND"),
-    ]).annotate({ identifier: "ApproximateCreationDateTimePrecision" }),
+    Union([Literal("MILLISECOND"), Literal("MICROSECOND")]).annotate({
+      identifier: "ApproximateCreationDateTimePrecision",
+    }),
   );
 
 export type ApproximateCreationDateTimePrecision =
@@ -1277,11 +1206,11 @@ export type ApproximateCreationDateTimePrecision =
   | "MICROSECOND";
 
 export const TimeToLiveStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLING"),
-    Schema.Literal("DISABLING"),
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
+  Union([
+    Literal("ENABLING"),
+    Literal("DISABLING"),
+    Literal("ENABLED"),
+    Literal("DISABLED"),
   ]).annotate({ identifier: "TimeToLiveStatus" }),
 );
 
@@ -1292,33 +1221,21 @@ export type TimeToLiveStatus =
   | "DISABLED";
 
 export const TimeToLiveAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "TimeToLiveAttributeName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "TimeToLiveAttributeName" }),
   ),
 );
 
-export type TimeToLiveAttributeName = typeof Schema.String.Type;
+export type TimeToLiveAttributeName = typeof Schema_String.Type;
 
 export const MapAttributeValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.suspend((): Schema.Codec<AttributeValue> => AttributeValue),
+  Schema_Record(
+    Schema_String,
+    suspend((): Codec<AttributeValue> => AttributeValue),
   ).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(65535).annotate({
-          expected: "a string with at most 65535 code points",
-        }),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "MapAttributeValue",
       expected: "an object with property names matching the schema",
@@ -1327,99 +1244,110 @@ export const MapAttributeValue = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type MapAttributeValue = Readonly<
-  Record<typeof Schema.String.Type, AttributeValue>
+  Record<typeof Schema_String.Type, AttributeValue>
 >;
 
 export const ExportViewType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NEW_IMAGE"),
-    Schema.Literal("NEW_AND_OLD_IMAGES"),
-  ]).annotate({ identifier: "ExportViewType" }),
+  Union([Literal("NEW_IMAGE"), Literal("NEW_AND_OLD_IMAGES")]).annotate({
+    identifier: "ExportViewType",
+  }),
 );
 
 export type ExportViewType = "NEW_IMAGE" | "NEW_AND_OLD_IMAGES";
 
+export const BulkOperationInputFormat = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("DYNAMODB_JSON"), Literal("ION")]).annotate({
+    identifier: "BulkOperationInputFormat",
+  }),
+);
+
+export type BulkOperationInputFormat = "DYNAMODB_JSON" | "ION";
+
+export const OutputTypeEnum = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ERROR"), Literal("CONDITION_CHECK_FAILURE")]).annotate({
+    identifier: "OutputTypeEnum",
+  }),
+);
+
+export type OutputTypeEnum = "ERROR" | "CONDITION_CHECK_FAILURE";
+
 export const CreateReplicaAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.String,
+  Struct({
+    RegionName: Schema_String,
   }).annotate({ identifier: "CreateReplicaAction" }),
 );
 
 export type CreateReplicaAction = {
-  readonly RegionName: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
 };
 
 export const DeleteReplicaAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.String,
+  Struct({
+    RegionName: Schema_String,
   }).annotate({ identifier: "DeleteReplicaAction" }),
 );
 
 export type DeleteReplicaAction = {
-  readonly RegionName: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
 };
 
 export const AutoScalingRoleArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1600).annotate({
-      expected: "a string with at most 1600 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1600),
     schemaPattern_8.annotate({ identifier: "AutoScalingRoleArn" }),
   ),
 );
 
-export type AutoScalingRoleArn = typeof Schema.String.Type;
+export type AutoScalingRoleArn = typeof Schema_String.Type;
 
 export const DeleteReplicationGroupMemberAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RegionName: Schema.String,
+    Struct({
+      RegionName: Schema_String,
     }).annotate({ identifier: "DeleteReplicationGroupMemberAction" }),
   );
 
 export type DeleteReplicationGroupMemberAction = {
-  readonly RegionName: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
 };
 
 export const CreateGlobalTableWitnessGroupMemberAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RegionName: Schema.String,
+    Struct({
+      RegionName: Schema_String,
     }).annotate({ identifier: "CreateGlobalTableWitnessGroupMemberAction" }),
   );
 
 export type CreateGlobalTableWitnessGroupMemberAction = {
-  readonly RegionName: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
 };
 
 export const DeleteGlobalTableWitnessGroupMemberAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RegionName: Schema.String,
+    Struct({
+      RegionName: Schema_String,
     }).annotate({ identifier: "DeleteGlobalTableWitnessGroupMemberAction" }),
   );
 
 export type DeleteGlobalTableWitnessGroupMemberAction = {
-  readonly RegionName: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
 };
 
 export const BatchStatementErrorCodeEnum = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("ConditionalCheckFailed"),
-      Schema.Literal("ItemCollectionSizeLimitExceeded"),
-      Schema.Literal("RequestLimitExceeded"),
-      Schema.Literal("ValidationError"),
-      Schema.Literal("ProvisionedThroughputExceeded"),
-      Schema.Literal("TransactionConflict"),
-      Schema.Literal("ThrottlingError"),
-      Schema.Literal("InternalServerError"),
-      Schema.Literal("ResourceNotFound"),
-      Schema.Literal("AccessDenied"),
-      Schema.Literal("DuplicateItem"),
+    Union([
+      Literal("ConditionalCheckFailed"),
+      Literal("ItemCollectionSizeLimitExceeded"),
+      Literal("RequestLimitExceeded"),
+      Literal("ValidationError"),
+      Literal("ProvisionedThroughputExceeded"),
+      Literal("TransactionConflict"),
+      Literal("ThrottlingError"),
+      Literal("InternalServerError"),
+      Literal("ResourceNotFound"),
+      Literal("AccessDenied"),
+      Literal("DuplicateItem"),
     ]).annotate({ identifier: "BatchStatementErrorCodeEnum" }),
 );
 
@@ -1438,11 +1366,11 @@ export type BatchStatementErrorCodeEnum =
 
 export const ProvisionedThroughputOverride = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ReadCapacityUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      ReadCapacityUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -1451,98 +1379,81 @@ export const ProvisionedThroughputOverride = /* @__PURE__ */ initializeSchema(
 );
 
 export type ProvisionedThroughputOverride = {
-  readonly ReadCapacityUnits?: typeof Schema.Number.Type;
+  readonly ReadCapacityUnits?: typeof Schema_Number.Type;
 };
 
 export const OnDemandThroughputOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MaxReadRequestUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    MaxReadRequestUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "OnDemandThroughputOverride" }),
 );
 
 export type OnDemandThroughputOverride = {
-  readonly MaxReadRequestUnits?: typeof Schema.Number.Type;
+  readonly MaxReadRequestUnits?: typeof Schema_Number.Type;
 };
 
 export const ProjectionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ALL"),
-    Schema.Literal("KEYS_ONLY"),
-    Schema.Literal("INCLUDE"),
-  ]).annotate({ identifier: "ProjectionType" }),
+  Union([Literal("ALL"), Literal("KEYS_ONLY"), Literal("INCLUDE")]).annotate({
+    identifier: "ProjectionType",
+  }),
 );
 
 export type ProjectionType = "ALL" | "KEYS_ONLY" | "INCLUDE";
 
 export const NonKeyAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "NonKeyAttributeName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "NonKeyAttributeName" }),
   ),
 );
 
-export type NonKeyAttributeName = typeof Schema.String.Type;
+export type NonKeyAttributeName = typeof Schema_String.Type;
 
 export const VectorAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(255).annotate({
-      identifier: "VectorAttributeName",
-      expected: "a string with at most 255 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "VectorAttributeName" }),
   ),
 );
 
-export type VectorAttributeName = typeof Schema.String.Type;
+export type VectorAttributeName = typeof Schema_String.Type;
 
 export const SearchSchemaElementType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("HASH"),
-    Schema.Literal("INLINE_FILTER"),
-  ]).annotate({ identifier: "SearchSchemaElementType" }),
+  Union([Literal("HASH"), Literal("INLINE_FILTER")]).annotate({
+    identifier: "SearchSchemaElementType",
+  }),
 );
 
 export type SearchSchemaElementType = "HASH" | "INLINE_FILTER";
 
 export const IndexStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATING"),
-    Schema.Literal("UPDATING"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("ACTIVE"),
+  Union([
+    Literal("CREATING"),
+    Literal("UPDATING"),
+    Literal("DELETING"),
+    Literal("ACTIVE"),
   ]).annotate({ identifier: "IndexStatus" }),
 );
 
 export type IndexStatus = "CREATING" | "UPDATING" | "DELETING" | "ACTIVE";
 
 export const WitnessStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATING"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("ACTIVE"),
-  ]).annotate({ identifier: "WitnessStatus" }),
+  Union([Literal("CREATING"), Literal("DELETING"), Literal("ACTIVE")]).annotate(
+    { identifier: "WitnessStatus" },
+  ),
 );
 
 export type WitnessStatus = "CREATING" | "DELETING" | "ACTIVE";
 
 export const SSEStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLING"),
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLING"),
-    Schema.Literal("DISABLED"),
-    Schema.Literal("UPDATING"),
+  Union([
+    Literal("ENABLING"),
+    Literal("ENABLED"),
+    Literal("DISABLING"),
+    Literal("DISABLED"),
+    Literal("UPDATING"),
   ]).annotate({ identifier: "SSEStatus" }),
 );
 
@@ -1554,20 +1465,20 @@ export type SSEStatus =
   | "UPDATING";
 
 export const ComparisonOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("EQ"),
-    Schema.Literal("NE"),
-    Schema.Literal("IN"),
-    Schema.Literal("LE"),
-    Schema.Literal("LT"),
-    Schema.Literal("GE"),
-    Schema.Literal("GT"),
-    Schema.Literal("BETWEEN"),
-    Schema.Literal("NOT_NULL"),
-    Schema.Literal("NULL"),
-    Schema.Literal("CONTAINS"),
-    Schema.Literal("NOT_CONTAINS"),
-    Schema.Literal("BEGINS_WITH"),
+  Union([
+    Literal("EQ"),
+    Literal("NE"),
+    Literal("IN"),
+    Literal("LE"),
+    Literal("LT"),
+    Literal("GE"),
+    Literal("GT"),
+    Literal("BETWEEN"),
+    Literal("NOT_NULL"),
+    Literal("NULL"),
+    Literal("CONTAINS"),
+    Literal("NOT_CONTAINS"),
+    Literal("BEGINS_WITH"),
   ]).annotate({ identifier: "ComparisonOperator" }),
 );
 
@@ -1586,73 +1497,73 @@ export type ComparisonOperator =
   | "NOT_CONTAINS"
   | "BEGINS_WITH";
 
+export const BulkOperationBytes = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BulkPutBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+  }).annotate({ identifier: "BulkOperationBytes" }),
+);
+
+export type BulkOperationBytes = {
+  readonly BulkPutBytes?: typeof Schema_Number.Type;
+};
+
 export const PointInTimeRecoveryStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "PointInTimeRecoveryStatus" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "PointInTimeRecoveryStatus",
+  }),
 );
 
 export type PointInTimeRecoveryStatus = "ENABLED" | "DISABLED";
 
 export const CsvDelimiter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1).annotate({
-      expected: "a string with at most 1 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1),
     schemaPattern_9.annotate({ identifier: "CsvDelimiter" }),
   ),
 );
 
-export type CsvDelimiter = typeof Schema.String.Type;
+export type CsvDelimiter = typeof Schema_String.Type;
 
 export const CsvHeader = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(65536).annotate({
-      expected: "a string with at most 65536 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(65536),
     schemaPattern_10.annotate({ identifier: "CsvHeader" }),
   ),
 );
 
-export type CsvHeader = typeof Schema.String.Type;
+export type CsvHeader = typeof Schema_String.Type;
 
 export const AutoScalingPolicyName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern_11.annotate({ identifier: "AutoScalingPolicyName" }),
   ),
 );
 
-export type AutoScalingPolicyName = typeof Schema.String.Type;
+export type AutoScalingPolicyName = typeof Schema_String.Type;
 
 export const AutoScalingTargetTrackingScalingPolicyConfigurationUpdate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DisableScaleIn: Schema.optionalKey(Schema.Boolean),
-      ScaleInCooldown: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      DisableScaleIn: optionalKey(Schema_Boolean),
+      ScaleInCooldown: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      ScaleOutCooldown: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      ScaleOutCooldown: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      TargetValue: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      TargetValue: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
     }).annotate({
       identifier: "AutoScalingTargetTrackingScalingPolicyConfigurationUpdate",
@@ -1660,46 +1571,57 @@ export const AutoScalingTargetTrackingScalingPolicyConfigurationUpdate =
   );
 
 export type AutoScalingTargetTrackingScalingPolicyConfigurationUpdate = {
-  readonly DisableScaleIn?: typeof Schema.Boolean.Type;
-  readonly ScaleInCooldown?: typeof Schema.Number.Type;
-  readonly ScaleOutCooldown?: typeof Schema.Number.Type;
-  readonly TargetValue: typeof Schema.Number.Type;
+  readonly DisableScaleIn?: typeof Schema_Boolean.Type;
+  readonly ScaleInCooldown?: typeof Schema_Number.Type;
+  readonly ScaleOutCooldown?: typeof Schema_Number.Type;
+  readonly TargetValue: typeof Schema_Number.Type;
 };
 
 export const AttributeAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ADD"),
-    Schema.Literal("PUT"),
-    Schema.Literal("DELETE"),
-  ]).annotate({ identifier: "AttributeAction" }),
+  Union([Literal("ADD"), Literal("PUT"), Literal("DELETE")]).annotate({
+    identifier: "AttributeAction",
+  }),
 );
 
 export type AttributeAction = "ADD" | "PUT" | "DELETE";
 
 export const DisassociationMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("WAIT_FOR_REPLICATION").annotate({
+  Literal("WAIT_FOR_REPLICATION").annotate({
     identifier: "DisassociationMode",
   }),
 );
 
 export type DisassociationMode = "WAIT_FOR_REPLICATION";
 
+export const BulkOperationVectorBytes = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BulkPutVectorBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+  }).annotate({ identifier: "BulkOperationVectorBytes" }),
+);
+
+export type BulkOperationVectorBytes = {
+  readonly BulkPutVectorBytes?: typeof Schema_Number.Type;
+};
+
 export const AutoScalingTargetTrackingScalingPolicyConfigurationDescription =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DisableScaleIn: Schema.optionalKey(Schema.Boolean),
-      ScaleInCooldown: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+    Struct({
+      DisableScaleIn: optionalKey(Schema_Boolean),
+      ScaleInCooldown: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      ScaleOutCooldown: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      ScaleOutCooldown: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      TargetValue: Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+      TargetValue: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
       ),
     }).annotate({
       identifier:
@@ -1708,45 +1630,93 @@ export const AutoScalingTargetTrackingScalingPolicyConfigurationDescription =
   );
 
 export type AutoScalingTargetTrackingScalingPolicyConfigurationDescription = {
-  readonly DisableScaleIn?: typeof Schema.Boolean.Type;
-  readonly ScaleInCooldown?: typeof Schema.Number.Type;
-  readonly ScaleOutCooldown?: typeof Schema.Number.Type;
-  readonly TargetValue: typeof Schema.Number.Type;
+  readonly DisableScaleIn?: typeof Schema_Boolean.Type;
+  readonly ScaleInCooldown?: typeof Schema_Number.Type;
+  readonly ScaleOutCooldown?: typeof Schema_Number.Type;
+  readonly TargetValue: typeof Schema_Number.Type;
 };
 
 export const RequestLimitExceeded = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
-    ThrottlingReasons: Schema.optionalKey(Schema.Array(ThrottlingReason)),
+  Struct({
+    message: optionalKey(Schema_String),
+    ThrottlingReasons: optionalKey(Schema_Array(ThrottlingReason)),
   }),
 );
 
 export type RequestLimitExceeded = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
   readonly ThrottlingReasons?: ReadonlyArray<ThrottlingReason>;
 };
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
-    throttlingReasons: Schema.optionalKey(Schema.Array(ThrottlingReason)),
+  Struct({
+    message: optionalKey(Schema_String),
+    throttlingReasons: optionalKey(Schema_Array(ThrottlingReason)),
   }),
 );
 
 export type ThrottlingException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
   readonly throttlingReasons?: ReadonlyArray<ThrottlingReason>;
 };
 
 export const ProvisionedThroughputExceededException = RequestLimitExceeded;
 
 export type ProvisionedThroughputExceededException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
   readonly ThrottlingReasons?: ReadonlyArray<ThrottlingReason>;
 };
 
+export const CancelBulkOperationInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BulkOperationArn: BulkOperationArn,
+  }),
+);
+
+export type CancelBulkOperationInput = {
+  readonly BulkOperationArn: BulkOperationArn;
+};
+
+export const DescribeBulkOperationInput = CancelBulkOperationInput;
+
+export type DescribeBulkOperationInput = {
+  readonly BulkOperationArn: BulkOperationArn;
+};
+
+export const CancelBulkOperationOutput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BulkOperationArn: BulkOperationArn,
+    BulkOperationStatus: BulkOperationStatus,
+  }),
+);
+
+export type CancelBulkOperationOutput = {
+  readonly BulkOperationArn: BulkOperationArn;
+  readonly BulkOperationStatus: BulkOperationStatus;
+};
+
+export const BulkOperationSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BulkOperationArn: BulkOperationArn,
+    BulkOperationStatus: BulkOperationStatus,
+    StartTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    EndTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+  }).annotate({ identifier: "BulkOperationSummary" }),
+);
+
+export type BulkOperationSummary = {
+  readonly BulkOperationArn: BulkOperationArn;
+  readonly BulkOperationStatus: BulkOperationStatus;
+  readonly StartTime: typeof Schema_Number.Type;
+  readonly EndTime?: typeof Schema_Number.Type;
+};
+
 export const DeleteTableInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
   }),
 );
@@ -1787,13 +1757,13 @@ export type DescribeTimeToLiveInput = {
 
 export const ListContributorInsightsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TableName: Schema.optionalKey(TableArn),
-      NextToken: Schema.optionalKey(Schema.String),
-      MaxResults: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32", default: 0 }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isLessThanOrEqualTo(100).annotate({
+    Struct({
+      TableName: optionalKey(TableArn),
+      NextToken: optionalKey(Schema_String),
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32", default: 0 }).check(
+          isInt(),
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -1803,36 +1773,36 @@ export const ListContributorInsightsInput = /* @__PURE__ */ initializeSchema(
 
 export type ListContributorInsightsInput = {
   readonly TableName?: TableArn;
-  readonly NextToken?: typeof Schema.String.Type;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const ListExportsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TableArn: Schema.optionalKey(TableArn),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    TableArn: optionalKey(TableArn),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(25).annotate({
+        isLessThanOrEqualTo(25).annotate({
           expected: "a value less than or equal to 25",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListExportsInput = {
   readonly TableArn?: TableArn;
-  readonly MaxResults?: typeof Schema.Number.Type;
-  readonly NextToken?: typeof Schema.String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const CreateBackupInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
     BackupName: BackupName,
   }),
@@ -1844,7 +1814,7 @@ export type CreateBackupInput = {
 };
 
 export const DescribeGlobalTableInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     GlobalTableName: TableName,
   }),
 );
@@ -1860,36 +1830,36 @@ export type DescribeGlobalTableSettingsInput = {
 };
 
 export const ListGlobalTablesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExclusiveStartGlobalTableName: Schema.optionalKey(TableName),
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    ExclusiveStartGlobalTableName: optionalKey(TableName),
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    RegionName: Schema.optionalKey(Schema.String),
+    RegionName: optionalKey(Schema_String),
   }),
 );
 
 export type ListGlobalTablesInput = {
   readonly ExclusiveStartGlobalTableName?: TableName;
-  readonly Limit?: typeof Schema.Number.Type;
-  readonly RegionName?: typeof Schema.String.Type;
+  readonly Limit?: typeof Schema_Number.Type;
+  readonly RegionName?: typeof Schema_String.Type;
 };
 
 export const ListTablesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExclusiveStartTableName: Schema.optionalKey(TableName),
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    ExclusiveStartTableName: optionalKey(TableName),
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -1899,13 +1869,13 @@ export const ListTablesInput = /* @__PURE__ */ initializeSchema(() =>
 
 export type ListTablesInput = {
   readonly ExclusiveStartTableName?: TableName;
-  readonly Limit?: typeof Schema.Number.Type;
+  readonly Limit?: typeof Schema_Number.Type;
 };
 
 export const ListTablesOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TableNames: Schema.optionalKey(Schema.Array(TableName)),
-    LastEvaluatedTableName: Schema.optionalKey(TableName),
+  Struct({
+    TableNames: optionalKey(Schema_Array(TableName)),
+    LastEvaluatedTableName: optionalKey(TableName),
   }),
 );
 
@@ -1915,9 +1885,9 @@ export type ListTablesOutput = {
 };
 
 export const CreateGlobalTableInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     GlobalTableName: TableName,
-    ReplicationGroup: Schema.Array(Replica),
+    ReplicationGroup: Schema_Array(Replica),
   }),
 );
 
@@ -1927,9 +1897,9 @@ export type CreateGlobalTableInput = {
 };
 
 export const GlobalTable = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GlobalTableName: Schema.optionalKey(TableName),
-    ReplicationGroup: Schema.optionalKey(Schema.Array(Replica)),
+  Struct({
+    GlobalTableName: optionalKey(TableName),
+    ReplicationGroup: optionalKey(Schema_Array(Replica)),
   }).annotate({ identifier: "GlobalTable" }),
 );
 
@@ -1939,39 +1909,35 @@ export type GlobalTable = {
 };
 
 export const BillingModeSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BillingMode: Schema.optionalKey(BillingMode),
-    LastUpdateToPayPerRequestDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    BillingMode: optionalKey(BillingMode),
+    LastUpdateToPayPerRequestDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "BillingModeSummary" }),
 );
 
 export type BillingModeSummary = {
   readonly BillingMode?: BillingMode;
-  readonly LastUpdateToPayPerRequestDateTime?: typeof Schema.Number.Type;
+  readonly LastUpdateToPayPerRequestDateTime?: typeof Schema_Number.Type;
 };
 
 export const TableClassSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TableClass: Schema.optionalKey(TableClass),
-    LastUpdateDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    TableClass: optionalKey(TableClass),
+    LastUpdateDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "TableClassSummary" }),
 );
 
 export type TableClassSummary = {
   readonly TableClass?: TableClass;
-  readonly LastUpdateDateTime?: typeof Schema.Number.Type;
+  readonly LastUpdateDateTime?: typeof Schema_Number.Type;
 };
 
 export const DeleteBackupInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     BackupArn: BackupArn,
   }),
 );
@@ -1987,43 +1953,41 @@ export type DescribeBackupInput = {
 };
 
 export const RestoreSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SourceBackupArn: Schema.optionalKey(BackupArn),
-    SourceTableArn: Schema.optionalKey(TableArn),
-    RestoreDateTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    SourceBackupArn: optionalKey(BackupArn),
+    SourceTableArn: optionalKey(TableArn),
+    RestoreDateTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    RestoreInProgress: Schema.Boolean,
+    RestoreInProgress: Schema_Boolean,
   }).annotate({ identifier: "RestoreSummary" }),
 );
 
 export type RestoreSummary = {
   readonly SourceBackupArn?: BackupArn;
   readonly SourceTableArn?: TableArn;
-  readonly RestoreDateTime: typeof Schema.Number.Type;
-  readonly RestoreInProgress: typeof Schema.Boolean.Type;
+  readonly RestoreDateTime: typeof Schema_Number.Type;
+  readonly RestoreInProgress: typeof Schema_Boolean.Type;
 };
 
 export const ArchivalSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ArchivalDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ArchivalDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ArchivalReason: Schema.optionalKey(Schema.String),
-    ArchivalBackupArn: Schema.optionalKey(BackupArn),
+    ArchivalReason: optionalKey(Schema_String),
+    ArchivalBackupArn: optionalKey(BackupArn),
   }).annotate({ identifier: "ArchivalSummary" }),
 );
 
 export type ArchivalSummary = {
-  readonly ArchivalDateTime?: typeof Schema.Number.Type;
-  readonly ArchivalReason?: typeof Schema.String.Type;
+  readonly ArchivalDateTime?: typeof Schema_Number.Type;
+  readonly ArchivalReason?: typeof Schema_String.Type;
   readonly ArchivalBackupArn?: BackupArn;
 };
 
 export const GetResourcePolicyInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: ResourceArnString,
   }),
 );
@@ -2033,21 +1997,21 @@ export type GetResourcePolicyInput = {
 };
 
 export const ListTagsOfResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: ResourceArnString,
-    NextToken: Schema.optionalKey(Schema.String),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListTagsOfResourceInput = {
   readonly ResourceArn: ResourceArnString;
-  readonly NextToken?: typeof Schema.String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const DeleteResourcePolicyInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: ResourceArnString,
-    ExpectedRevisionId: Schema.optionalKey(PolicyRevisionId),
+    ExpectedRevisionId: optionalKey(PolicyRevisionId),
   }),
 );
 
@@ -2057,8 +2021,8 @@ export type DeleteResourcePolicyInput = {
 };
 
 export const DeleteResourcePolicyOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RevisionId: Schema.optionalKey(PolicyRevisionId),
+  Struct({
+    RevisionId: optionalKey(PolicyRevisionId),
   }),
 );
 
@@ -2067,33 +2031,33 @@ export type DeleteResourcePolicyOutput = {
 };
 
 export const GetResourcePolicyOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Policy: Schema.optionalKey(Schema.String),
-    RevisionId: Schema.optionalKey(PolicyRevisionId),
+  Struct({
+    Policy: optionalKey(Schema_String),
+    RevisionId: optionalKey(PolicyRevisionId),
   }),
 );
 
 export type GetResourcePolicyOutput = {
-  readonly Policy?: typeof Schema.String.Type;
+  readonly Policy?: typeof Schema_String.Type;
   readonly RevisionId?: PolicyRevisionId;
 };
 
 export const PutResourcePolicyInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: ResourceArnString,
-    Policy: Schema.String,
-    ExpectedRevisionId: Schema.optionalKey(PolicyRevisionId),
-    ConfirmRemoveSelfResourceAccess: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    Policy: Schema_String,
+    ExpectedRevisionId: optionalKey(PolicyRevisionId),
+    ConfirmRemoveSelfResourceAccess: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
   }),
 );
 
 export type PutResourcePolicyInput = {
   readonly ResourceArn: ResourceArnString;
-  readonly Policy: typeof Schema.String.Type;
+  readonly Policy: typeof Schema_String.Type;
   readonly ExpectedRevisionId?: PolicyRevisionId;
-  readonly ConfirmRemoveSelfResourceAccess?: typeof Schema.Boolean.Type;
+  readonly ConfirmRemoveSelfResourceAccess?: typeof Schema_Boolean.Type;
 };
 
 export const PutResourcePolicyOutput = DeleteResourcePolicyOutput;
@@ -2104,9 +2068,9 @@ export type PutResourcePolicyOutput = {
 
 export const DescribeContributorInsightsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       TableName: TableArn,
-      IndexName: Schema.optionalKey(IndexName),
+      IndexName: optionalKey(IndexName),
     }),
   );
 
@@ -2117,11 +2081,11 @@ export type DescribeContributorInsightsInput = {
 
 export const UpdateGlobalSecondaryIndexAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       IndexName: IndexName,
-      ProvisionedThroughput: Schema.optionalKey(ProvisionedThroughput),
-      OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
-      WarmThroughput: Schema.optionalKey(WarmThroughput),
+      ProvisionedThroughput: optionalKey(ProvisionedThroughput),
+      OnDemandThroughput: optionalKey(OnDemandThroughput),
+      WarmThroughput: optionalKey(WarmThroughput),
     }).annotate({ identifier: "UpdateGlobalSecondaryIndexAction" }),
   );
 
@@ -2134,7 +2098,7 @@ export type UpdateGlobalSecondaryIndexAction = {
 
 export const DeleteGlobalSecondaryIndexAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       IndexName: IndexName,
     }).annotate({ identifier: "DeleteGlobalSecondaryIndexAction" }),
   );
@@ -2144,7 +2108,7 @@ export type DeleteGlobalSecondaryIndexAction = {
 };
 
 export const DeleteVectorIndexAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     IndexName: IndexName,
   }).annotate({ identifier: "DeleteVectorIndexAction" }),
 );
@@ -2155,20 +2119,18 @@ export type DeleteVectorIndexAction = {
 
 export const DescribeContributorInsightsOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TableName: Schema.optionalKey(TableName),
-      IndexName: Schema.optionalKey(IndexName),
-      ContributorInsightsRuleList: Schema.optionalKey(
-        Schema.Array(ContributorInsightsRule),
+    Struct({
+      TableName: optionalKey(TableName),
+      IndexName: optionalKey(IndexName),
+      ContributorInsightsRuleList: optionalKey(
+        Schema_Array(ContributorInsightsRule),
       ),
-      ContributorInsightsStatus: Schema.optionalKey(ContributorInsightsStatus),
-      LastUpdateDateTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      ContributorInsightsStatus: optionalKey(ContributorInsightsStatus),
+      LastUpdateDateTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      FailureException: Schema.optionalKey(FailureException),
-      ContributorInsightsMode: Schema.optionalKey(ContributorInsightsMode),
+      FailureException: optionalKey(FailureException),
+      ContributorInsightsMode: optionalKey(ContributorInsightsMode),
     }),
   );
 
@@ -2177,18 +2139,18 @@ export type DescribeContributorInsightsOutput = {
   readonly IndexName?: IndexName;
   readonly ContributorInsightsRuleList?: ReadonlyArray<ContributorInsightsRule>;
   readonly ContributorInsightsStatus?: ContributorInsightsStatus;
-  readonly LastUpdateDateTime?: typeof Schema.Number.Type;
+  readonly LastUpdateDateTime?: typeof Schema_Number.Type;
   readonly FailureException?: FailureException;
   readonly ContributorInsightsMode?: ContributorInsightsMode;
 };
 
 export const UpdateContributorInsightsOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TableName: Schema.optionalKey(TableName),
-      IndexName: Schema.optionalKey(IndexName),
-      ContributorInsightsStatus: Schema.optionalKey(ContributorInsightsStatus),
-      ContributorInsightsMode: Schema.optionalKey(ContributorInsightsMode),
+    Struct({
+      TableName: optionalKey(TableName),
+      IndexName: optionalKey(IndexName),
+      ContributorInsightsStatus: optionalKey(ContributorInsightsStatus),
+      ContributorInsightsMode: optionalKey(ContributorInsightsMode),
     }),
 );
 
@@ -2200,11 +2162,11 @@ export type UpdateContributorInsightsOutput = {
 };
 
 export const ContributorInsightsSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TableName: Schema.optionalKey(TableName),
-    IndexName: Schema.optionalKey(IndexName),
-    ContributorInsightsStatus: Schema.optionalKey(ContributorInsightsStatus),
-    ContributorInsightsMode: Schema.optionalKey(ContributorInsightsMode),
+  Struct({
+    TableName: optionalKey(TableName),
+    IndexName: optionalKey(IndexName),
+    ContributorInsightsStatus: optionalKey(ContributorInsightsStatus),
+    ContributorInsightsMode: optionalKey(ContributorInsightsMode),
   }).annotate({ identifier: "ContributorInsightsSummary" }),
 );
 
@@ -2216,8 +2178,8 @@ export type ContributorInsightsSummary = {
 };
 
 export const DescribeEndpointsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Endpoints: Schema.Array(Endpoint),
+  Struct({
+    Endpoints: Schema_Array(Endpoint),
   }),
 );
 
@@ -2226,7 +2188,7 @@ export type DescribeEndpointsResponse = {
 };
 
 export const DescribeExportInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ExportArn: ExportArn,
   }),
 );
@@ -2236,7 +2198,7 @@ export type DescribeExportInput = {
 };
 
 export const DescribeImportInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ImportArn: ImportArn,
   }),
 );
@@ -2246,10 +2208,10 @@ export type DescribeImportInput = {
 };
 
 export const S3BucketSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    S3BucketOwner: Schema.optionalKey(S3BucketOwner),
+  Struct({
+    S3BucketOwner: optionalKey(S3BucketOwner),
     S3Bucket: S3Bucket,
-    S3KeyPrefix: Schema.optionalKey(S3Prefix),
+    S3KeyPrefix: optionalKey(S3Prefix),
   }).annotate({ identifier: "S3BucketSource" }),
 );
 
@@ -2260,8 +2222,8 @@ export type S3BucketSource = {
 };
 
 export const ExpressionAttributeNameMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, AttributeName).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, AttributeName).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "ExpressionAttributeNameMap",
       expected: "an object with property names matching the schema",
     }),
@@ -2269,81 +2231,95 @@ export const ExpressionAttributeNameMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ExpressionAttributeNameMap = Readonly<
-  Record<typeof Schema.String.Type, AttributeName>
+  Record<typeof Schema_String.Type, AttributeName>
 >;
 
 export const ListBackupsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TableName: Schema.optionalKey(TableArn),
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    TableName: optionalKey(TableArn),
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    TimeRangeLowerBound: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    TimeRangeLowerBound: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    TimeRangeUpperBound: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    TimeRangeUpperBound: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ExclusiveStartBackupArn: Schema.optionalKey(BackupArn),
-    BackupType: Schema.optionalKey(BackupTypeFilter),
+    ExclusiveStartBackupArn: optionalKey(BackupArn),
+    BackupType: optionalKey(BackupTypeFilter),
   }),
 );
 
 export type ListBackupsInput = {
   readonly TableName?: TableArn;
-  readonly Limit?: typeof Schema.Number.Type;
-  readonly TimeRangeLowerBound?: typeof Schema.Number.Type;
-  readonly TimeRangeUpperBound?: typeof Schema.Number.Type;
+  readonly Limit?: typeof Schema_Number.Type;
+  readonly TimeRangeLowerBound?: typeof Schema_Number.Type;
+  readonly TimeRangeUpperBound?: typeof Schema_Number.Type;
   readonly ExclusiveStartBackupArn?: BackupArn;
   readonly BackupType?: BackupTypeFilter;
 };
 
-export const ListImportsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TableArn: Schema.optionalKey(TableArn),
-    PageSize: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+export const ListBulkOperationsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(25).annotate({
+        isLessThanOrEqualTo(25).annotate({
           expected: "a value less than or equal to 25",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(ImportNextToken),
+    NextToken: optionalKey(BulkOperationNextToken),
+  }),
+);
+
+export type ListBulkOperationsInput = {
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: BulkOperationNextToken;
+};
+
+export const ListImportsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    TableArn: optionalKey(TableArn),
+    PageSize: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(25).annotate({
+          expected: "a value less than or equal to 25",
+        }),
+      ),
+    ),
+    NextToken: optionalKey(ImportNextToken),
   }),
 );
 
 export type ListImportsInput = {
   readonly TableArn?: TableArn;
-  readonly PageSize?: typeof Schema.Number.Type;
+  readonly PageSize?: typeof Schema_Number.Type;
   readonly NextToken?: ImportNextToken;
 };
 
 export const VectorIndexesCapacityMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, VectorCapacity).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinCodePoints(3).annotate({
-          expected: "a string with at least 3 code points",
-        }),
-        Schema.isMaxCodePoints(255).annotate({
-          expected: "a string with at most 255 code points",
-        }),
+  Schema_Record(Schema_String, VectorCapacity).check(
+    isPropertyNames(
+      Schema_String.check(
+        isMinCodePoints(3),
+        isMaxCodePoints(255),
         schemaPattern,
       ),
     ).annotate({
@@ -2354,13 +2330,13 @@ export const VectorIndexesCapacityMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type VectorIndexesCapacityMap = Readonly<
-  Record<typeof Schema.String.Type, VectorCapacity>
+  Record<typeof Schema_String.Type, VectorCapacity>
 >;
 
 export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: ResourceArnString,
-    TagKeys: Schema.Array(TagKeyString),
+    TagKeys: Schema_Array(TagKeyString),
   }),
 );
 
@@ -2371,7 +2347,7 @@ export type UntagResourceInput = {
 
 export const UpdateContinuousBackupsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       TableName: TableArn,
       PointInTimeRecoverySpecification: PointInTimeRecoverySpecification,
     }),
@@ -2384,11 +2360,11 @@ export type UpdateContinuousBackupsInput = {
 
 export const UpdateContributorInsightsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       TableName: TableArn,
-      IndexName: Schema.optionalKey(IndexName),
+      IndexName: optionalKey(IndexName),
       ContributorInsightsAction: ContributorInsightsAction,
-      ContributorInsightsMode: Schema.optionalKey(ContributorInsightsMode),
+      ContributorInsightsMode: optionalKey(ContributorInsightsMode),
     }),
 );
 
@@ -2401,15 +2377,11 @@ export type UpdateContributorInsightsInput = {
 
 export const SecondaryIndexesCapacityMap = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Record(Schema.String, Capacity).check(
-      Schema.isPropertyNames(
-        Schema.String.check(
-          Schema.isMinCodePoints(3).annotate({
-            expected: "a string with at least 3 code points",
-          }),
-          Schema.isMaxCodePoints(255).annotate({
-            expected: "a string with at most 255 code points",
-          }),
+    Schema_Record(Schema_String, Capacity).check(
+      isPropertyNames(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(255),
           schemaPattern,
         ),
       ).annotate({
@@ -2420,30 +2392,28 @@ export const SecondaryIndexesCapacityMap = /* @__PURE__ */ initializeSchema(
 );
 
 export type SecondaryIndexesCapacityMap = Readonly<
-  Record<typeof Schema.String.Type, Capacity>
+  Record<typeof Schema_String.Type, Capacity>
 >;
 
 export const BackupDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     BackupArn: BackupArn,
     BackupName: BackupName,
-    BackupSizeBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    BackupSizeBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
     BackupStatus: BackupStatus,
     BackupType: BackupType,
-    BackupCreationDateTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    BackupCreationDateTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    BackupExpiryDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    BackupExpiryDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "BackupDetails" }),
 );
@@ -2451,15 +2421,15 @@ export const BackupDetails = /* @__PURE__ */ initializeSchema(() =>
 export type BackupDetails = {
   readonly BackupArn: BackupArn;
   readonly BackupName: BackupName;
-  readonly BackupSizeBytes?: typeof Schema.Number.Type;
+  readonly BackupSizeBytes?: typeof Schema_Number.Type;
   readonly BackupStatus: BackupStatus;
   readonly BackupType: BackupType;
-  readonly BackupCreationDateTime: typeof Schema.Number.Type;
-  readonly BackupExpiryDateTime?: typeof Schema.Number.Type;
+  readonly BackupCreationDateTime: typeof Schema_Number.Type;
+  readonly BackupExpiryDateTime?: typeof Schema_Number.Type;
 };
 
 export const AttributeDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AttributeName: KeySchemaAttributeName,
     AttributeType: ScalarAttributeType,
   }).annotate({ identifier: "AttributeDefinition" }),
@@ -2471,7 +2441,7 @@ export type AttributeDefinition = {
 };
 
 export const KeySchemaElement = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AttributeName: KeySchemaAttributeName,
     KeyType: KeyType,
   }).annotate({ identifier: "KeySchemaElement" }),
@@ -2483,33 +2453,33 @@ export type KeySchemaElement = {
 };
 
 export const StreamSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    StreamEnabled: Schema.Boolean,
-    StreamViewType: Schema.optionalKey(StreamViewType),
+  Struct({
+    StreamEnabled: Schema_Boolean,
+    StreamViewType: optionalKey(StreamViewType),
   }).annotate({ identifier: "StreamSpecification" }),
 );
 
 export type StreamSpecification = {
-  readonly StreamEnabled: typeof Schema.Boolean.Type;
+  readonly StreamEnabled: typeof Schema_Boolean.Type;
   readonly StreamViewType?: StreamViewType;
 };
 
 export const SSESpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Enabled: Schema.optionalKey(Schema.Boolean),
-    SSEType: Schema.optionalKey(SSEType),
-    KMSMasterKeyId: Schema.optionalKey(Schema.String),
+  Struct({
+    Enabled: optionalKey(Schema_Boolean),
+    SSEType: optionalKey(SSEType),
+    KMSMasterKeyId: optionalKey(Schema_String),
   }).annotate({ identifier: "SSESpecification" }),
 );
 
 export type SSESpecification = {
-  readonly Enabled?: typeof Schema.Boolean.Type;
+  readonly Enabled?: typeof Schema_Boolean.Type;
   readonly SSEType?: SSEType;
-  readonly KMSMasterKeyId?: typeof Schema.String.Type;
+  readonly KMSMasterKeyId?: typeof Schema_String.Type;
 };
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: TagKeyString,
     Value: TagValueString,
   }).annotate({ identifier: "Tag" }),
@@ -2522,56 +2492,52 @@ export type Tag = {
 
 export const TableWarmThroughputDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ReadUnitsPerSecond: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      ReadUnitsPerSecond: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      WriteUnitsPerSecond: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      WriteUnitsPerSecond: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      Status: Schema.optionalKey(TableStatus),
+      Status: optionalKey(TableStatus),
     }).annotate({ identifier: "TableWarmThroughputDescription" }),
 );
 
 export type TableWarmThroughputDescription = {
-  readonly ReadUnitsPerSecond?: typeof Schema.Number.Type;
-  readonly WriteUnitsPerSecond?: typeof Schema.Number.Type;
+  readonly ReadUnitsPerSecond?: typeof Schema_Number.Type;
+  readonly WriteUnitsPerSecond?: typeof Schema_Number.Type;
   readonly Status?: TableStatus;
 };
 
 export const BackupSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TableName: Schema.optionalKey(TableName),
-    TableId: Schema.optionalKey(TableId),
-    TableArn: Schema.optionalKey(TableArn),
-    BackupArn: Schema.optionalKey(BackupArn),
-    BackupName: Schema.optionalKey(BackupName),
-    BackupCreationDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    TableName: optionalKey(TableName),
+    TableId: optionalKey(TableId),
+    TableArn: optionalKey(TableArn),
+    BackupArn: optionalKey(BackupArn),
+    BackupName: optionalKey(BackupName),
+    BackupCreationDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    BackupExpiryDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    BackupExpiryDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    BackupStatus: Schema.optionalKey(BackupStatus),
-    BackupType: Schema.optionalKey(BackupType),
-    BackupSizeBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    BackupStatus: optionalKey(BackupStatus),
+    BackupType: optionalKey(BackupType),
+    BackupSizeBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
@@ -2585,18 +2551,30 @@ export type BackupSummary = {
   readonly TableArn?: TableArn;
   readonly BackupArn?: BackupArn;
   readonly BackupName?: BackupName;
-  readonly BackupCreationDateTime?: typeof Schema.Number.Type;
-  readonly BackupExpiryDateTime?: typeof Schema.Number.Type;
+  readonly BackupCreationDateTime?: typeof Schema_Number.Type;
+  readonly BackupExpiryDateTime?: typeof Schema_Number.Type;
   readonly BackupStatus?: BackupStatus;
   readonly BackupType?: BackupType;
-  readonly BackupSizeBytes?: typeof Schema.Number.Type;
+  readonly BackupSizeBytes?: typeof Schema_Number.Type;
+};
+
+export const BulkOperationTableDetail = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    TableName: optionalKey(TableArn),
+    TableId: optionalKey(TableId),
+  }).annotate({ identifier: "BulkOperationTableDetail" }),
+);
+
+export type BulkOperationTableDetail = {
+  readonly TableName?: TableArn;
+  readonly TableId?: TableId;
 };
 
 export const ExportSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExportArn: Schema.optionalKey(ExportArn),
-    ExportStatus: Schema.optionalKey(ExportStatus),
-    ExportType: Schema.optionalKey(ExportType),
+  Struct({
+    ExportArn: optionalKey(ExportArn),
+    ExportStatus: optionalKey(ExportStatus),
+    ExportType: optionalKey(ExportType),
   }).annotate({ identifier: "ExportSummary" }),
 );
 
@@ -2608,11 +2586,11 @@ export type ExportSummary = {
 
 export const KinesisDataStreamDestination = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      StreamArn: Schema.optionalKey(StreamArn),
-      DestinationStatus: Schema.optionalKey(DestinationStatus),
-      DestinationStatusDescription: Schema.optionalKey(Schema.String),
-      ApproximateCreationDateTimePrecision: Schema.optionalKey(
+    Struct({
+      StreamArn: optionalKey(StreamArn),
+      DestinationStatus: optionalKey(DestinationStatus),
+      DestinationStatusDescription: optionalKey(Schema_String),
+      ApproximateCreationDateTimePrecision: optionalKey(
         ApproximateCreationDateTimePrecision,
       ),
     }).annotate({ identifier: "KinesisDataStreamDestination" }),
@@ -2621,14 +2599,14 @@ export const KinesisDataStreamDestination = /* @__PURE__ */ initializeSchema(
 export type KinesisDataStreamDestination = {
   readonly StreamArn?: StreamArn;
   readonly DestinationStatus?: DestinationStatus;
-  readonly DestinationStatusDescription?: typeof Schema.String.Type;
+  readonly DestinationStatusDescription?: typeof Schema_String.Type;
   readonly ApproximateCreationDateTimePrecision?: ApproximateCreationDateTimePrecision;
 };
 
 export const EnableKinesisStreamingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ApproximateCreationDateTimePrecision: Schema.optionalKey(
+    Struct({
+      ApproximateCreationDateTimePrecision: optionalKey(
         ApproximateCreationDateTimePrecision,
       ),
     }).annotate({ identifier: "EnableKinesisStreamingConfiguration" }),
@@ -2640,8 +2618,8 @@ export type EnableKinesisStreamingConfiguration = {
 
 export const UpdateKinesisStreamingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ApproximateCreationDateTimePrecision: Schema.optionalKey(
+    Struct({
+      ApproximateCreationDateTimePrecision: optionalKey(
         ApproximateCreationDateTimePrecision,
       ),
     }).annotate({ identifier: "UpdateKinesisStreamingConfiguration" }),
@@ -2652,9 +2630,9 @@ export type UpdateKinesisStreamingConfiguration = {
 };
 
 export const TimeToLiveDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TimeToLiveStatus: Schema.optionalKey(TimeToLiveStatus),
-    AttributeName: Schema.optionalKey(TimeToLiveAttributeName),
+  Struct({
+    TimeToLiveStatus: optionalKey(TimeToLiveStatus),
+    AttributeName: optionalKey(TimeToLiveAttributeName),
   }).annotate({ identifier: "TimeToLiveDescription" }),
 );
 
@@ -2664,52 +2642,50 @@ export type TimeToLiveDescription = {
 };
 
 export const TimeToLiveSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Enabled: Schema.Boolean,
+  Struct({
+    Enabled: Schema_Boolean,
     AttributeName: TimeToLiveAttributeName,
   }).annotate({ identifier: "TimeToLiveSpecification" }),
 );
 
 export type TimeToLiveSpecification = {
-  readonly Enabled: typeof Schema.Boolean.Type;
+  readonly Enabled: typeof Schema_Boolean.Type;
   readonly AttributeName: TimeToLiveAttributeName;
 };
 
-export const AttributeValue: Schema.Codec<AttributeValue> =
+export const AttributeValue: Codec<AttributeValue> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union(
+    Union(
       [
-        Schema.Struct({
-          S: Schema.String,
+        Struct({
+          S: Schema_String,
         }).annotate({ title: "S" }),
-        Schema.Struct({
-          N: Schema.String,
+        Struct({
+          N: Schema_String,
         }).annotate({ title: "N" }),
-        Schema.Struct({
-          B: Schema.String,
+        Struct({
+          B: Schema_String,
         }).annotate({ title: "B" }),
-        Schema.Struct({
-          SS: Schema.Array(Schema.String),
+        Struct({
+          SS: Schema_Array(Schema_String),
         }).annotate({ title: "SS" }),
-        Schema.Struct({
-          NS: Schema.Array(Schema.String),
+        Struct({
+          NS: Schema_Array(Schema_String),
         }).annotate({ title: "NS" }),
-        Schema.Struct({
-          BS: Schema.Array(Schema.String),
+        Struct({
+          BS: Schema_Array(Schema_String),
         }).annotate({ title: "BS" }),
-        Schema.Struct({
+        Struct({
           M: MapAttributeValue,
         }).annotate({ title: "M" }),
-        Schema.Struct({
-          L: Schema.Array(
-            Schema.suspend((): Schema.Codec<AttributeValue> => AttributeValue),
-          ),
+        Struct({
+          L: Schema_Array(suspend((): Codec<AttributeValue> => AttributeValue)),
         }).annotate({ title: "L" }),
-        Schema.Struct({
-          NULL: Schema.Boolean,
+        Struct({
+          NULL: Schema_Boolean,
         }).annotate({ title: "NULL" }),
-        Schema.Struct({
-          BOOL: Schema.Boolean,
+        Struct({
+          BOOL: Schema_Boolean,
         }).annotate({ title: "BOOL" }),
       ],
       {
@@ -2720,22 +2696,22 @@ export const AttributeValue: Schema.Codec<AttributeValue> =
 
 export type AttributeValue =
   | {
-      readonly S: typeof Schema.String.Type;
+      readonly S: typeof Schema_String.Type;
     }
   | {
-      readonly N: typeof Schema.String.Type;
+      readonly N: typeof Schema_String.Type;
     }
   | {
-      readonly B: typeof Schema.String.Type;
+      readonly B: typeof Schema_String.Type;
     }
   | {
-      readonly SS: ReadonlyArray<typeof Schema.String.Type>;
+      readonly SS: ReadonlyArray<typeof Schema_String.Type>;
     }
   | {
-      readonly NS: ReadonlyArray<typeof Schema.String.Type>;
+      readonly NS: ReadonlyArray<typeof Schema_String.Type>;
     }
   | {
-      readonly BS: ReadonlyArray<typeof Schema.String.Type>;
+      readonly BS: ReadonlyArray<typeof Schema_String.Type>;
     }
   | {
       readonly M: MapAttributeValue;
@@ -2744,39 +2720,73 @@ export type AttributeValue =
       readonly L: ReadonlyArray<AttributeValue>;
     }
   | {
-      readonly NULL: typeof Schema.Boolean.Type;
+      readonly NULL: typeof Schema_Boolean.Type;
     }
   | {
-      readonly BOOL: typeof Schema.Boolean.Type;
+      readonly BOOL: typeof Schema_Boolean.Type;
     };
 
 export const IncrementalExportSpecification = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ExportFromTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      ExportFromTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      ExportToTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      ExportToTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      ExportViewType: Schema.optionalKey(ExportViewType),
+      ExportViewType: optionalKey(ExportViewType),
     }).annotate({ identifier: "IncrementalExportSpecification" }),
 );
 
 export type IncrementalExportSpecification = {
-  readonly ExportFromTime?: typeof Schema.Number.Type;
-  readonly ExportToTime?: typeof Schema.Number.Type;
+  readonly ExportFromTime?: typeof Schema_Number.Type;
+  readonly ExportToTime?: typeof Schema_Number.Type;
   readonly ExportViewType?: ExportViewType;
 };
 
+export const InputS3Configuration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    S3BucketOwner: optionalKey(S3BucketOwner),
+    S3Bucket: S3Bucket,
+    S3KeyPrefix: optionalKey(S3Prefix),
+    InputFormat: BulkOperationInputFormat,
+    InputCompressionType: optionalKey(InputCompressionType),
+  }).annotate({ identifier: "InputS3Configuration" }),
+);
+
+export type InputS3Configuration = {
+  readonly S3BucketOwner?: S3BucketOwner;
+  readonly S3Bucket: S3Bucket;
+  readonly S3KeyPrefix?: S3Prefix;
+  readonly InputFormat: BulkOperationInputFormat;
+  readonly InputCompressionType?: InputCompressionType;
+};
+
+export const OutputS3Configuration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    S3BucketOwner: optionalKey(S3BucketOwner),
+    S3Bucket: optionalKey(S3Bucket),
+    S3KeyPrefix: optionalKey(S3Prefix),
+    S3SseAlgorithm: optionalKey(S3SseAlgorithm),
+    S3SseKmsKeyId: optionalKey(S3SseKmsKeyId),
+    OutputType: Schema_Array(OutputTypeEnum),
+  }).annotate({ identifier: "OutputS3Configuration" }),
+);
+
+export type OutputS3Configuration = {
+  readonly S3BucketOwner?: S3BucketOwner;
+  readonly S3Bucket?: S3Bucket;
+  readonly S3KeyPrefix?: S3Prefix;
+  readonly S3SseAlgorithm?: S3SseAlgorithm;
+  readonly S3SseKmsKeyId?: S3SseKmsKeyId;
+  readonly OutputType: ReadonlyArray<OutputTypeEnum>;
+};
+
 export const ReplicaUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Create: Schema.optionalKey(CreateReplicaAction),
-    Delete: Schema.optionalKey(DeleteReplicaAction),
+  Struct({
+    Create: optionalKey(CreateReplicaAction),
+    Delete: optionalKey(DeleteReplicaAction),
   }).annotate({ identifier: "ReplicaUpdate" }),
 );
 
@@ -2787,9 +2797,9 @@ export type ReplicaUpdate = {
 
 export const GlobalTableWitnessGroupUpdate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Create: Schema.optionalKey(CreateGlobalTableWitnessGroupMemberAction),
-      Delete: Schema.optionalKey(DeleteGlobalTableWitnessGroupMemberAction),
+    Struct({
+      Create: optionalKey(CreateGlobalTableWitnessGroupMemberAction),
+      Delete: optionalKey(DeleteGlobalTableWitnessGroupMemberAction),
     }).annotate({ identifier: "GlobalTableWitnessGroupUpdate" }),
 );
 
@@ -2800,14 +2810,10 @@ export type GlobalTableWitnessGroupUpdate = {
 
 export const ReplicaGlobalSecondaryIndex = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       IndexName: IndexName,
-      ProvisionedThroughputOverride: Schema.optionalKey(
-        ProvisionedThroughputOverride,
-      ),
-      OnDemandThroughputOverride: Schema.optionalKey(
-        OnDemandThroughputOverride,
-      ),
+      ProvisionedThroughputOverride: optionalKey(ProvisionedThroughputOverride),
+      OnDemandThroughputOverride: optionalKey(OnDemandThroughputOverride),
     }).annotate({ identifier: "ReplicaGlobalSecondaryIndex" }),
 );
 
@@ -2818,17 +2824,10 @@ export type ReplicaGlobalSecondaryIndex = {
 };
 
 export const Projection = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ProjectionType: Schema.optionalKey(ProjectionType),
-    NonKeyAttributes: Schema.optionalKey(
-      Schema.Array(NonKeyAttributeName).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
-      ),
+  Struct({
+    ProjectionType: optionalKey(ProjectionType),
+    NonKeyAttributes: optionalKey(
+      Schema_Array(NonKeyAttributeName).check(isMinLength(1), isMaxLength(20)),
     ),
   }).annotate({ identifier: "Projection" }),
 );
@@ -2839,7 +2838,7 @@ export type Projection = {
 };
 
 export const VectorAttributeDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AttributeName: VectorAttributeName,
   }).annotate({ identifier: "VectorAttributeDefinition" }),
 );
@@ -2849,7 +2848,7 @@ export type VectorAttributeDefinition = {
 };
 
 export const SearchSchemaElement = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AttributeName: AttributeName,
     SearchSchemaElementType: SearchSchemaElementType,
   }).annotate({ identifier: "SearchSchemaElement" }),
@@ -2862,57 +2861,55 @@ export type SearchSchemaElement = {
 
 export const GlobalSecondaryIndexWarmThroughputDescription =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ReadUnitsPerSecond: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      ReadUnitsPerSecond: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      WriteUnitsPerSecond: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      WriteUnitsPerSecond: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      Status: Schema.optionalKey(IndexStatus),
+      Status: optionalKey(IndexStatus),
     }).annotate({
       identifier: "GlobalSecondaryIndexWarmThroughputDescription",
     }),
   );
 
 export type GlobalSecondaryIndexWarmThroughputDescription = {
-  readonly ReadUnitsPerSecond?: typeof Schema.Number.Type;
-  readonly WriteUnitsPerSecond?: typeof Schema.Number.Type;
+  readonly ReadUnitsPerSecond?: typeof Schema_Number.Type;
+  readonly WriteUnitsPerSecond?: typeof Schema_Number.Type;
   readonly Status?: IndexStatus;
 };
 
 export const GlobalTableWitnessDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RegionName: Schema.optionalKey(Schema.String),
-      WitnessStatus: Schema.optionalKey(WitnessStatus),
+    Struct({
+      RegionName: optionalKey(Schema_String),
+      WitnessStatus: optionalKey(WitnessStatus),
     }).annotate({ identifier: "GlobalTableWitnessDescription" }),
 );
 
 export type GlobalTableWitnessDescription = {
-  readonly RegionName?: typeof Schema.String.Type;
+  readonly RegionName?: typeof Schema_String.Type;
   readonly WitnessStatus?: WitnessStatus;
 };
 
 export const SSEDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Status: Schema.optionalKey(SSEStatus),
-    SSEType: Schema.optionalKey(SSEType),
-    KMSMasterKeyArn: Schema.optionalKey(Schema.String),
-    InaccessibleEncryptionDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Status: optionalKey(SSEStatus),
+    SSEType: optionalKey(SSEType),
+    KMSMasterKeyArn: optionalKey(Schema_String),
+    InaccessibleEncryptionDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "SSEDescription" }),
 );
@@ -2920,57 +2917,66 @@ export const SSEDescription = /* @__PURE__ */ initializeSchema(() =>
 export type SSEDescription = {
   readonly Status?: SSEStatus;
   readonly SSEType?: SSEType;
-  readonly KMSMasterKeyArn?: typeof Schema.String.Type;
-  readonly InaccessibleEncryptionDateTime?: typeof Schema.Number.Type;
+  readonly KMSMasterKeyArn?: typeof Schema_String.Type;
+  readonly InaccessibleEncryptionDateTime?: typeof Schema_Number.Type;
 };
+
+export const SecondaryIndexesBulkBytesMap = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_Record(Schema_String, BulkOperationBytes).check(
+      isPropertyNames(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(255),
+          schemaPattern,
+        ),
+      ).annotate({
+        identifier: "SecondaryIndexesBulkBytesMap",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+);
+
+export type SecondaryIndexesBulkBytesMap = Readonly<
+  Record<typeof Schema_String.Type, BulkOperationBytes>
+>;
 
 export const PointInTimeRecoveryDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      PointInTimeRecoveryStatus: Schema.optionalKey(PointInTimeRecoveryStatus),
-      RecoveryPeriodInDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      PointInTimeRecoveryStatus: optionalKey(PointInTimeRecoveryStatus),
+      RecoveryPeriodInDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(35).annotate({
+          isLessThanOrEqualTo(35).annotate({
             expected: "a value less than or equal to 35",
           }),
         ),
       ),
-      EarliestRestorableDateTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      EarliestRestorableDateTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      LatestRestorableDateTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      LatestRestorableDateTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "PointInTimeRecoveryDescription" }),
 );
 
 export type PointInTimeRecoveryDescription = {
   readonly PointInTimeRecoveryStatus?: PointInTimeRecoveryStatus;
-  readonly RecoveryPeriodInDays?: typeof Schema.Number.Type;
-  readonly EarliestRestorableDateTime?: typeof Schema.Number.Type;
-  readonly LatestRestorableDateTime?: typeof Schema.Number.Type;
+  readonly RecoveryPeriodInDays?: typeof Schema_Number.Type;
+  readonly EarliestRestorableDateTime?: typeof Schema_Number.Type;
+  readonly LatestRestorableDateTime?: typeof Schema_Number.Type;
 };
 
 export const CsvOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Delimiter: Schema.optionalKey(CsvDelimiter),
-    HeaderList: Schema.optionalKey(
-      Schema.Array(CsvHeader).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(255).annotate({
-          expected: "a value with a length of at most 255",
-        }),
-      ),
+  Struct({
+    Delimiter: optionalKey(CsvDelimiter),
+    HeaderList: optionalKey(
+      Schema_Array(CsvHeader).check(isMinLength(1), isMaxLength(255)),
     ),
   }).annotate({ identifier: "CsvOptions" }),
 );
@@ -2981,8 +2987,8 @@ export type CsvOptions = {
 };
 
 export const AutoScalingPolicyUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PolicyName: Schema.optionalKey(AutoScalingPolicyName),
+  Struct({
+    PolicyName: optionalKey(AutoScalingPolicyName),
     TargetTrackingScalingPolicyConfiguration:
       AutoScalingTargetTrackingScalingPolicyConfigurationUpdate,
   }).annotate({ identifier: "AutoScalingPolicyUpdate" }),
@@ -2995,22 +3001,42 @@ export type AutoScalingPolicyUpdate = {
 
 export const DisassociateReplicationGroupMemberAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RegionName: Schema.String,
+    Struct({
+      RegionName: Schema_String,
       DisassociationMode: DisassociationMode,
     }).annotate({ identifier: "DisassociateReplicationGroupMemberAction" }),
   );
 
 export type DisassociateReplicationGroupMemberAction = {
-  readonly RegionName: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
   readonly DisassociationMode: DisassociationMode;
 };
 
+export const VectorIndexesBulkVectorBytesMap = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_Record(Schema_String, BulkOperationVectorBytes).check(
+      isPropertyNames(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(255),
+          schemaPattern,
+        ),
+      ).annotate({
+        identifier: "VectorIndexesBulkVectorBytesMap",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+);
+
+export type VectorIndexesBulkVectorBytesMap = Readonly<
+  Record<typeof Schema_String.Type, BulkOperationVectorBytes>
+>;
+
 export const AutoScalingPolicyDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      PolicyName: Schema.optionalKey(AutoScalingPolicyName),
-      TargetTrackingScalingPolicyConfiguration: Schema.optionalKey(
+    Struct({
+      PolicyName: optionalKey(AutoScalingPolicyName),
+      TargetTrackingScalingPolicyConfiguration: optionalKey(
         AutoScalingTargetTrackingScalingPolicyConfigurationDescription,
       ),
     }).annotate({ identifier: "AutoScalingPolicyDescription" }),
@@ -3021,10 +3047,22 @@ export type AutoScalingPolicyDescription = {
   readonly TargetTrackingScalingPolicyConfiguration?: AutoScalingTargetTrackingScalingPolicyConfigurationDescription;
 };
 
+export const ListBulkOperationsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BulkOperationsSummaryList: optionalKey(Schema_Array(BulkOperationSummary)),
+    NextToken: optionalKey(BulkOperationNextToken),
+  }),
+);
+
+export type ListBulkOperationsOutput = {
+  readonly BulkOperationsSummaryList?: ReadonlyArray<BulkOperationSummary>;
+  readonly NextToken?: BulkOperationNextToken;
+};
+
 export const ListGlobalTablesOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GlobalTables: Schema.optionalKey(Schema.Array(GlobalTable)),
-    LastEvaluatedGlobalTableName: Schema.optionalKey(TableName),
+  Struct({
+    GlobalTables: optionalKey(Schema_Array(GlobalTable)),
+    LastEvaluatedGlobalTableName: optionalKey(TableName),
   }),
 );
 
@@ -3035,36 +3073,32 @@ export type ListGlobalTablesOutput = {
 
 export const ListContributorInsightsOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ContributorInsightsSummaries: Schema.optionalKey(
-        Schema.Array(ContributorInsightsSummary),
+    Struct({
+      ContributorInsightsSummaries: optionalKey(
+        Schema_Array(ContributorInsightsSummary),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
 );
 
 export type ListContributorInsightsOutput = {
   readonly ContributorInsightsSummaries?: ReadonlyArray<ContributorInsightsSummary>;
-  readonly NextToken?: typeof Schema.String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const ImportSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ImportArn: Schema.optionalKey(ImportArn),
-    ImportStatus: Schema.optionalKey(ImportStatus),
-    TableArn: Schema.optionalKey(TableArn),
-    S3BucketSource: Schema.optionalKey(S3BucketSource),
-    CloudWatchLogGroupArn: Schema.optionalKey(CloudWatchLogGroupArn),
-    InputFormat: Schema.optionalKey(InputFormat),
-    StartTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ImportArn: optionalKey(ImportArn),
+    ImportStatus: optionalKey(ImportStatus),
+    TableArn: optionalKey(TableArn),
+    S3BucketSource: optionalKey(S3BucketSource),
+    CloudWatchLogGroupArn: optionalKey(CloudWatchLogGroupArn),
+    InputFormat: optionalKey(InputFormat),
+    StartTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EndTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    EndTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ImportSummary" }),
 );
@@ -3076,40 +3110,34 @@ export type ImportSummary = {
   readonly S3BucketSource?: S3BucketSource;
   readonly CloudWatchLogGroupArn?: CloudWatchLogGroupArn;
   readonly InputFormat?: InputFormat;
-  readonly StartTime?: typeof Schema.Number.Type;
-  readonly EndTime?: typeof Schema.Number.Type;
+  readonly StartTime?: typeof Schema_Number.Type;
+  readonly EndTime?: typeof Schema_Number.Type;
 };
 
 export const ConsumedCapacity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TableName: Schema.optionalKey(TableArn),
-    CapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    TableName: optionalKey(TableArn),
+    CapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ReadCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ReadCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    WriteCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    WriteCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Table: Schema.optionalKey(Capacity),
-    LocalSecondaryIndexes: Schema.optionalKey(SecondaryIndexesCapacityMap),
-    GlobalSecondaryIndexes: Schema.optionalKey(SecondaryIndexesCapacityMap),
-    VectorIndexes: Schema.optionalKey(VectorIndexesCapacityMap),
+    Table: optionalKey(Capacity),
+    LocalSecondaryIndexes: optionalKey(SecondaryIndexesCapacityMap),
+    GlobalSecondaryIndexes: optionalKey(SecondaryIndexesCapacityMap),
+    VectorIndexes: optionalKey(VectorIndexesCapacityMap),
   }).annotate({ identifier: "ConsumedCapacity" }),
 );
 
 export type ConsumedCapacity = {
   readonly TableName?: TableArn;
-  readonly CapacityUnits?: typeof Schema.Number.Type;
-  readonly ReadCapacityUnits?: typeof Schema.Number.Type;
-  readonly WriteCapacityUnits?: typeof Schema.Number.Type;
+  readonly CapacityUnits?: typeof Schema_Number.Type;
+  readonly ReadCapacityUnits?: typeof Schema_Number.Type;
+  readonly WriteCapacityUnits?: typeof Schema_Number.Type;
   readonly Table?: Capacity;
   readonly LocalSecondaryIndexes?: SecondaryIndexesCapacityMap;
   readonly GlobalSecondaryIndexes?: SecondaryIndexesCapacityMap;
@@ -3117,8 +3145,8 @@ export type ConsumedCapacity = {
 };
 
 export const CreateBackupOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupDetails: Schema.optionalKey(BackupDetails),
+  Struct({
+    BackupDetails: optionalKey(BackupDetails),
   }),
 );
 
@@ -3127,34 +3155,28 @@ export type CreateBackupOutput = {
 };
 
 export const SourceTableDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableName,
     TableId: TableId,
-    TableArn: Schema.optionalKey(TableArn),
-    TableSizeBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    TableArn: optionalKey(TableArn),
+    TableSizeBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    KeySchema: Schema.Array(KeySchemaElement).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-    TableCreationDateTime: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    KeySchema: Schema_Array(KeySchemaElement).check(isMinLength(1)),
+    TableCreationDateTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
     ProvisionedThroughput: ProvisionedThroughput,
-    OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
-    ItemCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    OnDemandThroughput: optionalKey(OnDemandThroughput),
+    ItemCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    BillingMode: Schema.optionalKey(BillingMode),
+    BillingMode: optionalKey(BillingMode),
   }).annotate({ identifier: "SourceTableDetails" }),
 );
 
@@ -3162,31 +3184,31 @@ export type SourceTableDetails = {
   readonly TableName: TableName;
   readonly TableId: TableId;
   readonly TableArn?: TableArn;
-  readonly TableSizeBytes?: typeof Schema.Number.Type;
+  readonly TableSizeBytes?: typeof Schema_Number.Type;
   readonly KeySchema: ReadonlyArray<KeySchemaElement>;
-  readonly TableCreationDateTime: typeof Schema.Number.Type;
+  readonly TableCreationDateTime: typeof Schema_Number.Type;
   readonly ProvisionedThroughput: ProvisionedThroughput;
   readonly OnDemandThroughput?: OnDemandThroughput;
-  readonly ItemCount?: typeof Schema.Number.Type;
+  readonly ItemCount?: typeof Schema_Number.Type;
   readonly BillingMode?: BillingMode;
 };
 
 export const ListTagsOfResourceOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    Tags: optionalKey(Schema_Array(Tag)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListTagsOfResourceOutput = {
   readonly Tags?: ReadonlyArray<Tag>;
-  readonly NextToken?: typeof Schema.String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: ResourceArnString,
-    Tags: Schema.Array(Tag),
+    Tags: Schema_Array(Tag),
   }),
 );
 
@@ -3196,9 +3218,9 @@ export type TagResourceInput = {
 };
 
 export const ListBackupsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupSummaries: Schema.optionalKey(Schema.Array(BackupSummary)),
-    LastEvaluatedBackupArn: Schema.optionalKey(BackupArn),
+  Struct({
+    BackupSummaries: optionalKey(Schema_Array(BackupSummary)),
+    LastEvaluatedBackupArn: optionalKey(BackupArn),
   }),
 );
 
@@ -3208,23 +3230,23 @@ export type ListBackupsOutput = {
 };
 
 export const ListExportsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExportSummaries: Schema.optionalKey(Schema.Array(ExportSummary)),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    ExportSummaries: optionalKey(Schema_Array(ExportSummary)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListExportsOutput = {
   readonly ExportSummaries?: ReadonlyArray<ExportSummary>;
-  readonly NextToken?: typeof Schema.String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const DescribeKinesisStreamingDestinationOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TableName: Schema.optionalKey(TableName),
-      KinesisDataStreamDestinations: Schema.optionalKey(
-        Schema.Array(KinesisDataStreamDestination),
+    Struct({
+      TableName: optionalKey(TableName),
+      KinesisDataStreamDestinations: optionalKey(
+        Schema_Array(KinesisDataStreamDestination),
       ),
     }),
   );
@@ -3236,10 +3258,10 @@ export type DescribeKinesisStreamingDestinationOutput = {
 
 export const KinesisStreamingDestinationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       TableName: TableArn,
       StreamArn: StreamArn,
-      EnableKinesisStreamingConfiguration: Schema.optionalKey(
+      EnableKinesisStreamingConfiguration: optionalKey(
         EnableKinesisStreamingConfiguration,
       ),
     }),
@@ -3253,11 +3275,11 @@ export type KinesisStreamingDestinationInput = {
 
 export const KinesisStreamingDestinationOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TableName: Schema.optionalKey(TableName),
-      StreamArn: Schema.optionalKey(StreamArn),
-      DestinationStatus: Schema.optionalKey(DestinationStatus),
-      EnableKinesisStreamingConfiguration: Schema.optionalKey(
+    Struct({
+      TableName: optionalKey(TableName),
+      StreamArn: optionalKey(StreamArn),
+      DestinationStatus: optionalKey(DestinationStatus),
+      EnableKinesisStreamingConfiguration: optionalKey(
         EnableKinesisStreamingConfiguration,
       ),
     }),
@@ -3272,10 +3294,10 @@ export type KinesisStreamingDestinationOutput = {
 
 export const UpdateKinesisStreamingDestinationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       TableName: TableArn,
       StreamArn: StreamArn,
-      UpdateKinesisStreamingConfiguration: Schema.optionalKey(
+      UpdateKinesisStreamingConfiguration: optionalKey(
         UpdateKinesisStreamingConfiguration,
       ),
     }),
@@ -3289,11 +3311,11 @@ export type UpdateKinesisStreamingDestinationInput = {
 
 export const UpdateKinesisStreamingDestinationOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TableName: Schema.optionalKey(TableName),
-      StreamArn: Schema.optionalKey(StreamArn),
-      DestinationStatus: Schema.optionalKey(DestinationStatus),
-      UpdateKinesisStreamingConfiguration: Schema.optionalKey(
+    Struct({
+      TableName: optionalKey(TableName),
+      StreamArn: optionalKey(StreamArn),
+      DestinationStatus: optionalKey(DestinationStatus),
+      UpdateKinesisStreamingConfiguration: optionalKey(
         UpdateKinesisStreamingConfiguration,
       ),
     }),
@@ -3307,8 +3329,8 @@ export type UpdateKinesisStreamingDestinationOutput = {
 };
 
 export const DescribeTimeToLiveOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TimeToLiveDescription: Schema.optionalKey(TimeToLiveDescription),
+  Struct({
+    TimeToLiveDescription: optionalKey(TimeToLiveDescription),
   }),
 );
 
@@ -3317,7 +3339,7 @@ export type DescribeTimeToLiveOutput = {
 };
 
 export const UpdateTimeToLiveInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
     TimeToLiveSpecification: TimeToLiveSpecification,
   }),
@@ -3329,8 +3351,8 @@ export type UpdateTimeToLiveInput = {
 };
 
 export const UpdateTimeToLiveOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TimeToLiveSpecification: Schema.optionalKey(TimeToLiveSpecification),
+  Struct({
+    TimeToLiveSpecification: optionalKey(TimeToLiveSpecification),
   }),
 );
 
@@ -3339,27 +3361,21 @@ export type UpdateTimeToLiveOutput = {
 };
 
 export const ExecuteStatementInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Statement: PartiQLStatement,
-    Parameters: Schema.optionalKey(
-      Schema.Array(AttributeValue).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-    ConsistentRead: Schema.optionalKey(Schema.Boolean),
-    NextToken: Schema.optionalKey(PartiQLNextToken),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Parameters: optionalKey(Schema_Array(AttributeValue).check(isMinLength(1))),
+    ConsistentRead: optionalKey(Schema_Boolean),
+    NextToken: optionalKey(PartiQLNextToken),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }),
@@ -3368,25 +3384,19 @@ export const ExecuteStatementInput = /* @__PURE__ */ initializeSchema(() =>
 export type ExecuteStatementInput = {
   readonly Statement: PartiQLStatement;
   readonly Parameters?: ReadonlyArray<AttributeValue>;
-  readonly ConsistentRead?: typeof Schema.Boolean.Type;
+  readonly ConsistentRead?: typeof Schema_Boolean.Type;
   readonly NextToken?: PartiQLNextToken;
   readonly ReturnConsumedCapacity?: ReturnConsumedCapacity;
-  readonly Limit?: typeof Schema.Number.Type;
+  readonly Limit?: typeof Schema_Number.Type;
   readonly ReturnValuesOnConditionCheckFailure?: ReturnValuesOnConditionCheckFailure;
 };
 
 export const BatchStatementRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Statement: PartiQLStatement,
-    Parameters: Schema.optionalKey(
-      Schema.Array(AttributeValue).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-    ConsistentRead: Schema.optionalKey(Schema.Boolean),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    Parameters: optionalKey(Schema_Array(AttributeValue).check(isMinLength(1))),
+    ConsistentRead: optionalKey(Schema_Boolean),
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }).annotate({ identifier: "BatchStatementRequest" }),
@@ -3395,21 +3405,14 @@ export const BatchStatementRequest = /* @__PURE__ */ initializeSchema(() =>
 export type BatchStatementRequest = {
   readonly Statement: PartiQLStatement;
   readonly Parameters?: ReadonlyArray<AttributeValue>;
-  readonly ConsistentRead?: typeof Schema.Boolean.Type;
+  readonly ConsistentRead?: typeof Schema_Boolean.Type;
   readonly ReturnValuesOnConditionCheckFailure?: ReturnValuesOnConditionCheckFailure;
 };
 
 export const Key = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, AttributeValue).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(65535).annotate({
-          expected: "a string with at most 65535 code points",
-        }),
-      ),
+  Schema_Record(Schema_String, AttributeValue).check(
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "Key",
       expected: "an object with property names matching the schema",
@@ -3417,12 +3420,12 @@ export const Key = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-export type Key = Readonly<Record<typeof Schema.String.Type, AttributeValue>>;
+export type Key = Readonly<Record<typeof Schema_String.Type, AttributeValue>>;
 
 export const ExpressionAttributeValueMap = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Record(Schema.String, AttributeValue).check(
-      Schema.isPropertyNames(Schema.String).annotate({
+    Schema_Record(Schema_String, AttributeValue).check(
+      isPropertyNames(Schema_String).annotate({
         identifier: "ExpressionAttributeValueMap",
         expected: "an object with property names matching the schema",
       }),
@@ -3430,20 +3433,13 @@ export const ExpressionAttributeValueMap = /* @__PURE__ */ initializeSchema(
 );
 
 export type ExpressionAttributeValueMap = Readonly<
-  Record<typeof Schema.String.Type, AttributeValue>
+  Record<typeof Schema_String.Type, AttributeValue>
 >;
 
 export const AttributeMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, AttributeValue).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(65535).annotate({
-          expected: "a string with at most 65535 code points",
-        }),
-      ),
+  Schema_Record(Schema_String, AttributeValue).check(
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "AttributeMap",
       expected: "an object with property names matching the schema",
@@ -3452,20 +3448,14 @@ export const AttributeMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type AttributeMap = Readonly<
-  Record<typeof Schema.String.Type, AttributeValue>
+  Record<typeof Schema_String.Type, AttributeValue>
 >;
 
 export const ParameterizedStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Statement: PartiQLStatement,
-    Parameters: Schema.optionalKey(
-      Schema.Array(AttributeValue).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    Parameters: optionalKey(Schema_Array(AttributeValue).check(isMinLength(1))),
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }).annotate({ identifier: "ParameterizedStatement" }),
@@ -3478,16 +3468,9 @@ export type ParameterizedStatement = {
 };
 
 export const PutItemInputAttributeMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, AttributeValue).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(65535).annotate({
-          expected: "a string with at most 65535 code points",
-        }),
-      ),
+  Schema_Record(Schema_String, AttributeValue).check(
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "PutItemInputAttributeMap",
       expected: "an object with property names matching the schema",
@@ -3496,37 +3479,30 @@ export const PutItemInputAttributeMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type PutItemInputAttributeMap = Readonly<
-  Record<typeof Schema.String.Type, AttributeValue>
+  Record<typeof Schema_String.Type, AttributeValue>
 >;
 
 export const ExpectedAttributeValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Value: Schema.optionalKey(AttributeValue),
-    Exists: Schema.optionalKey(Schema.Boolean),
-    ComparisonOperator: Schema.optionalKey(ComparisonOperator),
-    AttributeValueList: Schema.optionalKey(Schema.Array(AttributeValue)),
+  Struct({
+    Value: optionalKey(AttributeValue),
+    Exists: optionalKey(Schema_Boolean),
+    ComparisonOperator: optionalKey(ComparisonOperator),
+    AttributeValueList: optionalKey(Schema_Array(AttributeValue)),
   }).annotate({ identifier: "ExpectedAttributeValue" }),
 );
 
 export type ExpectedAttributeValue = {
   readonly Value?: AttributeValue;
-  readonly Exists?: typeof Schema.Boolean.Type;
+  readonly Exists?: typeof Schema_Boolean.Type;
   readonly ComparisonOperator?: ComparisonOperator;
   readonly AttributeValueList?: ReadonlyArray<AttributeValue>;
 };
 
 export const ItemCollectionKeyAttributeMap = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Record(Schema.String, AttributeValue).check(
-      Schema.isPropertyNames(
-        Schema.String.check(
-          Schema.isMinCodePoints(0).annotate({
-            expected: "a string with at least 0 code points",
-          }),
-          Schema.isMaxCodePoints(65535).annotate({
-            expected: "a string with at most 65535 code points",
-          }),
-        ),
+    Schema_Record(Schema_String, AttributeValue).check(
+      isPropertyNames(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
       ).annotate({
         identifier: "ItemCollectionKeyAttributeMap",
         expected: "an object with property names matching the schema",
@@ -3535,12 +3511,12 @@ export const ItemCollectionKeyAttributeMap = /* @__PURE__ */ initializeSchema(
 );
 
 export type ItemCollectionKeyAttributeMap = Readonly<
-  Record<typeof Schema.String.Type, AttributeValue>
+  Record<typeof Schema_String.Type, AttributeValue>
 >;
 
 export const Condition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AttributeValueList: Schema.optionalKey(Schema.Array(AttributeValue)),
+  Struct({
+    AttributeValueList: optionalKey(Schema_Array(AttributeValue)),
     ComparisonOperator: ComparisonOperator,
   }).annotate({ identifier: "Condition" }),
 );
@@ -3551,9 +3527,9 @@ export type Condition = {
 };
 
 export const AttributeValueUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Value: Schema.optionalKey(AttributeValue),
-    Action: Schema.optionalKey(AttributeAction),
+  Struct({
+    Value: optionalKey(AttributeValue),
+    Action: optionalKey(AttributeAction),
   }).annotate({ identifier: "AttributeValueUpdate" }),
 );
 
@@ -3562,10 +3538,37 @@ export type AttributeValueUpdate = {
   readonly Action?: AttributeAction;
 };
 
+export const StartBulkPutItemsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ClientToken: optionalKey(ClientToken),
+    InputS3Configuration: InputS3Configuration,
+    OutputS3Configuration: OutputS3Configuration,
+    TableName: TableArn,
+    MaxWriteRequestUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1024).annotate({
+          expected: "a value greater than or equal to 1024",
+        }),
+      ),
+    ),
+    PerformanceTier: optionalKey(BulkOperationPerformanceTier),
+  }),
+);
+
+export type StartBulkPutItemsInput = {
+  readonly ClientToken?: ClientToken;
+  readonly InputS3Configuration: InputS3Configuration;
+  readonly OutputS3Configuration: OutputS3Configuration;
+  readonly TableName: TableArn;
+  readonly MaxWriteRequestUnits?: typeof Schema_Number.Type;
+  readonly PerformanceTier?: BulkOperationPerformanceTier;
+};
+
 export const UpdateGlobalTableInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     GlobalTableName: TableName,
-    ReplicaUpdates: Schema.Array(ReplicaUpdate),
+    ReplicaUpdates: Schema_Array(ReplicaUpdate),
   }),
 );
 
@@ -3576,29 +3579,21 @@ export type UpdateGlobalTableInput = {
 
 export const CreateReplicationGroupMemberAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RegionName: Schema.String,
-      KMSMasterKeyId: Schema.optionalKey(Schema.String),
-      ProvisionedThroughputOverride: Schema.optionalKey(
-        ProvisionedThroughputOverride,
+    Struct({
+      RegionName: Schema_String,
+      KMSMasterKeyId: optionalKey(Schema_String),
+      ProvisionedThroughputOverride: optionalKey(ProvisionedThroughputOverride),
+      OnDemandThroughputOverride: optionalKey(OnDemandThroughputOverride),
+      GlobalSecondaryIndexes: optionalKey(
+        Schema_Array(ReplicaGlobalSecondaryIndex).check(isMinLength(1)),
       ),
-      OnDemandThroughputOverride: Schema.optionalKey(
-        OnDemandThroughputOverride,
-      ),
-      GlobalSecondaryIndexes: Schema.optionalKey(
-        Schema.Array(ReplicaGlobalSecondaryIndex).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ),
-      ),
-      TableClassOverride: Schema.optionalKey(TableClass),
+      TableClassOverride: optionalKey(TableClass),
     }).annotate({ identifier: "CreateReplicationGroupMemberAction" }),
   );
 
 export type CreateReplicationGroupMemberAction = {
-  readonly RegionName: typeof Schema.String.Type;
-  readonly KMSMasterKeyId?: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
+  readonly KMSMasterKeyId?: typeof Schema_String.Type;
   readonly ProvisionedThroughputOverride?: ProvisionedThroughputOverride;
   readonly OnDemandThroughputOverride?: OnDemandThroughputOverride;
   readonly GlobalSecondaryIndexes?: ReadonlyArray<ReplicaGlobalSecondaryIndex>;
@@ -3607,29 +3602,21 @@ export type CreateReplicationGroupMemberAction = {
 
 export const UpdateReplicationGroupMemberAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RegionName: Schema.String,
-      KMSMasterKeyId: Schema.optionalKey(Schema.String),
-      ProvisionedThroughputOverride: Schema.optionalKey(
-        ProvisionedThroughputOverride,
+    Struct({
+      RegionName: Schema_String,
+      KMSMasterKeyId: optionalKey(Schema_String),
+      ProvisionedThroughputOverride: optionalKey(ProvisionedThroughputOverride),
+      OnDemandThroughputOverride: optionalKey(OnDemandThroughputOverride),
+      GlobalSecondaryIndexes: optionalKey(
+        Schema_Array(ReplicaGlobalSecondaryIndex).check(isMinLength(1)),
       ),
-      OnDemandThroughputOverride: Schema.optionalKey(
-        OnDemandThroughputOverride,
-      ),
-      GlobalSecondaryIndexes: Schema.optionalKey(
-        Schema.Array(ReplicaGlobalSecondaryIndex).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ),
-      ),
-      TableClassOverride: Schema.optionalKey(TableClass),
+      TableClassOverride: optionalKey(TableClass),
     }).annotate({ identifier: "UpdateReplicationGroupMemberAction" }),
   );
 
 export type UpdateReplicationGroupMemberAction = {
-  readonly RegionName: typeof Schema.String.Type;
-  readonly KMSMasterKeyId?: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
+  readonly KMSMasterKeyId?: typeof Schema_String.Type;
   readonly ProvisionedThroughputOverride?: ProvisionedThroughputOverride;
   readonly OnDemandThroughputOverride?: OnDemandThroughputOverride;
   readonly GlobalSecondaryIndexes?: ReadonlyArray<ReplicaGlobalSecondaryIndex>;
@@ -3637,13 +3624,9 @@ export type UpdateReplicationGroupMemberAction = {
 };
 
 export const LocalSecondaryIndex = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     IndexName: IndexName,
-    KeySchema: Schema.Array(KeySchemaElement).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
+    KeySchema: Schema_Array(KeySchemaElement).check(isMinLength(1)),
     Projection: Projection,
   }).annotate({ identifier: "LocalSecondaryIndex" }),
 );
@@ -3655,17 +3638,13 @@ export type LocalSecondaryIndex = {
 };
 
 export const GlobalSecondaryIndex = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     IndexName: IndexName,
-    KeySchema: Schema.Array(KeySchemaElement).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
+    KeySchema: Schema_Array(KeySchemaElement).check(isMinLength(1)),
     Projection: Projection,
-    ProvisionedThroughput: Schema.optionalKey(ProvisionedThroughput),
-    OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
-    WarmThroughput: Schema.optionalKey(WarmThroughput),
+    ProvisionedThroughput: optionalKey(ProvisionedThroughput),
+    OnDemandThroughput: optionalKey(OnDemandThroughput),
+    WarmThroughput: optionalKey(WarmThroughput),
   }).annotate({ identifier: "GlobalSecondaryIndex" }),
 );
 
@@ -3680,27 +3659,19 @@ export type GlobalSecondaryIndex = {
 
 export const LocalSecondaryIndexDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      IndexName: Schema.optionalKey(IndexName),
-      KeySchema: Schema.optionalKey(
-        Schema.Array(KeySchemaElement).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ),
+    Struct({
+      IndexName: optionalKey(IndexName),
+      KeySchema: optionalKey(
+        Schema_Array(KeySchemaElement).check(isMinLength(1)),
       ),
-      Projection: Schema.optionalKey(Projection),
-      IndexSizeBytes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      Projection: optionalKey(Projection),
+      IndexSizeBytes: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      ItemCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      ItemCount: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      IndexArn: Schema.optionalKey(Schema.String),
+      IndexArn: optionalKey(Schema_String),
     }).annotate({ identifier: "LocalSecondaryIndexDescription" }),
 );
 
@@ -3708,24 +3679,20 @@ export type LocalSecondaryIndexDescription = {
   readonly IndexName?: IndexName;
   readonly KeySchema?: ReadonlyArray<KeySchemaElement>;
   readonly Projection?: Projection;
-  readonly IndexSizeBytes?: typeof Schema.Number.Type;
-  readonly ItemCount?: typeof Schema.Number.Type;
-  readonly IndexArn?: typeof Schema.String.Type;
+  readonly IndexSizeBytes?: typeof Schema_Number.Type;
+  readonly ItemCount?: typeof Schema_Number.Type;
+  readonly IndexArn?: typeof Schema_String.Type;
 };
 
 export const CreateGlobalSecondaryIndexAction =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       IndexName: IndexName,
-      KeySchema: Schema.Array(KeySchemaElement).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+      KeySchema: Schema_Array(KeySchemaElement).check(isMinLength(1)),
       Projection: Projection,
-      ProvisionedThroughput: Schema.optionalKey(ProvisionedThroughput),
-      OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
-      WarmThroughput: Schema.optionalKey(WarmThroughput),
+      ProvisionedThroughput: optionalKey(ProvisionedThroughput),
+      OnDemandThroughput: optionalKey(OnDemandThroughput),
+      WarmThroughput: optionalKey(WarmThroughput),
     }).annotate({ identifier: "CreateGlobalSecondaryIndexAction" }),
   );
 
@@ -3739,16 +3706,12 @@ export type CreateGlobalSecondaryIndexAction = {
 };
 
 export const LocalSecondaryIndexInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IndexName: Schema.optionalKey(IndexName),
-    KeySchema: Schema.optionalKey(
-      Schema.Array(KeySchemaElement).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+  Struct({
+    IndexName: optionalKey(IndexName),
+    KeySchema: optionalKey(
+      Schema_Array(KeySchemaElement).check(isMinLength(1)),
     ),
-    Projection: Schema.optionalKey(Projection),
+    Projection: optionalKey(Projection),
   }).annotate({ identifier: "LocalSecondaryIndexInfo" }),
 );
 
@@ -3759,18 +3722,14 @@ export type LocalSecondaryIndexInfo = {
 };
 
 export const GlobalSecondaryIndexInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IndexName: Schema.optionalKey(IndexName),
-    KeySchema: Schema.optionalKey(
-      Schema.Array(KeySchemaElement).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+  Struct({
+    IndexName: optionalKey(IndexName),
+    KeySchema: optionalKey(
+      Schema_Array(KeySchemaElement).check(isMinLength(1)),
     ),
-    Projection: Schema.optionalKey(Projection),
-    ProvisionedThroughput: Schema.optionalKey(ProvisionedThroughput),
-    OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
+    Projection: optionalKey(Projection),
+    ProvisionedThroughput: optionalKey(ProvisionedThroughput),
+    OnDemandThroughput: optionalKey(OnDemandThroughput),
   }).annotate({ identifier: "GlobalSecondaryIndexInfo" }),
 );
 
@@ -3783,20 +3742,16 @@ export type GlobalSecondaryIndexInfo = {
 };
 
 export const VectorIndex = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     IndexName: IndexName,
     VectorAttribute: VectorAttributeDefinition,
-    SearchSchema: Schema.optionalKey(
-      Schema.Array(SearchSchemaElement).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+    SearchSchema: optionalKey(
+      Schema_Array(SearchSchemaElement).check(isMinLength(1)),
     ),
     Projection: Projection,
-    Dimensions: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    Dimensions: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
@@ -3809,44 +3764,36 @@ export type VectorIndex = {
   readonly VectorAttribute: VectorAttributeDefinition;
   readonly SearchSchema?: ReadonlyArray<SearchSchemaElement>;
   readonly Projection: Projection;
-  readonly Dimensions: typeof Schema.Number.Type;
+  readonly Dimensions: typeof Schema_Number.Type;
   readonly DistanceFunction: VectorDistanceFunction;
 };
 
 export const VectorIndexDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IndexName: Schema.optionalKey(IndexName),
-    SearchSchema: Schema.optionalKey(
-      Schema.Array(SearchSchemaElement).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+  Struct({
+    IndexName: optionalKey(IndexName),
+    SearchSchema: optionalKey(
+      Schema_Array(SearchSchemaElement).check(isMinLength(1)),
     ),
-    Projection: Schema.optionalKey(Projection),
-    VectorAttribute: Schema.optionalKey(VectorAttributeDefinition),
-    Dimensions: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Projection: optionalKey(Projection),
+    VectorAttribute: optionalKey(VectorAttributeDefinition),
+    Dimensions: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    DistanceFunction: Schema.optionalKey(VectorDistanceFunction),
-    IndexStatus: Schema.optionalKey(IndexStatus),
-    Backfilling: Schema.optionalKey(Schema.Boolean),
-    IndexSizeBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    DistanceFunction: optionalKey(VectorDistanceFunction),
+    IndexStatus: optionalKey(IndexStatus),
+    Backfilling: optionalKey(Schema_Boolean),
+    IndexSizeBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    ItemCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ItemCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    IndexArn: Schema.optionalKey(Schema.String),
+    IndexArn: optionalKey(Schema_String),
   }).annotate({ identifier: "VectorIndexDescription" }),
 );
 
@@ -3855,30 +3802,26 @@ export type VectorIndexDescription = {
   readonly SearchSchema?: ReadonlyArray<SearchSchemaElement>;
   readonly Projection?: Projection;
   readonly VectorAttribute?: VectorAttributeDefinition;
-  readonly Dimensions?: typeof Schema.Number.Type;
+  readonly Dimensions?: typeof Schema_Number.Type;
   readonly DistanceFunction?: VectorDistanceFunction;
   readonly IndexStatus?: IndexStatus;
-  readonly Backfilling?: typeof Schema.Boolean.Type;
-  readonly IndexSizeBytes?: typeof Schema.Number.Type;
-  readonly ItemCount?: typeof Schema.Number.Type;
-  readonly IndexArn?: typeof Schema.String.Type;
+  readonly Backfilling?: typeof Schema_Boolean.Type;
+  readonly IndexSizeBytes?: typeof Schema_Number.Type;
+  readonly ItemCount?: typeof Schema_Number.Type;
+  readonly IndexArn?: typeof Schema_String.Type;
 };
 
 export const CreateVectorIndexAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     IndexName: IndexName,
     VectorAttribute: VectorAttributeDefinition,
-    SearchSchema: Schema.optionalKey(
-      Schema.Array(SearchSchemaElement).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+    SearchSchema: optionalKey(
+      Schema_Array(SearchSchemaElement).check(isMinLength(1)),
     ),
     Projection: Projection,
-    Dimensions: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    Dimensions: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
@@ -3891,31 +3834,27 @@ export type CreateVectorIndexAction = {
   readonly VectorAttribute: VectorAttributeDefinition;
   readonly SearchSchema?: ReadonlyArray<SearchSchemaElement>;
   readonly Projection: Projection;
-  readonly Dimensions: typeof Schema.Number.Type;
+  readonly Dimensions: typeof Schema_Number.Type;
   readonly DistanceFunction: VectorDistanceFunction;
 };
 
 export const VectorIndexInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IndexName: Schema.optionalKey(IndexName),
-    VectorAttribute: Schema.optionalKey(VectorAttributeDefinition),
-    SearchSchema: Schema.optionalKey(
-      Schema.Array(SearchSchemaElement).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+  Struct({
+    IndexName: optionalKey(IndexName),
+    VectorAttribute: optionalKey(VectorAttributeDefinition),
+    SearchSchema: optionalKey(
+      Schema_Array(SearchSchemaElement).check(isMinLength(1)),
     ),
-    Projection: Schema.optionalKey(Projection),
-    Dimensions: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Projection: optionalKey(Projection),
+    Dimensions: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    DistanceFunction: Schema.optionalKey(VectorDistanceFunction),
+    DistanceFunction: optionalKey(VectorDistanceFunction),
   }).annotate({ identifier: "VectorIndexInfo" }),
 );
 
@@ -3924,40 +3863,30 @@ export type VectorIndexInfo = {
   readonly VectorAttribute?: VectorAttributeDefinition;
   readonly SearchSchema?: ReadonlyArray<SearchSchemaElement>;
   readonly Projection?: Projection;
-  readonly Dimensions?: typeof Schema.Number.Type;
+  readonly Dimensions?: typeof Schema_Number.Type;
   readonly DistanceFunction?: VectorDistanceFunction;
 };
 
 export const GlobalSecondaryIndexDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      IndexName: Schema.optionalKey(IndexName),
-      KeySchema: Schema.optionalKey(
-        Schema.Array(KeySchemaElement).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ),
+    Struct({
+      IndexName: optionalKey(IndexName),
+      KeySchema: optionalKey(
+        Schema_Array(KeySchemaElement).check(isMinLength(1)),
       ),
-      Projection: Schema.optionalKey(Projection),
-      IndexStatus: Schema.optionalKey(IndexStatus),
-      Backfilling: Schema.optionalKey(Schema.Boolean),
-      ProvisionedThroughput: Schema.optionalKey(
-        ProvisionedThroughputDescription,
+      Projection: optionalKey(Projection),
+      IndexStatus: optionalKey(IndexStatus),
+      Backfilling: optionalKey(Schema_Boolean),
+      ProvisionedThroughput: optionalKey(ProvisionedThroughputDescription),
+      IndexSizeBytes: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      IndexSizeBytes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
+      ItemCount: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
-      ItemCount: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-        ),
-      ),
-      IndexArn: Schema.optionalKey(Schema.String),
-      OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
-      WarmThroughput: Schema.optionalKey(
+      IndexArn: optionalKey(Schema_String),
+      OnDemandThroughput: optionalKey(OnDemandThroughput),
+      WarmThroughput: optionalKey(
         GlobalSecondaryIndexWarmThroughputDescription,
       ),
     }).annotate({ identifier: "GlobalSecondaryIndexDescription" }),
@@ -3968,26 +3897,22 @@ export type GlobalSecondaryIndexDescription = {
   readonly KeySchema?: ReadonlyArray<KeySchemaElement>;
   readonly Projection?: Projection;
   readonly IndexStatus?: IndexStatus;
-  readonly Backfilling?: typeof Schema.Boolean.Type;
+  readonly Backfilling?: typeof Schema_Boolean.Type;
   readonly ProvisionedThroughput?: ProvisionedThroughputDescription;
-  readonly IndexSizeBytes?: typeof Schema.Number.Type;
-  readonly ItemCount?: typeof Schema.Number.Type;
-  readonly IndexArn?: typeof Schema.String.Type;
+  readonly IndexSizeBytes?: typeof Schema_Number.Type;
+  readonly ItemCount?: typeof Schema_Number.Type;
+  readonly IndexArn?: typeof Schema_String.Type;
   readonly OnDemandThroughput?: OnDemandThroughput;
   readonly WarmThroughput?: GlobalSecondaryIndexWarmThroughputDescription;
 };
 
 export const ReplicaGlobalSecondaryIndexDescription =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IndexName: Schema.optionalKey(IndexName),
-      ProvisionedThroughputOverride: Schema.optionalKey(
-        ProvisionedThroughputOverride,
-      ),
-      OnDemandThroughputOverride: Schema.optionalKey(
-        OnDemandThroughputOverride,
-      ),
-      WarmThroughput: Schema.optionalKey(
+    Struct({
+      IndexName: optionalKey(IndexName),
+      ProvisionedThroughputOverride: optionalKey(ProvisionedThroughputOverride),
+      OnDemandThroughputOverride: optionalKey(OnDemandThroughputOverride),
+      WarmThroughput: optionalKey(
         GlobalSecondaryIndexWarmThroughputDescription,
       ),
     }).annotate({ identifier: "ReplicaGlobalSecondaryIndexDescription" }),
@@ -4002,9 +3927,9 @@ export type ReplicaGlobalSecondaryIndexDescription = {
 
 export const ContinuousBackupsDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ContinuousBackupsStatus: ContinuousBackupsStatus,
-      PointInTimeRecoveryDescription: Schema.optionalKey(
+      PointInTimeRecoveryDescription: optionalKey(
         PointInTimeRecoveryDescription,
       ),
     }).annotate({ identifier: "ContinuousBackupsDescription" }),
@@ -4016,8 +3941,8 @@ export type ContinuousBackupsDescription = {
 };
 
 export const InputFormatOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Csv: Schema.optionalKey(CsvOptions),
+  Struct({
+    Csv: optionalKey(CsvOptions),
   }).annotate({ identifier: "InputFormatOptions" }),
 );
 
@@ -4026,76 +3951,101 @@ export type InputFormatOptions = {
 };
 
 export const AutoScalingSettingsUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MinimumUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    MinimumUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    MaximumUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MaximumUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    AutoScalingDisabled: Schema.optionalKey(Schema.Boolean),
-    AutoScalingRoleArn: Schema.optionalKey(AutoScalingRoleArn),
-    ScalingPolicyUpdate: Schema.optionalKey(AutoScalingPolicyUpdate),
+    AutoScalingDisabled: optionalKey(Schema_Boolean),
+    AutoScalingRoleArn: optionalKey(AutoScalingRoleArn),
+    ScalingPolicyUpdate: optionalKey(AutoScalingPolicyUpdate),
   }).annotate({ identifier: "AutoScalingSettingsUpdate" }),
 );
 
 export type AutoScalingSettingsUpdate = {
-  readonly MinimumUnits?: typeof Schema.Number.Type;
-  readonly MaximumUnits?: typeof Schema.Number.Type;
-  readonly AutoScalingDisabled?: typeof Schema.Boolean.Type;
+  readonly MinimumUnits?: typeof Schema_Number.Type;
+  readonly MaximumUnits?: typeof Schema_Number.Type;
+  readonly AutoScalingDisabled?: typeof Schema_Boolean.Type;
   readonly AutoScalingRoleArn?: AutoScalingRoleArn;
   readonly ScalingPolicyUpdate?: AutoScalingPolicyUpdate;
 };
 
+export const BulkOperationUsage = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    TableName: optionalKey(TableArn),
+    BulkPutBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    Table: optionalKey(BulkOperationBytes),
+    LocalSecondaryIndexes: optionalKey(SecondaryIndexesBulkBytesMap),
+    GlobalSecondaryIndexes: optionalKey(SecondaryIndexesBulkBytesMap),
+    VectorIndexes: optionalKey(VectorIndexesBulkVectorBytesMap),
+  }).annotate({ identifier: "BulkOperationUsage" }),
+);
+
+export type BulkOperationUsage = {
+  readonly TableName?: TableArn;
+  readonly BulkPutBytes?: typeof Schema_Number.Type;
+  readonly Table?: BulkOperationBytes;
+  readonly LocalSecondaryIndexes?: SecondaryIndexesBulkBytesMap;
+  readonly GlobalSecondaryIndexes?: SecondaryIndexesBulkBytesMap;
+  readonly VectorIndexes?: VectorIndexesBulkVectorBytesMap;
+};
+
 export const AutoScalingSettingsDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      MinimumUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      MinimumUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      MaximumUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      MaximumUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      AutoScalingDisabled: Schema.optionalKey(Schema.Boolean),
-      AutoScalingRoleArn: Schema.optionalKey(Schema.String),
-      ScalingPolicies: Schema.optionalKey(
-        Schema.Array(AutoScalingPolicyDescription),
-      ),
+      AutoScalingDisabled: optionalKey(Schema_Boolean),
+      AutoScalingRoleArn: optionalKey(Schema_String),
+      ScalingPolicies: optionalKey(Schema_Array(AutoScalingPolicyDescription)),
     }).annotate({ identifier: "AutoScalingSettingsDescription" }),
 );
 
 export type AutoScalingSettingsDescription = {
-  readonly MinimumUnits?: typeof Schema.Number.Type;
-  readonly MaximumUnits?: typeof Schema.Number.Type;
-  readonly AutoScalingDisabled?: typeof Schema.Boolean.Type;
-  readonly AutoScalingRoleArn?: typeof Schema.String.Type;
+  readonly MinimumUnits?: typeof Schema_Number.Type;
+  readonly MaximumUnits?: typeof Schema_Number.Type;
+  readonly AutoScalingDisabled?: typeof Schema_Boolean.Type;
+  readonly AutoScalingRoleArn?: typeof Schema_String.Type;
   readonly ScalingPolicies?: ReadonlyArray<AutoScalingPolicyDescription>;
 };
 
 export const ListImportsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ImportSummaryList: Schema.optionalKey(Schema.Array(ImportSummary)),
-    NextToken: Schema.optionalKey(ImportNextToken),
+  Struct({
+    ImportSummaryList: optionalKey(Schema_Array(ImportSummary)),
+    NextToken: optionalKey(ImportNextToken),
   }),
 );
 
@@ -4105,16 +4055,12 @@ export type ListImportsOutput = {
 };
 
 export const BatchExecuteStatementInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Statements: Schema.Array(BatchStatementRequest).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(25).annotate({
-        expected: "a value with a length of at most 25",
-      }),
+  Struct({
+    Statements: Schema_Array(BatchStatementRequest).check(
+      isMinLength(1),
+      isMaxLength(25),
     ),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
   }),
 );
 
@@ -4124,20 +4070,16 @@ export type BatchExecuteStatementInput = {
 };
 
 export const GetItemInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
     Key: Key,
-    AttributesToGet: Schema.optionalKey(
-      Schema.Array(AttributeName).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+    AttributesToGet: optionalKey(
+      Schema_Array(AttributeName).check(isMinLength(1)),
     ),
-    ConsistentRead: Schema.optionalKey(Schema.Boolean),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    ProjectionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
+    ConsistentRead: optionalKey(Schema_Boolean),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    ProjectionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
   }),
 );
 
@@ -4145,61 +4087,50 @@ export type GetItemInput = {
   readonly TableName: TableArn;
   readonly Key: Key;
   readonly AttributesToGet?: ReadonlyArray<AttributeName>;
-  readonly ConsistentRead?: typeof Schema.Boolean.Type;
+  readonly ConsistentRead?: typeof Schema_Boolean.Type;
   readonly ReturnConsumedCapacity?: ReturnConsumedCapacity;
-  readonly ProjectionExpression?: typeof Schema.String.Type;
+  readonly ProjectionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
 };
 
 export const KeysAndAttributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Keys: Schema.Array(Key).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+  Struct({
+    Keys: Schema_Array(Key).check(isMinLength(1), isMaxLength(100)),
+    AttributesToGet: optionalKey(
+      Schema_Array(AttributeName).check(isMinLength(1)),
     ),
-    AttributesToGet: Schema.optionalKey(
-      Schema.Array(AttributeName).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
-    ),
-    ConsistentRead: Schema.optionalKey(Schema.Boolean),
-    ProjectionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
+    ConsistentRead: optionalKey(Schema_Boolean),
+    ProjectionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
   }).annotate({ identifier: "KeysAndAttributes" }),
 );
 
 export type KeysAndAttributes = {
   readonly Keys: ReadonlyArray<Key>;
   readonly AttributesToGet?: ReadonlyArray<AttributeName>;
-  readonly ConsistentRead?: typeof Schema.Boolean.Type;
-  readonly ProjectionExpression?: typeof Schema.String.Type;
+  readonly ConsistentRead?: typeof Schema_Boolean.Type;
+  readonly ProjectionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
 };
 
 export const Get = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: Key,
     TableName: TableArn,
-    ProjectionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
+    ProjectionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
   }).annotate({ identifier: "Get" }),
 );
 
 export type Get = {
   readonly Key: Key;
   readonly TableName: TableArn;
-  readonly ProjectionExpression?: typeof Schema.String.Type;
+  readonly ProjectionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
 };
 
 export const DeleteRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: Key,
   }).annotate({ identifier: "DeleteRequest" }),
 );
@@ -4209,25 +4140,21 @@ export type DeleteRequest = {
 };
 
 export const SearchVectorsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
     IndexName: IndexName,
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
-    ProjectionExpression: Schema.optionalKey(Schema.String),
-    SearchVector: Schema.Array(AttributeValue).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(4096).annotate({
-        expected: "a value with a length of at most 4096",
-      }),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
+    ProjectionExpression: optionalKey(Schema_String),
+    SearchVector: Schema_Array(AttributeValue).check(
+      isMinLength(1),
+      isMaxLength(4096),
     ),
-    SearchConditionExpression: Schema.optionalKey(Schema.String),
-    TopK: Schema.Number.annotate({ format: "int32" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+    SearchConditionExpression: optionalKey(Schema_String),
+    TopK: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
@@ -4240,38 +4167,38 @@ export type SearchVectorsInput = {
   readonly ReturnConsumedCapacity?: ReturnConsumedCapacity;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
-  readonly ProjectionExpression?: typeof Schema.String.Type;
+  readonly ProjectionExpression?: typeof Schema_String.Type;
   readonly SearchVector: ReadonlyArray<AttributeValue>;
-  readonly SearchConditionExpression?: typeof Schema.String.Type;
-  readonly TopK: typeof Schema.Number.Type;
+  readonly SearchConditionExpression?: typeof Schema_String.Type;
+  readonly TopK: typeof Schema_Number.Type;
 };
 
 export const FilterSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FilterExpression: Schema.optionalKey(Schema.String),
-    ProjectionExpression: Schema.optionalKey(Schema.String),
-    KeyConditionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
+  Struct({
+    FilterExpression: optionalKey(Schema_String),
+    ProjectionExpression: optionalKey(Schema_String),
+    KeyConditionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
   }).annotate({ identifier: "FilterSpecification" }),
 );
 
 export type FilterSpecification = {
-  readonly FilterExpression?: typeof Schema.String.Type;
-  readonly ProjectionExpression?: typeof Schema.String.Type;
-  readonly KeyConditionExpression?: typeof Schema.String.Type;
+  readonly FilterExpression?: typeof Schema_String.Type;
+  readonly ProjectionExpression?: typeof Schema_String.Type;
+  readonly KeyConditionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
 };
 
 export const ConditionCheck = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: Key,
     TableName: TableArn,
-    ConditionExpression: Schema.String,
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    ConditionExpression: Schema_String,
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }).annotate({ identifier: "ConditionCheck" }),
@@ -4280,20 +4207,20 @@ export const ConditionCheck = /* @__PURE__ */ initializeSchema(() =>
 export type ConditionCheck = {
   readonly Key: Key;
   readonly TableName: TableArn;
-  readonly ConditionExpression: typeof Schema.String.Type;
+  readonly ConditionExpression: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
   readonly ReturnValuesOnConditionCheckFailure?: ReturnValuesOnConditionCheckFailure;
 };
 
 export const Delete = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: Key,
     TableName: TableArn,
-    ConditionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    ConditionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }).annotate({ identifier: "Delete" }),
@@ -4302,21 +4229,21 @@ export const Delete = /* @__PURE__ */ initializeSchema(() =>
 export type Delete = {
   readonly Key: Key;
   readonly TableName: TableArn;
-  readonly ConditionExpression?: typeof Schema.String.Type;
+  readonly ConditionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
   readonly ReturnValuesOnConditionCheckFailure?: ReturnValuesOnConditionCheckFailure;
 };
 
 export const Update = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: Key,
-    UpdateExpression: Schema.String,
+    UpdateExpression: Schema_String,
     TableName: TableArn,
-    ConditionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    ConditionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }).annotate({ identifier: "Update" }),
@@ -4324,9 +4251,9 @@ export const Update = /* @__PURE__ */ initializeSchema(() =>
 
 export type Update = {
   readonly Key: Key;
-  readonly UpdateExpression: typeof Schema.String.Type;
+  readonly UpdateExpression: typeof Schema_String.Type;
   readonly TableName: TableArn;
-  readonly ConditionExpression?: typeof Schema.String.Type;
+  readonly ConditionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
   readonly ReturnValuesOnConditionCheckFailure?: ReturnValuesOnConditionCheckFailure;
@@ -4334,23 +4261,23 @@ export type Update = {
 
 export const ConditionalCheckFailedException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      message: Schema.optionalKey(Schema.String),
-      Item: Schema.optionalKey(AttributeMap),
+    Struct({
+      message: optionalKey(Schema_String),
+      Item: optionalKey(AttributeMap),
     }),
 );
 
 export type ConditionalCheckFailedException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
   readonly Item?: AttributeMap;
 };
 
 export const ExecuteStatementOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Items: Schema.optionalKey(Schema.Array(AttributeMap)),
-    NextToken: Schema.optionalKey(PartiQLNextToken),
-    ConsumedCapacity: Schema.optionalKey(ConsumedCapacity),
-    LastEvaluatedKey: Schema.optionalKey(Key),
+  Struct({
+    Items: optionalKey(Schema_Array(AttributeMap)),
+    NextToken: optionalKey(PartiQLNextToken),
+    ConsumedCapacity: optionalKey(ConsumedCapacity),
+    LastEvaluatedKey: optionalKey(Key),
   }),
 );
 
@@ -4362,9 +4289,9 @@ export type ExecuteStatementOutput = {
 };
 
 export const GetItemOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Item: Schema.optionalKey(AttributeMap),
-    ConsumedCapacity: Schema.optionalKey(ConsumedCapacity),
+  Struct({
+    Item: optionalKey(AttributeMap),
+    ConsumedCapacity: optionalKey(ConsumedCapacity),
   }),
 );
 
@@ -4374,27 +4301,23 @@ export type GetItemOutput = {
 };
 
 export const QueryOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Items: Schema.optionalKey(Schema.Array(AttributeMap)),
-    Count: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+  Struct({
+    Items: optionalKey(Schema_Array(AttributeMap)),
+    Count: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    ScannedCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ScannedCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    LastEvaluatedKey: Schema.optionalKey(Key),
-    ConsumedCapacity: Schema.optionalKey(ConsumedCapacity),
+    LastEvaluatedKey: optionalKey(Key),
+    ConsumedCapacity: optionalKey(ConsumedCapacity),
   }),
 );
 
 export type QueryOutput = {
   readonly Items?: ReadonlyArray<AttributeMap>;
-  readonly Count?: typeof Schema.Number.Type;
-  readonly ScannedCount?: typeof Schema.Number.Type;
+  readonly Count?: typeof Schema_Number.Type;
+  readonly ScannedCount?: typeof Schema_Number.Type;
   readonly LastEvaluatedKey?: Key;
   readonly ConsumedCapacity?: ConsumedCapacity;
 };
@@ -4403,23 +4326,16 @@ export const ScanOutput = QueryOutput;
 
 export type ScanOutput = {
   readonly Items?: ReadonlyArray<AttributeMap>;
-  readonly Count?: typeof Schema.Number.Type;
-  readonly ScannedCount?: typeof Schema.Number.Type;
+  readonly Count?: typeof Schema_Number.Type;
+  readonly ScannedCount?: typeof Schema_Number.Type;
   readonly LastEvaluatedKey?: Key;
   readonly ConsumedCapacity?: ConsumedCapacity;
 };
 
 export const BatchGetResponseMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.Array(AttributeMap)).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      ),
+  Schema_Record(Schema_String, Schema_Array(AttributeMap)).check(
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     ).annotate({
       identifier: "BatchGetResponseMap",
       expected: "an object with property names matching the schema",
@@ -4428,12 +4344,12 @@ export const BatchGetResponseMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type BatchGetResponseMap = Readonly<
-  Record<typeof Schema.String.Type, ReadonlyArray<AttributeMap>>
+  Record<typeof Schema_String.Type, ReadonlyArray<AttributeMap>>
 >;
 
 export const ItemResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Item: Schema.optionalKey(AttributeMap),
+  Struct({
+    Item: optionalKey(AttributeMap),
   }).annotate({ identifier: "ItemResponse" }),
 );
 
@@ -4442,25 +4358,25 @@ export type ItemResponse = {
 };
 
 export const CancellationReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Item: Schema.optionalKey(AttributeMap),
-    Code: Schema.optionalKey(Schema.String),
-    Message: Schema.optionalKey(Schema.String),
+  Struct({
+    Item: optionalKey(AttributeMap),
+    Code: optionalKey(Schema_String),
+    Message: optionalKey(Schema_String),
   }).annotate({ identifier: "CancellationReason" }),
 );
 
 export type CancellationReason = {
   readonly Item?: AttributeMap;
-  readonly Code?: typeof Schema.String.Type;
-  readonly Message?: typeof Schema.String.Type;
+  readonly Code?: typeof Schema_String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const SearchResultItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Item: Schema.optionalKey(AttributeMap),
-    Score: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double", default: 0 }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
+  Struct({
+    Item: optionalKey(AttributeMap),
+    Score: optionalKey(
+      Schema_Number.annotate({ format: "double", default: 0 }).check(
+        Schema_isFinite(),
       ),
     ),
   }).annotate({ identifier: "SearchResultItem" }),
@@ -4468,35 +4384,31 @@ export const SearchResultItem = /* @__PURE__ */ initializeSchema(() =>
 
 export type SearchResultItem = {
   readonly Item?: AttributeMap;
-  readonly Score?: typeof Schema.Number.Type;
+  readonly Score?: typeof Schema_Number.Type;
 };
 
 export const BatchStatementError = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Code: Schema.optionalKey(BatchStatementErrorCodeEnum),
-    Message: Schema.optionalKey(Schema.String),
-    Item: Schema.optionalKey(AttributeMap),
+  Struct({
+    Code: optionalKey(BatchStatementErrorCodeEnum),
+    Message: optionalKey(Schema_String),
+    Item: optionalKey(AttributeMap),
   }).annotate({ identifier: "BatchStatementError" }),
 );
 
 export type BatchStatementError = {
   readonly Code?: BatchStatementErrorCodeEnum;
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
   readonly Item?: AttributeMap;
 };
 
 export const ExecuteTransactionInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TransactStatements: Schema.Array(ParameterizedStatement).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+  Struct({
+    TransactStatements: Schema_Array(ParameterizedStatement).check(
+      isMinLength(1),
+      isMaxLength(100),
     ),
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
+    ClientRequestToken: optionalKey(ClientRequestToken),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
   }),
 );
 
@@ -4507,13 +4419,13 @@ export type ExecuteTransactionInput = {
 };
 
 export const Put = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Item: PutItemInputAttributeMap,
     TableName: TableArn,
-    ConditionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    ConditionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }).annotate({ identifier: "Put" }),
@@ -4522,14 +4434,14 @@ export const Put = /* @__PURE__ */ initializeSchema(() =>
 export type Put = {
   readonly Item: PutItemInputAttributeMap;
   readonly TableName: TableArn;
-  readonly ConditionExpression?: typeof Schema.String.Type;
+  readonly ConditionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
   readonly ReturnValuesOnConditionCheckFailure?: ReturnValuesOnConditionCheckFailure;
 };
 
 export const PutRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Item: PutItemInputAttributeMap,
   }).annotate({ identifier: "PutRequest" }),
 );
@@ -4539,16 +4451,9 @@ export type PutRequest = {
 };
 
 export const ExpectedAttributeMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, ExpectedAttributeValue).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(65535).annotate({
-          expected: "a string with at most 65535 code points",
-        }),
-      ),
+  Schema_Record(Schema_String, ExpectedAttributeValue).check(
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "ExpectedAttributeMap",
       expected: "an object with property names matching the schema",
@@ -4557,17 +4462,15 @@ export const ExpectedAttributeMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ExpectedAttributeMap = Readonly<
-  Record<typeof Schema.String.Type, ExpectedAttributeValue>
+  Record<typeof Schema_String.Type, ExpectedAttributeValue>
 >;
 
 export const ItemCollectionMetrics = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ItemCollectionKey: Schema.optionalKey(ItemCollectionKeyAttributeMap),
-    SizeEstimateRangeGB: Schema.optionalKey(
-      Schema.Array(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+  Struct({
+    ItemCollectionKey: optionalKey(ItemCollectionKeyAttributeMap),
+    SizeEstimateRangeGB: optionalKey(
+      Schema_Array(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
   }).annotate({ identifier: "ItemCollectionMetrics" }),
@@ -4575,20 +4478,13 @@ export const ItemCollectionMetrics = /* @__PURE__ */ initializeSchema(() =>
 
 export type ItemCollectionMetrics = {
   readonly ItemCollectionKey?: ItemCollectionKeyAttributeMap;
-  readonly SizeEstimateRangeGB?: ReadonlyArray<typeof Schema.Number.Type>;
+  readonly SizeEstimateRangeGB?: ReadonlyArray<typeof Schema_Number.Type>;
 };
 
 export const KeyConditions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Condition).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(65535).annotate({
-          expected: "a string with at most 65535 code points",
-        }),
-      ),
+  Schema_Record(Schema_String, Condition).check(
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "KeyConditions",
       expected: "an object with property names matching the schema",
@@ -4597,20 +4493,13 @@ export const KeyConditions = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type KeyConditions = Readonly<
-  Record<typeof Schema.String.Type, Condition>
+  Record<typeof Schema_String.Type, Condition>
 >;
 
 export const FilterConditionMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Condition).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(65535).annotate({
-          expected: "a string with at most 65535 code points",
-        }),
-      ),
+  Schema_Record(Schema_String, Condition).check(
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "FilterConditionMap",
       expected: "an object with property names matching the schema",
@@ -4619,20 +4508,13 @@ export const FilterConditionMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type FilterConditionMap = Readonly<
-  Record<typeof Schema.String.Type, Condition>
+  Record<typeof Schema_String.Type, Condition>
 >;
 
 export const AttributeUpdates = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, AttributeValueUpdate).check(
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinCodePoints(0).annotate({
-          expected: "a string with at least 0 code points",
-        }),
-        Schema.isMaxCodePoints(65535).annotate({
-          expected: "a string with at most 65535 code points",
-        }),
-      ),
+  Schema_Record(Schema_String, AttributeValueUpdate).check(
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "AttributeUpdates",
       expected: "an object with property names matching the schema",
@@ -4641,15 +4523,15 @@ export const AttributeUpdates = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type AttributeUpdates = Readonly<
-  Record<typeof Schema.String.Type, AttributeValueUpdate>
+  Record<typeof Schema_String.Type, AttributeValueUpdate>
 >;
 
 export const ReplicationGroupUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Create: Schema.optionalKey(CreateReplicationGroupMemberAction),
-    Update: Schema.optionalKey(UpdateReplicationGroupMemberAction),
-    Delete: Schema.optionalKey(DeleteReplicationGroupMemberAction),
-    Disassociate: Schema.optionalKey(DisassociateReplicationGroupMemberAction),
+  Struct({
+    Create: optionalKey(CreateReplicationGroupMemberAction),
+    Update: optionalKey(UpdateReplicationGroupMemberAction),
+    Delete: optionalKey(DeleteReplicationGroupMemberAction),
+    Disassociate: optionalKey(DisassociateReplicationGroupMemberAction),
   }).annotate({ identifier: "ReplicationGroupUpdate" }),
 );
 
@@ -4661,10 +4543,10 @@ export type ReplicationGroupUpdate = {
 };
 
 export const GlobalSecondaryIndexUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Update: Schema.optionalKey(UpdateGlobalSecondaryIndexAction),
-    Create: Schema.optionalKey(CreateGlobalSecondaryIndexAction),
-    Delete: Schema.optionalKey(DeleteGlobalSecondaryIndexAction),
+  Struct({
+    Update: optionalKey(UpdateGlobalSecondaryIndexAction),
+    Create: optionalKey(CreateGlobalSecondaryIndexAction),
+    Delete: optionalKey(DeleteGlobalSecondaryIndexAction),
   }).annotate({ identifier: "GlobalSecondaryIndexUpdate" }),
 );
 
@@ -4675,37 +4557,29 @@ export type GlobalSecondaryIndexUpdate = {
 };
 
 export const CreateTableInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AttributeDefinitions: Schema.optionalKey(Schema.Array(AttributeDefinition)),
+  Struct({
+    AttributeDefinitions: optionalKey(Schema_Array(AttributeDefinition)),
     TableName: TableArn,
-    KeySchema: Schema.optionalKey(
-      Schema.Array(KeySchemaElement).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+    KeySchema: optionalKey(
+      Schema_Array(KeySchemaElement).check(isMinLength(1)),
     ),
-    LocalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(LocalSecondaryIndex),
-    ),
-    GlobalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(GlobalSecondaryIndex),
-    ),
-    BillingMode: Schema.optionalKey(BillingMode),
-    ProvisionedThroughput: Schema.optionalKey(ProvisionedThroughput),
-    StreamSpecification: Schema.optionalKey(StreamSpecification),
-    SSESpecification: Schema.optionalKey(SSESpecification),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    TableClass: Schema.optionalKey(TableClass),
-    DeletionProtectionEnabled: Schema.optionalKey(Schema.Boolean),
-    WarmThroughput: Schema.optionalKey(WarmThroughput),
-    ResourcePolicy: Schema.optionalKey(Schema.String),
-    OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
-    GlobalTableSourceArn: Schema.optionalKey(TableArn),
-    GlobalTableSettingsReplicationMode: Schema.optionalKey(
+    LocalSecondaryIndexes: optionalKey(Schema_Array(LocalSecondaryIndex)),
+    GlobalSecondaryIndexes: optionalKey(Schema_Array(GlobalSecondaryIndex)),
+    BillingMode: optionalKey(BillingMode),
+    ProvisionedThroughput: optionalKey(ProvisionedThroughput),
+    StreamSpecification: optionalKey(StreamSpecification),
+    SSESpecification: optionalKey(SSESpecification),
+    Tags: optionalKey(Schema_Array(Tag)),
+    TableClass: optionalKey(TableClass),
+    DeletionProtectionEnabled: optionalKey(Schema_Boolean),
+    WarmThroughput: optionalKey(WarmThroughput),
+    ResourcePolicy: optionalKey(Schema_String),
+    OnDemandThroughput: optionalKey(OnDemandThroughput),
+    GlobalTableSourceArn: optionalKey(TableArn),
+    GlobalTableSettingsReplicationMode: optionalKey(
       GlobalTableSettingsReplicationMode,
     ),
-    VectorIndexes: Schema.optionalKey(Schema.Array(VectorIndex)),
+    VectorIndexes: optionalKey(Schema_Array(VectorIndex)),
   }),
 );
 
@@ -4721,9 +4595,9 @@ export type CreateTableInput = {
   readonly SSESpecification?: SSESpecification;
   readonly Tags?: ReadonlyArray<Tag>;
   readonly TableClass?: TableClass;
-  readonly DeletionProtectionEnabled?: typeof Schema.Boolean.Type;
+  readonly DeletionProtectionEnabled?: typeof Schema_Boolean.Type;
   readonly WarmThroughput?: WarmThroughput;
-  readonly ResourcePolicy?: typeof Schema.String.Type;
+  readonly ResourcePolicy?: typeof Schema_String.Type;
   readonly OnDemandThroughput?: OnDemandThroughput;
   readonly GlobalTableSourceArn?: TableArn;
   readonly GlobalTableSettingsReplicationMode?: GlobalTableSettingsReplicationMode;
@@ -4732,20 +4606,20 @@ export type CreateTableInput = {
 
 export const RestoreTableFromBackupInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       TargetTableName: TableName,
       BackupArn: BackupArn,
-      BillingModeOverride: Schema.optionalKey(BillingMode),
-      GlobalSecondaryIndexOverride: Schema.optionalKey(
-        Schema.Array(GlobalSecondaryIndex),
+      BillingModeOverride: optionalKey(BillingMode),
+      GlobalSecondaryIndexOverride: optionalKey(
+        Schema_Array(GlobalSecondaryIndex),
       ),
-      LocalSecondaryIndexOverride: Schema.optionalKey(
-        Schema.Array(LocalSecondaryIndex),
+      LocalSecondaryIndexOverride: optionalKey(
+        Schema_Array(LocalSecondaryIndex),
       ),
-      ProvisionedThroughputOverride: Schema.optionalKey(ProvisionedThroughput),
-      OnDemandThroughputOverride: Schema.optionalKey(OnDemandThroughput),
-      SSESpecificationOverride: Schema.optionalKey(SSESpecification),
-      VectorIndexOverride: Schema.optionalKey(Schema.Array(VectorIndex)),
+      ProvisionedThroughputOverride: optionalKey(ProvisionedThroughput),
+      OnDemandThroughputOverride: optionalKey(OnDemandThroughput),
+      SSESpecificationOverride: optionalKey(SSESpecification),
+      VectorIndexOverride: optionalKey(Schema_Array(VectorIndex)),
     }),
 );
 
@@ -4763,27 +4637,25 @@ export type RestoreTableFromBackupInput = {
 
 export const RestoreTableToPointInTimeInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SourceTableArn: Schema.optionalKey(TableArn),
-      SourceTableName: Schema.optionalKey(TableName),
+    Struct({
+      SourceTableArn: optionalKey(TableArn),
+      SourceTableName: optionalKey(TableName),
       TargetTableName: TableName,
-      UseLatestRestorableTime: Schema.optionalKey(Schema.Boolean),
-      RestoreDateTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      UseLatestRestorableTime: optionalKey(Schema_Boolean),
+      RestoreDateTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      BillingModeOverride: Schema.optionalKey(BillingMode),
-      GlobalSecondaryIndexOverride: Schema.optionalKey(
-        Schema.Array(GlobalSecondaryIndex),
+      BillingModeOverride: optionalKey(BillingMode),
+      GlobalSecondaryIndexOverride: optionalKey(
+        Schema_Array(GlobalSecondaryIndex),
       ),
-      LocalSecondaryIndexOverride: Schema.optionalKey(
-        Schema.Array(LocalSecondaryIndex),
+      LocalSecondaryIndexOverride: optionalKey(
+        Schema_Array(LocalSecondaryIndex),
       ),
-      ProvisionedThroughputOverride: Schema.optionalKey(ProvisionedThroughput),
-      OnDemandThroughputOverride: Schema.optionalKey(OnDemandThroughput),
-      SSESpecificationOverride: Schema.optionalKey(SSESpecification),
-      VectorIndexOverride: Schema.optionalKey(Schema.Array(VectorIndex)),
+      ProvisionedThroughputOverride: optionalKey(ProvisionedThroughput),
+      OnDemandThroughputOverride: optionalKey(OnDemandThroughput),
+      SSESpecificationOverride: optionalKey(SSESpecification),
+      VectorIndexOverride: optionalKey(Schema_Array(VectorIndex)),
     }),
 );
 
@@ -4791,8 +4663,8 @@ export type RestoreTableToPointInTimeInput = {
   readonly SourceTableArn?: TableArn;
   readonly SourceTableName?: TableName;
   readonly TargetTableName: TableName;
-  readonly UseLatestRestorableTime?: typeof Schema.Boolean.Type;
-  readonly RestoreDateTime?: typeof Schema.Number.Type;
+  readonly UseLatestRestorableTime?: typeof Schema_Boolean.Type;
+  readonly RestoreDateTime?: typeof Schema_Number.Type;
   readonly BillingModeOverride?: BillingMode;
   readonly GlobalSecondaryIndexOverride?: ReadonlyArray<GlobalSecondaryIndex>;
   readonly LocalSecondaryIndexOverride?: ReadonlyArray<LocalSecondaryIndex>;
@@ -4803,22 +4675,16 @@ export type RestoreTableToPointInTimeInput = {
 };
 
 export const TableCreationParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableName,
-    AttributeDefinitions: Schema.Array(AttributeDefinition),
-    KeySchema: Schema.Array(KeySchemaElement).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-    ),
-    BillingMode: Schema.optionalKey(BillingMode),
-    ProvisionedThroughput: Schema.optionalKey(ProvisionedThroughput),
-    OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
-    SSESpecification: Schema.optionalKey(SSESpecification),
-    GlobalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(GlobalSecondaryIndex),
-    ),
-    VectorIndexes: Schema.optionalKey(Schema.Array(VectorIndex)),
+    AttributeDefinitions: Schema_Array(AttributeDefinition),
+    KeySchema: Schema_Array(KeySchemaElement).check(isMinLength(1)),
+    BillingMode: optionalKey(BillingMode),
+    ProvisionedThroughput: optionalKey(ProvisionedThroughput),
+    OnDemandThroughput: optionalKey(OnDemandThroughput),
+    SSESpecification: optionalKey(SSESpecification),
+    GlobalSecondaryIndexes: optionalKey(Schema_Array(GlobalSecondaryIndex)),
+    VectorIndexes: optionalKey(Schema_Array(VectorIndex)),
   }).annotate({ identifier: "TableCreationParameters" }),
 );
 
@@ -4835,9 +4701,9 @@ export type TableCreationParameters = {
 };
 
 export const VectorIndexUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Create: Schema.optionalKey(CreateVectorIndexAction),
-    Delete: Schema.optionalKey(DeleteVectorIndexAction),
+  Struct({
+    Create: optionalKey(CreateVectorIndexAction),
+    Delete: optionalKey(DeleteVectorIndexAction),
   }).annotate({ identifier: "VectorIndexUpdate" }),
 );
 
@@ -4847,17 +4713,13 @@ export type VectorIndexUpdate = {
 };
 
 export const SourceTableFeatureDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    LocalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(LocalSecondaryIndexInfo),
-    ),
-    GlobalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(GlobalSecondaryIndexInfo),
-    ),
-    StreamDescription: Schema.optionalKey(StreamSpecification),
-    TimeToLiveDescription: Schema.optionalKey(TimeToLiveDescription),
-    SSEDescription: Schema.optionalKey(SSEDescription),
-    VectorIndexes: Schema.optionalKey(Schema.Array(VectorIndexInfo)),
+  Struct({
+    LocalSecondaryIndexes: optionalKey(Schema_Array(LocalSecondaryIndexInfo)),
+    GlobalSecondaryIndexes: optionalKey(Schema_Array(GlobalSecondaryIndexInfo)),
+    StreamDescription: optionalKey(StreamSpecification),
+    TimeToLiveDescription: optionalKey(TimeToLiveDescription),
+    SSEDescription: optionalKey(SSEDescription),
+    VectorIndexes: optionalKey(Schema_Array(VectorIndexInfo)),
   }).annotate({ identifier: "SourceTableFeatureDetails" }),
 );
 
@@ -4871,55 +4733,49 @@ export type SourceTableFeatureDetails = {
 };
 
 export const ReplicaDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.optionalKey(Schema.String),
-    ReplicaStatus: Schema.optionalKey(ReplicaStatus),
-    ReplicaArn: Schema.optionalKey(Schema.String),
-    ReplicaStatusDescription: Schema.optionalKey(Schema.String),
-    ReplicaStatusPercentProgress: Schema.optionalKey(Schema.String),
-    KMSMasterKeyId: Schema.optionalKey(Schema.String),
-    ProvisionedThroughputOverride: Schema.optionalKey(
-      ProvisionedThroughputOverride,
+  Struct({
+    RegionName: optionalKey(Schema_String),
+    ReplicaStatus: optionalKey(ReplicaStatus),
+    ReplicaArn: optionalKey(Schema_String),
+    ReplicaStatusDescription: optionalKey(Schema_String),
+    ReplicaStatusPercentProgress: optionalKey(Schema_String),
+    KMSMasterKeyId: optionalKey(Schema_String),
+    ProvisionedThroughputOverride: optionalKey(ProvisionedThroughputOverride),
+    OnDemandThroughputOverride: optionalKey(OnDemandThroughputOverride),
+    WarmThroughput: optionalKey(TableWarmThroughputDescription),
+    GlobalSecondaryIndexes: optionalKey(
+      Schema_Array(ReplicaGlobalSecondaryIndexDescription),
     ),
-    OnDemandThroughputOverride: Schema.optionalKey(OnDemandThroughputOverride),
-    WarmThroughput: Schema.optionalKey(TableWarmThroughputDescription),
-    GlobalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(ReplicaGlobalSecondaryIndexDescription),
+    ReplicaInaccessibleDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ReplicaInaccessibleDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    ReplicaTableClassSummary: Schema.optionalKey(TableClassSummary),
-    GlobalTableSettingsReplicationMode: Schema.optionalKey(
+    ReplicaTableClassSummary: optionalKey(TableClassSummary),
+    GlobalTableSettingsReplicationMode: optionalKey(
       GlobalTableSettingsReplicationMode,
     ),
   }).annotate({ identifier: "ReplicaDescription" }),
 );
 
 export type ReplicaDescription = {
-  readonly RegionName?: typeof Schema.String.Type;
+  readonly RegionName?: typeof Schema_String.Type;
   readonly ReplicaStatus?: ReplicaStatus;
-  readonly ReplicaArn?: typeof Schema.String.Type;
-  readonly ReplicaStatusDescription?: typeof Schema.String.Type;
-  readonly ReplicaStatusPercentProgress?: typeof Schema.String.Type;
-  readonly KMSMasterKeyId?: typeof Schema.String.Type;
+  readonly ReplicaArn?: typeof Schema_String.Type;
+  readonly ReplicaStatusDescription?: typeof Schema_String.Type;
+  readonly ReplicaStatusPercentProgress?: typeof Schema_String.Type;
+  readonly KMSMasterKeyId?: typeof Schema_String.Type;
   readonly ProvisionedThroughputOverride?: ProvisionedThroughputOverride;
   readonly OnDemandThroughputOverride?: OnDemandThroughputOverride;
   readonly WarmThroughput?: TableWarmThroughputDescription;
   readonly GlobalSecondaryIndexes?: ReadonlyArray<ReplicaGlobalSecondaryIndexDescription>;
-  readonly ReplicaInaccessibleDateTime?: typeof Schema.Number.Type;
+  readonly ReplicaInaccessibleDateTime?: typeof Schema_Number.Type;
   readonly ReplicaTableClassSummary?: TableClassSummary;
   readonly GlobalTableSettingsReplicationMode?: GlobalTableSettingsReplicationMode;
 };
 
 export const DescribeContinuousBackupsOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ContinuousBackupsDescription: Schema.optionalKey(
-        ContinuousBackupsDescription,
-      ),
+    Struct({
+      ContinuousBackupsDescription: optionalKey(ContinuousBackupsDescription),
     }),
 );
 
@@ -4935,17 +4791,17 @@ export type UpdateContinuousBackupsOutput = {
 
 export const GlobalTableGlobalSecondaryIndexSettingsUpdate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       IndexName: IndexName,
-      ProvisionedWriteCapacityUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      ProvisionedWriteCapacityUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      ProvisionedWriteCapacityAutoScalingSettingsUpdate: Schema.optionalKey(
+      ProvisionedWriteCapacityAutoScalingSettingsUpdate: optionalKey(
         AutoScalingSettingsUpdate,
       ),
     }).annotate({
@@ -4955,15 +4811,15 @@ export const GlobalTableGlobalSecondaryIndexSettingsUpdate =
 
 export type GlobalTableGlobalSecondaryIndexSettingsUpdate = {
   readonly IndexName: IndexName;
-  readonly ProvisionedWriteCapacityUnits?: typeof Schema.Number.Type;
+  readonly ProvisionedWriteCapacityUnits?: typeof Schema_Number.Type;
   readonly ProvisionedWriteCapacityAutoScalingSettingsUpdate?: AutoScalingSettingsUpdate;
 };
 
 export const GlobalSecondaryIndexAutoScalingUpdate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IndexName: Schema.optionalKey(IndexName),
-      ProvisionedWriteCapacityAutoScalingUpdate: Schema.optionalKey(
+    Struct({
+      IndexName: optionalKey(IndexName),
+      ProvisionedWriteCapacityAutoScalingUpdate: optionalKey(
         AutoScalingSettingsUpdate,
       ),
     }).annotate({ identifier: "GlobalSecondaryIndexAutoScalingUpdate" }),
@@ -4976,17 +4832,17 @@ export type GlobalSecondaryIndexAutoScalingUpdate = {
 
 export const ReplicaGlobalSecondaryIndexSettingsUpdate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       IndexName: IndexName,
-      ProvisionedReadCapacityUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      ProvisionedReadCapacityUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      ProvisionedReadCapacityAutoScalingSettingsUpdate: Schema.optionalKey(
+      ProvisionedReadCapacityAutoScalingSettingsUpdate: optionalKey(
         AutoScalingSettingsUpdate,
       ),
     }).annotate({ identifier: "ReplicaGlobalSecondaryIndexSettingsUpdate" }),
@@ -4994,15 +4850,15 @@ export const ReplicaGlobalSecondaryIndexSettingsUpdate =
 
 export type ReplicaGlobalSecondaryIndexSettingsUpdate = {
   readonly IndexName: IndexName;
-  readonly ProvisionedReadCapacityUnits?: typeof Schema.Number.Type;
+  readonly ProvisionedReadCapacityUnits?: typeof Schema_Number.Type;
   readonly ProvisionedReadCapacityAutoScalingSettingsUpdate?: AutoScalingSettingsUpdate;
 };
 
 export const ReplicaGlobalSecondaryIndexAutoScalingUpdate =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IndexName: Schema.optionalKey(IndexName),
-      ProvisionedReadCapacityAutoScalingUpdate: Schema.optionalKey(
+    Struct({
+      IndexName: optionalKey(IndexName),
+      ProvisionedReadCapacityAutoScalingUpdate: optionalKey(
         AutoScalingSettingsUpdate,
       ),
     }).annotate({ identifier: "ReplicaGlobalSecondaryIndexAutoScalingUpdate" }),
@@ -5013,31 +4869,112 @@ export type ReplicaGlobalSecondaryIndexAutoScalingUpdate = {
   readonly ProvisionedReadCapacityAutoScalingUpdate?: AutoScalingSettingsUpdate;
 };
 
+export const BulkOperationDescription = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BulkOperationArn: optionalKey(BulkOperationArn),
+    BulkOperationStatus: optionalKey(BulkOperationStatus),
+    TableDetails: optionalKey(Schema_Array(BulkOperationTableDetail)),
+    ClientToken: optionalKey(ClientToken),
+    InputS3Configuration: optionalKey(InputS3Configuration),
+    OutputS3Configuration: optionalKey(OutputS3Configuration),
+    StartTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    EndTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    ProcessedItemCount: optionalKey(
+      Schema_Number.annotate({ format: "int64", default: 0 }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    ProcessedInputBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    TotalInputBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    BulkOperationUsage: optionalKey(Schema_Array(BulkOperationUsage)),
+    FailedItemCount: optionalKey(
+      Schema_Number.annotate({ format: "int64", default: 0 }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    FailureCode: optionalKey(Schema_String),
+    FailureMessage: optionalKey(Schema_String),
+    MaxWriteRequestUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1024).annotate({
+          expected: "a value greater than or equal to 1024",
+        }),
+      ),
+    ),
+    PerformanceTier: optionalKey(BulkOperationPerformanceTier),
+  }).annotate({ identifier: "BulkOperationDescription" }),
+);
+
+export type BulkOperationDescription = {
+  readonly BulkOperationArn?: BulkOperationArn;
+  readonly BulkOperationStatus?: BulkOperationStatus;
+  readonly TableDetails?: ReadonlyArray<BulkOperationTableDetail>;
+  readonly ClientToken?: ClientToken;
+  readonly InputS3Configuration?: InputS3Configuration;
+  readonly OutputS3Configuration?: OutputS3Configuration;
+  readonly StartTime?: typeof Schema_Number.Type;
+  readonly EndTime?: typeof Schema_Number.Type;
+  readonly ProcessedItemCount?: typeof Schema_Number.Type;
+  readonly ProcessedInputBytes?: typeof Schema_Number.Type;
+  readonly TotalInputBytes?: typeof Schema_Number.Type;
+  readonly BulkOperationUsage?: ReadonlyArray<BulkOperationUsage>;
+  readonly FailedItemCount?: typeof Schema_Number.Type;
+  readonly FailureCode?: typeof Schema_String.Type;
+  readonly FailureMessage?: typeof Schema_String.Type;
+  readonly MaxWriteRequestUnits?: typeof Schema_Number.Type;
+  readonly PerformanceTier?: BulkOperationPerformanceTier;
+};
+
 export const ReplicaGlobalSecondaryIndexSettingsDescription =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       IndexName: IndexName,
-      IndexStatus: Schema.optionalKey(IndexStatus),
-      ProvisionedReadCapacityUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      IndexStatus: optionalKey(IndexStatus),
+      ProvisionedReadCapacityUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      ProvisionedReadCapacityAutoScalingSettings: Schema.optionalKey(
+      ProvisionedReadCapacityAutoScalingSettings: optionalKey(
         AutoScalingSettingsDescription,
       ),
-      ProvisionedWriteCapacityUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      ProvisionedWriteCapacityUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      ProvisionedWriteCapacityAutoScalingSettings: Schema.optionalKey(
+      ProvisionedWriteCapacityAutoScalingSettings: optionalKey(
         AutoScalingSettingsDescription,
       ),
     }).annotate({
@@ -5048,21 +4985,21 @@ export const ReplicaGlobalSecondaryIndexSettingsDescription =
 export type ReplicaGlobalSecondaryIndexSettingsDescription = {
   readonly IndexName: IndexName;
   readonly IndexStatus?: IndexStatus;
-  readonly ProvisionedReadCapacityUnits?: typeof Schema.Number.Type;
+  readonly ProvisionedReadCapacityUnits?: typeof Schema_Number.Type;
   readonly ProvisionedReadCapacityAutoScalingSettings?: AutoScalingSettingsDescription;
-  readonly ProvisionedWriteCapacityUnits?: typeof Schema.Number.Type;
+  readonly ProvisionedWriteCapacityUnits?: typeof Schema_Number.Type;
   readonly ProvisionedWriteCapacityAutoScalingSettings?: AutoScalingSettingsDescription;
 };
 
 export const ReplicaGlobalSecondaryIndexAutoScalingDescription =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IndexName: Schema.optionalKey(IndexName),
-      IndexStatus: Schema.optionalKey(IndexStatus),
-      ProvisionedReadCapacityAutoScalingSettings: Schema.optionalKey(
+    Struct({
+      IndexName: optionalKey(IndexName),
+      IndexStatus: optionalKey(IndexStatus),
+      ProvisionedReadCapacityAutoScalingSettings: optionalKey(
         AutoScalingSettingsDescription,
       ),
-      ProvisionedWriteCapacityAutoScalingSettings: Schema.optionalKey(
+      ProvisionedWriteCapacityAutoScalingSettings: optionalKey(
         AutoScalingSettingsDescription,
       ),
     }).annotate({
@@ -5078,22 +5015,13 @@ export type ReplicaGlobalSecondaryIndexAutoScalingDescription = {
 };
 
 export const BatchGetRequestMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, KeysAndAttributes).check(
-    Schema.isMinProperties(1).annotate({
-      expected: "a value with at least 1 entry",
-    }),
-    Schema.isMaxProperties(100).annotate({
+  Schema_Record(Schema_String, KeysAndAttributes).check(
+    isMinProperties(1).annotate({ expected: "a value with at least 1 entry" }),
+    isMaxProperties(100).annotate({
       expected: "a value with at most 100 entries",
     }),
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     ).annotate({
       identifier: "BatchGetRequestMap",
       expected: "an object with property names matching the schema",
@@ -5102,11 +5030,11 @@ export const BatchGetRequestMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type BatchGetRequestMap = Readonly<
-  Record<typeof Schema.String.Type, KeysAndAttributes>
+  Record<typeof Schema_String.Type, KeysAndAttributes>
 >;
 
 export const TransactGetItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Get: Get,
   }).annotate({ identifier: "TransactGetItem" }),
 );
@@ -5117,31 +5045,29 @@ export type TransactGetItem = {
 
 export const ExportTableToPointInTimeInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       TableArn: TableArn,
-      ExportTime: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      ExportTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      ClientToken: Schema.optionalKey(ClientToken),
+      ClientToken: optionalKey(ClientToken),
       S3Bucket: S3Bucket,
-      S3BucketOwner: Schema.optionalKey(S3BucketOwner),
-      S3Prefix: Schema.optionalKey(S3Prefix),
-      S3SseAlgorithm: Schema.optionalKey(S3SseAlgorithm),
-      S3SseKmsKeyId: Schema.optionalKey(S3SseKmsKeyId),
-      ExportFormat: Schema.optionalKey(ExportFormat),
-      ExportType: Schema.optionalKey(ExportType),
-      IncrementalExportSpecification: Schema.optionalKey(
+      S3BucketOwner: optionalKey(S3BucketOwner),
+      S3Prefix: optionalKey(S3Prefix),
+      S3SseAlgorithm: optionalKey(S3SseAlgorithm),
+      S3SseKmsKeyId: optionalKey(S3SseKmsKeyId),
+      ExportFormat: optionalKey(ExportFormat),
+      ExportType: optionalKey(ExportType),
+      IncrementalExportSpecification: optionalKey(
         IncrementalExportSpecification,
       ),
-      FilterSpecification: Schema.optionalKey(FilterSpecification),
+      FilterSpecification: optionalKey(FilterSpecification),
     }),
 );
 
 export type ExportTableToPointInTimeInput = {
   readonly TableArn: TableArn;
-  readonly ExportTime?: typeof Schema.Number.Type;
+  readonly ExportTime?: typeof Schema_Number.Type;
   readonly ClientToken?: ClientToken;
   readonly S3Bucket: S3Bucket;
   readonly S3BucketOwner?: S3BucketOwner;
@@ -5155,98 +5081,83 @@ export type ExportTableToPointInTimeInput = {
 };
 
 export const ExportDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExportArn: Schema.optionalKey(ExportArn),
-    ExportStatus: Schema.optionalKey(ExportStatus),
-    StartTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ExportArn: optionalKey(ExportArn),
+    ExportStatus: optionalKey(ExportStatus),
+    StartTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EndTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    EndTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ExportManifest: Schema.optionalKey(Schema.String),
-    TableArn: Schema.optionalKey(TableArn),
-    TableId: Schema.optionalKey(TableId),
-    ExportTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ExportManifest: optionalKey(Schema_String),
+    TableArn: optionalKey(TableArn),
+    TableId: optionalKey(TableId),
+    ExportTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ClientToken: Schema.optionalKey(ClientToken),
-    S3Bucket: Schema.optionalKey(S3Bucket),
-    S3BucketOwner: Schema.optionalKey(S3BucketOwner),
-    S3Prefix: Schema.optionalKey(S3Prefix),
-    S3SseAlgorithm: Schema.optionalKey(S3SseAlgorithm),
-    S3SseKmsKeyId: Schema.optionalKey(S3SseKmsKeyId),
-    FailureCode: Schema.optionalKey(Schema.String),
-    FailureMessage: Schema.optionalKey(Schema.String),
-    ExportFormat: Schema.optionalKey(ExportFormat),
-    BilledSizeBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    ClientToken: optionalKey(ClientToken),
+    S3Bucket: optionalKey(S3Bucket),
+    S3BucketOwner: optionalKey(S3BucketOwner),
+    S3Prefix: optionalKey(S3Prefix),
+    S3SseAlgorithm: optionalKey(S3SseAlgorithm),
+    S3SseKmsKeyId: optionalKey(S3SseKmsKeyId),
+    FailureCode: optionalKey(Schema_String),
+    FailureMessage: optionalKey(Schema_String),
+    ExportFormat: optionalKey(ExportFormat),
+    BilledSizeBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    ItemCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    ItemCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    ExportType: Schema.optionalKey(ExportType),
-    IncrementalExportSpecification: Schema.optionalKey(
-      IncrementalExportSpecification,
-    ),
-    FilterSpecification: Schema.optionalKey(FilterSpecification),
+    ExportType: optionalKey(ExportType),
+    IncrementalExportSpecification: optionalKey(IncrementalExportSpecification),
+    FilterSpecification: optionalKey(FilterSpecification),
   }).annotate({ identifier: "ExportDescription" }),
 );
 
 export type ExportDescription = {
   readonly ExportArn?: ExportArn;
   readonly ExportStatus?: ExportStatus;
-  readonly StartTime?: typeof Schema.Number.Type;
-  readonly EndTime?: typeof Schema.Number.Type;
-  readonly ExportManifest?: typeof Schema.String.Type;
+  readonly StartTime?: typeof Schema_Number.Type;
+  readonly EndTime?: typeof Schema_Number.Type;
+  readonly ExportManifest?: typeof Schema_String.Type;
   readonly TableArn?: TableArn;
   readonly TableId?: TableId;
-  readonly ExportTime?: typeof Schema.Number.Type;
+  readonly ExportTime?: typeof Schema_Number.Type;
   readonly ClientToken?: ClientToken;
   readonly S3Bucket?: S3Bucket;
   readonly S3BucketOwner?: S3BucketOwner;
   readonly S3Prefix?: S3Prefix;
   readonly S3SseAlgorithm?: S3SseAlgorithm;
   readonly S3SseKmsKeyId?: S3SseKmsKeyId;
-  readonly FailureCode?: typeof Schema.String.Type;
-  readonly FailureMessage?: typeof Schema.String.Type;
+  readonly FailureCode?: typeof Schema_String.Type;
+  readonly FailureMessage?: typeof Schema_String.Type;
   readonly ExportFormat?: ExportFormat;
-  readonly BilledSizeBytes?: typeof Schema.Number.Type;
-  readonly ItemCount?: typeof Schema.Number.Type;
+  readonly BilledSizeBytes?: typeof Schema_Number.Type;
+  readonly ItemCount?: typeof Schema_Number.Type;
   readonly ExportType?: ExportType;
   readonly IncrementalExportSpecification?: IncrementalExportSpecification;
   readonly FilterSpecification?: FilterSpecification;
 };
 
 export const ExecuteTransactionOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Responses: Schema.optionalKey(
-      Schema.Array(ItemResponse).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+  Struct({
+    Responses: optionalKey(
+      Schema_Array(ItemResponse).check(isMinLength(1), isMaxLength(100)),
     ),
-    ConsumedCapacity: Schema.optionalKey(Schema.Array(ConsumedCapacity)),
+    ConsumedCapacity: optionalKey(Schema_Array(ConsumedCapacity)),
   }),
 );
 
@@ -5256,17 +5167,10 @@ export type ExecuteTransactionOutput = {
 };
 
 export const TransactGetItemsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConsumedCapacity: Schema.optionalKey(Schema.Array(ConsumedCapacity)),
-    Responses: Schema.optionalKey(
-      Schema.Array(ItemResponse).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+  Struct({
+    ConsumedCapacity: optionalKey(Schema_Array(ConsumedCapacity)),
+    Responses: optionalKey(
+      Schema_Array(ItemResponse).check(isMinLength(1), isMaxLength(100)),
     ),
   }),
 );
@@ -5278,30 +5182,26 @@ export type TransactGetItemsOutput = {
 
 export const TransactionCanceledException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Message: Schema.optionalKey(Schema.String),
-      CancellationReasons: Schema.optionalKey(
-        Schema.Array(CancellationReason).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(100).annotate({
-            expected: "a value with a length of at most 100",
-          }),
+    Struct({
+      Message: optionalKey(Schema_String),
+      CancellationReasons: optionalKey(
+        Schema_Array(CancellationReason).check(
+          isMinLength(1),
+          isMaxLength(100),
         ),
       ),
     }),
 );
 
 export type TransactionCanceledException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
   readonly CancellationReasons?: ReadonlyArray<CancellationReason>;
 };
 
 export const SearchVectorsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConsumedCapacity: Schema.optionalKey(VectorCapacity),
-    SearchResults: Schema.optionalKey(Schema.Array(SearchResultItem)),
+  Struct({
+    ConsumedCapacity: optionalKey(VectorCapacity),
+    SearchResults: optionalKey(Schema_Array(SearchResultItem)),
   }),
 );
 
@@ -5311,10 +5211,10 @@ export type SearchVectorsOutput = {
 };
 
 export const BatchStatementResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Error: Schema.optionalKey(BatchStatementError),
-    TableName: Schema.optionalKey(TableName),
-    Item: Schema.optionalKey(AttributeMap),
+  Struct({
+    Error: optionalKey(BatchStatementError),
+    TableName: optionalKey(TableName),
+    Item: optionalKey(AttributeMap),
   }).annotate({ identifier: "BatchStatementResponse" }),
 );
 
@@ -5325,11 +5225,11 @@ export type BatchStatementResponse = {
 };
 
 export const TransactWriteItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConditionCheck: Schema.optionalKey(ConditionCheck),
-    Put: Schema.optionalKey(Put),
-    Delete: Schema.optionalKey(Delete),
-    Update: Schema.optionalKey(Update),
+  Struct({
+    ConditionCheck: optionalKey(ConditionCheck),
+    Put: optionalKey(Put),
+    Delete: optionalKey(Delete),
+    Update: optionalKey(Update),
   }).annotate({ identifier: "TransactWriteItem" }),
 );
 
@@ -5341,9 +5241,9 @@ export type TransactWriteItem = {
 };
 
 export const WriteRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PutRequest: Schema.optionalKey(PutRequest),
-    DeleteRequest: Schema.optionalKey(DeleteRequest),
+  Struct({
+    PutRequest: optionalKey(PutRequest),
+    DeleteRequest: optionalKey(DeleteRequest),
   }).annotate({ identifier: "WriteRequest" }),
 );
 
@@ -5353,20 +5253,18 @@ export type WriteRequest = {
 };
 
 export const DeleteItemInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
     Key: Key,
-    Expected: Schema.optionalKey(ExpectedAttributeMap),
-    ConditionalOperator: Schema.optionalKey(ConditionalOperator),
-    ReturnValues: Schema.optionalKey(ReturnValue),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    ReturnItemCollectionMetrics: Schema.optionalKey(
-      ReturnItemCollectionMetrics,
-    ),
-    ConditionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    Expected: optionalKey(ExpectedAttributeMap),
+    ConditionalOperator: optionalKey(ConditionalOperator),
+    ReturnValues: optionalKey(ReturnValue),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    ReturnItemCollectionMetrics: optionalKey(ReturnItemCollectionMetrics),
+    ConditionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }),
@@ -5380,27 +5278,25 @@ export type DeleteItemInput = {
   readonly ReturnValues?: ReturnValue;
   readonly ReturnConsumedCapacity?: ReturnConsumedCapacity;
   readonly ReturnItemCollectionMetrics?: ReturnItemCollectionMetrics;
-  readonly ConditionExpression?: typeof Schema.String.Type;
+  readonly ConditionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
   readonly ReturnValuesOnConditionCheckFailure?: ReturnValuesOnConditionCheckFailure;
 };
 
 export const PutItemInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
     Item: PutItemInputAttributeMap,
-    Expected: Schema.optionalKey(ExpectedAttributeMap),
-    ReturnValues: Schema.optionalKey(ReturnValue),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    ReturnItemCollectionMetrics: Schema.optionalKey(
-      ReturnItemCollectionMetrics,
-    ),
-    ConditionalOperator: Schema.optionalKey(ConditionalOperator),
-    ConditionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    Expected: optionalKey(ExpectedAttributeMap),
+    ReturnValues: optionalKey(ReturnValue),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    ReturnItemCollectionMetrics: optionalKey(ReturnItemCollectionMetrics),
+    ConditionalOperator: optionalKey(ConditionalOperator),
+    ConditionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }),
@@ -5414,17 +5310,17 @@ export type PutItemInput = {
   readonly ReturnConsumedCapacity?: ReturnConsumedCapacity;
   readonly ReturnItemCollectionMetrics?: ReturnItemCollectionMetrics;
   readonly ConditionalOperator?: ConditionalOperator;
-  readonly ConditionExpression?: typeof Schema.String.Type;
+  readonly ConditionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
   readonly ReturnValuesOnConditionCheckFailure?: ReturnValuesOnConditionCheckFailure;
 };
 
 export const DeleteItemOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Attributes: Schema.optionalKey(AttributeMap),
-    ConsumedCapacity: Schema.optionalKey(ConsumedCapacity),
-    ItemCollectionMetrics: Schema.optionalKey(ItemCollectionMetrics),
+  Struct({
+    Attributes: optionalKey(AttributeMap),
+    ConsumedCapacity: optionalKey(ConsumedCapacity),
+    ItemCollectionMetrics: optionalKey(ItemCollectionMetrics),
   }),
 );
 
@@ -5452,16 +5348,9 @@ export type UpdateItemOutput = {
 
 export const ItemCollectionMetricsPerTable = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Record(Schema.String, Schema.Array(ItemCollectionMetrics)).check(
-      Schema.isPropertyNames(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(1024).annotate({
-            expected: "a string with at most 1024 code points",
-          }),
-        ),
+    Schema_Record(Schema_String, Schema_Array(ItemCollectionMetrics)).check(
+      isPropertyNames(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       ).annotate({
         identifier: "ItemCollectionMetricsPerTable",
         expected: "an object with property names matching the schema",
@@ -5470,41 +5359,37 @@ export const ItemCollectionMetricsPerTable = /* @__PURE__ */ initializeSchema(
 );
 
 export type ItemCollectionMetricsPerTable = Readonly<
-  Record<typeof Schema.String.Type, ReadonlyArray<ItemCollectionMetrics>>
+  Record<typeof Schema_String.Type, ReadonlyArray<ItemCollectionMetrics>>
 >;
 
 export const QueryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
-    IndexName: Schema.optionalKey(IndexName),
-    Select: Schema.optionalKey(Select),
-    AttributesToGet: Schema.optionalKey(
-      Schema.Array(AttributeName).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+    IndexName: optionalKey(IndexName),
+    Select: optionalKey(Select),
+    AttributesToGet: optionalKey(
+      Schema_Array(AttributeName).check(isMinLength(1)),
     ),
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    ConsistentRead: Schema.optionalKey(Schema.Boolean),
-    KeyConditions: Schema.optionalKey(KeyConditions),
-    QueryFilter: Schema.optionalKey(FilterConditionMap),
-    ConditionalOperator: Schema.optionalKey(ConditionalOperator),
-    ScanIndexForward: Schema.optionalKey(Schema.Boolean),
-    ExclusiveStartKey: Schema.optionalKey(Key),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    ProjectionExpression: Schema.optionalKey(Schema.String),
-    FilterExpression: Schema.optionalKey(Schema.String),
-    KeyConditionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
+    ConsistentRead: optionalKey(Schema_Boolean),
+    KeyConditions: optionalKey(KeyConditions),
+    QueryFilter: optionalKey(FilterConditionMap),
+    ConditionalOperator: optionalKey(ConditionalOperator),
+    ScanIndexForward: optionalKey(Schema_Boolean),
+    ExclusiveStartKey: optionalKey(Key),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    ProjectionExpression: optionalKey(Schema_String),
+    FilterExpression: optionalKey(Schema_String),
+    KeyConditionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
   }),
 );
 
@@ -5513,72 +5398,68 @@ export type QueryInput = {
   readonly IndexName?: IndexName;
   readonly Select?: Select;
   readonly AttributesToGet?: ReadonlyArray<AttributeName>;
-  readonly Limit?: typeof Schema.Number.Type;
-  readonly ConsistentRead?: typeof Schema.Boolean.Type;
+  readonly Limit?: typeof Schema_Number.Type;
+  readonly ConsistentRead?: typeof Schema_Boolean.Type;
   readonly KeyConditions?: KeyConditions;
   readonly QueryFilter?: FilterConditionMap;
   readonly ConditionalOperator?: ConditionalOperator;
-  readonly ScanIndexForward?: typeof Schema.Boolean.Type;
+  readonly ScanIndexForward?: typeof Schema_Boolean.Type;
   readonly ExclusiveStartKey?: Key;
   readonly ReturnConsumedCapacity?: ReturnConsumedCapacity;
-  readonly ProjectionExpression?: typeof Schema.String.Type;
-  readonly FilterExpression?: typeof Schema.String.Type;
-  readonly KeyConditionExpression?: typeof Schema.String.Type;
+  readonly ProjectionExpression?: typeof Schema_String.Type;
+  readonly FilterExpression?: typeof Schema_String.Type;
+  readonly KeyConditionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
 };
 
 export const ScanInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
-    IndexName: Schema.optionalKey(IndexName),
-    AttributesToGet: Schema.optionalKey(
-      Schema.Array(AttributeName).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+    IndexName: optionalKey(IndexName),
+    AttributesToGet: optionalKey(
+      Schema_Array(AttributeName).check(isMinLength(1)),
     ),
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    Select: Schema.optionalKey(Select),
-    ScanFilter: Schema.optionalKey(FilterConditionMap),
-    ConditionalOperator: Schema.optionalKey(ConditionalOperator),
-    ExclusiveStartKey: Schema.optionalKey(Key),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    TotalSegments: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Select: optionalKey(Select),
+    ScanFilter: optionalKey(FilterConditionMap),
+    ConditionalOperator: optionalKey(ConditionalOperator),
+    ExclusiveStartKey: optionalKey(Key),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    TotalSegments: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000000).annotate({
+        isLessThanOrEqualTo(1000000).annotate({
           expected: "a value less than or equal to 1000000",
         }),
       ),
     ),
-    Segment: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    Segment: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(999999).annotate({
+        isLessThanOrEqualTo(999999).annotate({
           expected: "a value less than or equal to 999999",
         }),
       ),
     ),
-    ProjectionExpression: Schema.optionalKey(Schema.String),
-    FilterExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
-    ConsistentRead: Schema.optionalKey(Schema.Boolean),
+    ProjectionExpression: optionalKey(Schema_String),
+    FilterExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
+    ConsistentRead: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -5586,38 +5467,36 @@ export type ScanInput = {
   readonly TableName: TableArn;
   readonly IndexName?: IndexName;
   readonly AttributesToGet?: ReadonlyArray<AttributeName>;
-  readonly Limit?: typeof Schema.Number.Type;
+  readonly Limit?: typeof Schema_Number.Type;
   readonly Select?: Select;
   readonly ScanFilter?: FilterConditionMap;
   readonly ConditionalOperator?: ConditionalOperator;
   readonly ExclusiveStartKey?: Key;
   readonly ReturnConsumedCapacity?: ReturnConsumedCapacity;
-  readonly TotalSegments?: typeof Schema.Number.Type;
-  readonly Segment?: typeof Schema.Number.Type;
-  readonly ProjectionExpression?: typeof Schema.String.Type;
-  readonly FilterExpression?: typeof Schema.String.Type;
+  readonly TotalSegments?: typeof Schema_Number.Type;
+  readonly Segment?: typeof Schema_Number.Type;
+  readonly ProjectionExpression?: typeof Schema_String.Type;
+  readonly FilterExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
-  readonly ConsistentRead?: typeof Schema.Boolean.Type;
+  readonly ConsistentRead?: typeof Schema_Boolean.Type;
 };
 
 export const UpdateItemInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TableName: TableArn,
     Key: Key,
-    AttributeUpdates: Schema.optionalKey(AttributeUpdates),
-    Expected: Schema.optionalKey(ExpectedAttributeMap),
-    ConditionalOperator: Schema.optionalKey(ConditionalOperator),
-    ReturnValues: Schema.optionalKey(ReturnValue),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    ReturnItemCollectionMetrics: Schema.optionalKey(
-      ReturnItemCollectionMetrics,
-    ),
-    UpdateExpression: Schema.optionalKey(Schema.String),
-    ConditionExpression: Schema.optionalKey(Schema.String),
-    ExpressionAttributeNames: Schema.optionalKey(ExpressionAttributeNameMap),
-    ExpressionAttributeValues: Schema.optionalKey(ExpressionAttributeValueMap),
-    ReturnValuesOnConditionCheckFailure: Schema.optionalKey(
+    AttributeUpdates: optionalKey(AttributeUpdates),
+    Expected: optionalKey(ExpectedAttributeMap),
+    ConditionalOperator: optionalKey(ConditionalOperator),
+    ReturnValues: optionalKey(ReturnValue),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    ReturnItemCollectionMetrics: optionalKey(ReturnItemCollectionMetrics),
+    UpdateExpression: optionalKey(Schema_String),
+    ConditionExpression: optionalKey(Schema_String),
+    ExpressionAttributeNames: optionalKey(ExpressionAttributeNameMap),
+    ExpressionAttributeValues: optionalKey(ExpressionAttributeValueMap),
+    ReturnValuesOnConditionCheckFailure: optionalKey(
       ReturnValuesOnConditionCheckFailure,
     ),
   }),
@@ -5632,20 +5511,20 @@ export type UpdateItemInput = {
   readonly ReturnValues?: ReturnValue;
   readonly ReturnConsumedCapacity?: ReturnConsumedCapacity;
   readonly ReturnItemCollectionMetrics?: ReturnItemCollectionMetrics;
-  readonly UpdateExpression?: typeof Schema.String.Type;
-  readonly ConditionExpression?: typeof Schema.String.Type;
+  readonly UpdateExpression?: typeof Schema_String.Type;
+  readonly ConditionExpression?: typeof Schema_String.Type;
   readonly ExpressionAttributeNames?: ExpressionAttributeNameMap;
   readonly ExpressionAttributeValues?: ExpressionAttributeValueMap;
   readonly ReturnValuesOnConditionCheckFailure?: ReturnValuesOnConditionCheckFailure;
 };
 
 export const ImportTableInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClientToken: Schema.optionalKey(ClientToken),
+  Struct({
+    ClientToken: optionalKey(ClientToken),
     S3BucketSource: S3BucketSource,
     InputFormat: InputFormat,
-    InputFormatOptions: Schema.optionalKey(InputFormatOptions),
-    InputCompressionType: Schema.optionalKey(InputCompressionType),
+    InputFormatOptions: optionalKey(InputFormatOptions),
+    InputCompressionType: optionalKey(InputCompressionType),
     TableCreationParameters: TableCreationParameters,
   }),
 );
@@ -5660,59 +5539,53 @@ export type ImportTableInput = {
 };
 
 export const ImportTableDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ImportArn: Schema.optionalKey(ImportArn),
-    ImportStatus: Schema.optionalKey(ImportStatus),
-    TableArn: Schema.optionalKey(TableArn),
-    TableId: Schema.optionalKey(TableId),
-    ClientToken: Schema.optionalKey(ClientToken),
-    S3BucketSource: Schema.optionalKey(S3BucketSource),
-    ErrorCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    ImportArn: optionalKey(ImportArn),
+    ImportStatus: optionalKey(ImportStatus),
+    TableArn: optionalKey(TableArn),
+    TableId: optionalKey(TableId),
+    ClientToken: optionalKey(ClientToken),
+    S3BucketSource: optionalKey(S3BucketSource),
+    ErrorCount: optionalKey(
+      Schema_Number.annotate({ format: "int64", default: 0 }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    CloudWatchLogGroupArn: Schema.optionalKey(CloudWatchLogGroupArn),
-    InputFormat: Schema.optionalKey(InputFormat),
-    InputFormatOptions: Schema.optionalKey(InputFormatOptions),
-    InputCompressionType: Schema.optionalKey(InputCompressionType),
-    TableCreationParameters: Schema.optionalKey(TableCreationParameters),
-    StartTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    CloudWatchLogGroupArn: optionalKey(CloudWatchLogGroupArn),
+    InputFormat: optionalKey(InputFormat),
+    InputFormatOptions: optionalKey(InputFormatOptions),
+    InputCompressionType: optionalKey(InputCompressionType),
+    TableCreationParameters: optionalKey(TableCreationParameters),
+    StartTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EndTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    EndTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ProcessedSizeBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ProcessedSizeBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    ProcessedItemCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    ProcessedItemCount: optionalKey(
+      Schema_Number.annotate({ format: "int64", default: 0 }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    ImportedItemCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64", default: 0 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    ImportedItemCount: optionalKey(
+      Schema_Number.annotate({ format: "int64", default: 0 }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    FailureCode: Schema.optionalKey(Schema.String),
-    FailureMessage: Schema.optionalKey(Schema.String),
+    FailureCode: optionalKey(Schema_String),
+    FailureMessage: optionalKey(Schema_String),
   }).annotate({ identifier: "ImportTableDescription" }),
 );
 
@@ -5723,59 +5596,51 @@ export type ImportTableDescription = {
   readonly TableId?: TableId;
   readonly ClientToken?: ClientToken;
   readonly S3BucketSource?: S3BucketSource;
-  readonly ErrorCount?: typeof Schema.Number.Type;
+  readonly ErrorCount?: typeof Schema_Number.Type;
   readonly CloudWatchLogGroupArn?: CloudWatchLogGroupArn;
   readonly InputFormat?: InputFormat;
   readonly InputFormatOptions?: InputFormatOptions;
   readonly InputCompressionType?: InputCompressionType;
   readonly TableCreationParameters?: TableCreationParameters;
-  readonly StartTime?: typeof Schema.Number.Type;
-  readonly EndTime?: typeof Schema.Number.Type;
-  readonly ProcessedSizeBytes?: typeof Schema.Number.Type;
-  readonly ProcessedItemCount?: typeof Schema.Number.Type;
-  readonly ImportedItemCount?: typeof Schema.Number.Type;
-  readonly FailureCode?: typeof Schema.String.Type;
-  readonly FailureMessage?: typeof Schema.String.Type;
+  readonly StartTime?: typeof Schema_Number.Type;
+  readonly EndTime?: typeof Schema_Number.Type;
+  readonly ProcessedSizeBytes?: typeof Schema_Number.Type;
+  readonly ProcessedItemCount?: typeof Schema_Number.Type;
+  readonly ImportedItemCount?: typeof Schema_Number.Type;
+  readonly FailureCode?: typeof Schema_String.Type;
+  readonly FailureMessage?: typeof Schema_String.Type;
 };
 
 export const UpdateTableInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AttributeDefinitions: Schema.optionalKey(Schema.Array(AttributeDefinition)),
+  Struct({
+    AttributeDefinitions: optionalKey(Schema_Array(AttributeDefinition)),
     TableName: TableArn,
-    BillingMode: Schema.optionalKey(BillingMode),
-    ProvisionedThroughput: Schema.optionalKey(ProvisionedThroughput),
-    GlobalSecondaryIndexUpdates: Schema.optionalKey(
-      Schema.Array(GlobalSecondaryIndexUpdate),
+    BillingMode: optionalKey(BillingMode),
+    ProvisionedThroughput: optionalKey(ProvisionedThroughput),
+    GlobalSecondaryIndexUpdates: optionalKey(
+      Schema_Array(GlobalSecondaryIndexUpdate),
     ),
-    StreamSpecification: Schema.optionalKey(StreamSpecification),
-    SSESpecification: Schema.optionalKey(SSESpecification),
-    ReplicaUpdates: Schema.optionalKey(
-      Schema.Array(ReplicationGroupUpdate).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
+    StreamSpecification: optionalKey(StreamSpecification),
+    SSESpecification: optionalKey(SSESpecification),
+    ReplicaUpdates: optionalKey(
+      Schema_Array(ReplicationGroupUpdate).check(isMinLength(1)),
+    ),
+    TableClass: optionalKey(TableClass),
+    DeletionProtectionEnabled: optionalKey(Schema_Boolean),
+    MultiRegionConsistency: optionalKey(MultiRegionConsistency),
+    GlobalTableWitnessUpdates: optionalKey(
+      Schema_Array(GlobalTableWitnessGroupUpdate).check(
+        isMinLength(1),
+        isMaxLength(1),
       ),
     ),
-    TableClass: Schema.optionalKey(TableClass),
-    DeletionProtectionEnabled: Schema.optionalKey(Schema.Boolean),
-    MultiRegionConsistency: Schema.optionalKey(MultiRegionConsistency),
-    GlobalTableWitnessUpdates: Schema.optionalKey(
-      Schema.Array(GlobalTableWitnessGroupUpdate).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(1).annotate({
-          expected: "a value with a length of at most 1",
-        }),
-      ),
-    ),
-    OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
-    WarmThroughput: Schema.optionalKey(WarmThroughput),
-    GlobalTableSettingsReplicationMode: Schema.optionalKey(
+    OnDemandThroughput: optionalKey(OnDemandThroughput),
+    WarmThroughput: optionalKey(WarmThroughput),
+    GlobalTableSettingsReplicationMode: optionalKey(
       GlobalTableSettingsReplicationMode,
     ),
-    DisassociationProtectionEnabled: Schema.optionalKey(Schema.Boolean),
-    VectorIndexUpdates: Schema.optionalKey(Schema.Array(VectorIndexUpdate)),
+    DisassociationProtectionEnabled: optionalKey(Schema_Boolean),
+    VectorIndexUpdates: optionalKey(Schema_Array(VectorIndexUpdate)),
   }),
 );
 
@@ -5789,21 +5654,21 @@ export type UpdateTableInput = {
   readonly SSESpecification?: SSESpecification;
   readonly ReplicaUpdates?: ReadonlyArray<ReplicationGroupUpdate>;
   readonly TableClass?: TableClass;
-  readonly DeletionProtectionEnabled?: typeof Schema.Boolean.Type;
+  readonly DeletionProtectionEnabled?: typeof Schema_Boolean.Type;
   readonly MultiRegionConsistency?: MultiRegionConsistency;
   readonly GlobalTableWitnessUpdates?: ReadonlyArray<GlobalTableWitnessGroupUpdate>;
   readonly OnDemandThroughput?: OnDemandThroughput;
   readonly WarmThroughput?: WarmThroughput;
   readonly GlobalTableSettingsReplicationMode?: GlobalTableSettingsReplicationMode;
-  readonly DisassociationProtectionEnabled?: typeof Schema.Boolean.Type;
+  readonly DisassociationProtectionEnabled?: typeof Schema_Boolean.Type;
   readonly VectorIndexUpdates?: ReadonlyArray<VectorIndexUpdate>;
 };
 
 export const BackupDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupDetails: Schema.optionalKey(BackupDetails),
-    SourceTableDetails: Schema.optionalKey(SourceTableDetails),
-    SourceTableFeatureDetails: Schema.optionalKey(SourceTableFeatureDetails),
+  Struct({
+    BackupDetails: optionalKey(BackupDetails),
+    SourceTableDetails: optionalKey(SourceTableDetails),
+    SourceTableFeatureDetails: optionalKey(SourceTableFeatureDetails),
   }).annotate({ identifier: "BackupDescription" }),
 );
 
@@ -5814,85 +5679,73 @@ export type BackupDescription = {
 };
 
 export const GlobalTableDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReplicationGroup: Schema.optionalKey(Schema.Array(ReplicaDescription)),
-    GlobalTableArn: Schema.optionalKey(Schema.String),
-    CreationDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    ReplicationGroup: optionalKey(Schema_Array(ReplicaDescription)),
+    GlobalTableArn: optionalKey(Schema_String),
+    CreationDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    GlobalTableStatus: Schema.optionalKey(GlobalTableStatus),
-    GlobalTableName: Schema.optionalKey(TableName),
+    GlobalTableStatus: optionalKey(GlobalTableStatus),
+    GlobalTableName: optionalKey(TableName),
   }).annotate({ identifier: "GlobalTableDescription" }),
 );
 
 export type GlobalTableDescription = {
   readonly ReplicationGroup?: ReadonlyArray<ReplicaDescription>;
-  readonly GlobalTableArn?: typeof Schema.String.Type;
-  readonly CreationDateTime?: typeof Schema.Number.Type;
+  readonly GlobalTableArn?: typeof Schema_String.Type;
+  readonly CreationDateTime?: typeof Schema_Number.Type;
   readonly GlobalTableStatus?: GlobalTableStatus;
   readonly GlobalTableName?: TableName;
 };
 
 export const TableDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AttributeDefinitions: Schema.optionalKey(Schema.Array(AttributeDefinition)),
-    TableName: Schema.optionalKey(TableName),
-    KeySchema: Schema.optionalKey(
-      Schema.Array(KeySchemaElement).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-      ),
+  Struct({
+    AttributeDefinitions: optionalKey(Schema_Array(AttributeDefinition)),
+    TableName: optionalKey(TableName),
+    KeySchema: optionalKey(
+      Schema_Array(KeySchemaElement).check(isMinLength(1)),
     ),
-    TableStatus: Schema.optionalKey(TableStatus),
-    CreationDateTime: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    TableStatus: optionalKey(TableStatus),
+    CreationDateTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ProvisionedThroughput: Schema.optionalKey(ProvisionedThroughputDescription),
-    TableSizeBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ProvisionedThroughput: optionalKey(ProvisionedThroughputDescription),
+    TableSizeBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    ItemCount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+    ItemCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    TableArn: Schema.optionalKey(Schema.String),
-    TableId: Schema.optionalKey(TableId),
-    BillingModeSummary: Schema.optionalKey(BillingModeSummary),
-    LocalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(LocalSecondaryIndexDescription),
+    TableArn: optionalKey(Schema_String),
+    TableId: optionalKey(TableId),
+    BillingModeSummary: optionalKey(BillingModeSummary),
+    LocalSecondaryIndexes: optionalKey(
+      Schema_Array(LocalSecondaryIndexDescription),
     ),
-    GlobalSecondaryIndexes: Schema.optionalKey(
-      Schema.Array(GlobalSecondaryIndexDescription),
+    GlobalSecondaryIndexes: optionalKey(
+      Schema_Array(GlobalSecondaryIndexDescription),
     ),
-    StreamSpecification: Schema.optionalKey(StreamSpecification),
-    LatestStreamLabel: Schema.optionalKey(Schema.String),
-    LatestStreamArn: Schema.optionalKey(StreamArn),
-    GlobalTableVersion: Schema.optionalKey(Schema.String),
-    Replicas: Schema.optionalKey(Schema.Array(ReplicaDescription)),
-    GlobalTableWitnesses: Schema.optionalKey(
-      Schema.Array(GlobalTableWitnessDescription),
+    StreamSpecification: optionalKey(StreamSpecification),
+    LatestStreamLabel: optionalKey(Schema_String),
+    LatestStreamArn: optionalKey(StreamArn),
+    GlobalTableVersion: optionalKey(Schema_String),
+    Replicas: optionalKey(Schema_Array(ReplicaDescription)),
+    GlobalTableWitnesses: optionalKey(
+      Schema_Array(GlobalTableWitnessDescription),
     ),
-    GlobalTableSettingsReplicationMode: Schema.optionalKey(
+    GlobalTableSettingsReplicationMode: optionalKey(
       GlobalTableSettingsReplicationMode,
     ),
-    RestoreSummary: Schema.optionalKey(RestoreSummary),
-    SSEDescription: Schema.optionalKey(SSEDescription),
-    ArchivalSummary: Schema.optionalKey(ArchivalSummary),
-    TableClassSummary: Schema.optionalKey(TableClassSummary),
-    DeletionProtectionEnabled: Schema.optionalKey(Schema.Boolean),
-    DisassociationProtectionEnabled: Schema.optionalKey(Schema.Boolean),
-    OnDemandThroughput: Schema.optionalKey(OnDemandThroughput),
-    WarmThroughput: Schema.optionalKey(TableWarmThroughputDescription),
-    MultiRegionConsistency: Schema.optionalKey(MultiRegionConsistency),
-    VectorIndexes: Schema.optionalKey(Schema.Array(VectorIndexDescription)),
+    RestoreSummary: optionalKey(RestoreSummary),
+    SSEDescription: optionalKey(SSEDescription),
+    ArchivalSummary: optionalKey(ArchivalSummary),
+    TableClassSummary: optionalKey(TableClassSummary),
+    DeletionProtectionEnabled: optionalKey(Schema_Boolean),
+    DisassociationProtectionEnabled: optionalKey(Schema_Boolean),
+    OnDemandThroughput: optionalKey(OnDemandThroughput),
+    WarmThroughput: optionalKey(TableWarmThroughputDescription),
+    MultiRegionConsistency: optionalKey(MultiRegionConsistency),
+    VectorIndexes: optionalKey(Schema_Array(VectorIndexDescription)),
   }).annotate({ identifier: "TableDescription" }),
 );
 
@@ -5901,19 +5754,19 @@ export type TableDescription = {
   readonly TableName?: TableName;
   readonly KeySchema?: ReadonlyArray<KeySchemaElement>;
   readonly TableStatus?: TableStatus;
-  readonly CreationDateTime?: typeof Schema.Number.Type;
+  readonly CreationDateTime?: typeof Schema_Number.Type;
   readonly ProvisionedThroughput?: ProvisionedThroughputDescription;
-  readonly TableSizeBytes?: typeof Schema.Number.Type;
-  readonly ItemCount?: typeof Schema.Number.Type;
-  readonly TableArn?: typeof Schema.String.Type;
+  readonly TableSizeBytes?: typeof Schema_Number.Type;
+  readonly ItemCount?: typeof Schema_Number.Type;
+  readonly TableArn?: typeof Schema_String.Type;
   readonly TableId?: TableId;
   readonly BillingModeSummary?: BillingModeSummary;
   readonly LocalSecondaryIndexes?: ReadonlyArray<LocalSecondaryIndexDescription>;
   readonly GlobalSecondaryIndexes?: ReadonlyArray<GlobalSecondaryIndexDescription>;
   readonly StreamSpecification?: StreamSpecification;
-  readonly LatestStreamLabel?: typeof Schema.String.Type;
+  readonly LatestStreamLabel?: typeof Schema_String.Type;
   readonly LatestStreamArn?: StreamArn;
-  readonly GlobalTableVersion?: typeof Schema.String.Type;
+  readonly GlobalTableVersion?: typeof Schema_String.Type;
   readonly Replicas?: ReadonlyArray<ReplicaDescription>;
   readonly GlobalTableWitnesses?: ReadonlyArray<GlobalTableWitnessDescription>;
   readonly GlobalTableSettingsReplicationMode?: GlobalTableSettingsReplicationMode;
@@ -5921,8 +5774,8 @@ export type TableDescription = {
   readonly SSEDescription?: SSEDescription;
   readonly ArchivalSummary?: ArchivalSummary;
   readonly TableClassSummary?: TableClassSummary;
-  readonly DeletionProtectionEnabled?: typeof Schema.Boolean.Type;
-  readonly DisassociationProtectionEnabled?: typeof Schema.Boolean.Type;
+  readonly DeletionProtectionEnabled?: typeof Schema_Boolean.Type;
+  readonly DisassociationProtectionEnabled?: typeof Schema_Boolean.Type;
   readonly OnDemandThroughput?: OnDemandThroughput;
   readonly WarmThroughput?: TableWarmThroughputDescription;
   readonly MultiRegionConsistency?: MultiRegionConsistency;
@@ -5930,100 +5783,113 @@ export type TableDescription = {
 };
 
 export const ReplicaSettingsUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.String,
-    ReplicaProvisionedReadCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    RegionName: Schema_String,
+    ReplicaProvisionedReadCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    ReplicaProvisionedReadCapacityAutoScalingSettingsUpdate: Schema.optionalKey(
+    ReplicaProvisionedReadCapacityAutoScalingSettingsUpdate: optionalKey(
       AutoScalingSettingsUpdate,
     ),
-    ReplicaGlobalSecondaryIndexSettingsUpdate: Schema.optionalKey(
-      Schema.Array(ReplicaGlobalSecondaryIndexSettingsUpdate).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(20).annotate({
-          expected: "a value with a length of at most 20",
-        }),
+    ReplicaGlobalSecondaryIndexSettingsUpdate: optionalKey(
+      Schema_Array(ReplicaGlobalSecondaryIndexSettingsUpdate).check(
+        isMinLength(1),
+        isMaxLength(20),
       ),
     ),
-    ReplicaTableClass: Schema.optionalKey(TableClass),
+    ReplicaTableClass: optionalKey(TableClass),
   }).annotate({ identifier: "ReplicaSettingsUpdate" }),
 );
 
 export type ReplicaSettingsUpdate = {
-  readonly RegionName: typeof Schema.String.Type;
-  readonly ReplicaProvisionedReadCapacityUnits?: typeof Schema.Number.Type;
+  readonly RegionName: typeof Schema_String.Type;
+  readonly ReplicaProvisionedReadCapacityUnits?: typeof Schema_Number.Type;
   readonly ReplicaProvisionedReadCapacityAutoScalingSettingsUpdate?: AutoScalingSettingsUpdate;
   readonly ReplicaGlobalSecondaryIndexSettingsUpdate?: ReadonlyArray<ReplicaGlobalSecondaryIndexSettingsUpdate>;
   readonly ReplicaTableClass?: TableClass;
 };
 
 export const ReplicaAutoScalingUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.String,
-    ReplicaGlobalSecondaryIndexUpdates: Schema.optionalKey(
-      Schema.Array(ReplicaGlobalSecondaryIndexAutoScalingUpdate),
+  Struct({
+    RegionName: Schema_String,
+    ReplicaGlobalSecondaryIndexUpdates: optionalKey(
+      Schema_Array(ReplicaGlobalSecondaryIndexAutoScalingUpdate),
     ),
-    ReplicaProvisionedReadCapacityAutoScalingUpdate: Schema.optionalKey(
+    ReplicaProvisionedReadCapacityAutoScalingUpdate: optionalKey(
       AutoScalingSettingsUpdate,
     ),
   }).annotate({ identifier: "ReplicaAutoScalingUpdate" }),
 );
 
 export type ReplicaAutoScalingUpdate = {
-  readonly RegionName: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
   readonly ReplicaGlobalSecondaryIndexUpdates?: ReadonlyArray<ReplicaGlobalSecondaryIndexAutoScalingUpdate>;
   readonly ReplicaProvisionedReadCapacityAutoScalingUpdate?: AutoScalingSettingsUpdate;
 };
 
+export const DescribeBulkOperationOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      BulkOperationDescription: BulkOperationDescription,
+    }),
+);
+
+export type DescribeBulkOperationOutput = {
+  readonly BulkOperationDescription: BulkOperationDescription;
+};
+
+export const StartBulkPutItemsOutput = DescribeBulkOperationOutput;
+
+export type StartBulkPutItemsOutput = {
+  readonly BulkOperationDescription: BulkOperationDescription;
+};
+
 export const ReplicaSettingsDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.String,
-    ReplicaStatus: Schema.optionalKey(ReplicaStatus),
-    ReplicaBillingModeSummary: Schema.optionalKey(BillingModeSummary),
-    ReplicaProvisionedReadCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    RegionName: Schema_String,
+    ReplicaStatus: optionalKey(ReplicaStatus),
+    ReplicaBillingModeSummary: optionalKey(BillingModeSummary),
+    ReplicaProvisionedReadCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    ReplicaProvisionedReadCapacityAutoScalingSettings: Schema.optionalKey(
+    ReplicaProvisionedReadCapacityAutoScalingSettings: optionalKey(
       AutoScalingSettingsDescription,
     ),
-    ReplicaProvisionedWriteCapacityUnits: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int64" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    ReplicaProvisionedWriteCapacityUnits: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
       ),
     ),
-    ReplicaProvisionedWriteCapacityAutoScalingSettings: Schema.optionalKey(
+    ReplicaProvisionedWriteCapacityAutoScalingSettings: optionalKey(
       AutoScalingSettingsDescription,
     ),
-    ReplicaGlobalSecondaryIndexSettings: Schema.optionalKey(
-      Schema.Array(ReplicaGlobalSecondaryIndexSettingsDescription),
+    ReplicaGlobalSecondaryIndexSettings: optionalKey(
+      Schema_Array(ReplicaGlobalSecondaryIndexSettingsDescription),
     ),
-    ReplicaTableClassSummary: Schema.optionalKey(TableClassSummary),
+    ReplicaTableClassSummary: optionalKey(TableClassSummary),
   }).annotate({ identifier: "ReplicaSettingsDescription" }),
 );
 
 export type ReplicaSettingsDescription = {
-  readonly RegionName: typeof Schema.String.Type;
+  readonly RegionName: typeof Schema_String.Type;
   readonly ReplicaStatus?: ReplicaStatus;
   readonly ReplicaBillingModeSummary?: BillingModeSummary;
-  readonly ReplicaProvisionedReadCapacityUnits?: typeof Schema.Number.Type;
+  readonly ReplicaProvisionedReadCapacityUnits?: typeof Schema_Number.Type;
   readonly ReplicaProvisionedReadCapacityAutoScalingSettings?: AutoScalingSettingsDescription;
-  readonly ReplicaProvisionedWriteCapacityUnits?: typeof Schema.Number.Type;
+  readonly ReplicaProvisionedWriteCapacityUnits?: typeof Schema_Number.Type;
   readonly ReplicaProvisionedWriteCapacityAutoScalingSettings?: AutoScalingSettingsDescription;
   readonly ReplicaGlobalSecondaryIndexSettings?: ReadonlyArray<ReplicaGlobalSecondaryIndexSettingsDescription>;
   readonly ReplicaTableClassSummary?: TableClassSummary;
@@ -6031,23 +5897,23 @@ export type ReplicaSettingsDescription = {
 
 export const ReplicaAutoScalingDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RegionName: Schema.optionalKey(Schema.String),
-      GlobalSecondaryIndexes: Schema.optionalKey(
-        Schema.Array(ReplicaGlobalSecondaryIndexAutoScalingDescription),
+    Struct({
+      RegionName: optionalKey(Schema_String),
+      GlobalSecondaryIndexes: optionalKey(
+        Schema_Array(ReplicaGlobalSecondaryIndexAutoScalingDescription),
       ),
-      ReplicaProvisionedReadCapacityAutoScalingSettings: Schema.optionalKey(
+      ReplicaProvisionedReadCapacityAutoScalingSettings: optionalKey(
         AutoScalingSettingsDescription,
       ),
-      ReplicaProvisionedWriteCapacityAutoScalingSettings: Schema.optionalKey(
+      ReplicaProvisionedWriteCapacityAutoScalingSettings: optionalKey(
         AutoScalingSettingsDescription,
       ),
-      ReplicaStatus: Schema.optionalKey(ReplicaStatus),
+      ReplicaStatus: optionalKey(ReplicaStatus),
     }).annotate({ identifier: "ReplicaAutoScalingDescription" }),
 );
 
 export type ReplicaAutoScalingDescription = {
-  readonly RegionName?: typeof Schema.String.Type;
+  readonly RegionName?: typeof Schema_String.Type;
   readonly GlobalSecondaryIndexes?: ReadonlyArray<ReplicaGlobalSecondaryIndexAutoScalingDescription>;
   readonly ReplicaProvisionedReadCapacityAutoScalingSettings?: AutoScalingSettingsDescription;
   readonly ReplicaProvisionedWriteCapacityAutoScalingSettings?: AutoScalingSettingsDescription;
@@ -6055,9 +5921,9 @@ export type ReplicaAutoScalingDescription = {
 };
 
 export const BatchGetItemInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     RequestItems: BatchGetRequestMap,
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
   }),
 );
 
@@ -6067,10 +5933,10 @@ export type BatchGetItemInput = {
 };
 
 export const BatchGetItemOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Responses: Schema.optionalKey(BatchGetResponseMap),
-    UnprocessedKeys: Schema.optionalKey(BatchGetRequestMap),
-    ConsumedCapacity: Schema.optionalKey(Schema.Array(ConsumedCapacity)),
+  Struct({
+    Responses: optionalKey(BatchGetResponseMap),
+    UnprocessedKeys: optionalKey(BatchGetRequestMap),
+    ConsumedCapacity: optionalKey(Schema_Array(ConsumedCapacity)),
   }),
 );
 
@@ -6081,16 +5947,12 @@ export type BatchGetItemOutput = {
 };
 
 export const TransactGetItemsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TransactItems: Schema.Array(TransactGetItem).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+  Struct({
+    TransactItems: Schema_Array(TransactGetItem).check(
+      isMinLength(1),
+      isMaxLength(100),
     ),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
   }),
 );
 
@@ -6100,8 +5962,8 @@ export type TransactGetItemsInput = {
 };
 
 export const DescribeExportOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExportDescription: Schema.optionalKey(ExportDescription),
+  Struct({
+    ExportDescription: optionalKey(ExportDescription),
   }),
 );
 
@@ -6117,9 +5979,9 @@ export type ExportTableToPointInTimeOutput = {
 
 export const BatchExecuteStatementOutput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Responses: Schema.optionalKey(Schema.Array(BatchStatementResponse)),
-      ConsumedCapacity: Schema.optionalKey(Schema.Array(ConsumedCapacity)),
+    Struct({
+      Responses: optionalKey(Schema_Array(BatchStatementResponse)),
+      ConsumedCapacity: optionalKey(Schema_Array(ConsumedCapacity)),
     }),
 );
 
@@ -6129,20 +5991,14 @@ export type BatchExecuteStatementOutput = {
 };
 
 export const TransactWriteItemsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TransactItems: Schema.Array(TransactWriteItem).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(100).annotate({
-        expected: "a value with a length of at most 100",
-      }),
+  Struct({
+    TransactItems: Schema_Array(TransactWriteItem).check(
+      isMinLength(1),
+      isMaxLength(100),
     ),
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    ReturnItemCollectionMetrics: Schema.optionalKey(
-      ReturnItemCollectionMetrics,
-    ),
-    ClientRequestToken: Schema.optionalKey(ClientRequestToken),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    ReturnItemCollectionMetrics: optionalKey(ReturnItemCollectionMetrics),
+    ClientRequestToken: optionalKey(ClientRequestToken),
   }),
 );
 
@@ -6154,32 +6010,16 @@ export type TransactWriteItemsInput = {
 };
 
 export const BatchWriteItemRequestMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(
-    Schema.String,
-    Schema.Array(WriteRequest).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(25).annotate({
-        expected: "a value with a length of at most 25",
-      }),
-    ),
+  Schema_Record(
+    Schema_String,
+    Schema_Array(WriteRequest).check(isMinLength(1), isMaxLength(25)),
   ).check(
-    Schema.isMinProperties(1).annotate({
-      expected: "a value with at least 1 entry",
-    }),
-    Schema.isMaxProperties(25).annotate({
+    isMinProperties(1).annotate({ expected: "a value with at least 1 entry" }),
+    isMaxProperties(25).annotate({
       expected: "a value with at most 25 entries",
     }),
-    Schema.isPropertyNames(
-      Schema.String.check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxCodePoints(1024).annotate({
-          expected: "a string with at most 1024 code points",
-        }),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
     ).annotate({
       identifier: "BatchWriteItemRequestMap",
       expected: "an object with property names matching the schema",
@@ -6188,13 +6028,13 @@ export const BatchWriteItemRequestMap = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type BatchWriteItemRequestMap = Readonly<
-  Record<typeof Schema.String.Type, ReadonlyArray<WriteRequest>>
+  Record<typeof Schema_String.Type, ReadonlyArray<WriteRequest>>
 >;
 
 export const TransactWriteItemsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ConsumedCapacity: Schema.optionalKey(Schema.Array(ConsumedCapacity)),
-    ItemCollectionMetrics: Schema.optionalKey(ItemCollectionMetricsPerTable),
+  Struct({
+    ConsumedCapacity: optionalKey(Schema_Array(ConsumedCapacity)),
+    ItemCollectionMetrics: optionalKey(ItemCollectionMetricsPerTable),
   }),
 );
 
@@ -6204,7 +6044,7 @@ export type TransactWriteItemsOutput = {
 };
 
 export const DescribeImportOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ImportTableDescription: ImportTableDescription,
   }),
 );
@@ -6220,8 +6060,8 @@ export type ImportTableOutput = {
 };
 
 export const DeleteBackupOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    BackupDescription: Schema.optionalKey(BackupDescription),
+  Struct({
+    BackupDescription: optionalKey(BackupDescription),
   }),
 );
 
@@ -6236,8 +6076,8 @@ export type DescribeBackupOutput = {
 };
 
 export const CreateGlobalTableOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GlobalTableDescription: Schema.optionalKey(GlobalTableDescription),
+  Struct({
+    GlobalTableDescription: optionalKey(GlobalTableDescription),
   }),
 );
 
@@ -6258,8 +6098,8 @@ export type UpdateGlobalTableOutput = {
 };
 
 export const CreateTableOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TableDescription: Schema.optionalKey(TableDescription),
+  Struct({
+    TableDescription: optionalKey(TableDescription),
   }),
 );
 
@@ -6274,8 +6114,8 @@ export type DeleteTableOutput = {
 };
 
 export const DescribeTableOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Table: Schema.optionalKey(TableDescription),
+  Struct({
+    Table: optionalKey(TableDescription),
   }),
 );
 
@@ -6303,37 +6143,30 @@ export type UpdateTableOutput = {
 
 export const UpdateGlobalTableSettingsInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       GlobalTableName: TableName,
-      GlobalTableBillingMode: Schema.optionalKey(BillingMode),
-      GlobalTableProvisionedWriteCapacityUnits: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int64" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      GlobalTableBillingMode: optionalKey(BillingMode),
+      GlobalTableProvisionedWriteCapacityUnits: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
-      GlobalTableProvisionedWriteCapacityAutoScalingSettingsUpdate:
-        Schema.optionalKey(AutoScalingSettingsUpdate),
-      GlobalTableGlobalSecondaryIndexSettingsUpdate: Schema.optionalKey(
-        Schema.Array(GlobalTableGlobalSecondaryIndexSettingsUpdate).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(20).annotate({
-            expected: "a value with a length of at most 20",
-          }),
+      GlobalTableProvisionedWriteCapacityAutoScalingSettingsUpdate: optionalKey(
+        AutoScalingSettingsUpdate,
+      ),
+      GlobalTableGlobalSecondaryIndexSettingsUpdate: optionalKey(
+        Schema_Array(GlobalTableGlobalSecondaryIndexSettingsUpdate).check(
+          isMinLength(1),
+          isMaxLength(20),
         ),
       ),
-      ReplicaSettingsUpdate: Schema.optionalKey(
-        Schema.Array(ReplicaSettingsUpdate).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
+      ReplicaSettingsUpdate: optionalKey(
+        Schema_Array(ReplicaSettingsUpdate).check(
+          isMinLength(1),
+          isMaxLength(50),
         ),
       ),
     }),
@@ -6342,7 +6175,7 @@ export const UpdateGlobalTableSettingsInput = /* @__PURE__ */ initializeSchema(
 export type UpdateGlobalTableSettingsInput = {
   readonly GlobalTableName: TableName;
   readonly GlobalTableBillingMode?: BillingMode;
-  readonly GlobalTableProvisionedWriteCapacityUnits?: typeof Schema.Number.Type;
+  readonly GlobalTableProvisionedWriteCapacityUnits?: typeof Schema_Number.Type;
   readonly GlobalTableProvisionedWriteCapacityAutoScalingSettingsUpdate?: AutoScalingSettingsUpdate;
   readonly GlobalTableGlobalSecondaryIndexSettingsUpdate?: ReadonlyArray<GlobalTableGlobalSecondaryIndexSettingsUpdate>;
   readonly ReplicaSettingsUpdate?: ReadonlyArray<ReplicaSettingsUpdate>;
@@ -6350,24 +6183,18 @@ export type UpdateGlobalTableSettingsInput = {
 
 export const UpdateTableReplicaAutoScalingInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      GlobalSecondaryIndexUpdates: Schema.optionalKey(
-        Schema.Array(GlobalSecondaryIndexAutoScalingUpdate).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
+    Struct({
+      GlobalSecondaryIndexUpdates: optionalKey(
+        Schema_Array(GlobalSecondaryIndexAutoScalingUpdate).check(
+          isMinLength(1),
         ),
       ),
       TableName: TableArn,
-      ProvisionedWriteCapacityAutoScalingUpdate: Schema.optionalKey(
+      ProvisionedWriteCapacityAutoScalingUpdate: optionalKey(
         AutoScalingSettingsUpdate,
       ),
-      ReplicaUpdates: Schema.optionalKey(
-        Schema.Array(ReplicaAutoScalingUpdate).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-        ),
+      ReplicaUpdates: optionalKey(
+        Schema_Array(ReplicaAutoScalingUpdate).check(isMinLength(1)),
       ),
     }),
   );
@@ -6381,11 +6208,9 @@ export type UpdateTableReplicaAutoScalingInput = {
 
 export const DescribeGlobalTableSettingsOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      GlobalTableName: Schema.optionalKey(TableName),
-      ReplicaSettings: Schema.optionalKey(
-        Schema.Array(ReplicaSettingsDescription),
-      ),
+    Struct({
+      GlobalTableName: optionalKey(TableName),
+      ReplicaSettings: optionalKey(Schema_Array(ReplicaSettingsDescription)),
     }),
   );
 
@@ -6404,10 +6229,10 @@ export type UpdateGlobalTableSettingsOutput = {
 
 export const TableAutoScalingDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TableName: Schema.optionalKey(TableName),
-      TableStatus: Schema.optionalKey(TableStatus),
-      Replicas: Schema.optionalKey(Schema.Array(ReplicaAutoScalingDescription)),
+    Struct({
+      TableName: optionalKey(TableName),
+      TableStatus: optionalKey(TableStatus),
+      Replicas: optionalKey(Schema_Array(ReplicaAutoScalingDescription)),
     }).annotate({ identifier: "TableAutoScalingDescription" }),
 );
 
@@ -6418,12 +6243,10 @@ export type TableAutoScalingDescription = {
 };
 
 export const BatchWriteItemInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     RequestItems: BatchWriteItemRequestMap,
-    ReturnConsumedCapacity: Schema.optionalKey(ReturnConsumedCapacity),
-    ReturnItemCollectionMetrics: Schema.optionalKey(
-      ReturnItemCollectionMetrics,
-    ),
+    ReturnConsumedCapacity: optionalKey(ReturnConsumedCapacity),
+    ReturnItemCollectionMetrics: optionalKey(ReturnItemCollectionMetrics),
   }),
 );
 
@@ -6434,10 +6257,10 @@ export type BatchWriteItemInput = {
 };
 
 export const BatchWriteItemOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    UnprocessedItems: Schema.optionalKey(BatchWriteItemRequestMap),
-    ItemCollectionMetrics: Schema.optionalKey(ItemCollectionMetricsPerTable),
-    ConsumedCapacity: Schema.optionalKey(Schema.Array(ConsumedCapacity)),
+  Struct({
+    UnprocessedItems: optionalKey(BatchWriteItemRequestMap),
+    ItemCollectionMetrics: optionalKey(ItemCollectionMetricsPerTable),
+    ConsumedCapacity: optionalKey(Schema_Array(ConsumedCapacity)),
   }),
 );
 
@@ -6449,10 +6272,8 @@ export type BatchWriteItemOutput = {
 
 export const DescribeTableReplicaAutoScalingOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TableAutoScalingDescription: Schema.optionalKey(
-        TableAutoScalingDescription,
-      ),
+    Struct({
+      TableAutoScalingDescription: optionalKey(TableAutoScalingDescription),
     }),
   );
 

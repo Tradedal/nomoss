@@ -4,42 +4,38 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^arn:.+:mediaconnect.+:bridge:.+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^arn:.+:mediaconnect.+:bridge:.+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^arn:.+:mediaconnect.+:flow:.+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^arn:.+:mediaconnect.+:flow:.+$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:destinationEndpoint:[a-z0-9]{12}$",
       "u",
@@ -48,7 +44,7 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerInput:[a-z0-9]{12}$",
       "u",
@@ -57,7 +53,7 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerNetworkInterface:[a-z0-9]{12}$",
       "u",
@@ -66,7 +62,7 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:routerOutput:[a-z0-9]{12}$",
       "u",
@@ -75,7 +71,7 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:sourceEndpoint:[a-z0-9]{12}$",
       "u",
@@ -84,23 +80,21 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[!-~]+$", "u")),
+  isPattern(new globalThis.RegExp("^[!-~]+$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^[a-zA-Z0-9]([a-zA-Z0-9\\-_]*[a-zA-Z0-9])?$", "u"),
   ),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^arn:.+:mediaconnect.+:gateway:.+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^arn:.+:mediaconnect.+:gateway:.+$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:.+:mediaconnect.+:gateway:.+:instance:.+$",
       "u",
@@ -109,7 +103,7 @@ const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:flow:[a-zA-Z0-9-]+:[a-zA-Z0-9_-]+$",
       "u",
@@ -118,31 +112,25 @@ const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[ a-zA-Z_0-9\\-.',@:;\\(\\)\\[\\]*]+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[ a-zA-Z_0-9\\-.',@:;\\(\\)]*$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^arn:.+:mediaconnect.+:output:.+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^arn:.+:mediaconnect.+:output:.+$", "u")),
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^arn:.+:mediaconnect.+:source:.+$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^arn:.+:mediaconnect.+:source:.+$", "u")),
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^arn:.+:mediaconnect.+:entitlement:.+$", "u"),
   ),
 );
 
 const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):medialive:[a-z0-9-]+:[0-9]{12}:channel:[a-zA-Z0-9]+$",
       "u",
@@ -151,7 +139,7 @@ const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:output:[a-zA-Z0-9-]+:[a-zA-Z0-9_-]+$",
       "u",
@@ -160,7 +148,7 @@ const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):mediaconnect:[a-z0-9-]+:[0-9]{12}:source:[a-zA-Z0-9-]+:[a-zA-Z0-9_-]+$",
       "u",
@@ -169,7 +157,7 @@ const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):medialive:[a-z0-9-]+:[0-9]{12}:input:[a-zA-Z0-9]+$",
       "u",
@@ -178,7 +166,7 @@ const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+$",
       "u",
@@ -187,7 +175,7 @@ const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[a-zA-Z-]*):iam::[0-9]{12}:role\\/[a-zA-Z0-9_+=,.@-]+$",
       "u",
@@ -196,7 +184,7 @@ const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}\\/([0-9]|[12][0-9]|3[0-2])$",
       "u",
@@ -205,7 +193,7 @@ const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export const BadRequestException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -244,14 +232,14 @@ export type AddFlowOutputs420Exception = typeof AddFlowOutputs420Exception.Type;
 
 export const BatchGetDestinationEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Arns: Schema_Array(
         Schema_String.check(
-          Schema_isMinCodePoints(64),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(64),
+          isMaxCodePoints(128),
           schemaPattern_3,
         ),
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(20)),
+      ).check(isMinLength(1), isMaxLength(20)),
     }),
   );
 
@@ -259,10 +247,10 @@ export type BatchGetDestinationEndpointRequest =
   typeof BatchGetDestinationEndpointRequest.Type;
 
 export const BatchGetRouterInputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arns: Schema_Array(Schema_String.check(schemaPattern_4)).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(20),
+      isMinLength(1),
+      isMaxLength(20),
     ),
   }),
 );
@@ -271,10 +259,10 @@ export type BatchGetRouterInputRequest = typeof BatchGetRouterInputRequest.Type;
 
 export const BatchGetRouterNetworkInterfaceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Arns: Schema_Array(Schema_String.check(schemaPattern_5)).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(20),
+        isMinLength(1),
+        isMaxLength(20),
       ),
     }),
   );
@@ -284,10 +272,10 @@ export type BatchGetRouterNetworkInterfaceRequest =
 
 export const BatchGetRouterOutputRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Arns: Schema_Array(Schema_String.check(schemaPattern_6)).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(20),
+        isMinLength(1),
+        isMaxLength(20),
       ),
     }),
 );
@@ -297,14 +285,14 @@ export type BatchGetRouterOutputRequest =
 
 export const BatchGetSourceEndpointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Arns: Schema_Array(
         Schema_String.check(
-          Schema_isMinCodePoints(64),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(64),
+          isMaxCodePoints(128),
           schemaPattern_7,
         ),
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(20)),
+      ).check(isMinLength(1), isMaxLength(20)),
     }),
 );
 
@@ -312,15 +300,15 @@ export type BatchGetSourceEndpointRequest =
   typeof BatchGetSourceEndpointRequest.Type;
 
 export const ConnectEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DestinationEndpointArn: Schema_String.check(
-      Schema_isMinCodePoints(64),
-      Schema_isMaxCodePoints(128),
+      isMinCodePoints(64),
+      isMaxCodePoints(128),
       schemaPattern_3,
     ),
     sourceEndpointArn: Schema_String.check(
-      Schema_isMinCodePoints(64),
-      Schema_isMaxCodePoints(128),
+      isMinCodePoints(64),
+      isMaxCodePoints(128),
       schemaPattern_7,
     ),
   }),
@@ -330,16 +318,16 @@ export type ConnectEndpointsRequest = typeof ConnectEndpointsRequest.Type;
 
 export const ConnectEndpointsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       destinationEndpointArn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_3,
       ),
       destinationEndpointName: Schema_String,
       sourceEndpointArn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_7,
       ),
       sourceEndpointName: Schema_String,
@@ -378,7 +366,7 @@ export type RouterOutputServiceQuotaExceededException =
   typeof RouterOutputServiceQuotaExceededException.Type;
 
 export const DeleteBridgeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BridgeArn: Schema_String.check(schemaPattern),
   }),
 );
@@ -387,8 +375,8 @@ export type DeleteBridgeRequest = typeof DeleteBridgeRequest.Type;
 
 export const DeleteBridgeResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      bridgeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      bridgeArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -396,7 +384,7 @@ export type DeleteBridgeResponseContent =
   typeof DeleteBridgeResponseContent.Type;
 
 export const DeleteFlowRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlowArn: Schema_String.check(schemaPattern_2),
   }),
 );
@@ -404,7 +392,7 @@ export const DeleteFlowRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteFlowRequest = typeof DeleteFlowRequest.Type;
 
 export const DeleteGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     GatewayArn: Schema_String.check(schemaPattern_10),
   }),
 );
@@ -413,8 +401,8 @@ export type DeleteGatewayRequest = typeof DeleteGatewayRequest.Type;
 
 export const DeleteGatewayResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      gatewayArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      gatewayArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -422,7 +410,7 @@ export type DeleteGatewayResponseContent =
   typeof DeleteGatewayResponseContent.Type;
 
 export const DeleteRouterInputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arn: Schema_String.check(schemaPattern_4),
   }),
 );
@@ -431,7 +419,7 @@ export type DeleteRouterInputRequest = typeof DeleteRouterInputRequest.Type;
 
 export const DeleteRouterNetworkInterfaceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String.check(schemaPattern_5),
     }),
   );
@@ -440,7 +428,7 @@ export type DeleteRouterNetworkInterfaceRequest =
   typeof DeleteRouterNetworkInterfaceRequest.Type;
 
 export const DeleteRouterOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arn: Schema_String.check(schemaPattern_6),
   }),
 );
@@ -449,10 +437,10 @@ export type DeleteRouterOutputRequest = typeof DeleteRouterOutputRequest.Type;
 
 export const DeregisterDestinationEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_3,
       ),
     }),
@@ -463,10 +451,10 @@ export type DeregisterDestinationEndpointRequest =
 
 export const DeregisterDestinationEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_3,
       ),
       name: Schema_String,
@@ -478,8 +466,8 @@ export type DeregisterDestinationEndpointResponseContent =
 
 export const DeregisterGatewayInstanceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Force: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Struct({
+      Force: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       GatewayInstanceArn: Schema_String.check(schemaPattern_11),
     }),
   );
@@ -489,10 +477,10 @@ export type DeregisterGatewayInstanceRequest =
 
 export const DeregisterSourceEndpointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_7,
       ),
     }),
@@ -503,10 +491,10 @@ export type DeregisterSourceEndpointRequest =
 
 export const DeregisterSourceEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_7,
       ),
       name: Schema_String,
@@ -526,7 +514,7 @@ export type DescribeFlowRequest = typeof DescribeFlowRequest.Type;
 
 export const DescribeFlowSourceMetadataRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       FlowArn: Schema_String.check(schemaPattern_12),
     }),
   );
@@ -546,7 +534,7 @@ export type DescribeGatewayRequest = typeof DescribeGatewayRequest.Type;
 
 export const DescribeGatewayInstanceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       GatewayInstanceArn: Schema_String.check(schemaPattern_11),
     }),
 );
@@ -555,7 +543,7 @@ export type DescribeGatewayInstanceRequest =
   typeof DescribeGatewayInstanceRequest.Type;
 
 export const DescribeOfferingRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     OfferingArn: Schema_String,
   }),
 );
@@ -563,7 +551,7 @@ export const DescribeOfferingRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeOfferingRequest = typeof DescribeOfferingRequest.Type;
 
 export const DescribeReservationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ReservationArn: Schema_String,
   }),
 );
@@ -620,43 +608,43 @@ export type GrantFlowEntitlements420Exception =
   typeof GrantFlowEntitlements420Exception.Type;
 
 export const ListBridgesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FilterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    FilterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListBridgesRequest = typeof ListBridgesRequest.Type;
 
 export const ListEntitlementsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -685,7 +673,7 @@ export type ListReservationsRequest = typeof ListReservationsRequest.Type;
 
 export const ListTagsForGlobalResourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ResourceArn: Schema_String,
     }),
   );
@@ -698,7 +686,7 @@ export const ListTagsForResourceRequest = ListTagsForGlobalResourceRequest;
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const PurchaseOfferingRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     OfferingArn: Schema_String,
     reservationName: Schema_String,
     start: Schema_String,
@@ -719,7 +707,7 @@ export type SourceEndpointServiceQuotaExceededException =
   typeof SourceEndpointServiceQuotaExceededException.Type;
 
 export const RemoveBridgeOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BridgeArn: Schema_String.check(schemaPattern),
     OutputName: Schema_String,
   }),
@@ -729,9 +717,9 @@ export type RemoveBridgeOutputRequest = typeof RemoveBridgeOutputRequest.Type;
 
 export const RemoveBridgeOutputResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      bridgeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      outputName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      bridgeArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      outputName: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -739,7 +727,7 @@ export type RemoveBridgeOutputResponseContent =
   typeof RemoveBridgeOutputResponseContent.Type;
 
 export const RemoveBridgeSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BridgeArn: Schema_String.check(schemaPattern),
     SourceName: Schema_String,
   }),
@@ -749,9 +737,9 @@ export type RemoveBridgeSourceRequest = typeof RemoveBridgeSourceRequest.Type;
 
 export const RemoveBridgeSourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      bridgeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      sourceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      bridgeArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      sourceName: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -760,7 +748,7 @@ export type RemoveBridgeSourceResponseContent =
 
 export const RemoveFlowMediaStreamRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       FlowArn: Schema_String.check(schemaPattern_2),
       MediaStreamName: Schema_String,
     }),
@@ -771,11 +759,9 @@ export type RemoveFlowMediaStreamRequest =
 
 export const RemoveFlowMediaStreamResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      mediaStreamName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      mediaStreamName: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -783,7 +769,7 @@ export type RemoveFlowMediaStreamResponseContent =
   typeof RemoveFlowMediaStreamResponseContent.Type;
 
 export const RemoveFlowOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlowArn: Schema_String.check(schemaPattern_2),
     OutputArn: Schema_String.check(schemaPattern_14),
   }),
@@ -793,9 +779,9 @@ export type RemoveFlowOutputRequest = typeof RemoveFlowOutputRequest.Type;
 
 export const RemoveFlowOutputResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      outputArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      outputArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -803,7 +789,7 @@ export type RemoveFlowOutputResponseContent =
   typeof RemoveFlowOutputResponseContent.Type;
 
 export const RemoveFlowSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlowArn: Schema_String.check(schemaPattern_2),
     SourceArn: Schema_String.check(schemaPattern_15),
   }),
@@ -813,9 +799,9 @@ export type RemoveFlowSourceRequest = typeof RemoveFlowSourceRequest.Type;
 
 export const RemoveFlowSourceResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      sourceArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      sourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -824,7 +810,7 @@ export type RemoveFlowSourceResponseContent =
 
 export const RemoveFlowVpcInterfaceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       FlowArn: Schema_String.check(schemaPattern_2),
       VpcInterfaceName: Schema_String,
     }),
@@ -835,14 +821,12 @@ export type RemoveFlowVpcInterfaceRequest =
 
 export const RemoveFlowVpcInterfaceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      nonDeletedNetworkInterfaceIds: Schema_optionalKey(
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      nonDeletedNetworkInterfaceIds: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      vpcInterfaceName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      vpcInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -859,7 +843,7 @@ export type RestartRouterOutputRequest = typeof RestartRouterOutputRequest.Type;
 
 export const RevokeFlowEntitlementRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       EntitlementArn: Schema_String.check(schemaPattern_16),
       FlowArn: Schema_String.check(schemaPattern_2),
     }),
@@ -870,9 +854,9 @@ export type RevokeFlowEntitlementRequest =
 
 export const RevokeFlowEntitlementResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      entitlementArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      entitlementArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -904,9 +888,9 @@ export const StopRouterOutputRequest = DeleteRouterOutputRequest;
 export type StopRouterOutputRequest = typeof StopRouterOutputRequest.Type;
 
 export const TakeRouterInputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     RouterOutputArn: Schema_String.check(schemaPattern_6),
-    routerInputArn: Schema_optionalKey(
+    routerInputArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
     ),
   }),
@@ -915,7 +899,7 @@ export const TakeRouterInputRequest = /* @__PURE__ */ initializeSchema(() =>
 export type TakeRouterInputRequest = typeof TakeRouterInputRequest.Type;
 
 export const UntagGlobalResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
     TagKeys: Schema_Array(Schema_String),
   }),
@@ -929,10 +913,10 @@ export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const BatchGetDestinationEndpointError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_3,
       ),
       code: Schema_String,
@@ -944,7 +928,7 @@ export type BatchGetDestinationEndpointError =
   typeof BatchGetDestinationEndpointError.Type;
 
 export const BatchGetRouterInputError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(schemaPattern_4),
     code: Schema_String,
     message: Schema_String,
@@ -955,7 +939,7 @@ export type BatchGetRouterInputError = typeof BatchGetRouterInputError.Type;
 
 export const BatchGetRouterNetworkInterfaceError =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(schemaPattern_5),
       code: Schema_String,
       message: Schema_String,
@@ -966,7 +950,7 @@ export type BatchGetRouterNetworkInterfaceError =
   typeof BatchGetRouterNetworkInterfaceError.Type;
 
 export const BatchGetRouterOutputError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String.check(schemaPattern_6),
     code: Schema_String,
     message: Schema_String,
@@ -977,10 +961,10 @@ export type BatchGetRouterOutputError = typeof BatchGetRouterOutputError.Type;
 
 export const BatchGetSourceEndpointError = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_7,
       ),
       code: Schema_String,
@@ -993,7 +977,7 @@ export type BatchGetSourceEndpointError =
 
 export const AddEgressGatewayBridgeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       maxBitrate: Schema_Number.check(Schema_isFinite()),
     }).annotate({ identifier: "AddEgressGatewayBridgeRequest" }),
 );
@@ -1003,7 +987,7 @@ export type AddEgressGatewayBridgeRequest =
 
 export const AddIngressGatewayBridgeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       maxBitrate: Schema_Number.check(Schema_isFinite()),
       maxOutputs: Schema_Number.check(Schema_isFinite()),
     }).annotate({ identifier: "AddIngressGatewayBridgeRequest" }),
@@ -1020,7 +1004,7 @@ export type FlowSize = typeof FlowSize.Type;
 
 export const __mapOfString = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "__mapOfString",
       expected: "an object with property names matching the schema",
     }),
@@ -1030,7 +1014,7 @@ export const __mapOfString = /* @__PURE__ */ initializeSchema(() =>
 export type __mapOfString = typeof __mapOfString.Type;
 
 export const GatewayNetwork = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     cidrBlock: Schema_String,
     name: Schema_String,
   }).annotate({ identifier: "GatewayNetwork" }),
@@ -1088,7 +1072,7 @@ export const InstanceState = /* @__PURE__ */ initializeSchema(() =>
 export type InstanceState = typeof InstanceState.Type;
 
 export const Messages = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     errors: Schema_Array(Schema_String),
   }).annotate({ identifier: "Messages" }),
 );
@@ -1096,18 +1080,18 @@ export const Messages = /* @__PURE__ */ initializeSchema(() =>
 export type Messages = typeof Messages.Type;
 
 export const MessageDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     code: Schema_String,
     message: Schema_String,
-    resourceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MessageDetail" }),
 );
 
 export type MessageDetail = typeof MessageDetail.Type;
 
 export const ListedEntitlement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    dataTransferSubscriberFeePercent: Schema_optionalKey(
+  Struct({
+    dataTransferSubscriberFeePercent: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     entitlementArn: Schema_String,
@@ -1131,8 +1115,8 @@ export type RouterOutputRoutedState = typeof RouterOutputRoutedState.Type;
 
 export const UpdateEgressGatewayBridgeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      maxBitrate: Schema_optionalKey(
+    Struct({
+      maxBitrate: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "UpdateEgressGatewayBridgeRequest" }),
@@ -1143,11 +1127,11 @@ export type UpdateEgressGatewayBridgeRequest =
 
 export const UpdateIngressGatewayBridgeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      maxBitrate: Schema_optionalKey(
+    Struct({
+      maxBitrate: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      maxOutputs: Schema_optionalKey(
+      maxOutputs: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "UpdateIngressGatewayBridgeRequest" }),
@@ -1181,8 +1165,8 @@ export const Protocol = /* @__PURE__ */ initializeSchema(() =>
 export type Protocol = typeof Protocol.Type;
 
 export const VpcInterfaceAttachment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    vpcInterfaceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    vpcInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "VpcInterfaceAttachment" }),
 );
 
@@ -1207,16 +1191,16 @@ export const NdiOutputTimecodeSource = /* @__PURE__ */ initializeSchema(() =>
 export type NdiOutputTimecodeSource = typeof NdiOutputTimecodeSource.Type;
 
 export const NdiSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    audioReferenceLevel: Schema_optionalKey(
+  Struct({
+    sourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioReferenceLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-40).annotate({
+          isGreaterThanOrEqualTo(-40).annotate({
             expected: "a value greater than or equal to -40",
           }),
-          Schema_isLessThanOrEqualTo(0).annotate({
+          isLessThanOrEqualTo(0).annotate({
             expected: "a value less than or equal to 0",
           }),
         ),
@@ -1234,7 +1218,7 @@ export const BridgePlacement = /* @__PURE__ */ initializeSchema(() =>
 export type BridgePlacement = typeof BridgePlacement.Type;
 
 export const BridgeFlowOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     flowArn: Schema_String,
     flowSourceArn: Schema_String,
     name: Schema_String,
@@ -1256,7 +1240,7 @@ export const EndpointLifecycle = /* @__PURE__ */ initializeSchema(() =>
 export type EndpointLifecycle = typeof EndpointLifecycle.Type;
 
 export const DestinationEndpointMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     code: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "DestinationEndpointMessage" }),
@@ -1309,7 +1293,7 @@ export const RouterInputType = /* @__PURE__ */ initializeSchema(() =>
 export type RouterInputType = typeof RouterInputType.Type;
 
 export const RouterInputMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     code: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "RouterInputMessage" }),
@@ -1344,7 +1328,7 @@ export const RouterOutputType = /* @__PURE__ */ initializeSchema(() =>
 export type RouterOutputType = typeof RouterOutputType.Type;
 
 export const RouterOutputMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     code: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "RouterOutputMessage" }),
@@ -1353,7 +1337,7 @@ export const RouterOutputMessage = /* @__PURE__ */ initializeSchema(() =>
 export type RouterOutputMessage = typeof RouterOutputMessage.Type;
 
 export const SourceEndpointMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     code: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "SourceEndpointMessage" }),
@@ -1389,8 +1373,8 @@ export const FailoverMode = /* @__PURE__ */ initializeSchema(() =>
 export type FailoverMode = typeof FailoverMode.Type;
 
 export const SourcePriority = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    primarySource: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    primarySource: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SourcePriority" }),
 );
 
@@ -1403,8 +1387,8 @@ export const BridgeState = /* @__PURE__ */ initializeSchema(() =>
 export type BridgeState = typeof BridgeState.Type;
 
 export const EgressGatewayBridge = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    instanceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    instanceId: optionalKey(optionalRestJsonMember(Schema_String)),
     maxBitrate: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "EgressGatewayBridge" }),
 );
@@ -1412,8 +1396,8 @@ export const EgressGatewayBridge = /* @__PURE__ */ initializeSchema(() =>
 export type EgressGatewayBridge = typeof EgressGatewayBridge.Type;
 
 export const IngressGatewayBridge = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    instanceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    instanceId: optionalKey(optionalRestJsonMember(Schema_String)),
     maxBitrate: Schema_Number.check(Schema_isFinite()),
     maxOutputs: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "IngressGatewayBridge" }),
@@ -1447,9 +1431,9 @@ export const NdiState = /* @__PURE__ */ initializeSchema(() =>
 export type NdiState = typeof NdiState.Type;
 
 export const NdiDiscoveryServerConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     discoveryServerAddress: Schema_String,
-    discoveryServerPort: Schema_optionalKey(
+    discoveryServerPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     vpcInterfaceAdapter: Schema_String,
@@ -1484,7 +1468,7 @@ export const DefaultMaintenanceConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "DefaultMaintenanceConfiguration" }),
 );
 
@@ -1493,10 +1477,10 @@ export type DefaultMaintenanceConfiguration =
 
 export const VpcRouterNetworkInterfaceConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       securityGroupIds: Schema_Array(Schema_String).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(5),
+        isMinLength(1),
+        isMaxLength(5),
       ),
       subnetId: Schema_String,
     }).annotate({ identifier: "VpcRouterNetworkInterfaceConfiguration" }),
@@ -1511,8 +1495,14 @@ export const FabricLatencyMode = /* @__PURE__ */ initializeSchema(() =>
 
 export type FabricLatencyMode = typeof FabricLatencyMode.Type;
 
+export const FabricSwitchingMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "FabricSwitchingMode" }),
+);
+
+export type FabricSwitchingMode = typeof FabricSwitchingMode.Type;
+
 export const NdiSourceInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     sourceName: Schema_String,
   }).annotate({ identifier: "NdiSourceInfo" }),
 );
@@ -1557,7 +1547,7 @@ export type SourceType = typeof SourceType.Type;
 
 export const RouterInputDestinationEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerInputArn: Schema_String.check(schemaPattern_4),
     }).annotate({ identifier: "RouterInputDestinationEndpointConfiguration" }),
   );
@@ -1567,7 +1557,7 @@ export type RouterInputDestinationEndpointConfiguration =
 
 export const RouterOutputSourceEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerOutputArn: Schema_String.check(schemaPattern_6),
     }).annotate({ identifier: "RouterOutputSourceEndpointConfiguration" }),
   );
@@ -1576,7 +1566,7 @@ export type RouterOutputSourceEndpointConfiguration =
   typeof RouterOutputSourceEndpointConfiguration.Type;
 
 export const WindowMaintenanceSchedule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     start: Schema_String.annotate({ format: "date-time" }),
     end: Schema_String.annotate({ format: "date-time" }),
     scheduledTime: Schema_String.annotate({ format: "date-time" }),
@@ -1586,10 +1576,8 @@ export const WindowMaintenanceSchedule = /* @__PURE__ */ initializeSchema(() =>
 export type WindowMaintenanceSchedule = typeof WindowMaintenanceSchedule.Type;
 
 export const MulticastSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    multicastSourceIp: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    multicastSourceIp: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MulticastSourceSettings" }),
 );
 
@@ -1622,7 +1610,7 @@ export type FlowTransitEncryptionKeyType =
 
 export const ConsumedResourceShareDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ownerAccountId: Schema_String,
     }).annotate({ identifier: "ConsumedResourceShareDetails" }),
 );
@@ -1634,7 +1622,7 @@ export const AutomaticEndpointEncryptionConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "AutomaticEndpointEncryptionConfiguration" }),
   );
 
@@ -1645,7 +1633,7 @@ export const StandardDestinationEndpointAssociatedResourceDetails =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({
       identifier: "StandardDestinationEndpointAssociatedResourceDetails",
     }),
@@ -1658,30 +1646,18 @@ export const DestinationEndpointRouterInputStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "DestinationEndpointRouterInputStreamDetails" }),
   );
 
 export type DestinationEndpointRouterInputStreamDetails =
   typeof DestinationEndpointRouterInputStreamDetails.Type;
 
-export const StandardRouterInputStreamDetails =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      sourceIpAddress: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-    }).annotate({ identifier: "StandardRouterInputStreamDetails" }),
-  );
-
-export type StandardRouterInputStreamDetails =
-  typeof StandardRouterInputStreamDetails.Type;
-
 export const MediaLiveChannelRouterInputStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "MediaLiveChannelRouterInputStreamDetails" }),
   );
 
@@ -1692,7 +1668,7 @@ export const MediaConnectFlowRouterInputStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "MediaConnectFlowRouterInputStreamDetails" }),
   );
 
@@ -1701,10 +1677,8 @@ export type MediaConnectFlowRouterInputStreamDetails =
 
 export const StandardRouterOutputStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      destinationIpAddress: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+    Struct({
+      destinationIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "StandardRouterOutputStreamDetails" }),
   );
 
@@ -1715,7 +1689,7 @@ export const MediaConnectFlowRouterOutputStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "MediaConnectFlowRouterOutputStreamDetails" }),
   );
 
@@ -1726,7 +1700,7 @@ export const MediaLiveInputRouterOutputStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "MediaLiveInputRouterOutputStreamDetails" }),
   );
 
@@ -1737,7 +1711,7 @@ export const SourceEndpointRouterOutputStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "SourceEndpointRouterOutputStreamDetails" }),
   );
 
@@ -1748,7 +1722,7 @@ export const StandardSourceEndpointAssociatedResourceDetails =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({
       identifier: "StandardSourceEndpointAssociatedResourceDetails",
     }),
@@ -1779,7 +1753,7 @@ export type FailoverInputSourcePriorityMode =
 
 export const SecretsManagerEncryptionKeyConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       secretArn: Schema_String.check(schemaPattern_21),
       roleArn: Schema_String.check(schemaPattern_22),
     }).annotate({ identifier: "SecretsManagerEncryptionKeyConfiguration" }),
@@ -1792,7 +1766,7 @@ export const AutomaticEncryptionKeyConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "AutomaticEncryptionKeyConfiguration" }),
   );
 
@@ -1807,7 +1781,7 @@ export type Day = typeof Day.Type;
 
 export const PublicRouterNetworkInterfaceRule =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       cidr: Schema_String.check(schemaPattern_23),
     }).annotate({ identifier: "PublicRouterNetworkInterfaceRule" }),
   );
@@ -1826,6 +1800,73 @@ export const MediaLiveInputPipelineId = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type MediaLiveInputPipelineId = typeof MediaLiveInputPipelineId.Type;
+
+export const ImmediateFabricSwitchingConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_Record(
+      Schema_String,
+      Json.annotate({ expected: "JSON value" }),
+    ).annotate({ identifier: "ImmediateFabricSwitchingConfiguration" }),
+  );
+
+export type ImmediateFabricSwitchingConfiguration =
+  typeof ImmediateFabricSwitchingConfiguration.Type;
+
+export const KeyFrameFabricSwitchingConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      keyFrameWaitMilliseconds: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(0).annotate({
+              expected: "a value greater than or equal to 0",
+            }),
+            isLessThanOrEqualTo(10000).annotate({
+              expected: "a value less than or equal to 10000",
+            }),
+          ),
+        ),
+      ),
+    }).annotate({ identifier: "KeyFrameFabricSwitchingConfiguration" }),
+  );
+
+export type KeyFrameFabricSwitchingConfiguration =
+  typeof KeyFrameFabricSwitchingConfiguration.Type;
+
+export const PidMapRule = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    matchExpression: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    action: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+  }).annotate({ identifier: "PidMapRule" }),
+);
+
+export type PidMapRule = typeof PidMapRule.Type;
+
+export const AutoPidMapConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    startPid: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(32).annotate({
+        expected: "a value greater than or equal to 32",
+      }),
+      isLessThanOrEqualTo(8190).annotate({
+        expected: "a value less than or equal to 8190",
+      }),
+    ),
+    pidsPerProgram: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+      isLessThanOrEqualTo(8158).annotate({
+        expected: "a value less than or equal to 8158",
+      }),
+    ),
+  }).annotate({ identifier: "AutoPidMapConfiguration" }),
+);
+
+export type AutoPidMapConfiguration = typeof AutoPidMapConfiguration.Type;
 
 export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "ResourceType" }),
@@ -1886,7 +1927,7 @@ export const Tcs = /* @__PURE__ */ initializeSchema(() =>
 export type Tcs = typeof Tcs.Type;
 
 export const InterfaceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
   }).annotate({ identifier: "InterfaceRequest" }),
 );
@@ -1899,13 +1940,47 @@ export const EncoderProfile = /* @__PURE__ */ initializeSchema(() =>
 
 export type EncoderProfile = typeof EncoderProfile.Type;
 
+export const TlsEncryptionType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "TlsEncryptionType" }),
+);
+
+export type TlsEncryptionType = typeof TlsEncryptionType.Type;
+
+export const ManualRtmpPushNamingConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      applicationName: Schema_String,
+      streamName: Schema_String,
+    }).annotate({ identifier: "ManualRtmpPushNamingConfiguration" }),
+  );
+
+export type ManualRtmpPushNamingConfiguration =
+  typeof ManualRtmpPushNamingConfiguration.Type;
+
+export const AutomaticRtmpPushNamingConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_Record(
+      Schema_String,
+      Json.annotate({ expected: "JSON value" }),
+    ).annotate({ identifier: "AutomaticRtmpPushNamingConfiguration" }),
+  );
+
+export type AutomaticRtmpPushNamingConfiguration =
+  typeof AutomaticRtmpPushNamingConfiguration.Type;
+
 export const Interface = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
   }).annotate({ identifier: "Interface" }),
 );
 
 export type Interface = typeof Interface.Type;
+
+export const RtmpPushNamingType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "RtmpPushNamingType" }),
+);
+
+export type RtmpPushNamingType = typeof RtmpPushNamingType.Type;
 
 export const EndpointEncryptionSecretType = /* @__PURE__ */ initializeSchema(
   () => Schema_String.annotate({ identifier: "EndpointEncryptionSecretType" }),
@@ -1916,7 +1991,7 @@ export type EndpointEncryptionSecretType =
 
 export const EndpointEncryptionSecretConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       secretArn: Schema_String.check(schemaPattern_21),
     }).annotate({ identifier: "EndpointEncryptionSecretConfiguration" }),
   );
@@ -1924,26 +1999,20 @@ export const EndpointEncryptionSecretConfiguration =
 export type EndpointEncryptionSecretConfiguration =
   typeof EndpointEncryptionSecretConfiguration.Type;
 
-export const FailoverRouterInputIndexedStreamDetails =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      sourceIndex: Schema_Number.check(Schema_isFinite()),
-      sourceIpAddress: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-    }).annotate({ identifier: "FailoverRouterInputIndexedStreamDetails" }),
-  );
+export const RtmpPushStreamDetails = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    applicationName: Schema_String,
+    streamName: Schema_String,
+  }).annotate({ identifier: "RtmpPushStreamDetails" }),
+);
 
-export type FailoverRouterInputIndexedStreamDetails =
-  typeof FailoverRouterInputIndexedStreamDetails.Type;
+export type RtmpPushStreamDetails = typeof RtmpPushStreamDetails.Type;
 
 export const MergeRouterInputIndexedStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       sourceIndex: Schema_Number.check(Schema_isFinite()),
-      sourceIpAddress: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      sourceIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "MergeRouterInputIndexedStreamDetails" }),
   );
 
@@ -1952,22 +2021,22 @@ export type MergeRouterInputIndexedStreamDetails =
 
 export const RistRouterInputConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       port: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(3000).annotate({
+        isGreaterThanOrEqualTo(3000).annotate({
           expected: "a value greater than or equal to 3000",
         }),
-        Schema_isLessThanOrEqualTo(30000).annotate({
+        isLessThanOrEqualTo(30000).annotate({
           expected: "a value less than or equal to 30000",
         }),
       ),
       recoveryLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
@@ -1987,14 +2056,14 @@ export type MediaLiveTransitEncryptionKeyType =
 
 export const RistRouterOutputConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       destinationAddress: Schema_String,
       destinationPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1024).annotate({
+        isGreaterThanOrEqualTo(1024).annotate({
           expected: "a value greater than or equal to 1024",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
@@ -2004,8 +2073,17 @@ export const RistRouterOutputConfiguration = /* @__PURE__ */ initializeSchema(
 export type RistRouterOutputConfiguration =
   typeof RistRouterOutputConfiguration.Type;
 
+export const Passthrough = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Json.annotate({ expected: "JSON value" }),
+  ).annotate({ identifier: "Passthrough" }),
+);
+
+export type Passthrough = typeof Passthrough.Type;
+
 export const FrameResolution = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     frameHeight: Schema_Number.check(Schema_isFinite()),
     frameWidth: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "FrameResolution" }),
@@ -2013,12 +2091,18 @@ export const FrameResolution = /* @__PURE__ */ initializeSchema(() =>
 
 export type FrameResolution = typeof FrameResolution.Type;
 
+export const SourceMediaStreamType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SourceMediaStreamType" }),
+);
+
+export type SourceMediaStreamType = typeof SourceMediaStreamType.Type;
+
 export const VpcDestinationEndpointNetworkingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       securityGroupIds: Schema_Array(Schema_String).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(5),
+        isMinLength(1),
+        isMaxLength(5),
       ),
       subnetId: Schema_String,
     }).annotate({
@@ -2031,14 +2115,14 @@ export type VpcDestinationEndpointNetworkingConfiguration =
 
 export const RistStandardDestinationEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationAddress: Schema_String,
       destinationIngestPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1024).annotate({
+        isGreaterThanOrEqualTo(1024).annotate({
           expected: "a value greater than or equal to 1024",
         }),
-        Schema_isLessThanOrEqualTo(65531).annotate({
+        isLessThanOrEqualTo(65531).annotate({
           expected: "a value less than or equal to 65531",
         }),
       ),
@@ -2050,10 +2134,10 @@ export type RistStandardDestinationEndpointConfiguration =
 
 export const VpcSourceEndpointNetworkingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       securityGroupIds: Schema_Array(Schema_String).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(5),
+        isMinLength(1),
+        isMaxLength(5),
       ),
       subnetId: Schema_String,
     }).annotate({ identifier: "VpcSourceEndpointNetworkingConfiguration" }),
@@ -2064,22 +2148,22 @@ export type VpcSourceEndpointNetworkingConfiguration =
 
 export const RistStandardSourceEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationIngestPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(3000).annotate({
+        isGreaterThanOrEqualTo(3000).annotate({
           expected: "a value greater than or equal to 3000",
         }),
-        Schema_isLessThanOrEqualTo(30000).annotate({
+        isLessThanOrEqualTo(30000).annotate({
           expected: "a value less than or equal to 30000",
         }),
       ),
       recoveryLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
@@ -2088,6 +2172,17 @@ export const RistStandardSourceEndpointConfiguration =
 
 export type RistStandardSourceEndpointConfiguration =
   typeof RistStandardSourceEndpointConfiguration.Type;
+
+export const PublicTlsEncryptionConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_Record(
+      Schema_String,
+      Json.annotate({ expected: "JSON value" }),
+    ).annotate({ identifier: "PublicTlsEncryptionConfiguration" }),
+  );
+
+export type PublicTlsEncryptionConfiguration =
+  typeof PublicTlsEncryptionConfiguration.Type;
 
 export const ForwardErrorCorrectionState = /* @__PURE__ */ initializeSchema(
   () => Schema_String.annotate({ identifier: "ForwardErrorCorrectionState" }),
@@ -2117,7 +2212,7 @@ export type VideoMatrixCoefficients = typeof VideoMatrixCoefficients.Type;
 
 export const PublicDestinationEndpointNetworkingConfigurationAllowRule =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       cidr: Schema_String.check(schemaPattern_23),
     }).annotate({
       identifier: "PublicDestinationEndpointNetworkingConfigurationAllowRule",
@@ -2129,7 +2224,7 @@ export type PublicDestinationEndpointNetworkingConfigurationAllowRule =
 
 export const PublicSourceEndpointNetworkingConfigurationAllowRule =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       cidr: Schema_String.check(schemaPattern_23),
     }).annotate({
       identifier: "PublicSourceEndpointNetworkingConfigurationAllowRule",
@@ -2139,27 +2234,10 @@ export const PublicSourceEndpointNetworkingConfigurationAllowRule =
 export type PublicSourceEndpointNetworkingConfigurationAllowRule =
   typeof PublicSourceEndpointNetworkingConfigurationAllowRule.Type;
 
-export const TlsEncryptionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.annotate({ identifier: "TlsEncryptionType" }),
-);
-
-export type TlsEncryptionType = typeof TlsEncryptionType.Type;
-
-export const PublicTlsEncryptionConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Record(
-      Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
-    ).annotate({ identifier: "PublicTlsEncryptionConfiguration" }),
-  );
-
-export type PublicTlsEncryptionConfiguration =
-  typeof PublicTlsEncryptionConfiguration.Type;
-
 export const ListTagsForGlobalResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(__mapOfString)),
     }),
   );
 
@@ -2173,7 +2251,7 @@ export type ListTagsForResourceResponseContent =
   typeof ListTagsForResourceResponseContent.Type;
 
 export const TagGlobalResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: Schema_String,
     tags: __mapOfString,
   }),
@@ -2186,7 +2264,7 @@ export const TagResourceRequest = TagGlobalResourceRequest;
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const CreateGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     egressCidrBlocks: Schema_Array(Schema_String),
     name: Schema_String,
     networks: Schema_Array(GatewayNetwork),
@@ -2196,9 +2274,9 @@ export const CreateGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateGatewayRequest = typeof CreateGatewayRequest.Type;
 
 export const DeleteFlowResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    status: Schema_optionalKey(optionalRestJsonMember(Status)),
+  Struct({
+    flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(Status)),
   }),
 );
 
@@ -2214,7 +2292,7 @@ export type StopFlowResponseContent = typeof StopFlowResponseContent.Type;
 
 export const DeleteRouterInputResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(schemaPattern_4),
       name: Schema_String,
       state: RouterInputState,
@@ -2237,7 +2315,7 @@ export type StopRouterInputResponseContent =
 
 export const DeleteRouterNetworkInterfaceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(schemaPattern_5),
       name: Schema_String,
       state: RouterNetworkInterfaceState,
@@ -2249,7 +2327,7 @@ export type DeleteRouterNetworkInterfaceResponseContent =
 
 export const DeleteRouterOutputResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(schemaPattern_6),
       name: Schema_String,
       state: RouterOutputState,
@@ -2273,11 +2351,9 @@ export type StopRouterOutputResponseContent =
 
 export const DeregisterGatewayInstanceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      gatewayInstanceArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      instanceState: Schema_optionalKey(optionalRestJsonMember(InstanceState)),
+    Struct({
+      gatewayInstanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      instanceState: optionalKey(optionalRestJsonMember(InstanceState)),
     }),
   );
 
@@ -2285,23 +2361,23 @@ export type DeregisterGatewayInstanceResponseContent =
   typeof DeregisterGatewayInstanceResponseContent.Type;
 
 export const ListedGatewayInstance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     gatewayArn: Schema_String,
     gatewayInstanceArn: Schema_String,
     instanceId: Schema_String,
-    instanceState: Schema_optionalKey(optionalRestJsonMember(InstanceState)),
+    instanceState: optionalKey(optionalRestJsonMember(InstanceState)),
   }).annotate({ identifier: "ListedGatewayInstance" }),
 );
 
 export type ListedGatewayInstance = typeof ListedGatewayInstance.Type;
 
 export const ThumbnailDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     flowArn: Schema_String,
-    thumbnail: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    thumbnail: optionalKey(optionalRestJsonMember(Schema_String)),
     thumbnailMessages: Schema_Array(MessageDetail),
-    timecode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    timestamp: Schema_optionalKey(
+    timecode: optionalKey(optionalRestJsonMember(Schema_String)),
+    timestamp: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "ThumbnailDetails" }),
@@ -2311,11 +2387,11 @@ export type ThumbnailDetails = typeof ThumbnailDetails.Type;
 
 export const ListEntitlementsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      entitlements: Schema_optionalKey(
+    Struct({
+      entitlements: optionalKey(
         optionalRestJsonMember(Schema_Array(ListedEntitlement)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -2324,16 +2400,14 @@ export type ListEntitlementsResponseContent =
 
 export const TakeRouterInputResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       routedState: RouterOutputRoutedState,
       routerOutputArn: Schema_String.check(schemaPattern_6),
       routerOutputName: Schema_String,
-      routerInputArn: Schema_optionalKey(
+      routerInputArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
       ),
-      routerInputName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      routerInputName: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -2341,7 +2415,7 @@ export type TakeRouterInputResponseContent =
   typeof TakeRouterInputResponseContent.Type;
 
 export const UpdateBridgeStateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BridgeArn: Schema_String.check(schemaPattern),
     desiredState: DesiredState,
   }),
@@ -2351,9 +2425,9 @@ export type UpdateBridgeStateRequest = typeof UpdateBridgeStateRequest.Type;
 
 export const UpdateBridgeStateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      bridgeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      desiredState: Schema_optionalKey(optionalRestJsonMember(DesiredState)),
+    Struct({
+      bridgeArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      desiredState: optionalKey(optionalRestJsonMember(DesiredState)),
     }),
   );
 
@@ -2362,14 +2436,14 @@ export type UpdateBridgeStateResponseContent =
 
 export const UpdateBridgeNetworkOutputRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ipAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      networkName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      port: Schema_optionalKey(
+    Struct({
+      ipAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+      networkName: optionalKey(optionalRestJsonMember(Schema_String)),
+      port: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      protocol: Schema_optionalKey(optionalRestJsonMember(Protocol)),
-      ttl: Schema_optionalKey(
+      protocol: optionalKey(optionalRestJsonMember(Protocol)),
+      ttl: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "UpdateBridgeNetworkOutputRequest" }),
@@ -2380,7 +2454,7 @@ export type UpdateBridgeNetworkOutputRequest =
 
 export const AddBridgeNetworkOutputRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ipAddress: Schema_String,
       name: Schema_String,
       networkName: Schema_String,
@@ -2394,7 +2468,7 @@ export type AddBridgeNetworkOutputRequest =
   typeof AddBridgeNetworkOutputRequest.Type;
 
 export const BridgeNetworkOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ipAddress: Schema_String,
     name: Schema_String,
     networkName: Schema_String,
@@ -2408,11 +2482,11 @@ export type BridgeNetworkOutput = typeof BridgeNetworkOutput.Type;
 
 export const UpdateBridgeFlowSourceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(
+    Struct({
+      flowArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
       ),
-      flowVpcInterfaceAttachment: Schema_optionalKey(
+      flowVpcInterfaceAttachment: optionalKey(
         optionalRestJsonMember(VpcInterfaceAttachment),
       ),
     }).annotate({ identifier: "UpdateBridgeFlowSourceRequest" }),
@@ -2423,11 +2497,11 @@ export type UpdateBridgeFlowSourceRequest =
 
 export const UpdateGatewayBridgeSourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      bridgeArn: Schema_optionalKey(
+    Struct({
+      bridgeArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      vpcInterfaceAttachment: Schema_optionalKey(
+      vpcInterfaceAttachment: optionalKey(
         optionalRestJsonMember(VpcInterfaceAttachment),
       ),
     }).annotate({ identifier: "UpdateGatewayBridgeSourceRequest" }),
@@ -2437,9 +2511,9 @@ export type UpdateGatewayBridgeSourceRequest =
   typeof UpdateGatewayBridgeSourceRequest.Type;
 
 export const AddBridgeFlowSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     flowArn: Schema_String.check(schemaPattern_2),
-    flowVpcInterfaceAttachment: Schema_optionalKey(
+    flowVpcInterfaceAttachment: optionalKey(
       optionalRestJsonMember(VpcInterfaceAttachment),
     ),
     name: Schema_String,
@@ -2449,13 +2523,13 @@ export const AddBridgeFlowSourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AddBridgeFlowSourceRequest = typeof AddBridgeFlowSourceRequest.Type;
 
 export const BridgeFlowSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     flowArn: Schema_String,
-    flowVpcInterfaceAttachment: Schema_optionalKey(
+    flowVpcInterfaceAttachment: optionalKey(
       optionalRestJsonMember(VpcInterfaceAttachment),
     ),
     name: Schema_String,
-    outputArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    outputArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "BridgeFlowSource" }),
 );
 
@@ -2463,9 +2537,9 @@ export type BridgeFlowSource = typeof BridgeFlowSource.Type;
 
 export const SetGatewayBridgeSourceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       bridgeArn: Schema_String.check(schemaPattern),
-      vpcInterfaceAttachment: Schema_optionalKey(
+      vpcInterfaceAttachment: optionalKey(
         optionalRestJsonMember(VpcInterfaceAttachment),
       ),
     }).annotate({ identifier: "SetGatewayBridgeSourceRequest" }),
@@ -2475,9 +2549,9 @@ export type SetGatewayBridgeSourceRequest =
   typeof SetGatewayBridgeSourceRequest.Type;
 
 export const GatewayBridgeSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bridgeArn: Schema_String,
-    vpcInterfaceAttachment: Schema_optionalKey(
+    vpcInterfaceAttachment: optionalKey(
       optionalRestJsonMember(VpcInterfaceAttachment),
     ),
   }).annotate({ identifier: "GatewayBridgeSource" }),
@@ -2486,9 +2560,9 @@ export const GatewayBridgeSource = /* @__PURE__ */ initializeSchema(() =>
 export type GatewayBridgeSource = typeof GatewayBridgeSource.Type;
 
 export const SilentAudio = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    state: Schema_optionalKey(optionalRestJsonMember(State)),
-    thresholdSeconds: Schema_optionalKey(
+  Struct({
+    state: optionalKey(optionalRestJsonMember(State)),
+    thresholdSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "SilentAudio" }),
@@ -2497,9 +2571,9 @@ export const SilentAudio = /* @__PURE__ */ initializeSchema(() =>
 export type SilentAudio = typeof SilentAudio.Type;
 
 export const BlackFrames = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    state: Schema_optionalKey(optionalRestJsonMember(State)),
-    thresholdSeconds: Schema_optionalKey(
+  Struct({
+    state: optionalKey(optionalRestJsonMember(State)),
+    thresholdSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "BlackFrames" }),
@@ -2508,9 +2582,9 @@ export const BlackFrames = /* @__PURE__ */ initializeSchema(() =>
 export type BlackFrames = typeof BlackFrames.Type;
 
 export const FrozenFrames = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    state: Schema_optionalKey(optionalRestJsonMember(State)),
-    thresholdSeconds: Schema_optionalKey(
+  Struct({
+    state: optionalKey(optionalRestJsonMember(State)),
+    thresholdSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "FrozenFrames" }),
@@ -2518,73 +2592,10 @@ export const FrozenFrames = /* @__PURE__ */ initializeSchema(() =>
 
 export type FrozenFrames = typeof FrozenFrames.Type;
 
-export const Transport = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidrAllowList: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    maxBitrate: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    maxLatency: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    maxSyncBuffer: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    minLatency: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    protocol: Protocol,
-    remoteId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    senderControlPort: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    senderIpAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    smoothingLatency: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    sourceListenerAddress: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    sourceListenerPort: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ndiSpeedHqQuality: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    ndiProgramName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ndiSourceSettings: Schema_optionalKey(
-      optionalRestJsonMember(NdiSourceSettings),
-    ),
-    ndiOutputTimecodeSource: Schema_optionalKey(
-      optionalRestJsonMember(NdiOutputTimecodeSource),
-    ),
-    ndiAudioReferenceLevel: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.check(
-          Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-40).annotate({
-            expected: "a value greater than or equal to -40",
-          }),
-          Schema_isLessThanOrEqualTo(0).annotate({
-            expected: "a value less than or equal to 0",
-          }),
-        ),
-      ),
-    ),
-  }).annotate({ identifier: "Transport" }),
-);
-
-export type Transport = typeof Transport.Type;
-
 export const UpdateGatewayInstanceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      bridgePlacement: Schema_optionalKey(
-        optionalRestJsonMember(BridgePlacement),
-      ),
+    Struct({
+      bridgePlacement: optionalKey(optionalRestJsonMember(BridgePlacement)),
       GatewayInstanceArn: Schema_String.check(schemaPattern_11),
     }),
 );
@@ -2594,13 +2605,9 @@ export type UpdateGatewayInstanceRequest =
 
 export const UpdateGatewayInstanceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      bridgePlacement: Schema_optionalKey(
-        optionalRestJsonMember(BridgePlacement),
-      ),
-      gatewayInstanceArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+    Struct({
+      bridgePlacement: optionalKey(optionalRestJsonMember(BridgePlacement)),
+      gatewayInstanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2608,22 +2615,22 @@ export type UpdateGatewayInstanceResponseContent =
   typeof UpdateGatewayInstanceResponseContent.Type;
 
 export const VpcInterfaceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
-    networkInterfaceType: Schema_optionalKey(
+    networkInterfaceType: optionalKey(
       optionalRestJsonMember(NetworkInterfaceType),
     ),
     roleArn: Schema_String,
     securityGroupIds: Schema_Array(Schema_String),
     subnetId: Schema_String,
-    vpcInterfaceTags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
+    vpcInterfaceTags: optionalKey(optionalRestJsonMember(__mapOfString)),
   }).annotate({ identifier: "VpcInterfaceRequest" }),
 );
 
 export type VpcInterfaceRequest = typeof VpcInterfaceRequest.Type;
 
 export const VpcInterface = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     networkInterfaceIds: Schema_Array(Schema_String),
     networkInterfaceType: NetworkInterfaceType,
@@ -2636,15 +2643,15 @@ export const VpcInterface = /* @__PURE__ */ initializeSchema(() =>
 export type VpcInterface = typeof VpcInterface.Type;
 
 export const DestinationEndpointFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         regionNames: Schema_Array(Schema_String),
       }).annotate({ title: "regionNames" }),
-      Schema_Struct({
+      Struct({
         destinationTypes: Schema_Array(DestinationEndpointType),
       }).annotate({ title: "destinationTypes" }),
-      Schema_Struct({
+      Struct({
         nameContains: Schema_Array(Schema_String),
       }).annotate({ title: "nameContains" }),
     ],
@@ -2657,23 +2664,23 @@ export const DestinationEndpointFilter = /* @__PURE__ */ initializeSchema(() =>
 export type DestinationEndpointFilter = typeof DestinationEndpointFilter.Type;
 
 export const RouterInputFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         nameContains: Schema_Array(Schema_String),
       }).annotate({ title: "nameContains" }),
-      Schema_Struct({
+      Struct({
         regionNames: Schema_Array(Schema_String),
       }).annotate({ title: "regionNames" }),
-      Schema_Struct({
+      Struct({
         networkInterfaceArns: Schema_Array(
           Schema_String.check(schemaPattern_5),
         ),
       }).annotate({ title: "networkInterfaceArns" }),
-      Schema_Struct({
+      Struct({
         routingScopes: Schema_Array(RoutingScope),
       }).annotate({ title: "routingScopes" }),
-      Schema_Struct({
+      Struct({
         inputTypes: Schema_Array(RouterInputType),
       }).annotate({ title: "inputTypes" }),
     ],
@@ -2687,11 +2694,11 @@ export type RouterInputFilter = typeof RouterInputFilter.Type;
 
 export const RouterInputThumbnailDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       thumbnailMessages: Schema_Array(RouterInputMessage),
-      thumbnail: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      timecode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      timestamp: Schema_optionalKey(
+      thumbnail: optionalKey(optionalRestJsonMember(Schema_String)),
+      timecode: optionalKey(optionalRestJsonMember(Schema_String)),
+      timestamp: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
     }).annotate({ identifier: "RouterInputThumbnailDetails" }),
@@ -2702,7 +2709,7 @@ export type RouterInputThumbnailDetails =
 
 export const RouterInputDestinationEndpointAssociatedResourceDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       name: Schema_String,
       maximumBitrate: Schema_Number.check(Schema_isFinite()),
       state: RouterInputState,
@@ -2717,15 +2724,15 @@ export type RouterInputDestinationEndpointAssociatedResourceDetails =
 
 export const RouterNetworkInterfaceFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           regionNames: Schema_Array(Schema_String),
         }).annotate({ title: "regionNames" }),
-        Schema_Struct({
+        Struct({
           networkInterfaceTypes: Schema_Array(RouterNetworkInterfaceType),
         }).annotate({ title: "networkInterfaceTypes" }),
-        Schema_Struct({
+        Struct({
           nameContains: Schema_Array(Schema_String),
         }).annotate({ title: "nameContains" }),
       ],
@@ -2740,7 +2747,7 @@ export type RouterNetworkInterfaceFilter =
 
 export const ListedRouterNetworkInterface = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       name: Schema_String,
       arn: Schema_String.check(schemaPattern_5),
       id: Schema_String,
@@ -2758,26 +2765,26 @@ export type ListedRouterNetworkInterface =
   typeof ListedRouterNetworkInterface.Type;
 
 export const RouterOutputFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         regionNames: Schema_Array(Schema_String),
       }).annotate({ title: "regionNames" }),
-      Schema_Struct({
+      Struct({
         networkInterfaceArns: Schema_Array(
           Schema_String.check(schemaPattern_5),
         ),
       }).annotate({ title: "networkInterfaceArns" }),
-      Schema_Struct({
+      Struct({
         routingScopes: Schema_Array(RoutingScope),
       }).annotate({ title: "routingScopes" }),
-      Schema_Struct({
+      Struct({
         outputTypes: Schema_Array(RouterOutputType),
       }).annotate({ title: "outputTypes" }),
-      Schema_Struct({
+      Struct({
         routedInputArns: Schema_Array(Schema_String.check(schemaPattern_4)),
       }).annotate({ title: "routedInputArns" }),
-      Schema_Struct({
+      Struct({
         nameContains: Schema_Array(Schema_String),
       }).annotate({ title: "nameContains" }),
     ],
@@ -2791,7 +2798,7 @@ export type RouterOutputFilter = typeof RouterOutputFilter.Type;
 
 export const RouterOutputSourceEndpointAssociatedResourceDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       name: Schema_String,
       maximumBitrate: Schema_Number.check(Schema_isFinite()),
       state: RouterOutputState,
@@ -2805,15 +2812,15 @@ export type RouterOutputSourceEndpointAssociatedResourceDetails =
   typeof RouterOutputSourceEndpointAssociatedResourceDetails.Type;
 
 export const SourceEndpointFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         regionNames: Schema_Array(Schema_String),
       }).annotate({ title: "regionNames" }),
-      Schema_Struct({
+      Struct({
         sourceTypes: Schema_Array(SourceEndpointType),
       }).annotate({ title: "sourceTypes" }),
-      Schema_Struct({
+      Struct({
         nameContains: Schema_Array(Schema_String),
       }).annotate({ title: "nameContains" }),
     ],
@@ -2826,33 +2833,33 @@ export const SourceEndpointFilter = /* @__PURE__ */ initializeSchema(() =>
 export type SourceEndpointFilter = typeof SourceEndpointFilter.Type;
 
 export const FailoverConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    failoverMode: Schema_optionalKey(optionalRestJsonMember(FailoverMode)),
-    recoveryWindow: Schema_optionalKey(
+  Struct({
+    failoverMode: optionalKey(optionalRestJsonMember(FailoverMode)),
+    recoveryWindow: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sourcePriority: Schema_optionalKey(optionalRestJsonMember(SourcePriority)),
-    state: Schema_optionalKey(optionalRestJsonMember(State)),
+    sourcePriority: optionalKey(optionalRestJsonMember(SourcePriority)),
+    state: optionalKey(optionalRestJsonMember(State)),
   }).annotate({ identifier: "FailoverConfig" }),
 );
 
 export type FailoverConfig = typeof FailoverConfig.Type;
 
 export const UpdateFailoverConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    failoverMode: Schema_optionalKey(optionalRestJsonMember(FailoverMode)),
-    recoveryWindow: Schema_optionalKey(
+  Struct({
+    failoverMode: optionalKey(optionalRestJsonMember(FailoverMode)),
+    recoveryWindow: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sourcePriority: Schema_optionalKey(optionalRestJsonMember(SourcePriority)),
-    state: Schema_optionalKey(optionalRestJsonMember(State)),
+    sourcePriority: optionalKey(optionalRestJsonMember(SourcePriority)),
+    state: optionalKey(optionalRestJsonMember(State)),
   }).annotate({ identifier: "UpdateFailoverConfig" }),
 );
 
 export type UpdateFailoverConfig = typeof UpdateFailoverConfig.Type;
 
 export const ListedBridge = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bridgeArn: Schema_String,
     bridgeState: BridgeState,
     bridgeType: Schema_String,
@@ -2864,7 +2871,7 @@ export const ListedBridge = /* @__PURE__ */ initializeSchema(() =>
 export type ListedBridge = typeof ListedBridge.Type;
 
 export const AddMaintenance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     maintenanceDay: MaintenanceDay,
     maintenanceStartHour: Schema_String,
   }).annotate({ identifier: "AddMaintenance" }),
@@ -2873,45 +2880,39 @@ export const AddMaintenance = /* @__PURE__ */ initializeSchema(() =>
 export type AddMaintenance = typeof AddMaintenance.Type;
 
 export const UpdateMaintenance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maintenanceDay: Schema_optionalKey(optionalRestJsonMember(MaintenanceDay)),
-    maintenanceScheduledDate: Schema_optionalKey(
+  Struct({
+    maintenanceDay: optionalKey(optionalRestJsonMember(MaintenanceDay)),
+    maintenanceScheduledDate: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    maintenanceStartHour: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    maintenanceStartHour: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "UpdateMaintenance" }),
 );
 
 export type UpdateMaintenance = typeof UpdateMaintenance.Type;
 
 export const Maintenance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maintenanceDay: Schema_optionalKey(optionalRestJsonMember(MaintenanceDay)),
-    maintenanceDeadline: Schema_optionalKey(
+  Struct({
+    maintenanceDay: optionalKey(optionalRestJsonMember(MaintenanceDay)),
+    maintenanceDeadline: optionalKey(optionalRestJsonMember(Schema_String)),
+    maintenanceScheduledDate: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    maintenanceScheduledDate: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    maintenanceStartHour: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    maintenanceStartHour: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Maintenance" }),
 );
 
 export type Maintenance = typeof Maintenance.Type;
 
 export const BlackFramesConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     state: ContentQualityAnalysisState,
     thresholdSeconds: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(10).annotate({
+      isGreaterThanOrEqualTo(10).annotate({
         expected: "a value greater than or equal to 10",
       }),
-      Schema_isLessThanOrEqualTo(60).annotate({
+      isLessThanOrEqualTo(60).annotate({
         expected: "a value less than or equal to 60",
       }),
     ),
@@ -2921,14 +2922,14 @@ export const BlackFramesConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type BlackFramesConfiguration = typeof BlackFramesConfiguration.Type;
 
 export const FrozenFramesConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     state: ContentQualityAnalysisState,
     thresholdSeconds: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(10).annotate({
+      isGreaterThanOrEqualTo(10).annotate({
         expected: "a value greater than or equal to 10",
       }),
-      Schema_isLessThanOrEqualTo(60).annotate({
+      isLessThanOrEqualTo(60).annotate({
         expected: "a value less than or equal to 60",
       }),
     ),
@@ -2938,14 +2939,14 @@ export const FrozenFramesConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type FrozenFramesConfiguration = typeof FrozenFramesConfiguration.Type;
 
 export const SilentAudioConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     state: ContentQualityAnalysisState,
     thresholdSeconds: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(10).annotate({
+      isGreaterThanOrEqualTo(10).annotate({
         expected: "a value greater than or equal to 10",
       }),
-      Schema_isLessThanOrEqualTo(60).annotate({
+      isLessThanOrEqualTo(60).annotate({
         expected: "a value less than or equal to 60",
       }),
     ),
@@ -2955,10 +2956,10 @@ export const SilentAudioConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type SilentAudioConfiguration = typeof SilentAudioConfiguration.Type;
 
 export const NdiConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ndiState: Schema_optionalKey(optionalRestJsonMember(NdiState)),
-    machineName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ndiDiscoveryServers: Schema_optionalKey(
+  Struct({
+    ndiState: optionalKey(optionalRestJsonMember(NdiState)),
+    machineName: optionalKey(optionalRestJsonMember(Schema_String)),
+    ndiDiscoveryServers: optionalKey(
       optionalRestJsonMember(Schema_Array(NdiDiscoveryServerConfig)),
     ),
   }).annotate({ identifier: "NdiConfig" }),
@@ -2967,11 +2968,9 @@ export const NdiConfig = /* @__PURE__ */ initializeSchema(() =>
 export type NdiConfig = typeof NdiConfig.Type;
 
 export const EncodingConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    encodingProfile: Schema_optionalKey(
-      optionalRestJsonMember(EncodingProfile),
-    ),
-    videoMaxBitrate: Schema_optionalKey(
+  Struct({
+    encodingProfile: optionalKey(optionalRestJsonMember(EncodingProfile)),
+    videoMaxBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "EncodingConfig" }),
@@ -2980,13 +2979,13 @@ export const EncodingConfig = /* @__PURE__ */ initializeSchema(() =>
 export type EncodingConfig = typeof EncodingConfig.Type;
 
 export const Gateway = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     egressCidrBlocks: Schema_Array(Schema_String),
     gatewayArn: Schema_String,
-    gatewayMessages: Schema_optionalKey(
+    gatewayMessages: optionalKey(
       optionalRestJsonMember(Schema_Array(MessageDetail)),
     ),
-    gatewayState: Schema_optionalKey(optionalRestJsonMember(GatewayState)),
+    gatewayState: optionalKey(optionalRestJsonMember(GatewayState)),
     name: Schema_String,
     networks: Schema_Array(GatewayNetwork),
   }).annotate({ identifier: "Gateway" }),
@@ -2995,7 +2994,7 @@ export const Gateway = /* @__PURE__ */ initializeSchema(() =>
 export type Gateway = typeof Gateway.Type;
 
 export const ListedGateway = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     gatewayArn: Schema_String,
     gatewayState: GatewayState,
     name: Schema_String,
@@ -3004,22 +3003,14 @@ export const ListedGateway = /* @__PURE__ */ initializeSchema(() =>
 
 export type ListedGateway = typeof ListedGateway.Type;
 
-export const FabricConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    recoveryLatencyMode: FabricLatencyMode,
-  }).annotate({ identifier: "FabricConfiguration" }),
-);
-
-export type FabricConfiguration = typeof FabricConfiguration.Type;
-
 export const GatewayInstance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bridgePlacement: BridgePlacement,
     connectionStatus: ConnectionStatus,
     gatewayArn: Schema_String,
     gatewayInstanceArn: Schema_String,
     instanceId: Schema_String,
-    instanceMessages: Schema_optionalKey(
+    instanceMessages: optionalKey(
       optionalRestJsonMember(Schema_Array(MessageDetail)),
     ),
     instanceState: InstanceState,
@@ -3030,20 +3021,18 @@ export const GatewayInstance = /* @__PURE__ */ initializeSchema(() =>
 export type GatewayInstance = typeof GatewayInstance.Type;
 
 export const ListedDestinationEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String.check(
-      Schema_isMinCodePoints(64),
-      Schema_isMaxCodePoints(128),
+      isMinCodePoints(64),
+      isMaxCodePoints(128),
       schemaPattern_3,
     ),
     id: Schema_String,
     destinationType: DestinationEndpointType,
     regionName: Schema_String,
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    availabilityZoneId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+    availabilityZoneId: optionalKey(optionalRestJsonMember(Schema_String)),
     createdAt: Schema_String.annotate({ format: "date-time" }),
     updatedAt: Schema_String.annotate({ format: "date-time" }),
     lifecycleManagement: EndpointLifecycle,
@@ -3052,41 +3041,35 @@ export const ListedDestinationEndpoint = /* @__PURE__ */ initializeSchema(() =>
     resourceShareState: ResourceShareState,
     registrationState: DestinationEndpointRegistrationState,
     connectionState: DestinationEndpointConnectionState,
-    decryptionType: Schema_optionalKey(
-      optionalRestJsonMember(EndpointEncryptionType),
-    ),
-    connectedSource: Schema_optionalKey(
+    decryptionType: optionalKey(optionalRestJsonMember(EndpointEncryptionType)),
+    connectedSource: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(64),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(64),
+          isMaxCodePoints(128),
           schemaPattern_7,
         ),
       ),
     ),
-    associatedResourceArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    associatedResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ListedDestinationEndpoint" }),
 );
 
 export type ListedDestinationEndpoint = typeof ListedDestinationEndpoint.Type;
 
 export const ListedSourceEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String.check(
-      Schema_isMinCodePoints(64),
-      Schema_isMaxCodePoints(128),
+      isMinCodePoints(64),
+      isMaxCodePoints(128),
       schemaPattern_7,
     ),
     id: Schema_String,
     sourceType: SourceEndpointType,
     regionName: Schema_String,
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    availabilityZoneId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+    availabilityZoneId: optionalKey(optionalRestJsonMember(Schema_String)),
     createdAt: Schema_String.annotate({ format: "date-time" }),
     updatedAt: Schema_String.annotate({ format: "date-time" }),
     lifecycleManagement: EndpointLifecycle,
@@ -3095,20 +3078,16 @@ export const ListedSourceEndpoint = /* @__PURE__ */ initializeSchema(() =>
     resourceShareState: ResourceShareState,
     registrationState: SourceEndpointRegistrationState,
     connectionState: SourceEndpointConnectionState,
-    encryptionType: Schema_optionalKey(
-      optionalRestJsonMember(EndpointEncryptionType),
-    ),
+    encryptionType: optionalKey(optionalRestJsonMember(EndpointEncryptionType)),
     connectedDestinationCount: Schema_Number.check(Schema_isFinite()),
-    associatedResourceArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    associatedResourceArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ListedSourceEndpoint" }),
 );
 
 export type ListedSourceEndpoint = typeof ListedSourceEndpoint.Type;
 
 export const OwnedResourceShareDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     shareState: ResourceShareState,
   }).annotate({ identifier: "OwnedResourceShareDetails" }),
 );
@@ -3116,9 +3095,9 @@ export const OwnedResourceShareDetails = /* @__PURE__ */ initializeSchema(() =>
 export type OwnedResourceShareDetails = typeof OwnedResourceShareDetails.Type;
 
 export const MaintenanceSchedule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         window: WindowMaintenanceSchedule,
       }).annotate({ title: "window" }),
     ],
@@ -3132,16 +3111,16 @@ export type MaintenanceSchedule = typeof MaintenanceSchedule.Type;
 
 export const UpdateBridgeNetworkSourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      multicastIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      multicastSourceSettings: Schema_optionalKey(
+    Struct({
+      multicastIp: optionalKey(optionalRestJsonMember(Schema_String)),
+      multicastSourceSettings: optionalKey(
         optionalRestJsonMember(MulticastSourceSettings),
       ),
-      networkName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      port: Schema_optionalKey(
+      networkName: optionalKey(optionalRestJsonMember(Schema_String)),
+      port: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      protocol: Schema_optionalKey(optionalRestJsonMember(Protocol)),
+      protocol: optionalKey(optionalRestJsonMember(Protocol)),
     }).annotate({ identifier: "UpdateBridgeNetworkSourceRequest" }),
   );
 
@@ -3150,9 +3129,9 @@ export type UpdateBridgeNetworkSourceRequest =
 
 export const AddBridgeNetworkSourceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       multicastIp: Schema_String,
-      multicastSourceSettings: Schema_optionalKey(
+      multicastSourceSettings: optionalKey(
         optionalRestJsonMember(MulticastSourceSettings),
       ),
       name: Schema_String,
@@ -3166,9 +3145,9 @@ export type AddBridgeNetworkSourceRequest =
   typeof AddBridgeNetworkSourceRequest.Type;
 
 export const BridgeNetworkSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     multicastIp: Schema_String,
-    multicastSourceSettings: Schema_optionalKey(
+    multicastSourceSettings: optionalKey(
       optionalRestJsonMember(MulticastSourceSettings),
     ),
     name: Schema_String,
@@ -3181,54 +3160,54 @@ export const BridgeNetworkSource = /* @__PURE__ */ initializeSchema(() =>
 export type BridgeNetworkSource = typeof BridgeNetworkSource.Type;
 
 export const UpdateEncryption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    algorithm: Schema_optionalKey(optionalRestJsonMember(Algorithm)),
-    constantInitializationVector: Schema_optionalKey(
+  Struct({
+    algorithm: optionalKey(optionalRestJsonMember(Algorithm)),
+    constantInitializationVector: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    deviceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    keyType: Schema_optionalKey(optionalRestJsonMember(KeyType)),
-    region: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    roleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    secretArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    deviceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    keyType: optionalKey(optionalRestJsonMember(KeyType)),
+    region: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    roleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    secretArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    url: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "UpdateEncryption" }),
 );
 
 export type UpdateEncryption = typeof UpdateEncryption.Type;
 
 export const Encryption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    algorithm: Schema_optionalKey(optionalRestJsonMember(Algorithm)),
-    constantInitializationVector: Schema_optionalKey(
+  Struct({
+    algorithm: optionalKey(optionalRestJsonMember(Algorithm)),
+    constantInitializationVector: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    deviceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    keyType: Schema_optionalKey(optionalRestJsonMember(KeyType)),
-    region: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    deviceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    keyType: optionalKey(optionalRestJsonMember(KeyType)),
+    region: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceId: optionalKey(optionalRestJsonMember(Schema_String)),
     roleArn: Schema_String,
-    secretArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    secretArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    url: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Encryption" }),
 );
 
 export type Encryption = typeof Encryption.Type;
 
 export const RouterOutputStreamDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         standard: StandardRouterOutputStreamDetails,
       }).annotate({ title: "standard" }),
-      Schema_Struct({
+      Struct({
         mediaConnectFlow: MediaConnectFlowRouterOutputStreamDetails,
       }).annotate({ title: "mediaConnectFlow" }),
-      Schema_Struct({
+      Struct({
         mediaLiveInput: MediaLiveInputRouterOutputStreamDetails,
       }).annotate({ title: "mediaLiveInput" }),
-      Schema_Struct({
+      Struct({
         sourceEndpoint: SourceEndpointRouterOutputStreamDetails,
       }).annotate({ title: "sourceEndpoint" }),
     ],
@@ -3241,7 +3220,7 @@ export const RouterOutputStreamDetails = /* @__PURE__ */ initializeSchema(() =>
 export type RouterOutputStreamDetails = typeof RouterOutputStreamDetails.Type;
 
 export const SrtDecryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     encryptionKey: SecretsManagerEncryptionKeyConfiguration,
   }).annotate({ identifier: "SrtDecryptionConfiguration" }),
 );
@@ -3249,7 +3228,7 @@ export const SrtDecryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type SrtDecryptionConfiguration = typeof SrtDecryptionConfiguration.Type;
 
 export const SrtEncryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     encryptionKey: SecretsManagerEncryptionKeyConfiguration,
   }).annotate({ identifier: "SrtEncryptionConfiguration" }),
 );
@@ -3258,12 +3237,12 @@ export type SrtEncryptionConfiguration = typeof SrtEncryptionConfiguration.Type;
 
 export const RouterInputTransitEncryptionKeyConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           secretsManager: SecretsManagerEncryptionKeyConfiguration,
         }).annotate({ title: "secretsManager" }),
-        Schema_Struct({
+        Struct({
           automatic: AutomaticEncryptionKeyConfiguration,
         }).annotate({ title: "automatic" }),
       ],
@@ -3278,12 +3257,12 @@ export type RouterInputTransitEncryptionKeyConfiguration =
 
 export const FlowTransitEncryptionKeyConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           secretsManager: SecretsManagerEncryptionKeyConfiguration,
         }).annotate({ title: "secretsManager" }),
-        Schema_Struct({
+        Struct({
           automatic: AutomaticEncryptionKeyConfiguration,
         }).annotate({ title: "automatic" }),
       ],
@@ -3298,12 +3277,12 @@ export type FlowTransitEncryptionKeyConfiguration =
 
 export const MediaLiveTransitEncryptionKeyConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           secretsManager: SecretsManagerEncryptionKeyConfiguration,
         }).annotate({ title: "secretsManager" }),
-        Schema_Struct({
+        Struct({
           automatic: AutomaticEncryptionKeyConfiguration,
         }).annotate({ title: "automatic" }),
       ],
@@ -3318,7 +3297,7 @@ export type MediaLiveTransitEncryptionKeyConfiguration =
 
 export const PreferredDayTimeMaintenanceConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       day: Day,
       time: Schema_String,
     }).annotate({ identifier: "PreferredDayTimeMaintenanceConfiguration" }),
@@ -3329,10 +3308,10 @@ export type PreferredDayTimeMaintenanceConfiguration =
 
 export const PublicRouterNetworkInterfaceConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       allowRules: Schema_Array(PublicRouterNetworkInterfaceRule).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
+        isMinLength(0),
+        isMaxLength(10),
       ),
     }).annotate({ identifier: "PublicRouterNetworkInterfaceConfiguration" }),
   );
@@ -3340,9 +3319,29 @@ export const PublicRouterNetworkInterfaceConfiguration =
 export type PublicRouterNetworkInterfaceConfiguration =
   typeof PublicRouterNetworkInterfaceConfiguration.Type;
 
+export const FabricSwitchingConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union(
+      [
+        Struct({
+          immediate: ImmediateFabricSwitchingConfiguration,
+        }).annotate({ title: "immediate" }),
+        Struct({
+          keyFrame: KeyFrameFabricSwitchingConfiguration,
+        }).annotate({ title: "keyFrame" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "FabricSwitchingConfiguration" }),
+);
+
+export type FabricSwitchingConfiguration =
+  typeof FabricSwitchingConfiguration.Type;
+
 export const ResourceSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    reservedBitrate: Schema_optionalKey(
+  Struct({
+    reservedBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     resourceType: ResourceType,
@@ -3352,28 +3351,28 @@ export const ResourceSpecification = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceSpecification = typeof ResourceSpecification.Type;
 
 export const FmtpRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channelOrder: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    colorimetry: Schema_optionalKey(optionalRestJsonMember(Colorimetry)),
-    exactFramerate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    par: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    range: Schema_optionalKey(optionalRestJsonMember(Range)),
-    scanMode: Schema_optionalKey(optionalRestJsonMember(ScanMode)),
-    tcs: Schema_optionalKey(optionalRestJsonMember(Tcs)),
+  Struct({
+    channelOrder: optionalKey(optionalRestJsonMember(Schema_String)),
+    colorimetry: optionalKey(optionalRestJsonMember(Colorimetry)),
+    exactFramerate: optionalKey(optionalRestJsonMember(Schema_String)),
+    par: optionalKey(optionalRestJsonMember(Schema_String)),
+    range: optionalKey(optionalRestJsonMember(Range)),
+    scanMode: optionalKey(optionalRestJsonMember(ScanMode)),
+    tcs: optionalKey(optionalRestJsonMember(Tcs)),
   }).annotate({ identifier: "FmtpRequest" }),
 );
 
 export type FmtpRequest = typeof FmtpRequest.Type;
 
 export const Fmtp = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channelOrder: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    colorimetry: Schema_optionalKey(optionalRestJsonMember(Colorimetry)),
-    exactFramerate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    par: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    range: Schema_optionalKey(optionalRestJsonMember(Range)),
-    scanMode: Schema_optionalKey(optionalRestJsonMember(ScanMode)),
-    tcs: Schema_optionalKey(optionalRestJsonMember(Tcs)),
+  Struct({
+    channelOrder: optionalKey(optionalRestJsonMember(Schema_String)),
+    colorimetry: optionalKey(optionalRestJsonMember(Colorimetry)),
+    exactFramerate: optionalKey(optionalRestJsonMember(Schema_String)),
+    par: optionalKey(optionalRestJsonMember(Schema_String)),
+    range: optionalKey(optionalRestJsonMember(Range)),
+    scanMode: optionalKey(optionalRestJsonMember(ScanMode)),
+    tcs: optionalKey(optionalRestJsonMember(Tcs)),
   }).annotate({ identifier: "Fmtp" }),
 );
 
@@ -3381,7 +3380,7 @@ export type Fmtp = typeof Fmtp.Type;
 
 export const DestinationConfigurationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       destinationIp: Schema_String,
       destinationPort: Schema_Number.check(Schema_isFinite()),
       interface: InterfaceRequest,
@@ -3392,7 +3391,7 @@ export type DestinationConfigurationRequest =
   typeof DestinationConfigurationRequest.Type;
 
 export const InputConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     inputPort: Schema_Number.check(Schema_isFinite()),
     interface: InterfaceRequest,
   }).annotate({ identifier: "InputConfigurationRequest" }),
@@ -3401,7 +3400,7 @@ export const InputConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
 export type InputConfigurationRequest = typeof InputConfigurationRequest.Type;
 
 export const EncodingParametersRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     compressionFactor: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -3412,7 +3411,7 @@ export const EncodingParametersRequest = /* @__PURE__ */ initializeSchema(() =>
 export type EncodingParametersRequest = typeof EncodingParametersRequest.Type;
 
 export const EncodingParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     compressionFactor: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -3422,8 +3421,28 @@ export const EncodingParameters = /* @__PURE__ */ initializeSchema(() =>
 
 export type EncodingParameters = typeof EncodingParameters.Type;
 
+export const RtmpPushNamingConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union(
+      [
+        Struct({
+          manual: ManualRtmpPushNamingConfiguration,
+        }).annotate({ title: "manual" }),
+        Struct({
+          automatic: AutomaticRtmpPushNamingConfiguration,
+        }).annotate({ title: "automatic" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "RtmpPushNamingConfiguration" }),
+);
+
+export type RtmpPushNamingConfiguration =
+  typeof RtmpPushNamingConfiguration.Type;
+
 export const DestinationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     destinationIp: Schema_String,
     destinationPort: Schema_Number.check(Schema_isFinite()),
     interface: Interface,
@@ -3434,7 +3453,7 @@ export const DestinationConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type DestinationConfiguration = typeof DestinationConfiguration.Type;
 
 export const InputConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     inputIp: Schema_String,
     inputPort: Schema_Number.check(Schema_isFinite()),
     interface: Interface,
@@ -3443,10 +3462,20 @@ export const InputConfiguration = /* @__PURE__ */ initializeSchema(() =>
 
 export type InputConfiguration = typeof InputConfiguration.Type;
 
+export const RtmpPushSourceSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    applicationName: Schema_String,
+    streamName: Schema_String,
+    namingType: RtmpPushNamingType,
+  }).annotate({ identifier: "RtmpPushSourceSettings" }),
+);
+
+export type RtmpPushSourceSettings = typeof RtmpPushSourceSettings.Type;
+
 export const SecretsManagerEndpointEncryptionConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      encryptionSecretType: Schema_optionalKey(
+    Struct({
+      encryptionSecretType: optionalKey(
         optionalRestJsonMember(EndpointEncryptionSecretType),
       ),
       encryptionSecret: EndpointEncryptionSecretConfiguration,
@@ -3460,28 +3489,28 @@ export type SecretsManagerEndpointEncryptionConfiguration =
 
 export const SrtListenerStandardDestinationEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationAddress: Schema_String,
       destinationIngestPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(65531).annotate({
+        isLessThanOrEqualTo(65531).annotate({
           expected: "a value less than or equal to 65531",
         }),
       ),
       minimumLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
-      streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      encryptionPassphrase: Schema_optionalKey(
+      streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+      encryptionPassphrase: optionalKey(
         optionalRestJsonMember(EndpointEncryptionSecretConfiguration),
       ),
     }).annotate({
@@ -3494,26 +3523,26 @@ export type SrtListenerStandardDestinationEndpointConfiguration =
 
 export const SrtCallerStandardDestinationEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       sourceListenerPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(3000).annotate({
+        isGreaterThanOrEqualTo(3000).annotate({
           expected: "a value greater than or equal to 3000",
         }),
-        Schema_isLessThanOrEqualTo(30000).annotate({
+        isLessThanOrEqualTo(30000).annotate({
           expected: "a value less than or equal to 30000",
         }),
       ),
       minimumLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
-      encryptionPassphrase: Schema_optionalKey(
+      encryptionPassphrase: optionalKey(
         optionalRestJsonMember(EndpointEncryptionSecretConfiguration),
       ),
     }).annotate({
@@ -3526,28 +3555,28 @@ export type SrtCallerStandardDestinationEndpointConfiguration =
 
 export const SrtListenerStandardSourceEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       sourceListenerPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1024).annotate({
+        isGreaterThanOrEqualTo(1024).annotate({
           expected: "a value greater than or equal to 1024",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
       sourceAddress: Schema_String,
       minimumLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
-      streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      encryptionPassphrase: Schema_optionalKey(
+      streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+      encryptionPassphrase: optionalKey(
         optionalRestJsonMember(EndpointEncryptionSecretConfiguration),
       ),
     }).annotate({
@@ -3560,26 +3589,26 @@ export type SrtListenerStandardSourceEndpointConfiguration =
 
 export const SrtCallerStandardSourceEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationIngestPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(3000).annotate({
+        isGreaterThanOrEqualTo(3000).annotate({
           expected: "a value greater than or equal to 3000",
         }),
-        Schema_isLessThanOrEqualTo(30000).annotate({
+        isLessThanOrEqualTo(30000).annotate({
           expected: "a value less than or equal to 30000",
         }),
       ),
       minimumLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
-      encryptionPassphrase: Schema_optionalKey(
+      encryptionPassphrase: optionalKey(
         optionalRestJsonMember(EndpointEncryptionSecretConfiguration),
       ),
     }).annotate({ identifier: "SrtCallerStandardSourceEndpointConfiguration" }),
@@ -3588,20 +3617,32 @@ export const SrtCallerStandardSourceEndpointConfiguration =
 export type SrtCallerStandardSourceEndpointConfiguration =
   typeof SrtCallerStandardSourceEndpointConfiguration.Type;
 
-export const FailoverRouterInputStreamDetails =
+export const StandardRouterInputStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      sourceIndexZeroStreamDetails: FailoverRouterInputIndexedStreamDetails,
-      sourceIndexOneStreamDetails: FailoverRouterInputIndexedStreamDetails,
-    }).annotate({ identifier: "FailoverRouterInputStreamDetails" }),
+    Struct({
+      sourceIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+      rtmpPush: optionalKey(optionalRestJsonMember(RtmpPushStreamDetails)),
+    }).annotate({ identifier: "StandardRouterInputStreamDetails" }),
   );
 
-export type FailoverRouterInputStreamDetails =
-  typeof FailoverRouterInputStreamDetails.Type;
+export type StandardRouterInputStreamDetails =
+  typeof StandardRouterInputStreamDetails.Type;
+
+export const FailoverRouterInputIndexedStreamDetails =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      sourceIndex: Schema_Number.check(Schema_isFinite()),
+      sourceIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+      rtmpPush: optionalKey(optionalRestJsonMember(RtmpPushStreamDetails)),
+    }).annotate({ identifier: "FailoverRouterInputIndexedStreamDetails" }),
+  );
+
+export type FailoverRouterInputIndexedStreamDetails =
+  typeof FailoverRouterInputIndexedStreamDetails.Type;
 
 export const MergeRouterInputStreamDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       sourceIndexZeroStreamDetails: MergeRouterInputIndexedStreamDetails,
       sourceIndexOneStreamDetails: MergeRouterInputIndexedStreamDetails,
     }).annotate({ identifier: "MergeRouterInputStreamDetails" }),
@@ -3610,19 +3651,144 @@ export const MergeRouterInputStreamDetails = /* @__PURE__ */ initializeSchema(
 export type MergeRouterInputStreamDetails =
   typeof MergeRouterInputStreamDetails.Type;
 
+export const TransportStreamIdConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union(
+      [
+        Struct({
+          passthrough: Passthrough,
+        }).annotate({ title: "passthrough" }),
+        Struct({
+          set: Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(0).annotate({
+              expected: "a value greater than or equal to 0",
+            }),
+            isLessThanOrEqualTo(65535).annotate({
+              expected: "a value less than or equal to 65535",
+            }),
+          ),
+        }).annotate({ title: "set" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "TransportStreamIdConfiguration" }),
+);
+
+export type TransportStreamIdConfiguration =
+  typeof TransportStreamIdConfiguration.Type;
+
+export const ProgramNumberConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        passthrough: Passthrough,
+      }).annotate({ title: "passthrough" }),
+      Struct({
+        set: Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(65535).annotate({
+            expected: "a value less than or equal to 65535",
+          }),
+        ),
+      }).annotate({ title: "set" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "ProgramNumberConfiguration" }),
+);
+
+export type ProgramNumberConfiguration = typeof ProgramNumberConfiguration.Type;
+
+export const ProgramMapTablePidConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union(
+      [
+        Struct({
+          passthrough: Passthrough,
+        }).annotate({ title: "passthrough" }),
+        Struct({
+          set: Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(32).annotate({
+              expected: "a value greater than or equal to 32",
+            }),
+            isLessThanOrEqualTo(8190).annotate({
+              expected: "a value less than or equal to 8190",
+            }),
+          ),
+        }).annotate({ title: "set" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "ProgramMapTablePidConfiguration" }),
+);
+
+export type ProgramMapTablePidConfiguration =
+  typeof ProgramMapTablePidConfiguration.Type;
+
+export const ProgramClockReferencePidConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union(
+      [
+        Struct({
+          passthrough: Passthrough,
+        }).annotate({ title: "passthrough" }),
+        Struct({
+          set: Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(32).annotate({
+              expected: "a value greater than or equal to 32",
+            }),
+            isLessThanOrEqualTo(8190).annotate({
+              expected: "a value less than or equal to 8190",
+            }),
+          ),
+        }).annotate({ title: "set" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "ProgramClockReferencePidConfiguration" }),
+  );
+
+export type ProgramClockReferencePidConfiguration =
+  typeof ProgramClockReferencePidConfiguration.Type;
+
+export const TlsEncryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        public: PublicTlsEncryptionConfiguration,
+      }).annotate({ title: "public" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "TlsEncryptionConfiguration" }),
+);
+
+export type TlsEncryptionConfiguration = typeof TlsEncryptionConfiguration.Type;
+
 export const RtpRouterInputConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       port: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(3000).annotate({
+        isGreaterThanOrEqualTo(3000).annotate({
           expected: "a value greater than or equal to 3000",
         }),
-        Schema_isLessThanOrEqualTo(30000).annotate({
+        isLessThanOrEqualTo(30000).annotate({
           expected: "a value less than or equal to 30000",
         }),
       ),
-      forwardErrorCorrection: Schema_optionalKey(
+      forwardErrorCorrection: optionalKey(
         optionalRestJsonMember(ForwardErrorCorrectionState),
       ),
     }).annotate({ identifier: "RtpRouterInputConfiguration" }),
@@ -3633,18 +3799,18 @@ export type RtpRouterInputConfiguration =
 
 export const RtpRouterOutputConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       destinationAddress: Schema_String,
       destinationPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1024).annotate({
+        isGreaterThanOrEqualTo(1024).annotate({
           expected: "a value greater than or equal to 1024",
         }),
-        Schema_isLessThanOrEqualTo(65531).annotate({
+        isLessThanOrEqualTo(65531).annotate({
           expected: "a value less than or equal to 65531",
         }),
       ),
-      forwardErrorCorrection: Schema_optionalKey(
+      forwardErrorCorrection: optionalKey(
         optionalRestJsonMember(ForwardErrorCorrectionState),
       ),
     }).annotate({ identifier: "RtpRouterOutputConfiguration" }),
@@ -3655,14 +3821,14 @@ export type RtpRouterOutputConfiguration =
 
 export const RtpStandardDestinationEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationAddress: Schema_String,
       destinationIngestPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1024).annotate({
+        isGreaterThanOrEqualTo(1024).annotate({
           expected: "a value greater than or equal to 1024",
         }),
-        Schema_isLessThanOrEqualTo(65531).annotate({
+        isLessThanOrEqualTo(65531).annotate({
           expected: "a value less than or equal to 65531",
         }),
       ),
@@ -3675,13 +3841,13 @@ export type RtpStandardDestinationEndpointConfiguration =
 
 export const RtpStandardSourceEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationIngestPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(3000).annotate({
+        isGreaterThanOrEqualTo(3000).annotate({
           expected: "a value greater than or equal to 3000",
         }),
-        Schema_isLessThanOrEqualTo(30000).annotate({
+        isLessThanOrEqualTo(30000).annotate({
           expected: "a value less than or equal to 30000",
         }),
       ),
@@ -3693,12 +3859,12 @@ export type RtpStandardSourceEndpointConfiguration =
   typeof RtpStandardSourceEndpointConfiguration.Type;
 
 export const ColorInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    colorimetry: Schema_optionalKey(optionalRestJsonMember(VideoColorimetry)),
-    transferCharacteristics: Schema_optionalKey(
+  Struct({
+    colorimetry: optionalKey(optionalRestJsonMember(VideoColorimetry)),
+    transferCharacteristics: optionalKey(
       optionalRestJsonMember(VideoTransferCharacteristics),
     ),
-    matrixCoefficients: Schema_optionalKey(
+    matrixCoefficients: optionalKey(
       optionalRestJsonMember(VideoMatrixCoefficients),
     ),
   }).annotate({ identifier: "ColorInformation" }),
@@ -3708,10 +3874,10 @@ export type ColorInformation = typeof ColorInformation.Type;
 
 export const PublicDestinationEndpointNetworkingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationAllowRules: Schema_Array(
         PublicDestinationEndpointNetworkingConfigurationAllowRule,
-      ).check(Schema_isMinLength(0), Schema_isMaxLength(10)),
+      ).check(isMinLength(0), isMaxLength(10)),
     }).annotate({
       identifier: "PublicDestinationEndpointNetworkingConfiguration",
     }),
@@ -3722,38 +3888,23 @@ export type PublicDestinationEndpointNetworkingConfiguration =
 
 export const PublicSourceEndpointNetworkingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       sourceAllowRules: Schema_Array(
         PublicSourceEndpointNetworkingConfigurationAllowRule,
-      ).check(Schema_isMinLength(0), Schema_isMaxLength(10)),
+      ).check(isMinLength(0), isMaxLength(10)),
     }).annotate({ identifier: "PublicSourceEndpointNetworkingConfiguration" }),
   );
 
 export type PublicSourceEndpointNetworkingConfiguration =
   typeof PublicSourceEndpointNetworkingConfiguration.Type;
 
-export const TlsEncryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        public: PublicTlsEncryptionConfiguration,
-      }).annotate({ title: "public" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "TlsEncryptionConfiguration" }),
-);
-
-export type TlsEncryptionConfiguration = typeof TlsEncryptionConfiguration.Type;
-
 export const ListGatewayInstancesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      instances: Schema_optionalKey(
+    Struct({
+      instances: optionalKey(
         optionalRestJsonMember(Schema_Array(ListedGatewayInstance)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3762,10 +3913,8 @@ export type ListGatewayInstancesResponseContent =
 
 export const DescribeFlowSourceThumbnailResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      thumbnailDetails: Schema_optionalKey(
-        optionalRestJsonMember(ThumbnailDetails),
-      ),
+    Struct({
+      thumbnailDetails: optionalKey(optionalRestJsonMember(ThumbnailDetails)),
     }),
   );
 
@@ -3773,9 +3922,9 @@ export type DescribeFlowSourceThumbnailResponseContent =
   typeof DescribeFlowSourceThumbnailResponseContent.Type;
 
 export const UpdateBridgeOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BridgeArn: Schema_String.check(schemaPattern),
-    networkOutput: Schema_optionalKey(
+    networkOutput: optionalKey(
       optionalRestJsonMember(UpdateBridgeNetworkOutputRequest),
     ),
     OutputName: Schema_String,
@@ -3785,8 +3934,8 @@ export const UpdateBridgeOutputRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateBridgeOutputRequest = typeof UpdateBridgeOutputRequest.Type;
 
 export const AddBridgeOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    networkOutput: Schema_optionalKey(
+  Struct({
+    networkOutput: optionalKey(
       optionalRestJsonMember(AddBridgeNetworkOutputRequest),
     ),
   }).annotate({ identifier: "AddBridgeOutputRequest" }),
@@ -3795,28 +3944,26 @@ export const AddBridgeOutputRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AddBridgeOutputRequest = typeof AddBridgeOutputRequest.Type;
 
 export const BridgeOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    flowOutput: Schema_optionalKey(optionalRestJsonMember(BridgeFlowOutput)),
-    networkOutput: Schema_optionalKey(
-      optionalRestJsonMember(BridgeNetworkOutput),
-    ),
+  Struct({
+    flowOutput: optionalKey(optionalRestJsonMember(BridgeFlowOutput)),
+    networkOutput: optionalKey(optionalRestJsonMember(BridgeNetworkOutput)),
   }).annotate({ identifier: "BridgeOutput" }),
 );
 
 export type BridgeOutput = typeof BridgeOutput.Type;
 
 export const AudioMonitoringSetting = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    silentAudio: Schema_optionalKey(optionalRestJsonMember(SilentAudio)),
+  Struct({
+    silentAudio: optionalKey(optionalRestJsonMember(SilentAudio)),
   }).annotate({ identifier: "AudioMonitoringSetting" }),
 );
 
 export type AudioMonitoringSetting = typeof AudioMonitoringSetting.Type;
 
 export const VideoMonitoringSetting = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    blackFrames: Schema_optionalKey(optionalRestJsonMember(BlackFrames)),
-    frozenFrames: Schema_optionalKey(optionalRestJsonMember(FrozenFrames)),
+  Struct({
+    blackFrames: optionalKey(optionalRestJsonMember(BlackFrames)),
+    frozenFrames: optionalKey(optionalRestJsonMember(FrozenFrames)),
   }).annotate({ identifier: "VideoMonitoringSetting" }),
 );
 
@@ -3824,7 +3971,7 @@ export type VideoMonitoringSetting = typeof VideoMonitoringSetting.Type;
 
 export const AddFlowVpcInterfacesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       FlowArn: Schema_String.check(schemaPattern_2),
       vpcInterfaces: Schema_Array(VpcInterfaceRequest),
     }),
@@ -3835,9 +3982,9 @@ export type AddFlowVpcInterfacesRequest =
 
 export const AddFlowVpcInterfacesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      vpcInterfaces: Schema_optionalKey(
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      vpcInterfaces: optionalKey(
         optionalRestJsonMember(Schema_Array(VpcInterface)),
       ),
     }),
@@ -3848,22 +3995,22 @@ export type AddFlowVpcInterfacesResponseContent =
 
 export const ListDestinationEndpointsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      filters: Schema_optionalKey(
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      filters: optionalKey(
         optionalRestJsonMember(Schema_Array(DestinationEndpointFilter)),
       ),
     }),
@@ -3873,22 +4020,22 @@ export type ListDestinationEndpointsRequest =
   typeof ListDestinationEndpointsRequest.Type;
 
 export const ListRouterInputsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    filters: Schema_optionalKey(
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    filters: optionalKey(
       optionalRestJsonMember(Schema_Array(RouterInputFilter)),
     ),
   }),
@@ -3898,7 +4045,7 @@ export type ListRouterInputsRequest = typeof ListRouterInputsRequest.Type;
 
 export const GetRouterInputThumbnailResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(schemaPattern_4),
       name: Schema_String,
       thumbnailDetails: RouterInputThumbnailDetails,
@@ -3910,12 +4057,12 @@ export type GetRouterInputThumbnailResponseContent =
 
 export const DestinationEndpointAssociatedResourceDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           standard: StandardDestinationEndpointAssociatedResourceDetails,
         }).annotate({ title: "standard" }),
-        Schema_Struct({
+        Struct({
           routerInput: RouterInputDestinationEndpointAssociatedResourceDetails,
         }).annotate({ title: "routerInput" }),
       ],
@@ -3930,22 +4077,22 @@ export type DestinationEndpointAssociatedResourceDetails =
 
 export const ListRouterNetworkInterfacesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      filters: Schema_optionalKey(
+      NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      filters: optionalKey(
         optionalRestJsonMember(Schema_Array(RouterNetworkInterfaceFilter)),
       ),
     }),
@@ -3956,9 +4103,9 @@ export type ListRouterNetworkInterfacesRequest =
 
 export const ListRouterNetworkInterfacesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerNetworkInterfaces: Schema_Array(ListedRouterNetworkInterface),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3966,22 +4113,22 @@ export type ListRouterNetworkInterfacesResponseContent =
   typeof ListRouterNetworkInterfacesResponseContent.Type;
 
 export const ListRouterOutputsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    filters: Schema_optionalKey(
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    filters: optionalKey(
       optionalRestJsonMember(Schema_Array(RouterOutputFilter)),
     ),
   }),
@@ -3991,12 +4138,12 @@ export type ListRouterOutputsRequest = typeof ListRouterOutputsRequest.Type;
 
 export const SourceEndpointAssociatedResourceDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           standard: StandardSourceEndpointAssociatedResourceDetails,
         }).annotate({ title: "standard" }),
-        Schema_Struct({
+        Struct({
           routerOutput: RouterOutputSourceEndpointAssociatedResourceDetails,
         }).annotate({ title: "routerOutput" }),
       ],
@@ -4010,22 +4157,22 @@ export type SourceEndpointAssociatedResourceDetails =
   typeof SourceEndpointAssociatedResourceDetails.Type;
 
 export const ListSourceEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    filters: Schema_optionalKey(
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    filters: optionalKey(
       optionalRestJsonMember(Schema_Array(SourceEndpointFilter)),
     ),
   }),
@@ -4034,15 +4181,15 @@ export const ListSourceEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListSourceEndpointsRequest = typeof ListSourceEndpointsRequest.Type;
 
 export const UpdateBridgeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BridgeArn: Schema_String.check(schemaPattern),
-    egressGatewayBridge: Schema_optionalKey(
+    egressGatewayBridge: optionalKey(
       optionalRestJsonMember(UpdateEgressGatewayBridgeRequest),
     ),
-    ingressGatewayBridge: Schema_optionalKey(
+    ingressGatewayBridge: optionalKey(
       optionalRestJsonMember(UpdateIngressGatewayBridgeRequest),
     ),
-    sourceFailoverConfig: Schema_optionalKey(
+    sourceFailoverConfig: optionalKey(
       optionalRestJsonMember(UpdateFailoverConfig),
     ),
   }),
@@ -4051,25 +4198,23 @@ export const UpdateBridgeRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateBridgeRequest = typeof UpdateBridgeRequest.Type;
 
 export const ListBridgesResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bridges: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(ListedBridge)),
-    ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    bridges: optionalKey(optionalRestJsonMember(Schema_Array(ListedBridge))),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListBridgesResponseContent = typeof ListBridgesResponseContent.Type;
 
 export const ListedFlow = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     availabilityZone: Schema_String,
     description: Schema_String,
     flowArn: Schema_String,
     name: Schema_String,
     sourceType: SourceType,
     status: Status,
-    maintenance: Schema_optionalKey(optionalRestJsonMember(Maintenance)),
+    maintenance: optionalKey(optionalRestJsonMember(Maintenance)),
   }).annotate({ identifier: "ListedFlow" }),
 );
 
@@ -4077,14 +4222,14 @@ export type ListedFlow = typeof ListedFlow.Type;
 
 export const ContentQualityAnalysisFeatureConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      blackFrames: Schema_optionalKey(
+    Struct({
+      blackFrames: optionalKey(
         optionalRestJsonMember(BlackFramesConfiguration),
       ),
-      frozenFrames: Schema_optionalKey(
+      frozenFrames: optionalKey(
         optionalRestJsonMember(FrozenFramesConfiguration),
       ),
-      silentAudio: Schema_optionalKey(
+      silentAudio: optionalKey(
         optionalRestJsonMember(SilentAudioConfiguration),
       ),
     }).annotate({ identifier: "ContentQualityAnalysisFeatureConfiguration" }),
@@ -4095,8 +4240,8 @@ export type ContentQualityAnalysisFeatureConfiguration =
 
 export const CreateGatewayResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      gateway: Schema_optionalKey(optionalRestJsonMember(Gateway)),
+    Struct({
+      gateway: optionalKey(optionalRestJsonMember(Gateway)),
     }),
 );
 
@@ -4110,11 +4255,11 @@ export type DescribeGatewayResponseContent =
 
 export const ListGatewaysResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      gateways: Schema_optionalKey(
+    Struct({
+      gateways: optionalKey(
         optionalRestJsonMember(Schema_Array(ListedGateway)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -4123,10 +4268,8 @@ export type ListGatewaysResponseContent =
 
 export const DescribeGatewayInstanceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      gatewayInstance: Schema_optionalKey(
-        optionalRestJsonMember(GatewayInstance),
-      ),
+    Struct({
+      gatewayInstance: optionalKey(optionalRestJsonMember(GatewayInstance)),
     }),
   );
 
@@ -4135,9 +4278,9 @@ export type DescribeGatewayInstanceResponseContent =
 
 export const ListDestinationEndpointsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationEndpoints: Schema_Array(ListedDestinationEndpoint),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4146,9 +4289,9 @@ export type ListDestinationEndpointsResponseContent =
 
 export const ListSourceEndpointsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       sourceEndpoints: Schema_Array(ListedSourceEndpoint),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4156,12 +4299,12 @@ export type ListSourceEndpointsResponseContent =
   typeof ListSourceEndpointsResponseContent.Type;
 
 export const ResourceShareDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         owned: OwnedResourceShareDetails,
       }).annotate({ title: "owned" }),
-      Schema_Struct({
+      Struct({
         consumed: ConsumedResourceShareDetails,
       }).annotate({ title: "consumed" }),
     ],
@@ -4175,7 +4318,7 @@ export type ResourceShareDetails = typeof ResourceShareDetails.Type;
 
 export const StartRouterInputResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(schemaPattern_4),
       name: Schema_String,
       state: RouterInputState,
@@ -4189,7 +4332,7 @@ export type StartRouterInputResponseContent =
 
 export const StartRouterOutputResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String.check(schemaPattern_6),
       name: Schema_String,
       state: RouterOutputState,
@@ -4202,7 +4345,7 @@ export type StartRouterOutputResponseContent =
   typeof StartRouterOutputResponseContent.Type;
 
 export const ListedRouterInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String.check(schemaPattern_4),
     id: Schema_String,
@@ -4216,13 +4359,13 @@ export const ListedRouterInput = /* @__PURE__ */ initializeSchema(() =>
     createdAt: Schema_String.annotate({ format: "date-time" }),
     updatedAt: Schema_String.annotate({ format: "date-time" }),
     messageCount: Schema_Number.check(Schema_isFinite()),
-    networkInterfaceArn: Schema_optionalKey(
+    networkInterfaceArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    maintenanceScheduleType: Schema_optionalKey(
+    maintenanceScheduleType: optionalKey(
       optionalRestJsonMember(MaintenanceScheduleType),
     ),
-    maintenanceSchedule: Schema_optionalKey(
+    maintenanceSchedule: optionalKey(
       optionalRestJsonMember(MaintenanceSchedule),
     ),
   }).annotate({ identifier: "ListedRouterInput" }),
@@ -4231,7 +4374,7 @@ export const ListedRouterInput = /* @__PURE__ */ initializeSchema(() =>
 export type ListedRouterInput = typeof ListedRouterInput.Type;
 
 export const ListedRouterOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String.check(schemaPattern_6),
     id: Schema_String,
@@ -4245,16 +4388,16 @@ export const ListedRouterOutput = /* @__PURE__ */ initializeSchema(() =>
     createdAt: Schema_String.annotate({ format: "date-time" }),
     updatedAt: Schema_String.annotate({ format: "date-time" }),
     messageCount: Schema_Number.check(Schema_isFinite()),
-    routedInputArn: Schema_optionalKey(
+    routedInputArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
     ),
-    networkInterfaceArn: Schema_optionalKey(
+    networkInterfaceArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    maintenanceScheduleType: Schema_optionalKey(
+    maintenanceScheduleType: optionalKey(
       optionalRestJsonMember(MaintenanceScheduleType),
     ),
-    maintenanceSchedule: Schema_optionalKey(
+    maintenanceSchedule: optionalKey(
       optionalRestJsonMember(MaintenanceSchedule),
     ),
   }).annotate({ identifier: "ListedRouterOutput" }),
@@ -4263,12 +4406,12 @@ export const ListedRouterOutput = /* @__PURE__ */ initializeSchema(() =>
 export type ListedRouterOutput = typeof ListedRouterOutput.Type;
 
 export const UpdateBridgeSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BridgeArn: Schema_String.check(schemaPattern),
-    flowSource: Schema_optionalKey(
+    flowSource: optionalKey(
       optionalRestJsonMember(UpdateBridgeFlowSourceRequest),
     ),
-    networkSource: Schema_optionalKey(
+    networkSource: optionalKey(
       optionalRestJsonMember(UpdateBridgeNetworkSourceRequest),
     ),
     SourceName: Schema_String,
@@ -4278,11 +4421,9 @@ export const UpdateBridgeSourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateBridgeSourceRequest = typeof UpdateBridgeSourceRequest.Type;
 
 export const AddBridgeSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    flowSource: Schema_optionalKey(
-      optionalRestJsonMember(AddBridgeFlowSourceRequest),
-    ),
-    networkSource: Schema_optionalKey(
+  Struct({
+    flowSource: optionalKey(optionalRestJsonMember(AddBridgeFlowSourceRequest)),
+    networkSource: optionalKey(
       optionalRestJsonMember(AddBridgeNetworkSourceRequest),
     ),
   }).annotate({ identifier: "AddBridgeSourceRequest" }),
@@ -4291,11 +4432,9 @@ export const AddBridgeSourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AddBridgeSourceRequest = typeof AddBridgeSourceRequest.Type;
 
 export const BridgeSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    flowSource: Schema_optionalKey(optionalRestJsonMember(BridgeFlowSource)),
-    networkSource: Schema_optionalKey(
-      optionalRestJsonMember(BridgeNetworkSource),
-    ),
+  Struct({
+    flowSource: optionalKey(optionalRestJsonMember(BridgeFlowSource)),
+    networkSource: optionalKey(optionalRestJsonMember(BridgeNetworkSource)),
   }).annotate({ identifier: "BridgeSource" }),
 );
 
@@ -4303,15 +4442,13 @@ export type BridgeSource = typeof BridgeSource.Type;
 
 export const UpdateFlowEntitlementRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      encryption: Schema_optionalKey(optionalRestJsonMember(UpdateEncryption)),
+    Struct({
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
+      encryption: optionalKey(optionalRestJsonMember(UpdateEncryption)),
       EntitlementArn: Schema_String.check(schemaPattern_16),
-      entitlementStatus: Schema_optionalKey(
-        optionalRestJsonMember(EntitlementStatus),
-      ),
+      entitlementStatus: optionalKey(optionalRestJsonMember(EntitlementStatus)),
       FlowArn: Schema_String.check(schemaPattern_2),
-      subscribers: Schema_optionalKey(
+      subscribers: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
     }),
@@ -4321,34 +4458,30 @@ export type UpdateFlowEntitlementRequest =
   typeof UpdateFlowEntitlementRequest.Type;
 
 export const GrantEntitlementRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    dataTransferSubscriberFeePercent: Schema_optionalKey(
+  Struct({
+    dataTransferSubscriberFeePercent: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    encryption: Schema_optionalKey(optionalRestJsonMember(Encryption)),
-    entitlementStatus: Schema_optionalKey(
-      optionalRestJsonMember(EntitlementStatus),
-    ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    encryption: optionalKey(optionalRestJsonMember(Encryption)),
+    entitlementStatus: optionalKey(optionalRestJsonMember(EntitlementStatus)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
     subscribers: Schema_Array(Schema_String),
-    entitlementTags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
+    entitlementTags: optionalKey(optionalRestJsonMember(__mapOfString)),
   }).annotate({ identifier: "GrantEntitlementRequest" }),
 );
 
 export type GrantEntitlementRequest = typeof GrantEntitlementRequest.Type;
 
 export const Entitlement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    dataTransferSubscriberFeePercent: Schema_optionalKey(
+  Struct({
+    dataTransferSubscriberFeePercent: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    encryption: Schema_optionalKey(optionalRestJsonMember(Encryption)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    encryption: optionalKey(optionalRestJsonMember(Encryption)),
     entitlementArn: Schema_String,
-    entitlementStatus: Schema_optionalKey(
-      optionalRestJsonMember(EntitlementStatus),
-    ),
+    entitlementStatus: optionalKey(optionalRestJsonMember(EntitlementStatus)),
     name: Schema_String,
     subscribers: Schema_Array(Schema_String),
   }).annotate({ identifier: "Entitlement" }),
@@ -4358,26 +4491,26 @@ export type Entitlement = typeof Entitlement.Type;
 
 export const SrtListenerRouterInputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       port: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(3000).annotate({
+        isGreaterThanOrEqualTo(3000).annotate({
           expected: "a value greater than or equal to 3000",
         }),
-        Schema_isLessThanOrEqualTo(30000).annotate({
+        isLessThanOrEqualTo(30000).annotate({
           expected: "a value less than or equal to 30000",
         }),
       ),
       minimumLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
-      decryptionConfiguration: Schema_optionalKey(
+      decryptionConfiguration: optionalKey(
         optionalRestJsonMember(SrtDecryptionConfiguration),
       ),
     }).annotate({ identifier: "SrtListenerRouterInputConfiguration" }),
@@ -4388,28 +4521,28 @@ export type SrtListenerRouterInputConfiguration =
 
 export const SrtCallerRouterInputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       sourceAddress: Schema_String,
       sourcePort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1024).annotate({
+        isGreaterThanOrEqualTo(1024).annotate({
           expected: "a value greater than or equal to 1024",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
       minimumLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
-      streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      decryptionConfiguration: Schema_optionalKey(
+      streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+      decryptionConfiguration: optionalKey(
         optionalRestJsonMember(SrtDecryptionConfiguration),
       ),
     }).annotate({ identifier: "SrtCallerRouterInputConfiguration" }),
@@ -4420,26 +4553,26 @@ export type SrtCallerRouterInputConfiguration =
 
 export const SrtListenerRouterOutputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       port: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(3000).annotate({
+        isGreaterThanOrEqualTo(3000).annotate({
           expected: "a value greater than or equal to 3000",
         }),
-        Schema_isLessThanOrEqualTo(30000).annotate({
+        isLessThanOrEqualTo(30000).annotate({
           expected: "a value less than or equal to 30000",
         }),
       ),
       minimumLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
-      encryptionConfiguration: Schema_optionalKey(
+      encryptionConfiguration: optionalKey(
         optionalRestJsonMember(SrtEncryptionConfiguration),
       ),
     }).annotate({ identifier: "SrtListenerRouterOutputConfiguration" }),
@@ -4450,28 +4583,28 @@ export type SrtListenerRouterOutputConfiguration =
 
 export const SrtCallerRouterOutputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationAddress: Schema_String,
       destinationPort: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(1024).annotate({
+        isGreaterThanOrEqualTo(1024).annotate({
           expected: "a value greater than or equal to 1024",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
       minimumLatencyMilliseconds: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(10000).annotate({
+        isLessThanOrEqualTo(10000).annotate({
           expected: "a value less than or equal to 10000",
         }),
       ),
-      streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      encryptionConfiguration: Schema_optionalKey(
+      streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+      encryptionConfiguration: optionalKey(
         optionalRestJsonMember(SrtEncryptionConfiguration),
       ),
     }).annotate({ identifier: "SrtCallerRouterOutputConfiguration" }),
@@ -4482,8 +4615,8 @@ export type SrtCallerRouterOutputConfiguration =
 
 export const RouterInputTransitEncryption = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      encryptionKeyType: Schema_optionalKey(
+    Struct({
+      encryptionKeyType: optionalKey(
         optionalRestJsonMember(RouterInputTransitEncryptionKeyType),
       ),
       encryptionKeyConfiguration: RouterInputTransitEncryptionKeyConfiguration,
@@ -4494,8 +4627,8 @@ export type RouterInputTransitEncryption =
   typeof RouterInputTransitEncryption.Type;
 
 export const FlowTransitEncryption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    encryptionKeyType: Schema_optionalKey(
+  Struct({
+    encryptionKeyType: optionalKey(
       optionalRestJsonMember(FlowTransitEncryptionKeyType),
     ),
     encryptionKeyConfiguration: FlowTransitEncryptionKeyConfiguration,
@@ -4505,8 +4638,8 @@ export const FlowTransitEncryption = /* @__PURE__ */ initializeSchema(() =>
 export type FlowTransitEncryption = typeof FlowTransitEncryption.Type;
 
 export const MediaLiveTransitEncryption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    encryptionKeyType: Schema_optionalKey(
+  Struct({
+    encryptionKeyType: optionalKey(
       optionalRestJsonMember(MediaLiveTransitEncryptionKeyType),
     ),
     encryptionKeyConfiguration: MediaLiveTransitEncryptionKeyConfiguration,
@@ -4516,12 +4649,12 @@ export const MediaLiveTransitEncryption = /* @__PURE__ */ initializeSchema(() =>
 export type MediaLiveTransitEncryption = typeof MediaLiveTransitEncryption.Type;
 
 export const MaintenanceConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         preferredDayTime: PreferredDayTimeMaintenanceConfiguration,
       }).annotate({ title: "preferredDayTime" }),
-      Schema_Struct({
+      Struct({
         default: DefaultMaintenanceConfiguration,
       }).annotate({ title: "default" }),
     ],
@@ -4535,12 +4668,12 @@ export type MaintenanceConfiguration = typeof MaintenanceConfiguration.Type;
 
 export const RouterNetworkInterfaceConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           public: PublicRouterNetworkInterfaceConfiguration,
         }).annotate({ title: "public" }),
-        Schema_Struct({
+        Struct({
           vpc: VpcRouterNetworkInterfaceConfiguration,
         }).annotate({ title: "vpc" }),
       ],
@@ -4553,8 +4686,20 @@ export const RouterNetworkInterfaceConfiguration =
 export type RouterNetworkInterfaceConfiguration =
   typeof RouterNetworkInterfaceConfiguration.Type;
 
+export const FabricConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    recoveryLatencyMode: FabricLatencyMode,
+    switchingMode: optionalKey(optionalRestJsonMember(FabricSwitchingMode)),
+    switchingConfiguration: optionalKey(
+      optionalRestJsonMember(FabricSwitchingConfiguration),
+    ),
+  }).annotate({ identifier: "FabricConfiguration" }),
+);
+
+export type FabricConfiguration = typeof FabricConfiguration.Type;
+
 export const Offering = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     currencyCode: Schema_String,
     duration: Schema_Number.check(Schema_isFinite()),
     durationUnits: DurationUnits,
@@ -4569,7 +4714,7 @@ export const Offering = /* @__PURE__ */ initializeSchema(() =>
 export type Offering = typeof Offering.Type;
 
 export const Reservation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     currencyCode: Schema_String,
     duration: Schema_Number.check(Schema_isFinite()),
     durationUnits: DurationUnits,
@@ -4590,9 +4735,9 @@ export type Reservation = typeof Reservation.Type;
 
 export const MediaStreamAttributesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      fmtp: Schema_optionalKey(optionalRestJsonMember(FmtpRequest)),
-      lang: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      fmtp: optionalKey(optionalRestJsonMember(FmtpRequest)),
+      lang: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "MediaStreamAttributesRequest" }),
 );
 
@@ -4600,9 +4745,9 @@ export type MediaStreamAttributesRequest =
   typeof MediaStreamAttributesRequest.Type;
 
 export const MediaStreamAttributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     fmtp: Fmtp,
-    lang: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    lang: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MediaStreamAttributes" }),
 );
 
@@ -4610,9 +4755,9 @@ export type MediaStreamAttributes = typeof MediaStreamAttributes.Type;
 
 export const MediaStreamSourceConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       encodingName: EncodingName,
-      inputConfigurations: Schema_optionalKey(
+      inputConfigurations: optionalKey(
         optionalRestJsonMember(Schema_Array(InputConfigurationRequest)),
       ),
       mediaStreamName: Schema_String,
@@ -4624,12 +4769,12 @@ export type MediaStreamSourceConfigurationRequest =
 
 export const MediaStreamOutputConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      destinationConfigurations: Schema_optionalKey(
+    Struct({
+      destinationConfigurations: optionalKey(
         optionalRestJsonMember(Schema_Array(DestinationConfigurationRequest)),
       ),
       encodingName: EncodingName,
-      encodingParameters: Schema_optionalKey(
+      encodingParameters: optionalKey(
         optionalRestJsonMember(EncodingParametersRequest),
       ),
       mediaStreamName: Schema_String,
@@ -4639,14 +4784,42 @@ export const MediaStreamOutputConfigurationRequest =
 export type MediaStreamOutputConfigurationRequest =
   typeof MediaStreamOutputConfigurationRequest.Type;
 
+export const SetRtmpPushSourceSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    namingConfiguration: RtmpPushNamingConfiguration,
+  }).annotate({ identifier: "SetRtmpPushSourceSettings" }),
+);
+
+export type SetRtmpPushSourceSettings = typeof SetRtmpPushSourceSettings.Type;
+
+export const RtmpPushRouterInputConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      port: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1935).annotate({
+          expected: "a value greater than or equal to 1935",
+        }),
+        isLessThanOrEqualTo(1935).annotate({
+          expected: "a value less than or equal to 1935",
+        }),
+      ),
+      namingType: optionalKey(optionalRestJsonMember(RtmpPushNamingType)),
+      namingConfiguration: RtmpPushNamingConfiguration,
+    }).annotate({ identifier: "RtmpPushRouterInputConfiguration" }),
+  );
+
+export type RtmpPushRouterInputConfiguration =
+  typeof RtmpPushRouterInputConfiguration.Type;
+
 export const MediaStreamOutputConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      destinationConfigurations: Schema_optionalKey(
+    Struct({
+      destinationConfigurations: optionalKey(
         optionalRestJsonMember(Schema_Array(DestinationConfiguration)),
       ),
       encodingName: EncodingName,
-      encodingParameters: Schema_optionalKey(
+      encodingParameters: optionalKey(
         optionalRestJsonMember(EncodingParameters),
       ),
       mediaStreamName: Schema_String,
@@ -4658,9 +4831,9 @@ export type MediaStreamOutputConfiguration =
 
 export const MediaStreamSourceConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       encodingName: EncodingName,
-      inputConfigurations: Schema_optionalKey(
+      inputConfigurations: optionalKey(
         optionalRestJsonMember(Schema_Array(InputConfiguration)),
       ),
       mediaStreamName: Schema_String,
@@ -4672,12 +4845,12 @@ export type MediaStreamSourceConfiguration =
 
 export const EndpointEncryptionConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           secretsManager: SecretsManagerEndpointEncryptionConfiguration,
         }).annotate({ title: "secretsManager" }),
-        Schema_Struct({
+        Struct({
           automatic: AutomaticEndpointEncryptionConfiguration,
         }).annotate({ title: "automatic" }),
       ],
@@ -4690,70 +4863,66 @@ export const EndpointEncryptionConfiguration = /* @__PURE__ */ initializeSchema(
 export type EndpointEncryptionConfiguration =
   typeof EndpointEncryptionConfiguration.Type;
 
-export const RouterInputStreamDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        destinationEndpoint: DestinationEndpointRouterInputStreamDetails,
-      }).annotate({ title: "destinationEndpoint" }),
-      Schema_Struct({
-        standard: StandardRouterInputStreamDetails,
-      }).annotate({ title: "standard" }),
-      Schema_Struct({
-        mediaLiveChannel: MediaLiveChannelRouterInputStreamDetails,
-      }).annotate({ title: "mediaLiveChannel" }),
-      Schema_Struct({
-        failover: FailoverRouterInputStreamDetails,
-      }).annotate({ title: "failover" }),
-      Schema_Struct({
-        mediaConnectFlow: MediaConnectFlowRouterInputStreamDetails,
-      }).annotate({ title: "mediaConnectFlow" }),
-      Schema_Struct({
-        merge: MergeRouterInputStreamDetails,
-      }).annotate({ title: "merge" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "RouterInputStreamDetails" }),
-);
-
-export type RouterInputStreamDetails = typeof RouterInputStreamDetails.Type;
-
-export const MergeRouterInputProtocolConfiguration =
+export const FailoverRouterInputStreamDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
-      [
-        Schema_Struct({
-          rtp: RtpRouterInputConfiguration,
-        }).annotate({ title: "rtp" }),
-        Schema_Struct({
-          rist: RistRouterInputConfiguration,
-        }).annotate({ title: "rist" }),
-      ],
-      {
-        mode: "oneOf",
-      },
-    ).annotate({ identifier: "MergeRouterInputProtocolConfiguration" }),
+    Struct({
+      sourceIndexZeroStreamDetails: FailoverRouterInputIndexedStreamDetails,
+      sourceIndexOneStreamDetails: FailoverRouterInputIndexedStreamDetails,
+    }).annotate({ identifier: "FailoverRouterInputStreamDetails" }),
   );
 
-export type MergeRouterInputProtocolConfiguration =
-  typeof MergeRouterInputProtocolConfiguration.Type;
+export type FailoverRouterInputStreamDetails =
+  typeof FailoverRouterInputStreamDetails.Type;
+
+export const SingleProgramTransportStreamPidMapConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      rules: Schema_Array(PidMapRule).check(isMaxLength(32)),
+      defaultAction: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      transportStreamId: optionalKey(
+        optionalRestJsonMember(TransportStreamIdConfiguration),
+      ),
+      programNumber: optionalKey(
+        optionalRestJsonMember(ProgramNumberConfiguration),
+      ),
+      programMapTablePid: optionalKey(
+        optionalRestJsonMember(ProgramMapTablePidConfiguration),
+      ),
+      programClockReferencePid: optionalKey(
+        optionalRestJsonMember(ProgramClockReferencePidConfiguration),
+      ),
+      auto: optionalKey(optionalRestJsonMember(AutoPidMapConfiguration)),
+    }).annotate({
+      identifier: "SingleProgramTransportStreamPidMapConfiguration",
+    }),
+  );
+
+export type SingleProgramTransportStreamPidMapConfiguration =
+  typeof SingleProgramTransportStreamPidMapConfiguration.Type;
+
+export const TlsEncryption = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    encryptionType: optionalKey(optionalRestJsonMember(TlsEncryptionType)),
+    encryptionConfiguration: TlsEncryptionConfiguration,
+  }).annotate({ identifier: "TlsEncryption" }),
+);
+
+export type TlsEncryption = typeof TlsEncryption.Type;
 
 export const StandardDestinationEndpointProtocolConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           rist: RistStandardDestinationEndpointConfiguration,
         }).annotate({ title: "rist" }),
-        Schema_Struct({
+        Struct({
           srtListener: SrtListenerStandardDestinationEndpointConfiguration,
         }).annotate({ title: "srtListener" }),
-        Schema_Struct({
+        Struct({
           srtCaller: SrtCallerStandardDestinationEndpointConfiguration,
         }).annotate({ title: "srtCaller" }),
-        Schema_Struct({
+        Struct({
           rtp: RtpStandardDestinationEndpointConfiguration,
         }).annotate({ title: "rtp" }),
       ],
@@ -4770,18 +4939,18 @@ export type StandardDestinationEndpointProtocolConfiguration =
 
 export const StandardSourceEndpointProtocolConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           rist: RistStandardSourceEndpointConfiguration,
         }).annotate({ title: "rist" }),
-        Schema_Struct({
+        Struct({
           srtListener: SrtListenerStandardSourceEndpointConfiguration,
         }).annotate({ title: "srtListener" }),
-        Schema_Struct({
+        Struct({
           srtCaller: SrtCallerStandardSourceEndpointConfiguration,
         }).annotate({ title: "srtCaller" }),
-        Schema_Struct({
+        Struct({
           rtp: RtpStandardSourceEndpointConfiguration,
         }).annotate({ title: "rtp" }),
       ],
@@ -4795,44 +4964,42 @@ export type StandardSourceEndpointProtocolConfiguration =
   typeof StandardSourceEndpointProtocolConfiguration.Type;
 
 export const TransportStream = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channels: Schema_optionalKey(
+  Struct({
+    channels: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    codec: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    color: Schema_optionalKey(optionalRestJsonMember(ColorInformation)),
-    frameRate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    frameResolution: Schema_optionalKey(
-      optionalRestJsonMember(FrameResolution),
-    ),
+    codec: optionalKey(optionalRestJsonMember(Schema_String)),
+    color: optionalKey(optionalRestJsonMember(ColorInformation)),
+    frameRate: optionalKey(optionalRestJsonMember(Schema_String)),
+    frameResolution: optionalKey(optionalRestJsonMember(FrameResolution)),
     pid: Schema_Number.check(Schema_isFinite()),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sampleSize: Schema_optionalKey(
+    sampleSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
+    scanMode: optionalKey(optionalRestJsonMember(ScanMode)),
     streamType: Schema_String,
+    language: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "TransportStream" }),
 );
 
 export type TransportStream = typeof TransportStream.Type;
 
 export const NdiMediaStreamInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     streamType: Schema_String,
     codec: Schema_String,
     streamId: Schema_Number.check(Schema_isFinite()),
-    scanMode: Schema_optionalKey(optionalRestJsonMember(ScanMode)),
-    color: Schema_optionalKey(optionalRestJsonMember(ColorInformation)),
-    frameResolution: Schema_optionalKey(
-      optionalRestJsonMember(FrameResolution),
-    ),
-    frameRate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    channels: Schema_optionalKey(
+    scanMode: optionalKey(optionalRestJsonMember(ScanMode)),
+    color: optionalKey(optionalRestJsonMember(ColorInformation)),
+    frameResolution: optionalKey(optionalRestJsonMember(FrameResolution)),
+    frameRate: optionalKey(optionalRestJsonMember(Schema_String)),
+    channels: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "NdiMediaStreamInfo" }),
@@ -4840,14 +5007,38 @@ export const NdiMediaStreamInfo = /* @__PURE__ */ initializeSchema(() =>
 
 export type NdiMediaStreamInfo = typeof NdiMediaStreamInfo.Type;
 
+export const RtmpMediaStreamInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    streamId: Schema_Number.check(Schema_isFinite()),
+    streamType: SourceMediaStreamType,
+    codec: Schema_String,
+    frameRate: optionalKey(optionalRestJsonMember(Schema_String)),
+    frameResolution: optionalKey(optionalRestJsonMember(FrameResolution)),
+    scanMode: optionalKey(optionalRestJsonMember(ScanMode)),
+    color: optionalKey(optionalRestJsonMember(ColorInformation)),
+    channels: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    sampleRate: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    sampleSize: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    language: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "RtmpMediaStreamInfo" }),
+);
+
+export type RtmpMediaStreamInfo = typeof RtmpMediaStreamInfo.Type;
+
 export const StandardDestinationEndpointNetworkingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           public: PublicDestinationEndpointNetworkingConfiguration,
         }).annotate({ title: "public" }),
-        Schema_Struct({
+        Struct({
           vpc: VpcDestinationEndpointNetworkingConfiguration,
         }).annotate({ title: "vpc" }),
       ],
@@ -4864,12 +5055,12 @@ export type StandardDestinationEndpointNetworkingConfiguration =
 
 export const StandardSourceEndpointNetworkingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           public: PublicSourceEndpointNetworkingConfiguration,
         }).annotate({ title: "public" }),
-        Schema_Struct({
+        Struct({
           vpc: VpcSourceEndpointNetworkingConfiguration,
         }).annotate({ title: "vpc" }),
       ],
@@ -4882,19 +5073,8 @@ export const StandardSourceEndpointNetworkingConfiguration =
 export type StandardSourceEndpointNetworkingConfiguration =
   typeof StandardSourceEndpointNetworkingConfiguration.Type;
 
-export const TlsEncryption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    encryptionType: Schema_optionalKey(
-      optionalRestJsonMember(TlsEncryptionType),
-    ),
-    encryptionConfiguration: TlsEncryptionConfiguration,
-  }).annotate({ identifier: "TlsEncryption" }),
-);
-
-export type TlsEncryption = typeof TlsEncryption.Type;
-
 export const AddBridgeOutputsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BridgeArn: Schema_String.check(schemaPattern),
     outputs: Schema_Array(AddBridgeOutputRequest),
   }),
@@ -4904,11 +5084,9 @@ export type AddBridgeOutputsRequest = typeof AddBridgeOutputsRequest.Type;
 
 export const AddBridgeOutputsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      bridgeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      outputs: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(BridgeOutput)),
-      ),
+    Struct({
+      bridgeArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      outputs: optionalKey(optionalRestJsonMember(Schema_Array(BridgeOutput))),
     }),
 );
 
@@ -4917,9 +5095,9 @@ export type AddBridgeOutputsResponseContent =
 
 export const UpdateBridgeOutputResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      bridgeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      output: Schema_optionalKey(optionalRestJsonMember(BridgeOutput)),
+    Struct({
+      bridgeArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      output: optionalKey(optionalRestJsonMember(BridgeOutput)),
     }),
   );
 
@@ -4927,15 +5105,15 @@ export type UpdateBridgeOutputResponseContent =
   typeof UpdateBridgeOutputResponseContent.Type;
 
 export const MonitoringConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    thumbnailState: Schema_optionalKey(optionalRestJsonMember(ThumbnailState)),
-    audioMonitoringSettings: Schema_optionalKey(
+  Struct({
+    thumbnailState: optionalKey(optionalRestJsonMember(ThumbnailState)),
+    audioMonitoringSettings: optionalKey(
       optionalRestJsonMember(Schema_Array(AudioMonitoringSetting)),
     ),
-    contentQualityAnalysisState: Schema_optionalKey(
+    contentQualityAnalysisState: optionalKey(
       optionalRestJsonMember(ContentQualityAnalysisState),
     ),
-    videoMonitoringSettings: Schema_optionalKey(
+    videoMonitoringSettings: optionalKey(
       optionalRestJsonMember(Schema_Array(VideoMonitoringSetting)),
     ),
   }).annotate({ identifier: "MonitoringConfig" }),
@@ -4944,9 +5122,9 @@ export const MonitoringConfig = /* @__PURE__ */ initializeSchema(() =>
 export type MonitoringConfig = typeof MonitoringConfig.Type;
 
 export const ListFlowsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    flows: Schema_optionalKey(optionalRestJsonMember(Schema_Array(ListedFlow))),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    flows: optionalKey(optionalRestJsonMember(Schema_Array(ListedFlow))),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -4954,9 +5132,9 @@ export type ListFlowsResponseContent = typeof ListFlowsResponseContent.Type;
 
 export const RouterContentQualityAnalysisConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           contentLevel: ContentQualityAnalysisFeatureConfiguration,
         }).annotate({ title: "contentLevel" }),
       ],
@@ -4971,9 +5149,9 @@ export type RouterContentQualityAnalysisConfiguration =
 
 export const ListRouterInputsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       routerInputs: Schema_Array(ListedRouterInput),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -4982,9 +5160,9 @@ export type ListRouterInputsResponseContent =
 
 export const ListRouterOutputsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerOutputs: Schema_Array(ListedRouterOutput),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4992,7 +5170,7 @@ export type ListRouterOutputsResponseContent =
   typeof ListRouterOutputsResponseContent.Type;
 
 export const AddBridgeSourcesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BridgeArn: Schema_String,
     sources: Schema_Array(AddBridgeSourceRequest),
   }),
@@ -5001,21 +5179,19 @@ export const AddBridgeSourcesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AddBridgeSourcesRequest = typeof AddBridgeSourcesRequest.Type;
 
 export const CreateBridgeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    egressGatewayBridge: Schema_optionalKey(
+  Struct({
+    egressGatewayBridge: optionalKey(
       optionalRestJsonMember(AddEgressGatewayBridgeRequest),
     ),
-    ingressGatewayBridge: Schema_optionalKey(
+    ingressGatewayBridge: optionalKey(
       optionalRestJsonMember(AddIngressGatewayBridgeRequest),
     ),
     name: Schema_String,
-    outputs: Schema_optionalKey(
+    outputs: optionalKey(
       optionalRestJsonMember(Schema_Array(AddBridgeOutputRequest)),
     ),
     placementArn: Schema_String,
-    sourceFailoverConfig: Schema_optionalKey(
-      optionalRestJsonMember(FailoverConfig),
-    ),
+    sourceFailoverConfig: optionalKey(optionalRestJsonMember(FailoverConfig)),
     sources: Schema_Array(AddBridgeSourceRequest),
   }),
 );
@@ -5024,11 +5200,9 @@ export type CreateBridgeRequest = typeof CreateBridgeRequest.Type;
 
 export const AddBridgeSourcesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      bridgeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      sources: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(BridgeSource)),
-      ),
+    Struct({
+      bridgeArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      sources: optionalKey(optionalRestJsonMember(Schema_Array(BridgeSource))),
     }),
 );
 
@@ -5037,9 +5211,9 @@ export type AddBridgeSourcesResponseContent =
 
 export const UpdateBridgeSourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      bridgeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      source: Schema_optionalKey(optionalRestJsonMember(BridgeSource)),
+    Struct({
+      bridgeArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      source: optionalKey(optionalRestJsonMember(BridgeSource)),
     }),
   );
 
@@ -5047,29 +5221,23 @@ export type UpdateBridgeSourceResponseContent =
   typeof UpdateBridgeSourceResponseContent.Type;
 
 export const Bridge = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bridgeArn: Schema_String,
-    bridgeMessages: Schema_optionalKey(
+    bridgeMessages: optionalKey(
       optionalRestJsonMember(Schema_Array(MessageDetail)),
     ),
     bridgeState: BridgeState,
-    egressGatewayBridge: Schema_optionalKey(
+    egressGatewayBridge: optionalKey(
       optionalRestJsonMember(EgressGatewayBridge),
     ),
-    ingressGatewayBridge: Schema_optionalKey(
+    ingressGatewayBridge: optionalKey(
       optionalRestJsonMember(IngressGatewayBridge),
     ),
     name: Schema_String,
-    outputs: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(BridgeOutput)),
-    ),
+    outputs: optionalKey(optionalRestJsonMember(Schema_Array(BridgeOutput))),
     placementArn: Schema_String,
-    sourceFailoverConfig: Schema_optionalKey(
-      optionalRestJsonMember(FailoverConfig),
-    ),
-    sources: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(BridgeSource)),
-    ),
+    sourceFailoverConfig: optionalKey(optionalRestJsonMember(FailoverConfig)),
+    sources: optionalKey(optionalRestJsonMember(Schema_Array(BridgeSource))),
   }).annotate({ identifier: "Bridge" }),
 );
 
@@ -5077,7 +5245,7 @@ export type Bridge = typeof Bridge.Type;
 
 export const GrantFlowEntitlementsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       entitlements: Schema_Array(GrantEntitlementRequest),
       FlowArn: Schema_String.check(schemaPattern_2),
     }),
@@ -5088,11 +5256,11 @@ export type GrantFlowEntitlementsRequest =
 
 export const GrantFlowEntitlementsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      entitlements: Schema_optionalKey(
+    Struct({
+      entitlements: optionalKey(
         optionalRestJsonMember(Schema_Array(Entitlement)),
       ),
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -5101,74 +5269,48 @@ export type GrantFlowEntitlementsResponseContent =
 
 export const UpdateFlowEntitlementResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      entitlement: Schema_optionalKey(optionalRestJsonMember(Entitlement)),
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      entitlement: optionalKey(optionalRestJsonMember(Entitlement)),
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
 export type UpdateFlowEntitlementResponseContent =
   typeof UpdateFlowEntitlementResponseContent.Type;
 
-export const RouterInputProtocolConfiguration =
+export const MergeRouterInputProtocolConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
-          rist: RistRouterInputConfiguration,
-        }).annotate({ title: "rist" }),
-        Schema_Struct({
-          srtListener: SrtListenerRouterInputConfiguration,
-        }).annotate({ title: "srtListener" }),
-        Schema_Struct({
-          srtCaller: SrtCallerRouterInputConfiguration,
-        }).annotate({ title: "srtCaller" }),
-        Schema_Struct({
+        Struct({
           rtp: RtpRouterInputConfiguration,
         }).annotate({ title: "rtp" }),
+        Struct({
+          rist: RistRouterInputConfiguration,
+        }).annotate({ title: "rist" }),
+        Struct({
+          srtListener: SrtListenerRouterInputConfiguration,
+        }).annotate({ title: "srtListener" }),
+        Struct({
+          srtCaller: SrtCallerRouterInputConfiguration,
+        }).annotate({ title: "srtCaller" }),
       ],
       {
         mode: "oneOf",
       },
-    ).annotate({ identifier: "RouterInputProtocolConfiguration" }),
+    ).annotate({ identifier: "MergeRouterInputProtocolConfiguration" }),
   );
 
-export type RouterInputProtocolConfiguration =
-  typeof RouterInputProtocolConfiguration.Type;
-
-export const FailoverRouterInputProtocolConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
-      [
-        Schema_Struct({
-          rist: RistRouterInputConfiguration,
-        }).annotate({ title: "rist" }),
-        Schema_Struct({
-          srtListener: SrtListenerRouterInputConfiguration,
-        }).annotate({ title: "srtListener" }),
-        Schema_Struct({
-          srtCaller: SrtCallerRouterInputConfiguration,
-        }).annotate({ title: "srtCaller" }),
-        Schema_Struct({
-          rtp: RtpRouterInputConfiguration,
-        }).annotate({ title: "rtp" }),
-      ],
-      {
-        mode: "oneOf",
-      },
-    ).annotate({ identifier: "FailoverRouterInputProtocolConfiguration" }),
-  );
-
-export type FailoverRouterInputProtocolConfiguration =
-  typeof FailoverRouterInputProtocolConfiguration.Type;
+export type MergeRouterInputProtocolConfiguration =
+  typeof MergeRouterInputProtocolConfiguration.Type;
 
 export const MediaConnectFlowRouterInputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(
+    Struct({
+      flowArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_12)),
       ),
-      flowOutputArn: Schema_optionalKey(
+      flowOutputArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_18)),
       ),
       sourceTransitDecryption: FlowTransitEncryption,
@@ -5180,11 +5322,11 @@ export type MediaConnectFlowRouterInputConfiguration =
 
 export const MediaConnectFlowRouterOutputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(
+    Struct({
+      flowArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_12)),
       ),
-      flowSourceArn: Schema_optionalKey(
+      flowSourceArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_19)),
       ),
       destinationTransitEncryption: FlowTransitEncryption,
@@ -5196,14 +5338,14 @@ export type MediaConnectFlowRouterOutputConfiguration =
 
 export const MediaLiveChannelRouterInputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      mediaLiveChannelArn: Schema_optionalKey(
+    Struct({
+      mediaLiveChannelArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_17)),
       ),
-      mediaLivePipelineId: Schema_optionalKey(
+      mediaLivePipelineId: optionalKey(
         optionalRestJsonMember(MediaLiveChannelPipelineId),
       ),
-      mediaLiveChannelOutputName: Schema_optionalKey(
+      mediaLiveChannelOutputName: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
       sourceTransitDecryption: MediaLiveTransitEncryption,
@@ -5215,11 +5357,11 @@ export type MediaLiveChannelRouterInputConfiguration =
 
 export const MediaLiveInputRouterOutputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      mediaLiveInputArn: Schema_optionalKey(
+    Struct({
+      mediaLiveInputArn: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_20)),
       ),
-      mediaLivePipelineId: Schema_optionalKey(
+      mediaLivePipelineId: optionalKey(
         optionalRestJsonMember(MediaLiveInputPipelineId),
       ),
       destinationTransitEncryption: MediaLiveTransitEncryption,
@@ -5231,18 +5373,18 @@ export type MediaLiveInputRouterOutputConfiguration =
 
 export const CreateRouterNetworkInterfaceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_9,
       ),
       configuration: RouterNetworkInterfaceConfiguration,
-      regionName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
-      clientToken: Schema_optionalKey(
+      regionName: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(__mapOfString)),
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(256), schemaPattern_8),
+          Schema_String.check(isMaxCodePoints(256), schemaPattern_8),
         ),
       ),
     }),
@@ -5253,18 +5395,18 @@ export type CreateRouterNetworkInterfaceRequest =
 
 export const UpdateRouterNetworkInterfaceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String.check(schemaPattern_5),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
+            isMinLength(1),
+            isMaxCodePoints(128),
             schemaPattern_9,
           ),
         ),
       ),
-      configuration: Schema_optionalKey(
+      configuration: optionalKey(
         optionalRestJsonMember(RouterNetworkInterfaceConfiguration),
       ),
     }),
@@ -5274,7 +5416,7 @@ export type UpdateRouterNetworkInterfaceRequest =
   typeof UpdateRouterNetworkInterfaceRequest.Type;
 
 export const RouterNetworkInterface = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String.check(schemaPattern_5),
     id: Schema_String,
@@ -5294,8 +5436,8 @@ export type RouterNetworkInterface = typeof RouterNetworkInterface.Type;
 
 export const DescribeOfferingResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      offering: Schema_optionalKey(optionalRestJsonMember(Offering)),
+    Struct({
+      offering: optionalKey(optionalRestJsonMember(Offering)),
     }),
 );
 
@@ -5304,11 +5446,9 @@ export type DescribeOfferingResponseContent =
 
 export const ListOfferingsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      offerings: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Offering)),
-      ),
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      offerings: optionalKey(optionalRestJsonMember(Schema_Array(Offering))),
     }),
 );
 
@@ -5317,8 +5457,8 @@ export type ListOfferingsResponseContent =
 
 export const DescribeReservationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      reservation: Schema_optionalKey(optionalRestJsonMember(Reservation)),
+    Struct({
+      reservation: optionalKey(optionalRestJsonMember(Reservation)),
     }),
   );
 
@@ -5327,9 +5467,9 @@ export type DescribeReservationResponseContent =
 
 export const ListReservationsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      reservations: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      reservations: optionalKey(
         optionalRestJsonMember(Schema_Array(Reservation)),
       ),
     }),
@@ -5346,20 +5486,18 @@ export type PurchaseOfferingResponseContent =
 
 export const UpdateFlowMediaStreamRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      attributes: Schema_optionalKey(
+    Struct({
+      attributes: optionalKey(
         optionalRestJsonMember(MediaStreamAttributesRequest),
       ),
-      clockRate: Schema_optionalKey(
+      clockRate: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(optionalRestJsonMember(Schema_String)),
       FlowArn: Schema_String.check(schemaPattern_2),
       MediaStreamName: Schema_String,
-      mediaStreamType: Schema_optionalKey(
-        optionalRestJsonMember(MediaStreamType),
-      ),
-      videoFormat: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      mediaStreamType: optionalKey(optionalRestJsonMember(MediaStreamType)),
+      videoFormat: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -5367,95 +5505,92 @@ export type UpdateFlowMediaStreamRequest =
   typeof UpdateFlowMediaStreamRequest.Type;
 
 export const AddMediaStreamRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attributes: Schema_optionalKey(
+  Struct({
+    attributes: optionalKey(
       optionalRestJsonMember(MediaStreamAttributesRequest),
     ),
-    clockRate: Schema_optionalKey(
+    clockRate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     mediaStreamId: Schema_Number.check(Schema_isFinite()),
     mediaStreamName: Schema_String,
     mediaStreamType: MediaStreamType,
-    videoFormat: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    mediaStreamTags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
+    videoFormat: optionalKey(optionalRestJsonMember(Schema_String)),
+    mediaStreamTags: optionalKey(optionalRestJsonMember(__mapOfString)),
   }).annotate({ identifier: "AddMediaStreamRequest" }),
 );
 
 export type AddMediaStreamRequest = typeof AddMediaStreamRequest.Type;
 
 export const MediaStream = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attributes: Schema_optionalKey(
-      optionalRestJsonMember(MediaStreamAttributes),
-    ),
-    clockRate: Schema_optionalKey(
+  Struct({
+    attributes: optionalKey(optionalRestJsonMember(MediaStreamAttributes)),
+    clockRate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     fmt: Schema_Number.check(Schema_isFinite()),
     mediaStreamId: Schema_Number.check(Schema_isFinite()),
     mediaStreamName: Schema_String,
     mediaStreamType: MediaStreamType,
-    videoFormat: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    videoFormat: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MediaStream" }),
 );
 
 export type MediaStream = typeof MediaStream.Type;
 
 export const UpdateFlowSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    decryption: Schema_optionalKey(optionalRestJsonMember(UpdateEncryption)),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    entitlementArn: Schema_optionalKey(
+  Struct({
+    decryption: optionalKey(optionalRestJsonMember(UpdateEncryption)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    entitlementArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_16)),
     ),
     FlowArn: Schema_String.check(schemaPattern_2),
-    ingestPort: Schema_optionalKey(
+    ingestPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxLatency: Schema_optionalKey(
+    maxLatency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxSyncBuffer: Schema_optionalKey(
+    maxSyncBuffer: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    mediaStreamSourceConfigurations: Schema_optionalKey(
+    mediaStreamSourceConfigurations: optionalKey(
       optionalRestJsonMember(
         Schema_Array(MediaStreamSourceConfigurationRequest),
       ),
     ),
-    minLatency: Schema_optionalKey(
+    minLatency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    protocol: Schema_optionalKey(optionalRestJsonMember(Protocol)),
-    senderControlPort: Schema_optionalKey(
+    protocol: optionalKey(optionalRestJsonMember(Protocol)),
+    senderControlPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    senderIpAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    senderIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
     SourceArn: Schema_String.check(schemaPattern_15),
-    sourceListenerAddress: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    sourceListenerPort: Schema_optionalKey(
+    sourceListenerAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceListenerPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    vpcInterfaceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    whitelistCidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    gatewayBridgeSource: Schema_optionalKey(
+    streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+    vpcInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    whitelistCidr: optionalKey(optionalRestJsonMember(Schema_String)),
+    gatewayBridgeSource: optionalKey(
       optionalRestJsonMember(UpdateGatewayBridgeSourceRequest),
     ),
-    ndiSourceSettings: Schema_optionalKey(
-      optionalRestJsonMember(NdiSourceSettings),
-    ),
-    routerIntegrationState: Schema_optionalKey(optionalRestJsonMember(State)),
-    routerIntegrationTransitDecryption: Schema_optionalKey(
+    ndiSourceSettings: optionalKey(optionalRestJsonMember(NdiSourceSettings)),
+    routerIntegrationState: optionalKey(optionalRestJsonMember(State)),
+    routerIntegrationTransitDecryption: optionalKey(
       optionalRestJsonMember(FlowTransitEncryption),
+    ),
+    rtmpPushSettings: optionalKey(
+      optionalRestJsonMember(SetRtmpPushSourceSettings),
     ),
   }),
 );
@@ -5463,286 +5598,125 @@ export const UpdateFlowSourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateFlowSourceRequest = typeof UpdateFlowSourceRequest.Type;
 
 export const SetSourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    decryption: Schema_optionalKey(optionalRestJsonMember(Encryption)),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    entitlementArn: Schema_optionalKey(
+  Struct({
+    decryption: optionalKey(optionalRestJsonMember(Encryption)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    entitlementArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_16)),
     ),
-    ingestPort: Schema_optionalKey(
+    ingestPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxLatency: Schema_optionalKey(
+    maxLatency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxSyncBuffer: Schema_optionalKey(
+    maxSyncBuffer: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    mediaStreamSourceConfigurations: Schema_optionalKey(
+    mediaStreamSourceConfigurations: optionalKey(
       optionalRestJsonMember(
         Schema_Array(MediaStreamSourceConfigurationRequest),
       ),
     ),
-    minLatency: Schema_optionalKey(
+    minLatency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    protocol: Schema_optionalKey(optionalRestJsonMember(Protocol)),
-    senderControlPort: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    protocol: optionalKey(optionalRestJsonMember(Protocol)),
+    senderControlPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    senderIpAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sourceListenerAddress: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    sourceListenerPort: Schema_optionalKey(
+    senderIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceListenerAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceListenerPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    vpcInterfaceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    whitelistCidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    gatewayBridgeSource: Schema_optionalKey(
+    streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+    vpcInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    whitelistCidr: optionalKey(optionalRestJsonMember(Schema_String)),
+    gatewayBridgeSource: optionalKey(
       optionalRestJsonMember(SetGatewayBridgeSourceRequest),
     ),
-    ndiSourceSettings: Schema_optionalKey(
-      optionalRestJsonMember(NdiSourceSettings),
-    ),
-    sourceTags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
-    routerIntegrationState: Schema_optionalKey(optionalRestJsonMember(State)),
-    routerIntegrationTransitDecryption: Schema_optionalKey(
+    ndiSourceSettings: optionalKey(optionalRestJsonMember(NdiSourceSettings)),
+    sourceTags: optionalKey(optionalRestJsonMember(__mapOfString)),
+    routerIntegrationState: optionalKey(optionalRestJsonMember(State)),
+    routerIntegrationTransitDecryption: optionalKey(
       optionalRestJsonMember(FlowTransitEncryption),
+    ),
+    rtmpPushSettings: optionalKey(
+      optionalRestJsonMember(SetRtmpPushSourceSettings),
     ),
   }).annotate({ identifier: "SetSourceRequest" }),
 );
 
 export type SetSourceRequest = typeof SetSourceRequest.Type;
 
-export const UpdateFlowOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidrAllowList: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    destination: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    encryption: Schema_optionalKey(optionalRestJsonMember(UpdateEncryption)),
-    FlowArn: Schema_String.check(schemaPattern_2),
-    maxLatency: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    mediaStreamOutputConfigurations: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(MediaStreamOutputConfigurationRequest),
-      ),
-    ),
-    minLatency: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    OutputArn: Schema_String.check(schemaPattern_14),
-    port: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    protocol: Schema_optionalKey(optionalRestJsonMember(Protocol)),
-    remoteId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    senderControlPort: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    senderIpAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    smoothingLatency: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    vpcInterfaceAttachment: Schema_optionalKey(
-      optionalRestJsonMember(VpcInterfaceAttachment),
-    ),
-    outputStatus: Schema_optionalKey(optionalRestJsonMember(OutputStatus)),
-    ndiProgramName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ndiSpeedHqQuality: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    routerIntegrationState: Schema_optionalKey(optionalRestJsonMember(State)),
-    routerIntegrationTransitEncryption: Schema_optionalKey(
-      optionalRestJsonMember(FlowTransitEncryption),
-    ),
-    ndiOutputTimecodeSource: Schema_optionalKey(
-      optionalRestJsonMember(NdiOutputTimecodeSource),
-    ),
-    ndiAudioReferenceLevel: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.check(
-          Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-40).annotate({
-            expected: "a value greater than or equal to -40",
-          }),
-          Schema_isLessThanOrEqualTo(0).annotate({
-            expected: "a value less than or equal to 0",
-          }),
-        ),
-      ),
-    ),
-  }),
-);
+export const RouterInputProtocolConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union(
+      [
+        Struct({
+          rist: RistRouterInputConfiguration,
+        }).annotate({ title: "rist" }),
+        Struct({
+          srtListener: SrtListenerRouterInputConfiguration,
+        }).annotate({ title: "srtListener" }),
+        Struct({
+          rtmpPush: RtmpPushRouterInputConfiguration,
+        }).annotate({ title: "rtmpPush" }),
+        Struct({
+          srtCaller: SrtCallerRouterInputConfiguration,
+        }).annotate({ title: "srtCaller" }),
+        Struct({
+          rtp: RtpRouterInputConfiguration,
+        }).annotate({ title: "rtp" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "RouterInputProtocolConfiguration" }),
+  );
 
-export type UpdateFlowOutputRequest = typeof UpdateFlowOutputRequest.Type;
+export type RouterInputProtocolConfiguration =
+  typeof RouterInputProtocolConfiguration.Type;
 
-export const AddOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cidrAllowList: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    destination: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    encryption: Schema_optionalKey(optionalRestJsonMember(Encryption)),
-    maxLatency: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    mediaStreamOutputConfigurations: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(MediaStreamOutputConfigurationRequest),
-      ),
-    ),
-    minLatency: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    port: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    protocol: Schema_optionalKey(optionalRestJsonMember(Protocol)),
-    remoteId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    senderControlPort: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    smoothingLatency: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    streamId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    vpcInterfaceAttachment: Schema_optionalKey(
-      optionalRestJsonMember(VpcInterfaceAttachment),
-    ),
-    outputStatus: Schema_optionalKey(optionalRestJsonMember(OutputStatus)),
-    ndiSpeedHqQuality: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    ndiProgramName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    outputTags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
-    routerIntegrationState: Schema_optionalKey(optionalRestJsonMember(State)),
-    routerIntegrationTransitEncryption: Schema_optionalKey(
-      optionalRestJsonMember(FlowTransitEncryption),
-    ),
-    ndiOutputTimecodeSource: Schema_optionalKey(
-      optionalRestJsonMember(NdiOutputTimecodeSource),
-    ),
-    ndiAudioReferenceLevel: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.check(
-          Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-40).annotate({
-            expected: "a value greater than or equal to -40",
-          }),
-          Schema_isLessThanOrEqualTo(0).annotate({
-            expected: "a value less than or equal to 0",
-          }),
-        ),
-      ),
-    ),
-  }).annotate({ identifier: "AddOutputRequest" }),
-);
+export const FailoverRouterInputProtocolConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union(
+      [
+        Struct({
+          rist: RistRouterInputConfiguration,
+        }).annotate({ title: "rist" }),
+        Struct({
+          srtListener: SrtListenerRouterInputConfiguration,
+        }).annotate({ title: "srtListener" }),
+        Struct({
+          rtmpPush: RtmpPushRouterInputConfiguration,
+        }).annotate({ title: "rtmpPush" }),
+        Struct({
+          srtCaller: SrtCallerRouterInputConfiguration,
+        }).annotate({ title: "srtCaller" }),
+        Struct({
+          rtp: RtpRouterInputConfiguration,
+        }).annotate({ title: "rtp" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "FailoverRouterInputProtocolConfiguration" }),
+  );
 
-export type AddOutputRequest = typeof AddOutputRequest.Type;
-
-export const Output = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    dataTransferSubscriberFeePercent: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    destination: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    encryption: Schema_optionalKey(optionalRestJsonMember(Encryption)),
-    entitlementArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    listenerAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    mediaLiveInputArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    mediaStreamOutputConfigurations: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(MediaStreamOutputConfiguration)),
-    ),
-    name: Schema_String,
-    outputArn: Schema_String,
-    port: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    transport: Schema_optionalKey(optionalRestJsonMember(Transport)),
-    vpcInterfaceAttachment: Schema_optionalKey(
-      optionalRestJsonMember(VpcInterfaceAttachment),
-    ),
-    bridgeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    bridgePorts: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Schema_Number.check(Schema_isFinite())),
-      ),
-    ),
-    outputStatus: Schema_optionalKey(optionalRestJsonMember(OutputStatus)),
-    peerIpAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    routerIntegrationState: Schema_optionalKey(optionalRestJsonMember(State)),
-    routerIntegrationTransitEncryption: Schema_optionalKey(
-      optionalRestJsonMember(FlowTransitEncryption),
-    ),
-    connectedRouterInputArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-  }).annotate({ identifier: "Output" }),
-);
-
-export type Output = typeof Output.Type;
-
-export const Source = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    dataTransferSubscriberFeePercent: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    decryption: Schema_optionalKey(optionalRestJsonMember(Encryption)),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    entitlementArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ingestIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ingestPort: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    mediaStreamSourceConfigurations: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(MediaStreamSourceConfiguration)),
-    ),
-    name: Schema_String,
-    senderControlPort: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    senderIpAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sourceArn: Schema_String,
-    transport: Schema_optionalKey(optionalRestJsonMember(Transport)),
-    vpcInterfaceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    whitelistCidr: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    gatewayBridgeSource: Schema_optionalKey(
-      optionalRestJsonMember(GatewayBridgeSource),
-    ),
-    peerIpAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    routerIntegrationState: Schema_optionalKey(optionalRestJsonMember(State)),
-    routerIntegrationTransitDecryption: Schema_optionalKey(
-      optionalRestJsonMember(FlowTransitEncryption),
-    ),
-    connectedRouterOutputArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-  }).annotate({ identifier: "Source" }),
-);
-
-export type Source = typeof Source.Type;
+export type FailoverRouterInputProtocolConfiguration =
+  typeof FailoverRouterInputProtocolConfiguration.Type;
 
 export const DestinationEndpointRouterInputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       endpointLifecycleManagement: EndpointLifecycle,
-      sourceTransitDecryptionType: Schema_optionalKey(
+      sourceTransitDecryptionType: optionalKey(
         optionalRestJsonMember(EndpointEncryptionType),
       ),
       sourceTransitDecryption: EndpointEncryptionConfiguration,
@@ -5754,9 +5728,9 @@ export type DestinationEndpointRouterInputConfiguration =
 
 export const SourceEndpointRouterOutputConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       endpointLifecycleManagement: EndpointLifecycle,
-      destinationTransitEncryptionType: Schema_optionalKey(
+      destinationTransitEncryptionType: optionalKey(
         optionalRestJsonMember(EndpointEncryptionType),
       ),
       destinationTransitEncryption: EndpointEncryptionConfiguration,
@@ -5768,20 +5742,18 @@ export type SourceEndpointRouterOutputConfiguration =
 
 export const StandardDestinationEndpointConnectionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      sourceIpAddress: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      sourceListenerPort: Schema_optionalKey(
+    Struct({
+      sourceIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+      sourceListenerPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      sourceEncryptionType: Schema_optionalKey(
+      sourceEncryptionType: optionalKey(
         optionalRestJsonMember(EndpointEncryptionType),
       ),
-      sourceEncryptionConfiguration: Schema_optionalKey(
+      sourceEncryptionConfiguration: optionalKey(
         optionalRestJsonMember(EndpointEncryptionConfiguration),
       ),
-      sourceEndpointType: Schema_optionalKey(
+      sourceEndpointType: optionalKey(
         optionalRestJsonMember(SourceEndpointType),
       ),
     }).annotate({ identifier: "StandardDestinationEndpointConnectionDetails" }),
@@ -5792,14 +5764,14 @@ export type StandardDestinationEndpointConnectionDetails =
 
 export const RouterInputDestinationEndpointConnectionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      sourceEncryptionType: Schema_optionalKey(
+    Struct({
+      sourceEncryptionType: optionalKey(
         optionalRestJsonMember(EndpointEncryptionType),
       ),
-      sourceEncryptionConfiguration: Schema_optionalKey(
+      sourceEncryptionConfiguration: optionalKey(
         optionalRestJsonMember(EndpointEncryptionConfiguration),
       ),
-      sourceEndpointType: Schema_optionalKey(
+      sourceEndpointType: optionalKey(
         optionalRestJsonMember(SourceEndpointType),
       ),
     }).annotate({
@@ -5812,20 +5784,18 @@ export type RouterInputDestinationEndpointConnectionDetails =
 
 export const StandardSourceEndpointConnectionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      destinationIpAddress: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      destinationIngestPort: Schema_optionalKey(
+    Struct({
+      destinationIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+      destinationIngestPort: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      destinationDecryptionType: Schema_optionalKey(
+      destinationDecryptionType: optionalKey(
         optionalRestJsonMember(EndpointEncryptionType),
       ),
-      destinationDecryptionConfiguration: Schema_optionalKey(
+      destinationDecryptionConfiguration: optionalKey(
         optionalRestJsonMember(EndpointEncryptionConfiguration),
       ),
-      destinationEndpointType: Schema_optionalKey(
+      destinationEndpointType: optionalKey(
         optionalRestJsonMember(DestinationEndpointType),
       ),
     }).annotate({ identifier: "StandardSourceEndpointConnectionDetails" }),
@@ -5836,14 +5806,14 @@ export type StandardSourceEndpointConnectionDetails =
 
 export const RouterOutputSourceEndpointConnectionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      destinationDecryptionType: Schema_optionalKey(
+    Struct({
+      destinationDecryptionType: optionalKey(
         optionalRestJsonMember(EndpointEncryptionType),
       ),
-      destinationDecryptionConfiguration: Schema_optionalKey(
+      destinationDecryptionConfiguration: optionalKey(
         optionalRestJsonMember(EndpointEncryptionConfiguration),
       ),
-      destinationEndpointType: Schema_optionalKey(
+      destinationEndpointType: optionalKey(
         optionalRestJsonMember(DestinationEndpointType),
       ),
     }).annotate({ identifier: "RouterOutputSourceEndpointConnectionDetails" }),
@@ -5852,24 +5822,82 @@ export const RouterOutputSourceEndpointConnectionDetails =
 export type RouterOutputSourceEndpointConnectionDetails =
   typeof RouterOutputSourceEndpointConnectionDetails.Type;
 
-export const MergeRouterInputConfiguration = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      networkInterfaceArn: Schema_String.check(schemaPattern_5),
-      protocolConfigurations: Schema_Array(
-        MergeRouterInputProtocolConfiguration,
-      ),
-      mergeRecoveryWindowMilliseconds: Schema_Number.check(Schema_isFinite()),
-    }).annotate({ identifier: "MergeRouterInputConfiguration" }),
+export const RouterInputStreamDetails = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        destinationEndpoint: DestinationEndpointRouterInputStreamDetails,
+      }).annotate({ title: "destinationEndpoint" }),
+      Struct({
+        standard: StandardRouterInputStreamDetails,
+      }).annotate({ title: "standard" }),
+      Struct({
+        mediaLiveChannel: MediaLiveChannelRouterInputStreamDetails,
+      }).annotate({ title: "mediaLiveChannel" }),
+      Struct({
+        failover: FailoverRouterInputStreamDetails,
+      }).annotate({ title: "failover" }),
+      Struct({
+        mediaConnectFlow: MediaConnectFlowRouterInputStreamDetails,
+      }).annotate({ title: "mediaConnectFlow" }),
+      Struct({
+        merge: MergeRouterInputStreamDetails,
+      }).annotate({ title: "merge" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "RouterInputStreamDetails" }),
 );
 
-export type MergeRouterInputConfiguration =
-  typeof MergeRouterInputConfiguration.Type;
+export type RouterInputStreamDetails = typeof RouterInputStreamDetails.Type;
+
+export const RouterOutputProcessors = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    singleProgramTransportStreamPidMap: optionalKey(
+      optionalRestJsonMember(SingleProgramTransportStreamPidMapConfiguration),
+    ),
+  }).annotate({ identifier: "RouterOutputProcessors" }),
+);
+
+export type RouterOutputProcessors = typeof RouterOutputProcessors.Type;
+
+export const RtmpPushOutputSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    applicationName: Schema_String,
+    streamName: Schema_String,
+    tlsEncryption: optionalKey(optionalRestJsonMember(TlsEncryption)),
+  }).annotate({ identifier: "RtmpPushOutputSettings" }),
+);
+
+export type RtmpPushOutputSettings = typeof RtmpPushOutputSettings.Type;
+
+export const RtmpPushRouterOutputConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      destinationAddress: Schema_String,
+      destinationPort: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(443).annotate({
+          expected: "a value greater than or equal to 443",
+        }),
+        isLessThanOrEqualTo(65535).annotate({
+          expected: "a value less than or equal to 65535",
+        }),
+      ),
+      applicationName: Schema_String,
+      streamName: Schema_String,
+      tlsEncryption: optionalKey(optionalRestJsonMember(TlsEncryption)),
+    }).annotate({ identifier: "RtmpPushRouterOutputConfiguration" }),
+  );
+
+export type RtmpPushRouterOutputConfiguration =
+  typeof RtmpPushRouterOutputConfiguration.Type;
 
 export const TransportStreamProgram = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     pcrPid: Schema_Number.check(Schema_isFinite()),
-    programName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    programName: optionalKey(optionalRestJsonMember(Schema_String)),
     programNumber: Schema_Number.check(Schema_isFinite()),
     programPid: Schema_Number.check(Schema_isFinite()),
     streams: Schema_Array(TransportStream),
@@ -5879,28 +5907,36 @@ export const TransportStreamProgram = /* @__PURE__ */ initializeSchema(() =>
 export type TransportStreamProgram = typeof TransportStreamProgram.Type;
 
 export const NdiMediaInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     streams: Schema_Array(NdiMediaStreamInfo),
   }).annotate({ identifier: "NdiMediaInfo" }),
 );
 
 export type NdiMediaInfo = typeof NdiMediaInfo.Type;
 
+export const RtmpMediaInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    streams: Schema_Array(RtmpMediaStreamInfo),
+  }).annotate({ identifier: "RtmpMediaInfo" }),
+);
+
+export type RtmpMediaInfo = typeof RtmpMediaInfo.Type;
+
 export const StandardDestinationEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(164),
+        isMinLength(1),
+        isMaxCodePoints(164),
         schemaPattern_9,
       ),
       destinationNetworkingConfiguration:
         StandardDestinationEndpointNetworkingConfiguration,
       protocolConfiguration: StandardDestinationEndpointProtocolConfiguration,
-      destinationNetworkingType: Schema_optionalKey(
+      destinationNetworkingType: optionalKey(
         optionalRestJsonMember(DestinationEndpointNetworkingType),
       ),
-      protocol: Schema_optionalKey(
+      protocol: optionalKey(
         optionalRestJsonMember(DestinationEndpointProtocol),
       ),
     }).annotate({ identifier: "StandardDestinationEndpointConfiguration" }),
@@ -5911,62 +5947,38 @@ export type StandardDestinationEndpointConfiguration =
 
 export const StandardSourceEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(164),
+        isMinLength(1),
+        isMaxCodePoints(164),
         schemaPattern_9,
       ),
       sourceNetworkingConfiguration:
         StandardSourceEndpointNetworkingConfiguration,
       protocolConfiguration: StandardSourceEndpointProtocolConfiguration,
-      sourceNetworkingType: Schema_optionalKey(
+      sourceNetworkingType: optionalKey(
         optionalRestJsonMember(SourceEndpointNetworkingType),
       ),
-      protocol: Schema_optionalKey(
-        optionalRestJsonMember(SourceEndpointProtocol),
-      ),
+      protocol: optionalKey(optionalRestJsonMember(SourceEndpointProtocol)),
     }).annotate({ identifier: "StandardSourceEndpointConfiguration" }),
   );
 
 export type StandardSourceEndpointConfiguration =
   typeof StandardSourceEndpointConfiguration.Type;
 
-export const RtmpPushRouterOutputConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      destinationAddress: Schema_String,
-      destinationPort: Schema_Number.check(
-        Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(443).annotate({
-          expected: "a value greater than or equal to 443",
-        }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
-          expected: "a value less than or equal to 65535",
-        }),
-      ),
-      applicationName: Schema_String,
-      streamName: Schema_String,
-      tlsEncryption: Schema_optionalKey(optionalRestJsonMember(TlsEncryption)),
-    }).annotate({ identifier: "RtmpPushRouterOutputConfiguration" }),
-  );
-
-export type RtmpPushRouterOutputConfiguration =
-  typeof RtmpPushRouterOutputConfiguration.Type;
-
 export const UpdateFlowRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlowArn: Schema_String.check(schemaPattern_2),
-    sourceFailoverConfig: Schema_optionalKey(
+    sourceFailoverConfig: optionalKey(
       optionalRestJsonMember(UpdateFailoverConfig),
     ),
-    maintenance: Schema_optionalKey(optionalRestJsonMember(UpdateMaintenance)),
-    sourceMonitoringConfig: Schema_optionalKey(
+    maintenance: optionalKey(optionalRestJsonMember(UpdateMaintenance)),
+    sourceMonitoringConfig: optionalKey(
       optionalRestJsonMember(MonitoringConfig),
     ),
-    ndiConfig: Schema_optionalKey(optionalRestJsonMember(NdiConfig)),
-    flowSize: Schema_optionalKey(optionalRestJsonMember(FlowSize)),
-    encodingConfig: Schema_optionalKey(optionalRestJsonMember(EncodingConfig)),
+    ndiConfig: optionalKey(optionalRestJsonMember(NdiConfig)),
+    flowSize: optionalKey(optionalRestJsonMember(FlowSize)),
+    encodingConfig: optionalKey(optionalRestJsonMember(EncodingConfig)),
   }),
 );
 
@@ -5974,8 +5986,8 @@ export type UpdateFlowRequest = typeof UpdateFlowRequest.Type;
 
 export const CreateBridgeResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      bridge: Schema_optionalKey(optionalRestJsonMember(Bridge)),
+    Struct({
+      bridge: optionalKey(optionalRestJsonMember(Bridge)),
     }),
 );
 
@@ -5992,48 +6004,23 @@ export const UpdateBridgeResponseContent = CreateBridgeResponseContent;
 export type UpdateBridgeResponseContent =
   typeof UpdateBridgeResponseContent.Type;
 
-export const StandardRouterInputConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      networkInterfaceArn: Schema_String.check(schemaPattern_5),
-      protocolConfiguration: RouterInputProtocolConfiguration,
-      protocol: Schema_optionalKey(optionalRestJsonMember(RouterInputProtocol)),
-    }).annotate({ identifier: "StandardRouterInputConfiguration" }),
-  );
-
-export type StandardRouterInputConfiguration =
-  typeof StandardRouterInputConfiguration.Type;
-
-export const FailoverRouterInputConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+export const MergeRouterInputConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
       networkInterfaceArn: Schema_String.check(schemaPattern_5),
       protocolConfigurations: Schema_Array(
-        FailoverRouterInputProtocolConfiguration,
+        MergeRouterInputProtocolConfiguration,
       ),
-      sourcePriorityMode: FailoverInputSourcePriorityMode,
-      primarySourceIndex: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Number.check(
-            Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
-              expected: "a value greater than or equal to 0",
-            }),
-            Schema_isLessThanOrEqualTo(1).annotate({
-              expected: "a value less than or equal to 1",
-            }),
-          ),
-        ),
-      ),
-    }).annotate({ identifier: "FailoverRouterInputConfiguration" }),
-  );
+      mergeRecoveryWindowMilliseconds: Schema_Number.check(Schema_isFinite()),
+    }).annotate({ identifier: "MergeRouterInputConfiguration" }),
+);
 
-export type FailoverRouterInputConfiguration =
-  typeof FailoverRouterInputConfiguration.Type;
+export type MergeRouterInputConfiguration =
+  typeof MergeRouterInputConfiguration.Type;
 
 export const BatchGetRouterNetworkInterfaceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerNetworkInterfaces: Schema_Array(RouterNetworkInterface),
       errors: Schema_Array(BatchGetRouterNetworkInterfaceError),
     }),
@@ -6044,7 +6031,7 @@ export type BatchGetRouterNetworkInterfaceResponseContent =
 
 export const CreateRouterNetworkInterfaceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerNetworkInterface: RouterNetworkInterface,
     }),
   );
@@ -6065,7 +6052,7 @@ export type UpdateRouterNetworkInterfaceResponseContent =
   typeof UpdateRouterNetworkInterfaceResponseContent.Type;
 
 export const AddFlowMediaStreamsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlowArn: Schema_String.check(schemaPattern_2),
     mediaStreams: Schema_Array(AddMediaStreamRequest),
   }),
@@ -6075,9 +6062,9 @@ export type AddFlowMediaStreamsRequest = typeof AddFlowMediaStreamsRequest.Type;
 
 export const AddFlowMediaStreamsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      mediaStreams: Schema_optionalKey(
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      mediaStreams: optionalKey(
         optionalRestJsonMember(Schema_Array(MediaStream)),
       ),
     }),
@@ -6088,9 +6075,9 @@ export type AddFlowMediaStreamsResponseContent =
 
 export const UpdateFlowMediaStreamResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      mediaStream: Schema_optionalKey(optionalRestJsonMember(MediaStream)),
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      mediaStream: optionalKey(optionalRestJsonMember(MediaStream)),
     }),
   );
 
@@ -6098,7 +6085,7 @@ export type UpdateFlowMediaStreamResponseContent =
   typeof UpdateFlowMediaStreamResponseContent.Type;
 
 export const AddFlowSourcesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlowArn: Schema_String.check(schemaPattern_2),
     sources: Schema_Array(SetSourceRequest),
   }),
@@ -6106,136 +6093,53 @@ export const AddFlowSourcesRequest = /* @__PURE__ */ initializeSchema(() =>
 
 export type AddFlowSourcesRequest = typeof AddFlowSourcesRequest.Type;
 
-export const AddFlowOutputsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FlowArn: Schema_String.check(schemaPattern_2),
-    outputs: Schema_Array(AddOutputRequest),
-  }),
-);
+export const StandardRouterInputConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      networkInterfaceArn: Schema_String.check(schemaPattern_5),
+      protocolConfiguration: RouterInputProtocolConfiguration,
+      protocol: optionalKey(optionalRestJsonMember(RouterInputProtocol)),
+    }).annotate({ identifier: "StandardRouterInputConfiguration" }),
+  );
 
-export type AddFlowOutputsRequest = typeof AddFlowOutputsRequest.Type;
+export type StandardRouterInputConfiguration =
+  typeof StandardRouterInputConfiguration.Type;
 
-export const CreateFlowRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    entitlements: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(GrantEntitlementRequest)),
-    ),
-    mediaStreams: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(AddMediaStreamRequest)),
-    ),
-    name: Schema_String,
-    outputs: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(AddOutputRequest)),
-    ),
-    source: Schema_optionalKey(optionalRestJsonMember(SetSourceRequest)),
-    sourceFailoverConfig: Schema_optionalKey(
-      optionalRestJsonMember(FailoverConfig),
-    ),
-    sources: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(SetSourceRequest)),
-    ),
-    vpcInterfaces: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(VpcInterfaceRequest)),
-    ),
-    maintenance: Schema_optionalKey(optionalRestJsonMember(AddMaintenance)),
-    sourceMonitoringConfig: Schema_optionalKey(
-      optionalRestJsonMember(MonitoringConfig),
-    ),
-    flowSize: Schema_optionalKey(optionalRestJsonMember(FlowSize)),
-    ndiConfig: Schema_optionalKey(optionalRestJsonMember(NdiConfig)),
-    encodingConfig: Schema_optionalKey(optionalRestJsonMember(EncodingConfig)),
-    flowTags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
-  }),
-);
+export const FailoverRouterInputConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      networkInterfaceArn: Schema_String.check(schemaPattern_5),
+      protocolConfigurations: Schema_Array(
+        FailoverRouterInputProtocolConfiguration,
+      ),
+      sourcePriorityMode: FailoverInputSourcePriorityMode,
+      primarySourceIndex: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(0).annotate({
+              expected: "a value greater than or equal to 0",
+            }),
+            isLessThanOrEqualTo(1).annotate({
+              expected: "a value less than or equal to 1",
+            }),
+          ),
+        ),
+      ),
+    }).annotate({ identifier: "FailoverRouterInputConfiguration" }),
+  );
 
-export type CreateFlowRequest = typeof CreateFlowRequest.Type;
-
-export const AddFlowOutputsResponseContent = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      outputs: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Output))),
-    }),
-);
-
-export type AddFlowOutputsResponseContent =
-  typeof AddFlowOutputsResponseContent.Type;
-
-export const UpdateFlowOutputResponseContent = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      output: Schema_optionalKey(optionalRestJsonMember(Output)),
-    }),
-);
-
-export type UpdateFlowOutputResponseContent =
-  typeof UpdateFlowOutputResponseContent.Type;
-
-export const AddFlowSourcesResponseContent = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      sources: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Source))),
-    }),
-);
-
-export type AddFlowSourcesResponseContent =
-  typeof AddFlowSourcesResponseContent.Type;
-
-export const UpdateFlowSourceResponseContent = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      source: Schema_optionalKey(optionalRestJsonMember(Source)),
-    }),
-);
-
-export type UpdateFlowSourceResponseContent =
-  typeof UpdateFlowSourceResponseContent.Type;
-
-export const Flow = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    availabilityZone: Schema_String,
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    egressIp: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    entitlements: Schema_Array(Entitlement),
-    flowArn: Schema_String,
-    mediaStreams: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(MediaStream)),
-    ),
-    name: Schema_String,
-    outputs: Schema_Array(Output),
-    source: Source,
-    sourceFailoverConfig: Schema_optionalKey(
-      optionalRestJsonMember(FailoverConfig),
-    ),
-    sources: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Source))),
-    status: Status,
-    vpcInterfaces: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(VpcInterface)),
-    ),
-    maintenance: Schema_optionalKey(optionalRestJsonMember(Maintenance)),
-    sourceMonitoringConfig: Schema_optionalKey(
-      optionalRestJsonMember(MonitoringConfig),
-    ),
-    flowSize: Schema_optionalKey(optionalRestJsonMember(FlowSize)),
-    ndiConfig: Schema_optionalKey(optionalRestJsonMember(NdiConfig)),
-    encodingConfig: Schema_optionalKey(optionalRestJsonMember(EncodingConfig)),
-  }).annotate({ identifier: "Flow" }),
-);
-
-export type Flow = typeof Flow.Type;
+export type FailoverRouterInputConfiguration =
+  typeof FailoverRouterInputConfiguration.Type;
 
 export const DestinationEndpointConnectionDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           standard: StandardDestinationEndpointConnectionDetails,
         }).annotate({ title: "standard" }),
-        Schema_Struct({
+        Struct({
           routerInput: RouterInputDestinationEndpointConnectionDetails,
         }).annotate({ title: "routerInput" }),
       ],
@@ -6250,12 +6154,12 @@ export type DestinationEndpointConnectionDetails =
 
 export const SourceEndpointConnectionDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           standard: StandardSourceEndpointConnectionDetails,
         }).annotate({ title: "standard" }),
-        Schema_Struct({
+        Struct({
           routerOutput: RouterOutputSourceEndpointConnectionDetails,
         }).annotate({ title: "routerOutput" }),
       ],
@@ -6268,10 +6172,241 @@ export const SourceEndpointConnectionDetails = /* @__PURE__ */ initializeSchema(
 export type SourceEndpointConnectionDetails =
   typeof SourceEndpointConnectionDetails.Type;
 
+export const UpdateFlowOutputRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    cidrAllowList: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
+    ),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    destination: optionalKey(optionalRestJsonMember(Schema_String)),
+    encryption: optionalKey(optionalRestJsonMember(UpdateEncryption)),
+    FlowArn: Schema_String.check(schemaPattern_2),
+    maxLatency: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    mediaStreamOutputConfigurations: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(MediaStreamOutputConfigurationRequest),
+      ),
+    ),
+    minLatency: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    OutputArn: Schema_String.check(schemaPattern_14),
+    port: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    protocol: optionalKey(optionalRestJsonMember(Protocol)),
+    remoteId: optionalKey(optionalRestJsonMember(Schema_String)),
+    senderControlPort: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    senderIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    smoothingLatency: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+    vpcInterfaceAttachment: optionalKey(
+      optionalRestJsonMember(VpcInterfaceAttachment),
+    ),
+    outputStatus: optionalKey(optionalRestJsonMember(OutputStatus)),
+    ndiProgramName: optionalKey(optionalRestJsonMember(Schema_String)),
+    ndiSpeedHqQuality: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    routerIntegrationState: optionalKey(optionalRestJsonMember(State)),
+    routerIntegrationTransitEncryption: optionalKey(
+      optionalRestJsonMember(FlowTransitEncryption),
+    ),
+    ndiOutputTimecodeSource: optionalKey(
+      optionalRestJsonMember(NdiOutputTimecodeSource),
+    ),
+    ndiAudioReferenceLevel: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(-40).annotate({
+            expected: "a value greater than or equal to -40",
+          }),
+          isLessThanOrEqualTo(0).annotate({
+            expected: "a value less than or equal to 0",
+          }),
+        ),
+      ),
+    ),
+    rtmpPushSettings: optionalKey(
+      optionalRestJsonMember(RtmpPushOutputSettings),
+    ),
+  }),
+);
+
+export type UpdateFlowOutputRequest = typeof UpdateFlowOutputRequest.Type;
+
+export const AddOutputRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    cidrAllowList: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
+    ),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    destination: optionalKey(optionalRestJsonMember(Schema_String)),
+    encryption: optionalKey(optionalRestJsonMember(Encryption)),
+    maxLatency: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    mediaStreamOutputConfigurations: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(MediaStreamOutputConfigurationRequest),
+      ),
+    ),
+    minLatency: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    port: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    protocol: optionalKey(optionalRestJsonMember(Protocol)),
+    remoteId: optionalKey(optionalRestJsonMember(Schema_String)),
+    senderControlPort: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    smoothingLatency: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+    vpcInterfaceAttachment: optionalKey(
+      optionalRestJsonMember(VpcInterfaceAttachment),
+    ),
+    outputStatus: optionalKey(optionalRestJsonMember(OutputStatus)),
+    ndiSpeedHqQuality: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    ndiProgramName: optionalKey(optionalRestJsonMember(Schema_String)),
+    outputTags: optionalKey(optionalRestJsonMember(__mapOfString)),
+    routerIntegrationState: optionalKey(optionalRestJsonMember(State)),
+    routerIntegrationTransitEncryption: optionalKey(
+      optionalRestJsonMember(FlowTransitEncryption),
+    ),
+    ndiOutputTimecodeSource: optionalKey(
+      optionalRestJsonMember(NdiOutputTimecodeSource),
+    ),
+    ndiAudioReferenceLevel: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(-40).annotate({
+            expected: "a value greater than or equal to -40",
+          }),
+          isLessThanOrEqualTo(0).annotate({
+            expected: "a value less than or equal to 0",
+          }),
+        ),
+      ),
+    ),
+    rtmpPushSettings: optionalKey(
+      optionalRestJsonMember(RtmpPushOutputSettings),
+    ),
+  }).annotate({ identifier: "AddOutputRequest" }),
+);
+
+export type AddOutputRequest = typeof AddOutputRequest.Type;
+
+export const Transport = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    cidrAllowList: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
+    ),
+    maxBitrate: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    maxLatency: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    maxSyncBuffer: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    minLatency: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    protocol: Protocol,
+    remoteId: optionalKey(optionalRestJsonMember(Schema_String)),
+    senderControlPort: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    senderIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    smoothingLatency: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    sourceListenerAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceListenerPort: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    streamId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ndiSpeedHqQuality: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    ndiProgramName: optionalKey(optionalRestJsonMember(Schema_String)),
+    ndiSourceSettings: optionalKey(optionalRestJsonMember(NdiSourceSettings)),
+    ndiOutputTimecodeSource: optionalKey(
+      optionalRestJsonMember(NdiOutputTimecodeSource),
+    ),
+    ndiAudioReferenceLevel: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(-40).annotate({
+            expected: "a value greater than or equal to -40",
+          }),
+          isLessThanOrEqualTo(0).annotate({
+            expected: "a value less than or equal to 0",
+          }),
+        ),
+      ),
+    ),
+    rtmpPushSourceSettings: optionalKey(
+      optionalRestJsonMember(RtmpPushSourceSettings),
+    ),
+    rtmpPushOutputSettings: optionalKey(
+      optionalRestJsonMember(RtmpPushOutputSettings),
+    ),
+  }).annotate({ identifier: "Transport" }),
+);
+
+export type Transport = typeof Transport.Type;
+
+export const RouterOutputProtocolConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union(
+      [
+        Struct({
+          rist: RistRouterOutputConfiguration,
+        }).annotate({ title: "rist" }),
+        Struct({
+          srtListener: SrtListenerRouterOutputConfiguration,
+        }).annotate({ title: "srtListener" }),
+        Struct({
+          rtmpPush: RtmpPushRouterOutputConfiguration,
+        }).annotate({ title: "rtmpPush" }),
+        Struct({
+          srtCaller: SrtCallerRouterOutputConfiguration,
+        }).annotate({ title: "srtCaller" }),
+        Struct({
+          rtp: RtpRouterOutputConfiguration,
+        }).annotate({ title: "rtp" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "RouterOutputProtocolConfiguration" }),
+  );
+
+export type RouterOutputProtocolConfiguration =
+  typeof RouterOutputProtocolConfiguration.Type;
+
 export const TransportMediaInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     programs: Schema_Array(TransportStreamProgram),
-    tsId: Schema_optionalKey(
+    tsId: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "TransportMediaInfo" }),
@@ -6280,8 +6415,8 @@ export const TransportMediaInfo = /* @__PURE__ */ initializeSchema(() =>
 export type TransportMediaInfo = typeof TransportMediaInfo.Type;
 
 export const NdiSourceMetadataInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    activeSource: Schema_optionalKey(optionalRestJsonMember(NdiSourceInfo)),
+  Struct({
+    activeSource: optionalKey(optionalRestJsonMember(NdiSourceInfo)),
     discoveredSources: Schema_Array(NdiSourceInfo),
     mediaInfo: NdiMediaInfo,
     messages: Schema_Array(MessageDetail),
@@ -6290,14 +6425,24 @@ export const NdiSourceMetadataInfo = /* @__PURE__ */ initializeSchema(() =>
 
 export type NdiSourceMetadataInfo = typeof NdiSourceMetadataInfo.Type;
 
+export const RtmpSourceMetadataInfo = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    applicationName: optionalKey(optionalRestJsonMember(Schema_String)),
+    streamName: optionalKey(optionalRestJsonMember(Schema_String)),
+    mediaInfo: RtmpMediaInfo,
+  }).annotate({ identifier: "RtmpSourceMetadataInfo" }),
+);
+
+export type RtmpSourceMetadataInfo = typeof RtmpSourceMetadataInfo.Type;
+
 export const DestinationEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           standard: StandardDestinationEndpointConfiguration,
         }).annotate({ title: "standard" }),
-        Schema_Struct({
+        Struct({
           routerInput: RouterInputDestinationEndpointConfiguration,
         }).annotate({ title: "routerInput" }),
       ],
@@ -6312,12 +6457,12 @@ export type DestinationEndpointConfiguration =
 
 export const SourceEndpointConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           standard: StandardSourceEndpointConfiguration,
         }).annotate({ title: "standard" }),
-        Schema_Struct({
+        Struct({
           routerOutput: RouterOutputSourceEndpointConfiguration,
         }).annotate({ title: "routerOutput" }),
       ],
@@ -6330,54 +6475,25 @@ export const SourceEndpointConfiguration = /* @__PURE__ */ initializeSchema(
 export type SourceEndpointConfiguration =
   typeof SourceEndpointConfiguration.Type;
 
-export const RouterOutputProtocolConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
-      [
-        Schema_Struct({
-          rist: RistRouterOutputConfiguration,
-        }).annotate({ title: "rist" }),
-        Schema_Struct({
-          srtListener: SrtListenerRouterOutputConfiguration,
-        }).annotate({ title: "srtListener" }),
-        Schema_Struct({
-          rtmpPush: RtmpPushRouterOutputConfiguration,
-        }).annotate({ title: "rtmpPush" }),
-        Schema_Struct({
-          srtCaller: SrtCallerRouterOutputConfiguration,
-        }).annotate({ title: "srtCaller" }),
-        Schema_Struct({
-          rtp: RtpRouterOutputConfiguration,
-        }).annotate({ title: "rtp" }),
-      ],
-      {
-        mode: "oneOf",
-      },
-    ).annotate({ identifier: "RouterOutputProtocolConfiguration" }),
-  );
-
-export type RouterOutputProtocolConfiguration =
-  typeof RouterOutputProtocolConfiguration.Type;
-
 export const RouterInputConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         destinationEndpoint: DestinationEndpointRouterInputConfiguration,
       }).annotate({ title: "destinationEndpoint" }),
-      Schema_Struct({
+      Struct({
         standard: StandardRouterInputConfiguration,
       }).annotate({ title: "standard" }),
-      Schema_Struct({
+      Struct({
         mediaLiveChannel: MediaLiveChannelRouterInputConfiguration,
       }).annotate({ title: "mediaLiveChannel" }),
-      Schema_Struct({
+      Struct({
         failover: FailoverRouterInputConfiguration,
       }).annotate({ title: "failover" }),
-      Schema_Struct({
+      Struct({
         mediaConnectFlow: MediaConnectFlowRouterInputConfiguration,
       }).annotate({ title: "mediaConnectFlow" }),
-      Schema_Struct({
+      Struct({
         merge: MergeRouterInputConfiguration,
       }).annotate({ title: "merge" }),
     ],
@@ -6389,35 +6505,172 @@ export const RouterInputConfiguration = /* @__PURE__ */ initializeSchema(() =>
 
 export type RouterInputConfiguration = typeof RouterInputConfiguration.Type;
 
-export const CreateFlowResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    flow: Schema_optionalKey(optionalRestJsonMember(Flow)),
+export const AddFlowOutputsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    FlowArn: Schema_String.check(schemaPattern_2),
+    outputs: Schema_Array(AddOutputRequest),
   }),
 );
 
-export type CreateFlowResponseContent = typeof CreateFlowResponseContent.Type;
+export type AddFlowOutputsRequest = typeof AddFlowOutputsRequest.Type;
 
-export const DescribeFlowResponseContent = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      flow: Schema_optionalKey(optionalRestJsonMember(Flow)),
-      messages: Schema_optionalKey(optionalRestJsonMember(Messages)),
-    }),
+export const CreateFlowRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+    entitlements: optionalKey(
+      optionalRestJsonMember(Schema_Array(GrantEntitlementRequest)),
+    ),
+    mediaStreams: optionalKey(
+      optionalRestJsonMember(Schema_Array(AddMediaStreamRequest)),
+    ),
+    name: Schema_String,
+    outputs: optionalKey(
+      optionalRestJsonMember(Schema_Array(AddOutputRequest)),
+    ),
+    source: optionalKey(optionalRestJsonMember(SetSourceRequest)),
+    sourceFailoverConfig: optionalKey(optionalRestJsonMember(FailoverConfig)),
+    sources: optionalKey(
+      optionalRestJsonMember(Schema_Array(SetSourceRequest)),
+    ),
+    vpcInterfaces: optionalKey(
+      optionalRestJsonMember(Schema_Array(VpcInterfaceRequest)),
+    ),
+    maintenance: optionalKey(optionalRestJsonMember(AddMaintenance)),
+    sourceMonitoringConfig: optionalKey(
+      optionalRestJsonMember(MonitoringConfig),
+    ),
+    flowSize: optionalKey(optionalRestJsonMember(FlowSize)),
+    ndiConfig: optionalKey(optionalRestJsonMember(NdiConfig)),
+    encodingConfig: optionalKey(optionalRestJsonMember(EncodingConfig)),
+    flowTags: optionalKey(optionalRestJsonMember(__mapOfString)),
+  }),
 );
 
-export type DescribeFlowResponseContent =
-  typeof DescribeFlowResponseContent.Type;
+export type CreateFlowRequest = typeof CreateFlowRequest.Type;
 
-export const UpdateFlowResponseContent = CreateFlowResponseContent;
+export const Output = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    dataTransferSubscriberFeePercent: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    destination: optionalKey(optionalRestJsonMember(Schema_String)),
+    encryption: optionalKey(optionalRestJsonMember(Encryption)),
+    entitlementArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    listenerAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    mediaLiveInputArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    mediaStreamOutputConfigurations: optionalKey(
+      optionalRestJsonMember(Schema_Array(MediaStreamOutputConfiguration)),
+    ),
+    name: Schema_String,
+    outputArn: Schema_String,
+    port: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    transport: optionalKey(optionalRestJsonMember(Transport)),
+    vpcInterfaceAttachment: optionalKey(
+      optionalRestJsonMember(VpcInterfaceAttachment),
+    ),
+    bridgeArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    bridgePorts: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(Schema_Number.check(Schema_isFinite())),
+      ),
+    ),
+    outputStatus: optionalKey(optionalRestJsonMember(OutputStatus)),
+    peerIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    routerIntegrationState: optionalKey(optionalRestJsonMember(State)),
+    routerIntegrationTransitEncryption: optionalKey(
+      optionalRestJsonMember(FlowTransitEncryption),
+    ),
+    connectedRouterInputArn: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "Output" }),
+);
 
-export type UpdateFlowResponseContent = typeof UpdateFlowResponseContent.Type;
+export type Output = typeof Output.Type;
+
+export const Source = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    dataTransferSubscriberFeePercent: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    decryption: optionalKey(optionalRestJsonMember(Encryption)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    entitlementArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ingestIp: optionalKey(optionalRestJsonMember(Schema_String)),
+    ingestPort: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    mediaStreamSourceConfigurations: optionalKey(
+      optionalRestJsonMember(Schema_Array(MediaStreamSourceConfiguration)),
+    ),
+    name: Schema_String,
+    senderControlPort: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    senderIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceArn: Schema_String,
+    transport: optionalKey(optionalRestJsonMember(Transport)),
+    vpcInterfaceName: optionalKey(optionalRestJsonMember(Schema_String)),
+    whitelistCidr: optionalKey(optionalRestJsonMember(Schema_String)),
+    gatewayBridgeSource: optionalKey(
+      optionalRestJsonMember(GatewayBridgeSource),
+    ),
+    peerIpAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    routerIntegrationState: optionalKey(optionalRestJsonMember(State)),
+    routerIntegrationTransitDecryption: optionalKey(
+      optionalRestJsonMember(FlowTransitEncryption),
+    ),
+    connectedRouterOutputArn: optionalKey(
+      optionalRestJsonMember(Schema_String),
+    ),
+  }).annotate({ identifier: "Source" }),
+);
+
+export type Source = typeof Source.Type;
+
+export const StandardRouterOutputConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      networkInterfaceArn: Schema_String.check(schemaPattern_5),
+      protocolConfiguration: RouterOutputProtocolConfiguration,
+      protocol: optionalKey(optionalRestJsonMember(RouterOutputProtocol)),
+    }).annotate({ identifier: "StandardRouterOutputConfiguration" }),
+  );
+
+export type StandardRouterOutputConfiguration =
+  typeof StandardRouterOutputConfiguration.Type;
+
+export const DescribeFlowSourceMetadataResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      messages: optionalKey(
+        optionalRestJsonMember(Schema_Array(MessageDetail)),
+      ),
+      timestamp: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+      transportMediaInfo: optionalKey(
+        optionalRestJsonMember(TransportMediaInfo),
+      ),
+      ndiInfo: optionalKey(optionalRestJsonMember(NdiSourceMetadataInfo)),
+      rtmpInfo: optionalKey(optionalRestJsonMember(RtmpSourceMetadataInfo)),
+    }),
+  );
+
+export type DescribeFlowSourceMetadataResponseContent =
+  typeof DescribeFlowSourceMetadataResponseContent.Type;
 
 export const RouterInputMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         transportStreamMediaInfo: TransportMediaInfo,
       }).annotate({ title: "transportStreamMediaInfo" }),
+      Struct({
+        rtmpInfo: RtmpSourceMetadataInfo,
+      }).annotate({ title: "rtmpInfo" }),
     ],
     {
       mode: "oneOf",
@@ -6427,46 +6680,24 @@ export const RouterInputMetadata = /* @__PURE__ */ initializeSchema(() =>
 
 export type RouterInputMetadata = typeof RouterInputMetadata.Type;
 
-export const DescribeFlowSourceMetadataResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      flowArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      messages: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(MessageDetail)),
-      ),
-      timestamp: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
-      ),
-      transportMediaInfo: Schema_optionalKey(
-        optionalRestJsonMember(TransportMediaInfo),
-      ),
-      ndiInfo: Schema_optionalKey(
-        optionalRestJsonMember(NdiSourceMetadataInfo),
-      ),
-    }),
-  );
-
-export type DescribeFlowSourceMetadataResponseContent =
-  typeof DescribeFlowSourceMetadataResponseContent.Type;
-
 export const RegisterDestinationEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      description: Schema_optionalKey(
+    Struct({
+      description: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1000),
+            isMinCodePoints(0),
+            isMaxCodePoints(1000),
             schemaPattern_13,
           ),
         ),
       ),
       configuration: DestinationEndpointConfiguration,
-      regionName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
-      clientToken: Schema_optionalKey(
+      regionName: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(__mapOfString)),
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(256), schemaPattern_8),
+          Schema_String.check(isMaxCodePoints(256), schemaPattern_8),
         ),
       ),
     }),
@@ -6477,22 +6708,22 @@ export type RegisterDestinationEndpointRequest =
 
 export const UpdateDestinationEndpointRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_3,
       ),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1000),
+            isMinCodePoints(0),
+            isMaxCodePoints(1000),
             schemaPattern_13,
           ),
         ),
       ),
-      configuration: Schema_optionalKey(
+      configuration: optionalKey(
         optionalRestJsonMember(DestinationEndpointConfiguration),
       ),
     }),
@@ -6502,20 +6733,18 @@ export type UpdateDestinationEndpointRequest =
   typeof UpdateDestinationEndpointRequest.Type;
 
 export const DestinationEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String.check(
-      Schema_isMinCodePoints(64),
-      Schema_isMaxCodePoints(128),
+      isMinCodePoints(64),
+      isMaxCodePoints(128),
       schemaPattern_3,
     ),
     id: Schema_String,
     description: Schema_String,
     regionName: Schema_String,
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    availabilityZoneId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+    availabilityZoneId: optionalKey(optionalRestJsonMember(Schema_String)),
     createdAt: Schema_String.annotate({ format: "date-time" }),
     updatedAt: Schema_String.annotate({ format: "date-time" }),
     lifecycleManagement: EndpointLifecycle,
@@ -6525,23 +6754,21 @@ export const DestinationEndpoint = /* @__PURE__ */ initializeSchema(() =>
     resourceShareOwnership: ResourceShareOwnership,
     resourceShareDetails: ResourceShareDetails,
     registrationState: DestinationEndpointRegistrationState,
-    connectionDetails: Schema_optionalKey(
+    connectionDetails: optionalKey(
       optionalRestJsonMember(DestinationEndpointConnectionDetails),
     ),
     connectionState: DestinationEndpointConnectionState,
-    connectedSource: Schema_optionalKey(
+    connectedSource: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(64),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(64),
+          isMaxCodePoints(128),
           schemaPattern_7,
         ),
       ),
     ),
-    decryptionType: Schema_optionalKey(
-      optionalRestJsonMember(EndpointEncryptionType),
-    ),
-    decryptionConfiguration: Schema_optionalKey(
+    decryptionType: optionalKey(optionalRestJsonMember(EndpointEncryptionType)),
+    decryptionConfiguration: optionalKey(
       optionalRestJsonMember(EndpointEncryptionConfiguration),
     ),
     associatedResourceDetails: DestinationEndpointAssociatedResourceDetails,
@@ -6553,22 +6780,22 @@ export type DestinationEndpoint = typeof DestinationEndpoint.Type;
 
 export const RegisterSourceEndpointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      regionName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      description: Schema_optionalKey(
+    Struct({
+      regionName: optionalKey(optionalRestJsonMember(Schema_String)),
+      description: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1000),
+            isMinCodePoints(0),
+            isMaxCodePoints(1000),
             schemaPattern_13,
           ),
         ),
       ),
       configuration: SourceEndpointConfiguration,
-      tags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
-      clientToken: Schema_optionalKey(
+      tags: optionalKey(optionalRestJsonMember(__mapOfString)),
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(256), schemaPattern_8),
+          Schema_String.check(isMaxCodePoints(256), schemaPattern_8),
         ),
       ),
     }),
@@ -6579,22 +6806,22 @@ export type RegisterSourceEndpointRequest =
 
 export const UpdateSourceEndpointRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_7,
       ),
-      description: Schema_optionalKey(
+      description: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1000),
+            isMinCodePoints(0),
+            isMaxCodePoints(1000),
             schemaPattern_13,
           ),
         ),
       ),
-      configuration: Schema_optionalKey(
+      configuration: optionalKey(
         optionalRestJsonMember(SourceEndpointConfiguration),
       ),
     }),
@@ -6604,20 +6831,18 @@ export type UpdateSourceEndpointRequest =
   typeof UpdateSourceEndpointRequest.Type;
 
 export const SourceEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String.check(
-      Schema_isMinCodePoints(64),
-      Schema_isMaxCodePoints(128),
+      isMinCodePoints(64),
+      isMaxCodePoints(128),
       schemaPattern_7,
     ),
     id: Schema_String,
     description: Schema_String,
     regionName: Schema_String,
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    availabilityZoneId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+    availabilityZoneId: optionalKey(optionalRestJsonMember(Schema_String)),
     createdAt: Schema_String.annotate({ format: "date-time" }),
     updatedAt: Schema_String.annotate({ format: "date-time" }),
     lifecycleManagement: EndpointLifecycle,
@@ -6628,20 +6853,18 @@ export const SourceEndpoint = /* @__PURE__ */ initializeSchema(() =>
     resourceShareDetails: ResourceShareDetails,
     registrationState: SourceEndpointRegistrationState,
     connectionState: SourceEndpointConnectionState,
-    connectionDetails: Schema_optionalKey(
+    connectionDetails: optionalKey(
       optionalRestJsonMember(SourceEndpointConnectionDetails),
     ),
     connectedDestinations: Schema_Array(
       Schema_String.check(
-        Schema_isMinCodePoints(64),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(64),
+        isMaxCodePoints(128),
         schemaPattern_3,
       ),
     ),
-    encryptionType: Schema_optionalKey(
-      optionalRestJsonMember(EndpointEncryptionType),
-    ),
-    encryptionConfiguration: Schema_optionalKey(
+    encryptionType: optionalKey(optionalRestJsonMember(EndpointEncryptionType)),
+    encryptionConfiguration: optionalKey(
       optionalRestJsonMember(EndpointEncryptionConfiguration),
     ),
     associatedResourceDetails: SourceEndpointAssociatedResourceDetails,
@@ -6651,45 +6874,28 @@ export const SourceEndpoint = /* @__PURE__ */ initializeSchema(() =>
 
 export type SourceEndpoint = typeof SourceEndpoint.Type;
 
-export const StandardRouterOutputConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      networkInterfaceArn: Schema_String.check(schemaPattern_5),
-      protocolConfiguration: RouterOutputProtocolConfiguration,
-      protocol: Schema_optionalKey(
-        optionalRestJsonMember(RouterOutputProtocol),
-      ),
-    }).annotate({ identifier: "StandardRouterOutputConfiguration" }),
-  );
-
-export type StandardRouterOutputConfiguration =
-  typeof StandardRouterOutputConfiguration.Type;
-
 export const CreateRouterInputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+  Struct({
+    name: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     configuration: RouterInputConfiguration,
     maximumBitrate: Schema_Number.check(Schema_isFinite()),
     routingScope: RoutingScope,
     tier: RouterInputTier,
-    regionName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    transitEncryption: Schema_optionalKey(
+    regionName: optionalKey(optionalRestJsonMember(Schema_String)),
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+    transitEncryption: optionalKey(
       optionalRestJsonMember(RouterInputTransitEncryption),
     ),
-    maintenanceConfiguration: Schema_optionalKey(
+    maintenanceConfiguration: optionalKey(
       optionalRestJsonMember(MaintenanceConfiguration),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
-    clientToken: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(__mapOfString)),
+    clientToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(256), schemaPattern_8),
+        Schema_String.check(isMaxCodePoints(256), schemaPattern_8),
       ),
     ),
-    contentQualityAnalysisConfiguration: Schema_optionalKey(
+    contentQualityAnalysisConfiguration: optionalKey(
       optionalRestJsonMember(RouterContentQualityAnalysisConfiguration),
     ),
   }),
@@ -6698,28 +6904,28 @@ export const CreateRouterInputRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateRouterInputRequest = typeof CreateRouterInputRequest.Type;
 
 export const UpdateRouterInputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arn: Schema_String.check(schemaPattern_4),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ),
     ),
-    configuration: Schema_optionalKey(
+    configuration: optionalKey(
       optionalRestJsonMember(RouterInputConfiguration),
     ),
-    maximumBitrate: Schema_optionalKey(
+    maximumBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    routingScope: Schema_optionalKey(optionalRestJsonMember(RoutingScope)),
-    tier: Schema_optionalKey(optionalRestJsonMember(RouterInputTier)),
-    transitEncryption: Schema_optionalKey(
+    routingScope: optionalKey(optionalRestJsonMember(RoutingScope)),
+    tier: optionalKey(optionalRestJsonMember(RouterInputTier)),
+    transitEncryption: optionalKey(
       optionalRestJsonMember(RouterInputTransitEncryption),
     ),
-    maintenanceConfiguration: Schema_optionalKey(
+    maintenanceConfiguration: optionalKey(
       optionalRestJsonMember(MaintenanceConfiguration),
     ),
-    contentQualityAnalysisConfiguration: Schema_optionalKey(
+    contentQualityAnalysisConfiguration: optionalKey(
       optionalRestJsonMember(RouterContentQualityAnalysisConfiguration),
     ),
   }),
@@ -6728,7 +6934,7 @@ export const UpdateRouterInputRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateRouterInputRequest = typeof UpdateRouterInputRequest.Type;
 
 export const RouterInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String.check(schemaPattern_4),
     id: Schema_String,
@@ -6736,7 +6942,7 @@ export const RouterInput = /* @__PURE__ */ initializeSchema(() =>
     inputType: RouterInputType,
     configuration: RouterInputConfiguration,
     routedOutputs: Schema_Number.check(Schema_isFinite()),
-    maximumRoutedOutputs: Schema_optionalKey(
+    maximumRoutedOutputs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     regionName: Schema_String,
@@ -6750,24 +6956,24 @@ export const RouterInput = /* @__PURE__ */ initializeSchema(() =>
     transitEncryption: RouterInputTransitEncryption,
     tags: __mapOfString,
     streamDetails: RouterInputStreamDetails,
-    ipAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    ipAddress: optionalKey(optionalRestJsonMember(Schema_String)),
     maintenanceType: MaintenanceType,
     maintenanceConfiguration: MaintenanceConfiguration,
-    maintenanceScheduleType: Schema_optionalKey(
+    maintenanceScheduleType: optionalKey(
       optionalRestJsonMember(MaintenanceScheduleType),
     ),
-    maintenanceSchedule: Schema_optionalKey(
+    maintenanceSchedule: optionalKey(
       optionalRestJsonMember(MaintenanceSchedule),
     ),
     contentQualityAnalysisType: RouterContentQualityAnalysisType,
     contentQualityAnalysisConfiguration:
       RouterContentQualityAnalysisConfiguration,
-    associatedDestinationEndpointArns: Schema_optionalKey(
+    associatedDestinationEndpointArns: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(64),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(64),
+            isMaxCodePoints(128),
             schemaPattern_3,
           ),
         ),
@@ -6778,12 +6984,111 @@ export const RouterInput = /* @__PURE__ */ initializeSchema(() =>
 
 export type RouterInput = typeof RouterInput.Type;
 
+export const AddFlowOutputsResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      outputs: optionalKey(optionalRestJsonMember(Schema_Array(Output))),
+    }),
+);
+
+export type AddFlowOutputsResponseContent =
+  typeof AddFlowOutputsResponseContent.Type;
+
+export const UpdateFlowOutputResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      output: optionalKey(optionalRestJsonMember(Output)),
+    }),
+);
+
+export type UpdateFlowOutputResponseContent =
+  typeof UpdateFlowOutputResponseContent.Type;
+
+export const AddFlowSourcesResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      sources: optionalKey(optionalRestJsonMember(Schema_Array(Source))),
+    }),
+);
+
+export type AddFlowSourcesResponseContent =
+  typeof AddFlowSourcesResponseContent.Type;
+
+export const UpdateFlowSourceResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      flowArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      source: optionalKey(optionalRestJsonMember(Source)),
+    }),
+);
+
+export type UpdateFlowSourceResponseContent =
+  typeof UpdateFlowSourceResponseContent.Type;
+
+export const Flow = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    availabilityZone: Schema_String,
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    egressIp: optionalKey(optionalRestJsonMember(Schema_String)),
+    entitlements: Schema_Array(Entitlement),
+    flowArn: Schema_String,
+    mediaStreams: optionalKey(
+      optionalRestJsonMember(Schema_Array(MediaStream)),
+    ),
+    name: Schema_String,
+    outputs: Schema_Array(Output),
+    source: Source,
+    sourceFailoverConfig: optionalKey(optionalRestJsonMember(FailoverConfig)),
+    sources: optionalKey(optionalRestJsonMember(Schema_Array(Source))),
+    status: Status,
+    vpcInterfaces: optionalKey(
+      optionalRestJsonMember(Schema_Array(VpcInterface)),
+    ),
+    maintenance: optionalKey(optionalRestJsonMember(Maintenance)),
+    sourceMonitoringConfig: optionalKey(
+      optionalRestJsonMember(MonitoringConfig),
+    ),
+    flowSize: optionalKey(optionalRestJsonMember(FlowSize)),
+    ndiConfig: optionalKey(optionalRestJsonMember(NdiConfig)),
+    encodingConfig: optionalKey(optionalRestJsonMember(EncodingConfig)),
+  }).annotate({ identifier: "Flow" }),
+);
+
+export type Flow = typeof Flow.Type;
+
+export const RouterOutputConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        standard: StandardRouterOutputConfiguration,
+      }).annotate({ title: "standard" }),
+      Struct({
+        mediaConnectFlow: MediaConnectFlowRouterOutputConfiguration,
+      }).annotate({ title: "mediaConnectFlow" }),
+      Struct({
+        mediaLiveInput: MediaLiveInputRouterOutputConfiguration,
+      }).annotate({ title: "mediaLiveInput" }),
+      Struct({
+        sourceEndpoint: SourceEndpointRouterOutputConfiguration,
+      }).annotate({ title: "sourceEndpoint" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "RouterOutputConfiguration" }),
+);
+
+export type RouterOutputConfiguration = typeof RouterOutputConfiguration.Type;
+
 export const RouterInputSourceMetadataDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       sourceMetadataMessages: Schema_Array(RouterInputMessage),
       timestamp: Schema_String.annotate({ format: "date-time" }),
-      routerInputMetadata: Schema_optionalKey(
+      routerInputMetadata: optionalKey(
         optionalRestJsonMember(RouterInputMetadata),
       ),
     }).annotate({ identifier: "RouterInputSourceMetadataDetails" }),
@@ -6794,7 +7099,7 @@ export type RouterInputSourceMetadataDetails =
 
 export const BatchGetDestinationEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationEndpoints: Schema_Array(DestinationEndpoint),
       errors: Schema_Array(BatchGetDestinationEndpointError),
     }),
@@ -6805,7 +7110,7 @@ export type BatchGetDestinationEndpointResponseContent =
 
 export const GetDestinationEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       destinationEndpoint: DestinationEndpoint,
     }),
   );
@@ -6827,7 +7132,7 @@ export type UpdateDestinationEndpointResponseContent =
 
 export const BatchGetSourceEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       sourceEndpoints: Schema_Array(SourceEndpoint),
       errors: Schema_Array(BatchGetSourceEndpointError),
     }),
@@ -6838,7 +7143,7 @@ export type BatchGetSourceEndpointResponseContent =
 
 export const GetSourceEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       sourceEndpoint: SourceEndpoint,
     }),
   );
@@ -6858,33 +7163,9 @@ export const UpdateSourceEndpointResponseContent =
 export type UpdateSourceEndpointResponseContent =
   typeof UpdateSourceEndpointResponseContent.Type;
 
-export const RouterOutputConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
-    [
-      Schema_Struct({
-        standard: StandardRouterOutputConfiguration,
-      }).annotate({ title: "standard" }),
-      Schema_Struct({
-        mediaConnectFlow: MediaConnectFlowRouterOutputConfiguration,
-      }).annotate({ title: "mediaConnectFlow" }),
-      Schema_Struct({
-        mediaLiveInput: MediaLiveInputRouterOutputConfiguration,
-      }).annotate({ title: "mediaLiveInput" }),
-      Schema_Struct({
-        sourceEndpoint: SourceEndpointRouterOutputConfiguration,
-      }).annotate({ title: "sourceEndpoint" }),
-    ],
-    {
-      mode: "oneOf",
-    },
-  ).annotate({ identifier: "RouterOutputConfiguration" }),
-);
-
-export type RouterOutputConfiguration = typeof RouterOutputConfiguration.Type;
-
 export const BatchGetRouterInputResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerInputs: Schema_Array(RouterInput),
       errors: Schema_Array(BatchGetRouterInputError),
     }),
@@ -6895,7 +7176,7 @@ export type BatchGetRouterInputResponseContent =
 
 export const CreateRouterInputResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerInput: RouterInput,
     }),
   );
@@ -6914,76 +7195,86 @@ export const UpdateRouterInputResponseContent =
 export type UpdateRouterInputResponseContent =
   typeof UpdateRouterInputResponseContent.Type;
 
-export const GetRouterInputSourceMetadataResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_String.check(schemaPattern_4),
-      name: Schema_String,
-      sourceMetadataDetails: RouterInputSourceMetadataDetails,
-    }),
-  );
+export const CreateFlowResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    flow: optionalKey(optionalRestJsonMember(Flow)),
+  }),
+);
 
-export type GetRouterInputSourceMetadataResponseContent =
-  typeof GetRouterInputSourceMetadataResponseContent.Type;
+export type CreateFlowResponseContent = typeof CreateFlowResponseContent.Type;
+
+export const DescribeFlowResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      flow: optionalKey(optionalRestJsonMember(Flow)),
+      messages: optionalKey(optionalRestJsonMember(Messages)),
+    }),
+);
+
+export type DescribeFlowResponseContent =
+  typeof DescribeFlowResponseContent.Type;
+
+export const UpdateFlowResponseContent = CreateFlowResponseContent;
+
+export type UpdateFlowResponseContent = typeof UpdateFlowResponseContent.Type;
 
 export const CreateRouterOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+  Struct({
+    name: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     configuration: RouterOutputConfiguration,
     maximumBitrate: Schema_Number.check(Schema_isFinite()),
     routingScope: RoutingScope,
     tier: RouterOutputTier,
-    regionName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    availabilityZone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    maintenanceConfiguration: Schema_optionalKey(
+    regionName: optionalKey(optionalRestJsonMember(Schema_String)),
+    availabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+    maintenanceConfiguration: optionalKey(
       optionalRestJsonMember(MaintenanceConfiguration),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOfString)),
-    fabricConfiguration: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(__mapOfString)),
+    fabricConfiguration: optionalKey(
       optionalRestJsonMember(FabricConfiguration),
     ),
-    clientToken: Schema_optionalKey(
+    clientToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(256), schemaPattern_8),
+        Schema_String.check(isMaxCodePoints(256), schemaPattern_8),
       ),
     ),
+    processors: optionalKey(optionalRestJsonMember(RouterOutputProcessors)),
   }),
 );
 
 export type CreateRouterOutputRequest = typeof CreateRouterOutputRequest.Type;
 
 export const UpdateRouterOutputRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arn: Schema_String.check(schemaPattern_6),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ),
     ),
-    configuration: Schema_optionalKey(
+    configuration: optionalKey(
       optionalRestJsonMember(RouterOutputConfiguration),
     ),
-    maximumBitrate: Schema_optionalKey(
+    maximumBitrate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    routingScope: Schema_optionalKey(optionalRestJsonMember(RoutingScope)),
-    tier: Schema_optionalKey(optionalRestJsonMember(RouterOutputTier)),
-    maintenanceConfiguration: Schema_optionalKey(
+    routingScope: optionalKey(optionalRestJsonMember(RoutingScope)),
+    tier: optionalKey(optionalRestJsonMember(RouterOutputTier)),
+    maintenanceConfiguration: optionalKey(
       optionalRestJsonMember(MaintenanceConfiguration),
     ),
-    fabricConfiguration: Schema_optionalKey(
+    fabricConfiguration: optionalKey(
       optionalRestJsonMember(FabricConfiguration),
     ),
+    processors: optionalKey(optionalRestJsonMember(RouterOutputProcessors)),
   }),
 );
 
 export type UpdateRouterOutputRequest = typeof UpdateRouterOutputRequest.Type;
 
 export const RouterOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String.check(schemaPattern_6),
     id: Schema_String,
@@ -7001,25 +7292,26 @@ export const RouterOutput = /* @__PURE__ */ initializeSchema(() =>
     messages: Schema_Array(RouterOutputMessage),
     tags: __mapOfString,
     streamDetails: RouterOutputStreamDetails,
-    ipAddress: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    routedInputArn: Schema_optionalKey(
+    ipAddress: optionalKey(optionalRestJsonMember(Schema_String)),
+    routedInputArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
     ),
     maintenanceType: MaintenanceType,
     maintenanceConfiguration: MaintenanceConfiguration,
-    maintenanceScheduleType: Schema_optionalKey(
+    maintenanceScheduleType: optionalKey(
       optionalRestJsonMember(MaintenanceScheduleType),
     ),
-    maintenanceSchedule: Schema_optionalKey(
+    maintenanceSchedule: optionalKey(
       optionalRestJsonMember(MaintenanceSchedule),
     ),
     fabricConfiguration: FabricConfiguration,
-    associatedSourceEndpointArns: Schema_optionalKey(
+    processors: optionalKey(optionalRestJsonMember(RouterOutputProcessors)),
+    associatedSourceEndpointArns: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(64),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(64),
+            isMaxCodePoints(128),
             schemaPattern_7,
           ),
         ),
@@ -7030,9 +7322,21 @@ export const RouterOutput = /* @__PURE__ */ initializeSchema(() =>
 
 export type RouterOutput = typeof RouterOutput.Type;
 
+export const GetRouterInputSourceMetadataResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      arn: Schema_String.check(schemaPattern_4),
+      name: Schema_String,
+      sourceMetadataDetails: RouterInputSourceMetadataDetails,
+    }),
+  );
+
+export type GetRouterInputSourceMetadataResponseContent =
+  typeof GetRouterInputSourceMetadataResponseContent.Type;
+
 export const BatchGetRouterOutputResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerOutputs: Schema_Array(RouterOutput),
       errors: Schema_Array(BatchGetRouterOutputError),
     }),
@@ -7043,7 +7347,7 @@ export type BatchGetRouterOutputResponseContent =
 
 export const CreateRouterOutputResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       routerOutput: RouterOutput,
     }),
   );

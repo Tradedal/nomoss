@@ -1,14 +1,237 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
 import { readAwsEventStream } from "@nomoss/aws-sdk-core/event-stream";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import {
   awsJsonEventPayload,
   awsJsonRpcEmptyOutput,
 } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson, StreamUint8Array } from "effect/http-api/HttpApiSchema";
+import { Literal, Struct, toTaggedUnion, Union } from "effect/Schema";
+import {
+  AccessDeniedException,
+  AssociateKmsKeyRequest,
+  AssociateSourceToS3TableIntegrationRequest,
+  AssociateSourceToS3TableIntegrationResponse,
+  CancelExportTaskRequest,
+  CancelImportTaskRequest,
+  CancelImportTaskResponse,
+  ConflictException,
+  CreateDeliveryRequest,
+  CreateDeliveryResponse,
+  CreateExportTaskRequest,
+  CreateExportTaskResponse,
+  CreateImportTaskRequest,
+  CreateImportTaskResponse,
+  CreateLogAnomalyDetectorRequest,
+  CreateLogAnomalyDetectorResponse,
+  CreateLogGroupRequest,
+  CreateLogStreamRequest,
+  CreateLookupTableRequest,
+  CreateLookupTableResponse,
+  CreateScheduledQueryRequest,
+  CreateScheduledQueryResponse,
+  DataAlreadyAcceptedException,
+  DeleteAccountPolicyRequest,
+  DeleteAccountPolicyResponse,
+  DeleteDataProtectionPolicyRequest,
+  DeleteDeliveryDestinationPolicyRequest,
+  DeleteDeliveryDestinationRequest,
+  DeleteDeliveryRequest,
+  DeleteDeliverySourceRequest,
+  DeleteDestinationRequest,
+  DeleteIndexPolicyRequest,
+  DeleteIntegrationRequest,
+  DeleteLogAnomalyDetectorRequest,
+  DeleteLogGroupRequest,
+  DeleteLogStreamRequest,
+  DeleteLookupTableRequest,
+  DeleteMetricFilterRequest,
+  DeleteQueryDefinitionRequest,
+  DeleteQueryDefinitionResponse,
+  DeleteResourcePolicyRequest,
+  DeleteRetentionPolicyRequest,
+  DeleteScheduledQueryRequest,
+  DeleteSubscriptionFilterRequest,
+  DeleteSyslogConfigurationRequest,
+  DeleteTransformerRequest,
+  DescribeAccountPoliciesRequest,
+  DescribeAccountPoliciesResponse,
+  DescribeConfigurationTemplatesRequest,
+  DescribeConfigurationTemplatesResponse,
+  DescribeDeliveriesRequest,
+  DescribeDeliveriesResponse,
+  DescribeDeliveryDestinationsRequest,
+  DescribeDeliveryDestinationsResponse,
+  DescribeDeliverySourcesRequest,
+  DescribeDeliverySourcesResponse,
+  DescribeDestinationsRequest,
+  DescribeDestinationsResponse,
+  DescribeExportTasksRequest,
+  DescribeExportTasksResponse,
+  DescribeFieldIndexesRequest,
+  DescribeFieldIndexesResponse,
+  DescribeImportTaskBatchesRequest,
+  DescribeImportTaskBatchesResponse,
+  DescribeImportTasksRequest,
+  DescribeImportTasksResponse,
+  DescribeIndexPoliciesRequest,
+  DescribeIndexPoliciesResponse,
+  DescribeLogGroupsRequest,
+  DescribeLogGroupsResponse,
+  DescribeLogStreamsRequest,
+  DescribeLogStreamsResponse,
+  DescribeLookupTablesRequest,
+  DescribeLookupTablesResponse,
+  DescribeMetricFiltersRequest,
+  DescribeMetricFiltersResponse,
+  DescribeQueriesRequest,
+  DescribeQueriesResponse,
+  DescribeQueryDefinitionsRequest,
+  DescribeQueryDefinitionsResponse,
+  DescribeResourcePoliciesRequest,
+  DescribeResourcePoliciesResponse,
+  DescribeSubscriptionFiltersRequest,
+  DescribeSubscriptionFiltersResponse,
+  DisassociateKmsKeyRequest,
+  DisassociateSourceFromS3TableIntegrationRequest,
+  DisassociateSourceFromS3TableIntegrationResponse,
+  FieldsData,
+  FilterLogEventsRequest,
+  FilterLogEventsResponse,
+  GetDataProtectionPolicyRequest,
+  GetDataProtectionPolicyResponse,
+  GetDeliveryDestinationPolicyRequest,
+  GetDeliveryDestinationPolicyResponse,
+  GetDeliveryDestinationRequest,
+  GetDeliveryDestinationResponse,
+  GetDeliveryRequest,
+  GetDeliveryResponse,
+  GetDeliverySourceRequest,
+  GetDeliverySourceResponse,
+  GetIntegrationRequest,
+  GetIntegrationResponse,
+  GetLogAnomalyDetectorRequest,
+  GetLogAnomalyDetectorResponse,
+  GetLogEventsRequest,
+  GetLogEventsResponse,
+  GetLogFieldsRequest,
+  GetLogFieldsResponse,
+  GetLogGroupFieldsRequest,
+  GetLogGroupFieldsResponse,
+  GetLogObjectRequest,
+  GetLogRecordRequest,
+  GetLogRecordResponse,
+  GetLookupTableRequest,
+  GetLookupTableResponse,
+  GetQueryResultsRequest,
+  GetQueryResultsResponse,
+  GetScheduledQueryHistoryRequest,
+  GetScheduledQueryHistoryResponse,
+  GetScheduledQueryRequest,
+  GetScheduledQueryResponse,
+  GetStorageTierPolicyRequest,
+  GetStorageTierPolicyResponse,
+  GetTransformerRequest,
+  GetTransformerResponse,
+  InternalServerException,
+  InternalStreamingException,
+  InvalidOperationException,
+  InvalidParameterException,
+  InvalidSequenceTokenException,
+  LimitExceededException,
+  ListAggregateLogGroupSummariesRequest,
+  ListAggregateLogGroupSummariesResponse,
+  ListAnomaliesRequest,
+  ListAnomaliesResponse,
+  ListIntegrationsRequest,
+  ListIntegrationsResponse,
+  ListLogAnomalyDetectorsRequest,
+  ListLogAnomalyDetectorsResponse,
+  ListLogGroupsForQueryRequest,
+  ListLogGroupsForQueryResponse,
+  ListLogGroupsRequest,
+  ListLogGroupsResponse,
+  ListScheduledQueriesRequest,
+  ListScheduledQueriesResponse,
+  ListSourcesForS3TableIntegrationRequest,
+  ListSourcesForS3TableIntegrationResponse,
+  ListSyslogConfigurationsRequest,
+  ListSyslogConfigurationsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListTagsLogGroupRequest,
+  ListTagsLogGroupResponse,
+  LiveTailSessionStart,
+  LiveTailSessionUpdate,
+  MalformedQueryException,
+  OperationAbortedException,
+  PutAccountPolicyRequest,
+  PutAccountPolicyResponse,
+  PutBearerTokenAuthenticationRequest,
+  PutDataProtectionPolicyRequest,
+  PutDataProtectionPolicyResponse,
+  PutDeliveryDestinationPolicyRequest,
+  PutDeliveryDestinationPolicyResponse,
+  PutDeliveryDestinationRequest,
+  PutDeliveryDestinationResponse,
+  PutDeliverySourceRequest,
+  PutDeliverySourceResponse,
+  PutDestinationPolicyRequest,
+  PutDestinationRequest,
+  PutDestinationResponse,
+  PutIndexPolicyRequest,
+  PutIndexPolicyResponse,
+  PutIntegrationRequest,
+  PutIntegrationResponse,
+  PutLogEventsRequest,
+  PutLogEventsResponse,
+  PutLogGroupDeletionProtectionRequest,
+  PutMetricFilterRequest,
+  PutQueryDefinitionRequest,
+  PutQueryDefinitionResponse,
+  PutResourcePolicyRequest,
+  PutResourcePolicyResponse,
+  PutRetentionPolicyRequest,
+  PutStorageTierPolicyRequest,
+  PutStorageTierPolicyResponse,
+  PutSubscriptionFilterRequest,
+  PutSyslogConfigurationRequest,
+  PutTransformerRequest,
+  ResourceAlreadyExistsException,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  ServiceUnavailableException,
+  SessionStreamingException,
+  SessionTimeoutException,
+  StartLiveTailRequest,
+  StartQueryRequest,
+  StartQueryResponse,
+  StopQueryRequest,
+  StopQueryResponse,
+  TagLogGroupRequest,
+  TagResourceRequest,
+  TestMetricFilterRequest,
+  TestMetricFilterResponse,
+  TestTransformerRequest,
+  TestTransformerResponse,
+  ThrottlingException,
+  TooManyTagsException,
+  UnrecognizedClientException,
+  UntagLogGroupRequest,
+  UntagResourceRequest,
+  UpdateAnomalyRequest,
+  UpdateDeliveryConfigurationRequest,
+  UpdateLogAnomalyDetectorRequest,
+  UpdateLookupTableRequest,
+  UpdateLookupTableResponse,
+  UpdateScheduledQueryRequest,
+  UpdateScheduledQueryResponse,
+  ValidationException,
+} from "./schemas.js";
 
 export const cloudWatchLogsService: AwsServiceDefinition = {
   service: "com.amazonaws.cloudwatchlogs#Logs_20140328",
@@ -144,109 +367,109 @@ export const cloudWatchLogsService: AwsServiceDefinition = {
 const cloudWatchLogsErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas.InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const cloudWatchLogsErrorOperationAbortedException = {
   name: "OperationAbortedException",
   retryable: null,
-  schema: Schemas.OperationAbortedException,
+  schema: OperationAbortedException,
 };
 
 const cloudWatchLogsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const cloudWatchLogsErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas.ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const cloudWatchLogsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas.AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const cloudWatchLogsErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const cloudWatchLogsErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const cloudWatchLogsErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas.InternalServerException,
+  schema: InternalServerException,
 };
 
 const cloudWatchLogsErrorInvalidOperationException = {
   name: "InvalidOperationException",
   retryable: null,
-  schema: Schemas.InvalidOperationException,
+  schema: InvalidOperationException,
 };
 
 const cloudWatchLogsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const cloudWatchLogsErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas.ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const cloudWatchLogsErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const cloudWatchLogsErrorResourceAlreadyExistsException = {
   name: "ResourceAlreadyExistsException",
   retryable: null,
-  schema: Schemas.ResourceAlreadyExistsException,
+  schema: ResourceAlreadyExistsException,
 };
 
 const cloudWatchLogsErrorDataAlreadyAcceptedException = {
   name: "DataAlreadyAcceptedException",
   retryable: null,
-  schema: Schemas.DataAlreadyAcceptedException,
+  schema: DataAlreadyAcceptedException,
 };
 
 const cloudWatchLogsErrorInvalidSequenceTokenException = {
   name: "InvalidSequenceTokenException",
   retryable: null,
-  schema: Schemas.InvalidSequenceTokenException,
+  schema: InvalidSequenceTokenException,
 };
 
 const cloudWatchLogsErrorUnrecognizedClientException = {
   name: "UnrecognizedClientException",
   retryable: null,
-  schema: Schemas.UnrecognizedClientException,
+  schema: UnrecognizedClientException,
 };
 
 const cloudWatchLogsErrorMalformedQueryException = {
   name: "MalformedQueryException",
   retryable: null,
-  schema: Schemas.MalformedQueryException,
+  schema: MalformedQueryException,
 };
 
 const cloudWatchLogsErrorTooManyTagsException = {
   name: "TooManyTagsException",
   retryable: null,
-  schema: Schemas.TooManyTagsException,
+  schema: TooManyTagsException,
 };
 
 const associateKmsKeyOperation = () =>
@@ -259,13 +482,13 @@ const associateKmsKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateKmsKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateKmsKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateKmsKeyRequest,
+    input: AssociateKmsKeyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -285,14 +508,14 @@ const associateSourceToS3TableIntegrationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateSourceToS3TableIntegrationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateSourceToS3TableIntegrationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateSourceToS3TableIntegrationRequest,
-    output: Schemas.AssociateSourceToS3TableIntegrationResponse,
+    input: AssociateSourceToS3TableIntegrationRequest,
+    output: AssociateSourceToS3TableIntegrationResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -312,13 +535,13 @@ const cancelExportTaskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CancelExportTaskRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CancelExportTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CancelExportTaskRequest,
+    input: CancelExportTaskRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidOperationException,
@@ -338,14 +561,14 @@ const cancelImportTaskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CancelImportTaskRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CancelImportTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CancelImportTaskRequest,
-    output: Schemas.CancelImportTaskResponse,
+    input: CancelImportTaskRequest,
+    output: CancelImportTaskResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidOperationException,
@@ -365,14 +588,14 @@ const createDeliveryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateDeliveryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateDeliveryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateDeliveryRequest,
-    output: Schemas.CreateDeliveryResponse,
+    input: CreateDeliveryRequest,
+    output: CreateDeliveryResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorConflictException,
@@ -394,14 +617,14 @@ const createExportTaskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateExportTaskRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateExportTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateExportTaskRequest,
-    output: Schemas.CreateExportTaskResponse,
+    input: CreateExportTaskRequest,
+    output: CreateExportTaskResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -422,14 +645,14 @@ const createImportTaskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateImportTaskRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateImportTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateImportTaskRequest,
-    output: Schemas.CreateImportTaskResponse,
+    input: CreateImportTaskRequest,
+    output: CreateImportTaskResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorConflictException,
@@ -451,14 +674,14 @@ const createLogAnomalyDetectorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateLogAnomalyDetectorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateLogAnomalyDetectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateLogAnomalyDetectorRequest,
-    output: Schemas.CreateLogAnomalyDetectorResponse,
+    input: CreateLogAnomalyDetectorRequest,
+    output: CreateLogAnomalyDetectorResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -478,13 +701,13 @@ const createLogGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateLogGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateLogGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateLogGroupRequest,
+    input: CreateLogGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -505,13 +728,13 @@ const createLogStreamOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateLogStreamRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateLogStreamRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateLogStreamRequest,
+    input: CreateLogStreamRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -531,14 +754,14 @@ const createLookupTableOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateLookupTableRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateLookupTableRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateLookupTableRequest,
-    output: Schemas.CreateLookupTableResponse,
+    input: CreateLookupTableRequest,
+    output: CreateLookupTableResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -559,14 +782,14 @@ const createScheduledQueryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateScheduledQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateScheduledQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateScheduledQueryRequest,
-    output: Schemas.CreateScheduledQueryResponse,
+    input: CreateScheduledQueryRequest,
+    output: CreateScheduledQueryResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorConflictException,
@@ -588,14 +811,14 @@ const deleteAccountPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteAccountPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteAccountPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteAccountPolicyRequest,
-    output: Schemas.DeleteAccountPolicyResponse,
+    input: DeleteAccountPolicyRequest,
+    output: DeleteAccountPolicyResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorOperationAbortedException,
@@ -614,13 +837,13 @@ const deleteDataProtectionPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDataProtectionPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDataProtectionPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDataProtectionPolicyRequest,
+    input: DeleteDataProtectionPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -640,13 +863,13 @@ const deleteDeliveryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDeliveryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDeliveryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDeliveryRequest,
+    input: DeleteDeliveryRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorConflictException,
@@ -668,13 +891,13 @@ const deleteDeliveryDestinationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDeliveryDestinationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDeliveryDestinationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDeliveryDestinationRequest,
+    input: DeleteDeliveryDestinationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorConflictException,
@@ -696,13 +919,13 @@ const deleteDeliveryDestinationPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDeliveryDestinationPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDeliveryDestinationPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDeliveryDestinationPolicyRequest,
+    input: DeleteDeliveryDestinationPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorConflictException,
@@ -722,13 +945,13 @@ const deleteDeliverySourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDeliverySourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDeliverySourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDeliverySourceRequest,
+    input: DeleteDeliverySourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorConflictException,
@@ -750,13 +973,13 @@ const deleteDestinationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteDestinationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteDestinationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteDestinationRequest,
+    input: DeleteDestinationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -776,13 +999,13 @@ const deleteIndexPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteIndexPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteIndexPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteIndexPolicyRequest,
+    input: DeleteIndexPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -803,13 +1026,13 @@ const deleteIntegrationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteIntegrationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteIntegrationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteIntegrationRequest,
+    input: DeleteIntegrationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -829,13 +1052,13 @@ const deleteLogAnomalyDetectorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteLogAnomalyDetectorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteLogAnomalyDetectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteLogAnomalyDetectorRequest,
+    input: DeleteLogAnomalyDetectorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -855,13 +1078,13 @@ const deleteLogGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteLogGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteLogGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteLogGroupRequest,
+    input: DeleteLogGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -882,13 +1105,13 @@ const deleteLogStreamOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteLogStreamRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteLogStreamRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteLogStreamRequest,
+    input: DeleteLogStreamRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -909,13 +1132,13 @@ const deleteLookupTableOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteLookupTableRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteLookupTableRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteLookupTableRequest,
+    input: DeleteLookupTableRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
@@ -935,13 +1158,13 @@ const deleteMetricFilterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteMetricFilterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteMetricFilterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteMetricFilterRequest,
+    input: DeleteMetricFilterRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -961,14 +1184,14 @@ const deleteQueryDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteQueryDefinitionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteQueryDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteQueryDefinitionRequest,
-    output: Schemas.DeleteQueryDefinitionResponse,
+    input: DeleteQueryDefinitionRequest,
+    output: DeleteQueryDefinitionResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -986,13 +1209,13 @@ const deleteResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteResourcePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteResourcePolicyRequest,
+    input: DeleteResourcePolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -1012,13 +1235,13 @@ const deleteRetentionPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteRetentionPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteRetentionPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteRetentionPolicyRequest,
+    input: DeleteRetentionPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -1038,13 +1261,13 @@ const deleteScheduledQueryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteScheduledQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteScheduledQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteScheduledQueryRequest,
+    input: DeleteScheduledQueryRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
@@ -1065,13 +1288,13 @@ const deleteSubscriptionFilterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteSubscriptionFilterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteSubscriptionFilterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteSubscriptionFilterRequest,
+    input: DeleteSubscriptionFilterRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -1091,13 +1314,13 @@ const deleteSyslogConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteSyslogConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteSyslogConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteSyslogConfigurationRequest,
+    input: DeleteSyslogConfigurationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
@@ -1120,13 +1343,13 @@ const deleteTransformerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteTransformerRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteTransformerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteTransformerRequest,
+    input: DeleteTransformerRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidOperationException,
@@ -1147,14 +1370,14 @@ const describeAccountPoliciesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeAccountPoliciesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAccountPoliciesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeAccountPoliciesRequest,
-    output: Schemas.DescribeAccountPoliciesResponse,
+    input: DescribeAccountPoliciesRequest,
+    output: DescribeAccountPoliciesResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorOperationAbortedException,
@@ -1177,14 +1400,14 @@ const describeConfigurationTemplatesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeConfigurationTemplatesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeConfigurationTemplatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeConfigurationTemplatesRequest,
-    output: Schemas.DescribeConfigurationTemplatesResponse,
+    input: DescribeConfigurationTemplatesRequest,
+    output: DescribeConfigurationTemplatesResponse,
     errors: [
       cloudWatchLogsErrorResourceNotFoundException,
       cloudWatchLogsErrorThrottlingException,
@@ -1207,14 +1430,14 @@ const describeDeliveriesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeDeliveriesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDeliveriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDeliveriesRequest,
-    output: Schemas.DescribeDeliveriesResponse,
+    input: DescribeDeliveriesRequest,
+    output: DescribeDeliveriesResponse,
     errors: [
       cloudWatchLogsErrorServiceQuotaExceededException,
       cloudWatchLogsErrorThrottlingException,
@@ -1237,14 +1460,14 @@ const describeDeliveryDestinationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeDeliveryDestinationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDeliveryDestinationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDeliveryDestinationsRequest,
-    output: Schemas.DescribeDeliveryDestinationsResponse,
+    input: DescribeDeliveryDestinationsRequest,
+    output: DescribeDeliveryDestinationsResponse,
     errors: [
       cloudWatchLogsErrorServiceQuotaExceededException,
       cloudWatchLogsErrorThrottlingException,
@@ -1267,14 +1490,14 @@ const describeDeliverySourcesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeDeliverySourcesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDeliverySourcesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDeliverySourcesRequest,
-    output: Schemas.DescribeDeliverySourcesResponse,
+    input: DescribeDeliverySourcesRequest,
+    output: DescribeDeliverySourcesResponse,
     errors: [
       cloudWatchLogsErrorServiceQuotaExceededException,
       cloudWatchLogsErrorThrottlingException,
@@ -1297,14 +1520,14 @@ const describeDestinationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeDestinationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeDestinationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeDestinationsRequest,
-    output: Schemas.DescribeDestinationsResponse,
+    input: DescribeDestinationsRequest,
+    output: DescribeDestinationsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorServiceUnavailableException,
@@ -1321,14 +1544,14 @@ const describeExportTasksOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeExportTasksRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeExportTasksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeExportTasksRequest,
-    output: Schemas.DescribeExportTasksResponse,
+    input: DescribeExportTasksRequest,
+    output: DescribeExportTasksResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorServiceUnavailableException,
@@ -1345,14 +1568,14 @@ const describeFieldIndexesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeFieldIndexesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeFieldIndexesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeFieldIndexesRequest,
-    output: Schemas.DescribeFieldIndexesResponse,
+    input: DescribeFieldIndexesRequest,
+    output: DescribeFieldIndexesResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -1372,14 +1595,14 @@ const describeImportTaskBatchesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeImportTaskBatchesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeImportTaskBatchesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeImportTaskBatchesRequest,
-    output: Schemas.DescribeImportTaskBatchesResponse,
+    input: DescribeImportTaskBatchesRequest,
+    output: DescribeImportTaskBatchesResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidOperationException,
@@ -1399,14 +1622,14 @@ const describeImportTasksOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeImportTasksRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeImportTasksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeImportTasksRequest,
-    output: Schemas.DescribeImportTasksResponse,
+    input: DescribeImportTasksRequest,
+    output: DescribeImportTasksResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidOperationException,
@@ -1426,14 +1649,14 @@ const describeIndexPoliciesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeIndexPoliciesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeIndexPoliciesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeIndexPoliciesRequest,
-    output: Schemas.DescribeIndexPoliciesResponse,
+    input: DescribeIndexPoliciesRequest,
+    output: DescribeIndexPoliciesResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -1457,14 +1680,14 @@ const describeLogGroupsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeLogGroupsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeLogGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeLogGroupsRequest,
-    output: Schemas.DescribeLogGroupsResponse,
+    input: DescribeLogGroupsRequest,
+    output: DescribeLogGroupsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorServiceUnavailableException,
@@ -1485,14 +1708,14 @@ const describeLogStreamsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeLogStreamsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeLogStreamsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeLogStreamsRequest,
-    output: Schemas.DescribeLogStreamsResponse,
+    input: DescribeLogStreamsRequest,
+    output: DescribeLogStreamsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -1510,14 +1733,14 @@ const describeLookupTablesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeLookupTablesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeLookupTablesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeLookupTablesRequest,
-    output: Schemas.DescribeLookupTablesResponse,
+    input: DescribeLookupTablesRequest,
+    output: DescribeLookupTablesResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -1540,14 +1763,14 @@ const describeMetricFiltersOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeMetricFiltersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeMetricFiltersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeMetricFiltersRequest,
-    output: Schemas.DescribeMetricFiltersResponse,
+    input: DescribeMetricFiltersRequest,
+    output: DescribeMetricFiltersResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -1565,14 +1788,14 @@ const describeQueriesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeQueriesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeQueriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeQueriesRequest,
-    output: Schemas.DescribeQueriesResponse,
+    input: DescribeQueriesRequest,
+    output: DescribeQueriesResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -1590,14 +1813,14 @@ const describeQueryDefinitionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeQueryDefinitionsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeQueryDefinitionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeQueryDefinitionsRequest,
-    output: Schemas.DescribeQueryDefinitionsResponse,
+    input: DescribeQueryDefinitionsRequest,
+    output: DescribeQueryDefinitionsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorServiceUnavailableException,
@@ -1614,14 +1837,14 @@ const describeResourcePoliciesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeResourcePoliciesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeResourcePoliciesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeResourcePoliciesRequest,
-    output: Schemas.DescribeResourcePoliciesResponse,
+    input: DescribeResourcePoliciesRequest,
+    output: DescribeResourcePoliciesResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorServiceUnavailableException,
@@ -1642,14 +1865,14 @@ const describeSubscriptionFiltersOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeSubscriptionFiltersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeSubscriptionFiltersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeSubscriptionFiltersRequest,
-    output: Schemas.DescribeSubscriptionFiltersResponse,
+    input: DescribeSubscriptionFiltersRequest,
+    output: DescribeSubscriptionFiltersResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -1667,13 +1890,13 @@ const disassociateKmsKeyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateKmsKeyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateKmsKeyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateKmsKeyRequest,
+    input: DisassociateKmsKeyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -1693,14 +1916,14 @@ const disassociateSourceFromS3TableIntegrationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateSourceFromS3TableIntegrationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateSourceFromS3TableIntegrationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateSourceFromS3TableIntegrationRequest,
-    output: Schemas.DisassociateSourceFromS3TableIntegrationResponse,
+    input: DisassociateSourceFromS3TableIntegrationRequest,
+    output: DisassociateSourceFromS3TableIntegrationResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -1724,14 +1947,14 @@ const filterLogEventsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.FilterLogEventsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: FilterLogEventsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.FilterLogEventsRequest,
-    output: Schemas.FilterLogEventsResponse,
+    input: FilterLogEventsRequest,
+    output: FilterLogEventsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -1749,14 +1972,14 @@ const getDataProtectionPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDataProtectionPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDataProtectionPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDataProtectionPolicyRequest,
-    output: Schemas.GetDataProtectionPolicyResponse,
+    input: GetDataProtectionPolicyRequest,
+    output: GetDataProtectionPolicyResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorOperationAbortedException,
@@ -1775,14 +1998,14 @@ const getDeliveryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeliveryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeliveryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeliveryRequest,
-    output: Schemas.GetDeliveryResponse,
+    input: GetDeliveryRequest,
+    output: GetDeliveryResponse,
     errors: [
       cloudWatchLogsErrorResourceNotFoundException,
       cloudWatchLogsErrorServiceQuotaExceededException,
@@ -1802,14 +2025,14 @@ const getDeliveryDestinationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeliveryDestinationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeliveryDestinationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeliveryDestinationRequest,
-    output: Schemas.GetDeliveryDestinationResponse,
+    input: GetDeliveryDestinationRequest,
+    output: GetDeliveryDestinationResponse,
     errors: [
       cloudWatchLogsErrorResourceNotFoundException,
       cloudWatchLogsErrorServiceQuotaExceededException,
@@ -1829,14 +2052,14 @@ const getDeliveryDestinationPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeliveryDestinationPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeliveryDestinationPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeliveryDestinationPolicyRequest,
-    output: Schemas.GetDeliveryDestinationPolicyResponse,
+    input: GetDeliveryDestinationPolicyRequest,
+    output: GetDeliveryDestinationPolicyResponse,
     errors: [
       cloudWatchLogsErrorResourceNotFoundException,
       cloudWatchLogsErrorValidationException,
@@ -1854,14 +2077,14 @@ const getDeliverySourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeliverySourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeliverySourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeliverySourceRequest,
-    output: Schemas.GetDeliverySourceResponse,
+    input: GetDeliverySourceRequest,
+    output: GetDeliverySourceResponse,
     errors: [
       cloudWatchLogsErrorResourceNotFoundException,
       cloudWatchLogsErrorServiceQuotaExceededException,
@@ -1881,14 +2104,14 @@ const getIntegrationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetIntegrationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetIntegrationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetIntegrationRequest,
-    output: Schemas.GetIntegrationResponse,
+    input: GetIntegrationRequest,
+    output: GetIntegrationResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -1906,14 +2129,14 @@ const getLogAnomalyDetectorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetLogAnomalyDetectorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLogAnomalyDetectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLogAnomalyDetectorRequest,
-    output: Schemas.GetLogAnomalyDetectorResponse,
+    input: GetLogAnomalyDetectorRequest,
+    output: GetLogAnomalyDetectorResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorOperationAbortedException,
@@ -1936,14 +2159,14 @@ const getLogEventsOperation = () =>
       outputToken: "nextForwardToken",
     },
     requestFields: {
-      payload: Schemas.GetLogEventsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLogEventsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLogEventsRequest,
-    output: Schemas.GetLogEventsResponse,
+    input: GetLogEventsRequest,
+    output: GetLogEventsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -1961,14 +2184,14 @@ const getLogFieldsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetLogFieldsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLogFieldsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLogFieldsRequest,
-    output: Schemas.GetLogFieldsResponse,
+    input: GetLogFieldsRequest,
+    output: GetLogFieldsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorOperationAbortedException,
@@ -1987,14 +2210,14 @@ const getLogGroupFieldsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetLogGroupFieldsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLogGroupFieldsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLogGroupFieldsRequest,
-    output: Schemas.GetLogGroupFieldsResponse,
+    input: GetLogGroupFieldsRequest,
+    output: GetLogGroupFieldsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -2014,14 +2237,14 @@ const getLogObjectOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetLogObjectRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLogObjectRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLogObjectRequest,
-    output: HttpApiSchema.StreamUint8Array({
+    input: GetLogObjectRequest,
+    output: StreamUint8Array({
       contentType: "application/vnd.amazon.eventstream",
     }),
     errors: [
@@ -2043,14 +2266,14 @@ const getLogRecordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetLogRecordRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLogRecordRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLogRecordRequest,
-    output: Schemas.GetLogRecordResponse,
+    input: GetLogRecordRequest,
+    output: GetLogRecordResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -2069,14 +2292,14 @@ const getLookupTableOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetLookupTableRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLookupTableRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLookupTableRequest,
-    output: Schemas.GetLookupTableResponse,
+    input: GetLookupTableRequest,
+    output: GetLookupTableResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -2095,14 +2318,14 @@ const getQueryResultsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetQueryResultsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetQueryResultsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetQueryResultsRequest,
-    output: Schemas.GetQueryResultsResponse,
+    input: GetQueryResultsRequest,
+    output: GetQueryResultsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -2120,14 +2343,14 @@ const getScheduledQueryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetScheduledQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetScheduledQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetScheduledQueryRequest,
-    output: Schemas.GetScheduledQueryResponse,
+    input: GetScheduledQueryRequest,
+    output: GetScheduledQueryResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -2151,14 +2374,14 @@ const getScheduledQueryHistoryOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.GetScheduledQueryHistoryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetScheduledQueryHistoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetScheduledQueryHistoryRequest,
-    output: Schemas.GetScheduledQueryHistoryResponse,
+    input: GetScheduledQueryHistoryRequest,
+    output: GetScheduledQueryHistoryResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -2178,14 +2401,14 @@ const getStorageTierPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetStorageTierPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetStorageTierPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetStorageTierPolicyRequest,
-    output: Schemas.GetStorageTierPolicyResponse,
+    input: GetStorageTierPolicyRequest,
+    output: GetStorageTierPolicyResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -2205,14 +2428,14 @@ const getTransformerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetTransformerRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetTransformerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetTransformerRequest,
-    output: Schemas.GetTransformerResponse,
+    input: GetTransformerRequest,
+    output: GetTransformerResponse,
     errors: [
       cloudWatchLogsErrorInvalidOperationException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -2235,14 +2458,14 @@ const listAggregateLogGroupSummariesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListAggregateLogGroupSummariesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAggregateLogGroupSummariesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAggregateLogGroupSummariesRequest,
-    output: Schemas.ListAggregateLogGroupSummariesResponse,
+    input: ListAggregateLogGroupSummariesRequest,
+    output: ListAggregateLogGroupSummariesResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorValidationException,
@@ -2264,14 +2487,14 @@ const listAnomaliesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListAnomaliesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAnomaliesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAnomaliesRequest,
-    output: Schemas.ListAnomaliesResponse,
+    input: ListAnomaliesRequest,
+    output: ListAnomaliesResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorOperationAbortedException,
@@ -2290,14 +2513,14 @@ const listIntegrationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListIntegrationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListIntegrationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListIntegrationsRequest,
-    output: Schemas.ListIntegrationsResponse,
+    input: ListIntegrationsRequest,
+    output: ListIntegrationsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorServiceUnavailableException,
@@ -2318,14 +2541,14 @@ const listLogAnomalyDetectorsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListLogAnomalyDetectorsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListLogAnomalyDetectorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListLogAnomalyDetectorsRequest,
-    output: Schemas.ListLogAnomalyDetectorsResponse,
+    input: ListLogAnomalyDetectorsRequest,
+    output: ListLogAnomalyDetectorsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorOperationAbortedException,
@@ -2344,14 +2567,14 @@ const listLogGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListLogGroupsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListLogGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListLogGroupsRequest,
-    output: Schemas.ListLogGroupsResponse,
+    input: ListLogGroupsRequest,
+    output: ListLogGroupsResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorServiceUnavailableException,
@@ -2372,14 +2595,14 @@ const listLogGroupsForQueryOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListLogGroupsForQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListLogGroupsForQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListLogGroupsForQueryRequest,
-    output: Schemas.ListLogGroupsForQueryResponse,
+    input: ListLogGroupsForQueryRequest,
+    output: ListLogGroupsForQueryResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -2402,14 +2625,14 @@ const listScheduledQueriesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListScheduledQueriesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListScheduledQueriesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListScheduledQueriesRequest,
-    output: Schemas.ListScheduledQueriesResponse,
+    input: ListScheduledQueriesRequest,
+    output: ListScheduledQueriesResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorThrottlingException,
@@ -2432,14 +2655,14 @@ const listSourcesForS3TableIntegrationOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListSourcesForS3TableIntegrationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSourcesForS3TableIntegrationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSourcesForS3TableIntegrationRequest,
-    output: Schemas.ListSourcesForS3TableIntegrationResponse,
+    input: ListSourcesForS3TableIntegrationRequest,
+    output: ListSourcesForS3TableIntegrationResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -2459,14 +2682,14 @@ const listSyslogConfigurationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListSyslogConfigurationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSyslogConfigurationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSyslogConfigurationsRequest,
-    output: Schemas.ListSyslogConfigurationsResponse,
+    input: ListSyslogConfigurationsRequest,
+    output: ListSyslogConfigurationsResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidOperationException,
@@ -2487,14 +2710,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -2512,14 +2735,14 @@ const listTagsLogGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListTagsLogGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsLogGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsLogGroupRequest,
-    output: Schemas.ListTagsLogGroupResponse,
+    input: ListTagsLogGroupRequest,
+    output: ListTagsLogGroupResponse,
     errors: [
       cloudWatchLogsErrorResourceNotFoundException,
       cloudWatchLogsErrorServiceUnavailableException,
@@ -2536,18 +2759,20 @@ const putAccountPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutAccountPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutAccountPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutAccountPolicyRequest,
-    output: Schemas.PutAccountPolicyResponse,
+    input: PutAccountPolicyRequest,
+    output: PutAccountPolicyResponse,
     errors: [
+      cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
       cloudWatchLogsErrorOperationAbortedException,
+      cloudWatchLogsErrorThrottlingException,
       cloudWatchLogsErrorServiceUnavailableException,
     ],
   }) as const;
@@ -2562,13 +2787,13 @@ const putBearerTokenAuthenticationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutBearerTokenAuthenticationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutBearerTokenAuthenticationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutBearerTokenAuthenticationRequest,
+    input: PutBearerTokenAuthenticationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
@@ -2590,14 +2815,14 @@ const putDataProtectionPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutDataProtectionPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutDataProtectionPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutDataProtectionPolicyRequest,
-    output: Schemas.PutDataProtectionPolicyResponse,
+    input: PutDataProtectionPolicyRequest,
+    output: PutDataProtectionPolicyResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -2617,14 +2842,14 @@ const putDeliveryDestinationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutDeliveryDestinationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutDeliveryDestinationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutDeliveryDestinationRequest,
-    output: Schemas.PutDeliveryDestinationResponse,
+    input: PutDeliveryDestinationRequest,
+    output: PutDeliveryDestinationResponse,
     errors: [
       cloudWatchLogsErrorConflictException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -2645,14 +2870,14 @@ const putDeliveryDestinationPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutDeliveryDestinationPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutDeliveryDestinationPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutDeliveryDestinationPolicyRequest,
-    output: Schemas.PutDeliveryDestinationPolicyResponse,
+    input: PutDeliveryDestinationPolicyRequest,
+    output: PutDeliveryDestinationPolicyResponse,
     errors: [
       cloudWatchLogsErrorConflictException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -2671,14 +2896,14 @@ const putDeliverySourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutDeliverySourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutDeliverySourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutDeliverySourceRequest,
-    output: Schemas.PutDeliverySourceResponse,
+    input: PutDeliverySourceRequest,
+    output: PutDeliverySourceResponse,
     errors: [
       cloudWatchLogsErrorConflictException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -2699,14 +2924,14 @@ const putDestinationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutDestinationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutDestinationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutDestinationRequest,
-    output: Schemas.PutDestinationResponse,
+    input: PutDestinationRequest,
+    output: PutDestinationResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorOperationAbortedException,
@@ -2724,13 +2949,13 @@ const putDestinationPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutDestinationPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutDestinationPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutDestinationPolicyRequest,
+    input: PutDestinationPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -2749,14 +2974,14 @@ const putIndexPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutIndexPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutIndexPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutIndexPolicyRequest,
-    output: Schemas.PutIndexPolicyResponse,
+    input: PutIndexPolicyRequest,
+    output: PutIndexPolicyResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -2776,14 +3001,14 @@ const putIntegrationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutIntegrationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutIntegrationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutIntegrationRequest,
-    output: Schemas.PutIntegrationResponse,
+    input: PutIntegrationRequest,
+    output: PutIntegrationResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -2802,14 +3027,14 @@ const putLogEventsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutLogEventsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutLogEventsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutLogEventsRequest,
-    output: Schemas.PutLogEventsResponse,
+    input: PutLogEventsRequest,
+    output: PutLogEventsResponse,
     errors: [
       cloudWatchLogsErrorDataAlreadyAcceptedException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -2830,13 +3055,13 @@ const putLogGroupDeletionProtectionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutLogGroupDeletionProtectionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutLogGroupDeletionProtectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutLogGroupDeletionProtectionRequest,
+    input: PutLogGroupDeletionProtectionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
@@ -2858,13 +3083,13 @@ const putMetricFilterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutMetricFilterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutMetricFilterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutMetricFilterRequest,
+    input: PutMetricFilterRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidOperationException,
@@ -2887,14 +3112,14 @@ const putQueryDefinitionOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas.PutQueryDefinitionRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutQueryDefinitionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutQueryDefinitionRequest,
-    output: Schemas.PutQueryDefinitionResponse,
+    input: PutQueryDefinitionRequest,
+    output: PutQueryDefinitionResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -2913,14 +3138,14 @@ const putResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutResourcePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutResourcePolicyRequest,
-    output: Schemas.PutResourcePolicyResponse,
+    input: PutResourcePolicyRequest,
+    output: PutResourcePolicyResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -2940,13 +3165,13 @@ const putRetentionPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutRetentionPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutRetentionPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutRetentionPolicyRequest,
+    input: PutRetentionPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -2966,14 +3191,14 @@ const putStorageTierPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutStorageTierPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutStorageTierPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutStorageTierPolicyRequest,
-    output: Schemas.PutStorageTierPolicyResponse,
+    input: PutStorageTierPolicyRequest,
+    output: PutStorageTierPolicyResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -2993,20 +3218,22 @@ const putSubscriptionFilterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutSubscriptionFilterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutSubscriptionFilterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutSubscriptionFilterRequest,
+    input: PutSubscriptionFilterRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
+      cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidOperationException,
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
       cloudWatchLogsErrorOperationAbortedException,
       cloudWatchLogsErrorResourceNotFoundException,
+      cloudWatchLogsErrorThrottlingException,
       cloudWatchLogsErrorServiceUnavailableException,
     ],
   }) as const;
@@ -3021,13 +3248,13 @@ const putSyslogConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutSyslogConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutSyslogConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutSyslogConfigurationRequest,
+    input: PutSyslogConfigurationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
@@ -3050,13 +3277,13 @@ const putTransformerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutTransformerRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutTransformerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutTransformerRequest,
+    input: PutTransformerRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidOperationException,
@@ -3079,14 +3306,14 @@ const startLiveTailOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartLiveTailRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartLiveTailRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartLiveTailRequest,
-    output: HttpApiSchema.StreamUint8Array({
+    input: StartLiveTailRequest,
+    output: StreamUint8Array({
       contentType: "application/vnd.amazon.eventstream",
     }),
     errors: [
@@ -3108,14 +3335,14 @@ const startQueryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartQueryRequest,
-    output: Schemas.StartQueryResponse,
+    input: StartQueryRequest,
+    output: StartQueryResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorLimitExceededException,
@@ -3135,14 +3362,14 @@ const stopQueryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StopQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopQueryRequest,
-    output: Schemas.StopQueryResponse,
+    input: StopQueryRequest,
+    output: StopQueryResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorResourceNotFoundException,
@@ -3160,13 +3387,13 @@ const tagLogGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagLogGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagLogGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagLogGroupRequest,
+    input: TagLogGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -3184,13 +3411,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -3210,14 +3437,14 @@ const testMetricFilterOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TestMetricFilterRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TestMetricFilterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TestMetricFilterRequest,
-    output: Schemas.TestMetricFilterResponse,
+    input: TestMetricFilterRequest,
+    output: TestMetricFilterResponse,
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
       cloudWatchLogsErrorServiceUnavailableException,
@@ -3234,14 +3461,14 @@ const testTransformerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TestTransformerRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TestTransformerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TestTransformerRequest,
-    output: Schemas.TestTransformerResponse,
+    input: TestTransformerRequest,
+    output: TestTransformerResponse,
     errors: [
       cloudWatchLogsErrorInvalidOperationException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -3259,13 +3486,13 @@ const untagLogGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagLogGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagLogGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagLogGroupRequest,
+    input: UntagLogGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [cloudWatchLogsErrorResourceNotFoundException],
   }) as const;
@@ -3280,13 +3507,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -3305,13 +3532,13 @@ const updateAnomalyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateAnomalyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateAnomalyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateAnomalyRequest,
+    input: UpdateAnomalyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -3331,13 +3558,13 @@ const updateDeliveryConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateDeliveryConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateDeliveryConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateDeliveryConfigurationRequest,
+    input: UpdateDeliveryConfigurationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
@@ -3359,13 +3586,13 @@ const updateLogAnomalyDetectorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateLogAnomalyDetectorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateLogAnomalyDetectorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateLogAnomalyDetectorRequest,
+    input: UpdateLogAnomalyDetectorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cloudWatchLogsErrorInvalidParameterException,
@@ -3385,14 +3612,14 @@ const updateLookupTableOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateLookupTableRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateLookupTableRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateLookupTableRequest,
-    output: Schemas.UpdateLookupTableResponse,
+    input: UpdateLookupTableRequest,
+    output: UpdateLookupTableResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorInvalidParameterException,
@@ -3412,14 +3639,14 @@ const updateScheduledQueryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateScheduledQueryRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateScheduledQueryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateScheduledQueryRequest,
-    output: Schemas.UpdateScheduledQueryResponse,
+    input: UpdateScheduledQueryRequest,
+    output: UpdateScheduledQueryResponse,
     errors: [
       cloudWatchLogsErrorAccessDeniedException,
       cloudWatchLogsErrorConflictException,
@@ -3432,13 +3659,13 @@ const updateScheduledQueryOperation = () =>
 
 /** Associates the specified KMS key with either one log group in the account, or with all stored CloudWatch Logs query insights results in the account. Success means AWS accepted the request. */
 export const makeAssociateKmsKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(associateKmsKeyOperation()),
   );
 
 /** Associates a data source with an S3 Table Integration for query access in the 'logs' namespace. This enables querying log data using analytics engines that support Iceberg such as Amazon Athena, Amazon Redshift, and Apache Spark. */
 export const makeAssociateSourceToS3TableIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       associateSourceToS3TableIntegrationOperation(),
     ),
@@ -3446,37 +3673,37 @@ export const makeAssociateSourceToS3TableIntegration = () =>
 
 /** Cancels the specified export task. Success means AWS accepted the request. */
 export const makeCancelExportTask = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(cancelExportTaskOperation()),
   );
 
 /** Cancels an active import task and stops importing data from the CloudTrail Lake Event Data Store. */
 export const makeCancelImportTask = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(cancelImportTaskOperation()),
   );
 
 /** Creates a delivery. A delivery is a connection between a logical delivery source and a logical delivery destination that you have already created. */
 export const makeCreateDelivery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(createDeliveryOperation()),
   );
 
 /** Creates an export task so that you can efficiently export data from a log group to an Amazon S3 bucket. When you perform a CreateExportTask operation, you must use credentials that have permission to write to the S3 bucket that you specify as the destination. */
 export const makeCreateExportTask = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(createExportTaskOperation()),
   );
 
 /** Starts an import from a data source to CloudWatch Log and creates a managed log group as the destination for the imported data. Currently, CloudTrail Event Data Store is the only supported data source. */
 export const makeCreateImportTask = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(createImportTaskOperation()),
   );
 
 /** Creates an anomaly detector that regularly scans one or more log groups and look for patterns and anomalies in the logs. */
 export const makeCreateLogAnomalyDetector = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       createLogAnomalyDetectorOperation(),
     ),
@@ -3484,37 +3711,37 @@ export const makeCreateLogAnomalyDetector = () =>
 
 /** Creates a log group with the specified name. You can create up to 1,000,000 log groups per Region per account. Success means AWS accepted the request. */
 export const makeCreateLogGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(createLogGroupOperation()),
   );
 
 /** Creates a log stream for the specified log group. A log stream is a sequence of log events that originate from a single source, such as an application instance or a resource that is being monitored. Success means AWS accepted the request. */
 export const makeCreateLogStream = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(createLogStreamOperation()),
   );
 
 /** Creates a lookup table by uploading CSV data or from CloudWatch Logs query results. You can use lookup tables to enrich log data in CloudWatch Logs queries with reference data such as user details, application names, or error descriptions. */
 export const makeCreateLookupTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(createLookupTableOperation()),
   );
 
 /** Creates a scheduled query that runs CloudWatch Logs Insights queries at regular intervals. Scheduled queries enable proactive monitoring by automatically executing queries to detect patterns and anomalies in your log data. Query results can be delivered to Amazon S3 for analysis or further processing. */
 export const makeCreateScheduledQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(createScheduledQueryOperation()),
   );
 
-/** Deletes a CloudWatch Logs account policy. This stops the account-wide policy from applying to log groups or data sources in the account. If you delete a data protection policy or subscription filter policy, any log-group level policies of those types remain in effect. This operation supports deletion of data source-based field index policies, including facet configurations, in addition to log group-based policies. */
+/** Deletes a CloudWatch Logs account policy. This stops the account-wide policy from applying to log groups or data sources in the account. If you delete a data protection policy or subscription filter policy, any log-group level policies of those types remain in effect. If you delete a retention policy, the log groups that it applied to use their own retention setting, unless another retention policy applies to them. Deleting a retention policy does not restore log events that CloudWatch Logs has already deleted. This operation supports deletion of data source-based field index policies, including facet configurations, in addition to log group-based policies. */
 export const makeDeleteAccountPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteAccountPolicyOperation()),
   );
 
 /** Deletes the data protection policy from the specified log group. Success means AWS accepted the request. */
 export const makeDeleteDataProtectionPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       deleteDataProtectionPolicyOperation(),
     ),
@@ -3522,13 +3749,13 @@ export const makeDeleteDataProtectionPolicy = () =>
 
 /** Deletes a delivery. A delivery is a connection between a logical delivery source and a logical delivery destination. Deleting a delivery only deletes the connection between the delivery source and delivery destination. It does not delete the delivery destination or the delivery source. Success means AWS accepted the request. */
 export const makeDeleteDelivery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteDeliveryOperation()),
   );
 
 /** Deletes a delivery destination. A delivery is a connection between a logical delivery source and a logical delivery destination. Success means AWS accepted the request. */
 export const makeDeleteDeliveryDestination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       deleteDeliveryDestinationOperation(),
     ),
@@ -3536,7 +3763,7 @@ export const makeDeleteDeliveryDestination = () =>
 
 /** Deletes a delivery destination policy. For more information about these policies, see PutDeliveryDestinationPolicy. Success means AWS accepted the request. */
 export const makeDeleteDeliveryDestinationPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       deleteDeliveryDestinationPolicyOperation(),
     ),
@@ -3544,31 +3771,31 @@ export const makeDeleteDeliveryDestinationPolicy = () =>
 
 /** Deletes a delivery source. A delivery is a connection between a logical delivery source and a logical delivery destination. Success means AWS accepted the request. */
 export const makeDeleteDeliverySource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteDeliverySourceOperation()),
   );
 
 /** Deletes the specified destination, and eventually disables all the subscription filters that publish to it. This operation does not delete the physical resource encapsulated by the destination. Success means AWS accepted the request. */
 export const makeDeleteDestination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteDestinationOperation()),
   );
 
 /** Deletes a log-group level field index policy that was applied to a single log group. The indexing of the log events that happened before you delete the policy will still be used for as many as 30 days to improve CloudWatch Logs Insights queries. Success means AWS accepted the request. */
 export const makeDeleteIndexPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteIndexPolicyOperation()),
   );
 
 /** Deletes the integration between CloudWatch Logs and OpenSearch Service. If your integration has active vended logs dashboards, you must specify true for the force parameter, otherwise the operation will fail. If you delete the integration by setting force to true, all your vended logs dashboards powered by OpenSearch Service will be deleted and the data that was on them will no longer be accessible. Success means AWS accepted the request. */
 export const makeDeleteIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteIntegrationOperation()),
   );
 
 /** Deletes the specified CloudWatch Logs anomaly detector. Success means AWS accepted the request. */
 export const makeDeleteLogAnomalyDetector = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       deleteLogAnomalyDetectorOperation(),
     ),
@@ -3576,55 +3803,55 @@ export const makeDeleteLogAnomalyDetector = () =>
 
 /** Deletes the specified log group and permanently deletes all the archived log events associated with the log group. Success means AWS accepted the request. */
 export const makeDeleteLogGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteLogGroupOperation()),
   );
 
 /** Deletes the specified log stream and permanently deletes all the archived log events associated with the log stream. Success means AWS accepted the request. */
 export const makeDeleteLogStream = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteLogStreamOperation()),
   );
 
 /** Deletes a lookup table permanently. This operation cannot be undone. Success means AWS accepted the request. */
 export const makeDeleteLookupTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteLookupTableOperation()),
   );
 
 /** Deletes the specified metric filter. Success means AWS accepted the request. */
 export const makeDeleteMetricFilter = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteMetricFilterOperation()),
   );
 
 /** Deletes a saved CloudWatch Logs Insights query definition. A query definition contains details about a saved CloudWatch Logs Insights query. */
 export const makeDeleteQueryDefinition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteQueryDefinitionOperation()),
   );
 
 /** Deletes a resource policy from this account. This revokes the access of the identities in that policy to put log events to this account. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteResourcePolicyOperation()),
   );
 
 /** Deletes the specified retention policy. Success means AWS accepted the request. */
 export const makeDeleteRetentionPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteRetentionPolicyOperation()),
   );
 
 /** Deletes a scheduled query and stops all future executions. This operation also removes any configured actions and associated resources. Success means AWS accepted the request. */
 export const makeDeleteScheduledQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteScheduledQueryOperation()),
   );
 
 /** Deletes the specified subscription filter. Success means AWS accepted the request. */
 export const makeDeleteSubscriptionFilter = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       deleteSubscriptionFilterOperation(),
     ),
@@ -3632,7 +3859,7 @@ export const makeDeleteSubscriptionFilter = () =>
 
 /** Deletes a syslog configuration for a log group. After deletion, syslog data is no longer ingested through the specified VPC endpoint. Success means AWS accepted the request. */
 export const makeDeleteSyslogConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       deleteSyslogConfigurationOperation(),
     ),
@@ -3640,13 +3867,13 @@ export const makeDeleteSyslogConfiguration = () =>
 
 /** Deletes the log transformer for the specified log group. As soon as you do this, the transformation of incoming log events according to that transformer stops. If this account has an account-level transformer that applies to this log group, the log group begins using that account-level transformer when this log-group level transformer is deleted. Success means AWS accepted the request. */
 export const makeDeleteTransformer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(deleteTransformerOperation()),
   );
 
 /** Returns a list of all CloudWatch Logs account policies in the account. */
 export const makeDescribeAccountPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       describeAccountPoliciesOperation(),
     ),
@@ -3654,7 +3881,7 @@ export const makeDescribeAccountPolicies = () =>
 
 /** Use this operation to return the valid and default values that are used when creating delivery sources, delivery destinations, and deliveries. For more information about deliveries, see CreateDelivery. This call returns one page. Use describeConfigurationTemplatesPages to read subsequent pages. */
 export const makeDescribeConfigurationTemplates = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       describeConfigurationTemplatesOperation(),
     ),
@@ -3662,13 +3889,13 @@ export const makeDescribeConfigurationTemplates = () =>
 
 /** Retrieves a list of the deliveries that have been created in the account. This call returns one page. Use describeDeliveriesPages to read subsequent pages. */
 export const makeDescribeDeliveries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeDeliveriesOperation()),
   );
 
 /** Retrieves a list of the delivery destinations that have been created in the account. This call returns one page. Use describeDeliveryDestinationsPages to read subsequent pages. */
 export const makeDescribeDeliveryDestinations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       describeDeliveryDestinationsOperation(),
     ),
@@ -3676,7 +3903,7 @@ export const makeDescribeDeliveryDestinations = () =>
 
 /** Retrieves a list of the delivery sources that have been created in the account. This call returns one page. Use describeDeliverySourcesPages to read subsequent pages. */
 export const makeDescribeDeliverySources = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       describeDeliverySourcesOperation(),
     ),
@@ -3684,25 +3911,25 @@ export const makeDescribeDeliverySources = () =>
 
 /** Lists all your destinations. The results are ASCII-sorted by destination name. This call returns one page. Use describeDestinationsPages to read subsequent pages. */
 export const makeDescribeDestinations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeDestinationsOperation()),
   );
 
 /** Lists the specified export tasks. You can list all your export tasks or filter the results based on task ID or task status. */
 export const makeDescribeExportTasks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeExportTasksOperation()),
   );
 
 /** Returns a list of field indexes discovered in log data. By default, the response includes the DEFAULT, CUSTOM, and INACTIVE index categories. To return indexes from other categories, use the indexCategories parameter. */
 export const makeDescribeFieldIndexes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeFieldIndexesOperation()),
   );
 
 /** Gets detailed information about the individual batches within an import task, including their status and any error messages. For CloudTrail Event Data Store sources, a batch refers to a subset of stored events grouped by their eventTime. */
 export const makeDescribeImportTaskBatches = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       describeImportTaskBatchesOperation(),
     ),
@@ -3710,49 +3937,49 @@ export const makeDescribeImportTaskBatches = () =>
 
 /** Lists and describes import tasks, with optional filtering by import status and source ARN. */
 export const makeDescribeImportTasks = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeImportTasksOperation()),
   );
 
 /** Returns the field index policies of the specified log group. For more information about field index policies, see PutIndexPolicy. */
 export const makeDescribeIndexPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeIndexPoliciesOperation()),
   );
 
 /** Returns information about log groups, including data sources that ingest into each log group. You can return all your log groups or filter the results by prefix. The results are ASCII-sorted by log group name. This call returns one page. Use describeLogGroupsPages to read subsequent pages. */
 export const makeDescribeLogGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeLogGroupsOperation()),
   );
 
 /** Lists the log streams for the specified log group. You can list all the log streams or filter the results by prefix. You can also control how the results are ordered. This call returns one page. Use describeLogStreamsPages to read subsequent pages. */
 export const makeDescribeLogStreams = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeLogStreamsOperation()),
   );
 
 /** Retrieves metadata about lookup tables in your account. You can optionally filter the results by table name prefix. Results are sorted by table name in ascending order. */
 export const makeDescribeLookupTables = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeLookupTablesOperation()),
   );
 
 /** Lists the specified metric filters. You can list all of the metric filters or filter the results by log name, prefix, metric name, or metric namespace. The results are ASCII-sorted by filter name. This call returns one page. Use describeMetricFiltersPages to read subsequent pages. */
 export const makeDescribeMetricFilters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeMetricFiltersOperation()),
   );
 
 /** Returns a list of CloudWatch Logs Insights queries that are scheduled, running, or have been run recently in this account. You can request all queries or limit it to queries of a specific log group or queries with a certain status. */
 export const makeDescribeQueries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(describeQueriesOperation()),
   );
 
 /** This operation returns a paginated list of your saved CloudWatch Logs Insights query definitions. You can retrieve query definitions from the current account or from a source account that is linked to the current account. */
 export const makeDescribeQueryDefinitions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       describeQueryDefinitionsOperation(),
     ),
@@ -3760,7 +3987,7 @@ export const makeDescribeQueryDefinitions = () =>
 
 /** Lists the resource policies in this account. */
 export const makeDescribeResourcePolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       describeResourcePoliciesOperation(),
     ),
@@ -3768,7 +3995,7 @@ export const makeDescribeResourcePolicies = () =>
 
 /** Lists the subscription filters for the specified log group. You can list all the subscription filters or filter the results by prefix. The results are ASCII-sorted by filter name. This call returns one page. Use describeSubscriptionFiltersPages to read subsequent pages. */
 export const makeDescribeSubscriptionFilters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       describeSubscriptionFiltersOperation(),
     ),
@@ -3776,13 +4003,13 @@ export const makeDescribeSubscriptionFilters = () =>
 
 /** Disassociates the specified KMS key from the specified log group or from all CloudWatch Logs Insights query results in the account. Success means AWS accepted the request. */
 export const makeDisassociateKmsKey = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(disassociateKmsKeyOperation()),
   );
 
 /** Disassociates a data source from an S3 Table Integration, removing query access and deleting all associated data from the integration. */
 export const makeDisassociateSourceFromS3TableIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       disassociateSourceFromS3TableIntegrationOperation(),
     ),
@@ -3790,13 +4017,13 @@ export const makeDisassociateSourceFromS3TableIntegration = () =>
 
 /** Lists log events from the specified log group. You can list all the log events or filter the results using one or more of the following: This call returns one page. Use filterLogEventsPages to read subsequent pages. */
 export const makeFilterLogEvents = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(filterLogEventsOperation()),
   );
 
 /** Returns information about a log group data protection policy. */
 export const makeGetDataProtectionPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       getDataProtectionPolicyOperation(),
     ),
@@ -3804,19 +4031,19 @@ export const makeGetDataProtectionPolicy = () =>
 
 /** Returns complete information about one logical delivery. A delivery is a connection between a delivery source and a delivery destination . */
 export const makeGetDelivery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getDeliveryOperation()),
   );
 
 /** Retrieves complete information about one delivery destination. */
 export const makeGetDeliveryDestination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getDeliveryDestinationOperation()),
   );
 
 /** Retrieves the delivery destination policy assigned to the delivery destination that you specify. For more information about delivery destinations and their policies, see PutDeliveryDestinationPolicy. */
 export const makeGetDeliveryDestinationPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       getDeliveryDestinationPolicyOperation(),
     ),
@@ -3824,86 +4051,86 @@ export const makeGetDeliveryDestinationPolicy = () =>
 
 /** Retrieves complete information about one delivery source. */
 export const makeGetDeliverySource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getDeliverySourceOperation()),
   );
 
 /** Returns information about one integration between CloudWatch Logs and OpenSearch Service. */
 export const makeGetIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getIntegrationOperation()),
   );
 
 /** Retrieves information about the log anomaly detector that you specify. The KMS key ARN detected is valid. */
 export const makeGetLogAnomalyDetector = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getLogAnomalyDetectorOperation()),
   );
 
 /** Lists log events from the specified log stream. You can list all of the log events or filter using a time range. This call returns one page. Use getLogEventsPages to read subsequent pages. */
 export const makeGetLogEvents = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getLogEventsOperation()),
   );
 
 /** Discovers available fields for a specific data source and type. The response includes any field modifications introduced through pipelines, such as new fields or changed field types. */
 export const makeGetLogFields = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getLogFieldsOperation()),
   );
 
 /** Returns a list of the fields that are included in log events in the specified log group. Includes the percentage of log events that contain each field. The search is limited to a time period that you specify. */
 export const makeGetLogGroupFields = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getLogGroupFieldsOperation()),
   );
 
 /** Retrieves a large logging object (LLO) and streams it back. This API is used to fetch the content of large portions of log events that have been ingested through the PutOpenTelemetryLogs API. When log events contain fields that would cause the total event size to exceed 1MB, CloudWatch Logs automatically processes up to 10 fields, starting with the largest fields. Each field is truncated as needed to keep the total event size as close to 1MB as possible. The excess portions are stored as Large Log Objects (LLOs) and these fields are processed separately and LLO reference system fields (in the format @ptr.$[path.to.field]) are added. The path in the reference field reflects the original JSON structure where the large field was located. For example, this could be @ptr.$['input']['message'], @ptr.$['AAA']['BBB']['CCC']['DDD'], @ptr.$['AAA'], or any other path matching your log structure. Reading the stream starts the request. Stop reading to release the response. */
 export const makeGetLogObject = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindEventStreamOperation(cloudWatchLogsService)(
       getLogObjectOperation(),
-      FxSchema.Union([
-        FxSchema.Struct({
-          eventType: FxSchema.Literal("InternalStreamingException"),
-          payload: awsJsonEventPayload(Schemas.InternalStreamingException),
+      Union([
+        Struct({
+          eventType: Literal("InternalStreamingException"),
+          payload: awsJsonEventPayload(InternalStreamingException),
         }),
-        FxSchema.Struct({
-          eventType: FxSchema.Literal("fields"),
-          payload: awsJsonEventPayload(Schemas.FieldsData),
+        Struct({
+          eventType: Literal("fields"),
+          payload: awsJsonEventPayload(FieldsData),
         }),
-      ]).pipe(FxSchema.toTaggedUnion("eventType")),
+      ]).pipe(toTaggedUnion("eventType")),
       readAwsEventStream,
     ),
   );
 
 /** Retrieves all of the fields and values of a single log event. All fields are retrieved, even if the original query that produced the logRecordPointer retrieved only a subset of fields. Fields are returned as field name/field value pairs. */
 export const makeGetLogRecord = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getLogRecordOperation()),
   );
 
 /** Retrieves the full content of a lookup table, including the CSV data. */
 export const makeGetLookupTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getLookupTableOperation()),
   );
 
 /** Returns the results from the specified query. */
 export const makeGetQueryResults = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getQueryResultsOperation()),
   );
 
 /** Retrieves details about a specific scheduled query, including its configuration, execution status, and metadata. */
 export const makeGetScheduledQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getScheduledQueryOperation()),
   );
 
 /** Retrieves the execution history of a scheduled query within a specified time range, including query results and destination processing status. This call returns one page. Use getScheduledQueryHistoryPages to read subsequent pages. */
 export const makeGetScheduledQueryHistory = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       getScheduledQueryHistoryOperation(),
     ),
@@ -3911,19 +4138,19 @@ export const makeGetScheduledQueryHistory = () =>
 
 /** Returns the storage tier policy for the account. */
 export const makeGetStorageTierPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getStorageTierPolicyOperation()),
   );
 
 /** Returns the information about the log transformer associated with this log group. */
 export const makeGetTransformer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(getTransformerOperation()),
   );
 
 /** Returns an aggregate summary of all log groups in the Region grouped by specified data source characteristics. Supports optional filtering by log group class, name patterns, and data sources. If you perform this action in a monitoring account, you can also return aggregated summaries of log groups from source accounts that are linked to the monitoring account. For more information about using cross-account observability to set up monitoring accounts and source accounts, see CloudWatch cross-account observability. This call returns one page. Use listAggregateLogGroupSummariesPages to read subsequent pages. */
 export const makeListAggregateLogGroupSummaries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       listAggregateLogGroupSummariesOperation(),
     ),
@@ -3931,19 +4158,19 @@ export const makeListAggregateLogGroupSummaries = () =>
 
 /** Returns a list of anomalies that log anomaly detectors have found. For details about the structure format of each anomaly object that is returned, see the example in this section. This call returns one page. Use listAnomaliesPages to read subsequent pages. */
 export const makeListAnomalies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(listAnomaliesOperation()),
   );
 
 /** Returns a list of integrations between CloudWatch Logs and other services in this account. Currently, only one integration can be created in an account, and this integration must be with OpenSearch Service. */
 export const makeListIntegrations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(listIntegrationsOperation()),
   );
 
 /** Retrieves a list of the log anomaly detectors in the account. This call returns one page. Use listLogAnomalyDetectorsPages to read subsequent pages. */
 export const makeListLogAnomalyDetectors = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       listLogAnomalyDetectorsOperation(),
     ),
@@ -3951,25 +4178,25 @@ export const makeListLogAnomalyDetectors = () =>
 
 /** Returns a list of log groups in the Region in your account. If you are performing this action in a monitoring account, you can choose to also return log groups from source accounts that are linked to the monitoring account. For more information about using cross-account observability to set up monitoring accounts and source accounts, see CloudWatch cross-account observability. */
 export const makeListLogGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(listLogGroupsOperation()),
   );
 
 /** Returns a list of the log groups that were analyzed during a single CloudWatch Logs Insights query. This can be useful for queries that use log group name prefixes or the filterIndex command, because the log groups are dynamically selected in these cases. This call returns one page. Use listLogGroupsForQueryPages to read subsequent pages. */
 export const makeListLogGroupsForQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(listLogGroupsForQueryOperation()),
   );
 
 /** Lists all scheduled queries in your account and region. You can filter results by state to show only enabled or disabled queries. This call returns one page. Use listScheduledQueriesPages to read subsequent pages. */
 export const makeListScheduledQueries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(listScheduledQueriesOperation()),
   );
 
 /** Returns a list of data source associations for a specified S3 Table Integration, showing which data sources are currently associated for query access. This call returns one page. Use listSourcesForS3TableIntegrationPages to read subsequent pages. */
 export const makeListSourcesForS3TableIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       listSourcesForS3TableIntegrationOperation(),
     ),
@@ -3977,7 +4204,7 @@ export const makeListSourcesForS3TableIntegration = () =>
 
 /** Returns a list of syslog configurations. You can optionally filter the results by log group or VPC endpoint. */
 export const makeListSyslogConfigurations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       listSyslogConfigurationsOperation(),
     ),
@@ -3985,25 +4212,25 @@ export const makeListSyslogConfigurations = () =>
 
 /** Displays the tags associated with a CloudWatch Logs resource. Currently, log groups and destinations support tagging. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(listTagsForResourceOperation()),
   );
 
 /** The ListTagsLogGroup operation is on the path to deprecation. We recommend that you use ListTagsForResource instead. */
 export const makeListTagsLogGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(listTagsLogGroupOperation()),
   );
 
-/** Creates an account-level data protection policy, subscription filter policy, field index policy, transformer policy, or metric extraction policy that applies to all log groups, a subset of log groups, or a data source name and type combination in the account. Account-level policies are Region-specific: a policy applies only to log groups in the Region where you create it. To apply a policy across multiple Regions, create the policy separately in each Region. */
+/** Creates an account-level data protection policy, subscription filter policy, field index policy, transformer policy, metric extraction policy, or retention policy that applies to all log groups, a subset of log groups, or a data source name and type combination in the account. Account-level policies are Region-specific: a policy applies only to log groups in the Region where you create it. To apply a policy across multiple Regions, create the policy separately in each Region. */
 export const makePutAccountPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putAccountPolicyOperation()),
   );
 
 /** Enables or disables bearer token authentication for the specified log group. When enabled on a log group, bearer token authentication is enabled on operations until it is explicitly disabled. Success means AWS accepted the request. */
 export const makePutBearerTokenAuthentication = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       putBearerTokenAuthenticationOperation(),
     ),
@@ -4011,7 +4238,7 @@ export const makePutBearerTokenAuthentication = () =>
 
 /** Creates a data protection policy for the specified log group. A data protection policy can help safeguard sensitive data that's ingested by the log group by auditing and masking the sensitive log data. */
 export const makePutDataProtectionPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       putDataProtectionPolicyOperation(),
     ),
@@ -4019,13 +4246,13 @@ export const makePutDataProtectionPolicy = () =>
 
 /** Creates or updates a logical delivery destination. A delivery destination is an Amazon Web Services resource that represents an Amazon Web Services service that logs can be sent to. CloudWatch Logs, Amazon S3, and Firehose are supported as logs delivery destinations and X-Ray as the trace delivery destination. */
 export const makePutDeliveryDestination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putDeliveryDestinationOperation()),
   );
 
 /** Creates and assigns an IAM policy that grants permissions to CloudWatch Logs to deliver logs cross-account to a specified destination in this account. To configure the delivery of logs from an Amazon Web Services service in another account to a logs delivery destination in the current account, you must do the following: */
 export const makePutDeliveryDestinationPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       putDeliveryDestinationPolicyOperation(),
     ),
@@ -4033,43 +4260,43 @@ export const makePutDeliveryDestinationPolicy = () =>
 
 /** Creates or updates a logical delivery source. A delivery source represents an Amazon Web Services resource that sends logs to an logs delivery destination. The destination can be CloudWatch Logs, Amazon S3, Firehose or X-Ray for sending traces. */
 export const makePutDeliverySource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putDeliverySourceOperation()),
   );
 
 /** Creates or updates a destination. This operation is used only to create destinations for cross-account subscriptions. */
 export const makePutDestination = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putDestinationOperation()),
   );
 
 /** Creates or updates an access policy associated with an existing destination. An access policy is an IAM policy document that is used to authorize claims to register a subscription filter against a given destination. Success means AWS accepted the request. */
 export const makePutDestinationPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putDestinationPolicyOperation()),
   );
 
 /** Creates or updates a field index policy for the specified log group. Only log groups in the Standard log class support field index policies. For more information about log classes, see Log classes. */
 export const makePutIndexPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putIndexPolicyOperation()),
   );
 
 /** Creates an integration between CloudWatch Logs and another service in this account. Currently, only integrations with OpenSearch Service are supported, and currently you can have only one integration in your account. */
 export const makePutIntegration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putIntegrationOperation()),
   );
 
 /** Uploads a batch of log events to the specified log stream. */
 export const makePutLogEvents = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putLogEventsOperation()),
   );
 
 /** Enables or disables deletion protection for the specified log group. When enabled on a log group, deletion protection blocks all deletion operations until it is explicitly disabled. Success means AWS accepted the request. */
 export const makePutLogGroupDeletionProtection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       putLogGroupDeletionProtectionOperation(),
     ),
@@ -4077,136 +4304,136 @@ export const makePutLogGroupDeletionProtection = () =>
 
 /** Creates or updates a metric filter and associates it with the specified log group. With metric filters, you can configure rules to extract metric data from log events ingested through PutLogEvents. Success means AWS accepted the request. */
 export const makePutMetricFilter = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putMetricFilterOperation()),
   );
 
 /** Creates or updates a query definition for CloudWatch Logs Insights. For more information, see Analyzing Log Data with CloudWatch Logs Insights. */
 export const makePutQueryDefinition = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putQueryDefinitionOperation()),
   );
 
 /** Creates or updates a resource policy allowing other Amazon Web Services services to put log events to this account, such as Amazon Route 53. This API has the following restrictions: */
 export const makePutResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putResourcePolicyOperation()),
   );
 
 /** Sets the retention of the specified log group. With a retention policy, you can configure the number of days for which to retain log events in the specified log group. Success means AWS accepted the request. */
 export const makePutRetentionPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putRetentionPolicyOperation()),
   );
 
 /** Sets the storage tier policy for the account. When you set the storage tier to INTELLIGENT_TIERING, the service automatically moves log data to the most cost-effective storage tier based on access frequency. */
 export const makePutStorageTierPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putStorageTierPolicyOperation()),
   );
 
-/** Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe to a real-time stream of log events ingested through PutLogEvents and have them delivered to a specific destination. When log events are sent to the receiving service, they are Base64 encoded and compressed with the GZIP format. Success means AWS accepted the request. */
+/** Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe to a real-time stream of log events ingested through PutLogEvents and have them delivered to a specific destination. CloudWatch Logs Base64 encodes log events and compresses them with the GZIP format before it sends them to an Amazon Web Services destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP format. Success means AWS accepted the request. */
 export const makePutSubscriptionFilter = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putSubscriptionFilterOperation()),
   );
 
 /** Creates or updates a syslog configuration for a log group. This enables ingestion of syslog data through the specified VPC endpoint into the log group. Success means AWS accepted the request. */
 export const makePutSyslogConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putSyslogConfigurationOperation()),
   );
 
 /** Creates or updates a log transformer for a single log group. You use log transformers to transform log events into a different format, making them easier for you to process and analyze. You can also transform logs from different sources into standardized formats that contains relevant, source-specific information. Success means AWS accepted the request. */
 export const makePutTransformer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(putTransformerOperation()),
   );
 
 /** Starts a Live Tail streaming session for one or more log groups. A Live Tail session returns a stream of log events that have been recently ingested in the log groups. For more information, see Use Live Tail to view logs in near real time. Reading the stream starts the request. Stop reading to release the response. */
 export const makeStartLiveTail = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindEventStreamOperation(cloudWatchLogsService)(
       startLiveTailOperation(),
-      FxSchema.Union([
-        FxSchema.Struct({
-          eventType: FxSchema.Literal("SessionStreamingException"),
-          payload: awsJsonEventPayload(Schemas.SessionStreamingException),
+      Union([
+        Struct({
+          eventType: Literal("SessionStreamingException"),
+          payload: awsJsonEventPayload(SessionStreamingException),
         }),
-        FxSchema.Struct({
-          eventType: FxSchema.Literal("SessionTimeoutException"),
-          payload: awsJsonEventPayload(Schemas.SessionTimeoutException),
+        Struct({
+          eventType: Literal("SessionTimeoutException"),
+          payload: awsJsonEventPayload(SessionTimeoutException),
         }),
-        FxSchema.Struct({
-          eventType: FxSchema.Literal("sessionStart"),
-          payload: awsJsonEventPayload(Schemas.LiveTailSessionStart),
+        Struct({
+          eventType: Literal("sessionStart"),
+          payload: awsJsonEventPayload(LiveTailSessionStart),
         }),
-        FxSchema.Struct({
-          eventType: FxSchema.Literal("sessionUpdate"),
-          payload: awsJsonEventPayload(Schemas.LiveTailSessionUpdate),
+        Struct({
+          eventType: Literal("sessionUpdate"),
+          payload: awsJsonEventPayload(LiveTailSessionUpdate),
         }),
-      ]).pipe(FxSchema.toTaggedUnion("eventType")),
+      ]).pipe(toTaggedUnion("eventType")),
       readAwsEventStream,
     ),
   );
 
 /** Starts a query of one or more log groups or data sources using CloudWatch Logs Insights. You specify the log groups or data sources and time range to query and the query string to use. You can query up to 10 data sources in a single query. */
 export const makeStartQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(startQueryOperation()),
   );
 
 /** Stops a CloudWatch Logs Insights query that is in progress. If the query has already ended, the operation returns an error indicating that the specified query is not running. */
 export const makeStopQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(stopQueryOperation()),
   );
 
 /** The TagLogGroup operation is on the path to deprecation. We recommend that you use TagResource instead. Success means AWS accepted the request. */
 export const makeTagLogGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(tagLogGroupOperation()),
   );
 
 /** Assigns one or more tags (key-value pairs) to the specified CloudWatch Logs resource. Currently, the only CloudWatch Logs resources that can be tagged are log groups and destinations. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(tagResourceOperation()),
   );
 
 /** Tests the filter pattern of a metric filter against a sample of log event messages. You can use this operation to validate the correctness of a metric filter pattern. */
 export const makeTestMetricFilter = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(testMetricFilterOperation()),
   );
 
 /** Use this operation to test a log transformer. You enter the transformer configuration and a set of log events to test with. The operation responds with an array that includes the original log events and the transformed versions. */
 export const makeTestTransformer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(testTransformerOperation()),
   );
 
 /** The UntagLogGroup operation is on the path to deprecation. We recommend that you use UntagResource instead. Success means AWS accepted the request. */
 export const makeUntagLogGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(untagLogGroupOperation()),
   );
 
 /** Removes one or more tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(untagResourceOperation()),
   );
 
 /** Use this operation to suppress anomaly detection for a specified anomaly or pattern. If you suppress an anomaly, CloudWatch Logs won't report new occurrences of that anomaly and won't update that anomaly with new data. If you suppress a pattern, CloudWatch Logs won't report any anomalies related to that pattern. Success means AWS accepted the request. */
 export const makeUpdateAnomaly = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(updateAnomalyOperation()),
   );
 
 /** Use this operation to update the configuration of a delivery to change either the S3 path pattern or the format of the delivered logs. You can't use this operation to change the source or destination of the delivery. Success means AWS accepted the request. */
 export const makeUpdateDeliveryConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       updateDeliveryConfigurationOperation(),
     ),
@@ -4214,7 +4441,7 @@ export const makeUpdateDeliveryConfiguration = () =>
 
 /** Updates an existing log anomaly detector. Success means AWS accepted the request. */
 export const makeUpdateLogAnomalyDetector = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(
       updateLogAnomalyDetectorOperation(),
     ),
@@ -4222,18 +4449,18 @@ export const makeUpdateLogAnomalyDetector = () =>
 
 /** Updates an existing lookup table by replacing all of its content with new CSV data or CloudWatch Logs query results. After the update completes, queries that use this table use the new data. */
 export const makeUpdateLookupTable = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(updateLookupTableOperation()),
   );
 
 /** Updates an existing scheduled query with new configuration. This operation uses PUT semantics, allowing modification of query parameters, schedule, and destinations. */
 export const makeUpdateScheduledQuery = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudWatchLogsService)(updateScheduledQueryOperation()),
   );
 
 /** The makeCloudWatchLogsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCloudWatchLogsClient = /* @__PURE__ */ FxEffect.map(
+export const makeCloudWatchLogsClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(cloudWatchLogsService);
@@ -4300,7 +4527,7 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ FxEffect.map(
       createLookupTable: bindOperation(createLookupTableOperation()),
       /** Creates a scheduled query that runs CloudWatch Logs Insights queries at regular intervals. Scheduled queries enable proactive monitoring by automatically executing queries to detect patterns and anomalies in your log data. Query results can be delivered to Amazon S3 for analysis or further processing. */
       createScheduledQuery: bindOperation(createScheduledQueryOperation()),
-      /** Deletes a CloudWatch Logs account policy. This stops the account-wide policy from applying to log groups or data sources in the account. If you delete a data protection policy or subscription filter policy, any log-group level policies of those types remain in effect. This operation supports deletion of data source-based field index policies, including facet configurations, in addition to log group-based policies. */
+      /** Deletes a CloudWatch Logs account policy. This stops the account-wide policy from applying to log groups or data sources in the account. If you delete a data protection policy or subscription filter policy, any log-group level policies of those types remain in effect. If you delete a retention policy, the log groups that it applied to use their own retention setting, unless another retention policy applies to them. Deleting a retention policy does not restore log events that CloudWatch Logs has already deleted. This operation supports deletion of data source-based field index policies, including facet configurations, in addition to log group-based policies. */
       deleteAccountPolicy: bindOperation(deleteAccountPolicyOperation()),
       /** Deletes the data protection policy from the specified log group. Success means AWS accepted the request. */
       deleteDataProtectionPolicy: bindOperation(
@@ -4447,16 +4674,16 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ FxEffect.map(
       /** Retrieves a large logging object (LLO) and streams it back. This API is used to fetch the content of large portions of log events that have been ingested through the PutOpenTelemetryLogs API. When log events contain fields that would cause the total event size to exceed 1MB, CloudWatch Logs automatically processes up to 10 fields, starting with the largest fields. Each field is truncated as needed to keep the total event size as close to 1MB as possible. The excess portions are stored as Large Log Objects (LLOs) and these fields are processed separately and LLO reference system fields (in the format @ptr.$[path.to.field]) are added. The path in the reference field reflects the original JSON structure where the large field was located. For example, this could be @ptr.$['input']['message'], @ptr.$['AAA']['BBB']['CCC']['DDD'], @ptr.$['AAA'], or any other path matching your log structure. Reading the stream starts the request. Stop reading to release the response. */
       getLogObject: bindEventStreamOperation(
         getLogObjectOperation(),
-        FxSchema.Union([
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("InternalStreamingException"),
-            payload: awsJsonEventPayload(Schemas.InternalStreamingException),
+        Union([
+          Struct({
+            eventType: Literal("InternalStreamingException"),
+            payload: awsJsonEventPayload(InternalStreamingException),
           }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("fields"),
-            payload: awsJsonEventPayload(Schemas.FieldsData),
+          Struct({
+            eventType: Literal("fields"),
+            payload: awsJsonEventPayload(FieldsData),
           }),
-        ]).pipe(FxSchema.toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
       /** Retrieves all of the fields and values of a single log event. All fields are retrieved, even if the original query that produced the logRecordPointer retrieved only a subset of fields. Fields are returned as field name/field value pairs. */
@@ -4509,7 +4736,7 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ FxEffect.map(
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
       /** The ListTagsLogGroup operation is on the path to deprecation. We recommend that you use ListTagsForResource instead. */
       listTagsLogGroup: bindOperation(listTagsLogGroupOperation()),
-      /** Creates an account-level data protection policy, subscription filter policy, field index policy, transformer policy, or metric extraction policy that applies to all log groups, a subset of log groups, or a data source name and type combination in the account. Account-level policies are Region-specific: a policy applies only to log groups in the Region where you create it. To apply a policy across multiple Regions, create the policy separately in each Region. */
+      /** Creates an account-level data protection policy, subscription filter policy, field index policy, transformer policy, metric extraction policy, or retention policy that applies to all log groups, a subset of log groups, or a data source name and type combination in the account. Account-level policies are Region-specific: a policy applies only to log groups in the Region where you create it. To apply a policy across multiple Regions, create the policy separately in each Region. */
       putAccountPolicy: bindOperation(putAccountPolicyOperation()),
       /** Enables or disables bearer token authentication for the specified log group. When enabled on a log group, bearer token authentication is enabled on operations until it is explicitly disabled. Success means AWS accepted the request. */
       putBearerTokenAuthentication: bindOperation(
@@ -4551,7 +4778,7 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ FxEffect.map(
       putRetentionPolicy: bindOperation(putRetentionPolicyOperation()),
       /** Sets the storage tier policy for the account. When you set the storage tier to INTELLIGENT_TIERING, the service automatically moves log data to the most cost-effective storage tier based on access frequency. */
       putStorageTierPolicy: bindOperation(putStorageTierPolicyOperation()),
-      /** Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe to a real-time stream of log events ingested through PutLogEvents and have them delivered to a specific destination. When log events are sent to the receiving service, they are Base64 encoded and compressed with the GZIP format. Success means AWS accepted the request. */
+      /** Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe to a real-time stream of log events ingested through PutLogEvents and have them delivered to a specific destination. CloudWatch Logs Base64 encodes log events and compresses them with the GZIP format before it sends them to an Amazon Web Services destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP format. Success means AWS accepted the request. */
       putSubscriptionFilter: bindOperation(putSubscriptionFilterOperation()),
       /** Creates or updates a syslog configuration for a log group. This enables ingestion of syslog data through the specified VPC endpoint into the log group. Success means AWS accepted the request. */
       putSyslogConfiguration: bindOperation(putSyslogConfigurationOperation()),
@@ -4560,24 +4787,24 @@ export const makeCloudWatchLogsClient = /* @__PURE__ */ FxEffect.map(
       /** Starts a Live Tail streaming session for one or more log groups. A Live Tail session returns a stream of log events that have been recently ingested in the log groups. For more information, see Use Live Tail to view logs in near real time. Reading the stream starts the request. Stop reading to release the response. */
       startLiveTail: bindEventStreamOperation(
         startLiveTailOperation(),
-        FxSchema.Union([
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("SessionStreamingException"),
-            payload: awsJsonEventPayload(Schemas.SessionStreamingException),
+        Union([
+          Struct({
+            eventType: Literal("SessionStreamingException"),
+            payload: awsJsonEventPayload(SessionStreamingException),
           }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("SessionTimeoutException"),
-            payload: awsJsonEventPayload(Schemas.SessionTimeoutException),
+          Struct({
+            eventType: Literal("SessionTimeoutException"),
+            payload: awsJsonEventPayload(SessionTimeoutException),
           }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("sessionStart"),
-            payload: awsJsonEventPayload(Schemas.LiveTailSessionStart),
+          Struct({
+            eventType: Literal("sessionStart"),
+            payload: awsJsonEventPayload(LiveTailSessionStart),
           }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("sessionUpdate"),
-            payload: awsJsonEventPayload(Schemas.LiveTailSessionUpdate),
+          Struct({
+            eventType: Literal("sessionUpdate"),
+            payload: awsJsonEventPayload(LiveTailSessionUpdate),
           }),
-        ]).pipe(FxSchema.toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
       /** Starts a query of one or more log groups or data sources using CloudWatch Logs Insights. You specify the log groups or data sources and time range to query and the query string to use. You can query up to 10 data sources in a single query. */

@@ -1,14 +1,14 @@
 import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  InternalServerException as Schemas_InternalServerException,
-  ScanSbomRequest as Schemas_ScanSbomRequest,
-  ScanSbomResponseContent as Schemas_ScanSbomResponseContent,
-  ThrottlingException as Schemas_ThrottlingException,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  InternalServerException,
+  ScanSbomRequest,
+  ScanSbomResponseContent,
+  ThrottlingException,
+  ValidationException,
 } from "./schemas.js";
 
 export const inspectorScanService: AwsServiceDefinition = {
@@ -141,13 +141,13 @@ export const inspectorScanService: AwsServiceDefinition = {
 const inspectorScanErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const inspectorScanErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const inspectorScanErrorThrottlingException = {
@@ -155,13 +155,13 @@ const inspectorScanErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const inspectorScanErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const scanSbomOperation = () =>
@@ -173,12 +173,18 @@ const scanSbomOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ScanSbomRequest.mapFields(
-        FxStruct_pick(["sbom", "outputFormat"]),
+      payload: ScanSbomRequest.mapFields(
+        pick([
+          "sbom",
+          "truncated",
+          "scanDuplicates",
+          "useVendorAdvisories",
+          "outputFormat",
+        ]),
       ),
     },
-    input: Schemas_ScanSbomRequest,
-    output: Schemas_ScanSbomResponseContent,
+    input: ScanSbomRequest,
+    output: ScanSbomResponseContent,
     errors: [
       inspectorScanErrorAccessDeniedException,
       inspectorScanErrorInternalServerException,
@@ -187,20 +193,17 @@ const scanSbomOperation = () =>
     ],
   }) as const;
 
-/** Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate compatible SBOMs for your resources using the Amazon Inspector SBOM generator. */
+/** Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the Amazon Inspector SBOM generator. */
 export const makeScanSbom = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(inspectorScanService)(scanSbomOperation()),
   );
 
 /** The makeInspectorScanClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeInspectorScanClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(inspectorScanService);
-    return {
-      /** Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate compatible SBOMs for your resources using the Amazon Inspector SBOM generator. */
-      scanSbom: bindOperation(scanSbomOperation()),
-    };
-  },
-);
+export const makeInspectorScanClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(inspectorScanService);
+  return {
+    /** Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the Amazon Inspector SBOM generator. */
+    scanSbom: bindOperation(scanSbomOperation()),
+  };
+});

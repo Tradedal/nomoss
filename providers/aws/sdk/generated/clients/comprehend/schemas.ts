@@ -3,28 +3,28 @@
 
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Literal,
+  optionalKey,
   Array as Schema_Array,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Literal as Schema_Literal,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:([0-9]{12}|aws):document-classifier-endpoint\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
       "u",
@@ -33,7 +33,7 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:flywheel\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
       "u",
@@ -42,11 +42,11 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9](-*[a-zA-Z0-9])*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9](-*[a-zA-Z0-9])*$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^([a-zA-Z0-9_])[\\\\a-zA-Z0-9_@#%*+=:?./!\\s-]*$",
       "u",
@@ -55,11 +55,11 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-]+$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:flywheel\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*\\/dataset\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
       "u",
@@ -68,23 +68,23 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^arn:aws(-[^:]+)?:iam::[0-9]{12}:role\\/.+$", "u"),
   ),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\p{ASCII}+$", "u")),
+  isPattern(new globalThis.RegExp("^\\p{ASCII}+$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$", "u"),
   ),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:document-classifier\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*(\\/version\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*)?$",
       "u",
@@ -93,7 +93,7 @@ const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:(document-classifier|entity-recognizer)\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*(\\/version\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*)?$",
       "u",
@@ -102,7 +102,7 @@ const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:(document-classifier-endpoint|entity-recognizer-endpoint)\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
       "u",
@@ -111,7 +111,7 @@ const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:entity-recognizer\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*(\\/version\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*)?$",
       "u",
@@ -120,7 +120,7 @@ const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^s3:\\/\\/[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](\\/.*)?$",
       "u",
@@ -129,21 +129,19 @@ const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9A-Fa-f]+$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9A-Fa-f]+$", "u")),
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-%@]*)$", "u")),
 );
 
 const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]{8}T[0-9]{6}Z$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{8}T[0-9]{6}Z$", "u")),
 );
 
 const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:entity-recognizer-endpoint\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*$",
       "u",
@@ -152,7 +150,7 @@ const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-[^:]+)?:comprehend:[a-zA-Z0-9-]*:[0-9]{12}:[a-zA-Z0-9-]{1,64}\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*((\\/dataset\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*)|(\\/version\\/[a-zA-Z0-9](-*[a-zA-Z0-9])*))?$",
       "u",
@@ -161,25 +159,23 @@ const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Z_]*$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Z_]*$", "u")),
 );
 
 const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[ ~!@#$%^*\\-_+=|\\\\:;\\t>?/]$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[ ~!@#$%^*\\-_+=|\\\\:;\\t>?/]$", "u")),
 );
 
 const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[-0-9a-zA-Z]+$", "u")),
+  isPattern(new globalThis.RegExp("^[-0-9a-zA-Z]+$", "u")),
 );
 
 const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[!@#$%&*]$", "u")),
+  isPattern(new globalThis.RegExp("^[!@#$%&*]$", "u")),
 );
 
 const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(?![^\\n\\r\\t,]*\\\\n|\\\\r|\\\\t)[^\\n\\r\\t,]+$",
       "u",
@@ -188,58 +184,56 @@ const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\P{C}*$", "u")),
+  isPattern(new globalThis.RegExp("^\\P{C}*$", "u")),
 );
 
 export const CustomerInputString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinLength(1).annotate({ identifier: "CustomerInputString" }),
+    isMinLength(1).annotate({ identifier: "CustomerInputString" }),
   ),
 );
 
 export type CustomerInputString = typeof CustomerInputString.Type;
 
 export const String1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(Schema_isMinLength(1).annotate({ identifier: "String" })),
+  Schema_String.check(isMinLength(1).annotate({ identifier: "String" })),
 );
 
 export type String1 = typeof String1.Type;
 
 export const InvalidRequestReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("INVALID_DOCUMENT").annotate({
-    identifier: "InvalidRequestReason",
-  }),
+  Literal("INVALID_DOCUMENT").annotate({ identifier: "InvalidRequestReason" }),
 );
 
 export type InvalidRequestReason = typeof InvalidRequestReason.Type;
 
 export const LanguageCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("en"),
-    Schema_Literal("es"),
-    Schema_Literal("fr"),
-    Schema_Literal("de"),
-    Schema_Literal("it"),
-    Schema_Literal("pt"),
-    Schema_Literal("ar"),
-    Schema_Literal("hi"),
-    Schema_Literal("ja"),
-    Schema_Literal("ko"),
-    Schema_Literal("zh"),
-    Schema_Literal("zh-TW"),
+  Union([
+    Literal("en"),
+    Literal("es"),
+    Literal("fr"),
+    Literal("de"),
+    Literal("it"),
+    Literal("pt"),
+    Literal("ar"),
+    Literal("hi"),
+    Literal("ja"),
+    Literal("ko"),
+    Literal("zh"),
+    Literal("zh-TW"),
   ]).annotate({ identifier: "LanguageCode" }),
 );
 
 export type LanguageCode = typeof LanguageCode.Type;
 
 export const SyntaxLanguageCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("en"),
-    Schema_Literal("es"),
-    Schema_Literal("fr"),
-    Schema_Literal("de"),
-    Schema_Literal("it"),
-    Schema_Literal("pt"),
+  Union([
+    Literal("en"),
+    Literal("es"),
+    Literal("fr"),
+    Literal("de"),
+    Literal("it"),
+    Literal("pt"),
   ]).annotate({ identifier: "SyntaxLanguageCode" }),
 );
 
@@ -248,8 +242,8 @@ export type SyntaxLanguageCode = typeof SyntaxLanguageCode.Type;
 export const DocumentClassifierEndpointArn = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
       schemaPattern.annotate({ identifier: "DocumentClassifierEndpointArn" }),
     ),
 );
@@ -259,9 +253,7 @@ export type DocumentClassifierEndpointArn =
 
 export const SemiStructuredDocumentBlob = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1).annotate({
-      identifier: "SemiStructuredDocumentBlob",
-    }),
+    isMinLength(1).annotate({ identifier: "SemiStructuredDocumentBlob" }),
   ),
 );
 
@@ -269,8 +261,8 @@ export type SemiStructuredDocumentBlob = typeof SemiStructuredDocumentBlob.Type;
 
 export const ComprehendFlywheelArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_2.annotate({ identifier: "ComprehendFlywheelArn" }),
   ),
 );
@@ -279,8 +271,8 @@ export type ComprehendFlywheelArn = typeof ComprehendFlywheelArn.Type;
 
 export const ComprehendArnName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(63),
+    isMinCodePoints(0),
+    isMaxCodePoints(63),
     schemaPattern_3.annotate({ identifier: "ComprehendArnName" }),
   ),
 );
@@ -288,7 +280,7 @@ export const ComprehendArnName = /* @__PURE__ */ initializeSchema(() =>
 export type ComprehendArnName = typeof ComprehendArnName.Type;
 
 export const DatasetType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("TRAIN"), Schema_Literal("TEST")]).annotate({
+  Union([Literal("TRAIN"), Literal("TEST")]).annotate({
     identifier: "DatasetType",
   }),
 );
@@ -297,8 +289,8 @@ export type DatasetType = typeof DatasetType.Type;
 
 export const Description = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(0),
+    isMaxCodePoints(2048),
     schemaPattern_4.annotate({ identifier: "Description" }),
   ),
 );
@@ -307,8 +299,8 @@ export type Description = typeof Description.Type;
 
 export const ClientRequestTokenString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(64),
+    isMinLength(1),
+    isMaxCodePoints(64),
     schemaPattern_5.annotate({ identifier: "ClientRequestTokenString" }),
   ),
 );
@@ -317,8 +309,8 @@ export type ClientRequestTokenString = typeof ClientRequestTokenString.Type;
 
 export const ComprehendDatasetArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_6.annotate({ identifier: "ComprehendDatasetArn" }),
   ),
 );
@@ -327,8 +319,8 @@ export type ComprehendDatasetArn = typeof ComprehendDatasetArn.Type;
 
 export const VersionName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(63),
+    isMinCodePoints(0),
+    isMaxCodePoints(63),
     schemaPattern_3.annotate({ identifier: "VersionName" }),
   ),
 );
@@ -337,8 +329,8 @@ export type VersionName = typeof VersionName.Type;
 
 export const IamRoleArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
     schemaPattern_7.annotate({ identifier: "IamRoleArn" }),
   ),
 );
@@ -347,8 +339,8 @@ export type IamRoleArn = typeof IamRoleArn.Type;
 
 export const KmsKeyId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(2048),
+    isMinCodePoints(0),
+    isMaxCodePoints(2048),
     schemaPattern_8.annotate({ identifier: "KmsKeyId" }),
   ),
 );
@@ -356,18 +348,17 @@ export const KmsKeyId = /* @__PURE__ */ initializeSchema(() =>
 export type KmsKeyId = typeof KmsKeyId.Type;
 
 export const DocumentClassifierMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("MULTI_CLASS"),
-    Schema_Literal("MULTI_LABEL"),
-  ]).annotate({ identifier: "DocumentClassifierMode" }),
+  Union([Literal("MULTI_CLASS"), Literal("MULTI_LABEL")]).annotate({
+    identifier: "DocumentClassifierMode",
+  }),
 );
 
 export type DocumentClassifierMode = typeof DocumentClassifierMode.Type;
 
 export const Policy = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(20000),
+    isMinLength(1),
+    isMaxCodePoints(20000),
     schemaPattern_9.annotate({ identifier: "Policy" }),
   ),
 );
@@ -376,8 +367,8 @@ export type Policy = typeof Policy.Type;
 
 export const DocumentClassifierArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_10.annotate({ identifier: "DocumentClassifierArn" }),
   ),
 );
@@ -386,8 +377,8 @@ export type DocumentClassifierArn = typeof DocumentClassifierArn.Type;
 
 export const ComprehendEndpointName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(40),
+    isMinCodePoints(0),
+    isMaxCodePoints(40),
     schemaPattern_3.annotate({ identifier: "ComprehendEndpointName" }),
   ),
 );
@@ -396,8 +387,8 @@ export type ComprehendEndpointName = typeof ComprehendEndpointName.Type;
 
 export const ComprehendModelArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_11.annotate({ identifier: "ComprehendModelArn" }),
   ),
 );
@@ -406,8 +397,8 @@ export type ComprehendModelArn = typeof ComprehendModelArn.Type;
 
 export const ComprehendEndpointArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_12.annotate({ identifier: "ComprehendEndpointArn" }),
   ),
 );
@@ -416,8 +407,8 @@ export type ComprehendEndpointArn = typeof ComprehendEndpointArn.Type;
 
 export const EntityRecognizerArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_13.annotate({ identifier: "EntityRecognizerArn" }),
   ),
 );
@@ -425,9 +416,9 @@ export const EntityRecognizerArn = /* @__PURE__ */ initializeSchema(() =>
 export type EntityRecognizerArn = typeof EntityRecognizerArn.Type;
 
 export const ModelType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DOCUMENT_CLASSIFIER"),
-    Schema_Literal("ENTITY_RECOGNIZER"),
+  Union([
+    Literal("DOCUMENT_CLASSIFIER"),
+    Literal("ENTITY_RECOGNIZER"),
   ]).annotate({ identifier: "ModelType" }),
 );
 
@@ -435,8 +426,8 @@ export type ModelType = typeof ModelType.Type;
 
 export const FlywheelS3Uri = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(512),
+    isMinCodePoints(0),
+    isMaxCodePoints(512),
     schemaPattern_14.annotate({ identifier: "FlywheelS3Uri" }),
   ),
 );
@@ -445,8 +436,8 @@ export type FlywheelS3Uri = typeof FlywheelS3Uri.Type;
 
 export const PolicyRevisionId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(64),
+    isMinCodePoints(0),
+    isMaxCodePoints(64),
     schemaPattern_15.annotate({ identifier: "PolicyRevisionId" }),
   ),
 );
@@ -455,8 +446,8 @@ export type PolicyRevisionId = typeof PolicyRevisionId.Type;
 
 export const JobId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(32),
+    isMinLength(1),
+    isMaxCodePoints(32),
     schemaPattern_16.annotate({ identifier: "JobId" }),
   ),
 );
@@ -465,8 +456,8 @@ export type JobId = typeof JobId.Type;
 
 export const FlywheelIterationId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(63),
+    isMinCodePoints(0),
+    isMaxCodePoints(63),
     schemaPattern_17.annotate({ identifier: "FlywheelIterationId" }),
   ),
 );
@@ -476,8 +467,8 @@ export type FlywheelIterationId = typeof FlywheelIterationId.Type;
 export const EntityRecognizerEndpointArn = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
       schemaPattern_18.annotate({ identifier: "EntityRecognizerEndpointArn" }),
     ),
 );
@@ -486,28 +477,28 @@ export type EntityRecognizerEndpointArn =
   typeof EntityRecognizerEndpointArn.Type;
 
 export const SentimentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("POSITIVE"),
-    Schema_Literal("NEGATIVE"),
-    Schema_Literal("NEUTRAL"),
-    Schema_Literal("MIXED"),
+  Union([
+    Literal("POSITIVE"),
+    Literal("NEGATIVE"),
+    Literal("NEUTRAL"),
+    Literal("MIXED"),
   ]).annotate({ identifier: "SentimentType" }),
 );
 
 export type SentimentType = typeof SentimentType.Type;
 
 export const SentimentScore = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Positive: Schema_optionalKey(
+  Struct({
+    Positive: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Negative: Schema_optionalKey(
+    Negative: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Neutral: Schema_optionalKey(
+    Neutral: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Mixed: Schema_optionalKey(
+    Mixed: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "SentimentScore" }),
@@ -516,11 +507,11 @@ export const SentimentScore = /* @__PURE__ */ initializeSchema(() =>
 export type SentimentScore = typeof SentimentScore.Type;
 
 export const FlywheelIterationFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CreationTimeAfter: Schema_optionalKey(
+  Struct({
+    CreationTimeAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreationTimeBefore: Schema_optionalKey(
+    CreationTimeBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "FlywheelIterationFilter" }),
@@ -530,8 +521,8 @@ export type FlywheelIterationFilter = typeof FlywheelIterationFilter.Type;
 
 export const ComprehendArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_19.annotate({ identifier: "ComprehendArn" }),
   ),
 );
@@ -540,8 +531,8 @@ export type ComprehendArn = typeof ComprehendArn.Type;
 
 export const JobName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256),
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern_16.annotate({ identifier: "JobName" }),
   ),
 );
@@ -549,13 +540,13 @@ export const JobName = /* @__PURE__ */ initializeSchema(() =>
 export type JobName = typeof JobName.Type;
 
 export const JobStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SUBMITTED"),
-    Schema_Literal("IN_PROGRESS"),
-    Schema_Literal("COMPLETED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("STOP_REQUESTED"),
-    Schema_Literal("STOPPED"),
+  Union([
+    Literal("SUBMITTED"),
+    Literal("IN_PROGRESS"),
+    Literal("COMPLETED"),
+    Literal("FAILED"),
+    Literal("STOP_REQUESTED"),
+    Literal("STOPPED"),
   ]).annotate({ identifier: "JobStatus" }),
 );
 
@@ -563,8 +554,8 @@ export type JobStatus = typeof JobStatus.Type;
 
 export const EventTypeString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(40),
+    isMinLength(1),
+    isMaxCodePoints(40),
     schemaPattern_20.annotate({ identifier: "EventTypeString" }),
   ),
 );
@@ -572,54 +563,53 @@ export const EventTypeString = /* @__PURE__ */ initializeSchema(() =>
 export type EventTypeString = typeof EventTypeString.Type;
 
 export const PiiEntitiesDetectionMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ONLY_REDACTION"),
-    Schema_Literal("ONLY_OFFSETS"),
-  ]).annotate({ identifier: "PiiEntitiesDetectionMode" }),
+  Union([Literal("ONLY_REDACTION"), Literal("ONLY_OFFSETS")]).annotate({
+    identifier: "PiiEntitiesDetectionMode",
+  }),
 );
 
 export type PiiEntitiesDetectionMode = typeof PiiEntitiesDetectionMode.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
   ),
 );
 
 export type TagKey = typeof TagKey.Type;
 
 export const InvalidRequestDetailReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DOCUMENT_SIZE_EXCEEDED"),
-    Schema_Literal("UNSUPPORTED_DOC_TYPE"),
-    Schema_Literal("PAGE_LIMIT_EXCEEDED"),
-    Schema_Literal("TEXTRACT_ACCESS_DENIED"),
+  Union([
+    Literal("DOCUMENT_SIZE_EXCEEDED"),
+    Literal("UNSUPPORTED_DOC_TYPE"),
+    Literal("PAGE_LIMIT_EXCEEDED"),
+    Literal("TEXTRACT_ACCESS_DENIED"),
   ]).annotate({ identifier: "InvalidRequestDetailReason" }),
 );
 
 export type InvalidRequestDetailReason = typeof InvalidRequestDetailReason.Type;
 
 export const DocumentReadAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("TEXTRACT_DETECT_DOCUMENT_TEXT"),
-    Schema_Literal("TEXTRACT_ANALYZE_DOCUMENT"),
+  Union([
+    Literal("TEXTRACT_DETECT_DOCUMENT_TEXT"),
+    Literal("TEXTRACT_ANALYZE_DOCUMENT"),
   ]).annotate({ identifier: "DocumentReadAction" }),
 );
 
 export type DocumentReadAction = typeof DocumentReadAction.Type;
 
 export const DocumentReadMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SERVICE_DEFAULT"),
-    Schema_Literal("FORCE_DOCUMENT_READ_ACTION"),
+  Union([
+    Literal("SERVICE_DEFAULT"),
+    Literal("FORCE_DOCUMENT_READ_ACTION"),
   ]).annotate({ identifier: "DocumentReadMode" }),
 );
 
 export type DocumentReadMode = typeof DocumentReadMode.Type;
 
 export const DocumentReadFeatureTypes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("TABLES"), Schema_Literal("FORMS")]).annotate({
+  Union([Literal("TABLES"), Literal("FORMS")]).annotate({
     identifier: "DocumentReadFeatureTypes",
   }),
 );
@@ -628,12 +618,12 @@ export type DocumentReadFeatureTypes = typeof DocumentReadFeatureTypes.Type;
 
 export const ExtractedCharactersListItem = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Page: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      Page: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      Count: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      Count: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }).annotate({ identifier: "ExtractedCharactersListItem" }),
 );
@@ -642,97 +632,96 @@ export type ExtractedCharactersListItem =
   typeof ExtractedCharactersListItem.Type;
 
 export const DocumentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("NATIVE_PDF"),
-    Schema_Literal("SCANNED_PDF"),
-    Schema_Literal("MS_WORD"),
-    Schema_Literal("IMAGE"),
-    Schema_Literal("PLAIN_TEXT"),
-    Schema_Literal("TEXTRACT_DETECT_DOCUMENT_TEXT_JSON"),
-    Schema_Literal("TEXTRACT_ANALYZE_DOCUMENT_JSON"),
+  Union([
+    Literal("NATIVE_PDF"),
+    Literal("SCANNED_PDF"),
+    Literal("MS_WORD"),
+    Literal("IMAGE"),
+    Literal("PLAIN_TEXT"),
+    Literal("TEXTRACT_DETECT_DOCUMENT_TEXT_JSON"),
+    Literal("TEXTRACT_ANALYZE_DOCUMENT_JSON"),
   ]).annotate({ identifier: "DocumentType" }),
 );
 
 export type DocumentType = typeof DocumentType.Type;
 
 export const PageBasedErrorCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("TEXTRACT_BAD_PAGE"),
-    Schema_Literal("TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED"),
-    Schema_Literal("PAGE_CHARACTERS_EXCEEDED"),
-    Schema_Literal("PAGE_SIZE_EXCEEDED"),
-    Schema_Literal("INTERNAL_SERVER_ERROR"),
+  Union([
+    Literal("TEXTRACT_BAD_PAGE"),
+    Literal("TEXTRACT_PROVISIONED_THROUGHPUT_EXCEEDED"),
+    Literal("PAGE_CHARACTERS_EXCEEDED"),
+    Literal("PAGE_SIZE_EXCEEDED"),
+    Literal("INTERNAL_SERVER_ERROR"),
   ]).annotate({ identifier: "PageBasedErrorCode" }),
 );
 
 export type PageBasedErrorCode = typeof PageBasedErrorCode.Type;
 
 export const PageBasedWarningCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL"),
-    Schema_Literal("INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL"),
+  Union([
+    Literal("INFERENCING_PLAINTEXT_WITH_NATIVE_TRAINED_MODEL"),
+    Literal("INFERENCING_NATIVE_DOCUMENT_WITH_PLAINTEXT_TRAINED_MODEL"),
   ]).annotate({ identifier: "PageBasedWarningCode" }),
 );
 
 export type PageBasedWarningCode = typeof PageBasedWarningCode.Type;
 
 export const PiiEntityType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BANK_ACCOUNT_NUMBER"),
-    Schema_Literal("BANK_ROUTING"),
-    Schema_Literal("CREDIT_DEBIT_NUMBER"),
-    Schema_Literal("CREDIT_DEBIT_CVV"),
-    Schema_Literal("CREDIT_DEBIT_EXPIRY"),
-    Schema_Literal("PIN"),
-    Schema_Literal("EMAIL"),
-    Schema_Literal("ADDRESS"),
-    Schema_Literal("NAME"),
-    Schema_Literal("PHONE"),
-    Schema_Literal("SSN"),
-    Schema_Literal("DATE_TIME"),
-    Schema_Literal("PASSPORT_NUMBER"),
-    Schema_Literal("DRIVER_ID"),
-    Schema_Literal("URL"),
-    Schema_Literal("AGE"),
-    Schema_Literal("USERNAME"),
-    Schema_Literal("PASSWORD"),
-    Schema_Literal("AWS_ACCESS_KEY"),
-    Schema_Literal("AWS_SECRET_KEY"),
-    Schema_Literal("IP_ADDRESS"),
-    Schema_Literal("MAC_ADDRESS"),
-    Schema_Literal("ALL"),
-    Schema_Literal("LICENSE_PLATE"),
-    Schema_Literal("VEHICLE_IDENTIFICATION_NUMBER"),
-    Schema_Literal("UK_NATIONAL_INSURANCE_NUMBER"),
-    Schema_Literal("CA_SOCIAL_INSURANCE_NUMBER"),
-    Schema_Literal("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER"),
-    Schema_Literal("UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER"),
-    Schema_Literal("IN_PERMANENT_ACCOUNT_NUMBER"),
-    Schema_Literal("IN_NREGA"),
-    Schema_Literal("INTERNATIONAL_BANK_ACCOUNT_NUMBER"),
-    Schema_Literal("SWIFT_CODE"),
-    Schema_Literal("UK_NATIONAL_HEALTH_SERVICE_NUMBER"),
-    Schema_Literal("CA_HEALTH_NUMBER"),
-    Schema_Literal("IN_AADHAAR"),
-    Schema_Literal("IN_VOTER_NUMBER"),
+  Union([
+    Literal("BANK_ACCOUNT_NUMBER"),
+    Literal("BANK_ROUTING"),
+    Literal("CREDIT_DEBIT_NUMBER"),
+    Literal("CREDIT_DEBIT_CVV"),
+    Literal("CREDIT_DEBIT_EXPIRY"),
+    Literal("PIN"),
+    Literal("EMAIL"),
+    Literal("ADDRESS"),
+    Literal("NAME"),
+    Literal("PHONE"),
+    Literal("SSN"),
+    Literal("DATE_TIME"),
+    Literal("PASSPORT_NUMBER"),
+    Literal("DRIVER_ID"),
+    Literal("URL"),
+    Literal("AGE"),
+    Literal("USERNAME"),
+    Literal("PASSWORD"),
+    Literal("AWS_ACCESS_KEY"),
+    Literal("AWS_SECRET_KEY"),
+    Literal("IP_ADDRESS"),
+    Literal("MAC_ADDRESS"),
+    Literal("ALL"),
+    Literal("LICENSE_PLATE"),
+    Literal("VEHICLE_IDENTIFICATION_NUMBER"),
+    Literal("UK_NATIONAL_INSURANCE_NUMBER"),
+    Literal("CA_SOCIAL_INSURANCE_NUMBER"),
+    Literal("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER"),
+    Literal("UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER"),
+    Literal("IN_PERMANENT_ACCOUNT_NUMBER"),
+    Literal("IN_NREGA"),
+    Literal("INTERNATIONAL_BANK_ACCOUNT_NUMBER"),
+    Literal("SWIFT_CODE"),
+    Literal("UK_NATIONAL_HEALTH_SERVICE_NUMBER"),
+    Literal("CA_HEALTH_NUMBER"),
+    Literal("IN_AADHAAR"),
+    Literal("IN_VOTER_NUMBER"),
   ]).annotate({ identifier: "PiiEntityType" }),
 );
 
 export type PiiEntityType = typeof PiiEntityType.Type;
 
 export const DatasetDataFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("COMPREHEND_CSV"),
-    Schema_Literal("AUGMENTED_MANIFEST"),
-  ]).annotate({ identifier: "DatasetDataFormat" }),
+  Union([Literal("COMPREHEND_CSV"), Literal("AUGMENTED_MANIFEST")]).annotate({
+    identifier: "DatasetDataFormat",
+  }),
 );
 
 export type DatasetDataFormat = typeof DatasetDataFormat.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
   ),
 );
 
@@ -740,10 +729,9 @@ export type TagValue = typeof TagValue.Type;
 
 export const DocumentClassifierDataFormat = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("COMPREHEND_CSV"),
-      Schema_Literal("AUGMENTED_MANIFEST"),
-    ]).annotate({ identifier: "DocumentClassifierDataFormat" }),
+    Union([Literal("COMPREHEND_CSV"), Literal("AUGMENTED_MANIFEST")]).annotate({
+      identifier: "DocumentClassifierDataFormat",
+    }),
 );
 
 export type DocumentClassifierDataFormat =
@@ -751,8 +739,8 @@ export type DocumentClassifierDataFormat =
 
 export const S3Uri = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
     schemaPattern_14.annotate({ identifier: "S3Uri" }),
   ),
 );
@@ -761,8 +749,8 @@ export type S3Uri = typeof S3Uri.Type;
 
 export const LabelDelimiter = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1),
+    isMinLength(1),
+    isMaxCodePoints(1),
     schemaPattern_21.annotate({ identifier: "LabelDelimiter" }),
   ),
 );
@@ -771,9 +759,9 @@ export type LabelDelimiter = typeof LabelDelimiter.Type;
 
 export const DocumentClassifierDocumentTypeFormat =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("PLAIN_TEXT_DOCUMENT"),
-      Schema_Literal("SEMI_STRUCTURED_DOCUMENT"),
+    Union([
+      Literal("PLAIN_TEXT_DOCUMENT"),
+      Literal("SEMI_STRUCTURED_DOCUMENT"),
     ]).annotate({ identifier: "DocumentClassifierDocumentTypeFormat" }),
   );
 
@@ -782,8 +770,8 @@ export type DocumentClassifierDocumentTypeFormat =
 
 export const SecurityGroupId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(32),
+    isMinLength(1),
+    isMaxCodePoints(32),
     schemaPattern_22.annotate({ identifier: "SecurityGroupId" }),
   ),
 );
@@ -792,8 +780,8 @@ export type SecurityGroupId = typeof SecurityGroupId.Type;
 
 export const SubnetId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(32),
+    isMinLength(1),
+    isMaxCodePoints(32),
     schemaPattern_22.annotate({ identifier: "SubnetId" }),
   ),
 );
@@ -801,71 +789,70 @@ export const SubnetId = /* @__PURE__ */ initializeSchema(() =>
 export type SubnetId = typeof SubnetId.Type;
 
 export const EntityRecognizerDataFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("COMPREHEND_CSV"),
-    Schema_Literal("AUGMENTED_MANIFEST"),
-  ]).annotate({ identifier: "EntityRecognizerDataFormat" }),
+  Union([Literal("COMPREHEND_CSV"), Literal("AUGMENTED_MANIFEST")]).annotate({
+    identifier: "EntityRecognizerDataFormat",
+  }),
 );
 
 export type EntityRecognizerDataFormat = typeof EntityRecognizerDataFormat.Type;
 
 export const DatasetStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("COMPLETED"),
-    Schema_Literal("FAILED"),
+  Union([
+    Literal("CREATING"),
+    Literal("COMPLETED"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "DatasetStatus" }),
 );
 
 export type DatasetStatus = typeof DatasetStatus.Type;
 
 export const ModelStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SUBMITTED"),
-    Schema_Literal("TRAINING"),
-    Schema_Literal("DELETING"),
-    Schema_Literal("STOP_REQUESTED"),
-    Schema_Literal("STOPPED"),
-    Schema_Literal("IN_ERROR"),
-    Schema_Literal("TRAINED"),
-    Schema_Literal("TRAINED_WITH_WARNING"),
+  Union([
+    Literal("SUBMITTED"),
+    Literal("TRAINING"),
+    Literal("DELETING"),
+    Literal("STOP_REQUESTED"),
+    Literal("STOPPED"),
+    Literal("IN_ERROR"),
+    Literal("TRAINED"),
+    Literal("TRAINED_WITH_WARNING"),
   ]).annotate({ identifier: "ModelStatus" }),
 );
 
 export type ModelStatus = typeof ModelStatus.Type;
 
 export const EndpointStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("DELETING"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("IN_SERVICE"),
-    Schema_Literal("UPDATING"),
+  Union([
+    Literal("CREATING"),
+    Literal("DELETING"),
+    Literal("FAILED"),
+    Literal("IN_SERVICE"),
+    Literal("UPDATING"),
   ]).annotate({ identifier: "EndpointStatus" }),
 );
 
 export type EndpointStatus = typeof EndpointStatus.Type;
 
 export const FlywheelStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("ACTIVE"),
-    Schema_Literal("UPDATING"),
-    Schema_Literal("DELETING"),
-    Schema_Literal("FAILED"),
+  Union([
+    Literal("CREATING"),
+    Literal("ACTIVE"),
+    Literal("UPDATING"),
+    Literal("DELETING"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "FlywheelStatus" }),
 );
 
 export type FlywheelStatus = typeof FlywheelStatus.Type;
 
 export const FlywheelIterationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("TRAINING"),
-    Schema_Literal("EVALUATING"),
-    Schema_Literal("COMPLETED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("STOP_REQUESTED"),
-    Schema_Literal("STOPPED"),
+  Union([
+    Literal("TRAINING"),
+    Literal("EVALUATING"),
+    Literal("COMPLETED"),
+    Literal("FAILED"),
+    Literal("STOP_REQUESTED"),
+    Literal("STOPPED"),
   ]).annotate({ identifier: "FlywheelIterationStatus" }),
 );
 
@@ -873,17 +860,17 @@ export type FlywheelIterationStatus = typeof FlywheelIterationStatus.Type;
 
 export const FlywheelModelEvaluationMetrics = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      AverageF1Score: Schema_optionalKey(
+    Struct({
+      AverageF1Score: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      AveragePrecision: Schema_optionalKey(
+      AveragePrecision: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      AverageRecall: Schema_optionalKey(
+      AverageRecall: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      AverageAccuracy: Schema_optionalKey(
+      AverageAccuracy: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "FlywheelModelEvaluationMetrics" }),
@@ -893,23 +880,23 @@ export type FlywheelModelEvaluationMetrics =
   typeof FlywheelModelEvaluationMetrics.Type;
 
 export const EntityType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PERSON"),
-    Schema_Literal("LOCATION"),
-    Schema_Literal("ORGANIZATION"),
-    Schema_Literal("COMMERCIAL_ITEM"),
-    Schema_Literal("EVENT"),
-    Schema_Literal("DATE"),
-    Schema_Literal("QUANTITY"),
-    Schema_Literal("TITLE"),
-    Schema_Literal("OTHER"),
+  Union([
+    Literal("PERSON"),
+    Literal("LOCATION"),
+    Literal("ORGANIZATION"),
+    Literal("COMMERCIAL_ITEM"),
+    Literal("EVENT"),
+    Literal("DATE"),
+    Literal("QUANTITY"),
+    Literal("TITLE"),
+    Literal("OTHER"),
   ]).annotate({ identifier: "EntityType" }),
 );
 
 export type EntityType = typeof EntityType.Type;
 
 export const BlockType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("LINE"), Schema_Literal("WORD")]).annotate({
+  Union([Literal("LINE"), Literal("WORD")]).annotate({
     identifier: "BlockType",
   }),
 );
@@ -917,20 +904,18 @@ export const BlockType = /* @__PURE__ */ initializeSchema(() =>
 export type BlockType = typeof BlockType.Type;
 
 export const InputFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ONE_DOC_PER_FILE"),
-    Schema_Literal("ONE_DOC_PER_LINE"),
-  ]).annotate({ identifier: "InputFormat" }),
+  Union([Literal("ONE_DOC_PER_FILE"), Literal("ONE_DOC_PER_LINE")]).annotate({
+    identifier: "InputFormat",
+  }),
 );
 
 export type InputFormat = typeof InputFormat.Type;
 
 export const PiiEntitiesDetectionMaskMode = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("MASK"),
-      Schema_Literal("REPLACE_WITH_PII_ENTITY_TYPE"),
-    ]).annotate({ identifier: "PiiEntitiesDetectionMaskMode" }),
+    Union([Literal("MASK"), Literal("REPLACE_WITH_PII_ENTITY_TYPE")]).annotate({
+      identifier: "PiiEntitiesDetectionMaskMode",
+    }),
 );
 
 export type PiiEntitiesDetectionMaskMode =
@@ -938,8 +923,8 @@ export type PiiEntitiesDetectionMaskMode =
 
 export const MaskCharacter = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1),
+    isMinLength(1),
+    isMaxCodePoints(1),
     schemaPattern_23.annotate({ identifier: "MaskCharacter" }),
   ),
 );
@@ -948,8 +933,8 @@ export type MaskCharacter = typeof MaskCharacter.Type;
 
 export const AttributeNamesListItem = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(63),
+    isMinLength(1),
+    isMaxCodePoints(63),
     schemaPattern_3.annotate({ identifier: "AttributeNamesListItem" }),
   ),
 );
@@ -958,9 +943,9 @@ export type AttributeNamesListItem = typeof AttributeNamesListItem.Type;
 
 export const AugmentedManifestsDocumentTypeFormat =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("PLAIN_TEXT_DOCUMENT"),
-      Schema_Literal("SEMI_STRUCTURED_DOCUMENT"),
+    Union([
+      Literal("PLAIN_TEXT_DOCUMENT"),
+      Literal("SEMI_STRUCTURED_DOCUMENT"),
     ]).annotate({ identifier: "AugmentedManifestsDocumentTypeFormat" }),
   );
 
@@ -968,17 +953,15 @@ export type AugmentedManifestsDocumentTypeFormat =
   typeof AugmentedManifestsDocumentTypeFormat.Type;
 
 export const Split = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("TRAIN"), Schema_Literal("TEST")]).annotate({
-    identifier: "Split",
-  }),
+  Union([Literal("TRAIN"), Literal("TEST")]).annotate({ identifier: "Split" }),
 );
 
 export type Split = typeof Split.Type;
 
 export const EntityTypeName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(64),
+    isMinCodePoints(0),
+    isMaxCodePoints(64),
     schemaPattern_24.annotate({ identifier: "EntityTypeName" }),
   ),
 );
@@ -987,8 +970,8 @@ export type EntityTypeName = typeof EntityTypeName.Type;
 
 export const LabelListItem = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(5000),
+    isMinCodePoints(0),
+    isMaxCodePoints(5000),
     schemaPattern_25.annotate({ identifier: "LabelListItem" }),
   ),
 );
@@ -997,29 +980,29 @@ export type LabelListItem = typeof LabelListItem.Type;
 
 export const ClassifierEvaluationMetrics = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Accuracy: Schema_optionalKey(
+    Struct({
+      Accuracy: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Precision: Schema_optionalKey(
+      Precision: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Recall: Schema_optionalKey(
+      Recall: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      F1Score: Schema_optionalKey(
+      F1Score: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      MicroPrecision: Schema_optionalKey(
+      MicroPrecision: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      MicroRecall: Schema_optionalKey(
+      MicroRecall: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      MicroF1Score: Schema_optionalKey(
+      MicroF1Score: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      HammingLoss: Schema_optionalKey(
+      HammingLoss: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "ClassifierEvaluationMetrics" }),
@@ -1030,14 +1013,14 @@ export type ClassifierEvaluationMetrics =
 
 export const EntityRecognizerEvaluationMetrics =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Precision: Schema_optionalKey(
+    Struct({
+      Precision: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Recall: Schema_optionalKey(
+      Recall: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      F1Score: Schema_optionalKey(
+      F1Score: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "EntityRecognizerEvaluationMetrics" }),
@@ -1047,17 +1030,17 @@ export type EntityRecognizerEvaluationMetrics =
   typeof EntityRecognizerEvaluationMetrics.Type;
 
 export const BoundingBox = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Height: Schema_optionalKey(
+  Struct({
+    Height: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Left: Schema_optionalKey(
+    Left: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Top: Schema_optionalKey(
+    Top: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Width: Schema_optionalKey(
+    Width: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "BoundingBox" }),
@@ -1066,11 +1049,11 @@ export const BoundingBox = /* @__PURE__ */ initializeSchema(() =>
 export type BoundingBox = typeof BoundingBox.Type;
 
 export const Point = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    X: Schema_optionalKey(
+  Struct({
+    X: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Y: Schema_optionalKey(
+    Y: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Point" }),
@@ -1079,31 +1062,31 @@ export const Point = /* @__PURE__ */ initializeSchema(() =>
 export type Point = typeof Point.Type;
 
 export const RelationshipType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("CHILD").annotate({ identifier: "RelationshipType" }),
+  Literal("CHILD").annotate({ identifier: "RelationshipType" }),
 );
 
 export type RelationshipType = typeof RelationshipType.Type;
 
 export const PartOfSpeechTagType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ADJ"),
-    Schema_Literal("ADP"),
-    Schema_Literal("ADV"),
-    Schema_Literal("AUX"),
-    Schema_Literal("CONJ"),
-    Schema_Literal("CCONJ"),
-    Schema_Literal("DET"),
-    Schema_Literal("INTJ"),
-    Schema_Literal("NOUN"),
-    Schema_Literal("NUM"),
-    Schema_Literal("O"),
-    Schema_Literal("PART"),
-    Schema_Literal("PRON"),
-    Schema_Literal("PROPN"),
-    Schema_Literal("PUNCT"),
-    Schema_Literal("SCONJ"),
-    Schema_Literal("SYM"),
-    Schema_Literal("VERB"),
+  Union([
+    Literal("ADJ"),
+    Literal("ADP"),
+    Literal("ADV"),
+    Literal("AUX"),
+    Literal("CONJ"),
+    Literal("CCONJ"),
+    Literal("DET"),
+    Literal("INTJ"),
+    Literal("NOUN"),
+    Literal("NUM"),
+    Literal("O"),
+    Literal("PART"),
+    Literal("PRON"),
+    Literal("PROPN"),
+    Literal("PUNCT"),
+    Literal("SCONJ"),
+    Literal("SYM"),
+    Literal("VERB"),
   ]).annotate({ identifier: "PartOfSpeechTagType" }),
 );
 
@@ -1111,24 +1094,24 @@ export type PartOfSpeechTagType = typeof PartOfSpeechTagType.Type;
 
 export const TargetedSentimentEntityType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("PERSON"),
-      Schema_Literal("LOCATION"),
-      Schema_Literal("ORGANIZATION"),
-      Schema_Literal("FACILITY"),
-      Schema_Literal("BRAND"),
-      Schema_Literal("COMMERCIAL_ITEM"),
-      Schema_Literal("MOVIE"),
-      Schema_Literal("MUSIC"),
-      Schema_Literal("BOOK"),
-      Schema_Literal("SOFTWARE"),
-      Schema_Literal("GAME"),
-      Schema_Literal("PERSONAL_TITLE"),
-      Schema_Literal("EVENT"),
-      Schema_Literal("DATE"),
-      Schema_Literal("QUANTITY"),
-      Schema_Literal("ATTRIBUTE"),
-      Schema_Literal("OTHER"),
+    Union([
+      Literal("PERSON"),
+      Literal("LOCATION"),
+      Literal("ORGANIZATION"),
+      Literal("FACILITY"),
+      Literal("BRAND"),
+      Literal("COMMERCIAL_ITEM"),
+      Literal("MOVIE"),
+      Literal("MUSIC"),
+      Literal("BOOK"),
+      Literal("SOFTWARE"),
+      Literal("GAME"),
+      Literal("PERSONAL_TITLE"),
+      Literal("EVENT"),
+      Literal("DATE"),
+      Literal("QUANTITY"),
+      Literal("ATTRIBUTE"),
+      Literal("OTHER"),
     ]).annotate({ identifier: "TargetedSentimentEntityType" }),
 );
 
@@ -1136,14 +1119,14 @@ export type TargetedSentimentEntityType =
   typeof TargetedSentimentEntityType.Type;
 
 export const ToxicContentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("GRAPHIC"),
-    Schema_Literal("HARASSMENT_OR_ABUSE"),
-    Schema_Literal("HATE_SPEECH"),
-    Schema_Literal("INSULT"),
-    Schema_Literal("PROFANITY"),
-    Schema_Literal("SEXUAL"),
-    Schema_Literal("VIOLENCE_OR_THREAT"),
+  Union([
+    Literal("GRAPHIC"),
+    Literal("HARASSMENT_OR_ABUSE"),
+    Literal("HATE_SPEECH"),
+    Literal("INSULT"),
+    Literal("PROFANITY"),
+    Literal("SEXUAL"),
+    Literal("VIOLENCE_OR_THREAT"),
   ]).annotate({ identifier: "ToxicContentType" }),
 );
 
@@ -1151,14 +1134,14 @@ export type ToxicContentType = typeof ToxicContentType.Type;
 
 export const EntityTypesEvaluationMetrics = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Precision: Schema_optionalKey(
+    Struct({
+      Precision: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Recall: Schema_optionalKey(
+      Recall: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      F1Score: Schema_optionalKey(
+      F1Score: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "EntityTypesEvaluationMetrics" }),
@@ -1169,10 +1152,10 @@ export type EntityTypesEvaluationMetrics =
 
 export const BatchDetectDominantLanguageRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       TextList: Schema_Array(CustomerInputString)
         .annotate({ format: "password" })
-        .check(Schema_isMinLength(1)),
+        .check(isMinLength(1)),
     }),
   );
 
@@ -1181,7 +1164,7 @@ export type BatchDetectDominantLanguageRequest =
 
 export const DetectDominantLanguageRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Text: CustomerInputString,
     }),
 );
@@ -1190,7 +1173,7 @@ export type DetectDominantLanguageRequest =
   typeof DetectDominantLanguageRequest.Type;
 
 export const TextSegment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Text: CustomerInputString,
   }).annotate({ identifier: "TextSegment" }),
 );
@@ -1199,8 +1182,8 @@ export type TextSegment = typeof TextSegment.Type;
 
 export const BatchSizeLimitExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Message: Schema_optionalKey(String1),
+    Struct({
+      Message: optionalKey(String1),
     }),
 );
 
@@ -1261,15 +1244,15 @@ export type InvalidFilterException = typeof InvalidFilterException.Type;
 
 export const ListDocumentClassifierSummariesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -1296,25 +1279,25 @@ export const TooManyTagKeysException = BatchSizeLimitExceededException;
 export type TooManyTagKeysException = typeof TooManyTagKeysException.Type;
 
 export const BatchItemError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Index: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    Index: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ErrorCode: Schema_optionalKey(String1),
-    ErrorMessage: Schema_optionalKey(String1),
+    ErrorCode: optionalKey(String1),
+    ErrorMessage: optionalKey(String1),
   }).annotate({ identifier: "BatchItemError" }),
 );
 
 export type BatchItemError = typeof BatchItemError.Type;
 
 export const DocumentClass = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(String1),
-    Score: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(String1),
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Page: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Page: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "DocumentClass" }),
 );
@@ -1322,13 +1305,13 @@ export const DocumentClass = /* @__PURE__ */ initializeSchema(() =>
 export type DocumentClass = typeof DocumentClass.Type;
 
 export const DocumentLabel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(String1),
-    Score: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(String1),
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Page: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Page: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "DocumentLabel" }),
 );
@@ -1336,9 +1319,9 @@ export const DocumentLabel = /* @__PURE__ */ initializeSchema(() =>
 export type DocumentLabel = typeof DocumentLabel.Type;
 
 export const DominantLanguage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LanguageCode: Schema_optionalKey(String1),
-    Score: Schema_optionalKey(
+  Struct({
+    LanguageCode: optionalKey(String1),
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DominantLanguage" }),
@@ -1347,16 +1330,16 @@ export const DominantLanguage = /* @__PURE__ */ initializeSchema(() =>
 export type DominantLanguage = typeof DominantLanguage.Type;
 
 export const KeyPhrase = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Score: Schema_optionalKey(
+  Struct({
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Text: Schema_optionalKey(String1),
-    BeginOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Text: optionalKey(String1),
+    BeginOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    EndOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    EndOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "KeyPhrase" }),
 );
@@ -1364,13 +1347,13 @@ export const KeyPhrase = /* @__PURE__ */ initializeSchema(() =>
 export type KeyPhrase = typeof KeyPhrase.Type;
 
 export const ChildBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ChildBlockId: Schema_optionalKey(String1),
-    BeginOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    ChildBlockId: optionalKey(String1),
+    BeginOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    EndOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    EndOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "ChildBlock" }),
 );
@@ -1378,10 +1361,10 @@ export const ChildBlock = /* @__PURE__ */ initializeSchema(() =>
 export type ChildBlock = typeof ChildBlock.Type;
 
 export const BatchDetectEntitiesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TextList: Schema_Array(CustomerInputString)
       .annotate({ format: "password" })
-      .check(Schema_isMinLength(1)),
+      .check(isMinLength(1)),
     LanguageCode: LanguageCode,
   }),
 );
@@ -1404,7 +1387,7 @@ export type BatchDetectTargetedSentimentRequest =
   typeof BatchDetectTargetedSentimentRequest.Type;
 
 export const ContainsPiiEntitiesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Text: String1,
     LanguageCode: LanguageCode,
   }),
@@ -1413,7 +1396,7 @@ export const ContainsPiiEntitiesRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ContainsPiiEntitiesRequest = typeof ContainsPiiEntitiesRequest.Type;
 
 export const DetectKeyPhrasesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Text: CustomerInputString,
     LanguageCode: LanguageCode,
   }),
@@ -1435,10 +1418,10 @@ export type DetectTargetedSentimentRequest =
   typeof DetectTargetedSentimentRequest.Type;
 
 export const BatchDetectSyntaxRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TextList: Schema_Array(CustomerInputString)
       .annotate({ format: "password" })
-      .check(Schema_isMinLength(1)),
+      .check(isMinLength(1)),
     LanguageCode: SyntaxLanguageCode,
   }),
 );
@@ -1446,7 +1429,7 @@ export const BatchDetectSyntaxRequest = /* @__PURE__ */ initializeSchema(() =>
 export type BatchDetectSyntaxRequest = typeof BatchDetectSyntaxRequest.Type;
 
 export const DetectSyntaxRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Text: CustomerInputString,
     LanguageCode: SyntaxLanguageCode,
   }),
@@ -1455,7 +1438,7 @@ export const DetectSyntaxRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DetectSyntaxRequest = typeof DetectSyntaxRequest.Type;
 
 export const DeleteFlywheelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlywheelArn: ComprehendFlywheelArn,
   }),
 );
@@ -1468,9 +1451,9 @@ export type DescribeFlywheelRequest = typeof DescribeFlywheelRequest.Type;
 
 export const StartFlywheelIterationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       FlywheelArn: ComprehendFlywheelArn,
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
     }),
 );
 
@@ -1478,15 +1461,15 @@ export type StartFlywheelIterationRequest =
   typeof StartFlywheelIterationRequest.Type;
 
 export const CreateDatasetResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DatasetArn: Schema_optionalKey(ComprehendDatasetArn),
+  Struct({
+    DatasetArn: optionalKey(ComprehendDatasetArn),
   }),
 );
 
 export type CreateDatasetResponse = typeof CreateDatasetResponse.Type;
 
 export const DescribeDatasetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DatasetArn: ComprehendDatasetArn,
   }),
 );
@@ -1495,8 +1478,8 @@ export type DescribeDatasetRequest = typeof DescribeDatasetRequest.Type;
 
 export const CreateDocumentClassifierResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DocumentClassifierArn: Schema_optionalKey(DocumentClassifierArn),
+    Struct({
+      DocumentClassifierArn: optionalKey(DocumentClassifierArn),
     }),
   );
 
@@ -1505,7 +1488,7 @@ export type CreateDocumentClassifierResponse =
 
 export const DeleteDocumentClassifierRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DocumentClassifierArn: DocumentClassifierArn,
     }),
 );
@@ -1526,9 +1509,9 @@ export type StopTrainingDocumentClassifierRequest =
   typeof StopTrainingDocumentClassifierRequest.Type;
 
 export const CreateFlywheelResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
-    ActiveModelArn: Schema_optionalKey(ComprehendModelArn),
+  Struct({
+    FlywheelArn: optionalKey(ComprehendFlywheelArn),
+    ActiveModelArn: optionalKey(ComprehendModelArn),
   }),
 );
 
@@ -1536,7 +1519,7 @@ export type CreateFlywheelResponse = typeof CreateFlywheelResponse.Type;
 
 export const DescribeResourcePolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResourceArn: ComprehendModelArn,
     }),
 );
@@ -1545,32 +1528,32 @@ export type DescribeResourcePolicyRequest =
   typeof DescribeResourcePolicyRequest.Type;
 
 export const ImportModelResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ModelArn: Schema_optionalKey(ComprehendModelArn),
+  Struct({
+    ModelArn: optionalKey(ComprehendModelArn),
   }),
 );
 
 export type ImportModelResponse = typeof ImportModelResponse.Type;
 
 export const UpdateEndpointResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DesiredModelArn: Schema_optionalKey(ComprehendModelArn),
+  Struct({
+    DesiredModelArn: optionalKey(ComprehendModelArn),
   }),
 );
 
 export type UpdateEndpointResponse = typeof UpdateEndpointResponse.Type;
 
 export const CreateEndpointResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointArn: Schema_optionalKey(ComprehendEndpointArn),
-    ModelArn: Schema_optionalKey(ComprehendModelArn),
+  Struct({
+    EndpointArn: optionalKey(ComprehendEndpointArn),
+    ModelArn: optionalKey(ComprehendModelArn),
   }),
 );
 
 export type CreateEndpointResponse = typeof CreateEndpointResponse.Type;
 
 export const DeleteEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EndpointArn: ComprehendEndpointArn,
   }),
 );
@@ -1582,19 +1565,19 @@ export const DescribeEndpointRequest = DeleteEndpointRequest;
 export type DescribeEndpointRequest = typeof DescribeEndpointRequest.Type;
 
 export const UpdateEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EndpointArn: ComprehendEndpointArn,
-    DesiredModelArn: Schema_optionalKey(ComprehendModelArn),
-    DesiredInferenceUnits: Schema_optionalKey(
+    DesiredModelArn: optionalKey(ComprehendModelArn),
+    DesiredInferenceUnits: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    DesiredDataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-    FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
+    DesiredDataAccessRoleArn: optionalKey(IamRoleArn),
+    FlywheelArn: optionalKey(ComprehendFlywheelArn),
   }),
 );
 
@@ -1602,8 +1585,8 @@ export type UpdateEndpointRequest = typeof UpdateEndpointRequest.Type;
 
 export const CreateEntityRecognizerResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EntityRecognizerArn: Schema_optionalKey(EntityRecognizerArn),
+    Struct({
+      EntityRecognizerArn: optionalKey(EntityRecognizerArn),
     }),
 );
 
@@ -1612,7 +1595,7 @@ export type CreateEntityRecognizerResponse =
 
 export const DeleteEntityRecognizerRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       EntityRecognizerArn: EntityRecognizerArn,
     }),
 );
@@ -1633,9 +1616,9 @@ export type StopTrainingEntityRecognizerRequest =
 
 export const DeleteResourcePolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResourceArn: ComprehendModelArn,
-      PolicyRevisionId: Schema_optionalKey(PolicyRevisionId),
+      PolicyRevisionId: optionalKey(PolicyRevisionId),
     }),
 );
 
@@ -1644,15 +1627,15 @@ export type DeleteResourcePolicyRequest =
 
 export const DescribeResourcePolicyResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ResourcePolicy: Schema_optionalKey(Policy),
-      CreationTime: Schema_optionalKey(
+    Struct({
+      ResourcePolicy: optionalKey(Policy),
+      CreationTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      LastModifiedTime: Schema_optionalKey(
+      LastModifiedTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      PolicyRevisionId: Schema_optionalKey(PolicyRevisionId),
+      PolicyRevisionId: optionalKey(PolicyRevisionId),
     }),
 );
 
@@ -1660,18 +1643,18 @@ export type DescribeResourcePolicyResponse =
   typeof DescribeResourcePolicyResponse.Type;
 
 export const PutResourcePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: ComprehendModelArn,
     ResourcePolicy: Policy,
-    PolicyRevisionId: Schema_optionalKey(PolicyRevisionId),
+    PolicyRevisionId: optionalKey(PolicyRevisionId),
   }),
 );
 
 export type PutResourcePolicyRequest = typeof PutResourcePolicyRequest.Type;
 
 export const PutResourcePolicyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PolicyRevisionId: Schema_optionalKey(PolicyRevisionId),
+  Struct({
+    PolicyRevisionId: optionalKey(PolicyRevisionId),
   }),
 );
 
@@ -1679,7 +1662,7 @@ export type PutResourcePolicyResponse = typeof PutResourcePolicyResponse.Type;
 
 export const DescribeDocumentClassificationJobRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       JobId: JobId,
     }),
   );
@@ -1779,7 +1762,7 @@ export type StopTargetedSentimentDetectionJobRequest =
 
 export const DescribeFlywheelIterationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       FlywheelArn: ComprehendFlywheelArn,
       FlywheelIterationId: FlywheelIterationId,
     }),
@@ -1790,9 +1773,9 @@ export type DescribeFlywheelIterationRequest =
 
 export const StartFlywheelIterationResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
-      FlywheelIterationId: Schema_optionalKey(FlywheelIterationId),
+    Struct({
+      FlywheelArn: optionalKey(ComprehendFlywheelArn),
+      FlywheelIterationId: optionalKey(FlywheelIterationId),
     }),
 );
 
@@ -1800,9 +1783,9 @@ export type StartFlywheelIterationResponse =
   typeof StartFlywheelIterationResponse.Type;
 
 export const DetectSentimentResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Sentiment: Schema_optionalKey(SentimentType),
-    SentimentScore: Schema_optionalKey(SentimentScore),
+  Struct({
+    Sentiment: optionalKey(SentimentType),
+    SentimentScore: optionalKey(SentimentScore),
   }).annotate({ format: "password" }),
 );
 
@@ -1810,12 +1793,12 @@ export type DetectSentimentResponse = typeof DetectSentimentResponse.Type;
 
 export const BatchDetectSentimentItemResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Index: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      Index: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      Sentiment: Schema_optionalKey(SentimentType),
-      SentimentScore: Schema_optionalKey(SentimentScore),
+      Sentiment: optionalKey(SentimentType),
+      SentimentScore: optionalKey(SentimentScore),
     }).annotate({ identifier: "BatchDetectSentimentItemResult" }),
 );
 
@@ -1823,9 +1806,9 @@ export type BatchDetectSentimentItemResult =
   typeof BatchDetectSentimentItemResult.Type;
 
 export const MentionSentiment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Sentiment: Schema_optionalKey(SentimentType),
-    SentimentScore: Schema_optionalKey(SentimentScore),
+  Struct({
+    Sentiment: optionalKey(SentimentType),
+    SentimentScore: optionalKey(SentimentScore),
   }).annotate({ identifier: "MentionSentiment" }),
 );
 
@@ -1833,17 +1816,17 @@ export type MentionSentiment = typeof MentionSentiment.Type;
 
 export const ListFlywheelIterationHistoryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       FlywheelArn: ComprehendFlywheelArn,
-      Filter: Schema_optionalKey(FlywheelIterationFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+      Filter: optionalKey(FlywheelIterationFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -1855,7 +1838,7 @@ export type ListFlywheelIterationHistoryRequest =
   typeof ListFlywheelIterationHistoryRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: ComprehendArn,
   }),
 );
@@ -1864,11 +1847,11 @@ export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const StartDocumentClassificationJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobStatus: Schema_optionalKey(JobStatus),
-      DocumentClassifierArn: Schema_optionalKey(DocumentClassifierArn),
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobStatus: optionalKey(JobStatus),
+      DocumentClassifierArn: optionalKey(DocumentClassifierArn),
     }),
   );
 
@@ -1877,10 +1860,10 @@ export type StartDocumentClassificationJobResponse =
 
 export const StartDominantLanguageDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobStatus: Schema_optionalKey(JobStatus),
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobStatus: optionalKey(JobStatus),
     }),
   );
 
@@ -1889,11 +1872,11 @@ export type StartDominantLanguageDetectionJobResponse =
 
 export const StartEntitiesDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobStatus: Schema_optionalKey(JobStatus),
-      EntityRecognizerArn: Schema_optionalKey(EntityRecognizerArn),
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobStatus: optionalKey(JobStatus),
+      EntityRecognizerArn: optionalKey(EntityRecognizerArn),
     }),
   );
 
@@ -1938,9 +1921,9 @@ export type StartTopicsDetectionJobResponse =
 
 export const StopDominantLanguageDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobStatus: Schema_optionalKey(JobStatus),
+    Struct({
+      JobId: optionalKey(JobId),
+      JobStatus: optionalKey(JobStatus),
     }),
   );
 
@@ -1985,13 +1968,13 @@ export type StopTargetedSentimentDetectionJobResponse =
 
 export const DocumentClassificationJobFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      SubmitTimeBefore: Schema_optionalKey(
+    Struct({
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      SubmitTimeBefore: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      SubmitTimeAfter: Schema_optionalKey(
+      SubmitTimeAfter: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "DocumentClassificationJobFilter" }),
@@ -2002,13 +1985,13 @@ export type DocumentClassificationJobFilter =
 
 export const DominantLanguageDetectionJobFilter =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      SubmitTimeBefore: Schema_optionalKey(
+    Struct({
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      SubmitTimeBefore: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      SubmitTimeAfter: Schema_optionalKey(
+      SubmitTimeAfter: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "DominantLanguageDetectionJobFilter" }),
@@ -2018,13 +2001,13 @@ export type DominantLanguageDetectionJobFilter =
   typeof DominantLanguageDetectionJobFilter.Type;
 
 export const EntitiesDetectionJobFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    JobName: Schema_optionalKey(JobName),
-    JobStatus: Schema_optionalKey(JobStatus),
-    SubmitTimeBefore: Schema_optionalKey(
+  Struct({
+    JobName: optionalKey(JobName),
+    JobStatus: optionalKey(JobStatus),
+    SubmitTimeBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    SubmitTimeAfter: Schema_optionalKey(
+    SubmitTimeAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "EntitiesDetectionJobFilter" }),
@@ -2033,13 +2016,13 @@ export const EntitiesDetectionJobFilter = /* @__PURE__ */ initializeSchema(() =>
 export type EntitiesDetectionJobFilter = typeof EntitiesDetectionJobFilter.Type;
 
 export const EventsDetectionJobFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    JobName: Schema_optionalKey(JobName),
-    JobStatus: Schema_optionalKey(JobStatus),
-    SubmitTimeBefore: Schema_optionalKey(
+  Struct({
+    JobName: optionalKey(JobName),
+    JobStatus: optionalKey(JobStatus),
+    SubmitTimeBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    SubmitTimeAfter: Schema_optionalKey(
+    SubmitTimeAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "EventsDetectionJobFilter" }),
@@ -2049,13 +2032,13 @@ export type EventsDetectionJobFilter = typeof EventsDetectionJobFilter.Type;
 
 export const KeyPhrasesDetectionJobFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      SubmitTimeBefore: Schema_optionalKey(
+    Struct({
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      SubmitTimeBefore: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      SubmitTimeAfter: Schema_optionalKey(
+      SubmitTimeAfter: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "KeyPhrasesDetectionJobFilter" }),
@@ -2066,13 +2049,13 @@ export type KeyPhrasesDetectionJobFilter =
 
 export const PiiEntitiesDetectionJobFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      SubmitTimeBefore: Schema_optionalKey(
+    Struct({
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      SubmitTimeBefore: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      SubmitTimeAfter: Schema_optionalKey(
+      SubmitTimeAfter: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "PiiEntitiesDetectionJobFilter" }),
@@ -2083,13 +2066,13 @@ export type PiiEntitiesDetectionJobFilter =
 
 export const SentimentDetectionJobFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      SubmitTimeBefore: Schema_optionalKey(
+    Struct({
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      SubmitTimeBefore: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      SubmitTimeAfter: Schema_optionalKey(
+      SubmitTimeAfter: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "SentimentDetectionJobFilter" }),
@@ -2100,13 +2083,13 @@ export type SentimentDetectionJobFilter =
 
 export const TargetedSentimentDetectionJobFilter =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      SubmitTimeBefore: Schema_optionalKey(
+    Struct({
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      SubmitTimeBefore: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      SubmitTimeAfter: Schema_optionalKey(
+      SubmitTimeAfter: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "TargetedSentimentDetectionJobFilter" }),
@@ -2116,13 +2099,13 @@ export type TargetedSentimentDetectionJobFilter =
   typeof TargetedSentimentDetectionJobFilter.Type;
 
 export const TopicsDetectionJobFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    JobName: Schema_optionalKey(JobName),
-    JobStatus: Schema_optionalKey(JobStatus),
-    SubmitTimeBefore: Schema_optionalKey(
+  Struct({
+    JobName: optionalKey(JobName),
+    JobStatus: optionalKey(JobStatus),
+    SubmitTimeBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    SubmitTimeAfter: Schema_optionalKey(
+    SubmitTimeAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "TopicsDetectionJobFilter" }),
@@ -2131,7 +2114,7 @@ export const TopicsDetectionJobFilter = /* @__PURE__ */ initializeSchema(() =>
 export type TopicsDetectionJobFilter = typeof TopicsDetectionJobFilter.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: ComprehendArn,
     TagKeys: Schema_Array(TagKey),
   }),
@@ -2140,21 +2123,21 @@ export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const InvalidRequestDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Reason: Schema_optionalKey(InvalidRequestDetailReason),
+  Struct({
+    Reason: optionalKey(InvalidRequestDetailReason),
   }).annotate({ identifier: "InvalidRequestDetail" }),
 );
 
 export type InvalidRequestDetail = typeof InvalidRequestDetail.Type;
 
 export const DocumentReaderConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DocumentReadAction: DocumentReadAction,
-    DocumentReadMode: Schema_optionalKey(DocumentReadMode),
-    FeatureTypes: Schema_optionalKey(
+    DocumentReadMode: optionalKey(DocumentReadMode),
+    FeatureTypes: optionalKey(
       Schema_Array(DocumentReadFeatureTypes).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(2),
+        isMinLength(1),
+        isMaxLength(2),
       ),
     ),
   }).annotate({ identifier: "DocumentReaderConfig" }),
@@ -2163,57 +2146,55 @@ export const DocumentReaderConfig = /* @__PURE__ */ initializeSchema(() =>
 export type DocumentReaderConfig = typeof DocumentReaderConfig.Type;
 
 export const DocumentMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Pages: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    Pages: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ExtractedCharacters: Schema_optionalKey(
-      Schema_Array(ExtractedCharactersListItem),
-    ),
+    ExtractedCharacters: optionalKey(Schema_Array(ExtractedCharactersListItem)),
   }).annotate({ identifier: "DocumentMetadata" }),
 );
 
 export type DocumentMetadata = typeof DocumentMetadata.Type;
 
 export const DocumentTypeListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Page: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    Page: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    Type: Schema_optionalKey(DocumentType),
+    Type: optionalKey(DocumentType),
   }).annotate({ identifier: "DocumentTypeListItem" }),
 );
 
 export type DocumentTypeListItem = typeof DocumentTypeListItem.Type;
 
 export const ErrorsListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Page: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    Page: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ErrorCode: Schema_optionalKey(PageBasedErrorCode),
-    ErrorMessage: Schema_optionalKey(String1),
+    ErrorCode: optionalKey(PageBasedErrorCode),
+    ErrorMessage: optionalKey(String1),
   }).annotate({ identifier: "ErrorsListItem" }),
 );
 
 export type ErrorsListItem = typeof ErrorsListItem.Type;
 
 export const WarningsListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Page: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    Page: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    WarnCode: Schema_optionalKey(PageBasedWarningCode),
-    WarnMessage: Schema_optionalKey(String1),
+    WarnCode: optionalKey(PageBasedWarningCode),
+    WarnMessage: optionalKey(String1),
   }).annotate({ identifier: "WarningsListItem" }),
 );
 
 export type WarningsListItem = typeof WarningsListItem.Type;
 
 export const EntityLabel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(PiiEntityType),
-    Score: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(PiiEntityType),
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "EntityLabel" }),
@@ -2222,16 +2203,16 @@ export const EntityLabel = /* @__PURE__ */ initializeSchema(() =>
 export type EntityLabel = typeof EntityLabel.Type;
 
 export const PiiEntity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Score: Schema_optionalKey(
+  Struct({
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Type: Schema_optionalKey(PiiEntityType),
-    BeginOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Type: optionalKey(PiiEntityType),
+    BeginOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    EndOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    EndOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "PiiEntity" }),
 );
@@ -2239,9 +2220,9 @@ export const PiiEntity = /* @__PURE__ */ initializeSchema(() =>
 export type PiiEntity = typeof PiiEntity.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: TagKey,
-    Value: Schema_optionalKey(TagValue),
+    Value: optionalKey(TagValue),
   }).annotate({ identifier: "Tag" }),
 );
 
@@ -2249,10 +2230,10 @@ export type Tag = typeof Tag.Type;
 
 export const DocumentClassifierOutputDataConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      S3Uri: Schema_optionalKey(S3Uri),
-      KmsKeyId: Schema_optionalKey(KmsKeyId),
-      FlywheelStatsS3Prefix: Schema_optionalKey(S3Uri),
+    Struct({
+      S3Uri: optionalKey(S3Uri),
+      KmsKeyId: optionalKey(KmsKeyId),
+      FlywheelStatsS3Prefix: optionalKey(S3Uri),
     }).annotate({ identifier: "DocumentClassifierOutputDataConfig" }),
   );
 
@@ -2260,9 +2241,9 @@ export type DocumentClassifierOutputDataConfig =
   typeof DocumentClassifierOutputDataConfig.Type;
 
 export const OutputDataConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     S3Uri: S3Uri,
-    KmsKeyId: Schema_optionalKey(KmsKeyId),
+    KmsKeyId: optionalKey(KmsKeyId),
   }).annotate({ identifier: "OutputDataConfig" }),
 );
 
@@ -2270,9 +2251,9 @@ export type OutputDataConfig = typeof OutputDataConfig.Type;
 
 export const DocumentClassifierDocuments = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       S3Uri: S3Uri,
-      TestS3Uri: Schema_optionalKey(S3Uri),
+      TestS3Uri: optionalKey(S3Uri),
     }).annotate({ identifier: "DocumentClassifierDocuments" }),
 );
 
@@ -2281,9 +2262,9 @@ export type DocumentClassifierDocuments =
 
 export const EntityRecognizerAnnotations = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       S3Uri: S3Uri,
-      TestS3Uri: Schema_optionalKey(S3Uri),
+      TestS3Uri: optionalKey(S3Uri),
     }).annotate({ identifier: "EntityRecognizerAnnotations" }),
 );
 
@@ -2291,7 +2272,7 @@ export type EntityRecognizerAnnotations =
   typeof EntityRecognizerAnnotations.Type;
 
 export const EntityRecognizerEntityList = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     S3Uri: S3Uri,
   }).annotate({ identifier: "EntityRecognizerEntityList" }),
 );
@@ -2300,8 +2281,8 @@ export type EntityRecognizerEntityList = typeof EntityRecognizerEntityList.Type;
 
 export const EntityRecognizerOutputDataConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      FlywheelStatsS3Prefix: Schema_optionalKey(S3Uri),
+    Struct({
+      FlywheelStatsS3Prefix: optionalKey(S3Uri),
     }).annotate({ identifier: "EntityRecognizerOutputDataConfig" }),
   );
 
@@ -2309,9 +2290,9 @@ export type EntityRecognizerOutputDataConfig =
   typeof EntityRecognizerOutputDataConfig.Type;
 
 export const PiiOutputDataConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     S3Uri: S3Uri,
-    KmsKeyId: Schema_optionalKey(KmsKeyId),
+    KmsKeyId: optionalKey(KmsKeyId),
   }).annotate({ identifier: "PiiOutputDataConfig" }),
 );
 
@@ -2319,7 +2300,7 @@ export type PiiOutputDataConfig = typeof PiiOutputDataConfig.Type;
 
 export const DatasetEntityRecognizerAnnotations =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       S3Uri: S3Uri,
     }).annotate({ identifier: "DatasetEntityRecognizerAnnotations" }),
   );
@@ -2329,7 +2310,7 @@ export type DatasetEntityRecognizerAnnotations =
 
 export const DatasetEntityRecognizerEntityList =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       S3Uri: S3Uri,
     }).annotate({ identifier: "DatasetEntityRecognizerEntityList" }),
   );
@@ -2339,9 +2320,9 @@ export type DatasetEntityRecognizerEntityList =
 
 export const DatasetDocumentClassifierInputDataConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       S3Uri: S3Uri,
-      LabelDelimiter: Schema_optionalKey(LabelDelimiter),
+      LabelDelimiter: optionalKey(LabelDelimiter),
     }).annotate({ identifier: "DatasetDocumentClassifierInputDataConfig" }),
   );
 
@@ -2349,36 +2330,33 @@ export type DatasetDocumentClassifierInputDataConfig =
   typeof DatasetDocumentClassifierInputDataConfig.Type;
 
 export const VpcConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SecurityGroupIds: Schema_Array(SecurityGroupId).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(5),
+      isMinLength(1),
+      isMaxLength(5),
     ),
-    Subnets: Schema_Array(SubnetId).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(16),
-    ),
+    Subnets: Schema_Array(SubnetId).check(isMinLength(1), isMaxLength(16)),
   }).annotate({ identifier: "VpcConfig" }),
 );
 
 export type VpcConfig = typeof VpcConfig.Type;
 
 export const DatasetProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DatasetArn: Schema_optionalKey(ComprehendDatasetArn),
-    DatasetName: Schema_optionalKey(ComprehendArnName),
-    DatasetType: Schema_optionalKey(DatasetType),
-    DatasetS3Uri: Schema_optionalKey(S3Uri),
-    Description: Schema_optionalKey(Description),
-    Status: Schema_optionalKey(DatasetStatus),
-    Message: Schema_optionalKey(Schema_String),
-    NumberOfDocuments: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    DatasetArn: optionalKey(ComprehendDatasetArn),
+    DatasetName: optionalKey(ComprehendArnName),
+    DatasetType: optionalKey(DatasetType),
+    DatasetS3Uri: optionalKey(S3Uri),
+    Description: optionalKey(Description),
+    Status: optionalKey(DatasetStatus),
+    Message: optionalKey(Schema_String),
+    NumberOfDocuments: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    CreationTime: Schema_optionalKey(
+    CreationTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EndTime: Schema_optionalKey(
+    EndTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DatasetProperties" }),
@@ -2387,13 +2365,13 @@ export const DatasetProperties = /* @__PURE__ */ initializeSchema(() =>
 export type DatasetProperties = typeof DatasetProperties.Type;
 
 export const DatasetFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(DatasetStatus),
-    DatasetType: Schema_optionalKey(DatasetType),
-    CreationTimeAfter: Schema_optionalKey(
+  Struct({
+    Status: optionalKey(DatasetStatus),
+    DatasetType: optionalKey(DatasetType),
+    CreationTimeAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreationTimeBefore: Schema_optionalKey(
+    CreationTimeBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DatasetFilter" }),
@@ -2402,29 +2380,29 @@ export const DatasetFilter = /* @__PURE__ */ initializeSchema(() =>
 export type DatasetFilter = typeof DatasetFilter.Type;
 
 export const DocumentClassifierSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DocumentClassifierName: Schema_optionalKey(ComprehendArnName),
-    NumberOfVersions: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    DocumentClassifierName: optionalKey(ComprehendArnName),
+    NumberOfVersions: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    LatestVersionCreatedAt: Schema_optionalKey(
+    LatestVersionCreatedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LatestVersionName: Schema_optionalKey(VersionName),
-    LatestVersionStatus: Schema_optionalKey(ModelStatus),
+    LatestVersionName: optionalKey(VersionName),
+    LatestVersionStatus: optionalKey(ModelStatus),
   }).annotate({ identifier: "DocumentClassifierSummary" }),
 );
 
 export type DocumentClassifierSummary = typeof DocumentClassifierSummary.Type;
 
 export const DocumentClassifierFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(ModelStatus),
-    DocumentClassifierName: Schema_optionalKey(ComprehendArnName),
-    SubmitTimeBefore: Schema_optionalKey(
+  Struct({
+    Status: optionalKey(ModelStatus),
+    DocumentClassifierName: optionalKey(ComprehendArnName),
+    SubmitTimeBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    SubmitTimeAfter: Schema_optionalKey(
+    SubmitTimeAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "DocumentClassifierFilter" }),
@@ -2433,29 +2411,29 @@ export const DocumentClassifierFilter = /* @__PURE__ */ initializeSchema(() =>
 export type DocumentClassifierFilter = typeof DocumentClassifierFilter.Type;
 
 export const EntityRecognizerSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RecognizerName: Schema_optionalKey(ComprehendArnName),
-    NumberOfVersions: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    RecognizerName: optionalKey(ComprehendArnName),
+    NumberOfVersions: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    LatestVersionCreatedAt: Schema_optionalKey(
+    LatestVersionCreatedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LatestVersionName: Schema_optionalKey(VersionName),
-    LatestVersionStatus: Schema_optionalKey(ModelStatus),
+    LatestVersionName: optionalKey(VersionName),
+    LatestVersionStatus: optionalKey(ModelStatus),
   }).annotate({ identifier: "EntityRecognizerSummary" }),
 );
 
 export type EntityRecognizerSummary = typeof EntityRecognizerSummary.Type;
 
 export const EntityRecognizerFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(ModelStatus),
-    RecognizerName: Schema_optionalKey(ComprehendArnName),
-    SubmitTimeBefore: Schema_optionalKey(
+  Struct({
+    Status: optionalKey(ModelStatus),
+    RecognizerName: optionalKey(ComprehendArnName),
+    SubmitTimeBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    SubmitTimeAfter: Schema_optionalKey(
+    SubmitTimeAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "EntityRecognizerFilter" }),
@@ -2464,50 +2442,50 @@ export const EntityRecognizerFilter = /* @__PURE__ */ initializeSchema(() =>
 export type EntityRecognizerFilter = typeof EntityRecognizerFilter.Type;
 
 export const EndpointProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointArn: Schema_optionalKey(ComprehendEndpointArn),
-    Status: Schema_optionalKey(EndpointStatus),
-    Message: Schema_optionalKey(Schema_String),
-    ModelArn: Schema_optionalKey(ComprehendModelArn),
-    DesiredModelArn: Schema_optionalKey(ComprehendModelArn),
-    DesiredInferenceUnits: Schema_optionalKey(
+  Struct({
+    EndpointArn: optionalKey(ComprehendEndpointArn),
+    Status: optionalKey(EndpointStatus),
+    Message: optionalKey(Schema_String),
+    ModelArn: optionalKey(ComprehendModelArn),
+    DesiredModelArn: optionalKey(ComprehendModelArn),
+    DesiredInferenceUnits: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    CurrentInferenceUnits: Schema_optionalKey(
+    CurrentInferenceUnits: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    CreationTime: Schema_optionalKey(
+    CreationTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastModifiedTime: Schema_optionalKey(
+    LastModifiedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-    DesiredDataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-    FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
+    DataAccessRoleArn: optionalKey(IamRoleArn),
+    DesiredDataAccessRoleArn: optionalKey(IamRoleArn),
+    FlywheelArn: optionalKey(ComprehendFlywheelArn),
   }).annotate({ identifier: "EndpointProperties" }),
 );
 
 export type EndpointProperties = typeof EndpointProperties.Type;
 
 export const EndpointFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ModelArn: Schema_optionalKey(ComprehendModelArn),
-    Status: Schema_optionalKey(EndpointStatus),
-    CreationTimeBefore: Schema_optionalKey(
+  Struct({
+    ModelArn: optionalKey(ComprehendModelArn),
+    Status: optionalKey(EndpointStatus),
+    CreationTimeBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreationTimeAfter: Schema_optionalKey(
+    CreationTimeAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "EndpointFilter" }),
@@ -2516,12 +2494,12 @@ export const EndpointFilter = /* @__PURE__ */ initializeSchema(() =>
 export type EndpointFilter = typeof EndpointFilter.Type;
 
 export const FlywheelFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(FlywheelStatus),
-    CreationTimeAfter: Schema_optionalKey(
+  Struct({
+    Status: optionalKey(FlywheelStatus),
+    CreationTimeAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreationTimeBefore: Schema_optionalKey(
+    CreationTimeBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "FlywheelFilter" }),
@@ -2530,20 +2508,20 @@ export const FlywheelFilter = /* @__PURE__ */ initializeSchema(() =>
 export type FlywheelFilter = typeof FlywheelFilter.Type;
 
 export const FlywheelSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
-    ActiveModelArn: Schema_optionalKey(ComprehendModelArn),
-    DataLakeS3Uri: Schema_optionalKey(S3Uri),
-    Status: Schema_optionalKey(FlywheelStatus),
-    ModelType: Schema_optionalKey(ModelType),
-    Message: Schema_optionalKey(Schema_String),
-    CreationTime: Schema_optionalKey(
+  Struct({
+    FlywheelArn: optionalKey(ComprehendFlywheelArn),
+    ActiveModelArn: optionalKey(ComprehendModelArn),
+    DataLakeS3Uri: optionalKey(S3Uri),
+    Status: optionalKey(FlywheelStatus),
+    ModelType: optionalKey(ModelType),
+    Message: optionalKey(Schema_String),
+    CreationTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastModifiedTime: Schema_optionalKey(
+    LastModifiedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LatestFlywheelIteration: Schema_optionalKey(FlywheelIterationId),
+    LatestFlywheelIteration: optionalKey(FlywheelIterationId),
   }).annotate({ identifier: "FlywheelSummary" }),
 );
 
@@ -2551,22 +2529,22 @@ export type FlywheelSummary = typeof FlywheelSummary.Type;
 
 export const FlywheelIterationProperties = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
-      FlywheelIterationId: Schema_optionalKey(FlywheelIterationId),
-      CreationTime: Schema_optionalKey(
+    Struct({
+      FlywheelArn: optionalKey(ComprehendFlywheelArn),
+      FlywheelIterationId: optionalKey(FlywheelIterationId),
+      CreationTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Status: Schema_optionalKey(FlywheelIterationStatus),
-      Message: Schema_optionalKey(Schema_String),
-      EvaluatedModelArn: Schema_optionalKey(ComprehendModelArn),
-      EvaluatedModelMetrics: Schema_optionalKey(FlywheelModelEvaluationMetrics),
-      TrainedModelArn: Schema_optionalKey(ComprehendModelArn),
-      TrainedModelMetrics: Schema_optionalKey(FlywheelModelEvaluationMetrics),
-      EvaluationManifestS3Prefix: Schema_optionalKey(S3Uri),
+      Status: optionalKey(FlywheelIterationStatus),
+      Message: optionalKey(Schema_String),
+      EvaluatedModelArn: optionalKey(ComprehendModelArn),
+      EvaluatedModelMetrics: optionalKey(FlywheelModelEvaluationMetrics),
+      TrainedModelArn: optionalKey(ComprehendModelArn),
+      TrainedModelMetrics: optionalKey(FlywheelModelEvaluationMetrics),
+      EvaluationManifestS3Prefix: optionalKey(S3Uri),
     }).annotate({ identifier: "FlywheelIterationProperties" }),
 );
 
@@ -2574,10 +2552,10 @@ export type FlywheelIterationProperties =
   typeof FlywheelIterationProperties.Type;
 
 export const EntityRecognizerDocuments = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     S3Uri: S3Uri,
-    TestS3Uri: Schema_optionalKey(S3Uri),
-    InputFormat: Schema_optionalKey(InputFormat),
+    TestS3Uri: optionalKey(S3Uri),
+    InputFormat: optionalKey(InputFormat),
   }).annotate({ identifier: "EntityRecognizerDocuments" }),
 );
 
@@ -2585,9 +2563,9 @@ export type EntityRecognizerDocuments = typeof EntityRecognizerDocuments.Type;
 
 export const DatasetEntityRecognizerDocuments =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       S3Uri: S3Uri,
-      InputFormat: Schema_optionalKey(InputFormat),
+      InputFormat: optionalKey(InputFormat),
     }).annotate({ identifier: "DatasetEntityRecognizerDocuments" }),
   );
 
@@ -2595,10 +2573,10 @@ export type DatasetEntityRecognizerDocuments =
   typeof DatasetEntityRecognizerDocuments.Type;
 
 export const RedactionConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PiiEntityTypes: Schema_optionalKey(Schema_Array(PiiEntityType)),
-    MaskMode: Schema_optionalKey(PiiEntitiesDetectionMaskMode),
-    MaskCharacter: Schema_optionalKey(MaskCharacter),
+  Struct({
+    PiiEntityTypes: optionalKey(Schema_Array(PiiEntityType)),
+    MaskMode: optionalKey(PiiEntitiesDetectionMaskMode),
+    MaskCharacter: optionalKey(MaskCharacter),
   }).annotate({ identifier: "RedactionConfig" }),
 );
 
@@ -2606,12 +2584,12 @@ export type RedactionConfig = typeof RedactionConfig.Type;
 
 export const DatasetAugmentedManifestsListItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AttributeNames: Schema_Array(AttributeNamesListItem),
       S3Uri: S3Uri,
-      AnnotationDataS3Uri: Schema_optionalKey(S3Uri),
-      SourceDocumentsS3Uri: Schema_optionalKey(S3Uri),
-      DocumentType: Schema_optionalKey(AugmentedManifestsDocumentTypeFormat),
+      AnnotationDataS3Uri: optionalKey(S3Uri),
+      SourceDocumentsS3Uri: optionalKey(S3Uri),
+      DocumentType: optionalKey(AugmentedManifestsDocumentTypeFormat),
     }).annotate({ identifier: "DatasetAugmentedManifestsListItem" }),
   );
 
@@ -2619,20 +2597,20 @@ export type DatasetAugmentedManifestsListItem =
   typeof DatasetAugmentedManifestsListItem.Type;
 
 export const AugmentedManifestsListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     S3Uri: S3Uri,
-    Split: Schema_optionalKey(Split),
+    Split: optionalKey(Split),
     AttributeNames: Schema_Array(AttributeNamesListItem),
-    AnnotationDataS3Uri: Schema_optionalKey(S3Uri),
-    SourceDocumentsS3Uri: Schema_optionalKey(S3Uri),
-    DocumentType: Schema_optionalKey(AugmentedManifestsDocumentTypeFormat),
+    AnnotationDataS3Uri: optionalKey(S3Uri),
+    SourceDocumentsS3Uri: optionalKey(S3Uri),
+    DocumentType: optionalKey(AugmentedManifestsDocumentTypeFormat),
   }).annotate({ identifier: "AugmentedManifestsListItem" }),
 );
 
 export type AugmentedManifestsListItem = typeof AugmentedManifestsListItem.Type;
 
 export const EntityTypesListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Type: EntityTypeName,
   }).annotate({ identifier: "EntityTypesListItem" }),
 );
@@ -2641,13 +2619,10 @@ export type EntityTypesListItem = typeof EntityTypesListItem.Type;
 
 export const DocumentClassificationConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Mode: DocumentClassifierMode,
-      Labels: Schema_optionalKey(
-        Schema_Array(LabelListItem).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(1000),
-        ),
+      Labels: optionalKey(
+        Schema_Array(LabelListItem).check(isMinLength(0), isMaxLength(1000)),
       ),
     }).annotate({ identifier: "DocumentClassificationConfig" }),
 );
@@ -2656,44 +2631,44 @@ export type DocumentClassificationConfig =
   typeof DocumentClassificationConfig.Type;
 
 export const ClassifierMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NumberOfLabels: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    NumberOfLabels: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    NumberOfTrainedDocuments: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    NumberOfTrainedDocuments: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    NumberOfTestDocuments: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    NumberOfTestDocuments: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    EvaluationMetrics: Schema_optionalKey(ClassifierEvaluationMetrics),
+    EvaluationMetrics: optionalKey(ClassifierEvaluationMetrics),
   }).annotate({ identifier: "ClassifierMetadata", format: "password" }),
 );
 
 export type ClassifierMetadata = typeof ClassifierMetadata.Type;
 
 export const Geometry = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    BoundingBox: Schema_optionalKey(BoundingBox),
-    Polygon: Schema_optionalKey(Schema_Array(Point)),
+  Struct({
+    BoundingBox: optionalKey(BoundingBox),
+    Polygon: optionalKey(Schema_Array(Point)),
   }).annotate({ identifier: "Geometry" }),
 );
 
 export type Geometry = typeof Geometry.Type;
 
 export const RelationshipsListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Ids: Schema_optionalKey(Schema_Array(String1)),
-    Type: Schema_optionalKey(RelationshipType),
+  Struct({
+    Ids: optionalKey(Schema_Array(String1)),
+    Type: optionalKey(RelationshipType),
   }).annotate({ identifier: "RelationshipsListItem" }),
 );
 
 export type RelationshipsListItem = typeof RelationshipsListItem.Type;
 
 export const PartOfSpeechTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Tag: Schema_optionalKey(PartOfSpeechTagType),
-    Score: Schema_optionalKey(
+  Struct({
+    Tag: optionalKey(PartOfSpeechTagType),
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "PartOfSpeechTag" }),
@@ -2702,9 +2677,9 @@ export const PartOfSpeechTag = /* @__PURE__ */ initializeSchema(() =>
 export type PartOfSpeechTag = typeof PartOfSpeechTag.Type;
 
 export const ToxicContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(ToxicContentType),
-    Score: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(ToxicContentType),
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ToxicContent" }),
@@ -2714,11 +2689,11 @@ export type ToxicContent = typeof ToxicContent.Type;
 
 export const EntityRecognizerMetadataEntityTypesListItem =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(Schema_String),
-      EvaluationMetrics: Schema_optionalKey(EntityTypesEvaluationMetrics),
-      NumberOfTrainMentions: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      Type: optionalKey(Schema_String),
+      EvaluationMetrics: optionalKey(EntityTypesEvaluationMetrics),
+      NumberOfTrainMentions: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
     }).annotate({ identifier: "EntityRecognizerMetadataEntityTypesListItem" }),
   );
@@ -2727,10 +2702,10 @@ export type EntityRecognizerMetadataEntityTypesListItem =
   typeof EntityRecognizerMetadataEntityTypesListItem.Type;
 
 export const DetectToxicContentRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TextSegments: Schema_Array(TextSegment)
       .annotate({ format: "password" })
-      .check(Schema_isMinLength(1)),
+      .check(isMinLength(1)),
     LanguageCode: LanguageCode,
   }),
 );
@@ -2739,8 +2714,8 @@ export type DetectToxicContentRequest = typeof DetectToxicContentRequest.Type;
 
 export const DetectDominantLanguageResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Languages: Schema_optionalKey(Schema_Array(DominantLanguage)),
+    Struct({
+      Languages: optionalKey(Schema_Array(DominantLanguage)),
     }).annotate({ format: "password" }),
 );
 
@@ -2749,11 +2724,11 @@ export type DetectDominantLanguageResponse =
 
 export const BatchDetectDominantLanguageItemResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Index: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      Index: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      Languages: Schema_optionalKey(Schema_Array(DominantLanguage)),
+      Languages: optionalKey(Schema_Array(DominantLanguage)),
     }).annotate({ identifier: "BatchDetectDominantLanguageItemResult" }),
   );
 
@@ -2761,8 +2736,8 @@ export type BatchDetectDominantLanguageItemResult =
   typeof BatchDetectDominantLanguageItemResult.Type;
 
 export const DetectKeyPhrasesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    KeyPhrases: Schema_optionalKey(Schema_Array(KeyPhrase)),
+  Struct({
+    KeyPhrases: optionalKey(Schema_Array(KeyPhrase)),
   }).annotate({ format: "password" }),
 );
 
@@ -2770,11 +2745,11 @@ export type DetectKeyPhrasesResponse = typeof DetectKeyPhrasesResponse.Type;
 
 export const BatchDetectKeyPhrasesItemResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Index: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      Index: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      KeyPhrases: Schema_optionalKey(Schema_Array(KeyPhrase)),
+      KeyPhrases: optionalKey(Schema_Array(KeyPhrase)),
     }).annotate({ identifier: "BatchDetectKeyPhrasesItemResult" }),
 );
 
@@ -2782,15 +2757,15 @@ export type BatchDetectKeyPhrasesItemResult =
   typeof BatchDetectKeyPhrasesItemResult.Type;
 
 export const BlockReference = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    BlockId: Schema_optionalKey(String1),
-    BeginOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    BlockId: optionalKey(String1),
+    BeginOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    EndOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    EndOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ChildBlocks: Schema_optionalKey(Schema_Array(ChildBlock)),
+    ChildBlocks: optionalKey(Schema_Array(ChildBlock)),
   }).annotate({ identifier: "BlockReference" }),
 );
 
@@ -2798,7 +2773,7 @@ export type BlockReference = typeof BlockReference.Type;
 
 export const BatchDetectSentimentResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResultList: Schema_Array(BatchDetectSentimentItemResult),
       ErrorList: Schema_Array(BatchItemError),
     }).annotate({ format: "password" }),
@@ -2808,21 +2783,21 @@ export type BatchDetectSentimentResponse =
   typeof BatchDetectSentimentResponse.Type;
 
 export const TargetedSentimentMention = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Score: Schema_optionalKey(
+  Struct({
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    GroupScore: Schema_optionalKey(
+    GroupScore: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Text: Schema_optionalKey(String1),
-    Type: Schema_optionalKey(TargetedSentimentEntityType),
-    MentionSentiment: Schema_optionalKey(MentionSentiment),
-    BeginOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Text: optionalKey(String1),
+    Type: optionalKey(TargetedSentimentEntityType),
+    MentionSentiment: optionalKey(MentionSentiment),
+    BeginOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    EndOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    EndOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "TargetedSentimentMention" }),
 );
@@ -2831,16 +2806,16 @@ export type TargetedSentimentMention = typeof TargetedSentimentMention.Type;
 
 export const ListDocumentClassificationJobsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(DocumentClassificationJobFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(DocumentClassificationJobFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -2853,16 +2828,16 @@ export type ListDocumentClassificationJobsRequest =
 
 export const ListDominantLanguageDetectionJobsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(DominantLanguageDetectionJobFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(DominantLanguageDetectionJobFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -2875,16 +2850,16 @@ export type ListDominantLanguageDetectionJobsRequest =
 
 export const ListEntitiesDetectionJobsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(EntitiesDetectionJobFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(EntitiesDetectionJobFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -2897,16 +2872,16 @@ export type ListEntitiesDetectionJobsRequest =
 
 export const ListEventsDetectionJobsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(EventsDetectionJobFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(EventsDetectionJobFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -2919,16 +2894,16 @@ export type ListEventsDetectionJobsRequest =
 
 export const ListKeyPhrasesDetectionJobsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(KeyPhrasesDetectionJobFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(KeyPhrasesDetectionJobFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -2941,16 +2916,16 @@ export type ListKeyPhrasesDetectionJobsRequest =
 
 export const ListPiiEntitiesDetectionJobsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(PiiEntitiesDetectionJobFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(PiiEntitiesDetectionJobFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -2963,16 +2938,16 @@ export type ListPiiEntitiesDetectionJobsRequest =
 
 export const ListSentimentDetectionJobsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(SentimentDetectionJobFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(SentimentDetectionJobFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -2985,16 +2960,16 @@ export type ListSentimentDetectionJobsRequest =
 
 export const ListTargetedSentimentDetectionJobsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(TargetedSentimentDetectionJobFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(TargetedSentimentDetectionJobFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -3007,16 +2982,16 @@ export type ListTargetedSentimentDetectionJobsRequest =
 
 export const ListTopicsDetectionJobsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(TopicsDetectionJobFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(TopicsDetectionJobFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -3028,56 +3003,56 @@ export type ListTopicsDetectionJobsRequest =
   typeof ListTopicsDetectionJobsRequest.Type;
 
 export const InvalidRequestException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(String1),
-    Reason: Schema_optionalKey(InvalidRequestReason),
-    Detail: Schema_optionalKey(InvalidRequestDetail),
+  Struct({
+    Message: optionalKey(String1),
+    Reason: optionalKey(InvalidRequestReason),
+    Detail: optionalKey(InvalidRequestDetail),
   }),
 );
 
 export type InvalidRequestException = typeof InvalidRequestException.Type;
 
 export const ClassifyDocumentRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Text: Schema_optionalKey(CustomerInputString),
+  Struct({
+    Text: optionalKey(CustomerInputString),
     EndpointArn: DocumentClassifierEndpointArn,
-    Bytes: Schema_optionalKey(SemiStructuredDocumentBlob),
-    DocumentReaderConfig: Schema_optionalKey(DocumentReaderConfig),
+    Bytes: optionalKey(SemiStructuredDocumentBlob),
+    DocumentReaderConfig: optionalKey(DocumentReaderConfig),
   }),
 );
 
 export type ClassifyDocumentRequest = typeof ClassifyDocumentRequest.Type;
 
 export const DetectEntitiesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Text: Schema_optionalKey(CustomerInputString),
-    LanguageCode: Schema_optionalKey(LanguageCode),
-    EndpointArn: Schema_optionalKey(EntityRecognizerEndpointArn),
-    Bytes: Schema_optionalKey(SemiStructuredDocumentBlob),
-    DocumentReaderConfig: Schema_optionalKey(DocumentReaderConfig),
+  Struct({
+    Text: optionalKey(CustomerInputString),
+    LanguageCode: optionalKey(LanguageCode),
+    EndpointArn: optionalKey(EntityRecognizerEndpointArn),
+    Bytes: optionalKey(SemiStructuredDocumentBlob),
+    DocumentReaderConfig: optionalKey(DocumentReaderConfig),
   }),
 );
 
 export type DetectEntitiesRequest = typeof DetectEntitiesRequest.Type;
 
 export const InputDataConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     S3Uri: S3Uri,
-    InputFormat: Schema_optionalKey(InputFormat),
-    DocumentReaderConfig: Schema_optionalKey(DocumentReaderConfig),
+    InputFormat: optionalKey(InputFormat),
+    DocumentReaderConfig: optionalKey(DocumentReaderConfig),
   }).annotate({ identifier: "InputDataConfig" }),
 );
 
 export type InputDataConfig = typeof InputDataConfig.Type;
 
 export const ClassifyDocumentResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Classes: Schema_optionalKey(Schema_Array(DocumentClass)),
-    Labels: Schema_optionalKey(Schema_Array(DocumentLabel)),
-    DocumentMetadata: Schema_optionalKey(DocumentMetadata),
-    DocumentType: Schema_optionalKey(Schema_Array(DocumentTypeListItem)),
-    Errors: Schema_optionalKey(Schema_Array(ErrorsListItem)),
-    Warnings: Schema_optionalKey(Schema_Array(WarningsListItem)),
+  Struct({
+    Classes: optionalKey(Schema_Array(DocumentClass)),
+    Labels: optionalKey(Schema_Array(DocumentLabel)),
+    DocumentMetadata: optionalKey(DocumentMetadata),
+    DocumentType: optionalKey(Schema_Array(DocumentTypeListItem)),
+    Errors: optionalKey(Schema_Array(ErrorsListItem)),
+    Warnings: optionalKey(Schema_Array(WarningsListItem)),
   }).annotate({ format: "password" }),
 );
 
@@ -3085,8 +3060,8 @@ export type ClassifyDocumentResponse = typeof ClassifyDocumentResponse.Type;
 
 export const ContainsPiiEntitiesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Labels: Schema_optionalKey(Schema_Array(EntityLabel)),
+    Struct({
+      Labels: optionalKey(Schema_Array(EntityLabel)),
     }),
 );
 
@@ -3094,40 +3069,40 @@ export type ContainsPiiEntitiesResponse =
   typeof ContainsPiiEntitiesResponse.Type;
 
 export const DetectPiiEntitiesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Entities: Schema_optionalKey(Schema_Array(PiiEntity)),
+  Struct({
+    Entities: optionalKey(Schema_Array(PiiEntity)),
   }),
 );
 
 export type DetectPiiEntitiesResponse = typeof DetectPiiEntitiesResponse.Type;
 
 export const CreateEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EndpointName: ComprehendEndpointName,
-    ModelArn: Schema_optionalKey(ComprehendModelArn),
+    ModelArn: optionalKey(ComprehendModelArn),
     DesiredInferenceUnits: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
-    ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
-    DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-    FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
+    ClientRequestToken: optionalKey(ClientRequestTokenString),
+    Tags: optionalKey(Schema_Array(Tag)),
+    DataAccessRoleArn: optionalKey(IamRoleArn),
+    FlywheelArn: optionalKey(ComprehendFlywheelArn),
   }),
 );
 
 export type CreateEndpointRequest = typeof CreateEndpointRequest.Type;
 
 export const ImportModelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SourceModelArn: ComprehendModelArn,
-    ModelName: Schema_optionalKey(ComprehendArnName),
-    VersionName: Schema_optionalKey(VersionName),
-    ModelKmsKeyId: Schema_optionalKey(KmsKeyId),
-    DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
+    ModelName: optionalKey(ComprehendArnName),
+    VersionName: optionalKey(VersionName),
+    ModelKmsKeyId: optionalKey(KmsKeyId),
+    DataAccessRoleArn: optionalKey(IamRoleArn),
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
@@ -3135,9 +3110,9 @@ export type ImportModelRequest = typeof ImportModelRequest.Type;
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ResourceArn: Schema_optionalKey(ComprehendArn),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+    Struct({
+      ResourceArn: optionalKey(ComprehendArn),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
 );
 
@@ -3145,7 +3120,7 @@ export type ListTagsForResourceResponse =
   typeof ListTagsForResourceResponse.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: ComprehendArn,
     Tags: Schema_Array(Tag),
   }),
@@ -3154,55 +3129,55 @@ export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const DataSecurityConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ModelKmsKeyId: Schema_optionalKey(KmsKeyId),
-    VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-    DataLakeKmsKeyId: Schema_optionalKey(KmsKeyId),
-    VpcConfig: Schema_optionalKey(VpcConfig),
+  Struct({
+    ModelKmsKeyId: optionalKey(KmsKeyId),
+    VolumeKmsKeyId: optionalKey(KmsKeyId),
+    DataLakeKmsKeyId: optionalKey(KmsKeyId),
+    VpcConfig: optionalKey(VpcConfig),
   }).annotate({ identifier: "DataSecurityConfig" }),
 );
 
 export type DataSecurityConfig = typeof DataSecurityConfig.Type;
 
 export const UpdateDataSecurityConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ModelKmsKeyId: Schema_optionalKey(KmsKeyId),
-    VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-    VpcConfig: Schema_optionalKey(VpcConfig),
+  Struct({
+    ModelKmsKeyId: optionalKey(KmsKeyId),
+    VolumeKmsKeyId: optionalKey(KmsKeyId),
+    VpcConfig: optionalKey(VpcConfig),
   }).annotate({ identifier: "UpdateDataSecurityConfig" }),
 );
 
 export type UpdateDataSecurityConfig = typeof UpdateDataSecurityConfig.Type;
 
 export const DescribeDatasetResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DatasetProperties: Schema_optionalKey(DatasetProperties),
+  Struct({
+    DatasetProperties: optionalKey(DatasetProperties),
   }),
 );
 
 export type DescribeDatasetResponse = typeof DescribeDatasetResponse.Type;
 
 export const ListDatasetsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DatasetPropertiesList: Schema_optionalKey(Schema_Array(DatasetProperties)),
-    NextToken: Schema_optionalKey(String1),
+  Struct({
+    DatasetPropertiesList: optionalKey(Schema_Array(DatasetProperties)),
+    NextToken: optionalKey(String1),
   }),
 );
 
 export type ListDatasetsResponse = typeof ListDatasetsResponse.Type;
 
 export const ListDatasetsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
-    Filter: Schema_optionalKey(DatasetFilter),
-    NextToken: Schema_optionalKey(String1),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    FlywheelArn: optionalKey(ComprehendFlywheelArn),
+    Filter: optionalKey(DatasetFilter),
+    NextToken: optionalKey(String1),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(500).annotate({
+        isLessThanOrEqualTo(500).annotate({
           expected: "a value less than or equal to 500",
         }),
       ),
@@ -3214,11 +3189,11 @@ export type ListDatasetsRequest = typeof ListDatasetsRequest.Type;
 
 export const ListDocumentClassifierSummariesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DocumentClassifierSummariesList: Schema_optionalKey(
+    Struct({
+      DocumentClassifierSummariesList: optionalKey(
         Schema_Array(DocumentClassifierSummary),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -3227,16 +3202,16 @@ export type ListDocumentClassifierSummariesResponse =
 
 export const ListDocumentClassifiersRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(DocumentClassifierFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(DocumentClassifierFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -3249,11 +3224,11 @@ export type ListDocumentClassifiersRequest =
 
 export const ListEntityRecognizerSummariesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EntityRecognizerSummariesList: Schema_optionalKey(
+    Struct({
+      EntityRecognizerSummariesList: optionalKey(
         Schema_Array(EntityRecognizerSummary),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -3262,16 +3237,16 @@ export type ListEntityRecognizerSummariesResponse =
 
 export const ListEntityRecognizersRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Filter: Schema_optionalKey(EntityRecognizerFilter),
-      NextToken: Schema_optionalKey(String1),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Filter: optionalKey(EntityRecognizerFilter),
+      NextToken: optionalKey(String1),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -3283,35 +3258,33 @@ export type ListEntityRecognizersRequest =
   typeof ListEntityRecognizersRequest.Type;
 
 export const DescribeEndpointResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointProperties: Schema_optionalKey(EndpointProperties),
+  Struct({
+    EndpointProperties: optionalKey(EndpointProperties),
   }),
 );
 
 export type DescribeEndpointResponse = typeof DescribeEndpointResponse.Type;
 
 export const ListEndpointsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointPropertiesList: Schema_optionalKey(
-      Schema_Array(EndpointProperties),
-    ),
-    NextToken: Schema_optionalKey(String1),
+  Struct({
+    EndpointPropertiesList: optionalKey(Schema_Array(EndpointProperties)),
+    NextToken: optionalKey(String1),
   }),
 );
 
 export type ListEndpointsResponse = typeof ListEndpointsResponse.Type;
 
 export const ListEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Filter: Schema_optionalKey(EndpointFilter),
-    NextToken: Schema_optionalKey(String1),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    Filter: optionalKey(EndpointFilter),
+    NextToken: optionalKey(String1),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(500).annotate({
+        isLessThanOrEqualTo(500).annotate({
           expected: "a value less than or equal to 500",
         }),
       ),
@@ -3322,16 +3295,16 @@ export const ListEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListEndpointsRequest = typeof ListEndpointsRequest.Type;
 
 export const ListFlywheelsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Filter: Schema_optionalKey(FlywheelFilter),
-    NextToken: Schema_optionalKey(String1),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    Filter: optionalKey(FlywheelFilter),
+    NextToken: optionalKey(String1),
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(500).annotate({
+        isLessThanOrEqualTo(500).annotate({
           expected: "a value less than or equal to 500",
         }),
       ),
@@ -3342,9 +3315,9 @@ export const ListFlywheelsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListFlywheelsRequest = typeof ListFlywheelsRequest.Type;
 
 export const ListFlywheelsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FlywheelSummaryList: Schema_optionalKey(Schema_Array(FlywheelSummary)),
-    NextToken: Schema_optionalKey(String1),
+  Struct({
+    FlywheelSummaryList: optionalKey(Schema_Array(FlywheelSummary)),
+    NextToken: optionalKey(String1),
   }),
 );
 
@@ -3352,10 +3325,8 @@ export type ListFlywheelsResponse = typeof ListFlywheelsResponse.Type;
 
 export const DescribeFlywheelIterationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      FlywheelIterationProperties: Schema_optionalKey(
-        FlywheelIterationProperties,
-      ),
+    Struct({
+      FlywheelIterationProperties: optionalKey(FlywheelIterationProperties),
     }),
   );
 
@@ -3364,11 +3335,11 @@ export type DescribeFlywheelIterationResponse =
 
 export const ListFlywheelIterationHistoryResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      FlywheelIterationPropertiesList: Schema_optionalKey(
+    Struct({
+      FlywheelIterationPropertiesList: optionalKey(
         Schema_Array(FlywheelIterationProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -3377,10 +3348,10 @@ export type ListFlywheelIterationHistoryResponse =
 
 export const DatasetEntityRecognizerInputDataConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Annotations: Schema_optionalKey(DatasetEntityRecognizerAnnotations),
+    Struct({
+      Annotations: optionalKey(DatasetEntityRecognizerAnnotations),
       Documents: DatasetEntityRecognizerDocuments,
-      EntityList: Schema_optionalKey(DatasetEntityRecognizerEntityList),
+      EntityList: optionalKey(DatasetEntityRecognizerEntityList),
     }).annotate({ identifier: "DatasetEntityRecognizerInputDataConfig" }),
   );
 
@@ -3389,17 +3360,15 @@ export type DatasetEntityRecognizerInputDataConfig =
 
 export const DocumentClassifierInputDataConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DataFormat: Schema_optionalKey(DocumentClassifierDataFormat),
-      S3Uri: Schema_optionalKey(S3Uri),
-      TestS3Uri: Schema_optionalKey(S3Uri),
-      LabelDelimiter: Schema_optionalKey(LabelDelimiter),
-      AugmentedManifests: Schema_optionalKey(
-        Schema_Array(AugmentedManifestsListItem),
-      ),
-      DocumentType: Schema_optionalKey(DocumentClassifierDocumentTypeFormat),
-      Documents: Schema_optionalKey(DocumentClassifierDocuments),
-      DocumentReaderConfig: Schema_optionalKey(DocumentReaderConfig),
+    Struct({
+      DataFormat: optionalKey(DocumentClassifierDataFormat),
+      S3Uri: optionalKey(S3Uri),
+      TestS3Uri: optionalKey(S3Uri),
+      LabelDelimiter: optionalKey(LabelDelimiter),
+      AugmentedManifests: optionalKey(Schema_Array(AugmentedManifestsListItem)),
+      DocumentType: optionalKey(DocumentClassifierDocumentTypeFormat),
+      Documents: optionalKey(DocumentClassifierDocuments),
+      DocumentReaderConfig: optionalKey(DocumentReaderConfig),
     }).annotate({ identifier: "DocumentClassifierInputDataConfig" }),
   );
 
@@ -3408,15 +3377,13 @@ export type DocumentClassifierInputDataConfig =
 
 export const EntityRecognizerInputDataConfig = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DataFormat: Schema_optionalKey(EntityRecognizerDataFormat),
+    Struct({
+      DataFormat: optionalKey(EntityRecognizerDataFormat),
       EntityTypes: Schema_Array(EntityTypesListItem),
-      Documents: Schema_optionalKey(EntityRecognizerDocuments),
-      Annotations: Schema_optionalKey(EntityRecognizerAnnotations),
-      EntityList: Schema_optionalKey(EntityRecognizerEntityList),
-      AugmentedManifests: Schema_optionalKey(
-        Schema_Array(AugmentedManifestsListItem),
-      ),
+      Documents: optionalKey(EntityRecognizerDocuments),
+      Annotations: optionalKey(EntityRecognizerAnnotations),
+      EntityList: optionalKey(EntityRecognizerEntityList),
+      AugmentedManifests: optionalKey(Schema_Array(AugmentedManifestsListItem)),
     }).annotate({ identifier: "EntityRecognizerInputDataConfig" }),
 );
 
@@ -3424,7 +3391,7 @@ export type EntityRecognizerInputDataConfig =
   typeof EntityRecognizerInputDataConfig.Type;
 
 export const EntityRecognitionConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EntityTypes: Schema_Array(EntityTypesListItem),
   }).annotate({ identifier: "EntityRecognitionConfig" }),
 );
@@ -3432,42 +3399,42 @@ export const EntityRecognitionConfig = /* @__PURE__ */ initializeSchema(() =>
 export type EntityRecognitionConfig = typeof EntityRecognitionConfig.Type;
 
 export const Block = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_optionalKey(String1),
-    BlockType: Schema_optionalKey(BlockType),
-    Text: Schema_optionalKey(String1),
-    Page: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    Id: optionalKey(String1),
+    BlockType: optionalKey(BlockType),
+    Text: optionalKey(String1),
+    Page: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    Geometry: Schema_optionalKey(Geometry),
-    Relationships: Schema_optionalKey(Schema_Array(RelationshipsListItem)),
+    Geometry: optionalKey(Geometry),
+    Relationships: optionalKey(Schema_Array(RelationshipsListItem)),
   }).annotate({ identifier: "Block" }),
 );
 
 export type Block = typeof Block.Type;
 
 export const SyntaxToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TokenId: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    TokenId: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    Text: Schema_optionalKey(String1),
-    BeginOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Text: optionalKey(String1),
+    BeginOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    EndOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    EndOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    PartOfSpeech: Schema_optionalKey(PartOfSpeechTag),
+    PartOfSpeech: optionalKey(PartOfSpeechTag),
   }).annotate({ identifier: "SyntaxToken" }),
 );
 
 export type SyntaxToken = typeof SyntaxToken.Type;
 
 export const ToxicLabels = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Labels: Schema_optionalKey(Schema_Array(ToxicContent)),
-    Toxicity: Schema_optionalKey(
+  Struct({
+    Labels: optionalKey(Schema_Array(ToxicContent)),
+    Toxicity: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ToxicLabels" }),
@@ -3476,15 +3443,15 @@ export const ToxicLabels = /* @__PURE__ */ initializeSchema(() =>
 export type ToxicLabels = typeof ToxicLabels.Type;
 
 export const EntityRecognizerMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NumberOfTrainedDocuments: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    NumberOfTrainedDocuments: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    NumberOfTestDocuments: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    NumberOfTestDocuments: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    EvaluationMetrics: Schema_optionalKey(EntityRecognizerEvaluationMetrics),
-    EntityTypes: Schema_optionalKey(
+    EvaluationMetrics: optionalKey(EntityRecognizerEvaluationMetrics),
+    EntityTypes: optionalKey(
       Schema_Array(EntityRecognizerMetadataEntityTypesListItem),
     ),
   }).annotate({ identifier: "EntityRecognizerMetadata", format: "password" }),
@@ -3494,7 +3461,7 @@ export type EntityRecognizerMetadata = typeof EntityRecognizerMetadata.Type;
 
 export const BatchDetectDominantLanguageResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ResultList: Schema_Array(BatchDetectDominantLanguageItemResult),
       ErrorList: Schema_Array(BatchItemError),
     }).annotate({ format: "password" }),
@@ -3505,7 +3472,7 @@ export type BatchDetectDominantLanguageResponse =
 
 export const BatchDetectKeyPhrasesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResultList: Schema_Array(BatchDetectKeyPhrasesItemResult),
       ErrorList: Schema_Array(BatchItemError),
     }).annotate({ format: "password" }),
@@ -3515,32 +3482,30 @@ export type BatchDetectKeyPhrasesResponse =
   typeof BatchDetectKeyPhrasesResponse.Type;
 
 export const Entity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Score: Schema_optionalKey(
+  Struct({
+    Score: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    Type: Schema_optionalKey(EntityType),
-    Text: Schema_optionalKey(String1),
-    BeginOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Type: optionalKey(EntityType),
+    Text: optionalKey(String1),
+    BeginOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    EndOffset: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    EndOffset: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    BlockReferences: Schema_optionalKey(Schema_Array(BlockReference)),
+    BlockReferences: optionalKey(Schema_Array(BlockReference)),
   }).annotate({ identifier: "Entity" }),
 );
 
 export type Entity = typeof Entity.Type;
 
 export const TargetedSentimentEntity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DescriptiveMentionIndex: Schema_optionalKey(
-      Schema_Array(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-      ),
+  Struct({
+    DescriptiveMentionIndex: optionalKey(
+      Schema_Array(Schema_Number.annotate({ format: "int32" }).check(isInt())),
     ),
-    Mentions: Schema_optionalKey(Schema_Array(TargetedSentimentMention)),
+    Mentions: optionalKey(Schema_Array(TargetedSentimentMention)),
   }).annotate({ identifier: "TargetedSentimentEntity" }),
 );
 
@@ -3548,17 +3513,17 @@ export type TargetedSentimentEntity = typeof TargetedSentimentEntity.Type;
 
 export const StartDocumentClassificationJobRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobName: Schema_optionalKey(JobName),
-      DocumentClassifierArn: Schema_optionalKey(DocumentClassifierArn),
+    Struct({
+      JobName: optionalKey(JobName),
+      DocumentClassifierArn: optionalKey(DocumentClassifierArn),
       InputDataConfig: InputDataConfig,
       OutputDataConfig: OutputDataConfig,
       DataAccessRoleArn: IamRoleArn,
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
-      FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      Tags: optionalKey(Schema_Array(Tag)),
+      FlywheelArn: optionalKey(ComprehendFlywheelArn),
     }),
   );
 
@@ -3567,15 +3532,15 @@ export type StartDocumentClassificationJobRequest =
 
 export const StartDominantLanguageDetectionJobRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       InputDataConfig: InputDataConfig,
       OutputDataConfig: OutputDataConfig,
       DataAccessRoleArn: IamRoleArn,
-      JobName: Schema_optionalKey(JobName),
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      JobName: optionalKey(JobName),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
@@ -3584,18 +3549,18 @@ export type StartDominantLanguageDetectionJobRequest =
 
 export const StartEntitiesDetectionJobRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       InputDataConfig: InputDataConfig,
       OutputDataConfig: OutputDataConfig,
       DataAccessRoleArn: IamRoleArn,
-      JobName: Schema_optionalKey(JobName),
-      EntityRecognizerArn: Schema_optionalKey(EntityRecognizerArn),
+      JobName: optionalKey(JobName),
+      EntityRecognizerArn: optionalKey(EntityRecognizerArn),
       LanguageCode: LanguageCode,
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
-      FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      Tags: optionalKey(Schema_Array(Tag)),
+      FlywheelArn: optionalKey(ComprehendFlywheelArn),
     }),
   );
 
@@ -3604,17 +3569,15 @@ export type StartEntitiesDetectionJobRequest =
 
 export const StartEventsDetectionJobRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       InputDataConfig: InputDataConfig,
       OutputDataConfig: OutputDataConfig,
       DataAccessRoleArn: IamRoleArn,
-      JobName: Schema_optionalKey(JobName),
+      JobName: optionalKey(JobName),
       LanguageCode: LanguageCode,
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-      TargetEventTypes: Schema_Array(EventTypeString).check(
-        Schema_isMinLength(1),
-      ),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
+      TargetEventTypes: Schema_Array(EventTypeString).check(isMinLength(1)),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
 );
 
@@ -3623,16 +3586,16 @@ export type StartEventsDetectionJobRequest =
 
 export const StartKeyPhrasesDetectionJobRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       InputDataConfig: InputDataConfig,
       OutputDataConfig: OutputDataConfig,
       DataAccessRoleArn: IamRoleArn,
-      JobName: Schema_optionalKey(JobName),
+      JobName: optionalKey(JobName),
       LanguageCode: LanguageCode,
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
@@ -3641,16 +3604,16 @@ export type StartKeyPhrasesDetectionJobRequest =
 
 export const StartPiiEntitiesDetectionJobRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       InputDataConfig: InputDataConfig,
       OutputDataConfig: OutputDataConfig,
       Mode: PiiEntitiesDetectionMode,
-      RedactionConfig: Schema_optionalKey(RedactionConfig),
+      RedactionConfig: optionalKey(RedactionConfig),
       DataAccessRoleArn: IamRoleArn,
-      JobName: Schema_optionalKey(JobName),
+      JobName: optionalKey(JobName),
       LanguageCode: LanguageCode,
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
@@ -3671,26 +3634,26 @@ export type StartTargetedSentimentDetectionJobRequest =
 
 export const StartTopicsDetectionJobRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       InputDataConfig: InputDataConfig,
       OutputDataConfig: OutputDataConfig,
       DataAccessRoleArn: IamRoleArn,
-      JobName: Schema_optionalKey(JobName),
-      NumberOfTopics: Schema_optionalKey(
+      JobName: optionalKey(JobName),
+      NumberOfTopics: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
 );
 
@@ -3699,25 +3662,25 @@ export type StartTopicsDetectionJobRequest =
 
 export const DocumentClassificationJobProperties =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      DocumentClassifierArn: Schema_optionalKey(DocumentClassifierArn),
-      InputDataConfig: Schema_optionalKey(InputDataConfig),
-      OutputDataConfig: Schema_optionalKey(OutputDataConfig),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
+      DocumentClassifierArn: optionalKey(DocumentClassifierArn),
+      InputDataConfig: optionalKey(InputDataConfig),
+      OutputDataConfig: optionalKey(OutputDataConfig),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      FlywheelArn: optionalKey(ComprehendFlywheelArn),
     }).annotate({ identifier: "DocumentClassificationJobProperties" }),
   );
 
@@ -3726,23 +3689,23 @@ export type DocumentClassificationJobProperties =
 
 export const DominantLanguageDetectionJobProperties =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      InputDataConfig: Schema_optionalKey(InputDataConfig),
-      OutputDataConfig: Schema_optionalKey(OutputDataConfig),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
+      InputDataConfig: optionalKey(InputDataConfig),
+      OutputDataConfig: optionalKey(OutputDataConfig),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
     }).annotate({ identifier: "DominantLanguageDetectionJobProperties" }),
   );
 
@@ -3751,26 +3714,26 @@ export type DominantLanguageDetectionJobProperties =
 
 export const EntitiesDetectionJobProperties = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EntityRecognizerArn: Schema_optionalKey(EntityRecognizerArn),
-      InputDataConfig: Schema_optionalKey(InputDataConfig),
-      OutputDataConfig: Schema_optionalKey(OutputDataConfig),
-      LanguageCode: Schema_optionalKey(LanguageCode),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
+      EntityRecognizerArn: optionalKey(EntityRecognizerArn),
+      InputDataConfig: optionalKey(InputDataConfig),
+      OutputDataConfig: optionalKey(OutputDataConfig),
+      LanguageCode: optionalKey(LanguageCode),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      FlywheelArn: optionalKey(ComprehendFlywheelArn),
     }).annotate({ identifier: "EntitiesDetectionJobProperties" }),
 );
 
@@ -3779,24 +3742,24 @@ export type EntitiesDetectionJobProperties =
 
 export const EventsDetectionJobProperties = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      InputDataConfig: Schema_optionalKey(InputDataConfig),
-      OutputDataConfig: Schema_optionalKey(OutputDataConfig),
-      LanguageCode: Schema_optionalKey(LanguageCode),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      TargetEventTypes: Schema_optionalKey(
-        Schema_Array(EventTypeString).check(Schema_isMinLength(1)),
+      InputDataConfig: optionalKey(InputDataConfig),
+      OutputDataConfig: optionalKey(OutputDataConfig),
+      LanguageCode: optionalKey(LanguageCode),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      TargetEventTypes: optionalKey(
+        Schema_Array(EventTypeString).check(isMinLength(1)),
       ),
     }).annotate({ identifier: "EventsDetectionJobProperties" }),
 );
@@ -3806,24 +3769,24 @@ export type EventsDetectionJobProperties =
 
 export const KeyPhrasesDetectionJobProperties =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      InputDataConfig: Schema_optionalKey(InputDataConfig),
-      OutputDataConfig: Schema_optionalKey(OutputDataConfig),
-      LanguageCode: Schema_optionalKey(LanguageCode),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
+      InputDataConfig: optionalKey(InputDataConfig),
+      OutputDataConfig: optionalKey(OutputDataConfig),
+      LanguageCode: optionalKey(LanguageCode),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
     }).annotate({ identifier: "KeyPhrasesDetectionJobProperties" }),
   );
 
@@ -3832,24 +3795,24 @@ export type KeyPhrasesDetectionJobProperties =
 
 export const PiiEntitiesDetectionJobProperties =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      InputDataConfig: Schema_optionalKey(InputDataConfig),
-      OutputDataConfig: Schema_optionalKey(PiiOutputDataConfig),
-      RedactionConfig: Schema_optionalKey(RedactionConfig),
-      LanguageCode: Schema_optionalKey(LanguageCode),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      Mode: Schema_optionalKey(PiiEntitiesDetectionMode),
+      InputDataConfig: optionalKey(InputDataConfig),
+      OutputDataConfig: optionalKey(PiiOutputDataConfig),
+      RedactionConfig: optionalKey(RedactionConfig),
+      LanguageCode: optionalKey(LanguageCode),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      Mode: optionalKey(PiiEntitiesDetectionMode),
     }).annotate({ identifier: "PiiEntitiesDetectionJobProperties" }),
   );
 
@@ -3858,24 +3821,24 @@ export type PiiEntitiesDetectionJobProperties =
 
 export const SentimentDetectionJobProperties = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      InputDataConfig: Schema_optionalKey(InputDataConfig),
-      OutputDataConfig: Schema_optionalKey(OutputDataConfig),
-      LanguageCode: Schema_optionalKey(LanguageCode),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
+      InputDataConfig: optionalKey(InputDataConfig),
+      OutputDataConfig: optionalKey(OutputDataConfig),
+      LanguageCode: optionalKey(LanguageCode),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
     }).annotate({ identifier: "SentimentDetectionJobProperties" }),
 );
 
@@ -3884,24 +3847,24 @@ export type SentimentDetectionJobProperties =
 
 export const TargetedSentimentDetectionJobProperties =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      InputDataConfig: Schema_optionalKey(InputDataConfig),
-      OutputDataConfig: Schema_optionalKey(OutputDataConfig),
-      LanguageCode: Schema_optionalKey(LanguageCode),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
+      InputDataConfig: optionalKey(InputDataConfig),
+      OutputDataConfig: optionalKey(OutputDataConfig),
+      LanguageCode: optionalKey(LanguageCode),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
     }).annotate({ identifier: "TargetedSentimentDetectionJobProperties" }),
   );
 
@@ -3910,26 +3873,26 @@ export type TargetedSentimentDetectionJobProperties =
 
 export const TopicsDetectionJobProperties = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      JobId: Schema_optionalKey(JobId),
-      JobArn: Schema_optionalKey(ComprehendArn),
-      JobName: Schema_optionalKey(JobName),
-      JobStatus: Schema_optionalKey(JobStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      JobId: optionalKey(JobId),
+      JobArn: optionalKey(ComprehendArn),
+      JobName: optionalKey(JobName),
+      JobStatus: optionalKey(JobStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      InputDataConfig: Schema_optionalKey(InputDataConfig),
-      OutputDataConfig: Schema_optionalKey(OutputDataConfig),
-      NumberOfTopics: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      InputDataConfig: optionalKey(InputDataConfig),
+      OutputDataConfig: optionalKey(OutputDataConfig),
+      NumberOfTopics: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
     }).annotate({ identifier: "TopicsDetectionJobProperties" }),
 );
 
@@ -3937,26 +3900,26 @@ export type TopicsDetectionJobProperties =
   typeof TopicsDetectionJobProperties.Type;
 
 export const UpdateFlywheelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlywheelArn: ComprehendFlywheelArn,
-    ActiveModelArn: Schema_optionalKey(ComprehendModelArn),
-    DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-    DataSecurityConfig: Schema_optionalKey(UpdateDataSecurityConfig),
+    ActiveModelArn: optionalKey(ComprehendModelArn),
+    DataAccessRoleArn: optionalKey(IamRoleArn),
+    DataSecurityConfig: optionalKey(UpdateDataSecurityConfig),
   }),
 );
 
 export type UpdateFlywheelRequest = typeof UpdateFlywheelRequest.Type;
 
 export const DatasetInputDataConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AugmentedManifests: Schema_optionalKey(
+  Struct({
+    AugmentedManifests: optionalKey(
       Schema_Array(DatasetAugmentedManifestsListItem),
     ),
-    DataFormat: Schema_optionalKey(DatasetDataFormat),
-    DocumentClassifierInputDataConfig: Schema_optionalKey(
+    DataFormat: optionalKey(DatasetDataFormat),
+    DocumentClassifierInputDataConfig: optionalKey(
       DatasetDocumentClassifierInputDataConfig,
     ),
-    EntityRecognizerInputDataConfig: Schema_optionalKey(
+    EntityRecognizerInputDataConfig: optionalKey(
       DatasetEntityRecognizerInputDataConfig,
     ),
   }).annotate({ identifier: "DatasetInputDataConfig" }),
@@ -3966,20 +3929,20 @@ export type DatasetInputDataConfig = typeof DatasetInputDataConfig.Type;
 
 export const CreateDocumentClassifierRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DocumentClassifierName: ComprehendArnName,
-      VersionName: Schema_optionalKey(VersionName),
+      VersionName: optionalKey(VersionName),
       DataAccessRoleArn: IamRoleArn,
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      Tags: optionalKey(Schema_Array(Tag)),
       InputDataConfig: DocumentClassifierInputDataConfig,
-      OutputDataConfig: Schema_optionalKey(DocumentClassifierOutputDataConfig),
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
+      OutputDataConfig: optionalKey(DocumentClassifierOutputDataConfig),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
       LanguageCode: LanguageCode,
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      Mode: Schema_optionalKey(DocumentClassifierMode),
-      ModelKmsKeyId: Schema_optionalKey(KmsKeyId),
-      ModelPolicy: Schema_optionalKey(Policy),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      Mode: optionalKey(DocumentClassifierMode),
+      ModelKmsKeyId: optionalKey(KmsKeyId),
+      ModelPolicy: optionalKey(Policy),
     }),
 );
 
@@ -3988,34 +3951,34 @@ export type CreateDocumentClassifierRequest =
 
 export const DocumentClassifierProperties = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DocumentClassifierArn: Schema_optionalKey(DocumentClassifierArn),
-      LanguageCode: Schema_optionalKey(LanguageCode),
-      Status: Schema_optionalKey(ModelStatus),
-      Message: Schema_optionalKey(Schema_String),
-      SubmitTime: Schema_optionalKey(
+    Struct({
+      DocumentClassifierArn: optionalKey(DocumentClassifierArn),
+      LanguageCode: optionalKey(LanguageCode),
+      Status: optionalKey(ModelStatus),
+      Message: optionalKey(Schema_String),
+      SubmitTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      EndTime: Schema_optionalKey(
+      EndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      TrainingStartTime: Schema_optionalKey(
+      TrainingStartTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      TrainingEndTime: Schema_optionalKey(
+      TrainingEndTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      InputDataConfig: Schema_optionalKey(DocumentClassifierInputDataConfig),
-      OutputDataConfig: Schema_optionalKey(DocumentClassifierOutputDataConfig),
-      ClassifierMetadata: Schema_optionalKey(ClassifierMetadata),
-      DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      Mode: Schema_optionalKey(DocumentClassifierMode),
-      ModelKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VersionName: Schema_optionalKey(VersionName),
-      SourceModelArn: Schema_optionalKey(DocumentClassifierArn),
-      FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
+      InputDataConfig: optionalKey(DocumentClassifierInputDataConfig),
+      OutputDataConfig: optionalKey(DocumentClassifierOutputDataConfig),
+      ClassifierMetadata: optionalKey(ClassifierMetadata),
+      DataAccessRoleArn: optionalKey(IamRoleArn),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      Mode: optionalKey(DocumentClassifierMode),
+      ModelKmsKeyId: optionalKey(KmsKeyId),
+      VersionName: optionalKey(VersionName),
+      SourceModelArn: optionalKey(DocumentClassifierArn),
+      FlywheelArn: optionalKey(ComprehendFlywheelArn),
     }).annotate({ identifier: "DocumentClassifierProperties" }),
 );
 
@@ -4024,18 +3987,18 @@ export type DocumentClassifierProperties =
 
 export const CreateEntityRecognizerRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       RecognizerName: ComprehendArnName,
-      VersionName: Schema_optionalKey(VersionName),
+      VersionName: optionalKey(VersionName),
       DataAccessRoleArn: IamRoleArn,
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      Tags: optionalKey(Schema_Array(Tag)),
       InputDataConfig: EntityRecognizerInputDataConfig,
-      ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
+      ClientRequestToken: optionalKey(ClientRequestTokenString),
       LanguageCode: LanguageCode,
-      VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-      VpcConfig: Schema_optionalKey(VpcConfig),
-      ModelKmsKeyId: Schema_optionalKey(KmsKeyId),
-      ModelPolicy: Schema_optionalKey(Policy),
+      VolumeKmsKeyId: optionalKey(KmsKeyId),
+      VpcConfig: optionalKey(VpcConfig),
+      ModelKmsKeyId: optionalKey(KmsKeyId),
+      ModelPolicy: optionalKey(Policy),
     }),
 );
 
@@ -4043,20 +4006,18 @@ export type CreateEntityRecognizerRequest =
   typeof CreateEntityRecognizerRequest.Type;
 
 export const TaskConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     LanguageCode: LanguageCode,
-    DocumentClassificationConfig: Schema_optionalKey(
-      DocumentClassificationConfig,
-    ),
-    EntityRecognitionConfig: Schema_optionalKey(EntityRecognitionConfig),
+    DocumentClassificationConfig: optionalKey(DocumentClassificationConfig),
+    EntityRecognitionConfig: optionalKey(EntityRecognitionConfig),
   }).annotate({ identifier: "TaskConfig" }),
 );
 
 export type TaskConfig = typeof TaskConfig.Type;
 
 export const DetectSyntaxResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SyntaxTokens: Schema_optionalKey(Schema_Array(SyntaxToken)),
+  Struct({
+    SyntaxTokens: optionalKey(Schema_Array(SyntaxToken)),
   }).annotate({ format: "password" }),
 );
 
@@ -4064,11 +4025,11 @@ export type DetectSyntaxResponse = typeof DetectSyntaxResponse.Type;
 
 export const BatchDetectSyntaxItemResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Index: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      Index: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      SyntaxTokens: Schema_optionalKey(Schema_Array(SyntaxToken)),
+      SyntaxTokens: optionalKey(Schema_Array(SyntaxToken)),
     }).annotate({ identifier: "BatchDetectSyntaxItemResult" }),
 );
 
@@ -4076,53 +4037,53 @@ export type BatchDetectSyntaxItemResult =
   typeof BatchDetectSyntaxItemResult.Type;
 
 export const DetectToxicContentResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResultList: Schema_optionalKey(Schema_Array(ToxicLabels)),
+  Struct({
+    ResultList: optionalKey(Schema_Array(ToxicLabels)),
   }),
 );
 
 export type DetectToxicContentResponse = typeof DetectToxicContentResponse.Type;
 
 export const EntityRecognizerProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EntityRecognizerArn: Schema_optionalKey(EntityRecognizerArn),
-    LanguageCode: Schema_optionalKey(LanguageCode),
-    Status: Schema_optionalKey(ModelStatus),
-    Message: Schema_optionalKey(Schema_String),
-    SubmitTime: Schema_optionalKey(
+  Struct({
+    EntityRecognizerArn: optionalKey(EntityRecognizerArn),
+    LanguageCode: optionalKey(LanguageCode),
+    Status: optionalKey(ModelStatus),
+    Message: optionalKey(Schema_String),
+    SubmitTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    EndTime: Schema_optionalKey(
+    EndTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    TrainingStartTime: Schema_optionalKey(
+    TrainingStartTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    TrainingEndTime: Schema_optionalKey(
+    TrainingEndTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    InputDataConfig: Schema_optionalKey(EntityRecognizerInputDataConfig),
-    RecognizerMetadata: Schema_optionalKey(EntityRecognizerMetadata),
-    DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-    VolumeKmsKeyId: Schema_optionalKey(KmsKeyId),
-    VpcConfig: Schema_optionalKey(VpcConfig),
-    ModelKmsKeyId: Schema_optionalKey(KmsKeyId),
-    VersionName: Schema_optionalKey(VersionName),
-    SourceModelArn: Schema_optionalKey(EntityRecognizerArn),
-    FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
-    OutputDataConfig: Schema_optionalKey(EntityRecognizerOutputDataConfig),
+    InputDataConfig: optionalKey(EntityRecognizerInputDataConfig),
+    RecognizerMetadata: optionalKey(EntityRecognizerMetadata),
+    DataAccessRoleArn: optionalKey(IamRoleArn),
+    VolumeKmsKeyId: optionalKey(KmsKeyId),
+    VpcConfig: optionalKey(VpcConfig),
+    ModelKmsKeyId: optionalKey(KmsKeyId),
+    VersionName: optionalKey(VersionName),
+    SourceModelArn: optionalKey(EntityRecognizerArn),
+    FlywheelArn: optionalKey(ComprehendFlywheelArn),
+    OutputDataConfig: optionalKey(EntityRecognizerOutputDataConfig),
   }).annotate({ identifier: "EntityRecognizerProperties" }),
 );
 
 export type EntityRecognizerProperties = typeof EntityRecognizerProperties.Type;
 
 export const DetectEntitiesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Entities: Schema_optionalKey(Schema_Array(Entity)),
-    DocumentMetadata: Schema_optionalKey(DocumentMetadata),
-    DocumentType: Schema_optionalKey(Schema_Array(DocumentTypeListItem)),
-    Blocks: Schema_optionalKey(Schema_Array(Block)),
-    Errors: Schema_optionalKey(Schema_Array(ErrorsListItem)),
+  Struct({
+    Entities: optionalKey(Schema_Array(Entity)),
+    DocumentMetadata: optionalKey(DocumentMetadata),
+    DocumentType: optionalKey(Schema_Array(DocumentTypeListItem)),
+    Blocks: optionalKey(Schema_Array(Block)),
+    Errors: optionalKey(Schema_Array(ErrorsListItem)),
   }).annotate({ format: "password" }),
 );
 
@@ -4130,11 +4091,11 @@ export type DetectEntitiesResponse = typeof DetectEntitiesResponse.Type;
 
 export const BatchDetectEntitiesItemResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Index: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      Index: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      Entities: Schema_optionalKey(Schema_Array(Entity)),
+      Entities: optionalKey(Schema_Array(Entity)),
     }).annotate({ identifier: "BatchDetectEntitiesItemResult" }),
 );
 
@@ -4143,8 +4104,8 @@ export type BatchDetectEntitiesItemResult =
 
 export const DetectTargetedSentimentResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Entities: Schema_optionalKey(Schema_Array(TargetedSentimentEntity)),
+    Struct({
+      Entities: optionalKey(Schema_Array(TargetedSentimentEntity)),
     }).annotate({ format: "password" }),
 );
 
@@ -4153,11 +4114,11 @@ export type DetectTargetedSentimentResponse =
 
 export const BatchDetectTargetedSentimentItemResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Index: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      Index: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      Entities: Schema_optionalKey(Schema_Array(TargetedSentimentEntity)),
+      Entities: optionalKey(Schema_Array(TargetedSentimentEntity)),
     }).annotate({ identifier: "BatchDetectTargetedSentimentItemResult" }),
   );
 
@@ -4166,8 +4127,8 @@ export type BatchDetectTargetedSentimentItemResult =
 
 export const DescribeDocumentClassificationJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DocumentClassificationJobProperties: Schema_optionalKey(
+    Struct({
+      DocumentClassificationJobProperties: optionalKey(
         DocumentClassificationJobProperties,
       ),
     }),
@@ -4178,11 +4139,11 @@ export type DescribeDocumentClassificationJobResponse =
 
 export const ListDocumentClassificationJobsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DocumentClassificationJobPropertiesList: Schema_optionalKey(
+    Struct({
+      DocumentClassificationJobPropertiesList: optionalKey(
         Schema_Array(DocumentClassificationJobProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -4191,8 +4152,8 @@ export type ListDocumentClassificationJobsResponse =
 
 export const DescribeDominantLanguageDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DominantLanguageDetectionJobProperties: Schema_optionalKey(
+    Struct({
+      DominantLanguageDetectionJobProperties: optionalKey(
         DominantLanguageDetectionJobProperties,
       ),
     }),
@@ -4203,11 +4164,11 @@ export type DescribeDominantLanguageDetectionJobResponse =
 
 export const ListDominantLanguageDetectionJobsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DominantLanguageDetectionJobPropertiesList: Schema_optionalKey(
+    Struct({
+      DominantLanguageDetectionJobPropertiesList: optionalKey(
         Schema_Array(DominantLanguageDetectionJobProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -4216,8 +4177,8 @@ export type ListDominantLanguageDetectionJobsResponse =
 
 export const DescribeEntitiesDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EntitiesDetectionJobProperties: Schema_optionalKey(
+    Struct({
+      EntitiesDetectionJobProperties: optionalKey(
         EntitiesDetectionJobProperties,
       ),
     }),
@@ -4228,11 +4189,11 @@ export type DescribeEntitiesDetectionJobResponse =
 
 export const ListEntitiesDetectionJobsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EntitiesDetectionJobPropertiesList: Schema_optionalKey(
+    Struct({
+      EntitiesDetectionJobPropertiesList: optionalKey(
         Schema_Array(EntitiesDetectionJobProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -4241,10 +4202,8 @@ export type ListEntitiesDetectionJobsResponse =
 
 export const DescribeEventsDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EventsDetectionJobProperties: Schema_optionalKey(
-        EventsDetectionJobProperties,
-      ),
+    Struct({
+      EventsDetectionJobProperties: optionalKey(EventsDetectionJobProperties),
     }),
   );
 
@@ -4253,11 +4212,11 @@ export type DescribeEventsDetectionJobResponse =
 
 export const ListEventsDetectionJobsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EventsDetectionJobPropertiesList: Schema_optionalKey(
+    Struct({
+      EventsDetectionJobPropertiesList: optionalKey(
         Schema_Array(EventsDetectionJobProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
 );
 
@@ -4266,8 +4225,8 @@ export type ListEventsDetectionJobsResponse =
 
 export const DescribeKeyPhrasesDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      KeyPhrasesDetectionJobProperties: Schema_optionalKey(
+    Struct({
+      KeyPhrasesDetectionJobProperties: optionalKey(
         KeyPhrasesDetectionJobProperties,
       ),
     }),
@@ -4278,11 +4237,11 @@ export type DescribeKeyPhrasesDetectionJobResponse =
 
 export const ListKeyPhrasesDetectionJobsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      KeyPhrasesDetectionJobPropertiesList: Schema_optionalKey(
+    Struct({
+      KeyPhrasesDetectionJobPropertiesList: optionalKey(
         Schema_Array(KeyPhrasesDetectionJobProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -4291,8 +4250,8 @@ export type ListKeyPhrasesDetectionJobsResponse =
 
 export const DescribePiiEntitiesDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PiiEntitiesDetectionJobProperties: Schema_optionalKey(
+    Struct({
+      PiiEntitiesDetectionJobProperties: optionalKey(
         PiiEntitiesDetectionJobProperties,
       ),
     }),
@@ -4303,11 +4262,11 @@ export type DescribePiiEntitiesDetectionJobResponse =
 
 export const ListPiiEntitiesDetectionJobsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PiiEntitiesDetectionJobPropertiesList: Schema_optionalKey(
+    Struct({
+      PiiEntitiesDetectionJobPropertiesList: optionalKey(
         Schema_Array(PiiEntitiesDetectionJobProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -4316,8 +4275,8 @@ export type ListPiiEntitiesDetectionJobsResponse =
 
 export const DescribeSentimentDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SentimentDetectionJobProperties: Schema_optionalKey(
+    Struct({
+      SentimentDetectionJobProperties: optionalKey(
         SentimentDetectionJobProperties,
       ),
     }),
@@ -4328,11 +4287,11 @@ export type DescribeSentimentDetectionJobResponse =
 
 export const ListSentimentDetectionJobsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SentimentDetectionJobPropertiesList: Schema_optionalKey(
+    Struct({
+      SentimentDetectionJobPropertiesList: optionalKey(
         Schema_Array(SentimentDetectionJobProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -4341,8 +4300,8 @@ export type ListSentimentDetectionJobsResponse =
 
 export const DescribeTargetedSentimentDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TargetedSentimentDetectionJobProperties: Schema_optionalKey(
+    Struct({
+      TargetedSentimentDetectionJobProperties: optionalKey(
         TargetedSentimentDetectionJobProperties,
       ),
     }),
@@ -4353,11 +4312,11 @@ export type DescribeTargetedSentimentDetectionJobResponse =
 
 export const ListTargetedSentimentDetectionJobsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TargetedSentimentDetectionJobPropertiesList: Schema_optionalKey(
+    Struct({
+      TargetedSentimentDetectionJobPropertiesList: optionalKey(
         Schema_Array(TargetedSentimentDetectionJobProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
   );
 
@@ -4366,10 +4325,8 @@ export type ListTargetedSentimentDetectionJobsResponse =
 
 export const DescribeTopicsDetectionJobResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TopicsDetectionJobProperties: Schema_optionalKey(
-        TopicsDetectionJobProperties,
-      ),
+    Struct({
+      TopicsDetectionJobProperties: optionalKey(TopicsDetectionJobProperties),
     }),
   );
 
@@ -4378,11 +4335,11 @@ export type DescribeTopicsDetectionJobResponse =
 
 export const ListTopicsDetectionJobsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      TopicsDetectionJobPropertiesList: Schema_optionalKey(
+    Struct({
+      TopicsDetectionJobPropertiesList: optionalKey(
         Schema_Array(TopicsDetectionJobProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
 );
 
@@ -4390,14 +4347,14 @@ export type ListTopicsDetectionJobsResponse =
   typeof ListTopicsDetectionJobsResponse.Type;
 
 export const CreateDatasetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlywheelArn: ComprehendFlywheelArn,
     DatasetName: ComprehendArnName,
-    DatasetType: Schema_optionalKey(DatasetType),
-    Description: Schema_optionalKey(Description),
+    DatasetType: optionalKey(DatasetType),
+    Description: optionalKey(Description),
     InputDataConfig: DatasetInputDataConfig,
-    ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
+    ClientRequestToken: optionalKey(ClientRequestTokenString),
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
@@ -4405,10 +4362,8 @@ export type CreateDatasetRequest = typeof CreateDatasetRequest.Type;
 
 export const DescribeDocumentClassifierResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DocumentClassifierProperties: Schema_optionalKey(
-        DocumentClassifierProperties,
-      ),
+    Struct({
+      DocumentClassifierProperties: optionalKey(DocumentClassifierProperties),
     }),
   );
 
@@ -4417,11 +4372,11 @@ export type DescribeDocumentClassifierResponse =
 
 export const ListDocumentClassifiersResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DocumentClassifierPropertiesList: Schema_optionalKey(
+    Struct({
+      DocumentClassifierPropertiesList: optionalKey(
         Schema_Array(DocumentClassifierProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
 );
 
@@ -4429,46 +4384,46 @@ export type ListDocumentClassifiersResponse =
   typeof ListDocumentClassifiersResponse.Type;
 
 export const CreateFlywheelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     FlywheelName: ComprehendArnName,
-    ActiveModelArn: Schema_optionalKey(ComprehendModelArn),
+    ActiveModelArn: optionalKey(ComprehendModelArn),
     DataAccessRoleArn: IamRoleArn,
-    TaskConfig: Schema_optionalKey(TaskConfig),
-    ModelType: Schema_optionalKey(ModelType),
+    TaskConfig: optionalKey(TaskConfig),
+    ModelType: optionalKey(ModelType),
     DataLakeS3Uri: FlywheelS3Uri,
-    DataSecurityConfig: Schema_optionalKey(DataSecurityConfig),
-    ClientRequestToken: Schema_optionalKey(ClientRequestTokenString),
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
+    DataSecurityConfig: optionalKey(DataSecurityConfig),
+    ClientRequestToken: optionalKey(ClientRequestTokenString),
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
 export type CreateFlywheelRequest = typeof CreateFlywheelRequest.Type;
 
 export const FlywheelProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FlywheelArn: Schema_optionalKey(ComprehendFlywheelArn),
-    ActiveModelArn: Schema_optionalKey(ComprehendModelArn),
-    DataAccessRoleArn: Schema_optionalKey(IamRoleArn),
-    TaskConfig: Schema_optionalKey(TaskConfig),
-    DataLakeS3Uri: Schema_optionalKey(S3Uri),
-    DataSecurityConfig: Schema_optionalKey(DataSecurityConfig),
-    Status: Schema_optionalKey(FlywheelStatus),
-    ModelType: Schema_optionalKey(ModelType),
-    Message: Schema_optionalKey(Schema_String),
-    CreationTime: Schema_optionalKey(
+  Struct({
+    FlywheelArn: optionalKey(ComprehendFlywheelArn),
+    ActiveModelArn: optionalKey(ComprehendModelArn),
+    DataAccessRoleArn: optionalKey(IamRoleArn),
+    TaskConfig: optionalKey(TaskConfig),
+    DataLakeS3Uri: optionalKey(S3Uri),
+    DataSecurityConfig: optionalKey(DataSecurityConfig),
+    Status: optionalKey(FlywheelStatus),
+    ModelType: optionalKey(ModelType),
+    Message: optionalKey(Schema_String),
+    CreationTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastModifiedTime: Schema_optionalKey(
+    LastModifiedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LatestFlywheelIteration: Schema_optionalKey(FlywheelIterationId),
+    LatestFlywheelIteration: optionalKey(FlywheelIterationId),
   }).annotate({ identifier: "FlywheelProperties" }),
 );
 
 export type FlywheelProperties = typeof FlywheelProperties.Type;
 
 export const BatchDetectSyntaxResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResultList: Schema_Array(BatchDetectSyntaxItemResult),
     ErrorList: Schema_Array(BatchItemError),
   }).annotate({ format: "password" }),
@@ -4478,10 +4433,8 @@ export type BatchDetectSyntaxResponse = typeof BatchDetectSyntaxResponse.Type;
 
 export const DescribeEntityRecognizerResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EntityRecognizerProperties: Schema_optionalKey(
-        EntityRecognizerProperties,
-      ),
+    Struct({
+      EntityRecognizerProperties: optionalKey(EntityRecognizerProperties),
     }),
   );
 
@@ -4490,11 +4443,11 @@ export type DescribeEntityRecognizerResponse =
 
 export const ListEntityRecognizersResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EntityRecognizerPropertiesList: Schema_optionalKey(
+    Struct({
+      EntityRecognizerPropertiesList: optionalKey(
         Schema_Array(EntityRecognizerProperties),
       ),
-      NextToken: Schema_optionalKey(String1),
+      NextToken: optionalKey(String1),
     }),
 );
 
@@ -4503,7 +4456,7 @@ export type ListEntityRecognizersResponse =
 
 export const BatchDetectEntitiesResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResultList: Schema_Array(BatchDetectEntitiesItemResult),
       ErrorList: Schema_Array(BatchItemError),
     }).annotate({ format: "password" }),
@@ -4514,7 +4467,7 @@ export type BatchDetectEntitiesResponse =
 
 export const BatchDetectTargetedSentimentResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ResultList: Schema_Array(BatchDetectTargetedSentimentItemResult),
       ErrorList: Schema_Array(BatchItemError),
     }).annotate({ format: "password" }),
@@ -4524,8 +4477,8 @@ export type BatchDetectTargetedSentimentResponse =
   typeof BatchDetectTargetedSentimentResponse.Type;
 
 export const DescribeFlywheelResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FlywheelProperties: Schema_optionalKey(FlywheelProperties),
+  Struct({
+    FlywheelProperties: optionalKey(FlywheelProperties),
   }),
 );
 

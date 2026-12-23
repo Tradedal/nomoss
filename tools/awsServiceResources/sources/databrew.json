@@ -2,7 +2,7 @@
   "serviceName": "DataBrew",
   "smithy": {
     "specification": "refs/aws-api-models/models/databrew/service/2017-07-25/databrew-2017-07-25.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "2cbbd4bd7aa87cc6fcca42a35f242cc43c67a6f0737f52d322156e5dfef1dbbe",
     "serviceId": "com.amazonaws.databrew#AWSGlueDataBrew",
     "corrections": [

@@ -3,7 +3,23 @@
 
 import { awsXmlList, awsXmlStruct } from "@nomoss/aws-sdk/rest-xml-codecs";
 import { Function as Fn } from "effect";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  optionalKey,
+  revealCodec,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  String as Schema_String,
+  Struct,
+} from "effect/Schema";
+import { schemaPattern, schemaPattern_2 } from "./schemaPatterns.js";
 import {
   AccessScopeAnalysisFinding,
   AccountAttribute,
@@ -23,6 +39,7 @@ import {
   ApplicationStatusesResponseType,
   AsnAssociation,
   AssignedPrivateIpAddress,
+  AssociatedKmsKey,
   AssociatedRole,
   AssociationStatus,
   AttributeBooleanValue,
@@ -30,6 +47,8 @@ import {
   AttributeValue,
   AuthorizationRule,
   AvailabilityZone,
+  AwsOrganizationsFeature,
+  AwsOrganizationsFeatureStateValue,
   BlockDeviceMapping,
   BundleTask,
   Byoasn,
@@ -117,6 +136,10 @@ import {
   FleetCapacityReservationTenancy,
   FleetData,
   FleetInstanceMatchCriteria,
+  FlexCostAllocationOperationFailure,
+  FlexCostAllocationPolicyAssociationDescription,
+  FlexCostAllocationPolicyDescription,
+  FlexCostAllocationPolicyVersion,
   FlowLog,
   FpgaImage,
   FpgaImageAttribute,
@@ -222,8 +245,11 @@ import {
   ManagedBy,
   ManagedPrefixList,
   ManagedResourceVisibilitySettings,
+  MaxRulesUpdate,
+  MetricCategory,
   MetricDataResult,
   MovingAddressStatus,
+  MultiAvailabilityZoneVolumeConfiguration,
   NatGateway,
   NatGatewayAddress,
   NestedVirtualizationSpecification,
@@ -273,6 +299,9 @@ import {
   ScheduledInstanceAvailability,
   SecondaryInterface,
   SecondaryNetwork,
+  SecondaryNetworkAcl,
+  SecondaryNetworkAclAssociation,
+  SecondaryNetworkAclEntry,
   SecondarySubnet,
   SecurityGroup,
   SecurityGroupForVpc,
@@ -340,6 +369,7 @@ import {
   TransitGatewayMulticastRegisteredGroupMembers,
   TransitGatewayMulticastRegisteredGroupSources,
   TransitGatewayNatRule,
+  TransitGatewayNetworkFunctionAttachment,
   TransitGatewayPeeringAttachment,
   TransitGatewayPolicyTable,
   TransitGatewayPolicyTableAssociation,
@@ -352,6 +382,8 @@ import {
   TransitGatewayRouteTableAssociation,
   TransitGatewayRouteTablePropagation,
   TransitGatewayVpcAttachment,
+  TrimOnAttach,
+  TrimState,
   TrunkInterfaceAssociation,
   UnsuccessfulAssociationResponseObject,
   UnsuccessfulInstanceCreditSpecificationItem,
@@ -367,10 +399,20 @@ import {
   VerifiedAccessInstanceUserTrustProviderClientConfiguration,
   VerifiedAccessSseSpecificationResponse,
   VerifiedAccessTrustProvider,
+  VirtualEdgeNetworkGateway,
+  VirtualEdgeNetworkGatewayAllowedAdvertisement,
+  VirtualEdgeNetworkGatewayRoute,
+  VirtualEdgeNetworkGatewayRouteFibEntry,
+  VirtualEdgeNetworkGatewayRouteRibEntry,
+  VirtualEdgeNetworkGatewayRouteTable,
+  VirtualEdgeNetworkGatewayRouteTableAssociation,
+  VirtualEdgeNetworkRouteServerPeer,
   Volume,
   VolumeAttachment,
   VolumeAttachmentState,
+  VolumeFailoverInfo,
   VolumeModification,
+  VolumePlacementResponse,
   VolumeRecycleBinInfo,
   VolumeState,
   VolumeStatusItem,
@@ -398,10 +440,10 @@ const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 
 export const AcceptCapacityReservationBillingOwnershipResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Return: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          Return: optionalKey(Schema_Boolean),
         }),
         {
           Return: "return",
@@ -415,10 +457,10 @@ export type AcceptCapacityReservationBillingOwnershipResult =
 
 export const AcceptReservedInstancesExchangeQuoteResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ExchangeId: Schema.optionalKey(Schema.String),
+        Struct({
+          ExchangeId: optionalKey(Schema_String),
         }),
         {
           ExchangeId: "exchangeId",
@@ -431,12 +473,10 @@ export type AcceptReservedInstancesExchangeQuoteResult =
   typeof AcceptReservedInstancesExchangeQuoteResult.Type;
 
 export const AllocateHostsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        HostIds: Schema.optionalKey(
-          awsXmlList(Schema.Array(Schema.String), "item"),
-        ),
+      Struct({
+        HostIds: optionalKey(awsXmlList(Schema_Array(Schema_String), "item")),
       }),
       {
         HostIds: "hostIdSet",
@@ -449,11 +489,11 @@ export type AllocateHostsResult = typeof AllocateHostsResult.Type;
 
 export const ApplySecurityGroupsToClientVpnTargetNetworkResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SecurityGroupIds: Schema.optionalKey(
-            awsXmlList(Schema.Array(Schema.String), "item"),
+        Struct({
+          SecurityGroupIds: optionalKey(
+            awsXmlList(Schema_Array(Schema_String), "item"),
           ),
         }),
         {
@@ -467,16 +507,16 @@ export type ApplySecurityGroupsToClientVpnTargetNetworkResult =
   typeof ApplySecurityGroupsToClientVpnTargetNetworkResult.Type;
 
 export const AssignIpv6AddressesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        AssignedIpv6Addresses: Schema.optionalKey(
-          awsXmlList(Schema.Array(Schema.String), "item"),
+      Struct({
+        AssignedIpv6Addresses: optionalKey(
+          awsXmlList(Schema_Array(Schema_String), "item"),
         ),
-        AssignedIpv6Prefixes: Schema.optionalKey(
-          awsXmlList(Schema.Array(Schema.String), "item"),
+        AssignedIpv6Prefixes: optionalKey(
+          awsXmlList(Schema_Array(Schema_String), "item"),
         ),
-        NetworkInterfaceId: Schema.optionalKey(Schema.String),
+        NetworkInterfaceId: optionalKey(Schema_String),
       }),
       {
         AssignedIpv6Addresses: "assignedIpv6Addresses",
@@ -490,10 +530,10 @@ export const AssignIpv6AddressesResult = /* @__PURE__ */ initializeSchema(() =>
 export type AssignIpv6AddressesResult = typeof AssignIpv6AddressesResult.Type;
 
 export const AssociateAddressResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        AssociationId: Schema.optionalKey(Schema.String),
+      Struct({
+        AssociationId: optionalKey(Schema_String),
       }),
       {
         AssociationId: "associationId",
@@ -512,12 +552,12 @@ export type AssociateCapacityReservationBillingOwnerResult =
 
 export const AssociateEnclaveCertificateIamRoleResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CertificateS3BucketName: Schema.optionalKey(Schema.String),
-          CertificateS3ObjectKey: Schema.optionalKey(Schema.String),
-          EncryptionKmsKeyId: Schema.optionalKey(Schema.String),
+        Struct({
+          CertificateS3BucketName: optionalKey(Schema_String),
+          CertificateS3ObjectKey: optionalKey(Schema_String),
+          EncryptionKmsKeyId: optionalKey(Schema_String),
         }),
         {
           CertificateS3BucketName: "certificateS3BucketName",
@@ -531,16 +571,21 @@ export const AssociateEnclaveCertificateIamRoleResult =
 export type AssociateEnclaveCertificateIamRoleResult =
   typeof AssociateEnclaveCertificateIamRoleResult.Type;
 
+export const AssociateKmsKeyIdResult =
+  AcceptCapacityReservationBillingOwnershipResult;
+
+export type AssociateKmsKeyIdResult = typeof AssociateKmsKeyIdResult.Type;
+
 export const AttachClassicLinkVpcResult =
   AcceptCapacityReservationBillingOwnershipResult;
 
 export type AttachClassicLinkVpcResult = typeof AttachClassicLinkVpcResult.Type;
 
 export const AttachImageWatermarkResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        WatermarkKey: Schema.optionalKey(Schema.String),
+      Struct({
+        WatermarkKey: optionalKey(Schema_String),
       }),
       {
         WatermarkKey: "watermarkKey",
@@ -553,13 +598,11 @@ export type AttachImageWatermarkResult = typeof AttachImageWatermarkResult.Type;
 
 export const AttachNetworkInterfaceResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AttachmentId: Schema.optionalKey(Schema.String),
-          NetworkCardIndex: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
-          ),
+        Struct({
+          AttachmentId: optionalKey(Schema_String),
+          NetworkCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
         }),
         {
           AttachmentId: "attachmentId",
@@ -591,12 +634,12 @@ export type CancelImageLaunchPermissionResult =
   typeof CancelImageLaunchPermissionResult.Type;
 
 export const CancelImportTaskResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ImportTaskId: Schema.optionalKey(Schema.String),
-        PreviousState: Schema.optionalKey(Schema.String),
-        State: Schema.optionalKey(Schema.String),
+      Struct({
+        ImportTaskId: optionalKey(Schema_String),
+        PreviousState: optionalKey(Schema_String),
+        State: optionalKey(Schema_String),
       }),
       {
         ImportTaskId: "importTaskId",
@@ -611,11 +654,11 @@ export type CancelImportTaskResult = typeof CancelImportTaskResult.Type;
 
 export const ConfirmProductInstanceResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Return: Schema.optionalKey(Schema.Boolean),
-          OwnerId: Schema.optionalKey(Schema.String),
+        Struct({
+          Return: optionalKey(Schema_Boolean),
+          OwnerId: optionalKey(Schema_String),
         }),
         {
           Return: "return",
@@ -629,10 +672,10 @@ export type ConfirmProductInstanceResult =
   typeof ConfirmProductInstanceResult.Type;
 
 export const CopyFpgaImageResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        FpgaImageId: Schema.optionalKey(Schema.String),
+      Struct({
+        FpgaImageId: optionalKey(Schema_String),
       }),
       {
         FpgaImageId: "fpgaImageId",
@@ -644,10 +687,10 @@ export const CopyFpgaImageResult = /* @__PURE__ */ initializeSchema(() =>
 export type CopyFpgaImageResult = typeof CopyFpgaImageResult.Type;
 
 export const CopyImageResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ImageId: Schema.optionalKey(Schema.String),
+      Struct({
+        ImageId: optionalKey(Schema_String),
       }),
       {
         ImageId: "imageId",
@@ -660,10 +703,10 @@ export type CopyImageResult = typeof CopyImageResult.Type;
 
 export const CreateCapacityManagerDataExportResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityManagerDataExportId: Schema.optionalKey(Schema.String),
+        Struct({
+          CapacityManagerDataExportId: optionalKey(Schema_String),
         }),
         {
           CapacityManagerDataExportId: "capacityManagerDataExportId",
@@ -676,11 +719,11 @@ export type CreateCapacityManagerDataExportResult =
   typeof CreateCapacityManagerDataExportResult.Type;
 
 export const CreateFpgaImageResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        FpgaImageId: Schema.optionalKey(Schema.String),
-        FpgaImageGlobalId: Schema.optionalKey(Schema.String),
+      Struct({
+        FpgaImageId: optionalKey(Schema_String),
+        FpgaImageGlobalId: optionalKey(Schema_String),
       }),
       {
         FpgaImageId: "fpgaImageId",
@@ -698,10 +741,10 @@ export type CreateImageResult = typeof CreateImageResult.Type;
 
 export const CreateImageUsageReportResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReportId: Schema.optionalKey(Schema.String),
+        Struct({
+          ReportId: optionalKey(Schema_String),
         }),
         {
           ReportId: "reportId",
@@ -713,11 +756,46 @@ export const CreateImageUsageReportResult = /* @__PURE__ */ initializeSchema(
 export type CreateImageUsageReportResult =
   typeof CreateImageUsageReportResult.Type;
 
+export const CreateNetworkingFlexCostAllocationPolicyResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          FcaPolicyId: optionalKey(
+            Schema_String.check(
+              isMinCodePoints(22),
+              isMaxCodePoints(22),
+              schemaPattern,
+            ),
+          ),
+          FcaPolicyArn: optionalKey(
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+          ),
+          CreatedAt: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
+          ),
+          ExpectedEffectiveAt: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
+          ),
+        }),
+        {
+          FcaPolicyId: "fcaPolicyId",
+          FcaPolicyArn: "fcaPolicyArn",
+          CreatedAt: "createdAt",
+          ExpectedEffectiveAt: "expectedEffectiveAt",
+        },
+      ),
+    ),
+  );
+
+export type CreateNetworkingFlexCostAllocationPolicyResult =
+  typeof CreateNetworkingFlexCostAllocationPolicyResult.Type;
+
 export const CreatePublicIpv4PoolResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        PoolId: Schema.optionalKey(Schema.String),
+      Struct({
+        PoolId: optionalKey(Schema_String),
       }),
       {
         PoolId: "poolId",
@@ -739,10 +817,10 @@ export const CreateRouteResult =
 export type CreateRouteResult = typeof CreateRouteResult.Type;
 
 export const CreateStoreImageTaskResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ObjectKey: Schema.optionalKey(Schema.String),
+      Struct({
+        ObjectKey: optionalKey(Schema_String),
       }),
       {
         ObjectKey: "objectKey",
@@ -761,10 +839,10 @@ export type DeleteCapacityManagerDataExportResult =
 
 export const DeleteEgressOnlyInternetGatewayResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReturnCode: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          ReturnCode: optionalKey(Schema_Boolean),
         }),
         {
           ReturnCode: "returnCode",
@@ -788,11 +866,11 @@ export type DeleteImageUsageReportResult =
   typeof DeleteImageUsageReportResult.Type;
 
 export const DeleteKeyPairResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Return: Schema.optionalKey(Schema.Boolean),
-        KeyPairId: Schema.optionalKey(Schema.String),
+      Struct({
+        Return: optionalKey(Schema_Boolean),
+        KeyPairId: optionalKey(Schema_String),
       }),
       {
         Return: "return",
@@ -804,11 +882,26 @@ export const DeleteKeyPairResult = /* @__PURE__ */ initializeSchema(() =>
 
 export type DeleteKeyPairResult = typeof DeleteKeyPairResult.Type;
 
-export const DeleteNatGatewayResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+export const DeleteMetricCategoryResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NatGatewayId: Schema.optionalKey(Schema.String),
+      Struct({
+        MetricCategoryId: optionalKey(Schema_String),
+      }),
+      {
+        MetricCategoryId: "metricCategoryId",
+      },
+    ),
+  ),
+);
+
+export type DeleteMetricCategoryResult = typeof DeleteMetricCategoryResult.Type;
+
+export const DeleteNatGatewayResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        NatGatewayId: optionalKey(Schema_String),
       }),
       {
         NatGatewayId: "natGatewayId",
@@ -821,10 +914,10 @@ export type DeleteNatGatewayResult = typeof DeleteNatGatewayResult.Type;
 
 export const DeleteNetworkInsightsAccessScopeResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAccessScopeId: Schema.optionalKey(Schema.String),
+        Struct({
+          NetworkInsightsAccessScopeId: optionalKey(Schema_String),
         }),
         {
           NetworkInsightsAccessScopeId: "networkInsightsAccessScopeId",
@@ -838,12 +931,10 @@ export type DeleteNetworkInsightsAccessScopeResult =
 
 export const DeleteNetworkInsightsAccessScopeAnalysisResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAccessScopeAnalysisId: Schema.optionalKey(
-            Schema.String,
-          ),
+        Struct({
+          NetworkInsightsAccessScopeAnalysisId: optionalKey(Schema_String),
         }),
         {
           NetworkInsightsAccessScopeAnalysisId:
@@ -858,10 +949,10 @@ export type DeleteNetworkInsightsAccessScopeAnalysisResult =
 
 export const DeleteNetworkInsightsAnalysisResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAnalysisId: Schema.optionalKey(Schema.String),
+        Struct({
+          NetworkInsightsAnalysisId: optionalKey(Schema_String),
         }),
         {
           NetworkInsightsAnalysisId: "networkInsightsAnalysisId",
@@ -875,10 +966,10 @@ export type DeleteNetworkInsightsAnalysisResult =
 
 export const DeleteNetworkInsightsPathResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsPathId: Schema.optionalKey(Schema.String),
+        Struct({
+          NetworkInsightsPathId: optionalKey(Schema_String),
         }),
         {
           NetworkInsightsPathId: "networkInsightsPathId",
@@ -897,10 +988,10 @@ export type DeleteNetworkInterfacePermissionResult =
   typeof DeleteNetworkInterfacePermissionResult.Type;
 
 export const DeletePublicIpv4PoolResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ReturnValue: Schema.optionalKey(Schema.Boolean),
+      Struct({
+        ReturnValue: optionalKey(Schema_Boolean),
       }),
       {
         ReturnValue: "returnValue",
@@ -912,11 +1003,11 @@ export const DeletePublicIpv4PoolResult = /* @__PURE__ */ initializeSchema(() =>
 export type DeletePublicIpv4PoolResult = typeof DeletePublicIpv4PoolResult.Type;
 
 export const DeleteSecurityGroupResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Return: Schema.optionalKey(Schema.Boolean),
-        GroupId: Schema.optionalKey(Schema.String),
+      Struct({
+        Return: optionalKey(Schema_Boolean),
+        GroupId: optionalKey(Schema_String),
       }),
       {
         Return: "return",
@@ -930,10 +1021,10 @@ export type DeleteSecurityGroupResult = typeof DeleteSecurityGroupResult.Type;
 
 export const DeleteTrafficMirrorFilterResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorFilterId: Schema.optionalKey(Schema.String),
+        Struct({
+          TrafficMirrorFilterId: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorFilterId: "trafficMirrorFilterId",
@@ -947,10 +1038,10 @@ export type DeleteTrafficMirrorFilterResult =
 
 export const DeleteTrafficMirrorFilterRuleResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorFilterRuleId: Schema.optionalKey(Schema.String),
+        Struct({
+          TrafficMirrorFilterRuleId: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorFilterRuleId: "trafficMirrorFilterRuleId",
@@ -964,10 +1055,10 @@ export type DeleteTrafficMirrorFilterRuleResult =
 
 export const DeleteTrafficMirrorSessionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorSessionId: Schema.optionalKey(Schema.String),
+        Struct({
+          TrafficMirrorSessionId: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorSessionId: "trafficMirrorSessionId",
@@ -981,10 +1072,10 @@ export type DeleteTrafficMirrorSessionResult =
 
 export const DeleteTrafficMirrorTargetResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorTargetId: Schema.optionalKey(Schema.String),
+        Struct({
+          TrafficMirrorTargetId: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorTargetId: "trafficMirrorTargetId",
@@ -1010,12 +1101,12 @@ export type DeleteVpnConcentratorResult =
 
 export const DeprovisionPublicIpv4PoolCidrResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          PoolId: Schema.optionalKey(Schema.String),
-          DeprovisionedAddresses: Schema.optionalKey(
-            awsXmlList(Schema.Array(Schema.String), "item"),
+        Struct({
+          PoolId: optionalKey(Schema_String),
+          DeprovisionedAddresses: optionalKey(
+            awsXmlList(Schema_Array(Schema_String), "item"),
           ),
         }),
         {
@@ -1041,10 +1132,10 @@ export type DetachImageWatermarkResult = typeof DetachImageWatermarkResult.Type;
 
 export const DisableAwsNetworkPerformanceMetricSubscriptionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Output: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          Output: optionalKey(Schema_Boolean),
         }),
         {
           Output: "output",
@@ -1056,12 +1147,24 @@ export const DisableAwsNetworkPerformanceMetricSubscriptionResult =
 export type DisableAwsNetworkPerformanceMetricSubscriptionResult =
   typeof DisableAwsNetworkPerformanceMetricSubscriptionResult.Type;
 
+export const DisableAwsOrganizationsFeatureResult =
+  AcceptCapacityReservationBillingOwnershipResult;
+
+export type DisableAwsOrganizationsFeatureResult =
+  typeof DisableAwsOrganizationsFeatureResult.Type;
+
+export const DisableAwsOrganizationsManagementResult =
+  AcceptCapacityReservationBillingOwnershipResult;
+
+export type DisableAwsOrganizationsManagementResult =
+  typeof DisableAwsOrganizationsManagementResult.Type;
+
 export const DisableEbsEncryptionByDefaultResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          EbsEncryptionByDefault: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          EbsEncryptionByDefault: optionalKey(Schema_Boolean),
         }),
         {
           EbsEncryptionByDefault: "ebsEncryptionByDefault",
@@ -1086,10 +1189,10 @@ export type DisableImageDeprecationResult =
 
 export const DisableImageDeregistrationProtectionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Return: Schema.optionalKey(Schema.String),
+        Struct({
+          Return: optionalKey(Schema_String),
         }),
         {
           Return: "return",
@@ -1103,10 +1206,10 @@ export type DisableImageDeregistrationProtectionResult =
 
 export const DisableIpamOrganizationAdminAccountResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Success: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          Success: optionalKey(Schema_Boolean),
         }),
         {
           Success: "success",
@@ -1125,10 +1228,10 @@ export type DisableIpamPolicyResult = typeof DisableIpamPolicyResult.Type;
 
 export const DisableSerialConsoleAccessResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SerialConsoleAccessEnabled: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          SerialConsoleAccessEnabled: optionalKey(Schema_Boolean),
         }),
         {
           SerialConsoleAccessEnabled: "serialConsoleAccessEnabled",
@@ -1164,13 +1267,18 @@ export const DisassociateEnclaveCertificateIamRoleResult =
 export type DisassociateEnclaveCertificateIamRoleResult =
   typeof DisassociateEnclaveCertificateIamRoleResult.Type;
 
+export const DisassociateKmsKeyIdResult =
+  AcceptCapacityReservationBillingOwnershipResult;
+
+export type DisassociateKmsKeyIdResult = typeof DisassociateKmsKeyIdResult.Type;
+
 export const DisassociateTrunkInterfaceResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Return: Schema.optionalKey(Schema.Boolean),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          Return: optionalKey(Schema_Boolean),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           Return: "return",
@@ -1188,6 +1296,18 @@ export const EnableAwsNetworkPerformanceMetricSubscriptionResult =
 
 export type EnableAwsNetworkPerformanceMetricSubscriptionResult =
   typeof EnableAwsNetworkPerformanceMetricSubscriptionResult.Type;
+
+export const EnableAwsOrganizationsFeatureResult =
+  AcceptCapacityReservationBillingOwnershipResult;
+
+export type EnableAwsOrganizationsFeatureResult =
+  typeof EnableAwsOrganizationsFeatureResult.Type;
+
+export const EnableAwsOrganizationsManagementResult =
+  AcceptCapacityReservationBillingOwnershipResult;
+
+export type EnableAwsOrganizationsManagementResult =
+  typeof EnableAwsOrganizationsManagementResult.Type;
 
 export const EnableEbsEncryptionByDefaultResult =
   DisableEbsEncryptionByDefaultResult;
@@ -1219,10 +1339,10 @@ export type EnableIpamOrganizationAdminAccountResult =
   typeof EnableIpamOrganizationAdminAccountResult.Type;
 
 export const EnableIpamPolicyResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        IpamPolicyId: Schema.optionalKey(Schema.String),
+      Struct({
+        IpamPolicyId: optionalKey(Schema_String),
       }),
       {
         IpamPolicyId: "ipamPolicyId",
@@ -1257,10 +1377,10 @@ export type EnableVpcClassicLinkDnsSupportResult =
 
 export const ExportClientVpnClientConfigurationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ClientConfiguration: Schema.optionalKey(Schema.String),
+        Struct({
+          ClientConfiguration: optionalKey(Schema_String),
         }),
         {
           ClientConfiguration: "clientConfiguration",
@@ -1274,10 +1394,10 @@ export type ExportClientVpnClientConfigurationResult =
 
 export const ExportTransitGatewayRoutesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          S3Location: Schema.optionalKey(Schema.String),
+        Struct({
+          S3Location: optionalKey(Schema_String),
         }),
         {
           S3Location: "s3Location",
@@ -1290,14 +1410,12 @@ export type ExportTransitGatewayRoutesResult =
   typeof ExportTransitGatewayRoutesResult.Type;
 
 export const GetConsoleOutputResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        InstanceId: Schema.optionalKey(Schema.String),
-        Timestamp: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
-        ),
-        Output: Schema.optionalKey(Schema.String),
+      Struct({
+        InstanceId: optionalKey(Schema_String),
+        Timestamp: optionalKey(Schema_String.annotate({ format: "date-time" })),
+        Output: optionalKey(Schema_String),
       }),
       {
         InstanceId: "instanceId",
@@ -1311,11 +1429,11 @@ export const GetConsoleOutputResult = /* @__PURE__ */ initializeSchema(() =>
 export type GetConsoleOutputResult = typeof GetConsoleOutputResult.Type;
 
 export const GetConsoleScreenshotResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ImageData: Schema.optionalKey(Schema.String),
-        InstanceId: Schema.optionalKey(Schema.String),
+      Struct({
+        ImageData: optionalKey(Schema_String),
+        InstanceId: optionalKey(Schema_String),
       }),
       {
         ImageData: "imageData",
@@ -1329,10 +1447,10 @@ export type GetConsoleScreenshotResult = typeof GetConsoleScreenshotResult.Type;
 
 export const GetEbsDefaultKmsKeyIdResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          KmsKeyId: Schema.optionalKey(Schema.String),
+        Struct({
+          KmsKeyId: optionalKey(Schema_String),
         }),
         {
           KmsKeyId: "kmsKeyId",
@@ -1346,10 +1464,10 @@ export type GetEbsDefaultKmsKeyIdResult =
 
 export const GetFlowLogsIntegrationTemplateResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Result: Schema.optionalKey(Schema.String),
+        Struct({
+          Result: optionalKey(Schema_String),
         }),
         {
           Result: "result",
@@ -1362,13 +1480,11 @@ export type GetFlowLogsIntegrationTemplateResult =
   typeof GetFlowLogsIntegrationTemplateResult.Type;
 
 export const GetInstanceUefiDataResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        InstanceId: Schema.optionalKey(Schema.String),
-        UefiData: Schema.optionalKey(
-          Schema.String.annotate({ format: "password" }),
-        ),
+      Struct({
+        InstanceId: optionalKey(Schema_String),
+        UefiData: optionalKey(Schema_String.annotate({ format: "password" })),
       }),
       {
         InstanceId: "instanceId",
@@ -1381,15 +1497,13 @@ export const GetInstanceUefiDataResult = /* @__PURE__ */ initializeSchema(() =>
 export type GetInstanceUefiDataResult = typeof GetInstanceUefiDataResult.Type;
 
 export const GetPasswordDataResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        InstanceId: Schema.optionalKey(Schema.String),
-        Timestamp: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
-        ),
-        PasswordData: Schema.optionalKey(
-          Schema.String.annotate({ format: "password" }),
+      Struct({
+        InstanceId: optionalKey(Schema_String),
+        Timestamp: optionalKey(Schema_String.annotate({ format: "date-time" })),
+        PasswordData: optionalKey(
+          Schema_String.annotate({ format: "password" }),
         ),
       }),
       {
@@ -1405,11 +1519,11 @@ export type GetPasswordDataResult = typeof GetPasswordDataResult.Type;
 
 export const GetVerifiedAccessEndpointPolicyResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          PolicyEnabled: Schema.optionalKey(Schema.Boolean),
-          PolicyDocument: Schema.optionalKey(Schema.String),
+        Struct({
+          PolicyEnabled: optionalKey(Schema_Boolean),
+          PolicyDocument: optionalKey(Schema_String),
         }),
         {
           PolicyEnabled: "policyEnabled",
@@ -1430,11 +1544,11 @@ export type GetVerifiedAccessGroupPolicyResult =
 
 export const GetVpnConnectionDeviceSampleConfigurationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpnConnectionDeviceSampleConfiguration: Schema.optionalKey(
-            Schema.String.annotate({ format: "password" }),
+        Struct({
+          VpnConnectionDeviceSampleConfiguration: optionalKey(
+            Schema_String.annotate({ format: "password" }),
           ),
         }),
         {
@@ -1506,6 +1620,49 @@ export const ModifyInstancePlacementResult =
 export type ModifyInstancePlacementResult =
   typeof ModifyInstancePlacementResult.Type;
 
+export const ModifyNetworkingFlexCostAllocationPolicyResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          FcaPolicyId: optionalKey(
+            Schema_String.check(
+              isMinCodePoints(22),
+              isMaxCodePoints(22),
+              schemaPattern,
+            ),
+          ),
+          UpdatedAt: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
+          ),
+          Version: optionalKey(
+            Schema_Number.check(
+              Schema_isFinite(),
+              isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              isLessThanOrEqualTo(2147483647).annotate({
+                expected: "a value less than or equal to 2147483647",
+              }),
+            ),
+          ),
+          VersionExpectedEffectiveAt: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
+          ),
+        }),
+        {
+          FcaPolicyId: "fcaPolicyId",
+          UpdatedAt: "updatedAt",
+          Version: "version",
+          VersionExpectedEffectiveAt: "versionExpectedEffectiveAt",
+        },
+      ),
+    ),
+  );
+
+export type ModifyNetworkingFlexCostAllocationPolicyResult =
+  typeof ModifyNetworkingFlexCostAllocationPolicyResult.Type;
+
 export const ModifyPrivateDnsNameOptionsResult =
   AcceptCapacityReservationBillingOwnershipResult;
 
@@ -1514,10 +1671,10 @@ export type ModifyPrivateDnsNameOptionsResult =
 
 export const ModifyPublicIpDnsNameOptionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Successful: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          Successful: optionalKey(Schema_Boolean),
         }),
         {
           Successful: "successful",
@@ -1531,10 +1688,10 @@ export type ModifyPublicIpDnsNameOptionsResult =
 
 export const ModifyReservedInstancesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReservedInstancesModificationId: Schema.optionalKey(Schema.String),
+        Struct({
+          ReservedInstancesModificationId: optionalKey(Schema_String),
         }),
         {
           ReservedInstancesModificationId: "reservedInstancesModificationId",
@@ -1553,12 +1710,12 @@ export type ModifySecurityGroupRulesResult =
   typeof ModifySecurityGroupRulesResult.Type;
 
 export const ModifySnapshotTierResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        SnapshotId: Schema.optionalKey(Schema.String),
-        TieringStartTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+      Struct({
+        SnapshotId: optionalKey(Schema_String),
+        TieringStartTime: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
       }),
       {
@@ -1584,10 +1741,10 @@ export type ModifyVpcEndpointResult = typeof ModifyVpcEndpointResult.Type;
 
 export const ModifyVpcEndpointConnectionNotificationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReturnValue: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          ReturnValue: optionalKey(Schema_Boolean),
         }),
         {
           ReturnValue: "return",
@@ -1618,10 +1775,10 @@ export type ModifyVpcTenancyResult = typeof ModifyVpcTenancyResult.Type;
 
 export const PurchaseReservedInstancesOfferingResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReservedInstancesId: Schema.optionalKey(Schema.String),
+        Struct({
+          ReservedInstancesId: optionalKey(Schema_String),
         }),
         {
           ReservedInstancesId: "reservedInstancesId",
@@ -1669,10 +1826,10 @@ export type ReplaceImageInstanceTypeSpecificationResult =
 
 export const ReplaceNetworkAclAssociationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NewAssociationId: Schema.optionalKey(Schema.String),
+        Struct({
+          NewAssociationId: optionalKey(Schema_String),
         }),
         {
           NewAssociationId: "newAssociationId",
@@ -1690,10 +1847,10 @@ export const ReplaceVpnTunnelResult =
 export type ReplaceVpnTunnelResult = typeof ReplaceVpnTunnelResult.Type;
 
 export const RequestSpotFleetResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        SpotFleetRequestId: Schema.optionalKey(Schema.String),
+      Struct({
+        SpotFleetRequestId: optionalKey(Schema_String),
       }),
       {
         SpotFleetRequestId: "spotFleetRequestId",
@@ -1722,17 +1879,15 @@ export type RestoreImageFromRecycleBinResult =
   typeof RestoreImageFromRecycleBinResult.Type;
 
 export const RestoreSnapshotTierResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        SnapshotId: Schema.optionalKey(Schema.String),
-        RestoreStartTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+      Struct({
+        SnapshotId: optionalKey(Schema_String),
+        RestoreStartTime: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
-        RestoreDuration: Schema.optionalKey(
-          Schema.Number.check(Schema.isFinite()),
-        ),
-        IsPermanentRestore: Schema.optionalKey(Schema.Boolean),
+        RestoreDuration: optionalKey(Schema_Number.check(Schema_isFinite())),
+        IsPermanentRestore: optionalKey(Schema_Boolean),
       }),
       {
         SnapshotId: "snapshotId",
@@ -1754,11 +1909,11 @@ export type RestoreVolumeFromRecycleBinResult =
 
 export const RunScheduledInstancesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceIdSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(Schema.String), "item"),
+        Struct({
+          InstanceIdSet: optionalKey(
+            awsXmlList(Schema_Array(Schema_String), "item"),
           ),
         }),
         {
@@ -1785,15 +1940,15 @@ export type StartVpcEndpointServicePrivateDnsVerificationResult =
 
 export const UnassignIpv6AddressesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInterfaceId: Schema.optionalKey(Schema.String),
-          UnassignedIpv6Addresses: Schema.optionalKey(
-            awsXmlList(Schema.Array(Schema.String), "item"),
+        Struct({
+          NetworkInterfaceId: optionalKey(Schema_String),
+          UnassignedIpv6Addresses: optionalKey(
+            awsXmlList(Schema_Array(Schema_String), "item"),
           ),
-          UnassignedIpv6Prefixes: Schema.optionalKey(
-            awsXmlList(Schema.Array(Schema.String), "item"),
+          UnassignedIpv6Prefixes: optionalKey(
+            awsXmlList(Schema_Array(Schema_String), "item"),
           ),
         }),
         {
@@ -1809,10 +1964,10 @@ export type UnassignIpv6AddressesResult =
   typeof UnassignIpv6AddressesResult.Type;
 
 export const UnlockSnapshotResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        SnapshotId: Schema.optionalKey(Schema.String),
+      Struct({
+        SnapshotId: optionalKey(Schema_String),
       }),
       {
         SnapshotId: "snapshotId",
@@ -1837,10 +1992,10 @@ export type UpdateSecurityGroupRuleDescriptionsIngressResult =
 
 export const ValidateSecurityGroupQuotasForInterfaceResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Valid: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          Valid: optionalKey(Schema_Boolean),
         }),
         {
           Valid: "valid",
@@ -1853,17 +2008,17 @@ export type ValidateSecurityGroupQuotasForInterfaceResult =
   typeof ValidateSecurityGroupQuotasForInterfaceResult.Type;
 
 export const AllocateAddressResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        AllocationId: Schema.optionalKey(Schema.String),
-        PublicIpv4Pool: Schema.optionalKey(Schema.String),
-        NetworkBorderGroup: Schema.optionalKey(Schema.String),
-        Domain: Schema.optionalKey(DomainType),
-        CustomerOwnedIp: Schema.optionalKey(Schema.String),
-        CustomerOwnedIpv4Pool: Schema.optionalKey(Schema.String),
-        CarrierIp: Schema.optionalKey(Schema.String),
-        PublicIp: Schema.optionalKey(Schema.String),
+      Struct({
+        AllocationId: optionalKey(Schema_String),
+        PublicIpv4Pool: optionalKey(Schema_String),
+        NetworkBorderGroup: optionalKey(Schema_String),
+        Domain: optionalKey(DomainType),
+        CustomerOwnedIp: optionalKey(Schema_String),
+        CustomerOwnedIpv4Pool: optionalKey(Schema_String),
+        CarrierIp: optionalKey(Schema_String),
+        PublicIp: optionalKey(Schema_String),
       }),
       {
         AllocationId: "allocationId",
@@ -1883,15 +2038,15 @@ export type AllocateAddressResult = typeof AllocateAddressResult.Type;
 
 export const AssignPrivateIpAddressesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInterfaceId: Schema.optionalKey(Schema.String),
-          AssignedPrivateIpAddresses: Schema.optionalKey(
-            awsXmlList(Schema.Array(AssignedPrivateIpAddress), "item"),
+        Struct({
+          NetworkInterfaceId: optionalKey(Schema_String),
+          AssignedPrivateIpAddresses: optionalKey(
+            awsXmlList(Schema_Array(AssignedPrivateIpAddress), "item"),
           ),
-          AssignedIpv4Prefixes: Schema.optionalKey(
-            awsXmlList(Schema.Array(Ipv4PrefixSpecification), "item"),
+          AssignedIpv4Prefixes: optionalKey(
+            awsXmlList(Schema_Array(Ipv4PrefixSpecification), "item"),
           ),
         }),
         {
@@ -1908,18 +2063,18 @@ export type AssignPrivateIpAddressesResult =
 
 export const AssociateApplicationStatusCheckResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SuccessfulResults: Schema.optionalKey(
+        Struct({
+          SuccessfulResults: optionalKey(
             awsXmlList(
-              Schema.Array(SuccessfulAssociationResponseObject),
+              Schema_Array(SuccessfulAssociationResponseObject),
               "item",
             ),
           ),
-          UnsuccessfulResults: Schema.optionalKey(
+          UnsuccessfulResults: optionalKey(
             awsXmlList(
-              Schema.Array(UnsuccessfulAssociationResponseObject),
+              Schema_Array(UnsuccessfulAssociationResponseObject),
               "item",
             ),
           ),
@@ -1941,12 +2096,82 @@ export const DisassociateApplicationStatusCheckResult =
 export type DisassociateApplicationStatusCheckResult =
   typeof DisassociateApplicationStatusCheckResult.Type;
 
+export const DeleteNetworkingFlexCostAllocationPoliciesResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          Successful: optionalKey(
+            awsXmlList(
+              Schema_Array(
+                Schema_String.check(
+                  isMinCodePoints(22),
+                  isMaxCodePoints(22),
+                  schemaPattern,
+                ),
+              ).check(isMinLength(1), isMaxLength(50)),
+              "item",
+            ),
+          ),
+          Failed: optionalKey(
+            awsXmlList(
+              Schema_Array(FlexCostAllocationOperationFailure),
+              "item",
+            ),
+          ),
+        }),
+        {
+          Successful: "successful",
+          Failed: "failed",
+        },
+      ),
+    ),
+  );
+
+export type DeleteNetworkingFlexCostAllocationPoliciesResult =
+  typeof DeleteNetworkingFlexCostAllocationPoliciesResult.Type;
+
+export const DisassociateNetworkingFlexCostAllocationPolicyResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          FcaPolicyDisassociations: optionalKey(
+            awsXmlList(
+              Schema_Array(
+                Schema_String.check(
+                  isMinCodePoints(27),
+                  isMaxCodePoints(27),
+                  schemaPattern_2,
+                ),
+              ).check(isMinLength(1), isMaxLength(1000)),
+              "item",
+            ),
+          ),
+          FcaPolicyDisassociationFailures: optionalKey(
+            awsXmlList(
+              Schema_Array(FlexCostAllocationOperationFailure),
+              "item",
+            ),
+          ),
+        }),
+        {
+          FcaPolicyDisassociations: "fcaPolicyDisassociations",
+          FcaPolicyDisassociationFailures: "fcaPolicyDisassociationFailures",
+        },
+      ),
+    ),
+  );
+
+export type DisassociateNetworkingFlexCostAllocationPolicyResult =
+  typeof DisassociateNetworkingFlexCostAllocationPolicyResult.Type;
+
 export const AssociateSecurityGroupVpcResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          State: Schema.optionalKey(SecurityGroupVpcAssociationState),
+        Struct({
+          State: optionalKey(SecurityGroupVpcAssociationState),
         }),
         {
           State: "state",
@@ -1965,21 +2190,22 @@ export type DisassociateSecurityGroupVpcResult =
   typeof DisassociateSecurityGroupVpcResult.Type;
 
 export const VolumeAttachment1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-        AssociatedResource: Schema.optionalKey(Schema.String),
-        InstanceOwningService: Schema.optionalKey(Schema.String),
-        EbsCardIndex: Schema.optionalKey(
-          Schema.Number.check(Schema.isFinite()),
-        ),
-        VolumeId: Schema.optionalKey(Schema.String),
-        InstanceId: Schema.optionalKey(Schema.String),
-        Device: Schema.optionalKey(Schema.String),
-        State: Schema.optionalKey(VolumeAttachmentState),
-        AttachTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+      Struct({
+        DeleteOnTermination: optionalKey(Schema_Boolean),
+        AssociatedResource: optionalKey(Schema_String),
+        InstanceOwningService: optionalKey(Schema_String),
+        EbsCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+        AvailabilityZone: optionalKey(Schema_String),
+        AvailabilityZoneId: optionalKey(Schema_String),
+        TrimState: optionalKey(TrimState),
+        VolumeId: optionalKey(Schema_String),
+        InstanceId: optionalKey(Schema_String),
+        Device: optionalKey(Schema_String),
+        State: optionalKey(VolumeAttachmentState),
+        AttachTime: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
       }),
       {
@@ -1987,6 +2213,9 @@ export const VolumeAttachment1 = /* @__PURE__ */ initializeSchema(() =>
         AssociatedResource: "associatedResource",
         InstanceOwningService: "instanceOwningService",
         EbsCardIndex: "ebsCardIndex",
+        AvailabilityZone: "availabilityZone",
+        AvailabilityZoneId: "availabilityZoneId",
+        TrimState: "trimState",
         VolumeId: "volumeId",
         InstanceId: "instanceId",
         Device: "device",
@@ -2000,11 +2229,11 @@ export const VolumeAttachment1 = /* @__PURE__ */ initializeSchema(() =>
 export type VolumeAttachment1 = typeof VolumeAttachment1.Type;
 
 export const CopySnapshotResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
-        SnapshotId: Schema.optionalKey(Schema.String),
+      Struct({
+        Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
+        SnapshotId: optionalKey(Schema_String),
       }),
       {
         Tags: "tagSet",
@@ -2017,15 +2246,15 @@ export const CopySnapshotResult = /* @__PURE__ */ initializeSchema(() =>
 export type CopySnapshotResult = typeof CopySnapshotResult.Type;
 
 export const KeyPair = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        KeyPairId: Schema.optionalKey(Schema.String),
-        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
-        KeyName: Schema.optionalKey(Schema.String),
-        KeyFingerprint: Schema.optionalKey(Schema.String),
-        KeyMaterial: Schema.optionalKey(
-          Schema.String.annotate({ format: "password" }),
+      Struct({
+        KeyPairId: optionalKey(Schema_String),
+        Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
+        KeyName: optionalKey(Schema_String),
+        KeyFingerprint: optionalKey(Schema_String),
+        KeyMaterial: optionalKey(
+          Schema_String.annotate({ format: "password" }),
         ),
       }),
       {
@@ -2042,17 +2271,19 @@ export const KeyPair = /* @__PURE__ */ initializeSchema(() =>
 export type KeyPair = typeof KeyPair.Type;
 
 export const CreateSecurityGroupResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        GroupId: Schema.optionalKey(Schema.String),
-        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
-        SecurityGroupArn: Schema.optionalKey(Schema.String),
+      Struct({
+        GroupId: optionalKey(Schema_String),
+        Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
+        SecurityGroupArn: optionalKey(Schema_String),
+        MaxRules: optionalKey(Schema_Number.check(Schema_isFinite())),
       }),
       {
         GroupId: "groupId",
         Tags: "tagSet",
         SecurityGroupArn: "securityGroupArn",
+        MaxRules: "maxRules",
       },
     ),
   ),
@@ -2061,13 +2292,13 @@ export const CreateSecurityGroupResult = /* @__PURE__ */ initializeSchema(() =>
 export type CreateSecurityGroupResult = typeof CreateSecurityGroupResult.Type;
 
 export const ImportKeyPairResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        KeyFingerprint: Schema.optionalKey(Schema.String),
-        KeyName: Schema.optionalKey(Schema.String),
-        KeyPairId: Schema.optionalKey(Schema.String),
-        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+      Struct({
+        KeyFingerprint: optionalKey(Schema_String),
+        KeyName: optionalKey(Schema_String),
+        KeyPairId: optionalKey(Schema_String),
+        Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
       }),
       {
         KeyFingerprint: "keyFingerprint",
@@ -2082,10 +2313,10 @@ export const ImportKeyPairResult = /* @__PURE__ */ initializeSchema(() =>
 export type ImportKeyPairResult = typeof ImportKeyPairResult.Type;
 
 export const CreateCoipCidrResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        CoipCidr: Schema.optionalKey(CoipCidr),
+      Struct({
+        CoipCidr: optionalKey(CoipCidr),
       }),
       {
         CoipCidr: "coipCidr",
@@ -2102,17 +2333,15 @@ export type DeleteCoipCidrResult = typeof DeleteCoipCidrResult.Type;
 
 export const CreateInterruptibleCapacityReservationAllocationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SourceCapacityReservationId: Schema.optionalKey(Schema.String),
-          TargetInstanceCount: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
+        Struct({
+          SourceCapacityReservationId: optionalKey(Schema_String),
+          TargetInstanceCount: optionalKey(
+            Schema_Number.check(Schema_isFinite()),
           ),
-          Status: Schema.optionalKey(
-            InterruptibleCapacityReservationAllocationStatus,
-          ),
-          InterruptionType: Schema.optionalKey(InterruptionType),
+          Status: optionalKey(InterruptibleCapacityReservationAllocationStatus),
+          InterruptionType: optionalKey(InterruptionType),
         }),
         {
           SourceCapacityReservationId: "sourceCapacityReservationId",
@@ -2129,21 +2358,17 @@ export type CreateInterruptibleCapacityReservationAllocationResult =
 
 export const UpdateInterruptibleCapacityReservationAllocationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InterruptibleCapacityReservationId: Schema.optionalKey(Schema.String),
-          SourceCapacityReservationId: Schema.optionalKey(Schema.String),
-          InstanceCount: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
+        Struct({
+          InterruptibleCapacityReservationId: optionalKey(Schema_String),
+          SourceCapacityReservationId: optionalKey(Schema_String),
+          InstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+          TargetInstanceCount: optionalKey(
+            Schema_Number.check(Schema_isFinite()),
           ),
-          TargetInstanceCount: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
-          ),
-          Status: Schema.optionalKey(
-            InterruptibleCapacityReservationAllocationStatus,
-          ),
-          InterruptionType: Schema.optionalKey(InterruptionType),
+          Status: optionalKey(InterruptibleCapacityReservationAllocationStatus),
+          InterruptionType: optionalKey(InterruptionType),
         }),
         {
           InterruptibleCapacityReservationId:
@@ -2163,11 +2388,11 @@ export type UpdateInterruptibleCapacityReservationAllocationResult =
 
 export const GetEbsEncryptionByDefaultResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          EbsEncryptionByDefault: Schema.optionalKey(Schema.Boolean),
-          SseType: Schema.optionalKey(SSEType),
+        Struct({
+          EbsEncryptionByDefault: optionalKey(Schema_Boolean),
+          SseType: optionalKey(SSEType),
         }),
         {
           EbsEncryptionByDefault: "ebsEncryptionByDefault",
@@ -2181,42 +2406,43 @@ export type GetEbsEncryptionByDefaultResult =
   typeof GetEbsEncryptionByDefaultResult.Type;
 
 export const Snapshot1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        OwnerAlias: Schema.optionalKey(Schema.String),
-        OutpostArn: Schema.optionalKey(Schema.String),
-        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
-        StorageTier: Schema.optionalKey(StorageTier),
-        RestoreExpiryTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+      Struct({
+        OwnerAlias: optionalKey(Schema_String),
+        OutpostArn: optionalKey(Schema_String),
+        Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
+        StorageTier: optionalKey(StorageTier),
+        RestoreExpiryTime: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
-        SseType: Schema.optionalKey(SSEType),
-        AvailabilityZone: Schema.optionalKey(Schema.String),
-        TransferType: Schema.optionalKey(TransferType),
-        CompletionDurationMinutes: Schema.optionalKey(
-          Schema.Number.check(Schema.isFinite()),
+        SseType: optionalKey(SSEType),
+        AvailabilityZone: optionalKey(Schema_String),
+        TransferType: optionalKey(TransferType),
+        CompletionDurationMinutes: optionalKey(
+          Schema_Number.check(Schema_isFinite()),
         ),
-        CompletionTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+        CompletionTime: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
-        FullSnapshotSizeInBytes: Schema.optionalKey(
-          Schema.Number.check(Schema.isFinite()),
+        FullSnapshotSizeInBytes: optionalKey(
+          Schema_Number.check(Schema_isFinite()),
         ),
-        SnapshotId: Schema.optionalKey(Schema.String),
-        VolumeId: Schema.optionalKey(Schema.String),
-        State: Schema.optionalKey(SnapshotState),
-        StateMessage: Schema.optionalKey(Schema.String),
-        StartTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+        AssociatedKmsKeys: optionalKey(
+          awsXmlList(Schema_Array(AssociatedKmsKey), "item"),
         ),
-        Progress: Schema.optionalKey(Schema.String),
-        OwnerId: Schema.optionalKey(Schema.String),
-        Description: Schema.optionalKey(Schema.String),
-        VolumeSize: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-        Encrypted: Schema.optionalKey(Schema.Boolean),
-        KmsKeyId: Schema.optionalKey(Schema.String),
-        DataEncryptionKeyId: Schema.optionalKey(Schema.String),
+        SnapshotId: optionalKey(Schema_String),
+        VolumeId: optionalKey(Schema_String),
+        State: optionalKey(SnapshotState),
+        StateMessage: optionalKey(Schema_String),
+        StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+        Progress: optionalKey(Schema_String),
+        OwnerId: optionalKey(Schema_String),
+        Description: optionalKey(Schema_String),
+        VolumeSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Encrypted: optionalKey(Schema_Boolean),
+        KmsKeyId: optionalKey(Schema_String),
+        DataEncryptionKeyId: optionalKey(Schema_String),
       }),
       {
         OwnerAlias: "ownerAlias",
@@ -2230,6 +2456,7 @@ export const Snapshot1 = /* @__PURE__ */ initializeSchema(() =>
         CompletionDurationMinutes: "completionDurationMinutes",
         CompletionTime: "completionTime",
         FullSnapshotSizeInBytes: "fullSnapshotSizeInBytes",
+        AssociatedKmsKeys: "associatedKmsKeySet",
         SnapshotId: "snapshotId",
         VolumeId: "volumeId",
         State: "status",
@@ -2251,24 +2478,22 @@ export type Snapshot1 = typeof Snapshot1.Type;
 
 export const RestoreSnapshotFromRecycleBinResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SnapshotId: Schema.optionalKey(Schema.String),
-          OutpostArn: Schema.optionalKey(Schema.String),
-          Description: Schema.optionalKey(Schema.String),
-          Encrypted: Schema.optionalKey(Schema.Boolean),
-          OwnerId: Schema.optionalKey(Schema.String),
-          Progress: Schema.optionalKey(Schema.String),
-          StartTime: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+        Struct({
+          SnapshotId: optionalKey(Schema_String),
+          OutpostArn: optionalKey(Schema_String),
+          Description: optionalKey(Schema_String),
+          Encrypted: optionalKey(Schema_Boolean),
+          OwnerId: optionalKey(Schema_String),
+          Progress: optionalKey(Schema_String),
+          StartTime: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
           ),
-          State: Schema.optionalKey(SnapshotState),
-          VolumeId: Schema.optionalKey(Schema.String),
-          VolumeSize: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
-          ),
-          SseType: Schema.optionalKey(SSEType),
+          State: optionalKey(SnapshotState),
+          VolumeId: optionalKey(Schema_String),
+          VolumeSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+          SseType: optionalKey(SSEType),
         }),
         {
           SnapshotId: "snapshotId",
@@ -2292,10 +2517,10 @@ export type RestoreSnapshotFromRecycleBinResult =
 
 export const DeleteClientVpnEndpointAuthorizationPolicyResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Status: Schema.optionalKey(ClientVpnAuthorizationPolicyStatus),
+        Struct({
+          Status: optionalKey(ClientVpnAuthorizationPolicyStatus),
         }),
         {
           Status: "status",
@@ -2315,12 +2540,10 @@ export type ModifyClientVpnEndpointAuthorizationPolicyResult =
 
 export const DeregisterInstanceEventNotificationAttributesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceTagAttribute: Schema.optionalKey(
-            InstanceTagNotificationAttribute,
-          ),
+        Struct({
+          InstanceTagAttribute: optionalKey(InstanceTagNotificationAttribute),
         }),
         {
           InstanceTagAttribute: "instanceTagAttribute",
@@ -2346,10 +2569,10 @@ export type RegisterInstanceEventNotificationAttributesResult =
 
 export const DeregisterTransitGatewayMulticastGroupMembersResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          DeregisteredMulticastGroupMembers: Schema.optionalKey(
+        Struct({
+          DeregisteredMulticastGroupMembers: optionalKey(
             TransitGatewayMulticastDeregisteredGroupMembers,
           ),
         }),
@@ -2366,10 +2589,10 @@ export type DeregisterTransitGatewayMulticastGroupMembersResult =
 
 export const DeregisterTransitGatewayMulticastGroupSourcesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          DeregisteredMulticastGroupSources: Schema.optionalKey(
+        Struct({
+          DeregisteredMulticastGroupSources: optionalKey(
             TransitGatewayMulticastDeregisteredGroupSources,
           ),
         }),
@@ -2386,13 +2609,11 @@ export type DeregisterTransitGatewayMulticastGroupSourcesResult =
 
 export const DescribeAggregateIdFormatResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          UseLongIdsAggregated: Schema.optionalKey(Schema.Boolean),
-          Statuses: Schema.optionalKey(
-            awsXmlList(Schema.Array(IdFormat), "item"),
-          ),
+        Struct({
+          UseLongIdsAggregated: optionalKey(Schema_Boolean),
+          Statuses: optionalKey(awsXmlList(Schema_Array(IdFormat), "item")),
         }),
         {
           UseLongIdsAggregated: "useLongIdsAggregated",
@@ -2406,12 +2627,10 @@ export type DescribeAggregateIdFormatResult =
   typeof DescribeAggregateIdFormatResult.Type;
 
 export const DescribeIdFormatResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Statuses: Schema.optionalKey(
-          awsXmlList(Schema.Array(IdFormat), "item"),
-        ),
+      Struct({
+        Statuses: optionalKey(awsXmlList(Schema_Array(IdFormat), "item")),
       }),
       {
         Statuses: "statusSet",
@@ -2429,12 +2648,12 @@ export type DescribeIdentityIdFormatResult =
 
 export const DescribeCapacityReservationTopologyResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          CapacityReservations: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityReservationTopology), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          CapacityReservations: optionalKey(
+            awsXmlList(Schema_Array(CapacityReservationTopology), "item"),
           ),
         }),
         {
@@ -2450,12 +2669,12 @@ export type DescribeCapacityReservationTopologyResult =
 
 export const DescribeImageUsageReportEntriesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          ImageUsageReportEntries: Schema.optionalKey(
-            awsXmlList(Schema.Array(ImageUsageReportEntry), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          ImageUsageReportEntries: optionalKey(
+            awsXmlList(Schema_Array(ImageUsageReportEntry), "item"),
           ),
         }),
         {
@@ -2470,15 +2689,13 @@ export type DescribeImageUsageReportEntriesResult =
   typeof DescribeImageUsageReportEntriesResult.Type;
 
 export const DescribeVpcAttributeResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        EnableDnsHostnames: Schema.optionalKey(AttributeBooleanValue),
-        EnableDnsSupport: Schema.optionalKey(AttributeBooleanValue),
-        EnableNetworkAddressUsageMetrics: Schema.optionalKey(
-          AttributeBooleanValue,
-        ),
-        VpcId: Schema.optionalKey(Schema.String),
+      Struct({
+        EnableDnsHostnames: optionalKey(AttributeBooleanValue),
+        EnableDnsSupport: optionalKey(AttributeBooleanValue),
+        EnableNetworkAddressUsageMetrics: optionalKey(AttributeBooleanValue),
+        VpcId: optionalKey(Schema_String),
       }),
       {
         EnableDnsHostnames: "enableDnsHostnames",
@@ -2494,13 +2711,13 @@ export type DescribeVpcAttributeResult = typeof DescribeVpcAttributeResult.Type;
 
 export const DescribeInstanceCreditSpecificationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceCreditSpecifications: Schema.optionalKey(
-            awsXmlList(Schema.Array(InstanceCreditSpecification), "item"),
+        Struct({
+          InstanceCreditSpecifications: optionalKey(
+            awsXmlList(Schema_Array(InstanceCreditSpecification), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InstanceCreditSpecifications: "instanceCreditSpecificationSet",
@@ -2515,13 +2732,13 @@ export type DescribeInstanceCreditSpecificationsResult =
 
 export const DescribeInstanceTopologyResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Instances: Schema.optionalKey(
-            awsXmlList(Schema.Array(InstanceTopology), "item"),
+        Struct({
+          Instances: optionalKey(
+            awsXmlList(Schema_Array(InstanceTopology), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Instances: "instanceSet",
@@ -2535,11 +2752,11 @@ export type DescribeInstanceTopologyResult =
   typeof DescribeInstanceTopologyResult.Type;
 
 export const DescribeMacHostsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        MacHosts: Schema.optionalKey(awsXmlList(Schema.Array(MacHost), "item")),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        MacHosts: optionalKey(awsXmlList(Schema_Array(MacHost), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         MacHosts: "macHostSet",
@@ -2552,13 +2769,11 @@ export const DescribeMacHostsResult = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeMacHostsResult = typeof DescribeMacHostsResult.Type;
 
 export const DescribePrefixListsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        PrefixLists: Schema.optionalKey(
-          awsXmlList(Schema.Array(PrefixList), "item"),
-        ),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        PrefixLists: optionalKey(awsXmlList(Schema_Array(PrefixList), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -2572,11 +2787,11 @@ export type DescribePrefixListsResult = typeof DescribePrefixListsResult.Type;
 
 export const DescribeSecurityGroupReferencesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SecurityGroupReferenceSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(SecurityGroupReference), "item"),
+        Struct({
+          SecurityGroupReferenceSet: optionalKey(
+            awsXmlList(Schema_Array(SecurityGroupReference), "item"),
           ),
         }),
         {
@@ -2591,13 +2806,13 @@ export type DescribeSecurityGroupReferencesResult =
 
 export const DescribeStoreImageTasksResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          StoreImageTaskResults: Schema.optionalKey(
-            awsXmlList(Schema.Array(StoreImageTaskResult), "item"),
+        Struct({
+          StoreImageTaskResults: optionalKey(
+            awsXmlList(Schema_Array(StoreImageTaskResult), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           StoreImageTaskResults: "storeImageTaskResultSet",
@@ -2612,17 +2827,14 @@ export type DescribeStoreImageTasksResult =
 
 export const DescribeVpcClassicLinkDnsSupportResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(
-            Schema.String.check(
-              Schema.isMinLength(1),
-              Schema.isMaxCodePoints(1024),
-            ),
+        Struct({
+          NextToken: optionalKey(
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
-          Vpcs: Schema.optionalKey(
-            awsXmlList(Schema.Array(ClassicLinkDnsSupport), "item"),
+          Vpcs: optionalKey(
+            awsXmlList(Schema_Array(ClassicLinkDnsSupport), "item"),
           ),
         }),
         {
@@ -2638,10 +2850,10 @@ export type DescribeVpcClassicLinkDnsSupportResult =
 
 export const DisableAllowedImagesSettingsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AllowedImagesSettingsState: Schema.optionalKey(
+        Struct({
+          AllowedImagesSettingsState: optionalKey(
             AllowedImagesSettingsDisabledState,
           ),
         }),
@@ -2657,18 +2869,18 @@ export type DisableAllowedImagesSettingsResult =
 
 export const DisableApplicationStatusCheckSuppressionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SuccessfulResults: Schema.optionalKey(
+        Struct({
+          SuccessfulResults: optionalKey(
             awsXmlList(
-              Schema.Array(SuccessfulSuppressionResponseObject),
+              Schema_Array(SuccessfulSuppressionResponseObject),
               "item",
             ),
           ),
-          UnsuccessfulResults: Schema.optionalKey(
+          UnsuccessfulResults: optionalKey(
             awsXmlList(
-              Schema.Array(UnsuccessfulSuppressionResponseObject),
+              Schema_Array(UnsuccessfulSuppressionResponseObject),
               "item",
             ),
           ),
@@ -2692,11 +2904,11 @@ export type EnableApplicationStatusCheckSuppressionResult =
 
 export const DisableCapacityManagerResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityManagerStatus: Schema.optionalKey(CapacityManagerStatus),
-          OrganizationsAccess: Schema.optionalKey(Schema.Boolean),
+        Struct({
+          CapacityManagerStatus: optionalKey(CapacityManagerStatus),
+          OrganizationsAccess: optionalKey(Schema_Boolean),
         }),
         {
           CapacityManagerStatus: "capacityManagerStatus",
@@ -2721,25 +2933,25 @@ export type UpdateCapacityManagerOrganizationsAccessResult =
   typeof UpdateCapacityManagerOrganizationsAccessResult.Type;
 
 export const DisableFastLaunchResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ImageId: Schema.optionalKey(Schema.String),
-        ResourceType: Schema.optionalKey(FastLaunchResourceType),
-        SnapshotConfiguration: Schema.optionalKey(
+      Struct({
+        ImageId: optionalKey(Schema_String),
+        ResourceType: optionalKey(FastLaunchResourceType),
+        SnapshotConfiguration: optionalKey(
           FastLaunchSnapshotConfigurationResponse,
         ),
-        LaunchTemplate: Schema.optionalKey(
+        LaunchTemplate: optionalKey(
           FastLaunchLaunchTemplateSpecificationResponse,
         ),
-        MaxParallelLaunches: Schema.optionalKey(
-          Schema.Number.check(Schema.isFinite()),
+        MaxParallelLaunches: optionalKey(
+          Schema_Number.check(Schema_isFinite()),
         ),
-        OwnerId: Schema.optionalKey(Schema.String),
-        State: Schema.optionalKey(FastLaunchStateCode),
-        StateTransitionReason: Schema.optionalKey(Schema.String),
-        StateTransitionTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+        OwnerId: optionalKey(Schema_String),
+        State: optionalKey(FastLaunchStateCode),
+        StateTransitionReason: optionalKey(Schema_String),
+        StateTransitionTime: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
       }),
       {
@@ -2765,10 +2977,10 @@ export type EnableFastLaunchResult = typeof EnableFastLaunchResult.Type;
 
 export const DisableImageBlockPublicAccessResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ImageBlockPublicAccessState: Schema.optionalKey(
+        Struct({
+          ImageBlockPublicAccessState: optionalKey(
             ImageBlockPublicAccessDisabledState,
           ),
         }),
@@ -2784,10 +2996,10 @@ export type DisableImageBlockPublicAccessResult =
 
 export const DisableSnapshotBlockPublicAccessResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          State: Schema.optionalKey(SnapshotBlockPublicAccessState),
+        Struct({
+          State: optionalKey(SnapshotBlockPublicAccessState),
         }),
         {
           State: "state",
@@ -2807,10 +3019,10 @@ export type EnableSnapshotBlockPublicAccessResult =
 
 export const EnableAllowedImagesSettingsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AllowedImagesSettingsState: Schema.optionalKey(
+        Struct({
+          AllowedImagesSettingsState: optionalKey(
             AllowedImagesSettingsEnabledState,
           ),
         }),
@@ -2826,10 +3038,10 @@ export type EnableAllowedImagesSettingsResult =
 
 export const EnableImageBlockPublicAccessResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ImageBlockPublicAccessState: Schema.optionalKey(
+        Struct({
+          ImageBlockPublicAccessState: optionalKey(
             ImageBlockPublicAccessEnabledState,
           ),
         }),
@@ -2844,19 +3056,19 @@ export type EnableImageBlockPublicAccessResult =
   typeof EnableImageBlockPublicAccessResult.Type;
 
 export const ExportImageResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Description: Schema.optionalKey(Schema.String),
-        DiskImageFormat: Schema.optionalKey(DiskImageFormat),
-        ExportImageTaskId: Schema.optionalKey(Schema.String),
-        ImageId: Schema.optionalKey(Schema.String),
-        RoleName: Schema.optionalKey(Schema.String),
-        Progress: Schema.optionalKey(Schema.String),
-        S3ExportLocation: Schema.optionalKey(ExportTaskS3Location),
-        Status: Schema.optionalKey(Schema.String),
-        StatusMessage: Schema.optionalKey(Schema.String),
-        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+      Struct({
+        Description: optionalKey(Schema_String),
+        DiskImageFormat: optionalKey(DiskImageFormat),
+        ExportImageTaskId: optionalKey(Schema_String),
+        ImageId: optionalKey(Schema_String),
+        RoleName: optionalKey(Schema_String),
+        Progress: optionalKey(Schema_String),
+        S3ExportLocation: optionalKey(ExportTaskS3Location),
+        Status: optionalKey(Schema_String),
+        StatusMessage: optionalKey(Schema_String),
+        Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
       }),
       {
         Description: "description",
@@ -2878,11 +3090,11 @@ export type ExportImageResult = typeof ExportImageResult.Type;
 
 export const GetImageBlockPublicAccessStateResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ImageBlockPublicAccessState: Schema.optionalKey(Schema.String),
-          ManagedBy: Schema.optionalKey(ManagedBy),
+        Struct({
+          ImageBlockPublicAccessState: optionalKey(Schema_String),
+          ManagedBy: optionalKey(ManagedBy),
         }),
         {
           ImageBlockPublicAccessState: "imageBlockPublicAccessState",
@@ -2897,11 +3109,11 @@ export type GetImageBlockPublicAccessStateResult =
 
 export const GetSerialConsoleAccessStatusResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SerialConsoleAccessEnabled: Schema.optionalKey(Schema.Boolean),
-          ManagedBy: Schema.optionalKey(ManagedBy),
+        Struct({
+          SerialConsoleAccessEnabled: optionalKey(Schema_Boolean),
+          ManagedBy: optionalKey(ManagedBy),
         }),
         {
           SerialConsoleAccessEnabled: "serialConsoleAccessEnabled",
@@ -2916,11 +3128,11 @@ export type GetSerialConsoleAccessStatusResult =
 
 export const GetSnapshotBlockPublicAccessStateResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          State: Schema.optionalKey(SnapshotBlockPublicAccessState),
-          ManagedBy: Schema.optionalKey(ManagedBy),
+        Struct({
+          State: optionalKey(SnapshotBlockPublicAccessState),
+          ManagedBy: optionalKey(ManagedBy),
         }),
         {
           State: "state",
@@ -2935,11 +3147,11 @@ export type GetSnapshotBlockPublicAccessStateResult =
 
 export const GetAssociatedEnclaveCertificateIamRolesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AssociatedRoles: Schema.optionalKey(
-            awsXmlList(Schema.Array(AssociatedRole), "item"),
+        Struct({
+          AssociatedRoles: optionalKey(
+            awsXmlList(Schema_Array(AssociatedRole), "item"),
           ),
         }),
         {
@@ -2954,13 +3166,13 @@ export type GetAssociatedEnclaveCertificateIamRolesResult =
 
 export const GetAssociatedIpv6PoolCidrsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Ipv6CidrAssociations: Schema.optionalKey(
-            awsXmlList(Schema.Array(Ipv6CidrAssociation), "item"),
+        Struct({
+          Ipv6CidrAssociations: optionalKey(
+            awsXmlList(Schema_Array(Ipv6CidrAssociation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Ipv6CidrAssociations: "ipv6CidrAssociationSet",
@@ -2973,23 +3185,40 @@ export const GetAssociatedIpv6PoolCidrsResult =
 export type GetAssociatedIpv6PoolCidrsResult =
   typeof GetAssociatedIpv6PoolCidrsResult.Type;
 
+export const GetAwsOrganizationsFeatureStateResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          Feature: optionalKey(AwsOrganizationsFeature),
+          State: optionalKey(AwsOrganizationsFeatureStateValue),
+        }),
+        {
+          Feature: "feature",
+          State: "state",
+        },
+      ),
+    ),
+  );
+
+export type GetAwsOrganizationsFeatureStateResult =
+  typeof GetAwsOrganizationsFeatureStateResult.Type;
+
 export const GetCapacityManagerAttributesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityManagerStatus: Schema.optionalKey(CapacityManagerStatus),
-          OrganizationsAccess: Schema.optionalKey(Schema.Boolean),
-          DataExportCount: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
+        Struct({
+          CapacityManagerStatus: optionalKey(CapacityManagerStatus),
+          OrganizationsAccess: optionalKey(Schema_Boolean),
+          DataExportCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+          IngestionStatus: optionalKey(IngestionStatus),
+          IngestionStatusMessage: optionalKey(Schema_String),
+          EarliestDatapointTimestamp: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
           ),
-          IngestionStatus: Schema.optionalKey(IngestionStatus),
-          IngestionStatusMessage: Schema.optionalKey(Schema.String),
-          EarliestDatapointTimestamp: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
-          ),
-          LatestDatapointTimestamp: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+          LatestDatapointTimestamp: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
           ),
         }),
         {
@@ -3010,16 +3239,14 @@ export type GetCapacityManagerAttributesResult =
 
 export const GetClientVpnEndpointAuthorizationPolicyResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ClientVpnEndpointId: Schema.optionalKey(Schema.String),
-          PolicyDocument: Schema.optionalKey(Schema.String),
-          Description: Schema.optionalKey(Schema.String),
-          ShadowMode: Schema.optionalKey(
-            ClientVpnAuthorizationPolicyShadowMode,
-          ),
-          Status: Schema.optionalKey(ClientVpnAuthorizationPolicyStatus),
+        Struct({
+          ClientVpnEndpointId: optionalKey(Schema_String),
+          PolicyDocument: optionalKey(Schema_String),
+          Description: optionalKey(Schema_String),
+          ShadowMode: optionalKey(ClientVpnAuthorizationPolicyShadowMode),
+          Status: optionalKey(ClientVpnAuthorizationPolicyStatus),
         }),
         {
           ClientVpnEndpointId: "clientVpnEndpointId",
@@ -3036,15 +3263,15 @@ export type GetClientVpnEndpointAuthorizationPolicyResult =
   typeof GetClientVpnEndpointAuthorizationPolicyResult.Type;
 
 export const GetCoipPoolUsageResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        CoipPoolId: Schema.optionalKey(Schema.String),
-        CoipAddressUsages: Schema.optionalKey(
-          awsXmlList(Schema.Array(CoipAddressUsage), "item"),
+      Struct({
+        CoipPoolId: optionalKey(Schema_String),
+        CoipAddressUsages: optionalKey(
+          awsXmlList(Schema_Array(CoipAddressUsage), "item"),
         ),
-        LocalGatewayRouteTableId: Schema.optionalKey(Schema.String),
-        NextToken: Schema.optionalKey(Schema.String),
+        LocalGatewayRouteTableId: optionalKey(Schema_String),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         CoipPoolId: "coipPoolId",
@@ -3059,12 +3286,12 @@ export const GetCoipPoolUsageResult = /* @__PURE__ */ initializeSchema(() =>
 export type GetCoipPoolUsageResult = typeof GetCoipPoolUsageResult.Type;
 
 export const GetEnabledIpamPolicyResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        IpamPolicyEnabled: Schema.optionalKey(Schema.Boolean),
-        IpamPolicyId: Schema.optionalKey(Schema.String),
-        ManagedBy: Schema.optionalKey(IpamPolicyManagedBy),
+      Struct({
+        IpamPolicyEnabled: optionalKey(Schema_Boolean),
+        IpamPolicyId: optionalKey(Schema_String),
+        ManagedBy: optionalKey(IpamPolicyManagedBy),
       }),
       {
         IpamPolicyEnabled: "ipamPolicyEnabled",
@@ -3079,12 +3306,12 @@ export type GetEnabledIpamPolicyResult = typeof GetEnabledIpamPolicyResult.Type;
 
 export const GetGroupsForCapacityReservationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          CapacityReservationGroups: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityReservationGroup), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          CapacityReservationGroups: optionalKey(
+            awsXmlList(Schema_Array(CapacityReservationGroup), "item"),
           ),
         }),
         {
@@ -3099,11 +3326,11 @@ export type GetGroupsForCapacityReservationResult =
   typeof GetGroupsForCapacityReservationResult.Type;
 
 export const GetImageAncestryResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ImageAncestryEntries: Schema.optionalKey(
-          awsXmlList(Schema.Array(ImageAncestryEntry), "item"),
+      Struct({
+        ImageAncestryEntries: optionalKey(
+          awsXmlList(Schema_Array(ImageAncestryEntry), "item"),
         ),
       }),
       {
@@ -3116,15 +3343,13 @@ export const GetImageAncestryResult = /* @__PURE__ */ initializeSchema(() =>
 export type GetImageAncestryResult = typeof GetImageAncestryResult.Type;
 
 export const GetInstanceTpmEkPubResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        InstanceId: Schema.optionalKey(Schema.String),
-        KeyType: Schema.optionalKey(EkPubKeyType),
-        KeyFormat: Schema.optionalKey(EkPubKeyFormat),
-        KeyValue: Schema.optionalKey(
-          Schema.String.annotate({ format: "password" }),
-        ),
+      Struct({
+        InstanceId: optionalKey(Schema_String),
+        KeyType: optionalKey(EkPubKeyType),
+        KeyFormat: optionalKey(EkPubKeyFormat),
+        KeyValue: optionalKey(Schema_String.annotate({ format: "password" })),
       }),
       {
         InstanceId: "instanceId",
@@ -3140,16 +3365,16 @@ export type GetInstanceTpmEkPubResult = typeof GetInstanceTpmEkPubResult.Type;
 
 export const GetInstanceTypesFromInstanceRequirementsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceTypes: Schema.optionalKey(
+        Struct({
+          InstanceTypes: optionalKey(
             awsXmlList(
-              Schema.Array(InstanceTypeInfoFromInstanceRequirements),
+              Schema_Array(InstanceTypeInfoFromInstanceRequirements),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InstanceTypes: "instanceTypeSet",
@@ -3164,13 +3389,13 @@ export type GetInstanceTypesFromInstanceRequirementsResult =
 
 export const GetIpamInternetRegistryAssociationAsnsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          IpamInternetRegistryAssociationAsns: Schema.optionalKey(
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          IpamInternetRegistryAssociationAsns: optionalKey(
             awsXmlList(
-              Schema.Array(IpamInternetRegistryAssociationAsn),
+              Schema_Array(IpamInternetRegistryAssociationAsn),
               "item",
             ),
           ),
@@ -3189,13 +3414,13 @@ export type GetIpamInternetRegistryAssociationAsnsResult =
 
 export const GetIpamInternetRegistryAssociationCidrsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          IpamInternetRegistryAssociationCidrs: Schema.optionalKey(
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          IpamInternetRegistryAssociationCidrs: optionalKey(
             awsXmlList(
-              Schema.Array(IpamInternetRegistryAssociationCidr),
+              Schema_Array(IpamInternetRegistryAssociationCidr),
               "item",
             ),
           ),
@@ -3214,13 +3439,13 @@ export type GetIpamInternetRegistryAssociationCidrsResult =
 
 export const GetIpamPolicyOrganizationTargetsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          OrganizationTargets: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamPolicyOrganizationTarget), "item"),
+        Struct({
+          OrganizationTargets: optionalKey(
+            awsXmlList(Schema_Array(IpamPolicyOrganizationTarget), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           OrganizationTargets: "organizationTargetSet",
@@ -3235,16 +3460,16 @@ export type GetIpamPolicyOrganizationTargetsResult =
 
 export const GetIpamPrefixListResolverVersionEntriesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Entries: Schema.optionalKey(
+        Struct({
+          Entries: optionalKey(
             awsXmlList(
-              Schema.Array(IpamPrefixListResolverVersionEntry),
+              Schema_Array(IpamPrefixListResolverVersionEntry),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Entries: "entrySet",
@@ -3259,13 +3484,13 @@ export type GetIpamPrefixListResolverVersionEntriesResult =
 
 export const GetIpamPrefixListResolverVersionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamPrefixListResolverVersions: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamPrefixListResolverVersion), "item"),
+        Struct({
+          IpamPrefixListResolverVersions: optionalKey(
+            awsXmlList(Schema_Array(IpamPrefixListResolverVersion), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamPrefixListResolverVersions: "ipamPrefixListResolverVersionSet",
@@ -3280,13 +3505,13 @@ export type GetIpamPrefixListResolverVersionsResult =
 
 export const GetIpamRouteOriginAuthorizationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamRouteOriginAuthorizations: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamRouteOriginAuthorizationInfo), "item"),
+        Struct({
+          IpamRouteOriginAuthorizations: optionalKey(
+            awsXmlList(Schema_Array(IpamRouteOriginAuthorizationInfo), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamRouteOriginAuthorizations: "ipamRouteOriginAuthorizationSet",
@@ -3301,13 +3526,13 @@ export type GetIpamRouteOriginAuthorizationsResult =
 
 export const GetManagedPrefixListAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          PrefixListAssociations: Schema.optionalKey(
-            awsXmlList(Schema.Array(PrefixListAssociation), "item"),
+        Struct({
+          PrefixListAssociations: optionalKey(
+            awsXmlList(Schema_Array(PrefixListAssociation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           PrefixListAssociations: "prefixListAssociationSet",
@@ -3322,13 +3547,13 @@ export type GetManagedPrefixListAssociationsResult =
 
 export const GetManagedPrefixListEntriesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Entries: Schema.optionalKey(
-            awsXmlList(Schema.Array(PrefixListEntry), "item"),
+        Struct({
+          Entries: optionalKey(
+            awsXmlList(Schema_Array(PrefixListEntry), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Entries: "entrySet",
@@ -3343,13 +3568,13 @@ export type GetManagedPrefixListEntriesResult =
 
 export const GetSpotPlacementScoresResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SpotPlacementScores: Schema.optionalKey(
-            awsXmlList(Schema.Array(SpotPlacementScore), "item"),
+        Struct({
+          SpotPlacementScores: optionalKey(
+            awsXmlList(Schema_Array(SpotPlacementScore), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           SpotPlacementScores: "spotPlacementScoreSet",
@@ -3364,13 +3589,13 @@ export type GetSpotPlacementScoresResult =
 
 export const GetVerifiedAccessEndpointTargetsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessEndpointTargets: Schema.optionalKey(
-            awsXmlList(Schema.Array(VerifiedAccessEndpointTarget), "item"),
+        Struct({
+          VerifiedAccessEndpointTargets: optionalKey(
+            awsXmlList(Schema_Array(VerifiedAccessEndpointTarget), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VerifiedAccessEndpointTargets: "verifiedAccessEndpointTargetSet",
@@ -3385,13 +3610,13 @@ export type GetVerifiedAccessEndpointTargetsResult =
 
 export const GetVpcResourcesBlockingEncryptionEnforcementResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NonCompliantResources: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpcEncryptionNonCompliantResource), "item"),
+        Struct({
+          NonCompliantResources: optionalKey(
+            awsXmlList(Schema_Array(VpcEncryptionNonCompliantResource), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           NonCompliantResources: "nonCompliantResourceSet",
@@ -3406,13 +3631,13 @@ export type GetVpcResourcesBlockingEncryptionEnforcementResult =
 
 export const GetVpnConnectionDeviceTypesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpnConnectionDeviceTypes: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpnConnectionDeviceType), "item"),
+        Struct({
+          VpnConnectionDeviceTypes: optionalKey(
+            awsXmlList(Schema_Array(VpnConnectionDeviceType), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VpnConnectionDeviceTypes: "vpnConnectionDeviceTypeSet",
@@ -3427,15 +3652,15 @@ export type GetVpnConnectionDeviceTypesResult =
 
 export const GetVpnTunnelReplacementStatusResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpnConnectionId: Schema.optionalKey(Schema.String),
-          TransitGatewayId: Schema.optionalKey(Schema.String),
-          CustomerGatewayId: Schema.optionalKey(Schema.String),
-          VpnGatewayId: Schema.optionalKey(Schema.String),
-          VpnTunnelOutsideIpAddress: Schema.optionalKey(Schema.String),
-          MaintenanceDetails: Schema.optionalKey(MaintenanceDetails),
+        Struct({
+          VpnConnectionId: optionalKey(Schema_String),
+          TransitGatewayId: optionalKey(Schema_String),
+          CustomerGatewayId: optionalKey(Schema_String),
+          VpnGatewayId: optionalKey(Schema_String),
+          VpnTunnelOutsideIpAddress: optionalKey(Schema_String),
+          MaintenanceDetails: optionalKey(MaintenanceDetails),
         }),
         {
           VpnConnectionId: "vpnConnectionId",
@@ -3454,13 +3679,13 @@ export type GetVpnTunnelReplacementStatusResult =
 
 export const ListImagesInRecycleBinResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Images: Schema.optionalKey(
-            awsXmlList(Schema.Array(ImageRecycleBinInfo), "item"),
+        Struct({
+          Images: optionalKey(
+            awsXmlList(Schema_Array(ImageRecycleBinInfo), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Images: "imageSet",
@@ -3475,13 +3700,13 @@ export type ListImagesInRecycleBinResult =
 
 export const ListSnapshotsInRecycleBinResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Snapshots: Schema.optionalKey(
-            awsXmlList(Schema.Array(SnapshotRecycleBinInfo), "item"),
+        Struct({
+          Snapshots: optionalKey(
+            awsXmlList(Schema_Array(SnapshotRecycleBinInfo), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Snapshots: "snapshotSet",
@@ -3495,28 +3720,24 @@ export type ListSnapshotsInRecycleBinResult =
   typeof ListSnapshotsInRecycleBinResult.Type;
 
 export const LockSnapshotResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        SnapshotId: Schema.optionalKey(Schema.String),
-        LockState: Schema.optionalKey(LockState),
-        LockDuration: Schema.optionalKey(
-          Schema.Number.check(Schema.isFinite()),
+      Struct({
+        SnapshotId: optionalKey(Schema_String),
+        LockState: optionalKey(LockState),
+        LockDuration: optionalKey(Schema_Number.check(Schema_isFinite())),
+        CoolOffPeriod: optionalKey(Schema_Number.check(Schema_isFinite())),
+        CoolOffPeriodExpiresOn: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
-        CoolOffPeriod: Schema.optionalKey(
-          Schema.Number.check(Schema.isFinite()),
+        LockCreatedOn: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
-        CoolOffPeriodExpiresOn: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+        LockExpiresOn: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
-        LockCreatedOn: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
-        ),
-        LockExpiresOn: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
-        ),
-        LockDurationStartTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+        LockDurationStartTime: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
       }),
       {
@@ -3537,16 +3758,12 @@ export type LockSnapshotResult = typeof LockSnapshotResult.Type;
 
 export const ModifyCapacityReservationResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Return: Schema.optionalKey(Schema.Boolean),
-          AdjustmentStatus: Schema.optionalKey(
-            CapacityReservationAdjustmentStatus,
-          ),
-          AdjustmentDetails: Schema.optionalKey(
-            CapacityReservationAdjustmentDetails,
-          ),
+        Struct({
+          Return: optionalKey(Schema_Boolean),
+          AdjustmentStatus: optionalKey(CapacityReservationAdjustmentStatus),
+          AdjustmentDetails: optionalKey(CapacityReservationAdjustmentDetails),
         }),
         {
           Return: "return",
@@ -3562,17 +3779,13 @@ export type ModifyCapacityReservationResult =
 
 export const ModifyInstanceCpuOptionsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceId: Schema.optionalKey(Schema.String),
-          CoreCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-          ThreadsPerCore: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
-          ),
-          NestedVirtualization: Schema.optionalKey(
-            NestedVirtualizationSpecification,
-          ),
+        Struct({
+          InstanceId: optionalKey(Schema_String),
+          CoreCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+          ThreadsPerCore: optionalKey(Schema_Number.check(Schema_isFinite())),
+          NestedVirtualization: optionalKey(NestedVirtualizationSpecification),
         }),
         {
           InstanceId: "instanceId",
@@ -3589,12 +3802,12 @@ export type ModifyInstanceCpuOptionsResult =
 
 export const ModifyInstanceMaintenanceOptionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceId: Schema.optionalKey(Schema.String),
-          AutoRecovery: Schema.optionalKey(InstanceAutoRecoveryState),
-          RebootMigration: Schema.optionalKey(InstanceRebootMigrationState),
+        Struct({
+          InstanceId: optionalKey(Schema_String),
+          AutoRecovery: optionalKey(InstanceAutoRecoveryState),
+          RebootMigration: optionalKey(InstanceRebootMigrationState),
         }),
         {
           InstanceId: "instanceId",
@@ -3610,11 +3823,11 @@ export type ModifyInstanceMaintenanceOptionsResult =
 
 export const ModifyInstanceNetworkPerformanceResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceId: Schema.optionalKey(Schema.String),
-          BandwidthWeighting: Schema.optionalKey(InstanceBandwidthWeighting),
+        Struct({
+          InstanceId: optionalKey(Schema_String),
+          BandwidthWeighting: optionalKey(InstanceBandwidthWeighting),
         }),
         {
           InstanceId: "instanceId",
@@ -3629,14 +3842,12 @@ export type ModifyInstanceNetworkPerformanceResult =
 
 export const ModifyVerifiedAccessEndpointPolicyResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          PolicyEnabled: Schema.optionalKey(Schema.Boolean),
-          PolicyDocument: Schema.optionalKey(Schema.String),
-          SseSpecification: Schema.optionalKey(
-            VerifiedAccessSseSpecificationResponse,
-          ),
+        Struct({
+          PolicyEnabled: optionalKey(Schema_Boolean),
+          PolicyDocument: optionalKey(Schema_String),
+          SseSpecification: optionalKey(VerifiedAccessSseSpecificationResponse),
         }),
         {
           PolicyEnabled: "policyEnabled",
@@ -3656,36 +3867,12 @@ export const ModifyVerifiedAccessGroupPolicyResult =
 export type ModifyVerifiedAccessGroupPolicyResult =
   typeof ModifyVerifiedAccessGroupPolicyResult.Type;
 
-export const ModifyVpcPeeringConnectionOptionsResult =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
-      awsXmlStruct(
-        Schema.Struct({
-          AccepterPeeringConnectionOptions: Schema.optionalKey(
-            PeeringConnectionOptions,
-          ),
-          RequesterPeeringConnectionOptions: Schema.optionalKey(
-            PeeringConnectionOptions,
-          ),
-        }),
-        {
-          AccepterPeeringConnectionOptions: "accepterPeeringConnectionOptions",
-          RequesterPeeringConnectionOptions:
-            "requesterPeeringConnectionOptions",
-        },
-      ),
-    ),
-  );
-
-export type ModifyVpcPeeringConnectionOptionsResult =
-  typeof ModifyVpcPeeringConnectionOptionsResult.Type;
-
 export const MoveAddressToVpcResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        AllocationId: Schema.optionalKey(Schema.String),
-        Status: Schema.optionalKey(Status),
+      Struct({
+        AllocationId: optionalKey(Schema_String),
+        Status: optionalKey(Status),
       }),
       {
         AllocationId: "allocationId",
@@ -3699,11 +3886,11 @@ export type MoveAddressToVpcResult = typeof MoveAddressToVpcResult.Type;
 
 export const RestoreAddressToClassicResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          PublicIp: Schema.optionalKey(Schema.String),
-          Status: Schema.optionalKey(Status),
+        Struct({
+          PublicIp: optionalKey(Schema_String),
+          Status: optionalKey(Status),
         }),
         {
           PublicIp: "publicIp",
@@ -3718,11 +3905,11 @@ export type RestoreAddressToClassicResult =
 
 export const ProvisionPublicIpv4PoolCidrResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          PoolId: Schema.optionalKey(Schema.String),
-          PoolAddressRange: Schema.optionalKey(PublicIpv4PoolRange),
+        Struct({
+          PoolId: optionalKey(Schema_String),
+          PoolAddressRange: optionalKey(PublicIpv4PoolRange),
         }),
         {
           PoolId: "poolId",
@@ -3737,10 +3924,10 @@ export type ProvisionPublicIpv4PoolCidrResult =
 
 export const RegisterTransitGatewayMulticastGroupMembersResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          RegisteredMulticastGroupMembers: Schema.optionalKey(
+        Struct({
+          RegisteredMulticastGroupMembers: optionalKey(
             TransitGatewayMulticastRegisteredGroupMembers,
           ),
         }),
@@ -3756,10 +3943,10 @@ export type RegisterTransitGatewayMulticastGroupMembersResult =
 
 export const RegisterTransitGatewayMulticastGroupSourcesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          RegisteredMulticastGroupSources: Schema.optionalKey(
+        Struct({
+          RegisteredMulticastGroupSources: optionalKey(
             TransitGatewayMulticastRegisteredGroupSources,
           ),
         }),
@@ -3775,13 +3962,13 @@ export type RegisterTransitGatewayMulticastGroupSourcesResult =
 
 export const DescribeSecurityGroupVpcAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SecurityGroupVpcAssociations: Schema.optionalKey(
-            awsXmlList(Schema.Array(SecurityGroupVpcAssociation), "item"),
+        Struct({
+          SecurityGroupVpcAssociations: optionalKey(
+            awsXmlList(Schema_Array(SecurityGroupVpcAssociation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           SecurityGroupVpcAssociations: "securityGroupVpcAssociationSet",
@@ -3794,76 +3981,11 @@ export const DescribeSecurityGroupVpcAssociationsResult =
 export type DescribeSecurityGroupVpcAssociationsResult =
   typeof DescribeSecurityGroupVpcAssociationsResult.Type;
 
-export const Volume1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
-    awsXmlStruct(
-      Schema.Struct({
-        AvailabilityZoneId: Schema.optionalKey(Schema.String),
-        OutpostArn: Schema.optionalKey(Schema.String),
-        SourceVolumeId: Schema.optionalKey(Schema.String),
-        Iops: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
-        VolumeType: Schema.optionalKey(VolumeType),
-        FastRestored: Schema.optionalKey(Schema.Boolean),
-        MultiAttachEnabled: Schema.optionalKey(Schema.Boolean),
-        Throughput: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-        SseType: Schema.optionalKey(SSEType),
-        Operator: Schema.optionalKey(OperatorResponse),
-        VolumeInitializationRate: Schema.optionalKey(
-          Schema.Number.check(Schema.isFinite()),
-        ),
-        VolumeArn: Schema.optionalKey(Schema.String),
-        OwnerId: Schema.optionalKey(Schema.String),
-        VolumeId: Schema.optionalKey(Schema.String),
-        Size: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-        SnapshotId: Schema.optionalKey(Schema.String),
-        AvailabilityZone: Schema.optionalKey(Schema.String),
-        State: Schema.optionalKey(VolumeState),
-        CreateTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
-        ),
-        Attachments: Schema.optionalKey(
-          awsXmlList(Schema.Array(VolumeAttachment), "item"),
-        ),
-        Encrypted: Schema.optionalKey(Schema.Boolean),
-        KmsKeyId: Schema.optionalKey(Schema.String),
-      }),
-      {
-        AvailabilityZoneId: "availabilityZoneId",
-        OutpostArn: "outpostArn",
-        SourceVolumeId: "sourceVolumeId",
-        Iops: "iops",
-        Tags: "tagSet",
-        VolumeType: "volumeType",
-        FastRestored: "fastRestored",
-        MultiAttachEnabled: "multiAttachEnabled",
-        Throughput: "throughput",
-        SseType: "sseType",
-        Operator: "operator",
-        VolumeInitializationRate: "volumeInitializationRate",
-        VolumeArn: "volumeArn",
-        OwnerId: "ownerId",
-        VolumeId: "volumeId",
-        Size: "size",
-        SnapshotId: "snapshotId",
-        AvailabilityZone: "availabilityZone",
-        State: "status",
-        CreateTime: "createTime",
-        Attachments: "attachmentSet",
-        Encrypted: "encrypted",
-        KmsKeyId: "kmsKeyId",
-      },
-    ),
-  ),
-);
-
-export type Volume1 = typeof Volume1.Type;
-
 export const CreateCoipPoolResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        CoipPool: Schema.optionalKey(CoipPool),
+      Struct({
+        CoipPool: optionalKey(CoipPool),
       }),
       {
         CoipPool: "coipPool",
@@ -3879,13 +4001,11 @@ export const DeleteCoipPoolResult = CreateCoipPoolResult;
 export type DeleteCoipPoolResult = typeof DeleteCoipPoolResult.Type;
 
 export const DescribeCoipPoolsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        CoipPools: Schema.optionalKey(
-          awsXmlList(Schema.Array(CoipPool), "item"),
-        ),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        CoipPools: optionalKey(awsXmlList(Schema_Array(CoipPool), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         CoipPools: "coipPoolSet",
@@ -3899,10 +4019,10 @@ export type DescribeCoipPoolsResult = typeof DescribeCoipPoolsResult.Type;
 
 export const CreateCustomerGatewayResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CustomerGateway: Schema.optionalKey(CustomerGateway),
+        Struct({
+          CustomerGateway: optionalKey(CustomerGateway),
         }),
         {
           CustomerGateway: "customerGateway",
@@ -3916,11 +4036,11 @@ export type CreateCustomerGatewayResult =
 
 export const DescribeCustomerGatewaysResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CustomerGateways: Schema.optionalKey(
-            awsXmlList(Schema.Array(CustomerGateway), "item"),
+        Struct({
+          CustomerGateways: optionalKey(
+            awsXmlList(Schema_Array(CustomerGateway), "item"),
           ),
         }),
         {
@@ -3935,13 +4055,12 @@ export type DescribeCustomerGatewaysResult =
 
 export const CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayRouteTableVirtualInterfaceGroupAssociation:
-            Schema.optionalKey(
-              LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
-            ),
+        Struct({
+          LocalGatewayRouteTableVirtualInterfaceGroupAssociation: optionalKey(
+            LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
+          ),
         }),
         {
           LocalGatewayRouteTableVirtualInterfaceGroupAssociation:
@@ -3962,19 +4081,18 @@ export type DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationResult =
 
 export const DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayRouteTableVirtualInterfaceGroupAssociations:
-            Schema.optionalKey(
-              awsXmlList(
-                Schema.Array(
-                  LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
-                ),
-                "item",
+        Struct({
+          LocalGatewayRouteTableVirtualInterfaceGroupAssociations: optionalKey(
+            awsXmlList(
+              Schema_Array(
+                LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
               ),
+              "item",
             ),
-          NextToken: Schema.optionalKey(Schema.String),
+          ),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           LocalGatewayRouteTableVirtualInterfaceGroupAssociations:
@@ -3990,10 +4108,10 @@ export type DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResul
 
 export const CreateLocalGatewayRouteTableVpcAssociationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayRouteTableVpcAssociation: Schema.optionalKey(
+        Struct({
+          LocalGatewayRouteTableVpcAssociation: optionalKey(
             LocalGatewayRouteTableVpcAssociation,
           ),
         }),
@@ -4016,16 +4134,16 @@ export type DeleteLocalGatewayRouteTableVpcAssociationResult =
 
 export const DescribeLocalGatewayRouteTableVpcAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayRouteTableVpcAssociations: Schema.optionalKey(
+        Struct({
+          LocalGatewayRouteTableVpcAssociations: optionalKey(
             awsXmlList(
-              Schema.Array(LocalGatewayRouteTableVpcAssociation),
+              Schema_Array(LocalGatewayRouteTableVpcAssociation),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           LocalGatewayRouteTableVpcAssociations:
@@ -4039,15 +4157,55 @@ export const DescribeLocalGatewayRouteTableVpcAssociationsResult =
 export type DescribeLocalGatewayRouteTableVpcAssociationsResult =
   typeof DescribeLocalGatewayRouteTableVpcAssociationsResult.Type;
 
+export const CreateMetricCategoryResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        MetricCategory: optionalKey(MetricCategory),
+      }),
+      {
+        MetricCategory: "metricCategory",
+      },
+    ),
+  ),
+);
+
+export type CreateMetricCategoryResult = typeof CreateMetricCategoryResult.Type;
+
+export const DescribeMetricCategoriesResult = /* @__PURE__ */ initializeSchema(
+  () =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          MetricCategories: optionalKey(
+            awsXmlList(Schema_Array(MetricCategory), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          MetricCategories: "metricCategorySet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+);
+
+export type DescribeMetricCategoriesResult =
+  typeof DescribeMetricCategoriesResult.Type;
+
+export const ModifyMetricCategoryResult = CreateMetricCategoryResult;
+
+export type ModifyMetricCategoryResult = typeof ModifyMetricCategoryResult.Type;
+
 export const DescribeNetworkInsightsAccessScopesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAccessScopes: Schema.optionalKey(
-            awsXmlList(Schema.Array(NetworkInsightsAccessScope), "item"),
+        Struct({
+          NetworkInsightsAccessScopes: optionalKey(
+            awsXmlList(Schema_Array(NetworkInsightsAccessScope), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           NetworkInsightsAccessScopes: "networkInsightsAccessScopeSet",
@@ -4062,11 +4220,11 @@ export type DescribeNetworkInsightsAccessScopesResult =
 
 export const CreateTrafficMirrorSessionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorSession: Schema.optionalKey(TrafficMirrorSession),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          TrafficMirrorSession: optionalKey(TrafficMirrorSession),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorSession: "trafficMirrorSession",
@@ -4081,13 +4239,13 @@ export type CreateTrafficMirrorSessionResult =
 
 export const DescribeTrafficMirrorSessionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorSessions: Schema.optionalKey(
-            awsXmlList(Schema.Array(TrafficMirrorSession), "item"),
+        Struct({
+          TrafficMirrorSessions: optionalKey(
+            awsXmlList(Schema_Array(TrafficMirrorSession), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorSessions: "trafficMirrorSessionSet",
@@ -4102,10 +4260,10 @@ export type DescribeTrafficMirrorSessionsResult =
 
 export const ModifyTrafficMirrorSessionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorSession: Schema.optionalKey(TrafficMirrorSession),
+        Struct({
+          TrafficMirrorSession: optionalKey(TrafficMirrorSession),
         }),
         {
           TrafficMirrorSession: "trafficMirrorSession",
@@ -4119,10 +4277,10 @@ export type ModifyTrafficMirrorSessionResult =
 
 export const CreateVpnConcentratorResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpnConcentrator: Schema.optionalKey(VpnConcentrator),
+        Struct({
+          VpnConcentrator: optionalKey(VpnConcentrator),
         }),
         {
           VpnConcentrator: "vpnConcentrator",
@@ -4136,13 +4294,13 @@ export type CreateVpnConcentratorResult =
 
 export const DescribeVpnConcentratorsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpnConcentrators: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpnConcentrator), "item"),
+        Struct({
+          VpnConcentrators: optionalKey(
+            awsXmlList(Schema_Array(VpnConcentrator), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VpnConcentrators: "vpnConcentratorSet",
@@ -4157,13 +4315,13 @@ export type DescribeVpnConcentratorsResult =
 
 export const DescribeLocalGatewaysResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGateways: Schema.optionalKey(
-            awsXmlList(Schema.Array(LocalGateway), "item"),
+        Struct({
+          LocalGateways: optionalKey(
+            awsXmlList(Schema_Array(LocalGateway), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           LocalGateways: "localGatewaySet",
@@ -4177,13 +4335,11 @@ export type DescribeLocalGatewaysResult =
   typeof DescribeLocalGatewaysResult.Type;
 
 export const DescribeOutpostLagsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        OutpostLags: Schema.optionalKey(
-          awsXmlList(Schema.Array(OutpostLag), "item"),
-        ),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        OutpostLags: optionalKey(awsXmlList(Schema_Array(OutpostLag), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         OutpostLags: "outpostLagSet",
@@ -4197,12 +4353,10 @@ export type DescribeOutpostLagsResult = typeof DescribeOutpostLagsResult.Type;
 
 export const DescribeVpcClassicLinkResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Vpcs: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpcClassicLink), "item"),
-          ),
+        Struct({
+          Vpcs: optionalKey(awsXmlList(Schema_Array(VpcClassicLink), "item")),
         }),
         {
           Vpcs: "vpcSet",
@@ -4216,12 +4370,12 @@ export type DescribeVpcClassicLinkResult =
 
 export const GetSecurityGroupsForVpcResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          SecurityGroupForVpcs: Schema.optionalKey(
-            awsXmlList(Schema.Array(SecurityGroupForVpc), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          SecurityGroupForVpcs: optionalKey(
+            awsXmlList(Schema_Array(SecurityGroupForVpc), "item"),
           ),
         }),
         {
@@ -4236,12 +4390,10 @@ export type GetSecurityGroupsForVpcResult =
   typeof GetSecurityGroupsForVpcResult.Type;
 
 export const CreateSnapshotsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Snapshots: Schema.optionalKey(
-          awsXmlList(Schema.Array(SnapshotInfo), "item"),
-        ),
+      Struct({
+        Snapshots: optionalKey(awsXmlList(Schema_Array(SnapshotInfo), "item")),
       }),
       {
         Snapshots: "snapshotSet",
@@ -4253,13 +4405,11 @@ export const CreateSnapshotsResult = /* @__PURE__ */ initializeSchema(() =>
 export type CreateSnapshotsResult = typeof CreateSnapshotsResult.Type;
 
 export const DescribeSnapshotsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        Snapshots: Schema.optionalKey(
-          awsXmlList(Schema.Array(Snapshot), "item"),
-        ),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        Snapshots: optionalKey(awsXmlList(Schema_Array(Snapshot), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -4272,10 +4422,10 @@ export const DescribeSnapshotsResult = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeSnapshotsResult = typeof DescribeSnapshotsResult.Type;
 
 export const DeleteLaunchTemplateResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        LaunchTemplate: Schema.optionalKey(LaunchTemplate),
+      Struct({
+        LaunchTemplate: optionalKey(LaunchTemplate),
       }),
       {
         LaunchTemplate: "launchTemplate",
@@ -4288,13 +4438,13 @@ export type DeleteLaunchTemplateResult = typeof DeleteLaunchTemplateResult.Type;
 
 export const DescribeLaunchTemplatesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LaunchTemplates: Schema.optionalKey(
-            awsXmlList(Schema.Array(LaunchTemplate), "item"),
+        Struct({
+          LaunchTemplates: optionalKey(
+            awsXmlList(Schema_Array(LaunchTemplate), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           LaunchTemplates: "launchTemplates",
@@ -4311,36 +4461,15 @@ export const ModifyLaunchTemplateResult = DeleteLaunchTemplateResult;
 
 export type ModifyLaunchTemplateResult = typeof ModifyLaunchTemplateResult.Type;
 
-export const ListVolumesInRecycleBinResult = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.revealCodec(
-      awsXmlStruct(
-        Schema.Struct({
-          Volumes: Schema.optionalKey(
-            awsXmlList(Schema.Array(VolumeRecycleBinInfo), "item"),
-          ),
-          NextToken: Schema.optionalKey(Schema.String),
-        }),
-        {
-          Volumes: "volumeSet",
-          NextToken: "nextToken",
-        },
-      ),
-    ),
-);
-
-export type ListVolumesInRecycleBinResult =
-  typeof ListVolumesInRecycleBinResult.Type;
-
 export const DescribePrincipalIdFormatResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Principals: Schema.optionalKey(
-            awsXmlList(Schema.Array(PrincipalIdFormat), "item"),
+        Struct({
+          Principals: optionalKey(
+            awsXmlList(Schema_Array(PrincipalIdFormat), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Principals: "principalSet",
@@ -4355,13 +4484,13 @@ export type DescribePrincipalIdFormatResult =
 
 export const DescribeClassicLinkInstancesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Instances: Schema.optionalKey(
-            awsXmlList(Schema.Array(ClassicLinkInstance), "item"),
+        Struct({
+          Instances: optionalKey(
+            awsXmlList(Schema_Array(ClassicLinkInstance), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Instances: "instancesSet",
@@ -4376,16 +4505,16 @@ export type DescribeClassicLinkInstancesResult =
 
 export const DescribeFastLaunchImagesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          FastLaunchImages: Schema.optionalKey(
+        Struct({
+          FastLaunchImages: optionalKey(
             awsXmlList(
-              Schema.Array(DescribeFastLaunchImagesSuccessItem),
+              Schema_Array(DescribeFastLaunchImagesSuccessItem),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           FastLaunchImages: "fastLaunchImageSet",
@@ -4400,13 +4529,13 @@ export type DescribeFastLaunchImagesResult =
 
 export const DescribeExportImageTasksResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ExportImageTasks: Schema.optionalKey(
-            awsXmlList(Schema.Array(ExportImageTask), "item"),
+        Struct({
+          ExportImageTasks: optionalKey(
+            awsXmlList(Schema_Array(ExportImageTask), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ExportImageTasks: "exportImageTaskSet",
@@ -4421,13 +4550,13 @@ export type DescribeExportImageTasksResult =
 
 export const GetCapacityManagerSupportabilityScoresResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AggregateScore: Schema.optionalKey(SupportabilityScore),
-          CapacityManagerSupportabilityScores: Schema.optionalKey(
+        Struct({
+          AggregateScore: optionalKey(SupportabilityScore),
+          CapacityManagerSupportabilityScores: optionalKey(
             awsXmlList(
-              Schema.Array(CapacityManagerSupportabilityScore),
+              Schema_Array(CapacityManagerSupportabilityScore),
               "item",
             ),
           ),
@@ -4446,13 +4575,13 @@ export type GetCapacityManagerSupportabilityScoresResult =
 
 export const DescribeLockedSnapshotsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Snapshots: Schema.optionalKey(
-            awsXmlList(Schema.Array(LockedSnapshotsInfo), "item"),
+        Struct({
+          Snapshots: optionalKey(
+            awsXmlList(Schema_Array(LockedSnapshotsInfo), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Snapshots: "snapshotSet",
@@ -4467,10 +4596,10 @@ export type DescribeLockedSnapshotsResult =
 
 export const CreateVerifiedAccessGroupResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessGroup: Schema.optionalKey(VerifiedAccessGroup),
+        Struct({
+          VerifiedAccessGroup: optionalKey(VerifiedAccessGroup),
         }),
         {
           VerifiedAccessGroup: "verifiedAccessGroup",
@@ -4489,13 +4618,13 @@ export type DeleteVerifiedAccessGroupResult =
 
 export const DescribeVerifiedAccessGroupsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessGroups: Schema.optionalKey(
-            awsXmlList(Schema.Array(VerifiedAccessGroup), "item"),
+        Struct({
+          VerifiedAccessGroups: optionalKey(
+            awsXmlList(Schema_Array(VerifiedAccessGroup), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VerifiedAccessGroups: "verifiedAccessGroupSet",
@@ -4515,13 +4644,13 @@ export type ModifyVerifiedAccessGroupResult =
 
 export const DescribePublicIpv4PoolsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          PublicIpv4Pools: Schema.optionalKey(
-            awsXmlList(Schema.Array(PublicIpv4Pool), "item"),
+        Struct({
+          PublicIpv4Pools: optionalKey(
+            awsXmlList(Schema_Array(PublicIpv4Pool), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           PublicIpv4Pools: "publicIpv4PoolSet",
@@ -4536,10 +4665,10 @@ export type DescribePublicIpv4PoolsResult =
 
 export const AcceptAddressTransferResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AddressTransfer: Schema.optionalKey(AddressTransfer),
+        Struct({
+          AddressTransfer: optionalKey(AddressTransfer),
         }),
         {
           AddressTransfer: "addressTransfer",
@@ -4553,13 +4682,13 @@ export type AcceptAddressTransferResult =
 
 export const DescribeAddressTransfersResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AddressTransfers: Schema.optionalKey(
-            awsXmlList(Schema.Array(AddressTransfer), "item"),
+        Struct({
+          AddressTransfers: optionalKey(
+            awsXmlList(Schema_Array(AddressTransfer), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           AddressTransfers: "addressTransferSet",
@@ -4584,10 +4713,10 @@ export type EnableAddressTransferResult =
 
 export const AcceptTransitGatewayClientVpnAttachmentResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayClientVpnAttachment: Schema.optionalKey(
+        Struct({
+          TransitGatewayClientVpnAttachment: optionalKey(
             TransitGatewayClientVpnAttachment,
           ),
         }),
@@ -4614,13 +4743,70 @@ export const RejectTransitGatewayClientVpnAttachmentResult =
 export type RejectTransitGatewayClientVpnAttachmentResult =
   typeof RejectTransitGatewayClientVpnAttachmentResult.Type;
 
+export const CreateTransitGatewayNetworkFunctionAttachmentResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          TransitGatewayNetworkFunctionAttachment: optionalKey(
+            TransitGatewayNetworkFunctionAttachment,
+          ),
+        }),
+        {
+          TransitGatewayNetworkFunctionAttachment:
+            "transitGatewayNetworkFunctionAttachment",
+        },
+      ),
+    ),
+  );
+
+export type CreateTransitGatewayNetworkFunctionAttachmentResult =
+  typeof CreateTransitGatewayNetworkFunctionAttachmentResult.Type;
+
+export const DeleteTransitGatewayNetworkFunctionAttachmentResult =
+  CreateTransitGatewayNetworkFunctionAttachmentResult;
+
+export type DeleteTransitGatewayNetworkFunctionAttachmentResult =
+  typeof DeleteTransitGatewayNetworkFunctionAttachmentResult.Type;
+
+export const DescribeTransitGatewayNetworkFunctionAttachmentsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          TransitGatewayNetworkFunctionAttachments: optionalKey(
+            awsXmlList(
+              Schema_Array(TransitGatewayNetworkFunctionAttachment),
+              "item",
+            ),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          TransitGatewayNetworkFunctionAttachments:
+            "transitGatewayNetworkFunctionAttachmentSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeTransitGatewayNetworkFunctionAttachmentsResult =
+  typeof DescribeTransitGatewayNetworkFunctionAttachmentsResult.Type;
+
+export const ModifyTransitGatewayNetworkFunctionAttachmentResult =
+  CreateTransitGatewayNetworkFunctionAttachmentResult;
+
+export type ModifyTransitGatewayNetworkFunctionAttachmentResult =
+  typeof ModifyTransitGatewayNetworkFunctionAttachmentResult.Type;
+
 export const AcceptVpcEndpointConnectionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Unsuccessful: Schema.optionalKey(
-            awsXmlList(Schema.Array(UnsuccessfulItem), "item"),
+        Struct({
+          Unsuccessful: optionalKey(
+            awsXmlList(Schema_Array(UnsuccessfulItem), "item"),
           ),
         }),
         {
@@ -4634,15 +4820,15 @@ export type AcceptVpcEndpointConnectionsResult =
   typeof AcceptVpcEndpointConnectionsResult.Type;
 
 export const CreateFlowLogsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ClientToken: Schema.optionalKey(Schema.String),
-        FlowLogIds: Schema.optionalKey(
-          awsXmlList(Schema.Array(Schema.String), "item"),
+      Struct({
+        ClientToken: optionalKey(Schema_String),
+        FlowLogIds: optionalKey(
+          awsXmlList(Schema_Array(Schema_String), "item"),
         ),
-        Unsuccessful: Schema.optionalKey(
-          awsXmlList(Schema.Array(UnsuccessfulItem), "item"),
+        Unsuccessful: optionalKey(
+          awsXmlList(Schema_Array(UnsuccessfulItem), "item"),
         ),
       }),
       {
@@ -4677,14 +4863,14 @@ export const DeleteVpcEndpointsResult = AcceptVpcEndpointConnectionsResult;
 export type DeleteVpcEndpointsResult = typeof DeleteVpcEndpointsResult.Type;
 
 export const ModifyHostsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Successful: Schema.optionalKey(
-          awsXmlList(Schema.Array(Schema.String), "item"),
+      Struct({
+        Successful: optionalKey(
+          awsXmlList(Schema_Array(Schema_String), "item"),
         ),
-        Unsuccessful: Schema.optionalKey(
-          awsXmlList(Schema.Array(UnsuccessfulItem), "item"),
+        Unsuccessful: optionalKey(
+          awsXmlList(Schema_Array(UnsuccessfulItem), "item"),
         ),
       }),
       {
@@ -4708,10 +4894,10 @@ export const ReleaseHostsResult = ModifyHostsResult;
 export type ReleaseHostsResult = typeof ReleaseHostsResult.Type;
 
 export const AllocateIpamPoolCidrResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        IpamPoolAllocation: Schema.optionalKey(IpamPoolAllocation),
+      Struct({
+        IpamPoolAllocation: optionalKey(IpamPoolAllocation),
       }),
       {
         IpamPoolAllocation: "ipamPoolAllocation",
@@ -4724,13 +4910,13 @@ export type AllocateIpamPoolCidrResult = typeof AllocateIpamPoolCidrResult.Type;
 
 export const DescribeIpamPoolAllocationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamPoolAllocations: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamPoolAllocation), "item"),
+        Struct({
+          IpamPoolAllocations: optionalKey(
+            awsXmlList(Schema_Array(IpamPoolAllocation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamPoolAllocations: "ipamPoolAllocationSet",
@@ -4755,12 +4941,12 @@ export type ModifyIpamPoolAllocationResult =
 
 export const AssignPrivateNatGatewayAddressResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NatGatewayId: Schema.optionalKey(Schema.String),
-          NatGatewayAddresses: Schema.optionalKey(
-            awsXmlList(Schema.Array(NatGatewayAddress), "item"),
+        Struct({
+          NatGatewayId: optionalKey(Schema_String),
+          NatGatewayAddresses: optionalKey(
+            awsXmlList(Schema_Array(NatGatewayAddress), "item"),
           ),
         }),
         {
@@ -4794,11 +4980,11 @@ export type UnassignPrivateNatGatewayAddressResult =
 
 export const AssociateClientVpnTargetNetworkResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AssociationId: Schema.optionalKey(Schema.String),
-          Status: Schema.optionalKey(AssociationStatus),
+        Struct({
+          AssociationId: optionalKey(Schema_String),
+          Status: optionalKey(AssociationStatus),
         }),
         {
           AssociationId: "associationId",
@@ -4819,10 +5005,10 @@ export type DisassociateClientVpnTargetNetworkResult =
 
 export const AssociateIamInstanceProfileResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IamInstanceProfileAssociation: Schema.optionalKey(
+        Struct({
+          IamInstanceProfileAssociation: optionalKey(
             IamInstanceProfileAssociation,
           ),
         }),
@@ -4838,13 +5024,13 @@ export type AssociateIamInstanceProfileResult =
 
 export const DescribeIamInstanceProfileAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IamInstanceProfileAssociations: Schema.optionalKey(
-            awsXmlList(Schema.Array(IamInstanceProfileAssociation), "item"),
+        Struct({
+          IamInstanceProfileAssociations: optionalKey(
+            awsXmlList(Schema_Array(IamInstanceProfileAssociation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IamInstanceProfileAssociations: "iamInstanceProfileAssociationSet",
@@ -4871,12 +5057,10 @@ export type ReplaceIamInstanceProfileAssociationResult =
 
 export const DeleteInstanceEventWindowResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceEventWindowState: Schema.optionalKey(
-            InstanceEventWindowStateChange,
-          ),
+        Struct({
+          InstanceEventWindowState: optionalKey(InstanceEventWindowStateChange),
         }),
         {
           InstanceEventWindowState: "instanceEventWindowState",
@@ -4889,10 +5073,10 @@ export type DeleteInstanceEventWindowResult =
   typeof DeleteInstanceEventWindowResult.Type;
 
 export const AssociateIpamByoasnResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        AsnAssociation: Schema.optionalKey(AsnAssociation),
+      Struct({
+        AsnAssociation: optionalKey(AsnAssociation),
       }),
       {
         AsnAssociation: "asnAssociation",
@@ -4910,10 +5094,10 @@ export type DisassociateIpamByoasnResult =
 
 export const AssociateIpamResourceDiscoveryResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamResourceDiscoveryAssociation: Schema.optionalKey(
+        Struct({
+          IpamResourceDiscoveryAssociation: optionalKey(
             IpamResourceDiscoveryAssociation,
           ),
         }),
@@ -4929,13 +5113,13 @@ export type AssociateIpamResourceDiscoveryResult =
 
 export const DescribeIpamResourceDiscoveryAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamResourceDiscoveryAssociations: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamResourceDiscoveryAssociation), "item"),
+        Struct({
+          IpamResourceDiscoveryAssociations: optionalKey(
+            awsXmlList(Schema_Array(IpamResourceDiscoveryAssociation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamResourceDiscoveryAssociations:
@@ -4955,11 +5139,64 @@ export const DisassociateIpamResourceDiscoveryResult =
 export type DisassociateIpamResourceDiscoveryResult =
   typeof DisassociateIpamResourceDiscoveryResult.Type;
 
+export const AssociateNetworkingFlexCostAllocationPolicyResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          FcaPolicyAssociations: optionalKey(
+            awsXmlList(
+              Schema_Array(FlexCostAllocationPolicyAssociationDescription),
+              "item",
+            ),
+          ),
+          FcaPolicyAssociationFailures: optionalKey(
+            awsXmlList(
+              Schema_Array(FlexCostAllocationOperationFailure),
+              "item",
+            ),
+          ),
+        }),
+        {
+          FcaPolicyAssociations: "fcaPolicyAssociations",
+          FcaPolicyAssociationFailures: "fcaPolicyAssociationFailures",
+        },
+      ),
+    ),
+  );
+
+export type AssociateNetworkingFlexCostAllocationPolicyResult =
+  typeof AssociateNetworkingFlexCostAllocationPolicyResult.Type;
+
+export const DescribeNetworkingFlexCostAllocationPolicyAssociationsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          FcaPolicyAssociations: optionalKey(
+            awsXmlList(
+              Schema_Array(FlexCostAllocationPolicyAssociationDescription),
+              "item",
+            ),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          FcaPolicyAssociations: "fcaPolicyAssociations",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeNetworkingFlexCostAllocationPolicyAssociationsResult =
+  typeof DescribeNetworkingFlexCostAllocationPolicyAssociationsResult.Type;
+
 export const AssociateRouteServerResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        RouteServerAssociation: Schema.optionalKey(RouteServerAssociation),
+      Struct({
+        RouteServerAssociation: optionalKey(RouteServerAssociation),
       }),
       {
         RouteServerAssociation: "routeServerAssociation",
@@ -4977,11 +5214,11 @@ export type DisassociateRouteServerResult =
 
 export const GetRouteServerAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          RouteServerAssociations: Schema.optionalKey(
-            awsXmlList(Schema.Array(RouteServerAssociation), "item"),
+        Struct({
+          RouteServerAssociations: optionalKey(
+            awsXmlList(Schema_Array(RouteServerAssociation), "item"),
           ),
         }),
         {
@@ -4995,11 +5232,11 @@ export type GetRouteServerAssociationsResult =
   typeof GetRouteServerAssociationsResult.Type;
 
 export const AssociateRouteTableResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        AssociationId: Schema.optionalKey(Schema.String),
-        AssociationState: Schema.optionalKey(RouteTableAssociationState),
+      Struct({
+        AssociationId: optionalKey(Schema_String),
+        AssociationState: optionalKey(RouteTableAssociationState),
       }),
       {
         AssociationId: "associationId",
@@ -5013,11 +5250,11 @@ export type AssociateRouteTableResult = typeof AssociateRouteTableResult.Type;
 
 export const ReplaceRouteTableAssociationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NewAssociationId: Schema.optionalKey(Schema.String),
-          AssociationState: Schema.optionalKey(RouteTableAssociationState),
+        Struct({
+          NewAssociationId: optionalKey(Schema_String),
+          AssociationState: optionalKey(RouteTableAssociationState),
         }),
         {
           NewAssociationId: "newAssociationId",
@@ -5032,10 +5269,10 @@ export type ReplaceRouteTableAssociationResult =
 
 export const AssociateTransitGatewayPolicyTableResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Association: Schema.optionalKey(TransitGatewayPolicyTableAssociation),
+        Struct({
+          Association: optionalKey(TransitGatewayPolicyTableAssociation),
         }),
         {
           Association: "association",
@@ -5055,16 +5292,16 @@ export type DisassociateTransitGatewayPolicyTableResult =
 
 export const GetTransitGatewayPolicyTableAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Associations: Schema.optionalKey(
+        Struct({
+          Associations: optionalKey(
             awsXmlList(
-              Schema.Array(TransitGatewayPolicyTableAssociation),
+              Schema_Array(TransitGatewayPolicyTableAssociation),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Associations: "associations",
@@ -5079,10 +5316,10 @@ export type GetTransitGatewayPolicyTableAssociationsResult =
 
 export const AssociateTransitGatewayRouteTableResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Association: Schema.optionalKey(TransitGatewayAssociation),
+        Struct({
+          Association: optionalKey(TransitGatewayAssociation),
         }),
         {
           Association: "association",
@@ -5102,16 +5339,16 @@ export type DisassociateTransitGatewayRouteTableResult =
 
 export const GetTransitGatewayRouteTableAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Associations: Schema.optionalKey(
+        Struct({
+          Associations: optionalKey(
             awsXmlList(
-              Schema.Array(TransitGatewayRouteTableAssociation),
+              Schema_Array(TransitGatewayRouteTableAssociation),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Associations: "associations",
@@ -5126,11 +5363,11 @@ export type GetTransitGatewayRouteTableAssociationsResult =
 
 export const AssociateTrunkInterfaceResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InterfaceAssociation: Schema.optionalKey(TrunkInterfaceAssociation),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          InterfaceAssociation: optionalKey(TrunkInterfaceAssociation),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           InterfaceAssociation: "interfaceAssociation",
@@ -5145,13 +5382,13 @@ export type AssociateTrunkInterfaceResult =
 
 export const DescribeTrunkInterfaceAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InterfaceAssociations: Schema.optionalKey(
-            awsXmlList(Schema.Array(TrunkInterfaceAssociation), "item"),
+        Struct({
+          InterfaceAssociations: optionalKey(
+            awsXmlList(Schema_Array(TrunkInterfaceAssociation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InterfaceAssociations: "interfaceAssociationSet",
@@ -5166,12 +5403,10 @@ export type DescribeTrunkInterfaceAssociationsResult =
 
 export const CreateVerifiedAccessTrustProviderResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessTrustProvider: Schema.optionalKey(
-            VerifiedAccessTrustProvider,
-          ),
+        Struct({
+          VerifiedAccessTrustProvider: optionalKey(VerifiedAccessTrustProvider),
         }),
         {
           VerifiedAccessTrustProvider: "verifiedAccessTrustProvider",
@@ -5191,13 +5426,13 @@ export type DeleteVerifiedAccessTrustProviderResult =
 
 export const DescribeVerifiedAccessTrustProvidersResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessTrustProviders: Schema.optionalKey(
-            awsXmlList(Schema.Array(VerifiedAccessTrustProvider), "item"),
+        Struct({
+          VerifiedAccessTrustProviders: optionalKey(
+            awsXmlList(Schema_Array(VerifiedAccessTrustProvider), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VerifiedAccessTrustProviders: "verifiedAccessTrustProviderSet",
@@ -5217,10 +5452,10 @@ export type ModifyVerifiedAccessTrustProviderResult =
   typeof ModifyVerifiedAccessTrustProviderResult.Type;
 
 export const AttachVpnGatewayResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        VpcAttachment: Schema.optionalKey(VpcAttachment),
+      Struct({
+        VpcAttachment: optionalKey(VpcAttachment),
       }),
       {
         VpcAttachment: "attachment",
@@ -5233,10 +5468,10 @@ export type AttachVpnGatewayResult = typeof AttachVpnGatewayResult.Type;
 
 export const AuthorizeClientVpnIngressResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Status: Schema.optionalKey(ClientVpnAuthorizationRuleStatus),
+        Struct({
+          Status: optionalKey(ClientVpnAuthorizationRuleStatus),
         }),
         {
           Status: "status",
@@ -5255,12 +5490,12 @@ export type RevokeClientVpnIngressResult =
 
 export const AuthorizeSecurityGroupEgressResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Return: Schema.optionalKey(Schema.Boolean),
-          SecurityGroupRules: Schema.optionalKey(
-            awsXmlList(Schema.Array(SecurityGroupRule), "item"),
+        Struct({
+          Return: optionalKey(Schema_Boolean),
+          SecurityGroupRules: optionalKey(
+            awsXmlList(Schema_Array(SecurityGroupRule), "item"),
           ),
         }),
         {
@@ -5282,13 +5517,13 @@ export type AuthorizeSecurityGroupIngressResult =
 
 export const DescribeSecurityGroupRulesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SecurityGroupRules: Schema.optionalKey(
-            awsXmlList(Schema.Array(SecurityGroupRule), "item"),
+        Struct({
+          SecurityGroupRules: optionalKey(
+            awsXmlList(Schema_Array(SecurityGroupRule), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           SecurityGroupRules: "securityGroupRuleSet",
@@ -5303,10 +5538,10 @@ export type DescribeSecurityGroupRulesResult =
 
 export const BatchModifyIpamRoutingPolicyRegistrationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamRoutingPolicyRegistrationDelta: Schema.optionalKey(
+        Struct({
+          IpamRoutingPolicyRegistrationDelta: optionalKey(
             IpamRoutingPolicyRegistrationDelta,
           ),
         }),
@@ -5335,16 +5570,16 @@ export type DeleteIpamRoutingPolicyRegistrationResult =
 
 export const GetIpamRoutingPolicyRegistrationDeltasResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamRoutingPolicyRegistrationDeltas: Schema.optionalKey(
+        Struct({
+          IpamRoutingPolicyRegistrationDeltas: optionalKey(
             awsXmlList(
-              Schema.Array(IpamRoutingPolicyRegistrationDelta),
+              Schema_Array(IpamRoutingPolicyRegistrationDelta),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamRoutingPolicyRegistrationDeltas:
@@ -5366,18 +5601,18 @@ export type ModifyIpamRoutingPolicyRegistrationResult =
 
 export const CancelCapacityReservationFleetsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SuccessfulFleetCancellations: Schema.optionalKey(
+        Struct({
+          SuccessfulFleetCancellations: optionalKey(
             awsXmlList(
-              Schema.Array(CapacityReservationFleetCancellationState),
+              Schema_Array(CapacityReservationFleetCancellationState),
               "item",
             ),
           ),
-          FailedFleetCancellations: Schema.optionalKey(
+          FailedFleetCancellations: optionalKey(
             awsXmlList(
-              Schema.Array(FailedCapacityReservationFleetCancellationResult),
+              Schema_Array(FailedCapacityReservationFleetCancellationResult),
               "item",
             ),
           ),
@@ -5395,11 +5630,11 @@ export type CancelCapacityReservationFleetsResult =
 
 export const CancelSpotInstanceRequestsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CancelledSpotInstanceRequests: Schema.optionalKey(
-            awsXmlList(Schema.Array(CancelledSpotInstanceRequest), "item"),
+        Struct({
+          CancelledSpotInstanceRequests: optionalKey(
+            awsXmlList(Schema_Array(CancelledSpotInstanceRequest), "item"),
           ),
         }),
         {
@@ -5414,13 +5649,13 @@ export type CancelSpotInstanceRequestsResult =
 
 export const DescribeCapacityBlockExtensionOfferingsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityBlockExtensionOfferings: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityBlockExtensionOffering), "item"),
+        Struct({
+          CapacityBlockExtensionOfferings: optionalKey(
+            awsXmlList(Schema_Array(CapacityBlockExtensionOffering), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CapacityBlockExtensionOfferings: "capacityBlockExtensionOfferingSet",
@@ -5433,50 +5668,29 @@ export const DescribeCapacityBlockExtensionOfferingsResult =
 export type DescribeCapacityBlockExtensionOfferingsResult =
   typeof DescribeCapacityBlockExtensionOfferingsResult.Type;
 
-export const DescribeCapacityBlockOfferingsResult =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
-      awsXmlStruct(
-        Schema.Struct({
-          CapacityBlockOfferings: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityBlockOffering), "item"),
-          ),
-          NextToken: Schema.optionalKey(Schema.String),
-        }),
-        {
-          CapacityBlockOfferings: "capacityBlockOfferingSet",
-          NextToken: "nextToken",
-        },
-      ),
-    ),
-  );
-
-export type DescribeCapacityBlockOfferingsResult =
-  typeof DescribeCapacityBlockOfferingsResult.Type;
-
 export const GetCapacityReservationUsageResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          CapacityReservationId: Schema.optionalKey(Schema.String),
-          InstanceType: Schema.optionalKey(Schema.String),
-          TotalInstanceCount: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          CapacityReservationId: optionalKey(Schema_String),
+          InstanceType: optionalKey(Schema_String),
+          TotalInstanceCount: optionalKey(
+            Schema_Number.check(Schema_isFinite()),
           ),
-          AvailableInstanceCount: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
+          AvailableInstanceCount: optionalKey(
+            Schema_Number.check(Schema_isFinite()),
           ),
-          State: Schema.optionalKey(CapacityReservationState),
-          InstanceUsages: Schema.optionalKey(
-            awsXmlList(Schema.Array(InstanceUsage), "item"),
+          State: optionalKey(CapacityReservationState),
+          InstanceUsages: optionalKey(
+            awsXmlList(Schema_Array(InstanceUsage), "item"),
           ),
-          Interruptible: Schema.optionalKey(Schema.Boolean),
-          InterruptibleCapacityAllocation: Schema.optionalKey(
+          Interruptible: optionalKey(Schema_Boolean),
+          InterruptibleCapacityAllocation: optionalKey(
             InterruptibleCapacityAllocation,
           ),
-          InterruptionInfo: Schema.optionalKey(InterruptionInfo),
+          InterruptionInfo: optionalKey(InterruptionInfo),
         }),
         {
           NextToken: "nextToken",
@@ -5499,32 +5713,30 @@ export type GetCapacityReservationUsageResult =
 
 export const CreateCapacityReservationFleetResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityReservationFleetId: Schema.optionalKey(Schema.String),
-          State: Schema.optionalKey(CapacityReservationFleetState),
-          TotalTargetCapacity: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
+        Struct({
+          CapacityReservationFleetId: optionalKey(Schema_String),
+          State: optionalKey(CapacityReservationFleetState),
+          TotalTargetCapacity: optionalKey(
+            Schema_Number.check(Schema_isFinite()),
           ),
-          TotalFulfilledCapacity: Schema.optionalKey(
-            Schema.Number.annotate({ format: "double" }).check(
-              Schema.isFinite(),
+          TotalFulfilledCapacity: optionalKey(
+            Schema_Number.annotate({ format: "double" }).check(
+              Schema_isFinite(),
             ),
           ),
-          InstanceMatchCriteria: Schema.optionalKey(FleetInstanceMatchCriteria),
-          AllocationStrategy: Schema.optionalKey(Schema.String),
-          CreateTime: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+          InstanceMatchCriteria: optionalKey(FleetInstanceMatchCriteria),
+          AllocationStrategy: optionalKey(Schema_String),
+          CreateTime: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
           ),
-          EndDate: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+          EndDate: optionalKey(Schema_String.annotate({ format: "date-time" })),
+          Tenancy: optionalKey(FleetCapacityReservationTenancy),
+          FleetCapacityReservations: optionalKey(
+            awsXmlList(Schema_Array(FleetCapacityReservation), "item"),
           ),
-          Tenancy: Schema.optionalKey(FleetCapacityReservationTenancy),
-          FleetCapacityReservations: Schema.optionalKey(
-            awsXmlList(Schema.Array(FleetCapacityReservation), "item"),
-          ),
-          Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+          Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
         }),
         {
           CapacityReservationFleetId: "capacityReservationFleetId",
@@ -5547,10 +5759,10 @@ export type CreateCapacityReservationFleetResult =
   typeof CreateCapacityReservationFleetResult.Type;
 
 export const CreateCarrierGatewayResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        CarrierGateway: Schema.optionalKey(CarrierGateway),
+      Struct({
+        CarrierGateway: optionalKey(CarrierGateway),
       }),
       {
         CarrierGateway: "carrierGateway",
@@ -5567,13 +5779,13 @@ export type DeleteCarrierGatewayResult = typeof DeleteCarrierGatewayResult.Type;
 
 export const DescribeCarrierGatewaysResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CarrierGateways: Schema.optionalKey(
-            awsXmlList(Schema.Array(CarrierGateway), "item"),
+        Struct({
+          CarrierGateways: optionalKey(
+            awsXmlList(Schema_Array(CarrierGateway), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CarrierGateways: "carrierGatewaySet",
@@ -5588,12 +5800,12 @@ export type DescribeCarrierGatewaysResult =
 
 export const CreateClientVpnEndpointResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ClientVpnEndpointId: Schema.optionalKey(Schema.String),
-          Status: Schema.optionalKey(ClientVpnEndpointStatus),
-          DnsName: Schema.optionalKey(Schema.String),
+        Struct({
+          ClientVpnEndpointId: optionalKey(Schema_String),
+          Status: optionalKey(ClientVpnEndpointStatus),
+          DnsName: optionalKey(Schema_String),
         }),
         {
           ClientVpnEndpointId: "clientVpnEndpointId",
@@ -5609,10 +5821,10 @@ export type CreateClientVpnEndpointResult =
 
 export const DeleteClientVpnEndpointResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Status: Schema.optionalKey(ClientVpnEndpointStatus),
+        Struct({
+          Status: optionalKey(ClientVpnEndpointStatus),
         }),
         {
           Status: "status",
@@ -5625,10 +5837,10 @@ export type DeleteClientVpnEndpointResult =
   typeof DeleteClientVpnEndpointResult.Type;
 
 export const CreateClientVpnRouteResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Status: Schema.optionalKey(ClientVpnRouteStatus),
+      Struct({
+        Status: optionalKey(ClientVpnRouteStatus),
       }),
       {
         Status: "status",
@@ -5644,10 +5856,10 @@ export const DeleteClientVpnRouteResult = CreateClientVpnRouteResult;
 export type DeleteClientVpnRouteResult = typeof DeleteClientVpnRouteResult.Type;
 
 export const CreateIpamResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Ipam: Schema.optionalKey(Ipam),
+      Struct({
+        Ipam: optionalKey(Ipam),
       }),
       {
         Ipam: "ipam",
@@ -5663,11 +5875,11 @@ export const DeleteIpamResult = CreateIpamResult;
 export type DeleteIpamResult = typeof DeleteIpamResult.Type;
 
 export const DescribeIpamsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        Ipams: Schema.optionalKey(awsXmlList(Schema.Array(Ipam), "item")),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        Ipams: optionalKey(awsXmlList(Schema_Array(Ipam), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -5685,10 +5897,10 @@ export type ModifyIpamResult = typeof ModifyIpamResult.Type;
 
 export const CreateIpamExternalResourceVerificationTokenResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamExternalResourceVerificationToken: Schema.optionalKey(
+        Struct({
+          IpamExternalResourceVerificationToken: optionalKey(
             IpamExternalResourceVerificationToken,
           ),
         }),
@@ -5711,13 +5923,13 @@ export type DeleteIpamExternalResourceVerificationTokenResult =
 
 export const DescribeIpamExternalResourceVerificationTokensResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          IpamExternalResourceVerificationTokens: Schema.optionalKey(
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          IpamExternalResourceVerificationTokens: optionalKey(
             awsXmlList(
-              Schema.Array(IpamExternalResourceVerificationToken),
+              Schema_Array(IpamExternalResourceVerificationToken),
               "item",
             ),
           ),
@@ -5736,10 +5948,10 @@ export type DescribeIpamExternalResourceVerificationTokensResult =
 
 export const CreateIpamInternetRegistryAssociationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamInternetRegistryAssociation: Schema.optionalKey(
+        Struct({
+          IpamInternetRegistryAssociation: optionalKey(
             IpamInternetRegistryAssociation,
           ),
         }),
@@ -5761,12 +5973,12 @@ export type DeleteIpamInternetRegistryAssociationResult =
 
 export const DescribeIpamInternetRegistryAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          IpamInternetRegistryAssociations: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamInternetRegistryAssociation), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          IpamInternetRegistryAssociations: optionalKey(
+            awsXmlList(Schema_Array(IpamInternetRegistryAssociation), "item"),
           ),
         }),
         {
@@ -5788,10 +6000,10 @@ export type EnableIpamInternetRegistryAssociationResult =
   typeof EnableIpamInternetRegistryAssociationResult.Type;
 
 export const CreateIpamPolicyResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        IpamPolicy: Schema.optionalKey(IpamPolicy),
+      Struct({
+        IpamPolicy: optionalKey(IpamPolicy),
       }),
       {
         IpamPolicy: "ipamPolicy",
@@ -5807,13 +6019,11 @@ export const DeleteIpamPolicyResult = CreateIpamPolicyResult;
 export type DeleteIpamPolicyResult = typeof DeleteIpamPolicyResult.Type;
 
 export const DescribeIpamPoliciesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        IpamPolicies: Schema.optionalKey(
-          awsXmlList(Schema.Array(IpamPolicy), "item"),
-        ),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        IpamPolicies: optionalKey(awsXmlList(Schema_Array(IpamPolicy), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -5827,10 +6037,10 @@ export type DescribeIpamPoliciesResult = typeof DescribeIpamPoliciesResult.Type;
 
 export const CreateIpamPrefixListResolverResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamPrefixListResolver: Schema.optionalKey(IpamPrefixListResolver),
+        Struct({
+          IpamPrefixListResolver: optionalKey(IpamPrefixListResolver),
         }),
         {
           IpamPrefixListResolver: "ipamPrefixListResolver",
@@ -5850,12 +6060,12 @@ export type DeleteIpamPrefixListResolverResult =
 
 export const DescribeIpamPrefixListResolversResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          IpamPrefixListResolvers: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamPrefixListResolver), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          IpamPrefixListResolvers: optionalKey(
+            awsXmlList(Schema_Array(IpamPrefixListResolver), "item"),
           ),
         }),
         {
@@ -5877,10 +6087,10 @@ export type ModifyIpamPrefixListResolverResult =
 
 export const CreateIpamPrefixListResolverTargetResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamPrefixListResolverTarget: Schema.optionalKey(
+        Struct({
+          IpamPrefixListResolverTarget: optionalKey(
             IpamPrefixListResolverTarget,
           ),
         }),
@@ -5902,12 +6112,12 @@ export type DeleteIpamPrefixListResolverTargetResult =
 
 export const DescribeIpamPrefixListResolverTargetsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          IpamPrefixListResolverTargets: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamPrefixListResolverTarget), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          IpamPrefixListResolverTargets: optionalKey(
+            awsXmlList(Schema_Array(IpamPrefixListResolverTarget), "item"),
           ),
         }),
         {
@@ -5929,10 +6139,10 @@ export type ModifyIpamPrefixListResolverTargetResult =
 
 export const CreateIpamResourceDiscoveryResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamResourceDiscovery: Schema.optionalKey(IpamResourceDiscovery),
+        Struct({
+          IpamResourceDiscovery: optionalKey(IpamResourceDiscovery),
         }),
         {
           IpamResourceDiscovery: "ipamResourceDiscovery",
@@ -5952,13 +6162,13 @@ export type DeleteIpamResourceDiscoveryResult =
 
 export const DescribeIpamResourceDiscoveriesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamResourceDiscoveries: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamResourceDiscovery), "item"),
+        Struct({
+          IpamResourceDiscoveries: optionalKey(
+            awsXmlList(Schema_Array(IpamResourceDiscovery), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamResourceDiscoveries: "ipamResourceDiscoverySet",
@@ -5978,11 +6188,11 @@ export type ModifyIpamResourceDiscoveryResult =
   typeof ModifyIpamResourceDiscoveryResult.Type;
 
 export const CreateLaunchTemplateResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        LaunchTemplate: Schema.optionalKey(LaunchTemplate),
-        Warning: Schema.optionalKey(ValidationWarning),
+      Struct({
+        LaunchTemplate: optionalKey(LaunchTemplate),
+        Warning: optionalKey(ValidationWarning),
       }),
       {
         LaunchTemplate: "launchTemplate",
@@ -5996,10 +6206,10 @@ export type CreateLaunchTemplateResult = typeof CreateLaunchTemplateResult.Type;
 
 export const CreateLocalGatewayRouteResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Route: Schema.optionalKey(LocalGatewayRoute),
+        Struct({
+          Route: optionalKey(LocalGatewayRoute),
         }),
         {
           Route: "route",
@@ -6023,13 +6233,13 @@ export type ModifyLocalGatewayRouteResult =
 
 export const SearchLocalGatewayRoutesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Routes: Schema.optionalKey(
-            awsXmlList(Schema.Array(LocalGatewayRoute), "item"),
+        Struct({
+          Routes: optionalKey(
+            awsXmlList(Schema_Array(LocalGatewayRoute), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Routes: "routeSet",
@@ -6044,10 +6254,10 @@ export type SearchLocalGatewayRoutesResult =
 
 export const CreateLocalGatewayRouteTableResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayRouteTable: Schema.optionalKey(LocalGatewayRouteTable),
+        Struct({
+          LocalGatewayRouteTable: optionalKey(LocalGatewayRouteTable),
         }),
         {
           LocalGatewayRouteTable: "localGatewayRouteTable",
@@ -6067,13 +6277,13 @@ export type DeleteLocalGatewayRouteTableResult =
 
 export const DescribeLocalGatewayRouteTablesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayRouteTables: Schema.optionalKey(
-            awsXmlList(Schema.Array(LocalGatewayRouteTable), "item"),
+        Struct({
+          LocalGatewayRouteTables: optionalKey(
+            awsXmlList(Schema_Array(LocalGatewayRouteTable), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           LocalGatewayRouteTables: "localGatewayRouteTableSet",
@@ -6088,10 +6298,10 @@ export type DescribeLocalGatewayRouteTablesResult =
 
 export const CreateLocalGatewayVirtualInterfaceResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayVirtualInterface: Schema.optionalKey(
+        Struct({
+          LocalGatewayVirtualInterface: optionalKey(
             LocalGatewayVirtualInterface,
           ),
         }),
@@ -6113,13 +6323,13 @@ export type DeleteLocalGatewayVirtualInterfaceResult =
 
 export const DescribeLocalGatewayVirtualInterfacesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayVirtualInterfaces: Schema.optionalKey(
-            awsXmlList(Schema.Array(LocalGatewayVirtualInterface), "item"),
+        Struct({
+          LocalGatewayVirtualInterfaces: optionalKey(
+            awsXmlList(Schema_Array(LocalGatewayVirtualInterface), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           LocalGatewayVirtualInterfaces: "localGatewayVirtualInterfaceSet",
@@ -6134,10 +6344,10 @@ export type DescribeLocalGatewayVirtualInterfacesResult =
 
 export const CreateLocalGatewayVirtualInterfaceGroupResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayVirtualInterfaceGroup: Schema.optionalKey(
+        Struct({
+          LocalGatewayVirtualInterfaceGroup: optionalKey(
             LocalGatewayVirtualInterfaceGroup,
           ),
         }),
@@ -6160,13 +6370,13 @@ export type DeleteLocalGatewayVirtualInterfaceGroupResult =
 
 export const DescribeLocalGatewayVirtualInterfaceGroupsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LocalGatewayVirtualInterfaceGroups: Schema.optionalKey(
-            awsXmlList(Schema.Array(LocalGatewayVirtualInterfaceGroup), "item"),
+        Struct({
+          LocalGatewayVirtualInterfaceGroups: optionalKey(
+            awsXmlList(Schema_Array(LocalGatewayVirtualInterfaceGroup), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           LocalGatewayVirtualInterfaceGroups:
@@ -6182,10 +6392,10 @@ export type DescribeLocalGatewayVirtualInterfaceGroupsResult =
 
 export const CreateManagedPrefixListResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          PrefixList: Schema.optionalKey(ManagedPrefixList),
+        Struct({
+          PrefixList: optionalKey(ManagedPrefixList),
         }),
         {
           PrefixList: "prefixList",
@@ -6204,12 +6414,12 @@ export type DeleteManagedPrefixListResult =
 
 export const DescribeManagedPrefixListsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          PrefixLists: Schema.optionalKey(
-            awsXmlList(Schema.Array(ManagedPrefixList), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          PrefixLists: optionalKey(
+            awsXmlList(Schema_Array(ManagedPrefixList), "item"),
           ),
         }),
         {
@@ -6235,10 +6445,10 @@ export type RestoreManagedPrefixListVersionResult =
   typeof RestoreManagedPrefixListVersionResult.Type;
 
 export const CreatePlacementGroupResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        PlacementGroup: Schema.optionalKey(PlacementGroup),
+      Struct({
+        PlacementGroup: optionalKey(PlacementGroup),
       }),
       {
         PlacementGroup: "placementGroup",
@@ -6251,11 +6461,11 @@ export type CreatePlacementGroupResult = typeof CreatePlacementGroupResult.Type;
 
 export const DescribePlacementGroupsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          PlacementGroups: Schema.optionalKey(
-            awsXmlList(Schema.Array(PlacementGroup), "item"),
+        Struct({
+          PlacementGroups: optionalKey(
+            awsXmlList(Schema_Array(PlacementGroup), "item"),
           ),
         }),
         {
@@ -6270,10 +6480,10 @@ export type DescribePlacementGroupsResult =
 
 export const CreateReplaceRootVolumeTaskResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReplaceRootVolumeTask: Schema.optionalKey(ReplaceRootVolumeTask),
+        Struct({
+          ReplaceRootVolumeTask: optionalKey(ReplaceRootVolumeTask),
         }),
         {
           ReplaceRootVolumeTask: "replaceRootVolumeTask",
@@ -6287,13 +6497,13 @@ export type CreateReplaceRootVolumeTaskResult =
 
 export const DescribeReplaceRootVolumeTasksResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReplaceRootVolumeTasks: Schema.optionalKey(
-            awsXmlList(Schema.Array(ReplaceRootVolumeTask), "item"),
+        Struct({
+          ReplaceRootVolumeTasks: optionalKey(
+            awsXmlList(Schema_Array(ReplaceRootVolumeTask), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ReplaceRootVolumeTasks: "replaceRootVolumeTaskSet",
@@ -6307,10 +6517,10 @@ export type DescribeReplaceRootVolumeTasksResult =
   typeof DescribeReplaceRootVolumeTasksResult.Type;
 
 export const CreateRouteServerResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        RouteServer: Schema.optionalKey(RouteServer),
+      Struct({
+        RouteServer: optionalKey(RouteServer),
       }),
       {
         RouteServer: "routeServer",
@@ -6326,13 +6536,13 @@ export const DeleteRouteServerResult = CreateRouteServerResult;
 export type DeleteRouteServerResult = typeof DeleteRouteServerResult.Type;
 
 export const DescribeRouteServersResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        RouteServers: Schema.optionalKey(
-          awsXmlList(Schema.Array(RouteServer), "item"),
+      Struct({
+        RouteServers: optionalKey(
+          awsXmlList(Schema_Array(RouteServer), "item"),
         ),
-        NextToken: Schema.optionalKey(Schema.String),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         RouteServers: "routeServerSet",
@@ -6350,10 +6560,10 @@ export type ModifyRouteServerResult = typeof ModifyRouteServerResult.Type;
 
 export const CreateRouteServerEndpointResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          RouteServerEndpoint: Schema.optionalKey(RouteServerEndpoint),
+        Struct({
+          RouteServerEndpoint: optionalKey(RouteServerEndpoint),
         }),
         {
           RouteServerEndpoint: "routeServerEndpoint",
@@ -6372,13 +6582,13 @@ export type DeleteRouteServerEndpointResult =
 
 export const DescribeRouteServerEndpointsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          RouteServerEndpoints: Schema.optionalKey(
-            awsXmlList(Schema.Array(RouteServerEndpoint), "item"),
+        Struct({
+          RouteServerEndpoints: optionalKey(
+            awsXmlList(Schema_Array(RouteServerEndpoint), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           RouteServerEndpoints: "routeServerEndpointSet",
@@ -6391,14 +6601,151 @@ export const DescribeRouteServerEndpointsResult =
 export type DescribeRouteServerEndpointsResult =
   typeof DescribeRouteServerEndpointsResult.Type;
 
+export const CreateSecondaryNetworkAclResult = /* @__PURE__ */ initializeSchema(
+  () =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          SecondaryNetworkAcl: optionalKey(SecondaryNetworkAcl),
+          ClientToken: optionalKey(Schema_String),
+        }),
+        {
+          SecondaryNetworkAcl: "secondaryNetworkAcl",
+          ClientToken: "clientToken",
+        },
+      ),
+    ),
+);
+
+export type CreateSecondaryNetworkAclResult =
+  typeof CreateSecondaryNetworkAclResult.Type;
+
+export const DeleteSecondaryNetworkAclResult = CreateSecondaryNetworkAclResult;
+
+export type DeleteSecondaryNetworkAclResult =
+  typeof DeleteSecondaryNetworkAclResult.Type;
+
+export const DescribeSecondaryNetworkAclsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          SecondaryNetworkAcls: optionalKey(
+            awsXmlList(Schema_Array(SecondaryNetworkAcl), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          SecondaryNetworkAcls: "secondaryNetworkAclSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeSecondaryNetworkAclsResult =
+  typeof DescribeSecondaryNetworkAclsResult.Type;
+
+export const CreateSecondaryNetworkAclAssociationResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          SecondaryNetworkAclAssociation: optionalKey(
+            SecondaryNetworkAclAssociation,
+          ),
+          ClientToken: optionalKey(Schema_String),
+        }),
+        {
+          SecondaryNetworkAclAssociation: "secondaryNetworkAclAssociation",
+          ClientToken: "clientToken",
+        },
+      ),
+    ),
+  );
+
+export type CreateSecondaryNetworkAclAssociationResult =
+  typeof CreateSecondaryNetworkAclAssociationResult.Type;
+
+export const DeleteSecondaryNetworkAclAssociationResult =
+  CreateSecondaryNetworkAclAssociationResult;
+
+export type DeleteSecondaryNetworkAclAssociationResult =
+  typeof DeleteSecondaryNetworkAclAssociationResult.Type;
+
+export const DescribeSecondaryNetworkAclAssociationsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          SecondaryNetworkAclAssociations: optionalKey(
+            awsXmlList(Schema_Array(SecondaryNetworkAclAssociation), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          SecondaryNetworkAclAssociations: "secondaryNetworkAclAssociationSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeSecondaryNetworkAclAssociationsResult =
+  typeof DescribeSecondaryNetworkAclAssociationsResult.Type;
+
+export const CreateSecondaryNetworkAclEntriesResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          SecondaryNetworkAclEntries: optionalKey(
+            awsXmlList(Schema_Array(SecondaryNetworkAclEntry), "item"),
+          ),
+        }),
+        {
+          SecondaryNetworkAclEntries: "secondaryNetworkAclEntrySet",
+        },
+      ),
+    ),
+  );
+
+export type CreateSecondaryNetworkAclEntriesResult =
+  typeof CreateSecondaryNetworkAclEntriesResult.Type;
+
+export const DeleteSecondaryNetworkAclEntriesResult =
+  CreateSecondaryNetworkAclEntriesResult;
+
+export type DeleteSecondaryNetworkAclEntriesResult =
+  typeof DeleteSecondaryNetworkAclEntriesResult.Type;
+
+export const DescribeSecondaryNetworkAclEntriesResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          SecondaryNetworkAclEntries: optionalKey(
+            awsXmlList(Schema_Array(SecondaryNetworkAclEntry), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          SecondaryNetworkAclEntries: "secondaryNetworkAclEntrySet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeSecondaryNetworkAclEntriesResult =
+  typeof DescribeSecondaryNetworkAclEntriesResult.Type;
+
 export const CreateSpotDatafeedSubscriptionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SpotDatafeedSubscription: Schema.optionalKey(
-            SpotDatafeedSubscription,
-          ),
+        Struct({
+          SpotDatafeedSubscription: optionalKey(SpotDatafeedSubscription),
         }),
         {
           SpotDatafeedSubscription: "spotDatafeedSubscription",
@@ -6418,10 +6765,10 @@ export type DescribeSpotDatafeedSubscriptionResult =
 
 export const CreateSubnetCidrReservationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SubnetCidrReservation: Schema.optionalKey(SubnetCidrReservation),
+        Struct({
+          SubnetCidrReservation: optionalKey(SubnetCidrReservation),
         }),
         {
           SubnetCidrReservation: "subnetCidrReservation",
@@ -6435,12 +6782,10 @@ export type CreateSubnetCidrReservationResult =
 
 export const DeleteSubnetCidrReservationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          DeletedSubnetCidrReservation: Schema.optionalKey(
-            SubnetCidrReservation,
-          ),
+        Struct({
+          DeletedSubnetCidrReservation: optionalKey(SubnetCidrReservation),
         }),
         {
           DeletedSubnetCidrReservation: "deletedSubnetCidrReservation",
@@ -6454,16 +6799,16 @@ export type DeleteSubnetCidrReservationResult =
 
 export const GetSubnetCidrReservationsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SubnetIpv4CidrReservations: Schema.optionalKey(
-            awsXmlList(Schema.Array(SubnetCidrReservation), "item"),
+        Struct({
+          SubnetIpv4CidrReservations: optionalKey(
+            awsXmlList(Schema_Array(SubnetCidrReservation), "item"),
           ),
-          SubnetIpv6CidrReservations: Schema.optionalKey(
-            awsXmlList(Schema.Array(SubnetCidrReservation), "item"),
+          SubnetIpv6CidrReservations: optionalKey(
+            awsXmlList(Schema_Array(SubnetCidrReservation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           SubnetIpv4CidrReservations: "subnetIpv4CidrReservationSet",
@@ -6479,11 +6824,11 @@ export type GetSubnetCidrReservationsResult =
 
 export const CreateTrafficMirrorFilterRuleResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorFilterRule: Schema.optionalKey(TrafficMirrorFilterRule),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          TrafficMirrorFilterRule: optionalKey(TrafficMirrorFilterRule),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorFilterRule: "trafficMirrorFilterRule",
@@ -6498,13 +6843,13 @@ export type CreateTrafficMirrorFilterRuleResult =
 
 export const DescribeTrafficMirrorFilterRulesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorFilterRules: Schema.optionalKey(
-            awsXmlList(Schema.Array(TrafficMirrorFilterRule), "item"),
+        Struct({
+          TrafficMirrorFilterRules: optionalKey(
+            awsXmlList(Schema_Array(TrafficMirrorFilterRule), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorFilterRules: "trafficMirrorFilterRuleSet",
@@ -6519,10 +6864,10 @@ export type DescribeTrafficMirrorFilterRulesResult =
 
 export const ModifyTrafficMirrorFilterRuleResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorFilterRule: Schema.optionalKey(TrafficMirrorFilterRule),
+        Struct({
+          TrafficMirrorFilterRule: optionalKey(TrafficMirrorFilterRule),
         }),
         {
           TrafficMirrorFilterRule: "trafficMirrorFilterRule",
@@ -6536,11 +6881,11 @@ export type ModifyTrafficMirrorFilterRuleResult =
 
 export const CreateTrafficMirrorTargetResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorTarget: Schema.optionalKey(TrafficMirrorTarget),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          TrafficMirrorTarget: optionalKey(TrafficMirrorTarget),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorTarget: "trafficMirrorTarget",
@@ -6555,13 +6900,13 @@ export type CreateTrafficMirrorTargetResult =
 
 export const DescribeTrafficMirrorTargetsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorTargets: Schema.optionalKey(
-            awsXmlList(Schema.Array(TrafficMirrorTarget), "item"),
+        Struct({
+          TrafficMirrorTargets: optionalKey(
+            awsXmlList(Schema_Array(TrafficMirrorTarget), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorTargets: "trafficMirrorTargetSet",
@@ -6576,10 +6921,10 @@ export type DescribeTrafficMirrorTargetsResult =
 
 export const CreateTransitGatewayMeteringPolicyResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayMeteringPolicy: Schema.optionalKey(
+        Struct({
+          TransitGatewayMeteringPolicy: optionalKey(
             TransitGatewayMeteringPolicy,
           ),
         }),
@@ -6601,13 +6946,13 @@ export type DeleteTransitGatewayMeteringPolicyResult =
 
 export const DescribeTransitGatewayMeteringPoliciesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayMeteringPolicies: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayMeteringPolicy), "item"),
+        Struct({
+          TransitGatewayMeteringPolicies: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayMeteringPolicy), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayMeteringPolicies: "transitGatewayMeteringPolicies",
@@ -6628,12 +6973,10 @@ export type ModifyTransitGatewayMeteringPolicyResult =
 
 export const CreateTransitGatewayPolicyTableResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayPolicyTable: Schema.optionalKey(
-            TransitGatewayPolicyTable,
-          ),
+        Struct({
+          TransitGatewayPolicyTable: optionalKey(TransitGatewayPolicyTable),
         }),
         {
           TransitGatewayPolicyTable: "transitGatewayPolicyTable",
@@ -6653,13 +6996,13 @@ export type DeleteTransitGatewayPolicyTableResult =
 
 export const DescribeTransitGatewayPolicyTablesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayPolicyTables: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayPolicyTable), "item"),
+        Struct({
+          TransitGatewayPolicyTables: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayPolicyTable), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayPolicyTables: "transitGatewayPolicyTables",
@@ -6674,12 +7017,10 @@ export type DescribeTransitGatewayPolicyTablesResult =
 
 export const CreateTransitGatewayRouteTableResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayRouteTable: Schema.optionalKey(
-            TransitGatewayRouteTable,
-          ),
+        Struct({
+          TransitGatewayRouteTable: optionalKey(TransitGatewayRouteTable),
         }),
         {
           TransitGatewayRouteTable: "transitGatewayRouteTable",
@@ -6699,13 +7040,13 @@ export type DeleteTransitGatewayRouteTableResult =
 
 export const DescribeTransitGatewayRouteTablesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayRouteTables: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayRouteTable), "item"),
+        Struct({
+          TransitGatewayRouteTables: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayRouteTable), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayRouteTables: "transitGatewayRouteTables",
@@ -6720,10 +7061,10 @@ export type DescribeTransitGatewayRouteTablesResult =
 
 export const CreateTransitGatewayRouteTableAnnouncementResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayRouteTableAnnouncement: Schema.optionalKey(
+        Struct({
+          TransitGatewayRouteTableAnnouncement: optionalKey(
             TransitGatewayRouteTableAnnouncement,
           ),
         }),
@@ -6746,16 +7087,16 @@ export type DeleteTransitGatewayRouteTableAnnouncementResult =
 
 export const DescribeTransitGatewayRouteTableAnnouncementsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayRouteTableAnnouncements: Schema.optionalKey(
+        Struct({
+          TransitGatewayRouteTableAnnouncements: optionalKey(
             awsXmlList(
-              Schema.Array(TransitGatewayRouteTableAnnouncement),
+              Schema_Array(TransitGatewayRouteTableAnnouncement),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayRouteTableAnnouncements:
@@ -6769,12 +7110,306 @@ export const DescribeTransitGatewayRouteTableAnnouncementsResult =
 export type DescribeTransitGatewayRouteTableAnnouncementsResult =
   typeof DescribeTransitGatewayRouteTableAnnouncementsResult.Type;
 
+export const CreateVirtualEdgeNetworkGatewayResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGateway: optionalKey(VirtualEdgeNetworkGateway),
+          ClientToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkGateway: "virtualEdgeNetworkGateway",
+          ClientToken: "clientToken",
+        },
+      ),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkGatewayResult =
+  typeof CreateVirtualEdgeNetworkGatewayResult.Type;
+
+export const DeleteVirtualEdgeNetworkGatewayResult =
+  CreateVirtualEdgeNetworkGatewayResult;
+
+export type DeleteVirtualEdgeNetworkGatewayResult =
+  typeof DeleteVirtualEdgeNetworkGatewayResult.Type;
+
+export const DescribeVirtualEdgeNetworkGatewaysResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGateways: optionalKey(
+            awsXmlList(Schema_Array(VirtualEdgeNetworkGateway), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkGateways: "virtualEdgeNetworkGatewaySet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewaysResult =
+  typeof DescribeVirtualEdgeNetworkGatewaysResult.Type;
+
+export const CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGatewayAllowedAdvertisement: optionalKey(
+            VirtualEdgeNetworkGatewayAllowedAdvertisement,
+          ),
+        }),
+        {
+          VirtualEdgeNetworkGatewayAllowedAdvertisement:
+            "virtualEdgeNetworkGatewayAllowedAdvertisement",
+        },
+      ),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult =
+  typeof CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult.Type;
+
+export const DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult =
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult;
+
+export type DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult =
+  typeof DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGatewayAllowedAdvertisements: optionalKey(
+            awsXmlList(
+              Schema_Array(VirtualEdgeNetworkGatewayAllowedAdvertisement),
+              "item",
+            ),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkGatewayAllowedAdvertisements:
+            "virtualEdgeNetworkGatewayAllowedAdvertisementSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult =
+  typeof DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult.Type;
+
+export const CreateVirtualEdgeNetworkGatewayRouteTableResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGatewayRouteTable: optionalKey(
+            VirtualEdgeNetworkGatewayRouteTable,
+          ),
+          ClientToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkGatewayRouteTable:
+            "virtualEdgeNetworkGatewayRouteTable",
+          ClientToken: "clientToken",
+        },
+      ),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkGatewayRouteTableResult =
+  typeof CreateVirtualEdgeNetworkGatewayRouteTableResult.Type;
+
+export const DeleteVirtualEdgeNetworkGatewayRouteTableResult =
+  CreateVirtualEdgeNetworkGatewayRouteTableResult;
+
+export type DeleteVirtualEdgeNetworkGatewayRouteTableResult =
+  typeof DeleteVirtualEdgeNetworkGatewayRouteTableResult.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayRouteTablesResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGatewayRouteTables: optionalKey(
+            awsXmlList(
+              Schema_Array(VirtualEdgeNetworkGatewayRouteTable),
+              "item",
+            ),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkGatewayRouteTables:
+            "virtualEdgeNetworkGatewayRouteTableSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewayRouteTablesResult =
+  typeof DescribeVirtualEdgeNetworkGatewayRouteTablesResult.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayRouteTableFibResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGatewayRoutes: optionalKey(
+            awsXmlList(
+              Schema_Array(VirtualEdgeNetworkGatewayRouteFibEntry),
+              "item",
+            ),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkGatewayRoutes: "virtualEdgeNetworkGatewayRouteSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewayRouteTableFibResult =
+  typeof DescribeVirtualEdgeNetworkGatewayRouteTableFibResult.Type;
+
+export const CreateVirtualEdgeNetworkGatewayRoutesResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGatewayRoutes: optionalKey(
+            awsXmlList(Schema_Array(VirtualEdgeNetworkGatewayRoute), "item"),
+          ),
+        }),
+        {
+          VirtualEdgeNetworkGatewayRoutes: "virtualEdgeNetworkGatewayRouteSet",
+        },
+      ),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkGatewayRoutesResult =
+  typeof CreateVirtualEdgeNetworkGatewayRoutesResult.Type;
+
+export const DeleteVirtualEdgeNetworkGatewayRoutesResult =
+  CreateVirtualEdgeNetworkGatewayRoutesResult;
+
+export type DeleteVirtualEdgeNetworkGatewayRoutesResult =
+  typeof DeleteVirtualEdgeNetworkGatewayRoutesResult.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayRoutesResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGatewayRoutes: optionalKey(
+            awsXmlList(Schema_Array(VirtualEdgeNetworkGatewayRoute), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkGatewayRoutes: "virtualEdgeNetworkGatewayRouteSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewayRoutesResult =
+  typeof DescribeVirtualEdgeNetworkGatewayRoutesResult.Type;
+
+export const Volume1 = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        AvailabilityZoneId: optionalKey(Schema_String),
+        OutpostArn: optionalKey(Schema_String),
+        SourceVolumeId: optionalKey(Schema_String),
+        Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
+        VolumeType: optionalKey(VolumeType),
+        FastRestored: optionalKey(Schema_Boolean),
+        MultiAttachEnabled: optionalKey(Schema_Boolean),
+        Throughput: optionalKey(Schema_Number.check(Schema_isFinite())),
+        SseType: optionalKey(SSEType),
+        Operator: optionalKey(OperatorResponse),
+        VolumeInitializationRate: optionalKey(
+          Schema_Number.check(Schema_isFinite()),
+        ),
+        VolumePlacement: optionalKey(VolumePlacementResponse),
+        VolumeArn: optionalKey(Schema_String),
+        OwnerId: optionalKey(Schema_String),
+        MultiAvailabilityZoneConfiguration: optionalKey(
+          MultiAvailabilityZoneVolumeConfiguration,
+        ),
+        TrimOnAttach: optionalKey(TrimOnAttach),
+        VolumeId: optionalKey(Schema_String),
+        Size: optionalKey(Schema_Number.check(Schema_isFinite())),
+        SnapshotId: optionalKey(Schema_String),
+        AvailabilityZone: optionalKey(Schema_String),
+        State: optionalKey(VolumeState),
+        CreateTime: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
+        ),
+        Attachments: optionalKey(
+          awsXmlList(Schema_Array(VolumeAttachment), "item"),
+        ),
+        Encrypted: optionalKey(Schema_Boolean),
+        KmsKeyId: optionalKey(Schema_String),
+      }),
+      {
+        AvailabilityZoneId: "availabilityZoneId",
+        OutpostArn: "outpostArn",
+        SourceVolumeId: "sourceVolumeId",
+        Iops: "iops",
+        Tags: "tagSet",
+        VolumeType: "volumeType",
+        FastRestored: "fastRestored",
+        MultiAttachEnabled: "multiAttachEnabled",
+        Throughput: "throughput",
+        SseType: "sseType",
+        Operator: "operator",
+        VolumeInitializationRate: "volumeInitializationRate",
+        VolumePlacement: "volumePlacement",
+        VolumeArn: "volumeArn",
+        OwnerId: "ownerId",
+        MultiAvailabilityZoneConfiguration:
+          "multiAvailabilityZoneConfiguration",
+        TrimOnAttach: "trimOnAttach",
+        VolumeId: "volumeId",
+        Size: "size",
+        SnapshotId: "snapshotId",
+        AvailabilityZone: "availabilityZone",
+        State: "status",
+        CreateTime: "createTime",
+        Attachments: "attachmentSet",
+        Encrypted: "encrypted",
+        KmsKeyId: "kmsKeyId",
+      },
+    ),
+  ),
+);
+
+export type Volume1 = typeof Volume1.Type;
+
 export const CreateVpcBlockPublicAccessExclusionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpcBlockPublicAccessExclusion: Schema.optionalKey(
+        Struct({
+          VpcBlockPublicAccessExclusion: optionalKey(
             VpcBlockPublicAccessExclusion,
           ),
         }),
@@ -6796,13 +7431,13 @@ export type DeleteVpcBlockPublicAccessExclusionResult =
 
 export const DescribeVpcBlockPublicAccessExclusionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpcBlockPublicAccessExclusions: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpcBlockPublicAccessExclusion), "item"),
+        Struct({
+          VpcBlockPublicAccessExclusions: optionalKey(
+            awsXmlList(Schema_Array(VpcBlockPublicAccessExclusion), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VpcBlockPublicAccessExclusions: "vpcBlockPublicAccessExclusionSet",
@@ -6823,13 +7458,13 @@ export type ModifyVpcBlockPublicAccessExclusionResult =
 
 export const DescribeVpcEndpointAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpcEndpointAssociations: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpcEndpointAssociation), "item"),
+        Struct({
+          VpcEndpointAssociations: optionalKey(
+            awsXmlList(Schema_Array(VpcEndpointAssociation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VpcEndpointAssociations: "vpcEndpointAssociationSet",
@@ -6844,11 +7479,11 @@ export type DescribeVpcEndpointAssociationsResult =
 
 export const CreateVpcEndpointConnectionNotificationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ConnectionNotification: Schema.optionalKey(ConnectionNotification),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          ConnectionNotification: optionalKey(ConnectionNotification),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           ConnectionNotification: "connectionNotification",
@@ -6863,13 +7498,13 @@ export type CreateVpcEndpointConnectionNotificationResult =
 
 export const DescribeVpcEndpointConnectionNotificationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ConnectionNotificationSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(ConnectionNotification), "item"),
+        Struct({
+          ConnectionNotificationSet: optionalKey(
+            awsXmlList(Schema_Array(ConnectionNotification), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ConnectionNotificationSet: "connectionNotificationSet",
@@ -6884,10 +7519,10 @@ export type DescribeVpcEndpointConnectionNotificationsResult =
 
 export const DeprovisionIpamByoasnResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Byoasn: Schema.optionalKey(Byoasn),
+        Struct({
+          Byoasn: optionalKey(Byoasn),
         }),
         {
           Byoasn: "byoasn",
@@ -6900,11 +7535,11 @@ export type DeprovisionIpamByoasnResult =
   typeof DeprovisionIpamByoasnResult.Type;
 
 export const DescribeIpamByoasnResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Byoasns: Schema.optionalKey(awsXmlList(Schema.Array(Byoasn), "item")),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        Byoasns: optionalKey(awsXmlList(Schema_Array(Byoasn), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         Byoasns: "byoasnSet",
@@ -6921,12 +7556,12 @@ export const ProvisionIpamByoasnResult = DeprovisionIpamByoasnResult;
 export type ProvisionIpamByoasnResult = typeof ProvisionIpamByoasnResult.Type;
 
 export const DeregisterImageResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Return: Schema.optionalKey(Schema.Boolean),
-        DeleteSnapshotResults: Schema.optionalKey(
-          awsXmlList(Schema.Array(DeleteSnapshotReturnCode), "item"),
+      Struct({
+        Return: optionalKey(Schema_Boolean),
+        DeleteSnapshotResults: optionalKey(
+          awsXmlList(Schema_Array(DeleteSnapshotReturnCode), "item"),
         ),
       }),
       {
@@ -6941,11 +7576,11 @@ export type DeregisterImageResult = typeof DeregisterImageResult.Type;
 
 export const DescribeAccountAttributesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AccountAttributes: Schema.optionalKey(
-            awsXmlList(Schema.Array(AccountAttribute), "item"),
+        Struct({
+          AccountAttributes: optionalKey(
+            awsXmlList(Schema_Array(AccountAttribute), "item"),
           ),
         }),
         {
@@ -6959,12 +7594,10 @@ export type DescribeAccountAttributesResult =
   typeof DescribeAccountAttributesResult.Type;
 
 export const DescribeAddressesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Addresses: Schema.optionalKey(
-          awsXmlList(Schema.Array(Address), "item"),
-        ),
+      Struct({
+        Addresses: optionalKey(awsXmlList(Schema_Array(Address), "item")),
       }),
       {
         Addresses: "addressesSet",
@@ -6977,13 +7610,13 @@ export type DescribeAddressesResult = typeof DescribeAddressesResult.Type;
 
 export const DescribeAddressesAttributeResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Addresses: Schema.optionalKey(
-            awsXmlList(Schema.Array(AddressAttribute), "item"),
+        Struct({
+          Addresses: optionalKey(
+            awsXmlList(Schema_Array(AddressAttribute), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Addresses: "addressSet",
@@ -6998,10 +7631,10 @@ export type DescribeAddressesAttributeResult =
 
 export const ModifyAddressAttributeResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Address: Schema.optionalKey(AddressAttribute),
+        Struct({
+          Address: optionalKey(AddressAttribute),
         }),
         {
           Address: "address",
@@ -7020,17 +7653,17 @@ export type ResetAddressAttributeResult =
 
 export const DescribeApplicationStatusCheckAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Associations: Schema.optionalKey(
+        Struct({
+          Associations: optionalKey(
             awsXmlList(
-              Schema.Array(ApplicationStatusCheckAssociationObject),
+              Schema_Array(ApplicationStatusCheckAssociationObject),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
-          Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+          NextToken: optionalKey(Schema_String),
+          Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
         }),
         {
           Associations: "associationSet",
@@ -7046,11 +7679,11 @@ export type DescribeApplicationStatusCheckAssociationsResult =
 
 export const DescribeAvailabilityZonesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AvailabilityZones: Schema.optionalKey(
-            awsXmlList(Schema.Array(AvailabilityZone), "item"),
+        Struct({
+          AvailabilityZones: optionalKey(
+            awsXmlList(Schema_Array(AvailabilityZone), "item"),
           ),
         }),
         {
@@ -7065,12 +7698,12 @@ export type DescribeAvailabilityZonesResult =
 
 export const DescribeAwsNetworkPerformanceMetricSubscriptionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          Subscriptions: Schema.optionalKey(
-            awsXmlList(Schema.Array(Subscription), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          Subscriptions: optionalKey(
+            awsXmlList(Schema_Array(Subscription), "item"),
           ),
         }),
         {
@@ -7086,13 +7719,13 @@ export type DescribeAwsNetworkPerformanceMetricSubscriptionsResult =
 
 export const DescribeCapacityBlockExtensionHistoryResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityBlockExtensions: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityBlockExtension), "item"),
+        Struct({
+          CapacityBlockExtensions: optionalKey(
+            awsXmlList(Schema_Array(CapacityBlockExtension), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CapacityBlockExtensions: "capacityBlockExtensionSet",
@@ -7107,11 +7740,11 @@ export type DescribeCapacityBlockExtensionHistoryResult =
 
 export const PurchaseCapacityBlockExtensionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityBlockExtensions: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityBlockExtension), "item"),
+        Struct({
+          CapacityBlockExtensions: optionalKey(
+            awsXmlList(Schema_Array(CapacityBlockExtension), "item"),
           ),
         }),
         {
@@ -7124,15 +7757,36 @@ export const PurchaseCapacityBlockExtensionResult =
 export type PurchaseCapacityBlockExtensionResult =
   typeof PurchaseCapacityBlockExtensionResult.Type;
 
+export const DescribeCapacityBlockOfferingsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          CapacityBlockOfferings: optionalKey(
+            awsXmlList(Schema_Array(CapacityBlockOffering), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          CapacityBlockOfferings: "capacityBlockOfferingSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeCapacityBlockOfferingsResult =
+  typeof DescribeCapacityBlockOfferingsResult.Type;
+
 export const DescribeCapacityBlockStatusResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityBlockStatuses: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityBlockStatus), "item"),
+        Struct({
+          CapacityBlockStatuses: optionalKey(
+            awsXmlList(Schema_Array(CapacityBlockStatus), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CapacityBlockStatuses: "capacityBlockStatusSet",
@@ -7147,13 +7801,13 @@ export type DescribeCapacityBlockStatusResult =
 
 export const DescribeCapacityBlocksResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityBlocks: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityBlock), "item"),
+        Struct({
+          CapacityBlocks: optionalKey(
+            awsXmlList(Schema_Array(CapacityBlock), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CapacityBlocks: "capacityBlockSet",
@@ -7168,13 +7822,13 @@ export type DescribeCapacityBlocksResult =
 
 export const DescribeCapacityManagerDataExportsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityManagerDataExports: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityManagerDataExportResponse), "item"),
+        Struct({
+          CapacityManagerDataExports: optionalKey(
+            awsXmlList(Schema_Array(CapacityManagerDataExportResponse), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CapacityManagerDataExports: "capacityManagerDataExportSet",
@@ -7189,12 +7843,12 @@ export type DescribeCapacityManagerDataExportsResult =
 
 export const DescribeDeclarativePoliciesReportsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          Reports: Schema.optionalKey(
-            awsXmlList(Schema.Array(DeclarativePoliciesReport), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          Reports: optionalKey(
+            awsXmlList(Schema_Array(DeclarativePoliciesReport), "item"),
           ),
         }),
         {
@@ -7210,16 +7864,16 @@ export type DescribeDeclarativePoliciesReportsResult =
 
 export const DescribeFastSnapshotRestoresResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          FastSnapshotRestores: Schema.optionalKey(
+        Struct({
+          FastSnapshotRestores: optionalKey(
             awsXmlList(
-              Schema.Array(DescribeFastSnapshotRestoreSuccessItem),
+              Schema_Array(DescribeFastSnapshotRestoreSuccessItem),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           FastSnapshotRestores: "fastSnapshotRestoreSet",
@@ -7233,20 +7887,18 @@ export type DescribeFastSnapshotRestoresResult =
   typeof DescribeFastSnapshotRestoresResult.Type;
 
 export const DescribeFleetHistoryResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        HistoryRecords: Schema.optionalKey(
-          awsXmlList(Schema.Array(HistoryRecordEntry), "item"),
+      Struct({
+        HistoryRecords: optionalKey(
+          awsXmlList(Schema_Array(HistoryRecordEntry), "item"),
         ),
-        LastEvaluatedTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
+        LastEvaluatedTime: optionalKey(
+          Schema_String.annotate({ format: "date-time" }),
         ),
-        NextToken: Schema.optionalKey(Schema.String),
-        FleetId: Schema.optionalKey(Schema.String),
-        StartTime: Schema.optionalKey(
-          Schema.String.annotate({ format: "date-time" }),
-        ),
+        NextToken: optionalKey(Schema_String),
+        FleetId: optionalKey(Schema_String),
+        StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
       }),
       {
         HistoryRecords: "historyRecordSet",
@@ -7263,14 +7915,14 @@ export type DescribeFleetHistoryResult = typeof DescribeFleetHistoryResult.Type;
 
 export const DescribeFleetInstancesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ActiveInstances: Schema.optionalKey(
-            awsXmlList(Schema.Array(ActiveInstance), "item"),
+        Struct({
+          ActiveInstances: optionalKey(
+            awsXmlList(Schema_Array(ActiveInstance), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
-          FleetId: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
+          FleetId: optionalKey(Schema_String),
         }),
         {
           ActiveInstances: "activeInstanceSet",
@@ -7286,14 +7938,14 @@ export type DescribeFleetInstancesResult =
 
 export const DescribeSpotFleetInstancesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ActiveInstances: Schema.optionalKey(
-            awsXmlList(Schema.Array(ActiveInstance), "item"),
+        Struct({
+          ActiveInstances: optionalKey(
+            awsXmlList(Schema_Array(ActiveInstance), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
-          SpotFleetRequestId: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
+          SpotFleetRequestId: optionalKey(Schema_String),
         }),
         {
           ActiveInstances: "activeInstanceSet",
@@ -7309,12 +7961,12 @@ export type DescribeSpotFleetInstancesResponse =
 
 export const DescribeHostReservationOfferingsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          OfferingSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(HostOffering), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          OfferingSet: optionalKey(
+            awsXmlList(Schema_Array(HostOffering), "item"),
           ),
         }),
         {
@@ -7330,15 +7982,13 @@ export type DescribeHostReservationOfferingsResult =
 
 export const GetHostReservationPurchasePreviewResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CurrencyCode: Schema.optionalKey(CurrencyCodeValues),
-          Purchase: Schema.optionalKey(
-            awsXmlList(Schema.Array(Purchase), "item"),
-          ),
-          TotalHourlyPrice: Schema.optionalKey(Schema.String),
-          TotalUpfrontPrice: Schema.optionalKey(Schema.String),
+        Struct({
+          CurrencyCode: optionalKey(CurrencyCodeValues),
+          Purchase: optionalKey(awsXmlList(Schema_Array(Purchase), "item")),
+          TotalHourlyPrice: optionalKey(Schema_String),
+          TotalUpfrontPrice: optionalKey(Schema_String),
         }),
         {
           CurrencyCode: "currencyCode",
@@ -7355,16 +8005,14 @@ export type GetHostReservationPurchasePreviewResult =
 
 export const PurchaseHostReservationResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ClientToken: Schema.optionalKey(Schema.String),
-          CurrencyCode: Schema.optionalKey(CurrencyCodeValues),
-          Purchase: Schema.optionalKey(
-            awsXmlList(Schema.Array(Purchase), "item"),
-          ),
-          TotalHourlyPrice: Schema.optionalKey(Schema.String),
-          TotalUpfrontPrice: Schema.optionalKey(Schema.String),
+        Struct({
+          ClientToken: optionalKey(Schema_String),
+          CurrencyCode: optionalKey(CurrencyCodeValues),
+          Purchase: optionalKey(awsXmlList(Schema_Array(Purchase), "item")),
+          TotalHourlyPrice: optionalKey(Schema_String),
+          TotalUpfrontPrice: optionalKey(Schema_String),
         }),
         {
           ClientToken: "clientToken",
@@ -7382,13 +8030,13 @@ export type PurchaseHostReservationResult =
 
 export const DescribeHostReservationsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          HostReservationSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(HostReservation), "item"),
+        Struct({
+          HostReservationSet: optionalKey(
+            awsXmlList(Schema_Array(HostReservation), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           HostReservationSet: "hostReservationSet",
@@ -7403,15 +8051,15 @@ export type DescribeHostReservationsResult =
 
 export const DescribeSnapshotAttributeResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ProductCodes: Schema.optionalKey(
-            awsXmlList(Schema.Array(ProductCode), "item"),
+        Struct({
+          ProductCodes: optionalKey(
+            awsXmlList(Schema_Array(ProductCode), "item"),
           ),
-          SnapshotId: Schema.optionalKey(Schema.String),
-          CreateVolumePermissions: Schema.optionalKey(
-            awsXmlList(Schema.Array(CreateVolumePermission), "item"),
+          SnapshotId: optionalKey(Schema_String),
+          CreateVolumePermissions: optionalKey(
+            awsXmlList(Schema_Array(CreateVolumePermission), "item"),
           ),
         }),
         {
@@ -7428,14 +8076,14 @@ export type DescribeSnapshotAttributeResult =
 
 export const DescribeVolumeAttributeResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AutoEnableIO: Schema.optionalKey(AttributeBooleanValue),
-          ProductCodes: Schema.optionalKey(
-            awsXmlList(Schema.Array(ProductCode), "item"),
+        Struct({
+          AutoEnableIO: optionalKey(AttributeBooleanValue),
+          ProductCodes: optionalKey(
+            awsXmlList(Schema_Array(ProductCode), "item"),
           ),
-          VolumeId: Schema.optionalKey(Schema.String),
+          VolumeId: optionalKey(Schema_String),
         }),
         {
           AutoEnableIO: "autoEnableIO",
@@ -7451,12 +8099,12 @@ export type DescribeVolumeAttributeResult =
 
 export const DescribeImageReferencesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          ImageReferences: Schema.optionalKey(
-            awsXmlList(Schema.Array(ImageReference), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          ImageReferences: optionalKey(
+            awsXmlList(Schema_Array(ImageReference), "item"),
           ),
         }),
         {
@@ -7472,13 +8120,13 @@ export type DescribeImageReferencesResult =
 
 export const DescribeInstanceSqlHaHistoryStatesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Instances: Schema.optionalKey(
-            awsXmlList(Schema.Array(RegisteredInstance), "item"),
+        Struct({
+          Instances: optionalKey(
+            awsXmlList(Schema_Array(RegisteredInstance), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Instances: "instanceSet",
@@ -7499,11 +8147,11 @@ export type DescribeInstanceSqlHaStatesResult =
 
 export const DisableInstanceSqlHaStandbyDetectionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Instances: Schema.optionalKey(
-            awsXmlList(Schema.Array(RegisteredInstance), "item"),
+        Struct({
+          Instances: optionalKey(
+            awsXmlList(Schema_Array(RegisteredInstance), "item"),
           ),
         }),
         {
@@ -7524,13 +8172,13 @@ export type EnableInstanceSqlHaStandbyDetectionsResult =
 
 export const DescribeInstanceTypeOfferingsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceTypeOfferings: Schema.optionalKey(
-            awsXmlList(Schema.Array(InstanceTypeOffering), "item"),
+        Struct({
+          InstanceTypeOfferings: optionalKey(
+            awsXmlList(Schema_Array(InstanceTypeOffering), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InstanceTypeOfferings: "instanceTypeOfferingSet",
@@ -7544,13 +8192,11 @@ export type DescribeInstanceTypeOfferingsResult =
   typeof DescribeInstanceTypeOfferingsResult.Type;
 
 export const DescribeIpv6PoolsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Ipv6Pools: Schema.optionalKey(
-          awsXmlList(Schema.Array(Ipv6Pool), "item"),
-        ),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        Ipv6Pools: optionalKey(awsXmlList(Schema_Array(Ipv6Pool), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         Ipv6Pools: "ipv6PoolSet",
@@ -7563,12 +8209,10 @@ export const DescribeIpv6PoolsResult = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeIpv6PoolsResult = typeof DescribeIpv6PoolsResult.Type;
 
 export const DescribeKeyPairsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        KeyPairs: Schema.optionalKey(
-          awsXmlList(Schema.Array(KeyPairInfo), "item"),
-        ),
+      Struct({
+        KeyPairs: optionalKey(awsXmlList(Schema_Array(KeyPairInfo), "item")),
       }),
       {
         KeyPairs: "keySet",
@@ -7581,13 +8225,13 @@ export type DescribeKeyPairsResult = typeof DescribeKeyPairsResult.Type;
 
 export const DescribeMovingAddressesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          MovingAddressStatuses: Schema.optionalKey(
-            awsXmlList(Schema.Array(MovingAddressStatus), "item"),
+        Struct({
+          MovingAddressStatuses: optionalKey(
+            awsXmlList(Schema_Array(MovingAddressStatus), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           MovingAddressStatuses: "movingAddressStatusSet",
@@ -7602,16 +8246,16 @@ export type DescribeMovingAddressesResult =
 
 export const DescribeNetworkInsightsAccessScopeAnalysesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAccessScopeAnalyses: Schema.optionalKey(
+        Struct({
+          NetworkInsightsAccessScopeAnalyses: optionalKey(
             awsXmlList(
-              Schema.Array(NetworkInsightsAccessScopeAnalysis),
+              Schema_Array(NetworkInsightsAccessScopeAnalysis),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           NetworkInsightsAccessScopeAnalyses:
@@ -7627,10 +8271,10 @@ export type DescribeNetworkInsightsAccessScopeAnalysesResult =
 
 export const StartNetworkInsightsAccessScopeAnalysisResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAccessScopeAnalysis: Schema.optionalKey(
+        Struct({
+          NetworkInsightsAccessScopeAnalysis: optionalKey(
             NetworkInsightsAccessScopeAnalysis,
           ),
         }),
@@ -7646,10 +8290,10 @@ export type StartNetworkInsightsAccessScopeAnalysisResult =
   typeof StartNetworkInsightsAccessScopeAnalysisResult.Type;
 
 export const DescribeRegionsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Regions: Schema.optionalKey(awsXmlList(Schema.Array(Region), "item")),
+      Struct({
+        Regions: optionalKey(awsXmlList(Schema_Array(Region), "item")),
       }),
       {
         Regions: "regionInfo",
@@ -7662,12 +8306,12 @@ export type DescribeRegionsResult = typeof DescribeRegionsResult.Type;
 
 export const DescribeSpotPriceHistoryResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          SpotPriceHistory: Schema.optionalKey(
-            awsXmlList(Schema.Array(SpotPrice), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          SpotPriceHistory: optionalKey(
+            awsXmlList(Schema_Array(SpotPrice), "item"),
           ),
         }),
         {
@@ -7683,12 +8327,12 @@ export type DescribeSpotPriceHistoryResult =
 
 export const DescribeScheduledInstanceAvailabilityResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          ScheduledInstanceAvailabilitySet: Schema.optionalKey(
-            awsXmlList(Schema.Array(ScheduledInstanceAvailability), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          ScheduledInstanceAvailabilitySet: optionalKey(
+            awsXmlList(Schema_Array(ScheduledInstanceAvailability), "item"),
           ),
         }),
         {
@@ -7704,12 +8348,12 @@ export type DescribeScheduledInstanceAvailabilityResult =
 
 export const DescribeScheduledInstancesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          ScheduledInstanceSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(ScheduledInstance), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          ScheduledInstanceSet: optionalKey(
+            awsXmlList(Schema_Array(ScheduledInstance), "item"),
           ),
         }),
         {
@@ -7725,11 +8369,11 @@ export type DescribeScheduledInstancesResult =
 
 export const PurchaseScheduledInstancesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ScheduledInstanceSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(ScheduledInstance), "item"),
+        Struct({
+          ScheduledInstanceSet: optionalKey(
+            awsXmlList(Schema_Array(ScheduledInstance), "item"),
           ),
         }),
         {
@@ -7744,13 +8388,13 @@ export type PurchaseScheduledInstancesResult =
 
 export const DescribeServiceLinkVirtualInterfacesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ServiceLinkVirtualInterfaces: Schema.optionalKey(
-            awsXmlList(Schema.Array(ServiceLinkVirtualInterface), "item"),
+        Struct({
+          ServiceLinkVirtualInterfaces: optionalKey(
+            awsXmlList(Schema_Array(ServiceLinkVirtualInterface), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ServiceLinkVirtualInterfaces: "serviceLinkVirtualInterfaceSet",
@@ -7765,13 +8409,13 @@ export type DescribeServiceLinkVirtualInterfacesResult =
 
 export const DescribeSnapshotTierStatusResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SnapshotTierStatuses: Schema.optionalKey(
-            awsXmlList(Schema.Array(SnapshotTierStatus), "item"),
+        Struct({
+          SnapshotTierStatuses: optionalKey(
+            awsXmlList(Schema_Array(SnapshotTierStatus), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           SnapshotTierStatuses: "snapshotTierStatusSet",
@@ -7786,19 +8430,19 @@ export type DescribeSnapshotTierStatusResult =
 
 export const DescribeSpotFleetRequestHistoryResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          HistoryRecords: Schema.optionalKey(
-            awsXmlList(Schema.Array(HistoryRecord), "item"),
+        Struct({
+          HistoryRecords: optionalKey(
+            awsXmlList(Schema_Array(HistoryRecord), "item"),
           ),
-          LastEvaluatedTime: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+          LastEvaluatedTime: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
-          SpotFleetRequestId: Schema.optionalKey(Schema.String),
-          StartTime: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+          NextToken: optionalKey(Schema_String),
+          SpotFleetRequestId: optionalKey(Schema_String),
+          StartTime: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
           ),
         }),
         {
@@ -7816,13 +8460,11 @@ export type DescribeSpotFleetRequestHistoryResponse =
   typeof DescribeSpotFleetRequestHistoryResponse.Type;
 
 export const DescribeTagsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        Tags: Schema.optionalKey(
-          awsXmlList(Schema.Array(TagDescription), "item"),
-        ),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        Tags: optionalKey(awsXmlList(Schema_Array(TagDescription), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -7834,50 +8476,36 @@ export const DescribeTagsResult = /* @__PURE__ */ initializeSchema(() =>
 
 export type DescribeTagsResult = typeof DescribeTagsResult.Type;
 
-export const DescribeVolumesModificationsResult =
+export const DescribeVirtualEdgeNetworkGatewayRouteTableRibResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          VolumesModifications: Schema.optionalKey(
-            awsXmlList(Schema.Array(VolumeModification), "item"),
+        Struct({
+          VirtualEdgeNetworkGatewayRoutes: optionalKey(
+            awsXmlList(
+              Schema_Array(VirtualEdgeNetworkGatewayRouteRibEntry),
+              "item",
+            ),
           ),
+          NextToken: optionalKey(Schema_String),
         }),
         {
+          VirtualEdgeNetworkGatewayRoutes: "virtualEdgeNetworkGatewayRouteSet",
           NextToken: "nextToken",
-          VolumesModifications: "volumeModificationSet",
         },
       ),
     ),
   );
 
-export type DescribeVolumesModificationsResult =
-  typeof DescribeVolumesModificationsResult.Type;
-
-export const ModifyVolumeResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
-    awsXmlStruct(
-      Schema.Struct({
-        VolumeModification: Schema.optionalKey(VolumeModification),
-      }),
-      {
-        VolumeModification: "volumeModification",
-      },
-    ),
-  ),
-);
-
-export type ModifyVolumeResult = typeof ModifyVolumeResult.Type;
+export type DescribeVirtualEdgeNetworkGatewayRouteTableRibResult =
+  typeof DescribeVirtualEdgeNetworkGatewayRouteTableRibResult.Type;
 
 export const DescribeVpcBlockPublicAccessOptionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpcBlockPublicAccessOptions: Schema.optionalKey(
-            VpcBlockPublicAccessOptions,
-          ),
+        Struct({
+          VpcBlockPublicAccessOptions: optionalKey(VpcBlockPublicAccessOptions),
         }),
         {
           VpcBlockPublicAccessOptions: "vpcBlockPublicAccessOptions",
@@ -7897,13 +8525,13 @@ export type ModifyVpcBlockPublicAccessOptionsResult =
 
 export const DescribeVpcEndpointServicePermissionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AllowedPrincipals: Schema.optionalKey(
-            awsXmlList(Schema.Array(AllowedPrincipal), "item"),
+        Struct({
+          AllowedPrincipals: optionalKey(
+            awsXmlList(Schema_Array(AllowedPrincipal), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           AllowedPrincipals: "allowedPrincipals",
@@ -7918,13 +8546,13 @@ export type DescribeVpcEndpointServicePermissionsResult =
 
 export const ModifyVpcEndpointServicePermissionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AddedPrincipals: Schema.optionalKey(
-            awsXmlList(Schema.Array(AddedPrincipal), "item"),
+        Struct({
+          AddedPrincipals: optionalKey(
+            awsXmlList(Schema_Array(AddedPrincipal), "item"),
           ),
-          ReturnValue: Schema.optionalKey(Schema.Boolean),
+          ReturnValue: optionalKey(Schema_Boolean),
         }),
         {
           AddedPrincipals: "addedPrincipalSet",
@@ -7939,10 +8567,10 @@ export type ModifyVpcEndpointServicePermissionsResult =
 
 export const DisableRouteServerPropagationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          RouteServerPropagation: Schema.optionalKey(RouteServerPropagation),
+        Struct({
+          RouteServerPropagation: optionalKey(RouteServerPropagation),
         }),
         {
           RouteServerPropagation: "routeServerPropagation",
@@ -7962,11 +8590,11 @@ export type EnableRouteServerPropagationResult =
 
 export const GetRouteServerPropagationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          RouteServerPropagations: Schema.optionalKey(
-            awsXmlList(Schema.Array(RouteServerPropagation), "item"),
+        Struct({
+          RouteServerPropagations: optionalKey(
+            awsXmlList(Schema_Array(RouteServerPropagation), "item"),
           ),
         }),
         {
@@ -7981,10 +8609,10 @@ export type GetRouteServerPropagationsResult =
 
 export const DisableTransitGatewayRouteTablePropagationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Propagation: Schema.optionalKey(TransitGatewayPropagation),
+        Struct({
+          Propagation: optionalKey(TransitGatewayPropagation),
         }),
         {
           Propagation: "propagation",
@@ -8004,16 +8632,16 @@ export type EnableTransitGatewayRouteTablePropagationResult =
 
 export const GetTransitGatewayAttachmentPropagationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayAttachmentPropagations: Schema.optionalKey(
+        Struct({
+          TransitGatewayAttachmentPropagations: optionalKey(
             awsXmlList(
-              Schema.Array(TransitGatewayAttachmentPropagation),
+              Schema_Array(TransitGatewayAttachmentPropagation),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayAttachmentPropagations:
@@ -8029,16 +8657,16 @@ export type GetTransitGatewayAttachmentPropagationsResult =
 
 export const GetTransitGatewayRouteTablePropagationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayRouteTablePropagations: Schema.optionalKey(
+        Struct({
+          TransitGatewayRouteTablePropagations: optionalKey(
             awsXmlList(
-              Schema.Array(TransitGatewayRouteTablePropagation),
+              Schema_Array(TransitGatewayRouteTablePropagation),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayRouteTablePropagations:
@@ -8054,11 +8682,11 @@ export type GetTransitGatewayRouteTablePropagationsResult =
 
 export const ExportClientVpnClientCertificateRevocationListResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CertificateRevocationList: Schema.optionalKey(Schema.String),
-          Status: Schema.optionalKey(ClientCertificateRevocationListStatus),
+        Struct({
+          CertificateRevocationList: optionalKey(Schema_String),
+          Status: optionalKey(ClientCertificateRevocationListStatus),
         }),
         {
           CertificateRevocationList: "certificateRevocationList",
@@ -8073,21 +8701,21 @@ export type ExportClientVpnClientCertificateRevocationListResult =
 
 export const ExportVerifiedAccessInstanceClientConfigurationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Version: Schema.optionalKey(Schema.String),
-          VerifiedAccessInstanceId: Schema.optionalKey(Schema.String),
-          Region: Schema.optionalKey(Schema.String),
-          DeviceTrustProviders: Schema.optionalKey(
-            awsXmlList(Schema.Array(DeviceTrustProviderType), "item"),
+        Struct({
+          Version: optionalKey(Schema_String),
+          VerifiedAccessInstanceId: optionalKey(Schema_String),
+          Region: optionalKey(Schema_String),
+          DeviceTrustProviders: optionalKey(
+            awsXmlList(Schema_Array(DeviceTrustProviderType), "item"),
           ),
-          UserTrustProvider: Schema.optionalKey(
+          UserTrustProvider: optionalKey(
             VerifiedAccessInstanceUserTrustProviderClientConfiguration,
           ),
-          OpenVpnConfigurations: Schema.optionalKey(
+          OpenVpnConfigurations: optionalKey(
             awsXmlList(
-              Schema.Array(VerifiedAccessInstanceOpenVpnClientConfiguration),
+              Schema_Array(VerifiedAccessInstanceOpenVpnClientConfiguration),
               "item",
             ),
           ),
@@ -8107,12 +8735,35 @@ export const ExportVerifiedAccessInstanceClientConfigurationResult =
 export type ExportVerifiedAccessInstanceClientConfigurationResult =
   typeof ExportVerifiedAccessInstanceClientConfigurationResult.Type;
 
+export const FailoverVolumesResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        VolumeFailovers: optionalKey(
+          awsXmlList(
+            Schema_Array(VolumeFailoverInfo).check(
+              isMinLength(0),
+              isMaxLength(64),
+            ),
+            "item",
+          ),
+        ),
+      }),
+      {
+        VolumeFailovers: "volumeFailoverSet",
+      },
+    ),
+  ),
+);
+
+export type FailoverVolumesResult = typeof FailoverVolumesResult.Type;
+
 export const GetActiveVpnTunnelStatusResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ActiveVpnTunnelStatus: Schema.optionalKey(ActiveVpnTunnelStatus),
+        Struct({
+          ActiveVpnTunnelStatus: optionalKey(ActiveVpnTunnelStatus),
         }),
         {
           ActiveVpnTunnelStatus: "activeVpnTunnelStatus",
@@ -8126,13 +8777,13 @@ export type GetActiveVpnTunnelStatusResult =
 
 export const GetAwsNetworkPerformanceDataResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          DataResponses: Schema.optionalKey(
-            awsXmlList(Schema.Array(DataResponse), "item"),
+        Struct({
+          DataResponses: optionalKey(
+            awsXmlList(Schema_Array(DataResponse), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           DataResponses: "dataResponseSet",
@@ -8147,13 +8798,13 @@ export type GetAwsNetworkPerformanceDataResult =
 
 export const GetCapacityManagerMetricDimensionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          MetricDimensionResults: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityManagerDimension), "item"),
+        Struct({
+          MetricDimensionResults: optionalKey(
+            awsXmlList(Schema_Array(CapacityManagerDimension), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           MetricDimensionResults: "metricDimensionResultSet",
@@ -8168,13 +8819,13 @@ export type GetCapacityManagerMetricDimensionsResult =
 
 export const GetCapacityManagerMonitoredTagKeysResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityManagerTagKeys: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityManagerMonitoredTagKey), "item"),
+        Struct({
+          CapacityManagerTagKeys: optionalKey(
+            awsXmlList(Schema_Array(CapacityManagerMonitoredTagKey), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CapacityManagerTagKeys: "capacityManagerTagKeySet",
@@ -8189,11 +8840,11 @@ export type GetCapacityManagerMonitoredTagKeysResult =
 
 export const UpdateCapacityManagerMonitoredTagKeysResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityManagerTagKeys: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityManagerMonitoredTagKey), "item"),
+        Struct({
+          CapacityManagerTagKeys: optionalKey(
+            awsXmlList(Schema_Array(CapacityManagerMonitoredTagKey), "item"),
           ),
         }),
         {
@@ -8208,27 +8859,23 @@ export type UpdateCapacityManagerMonitoredTagKeysResult =
 
 export const GetDeclarativePoliciesReportSummaryResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReportId: Schema.optionalKey(Schema.String),
-          S3Bucket: Schema.optionalKey(Schema.String),
-          S3Prefix: Schema.optionalKey(Schema.String),
-          TargetId: Schema.optionalKey(Schema.String),
-          StartTime: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+        Struct({
+          ReportId: optionalKey(Schema_String),
+          S3Bucket: optionalKey(Schema_String),
+          S3Prefix: optionalKey(Schema_String),
+          TargetId: optionalKey(Schema_String),
+          StartTime: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
           ),
-          EndTime: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+          EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+          NumberOfAccounts: optionalKey(Schema_Number.check(Schema_isFinite())),
+          NumberOfFailedAccounts: optionalKey(
+            Schema_Number.check(Schema_isFinite()),
           ),
-          NumberOfAccounts: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
-          ),
-          NumberOfFailedAccounts: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
-          ),
-          AttributeSummaries: Schema.optionalKey(
-            awsXmlList(Schema.Array(AttributeSummary), "item"),
+          AttributeSummaries: optionalKey(
+            awsXmlList(Schema_Array(AttributeSummary), "item"),
           ),
         }),
         {
@@ -8251,10 +8898,10 @@ export type GetDeclarativePoliciesReportSummaryResult =
 
 export const GetDefaultCreditSpecificationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceFamilyCreditSpecification: Schema.optionalKey(
+        Struct({
+          InstanceFamilyCreditSpecification: optionalKey(
             InstanceFamilyCreditSpecification,
           ),
         }),
@@ -8276,13 +8923,13 @@ export type ModifyDefaultCreditSpecificationResult =
   typeof ModifyDefaultCreditSpecificationResult.Type;
 
 export const GetImageFindingsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ImageFindings: Schema.optionalKey(
-          awsXmlList(Schema.Array(ImageFinding), "item"),
+      Struct({
+        ImageFindings: optionalKey(
+          awsXmlList(Schema_Array(ImageFinding), "item"),
         ),
-        NextToken: Schema.optionalKey(Schema.String),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         ImageFindings: "imageFindingSet",
@@ -8296,10 +8943,10 @@ export type GetImageFindingsResult = typeof GetImageFindingsResult.Type;
 
 export const GetInstanceMetadataDefaultsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AccountLevel: Schema.optionalKey(InstanceMetadataDefaultsResponse),
+        Struct({
+          AccountLevel: optionalKey(InstanceMetadataDefaultsResponse),
         }),
         {
           AccountLevel: "accountLevel",
@@ -8313,13 +8960,13 @@ export type GetInstanceMetadataDefaultsResult =
 
 export const GetIpamAddressHistoryResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          HistoryRecords: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamAddressHistoryRecord), "item"),
+        Struct({
+          HistoryRecords: optionalKey(
+            awsXmlList(Schema_Array(IpamAddressHistoryRecord), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           HistoryRecords: "historyRecordSet",
@@ -8334,13 +8981,13 @@ export type GetIpamAddressHistoryResult =
 
 export const GetIpamDiscoveredResourceCidrsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamDiscoveredResourceCidrs: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamDiscoveredResourceCidr), "item"),
+        Struct({
+          IpamDiscoveredResourceCidrs: optionalKey(
+            awsXmlList(Schema_Array(IpamDiscoveredResourceCidr), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamDiscoveredResourceCidrs: "ipamDiscoveredResourceCidrSet",
@@ -8355,13 +9002,13 @@ export type GetIpamDiscoveredResourceCidrsResult =
 
 export const GetIpamDiscoveredRoutesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamDiscoveredRoutes: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamDiscoveredRoute), "item"),
+        Struct({
+          IpamDiscoveredRoutes: optionalKey(
+            awsXmlList(Schema_Array(IpamDiscoveredRoute), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamDiscoveredRoutes: "ipamDiscoveredRouteSet",
@@ -8376,13 +9023,13 @@ export type GetIpamDiscoveredRoutesResult =
 
 export const GetIpamPolicyAllocationRulesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamPolicyDocuments: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamPolicyDocument), "item"),
+        Struct({
+          IpamPolicyDocuments: optionalKey(
+            awsXmlList(Schema_Array(IpamPolicyDocument), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamPolicyDocuments: "ipamPolicyDocumentSet",
@@ -8397,10 +9044,10 @@ export type GetIpamPolicyAllocationRulesResult =
 
 export const ModifyIpamPolicyAllocationRulesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamPolicyDocument: Schema.optionalKey(IpamPolicyDocument),
+        Struct({
+          IpamPolicyDocument: optionalKey(IpamPolicyDocument),
         }),
         {
           IpamPolicyDocument: "ipamPolicyDocument",
@@ -8413,12 +9060,12 @@ export type ModifyIpamPolicyAllocationRulesResult =
   typeof ModifyIpamPolicyAllocationRulesResult.Type;
 
 export const GetIpamResourceCidrsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        IpamResourceCidrs: Schema.optionalKey(
-          awsXmlList(Schema.Array(IpamResourceCidr), "item"),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        IpamResourceCidrs: optionalKey(
+          awsXmlList(Schema_Array(IpamResourceCidr), "item"),
         ),
       }),
       {
@@ -8433,10 +9080,10 @@ export type GetIpamResourceCidrsResult = typeof GetIpamResourceCidrsResult.Type;
 
 export const ModifyIpamResourceCidrResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamResourceCidr: Schema.optionalKey(IpamResourceCidr),
+        Struct({
+          IpamResourceCidr: optionalKey(IpamResourceCidr),
         }),
         {
           IpamResourceCidr: "ipamResourceCidr",
@@ -8450,14 +9097,14 @@ export type ModifyIpamResourceCidrResult =
 
 export const GetIpamRouteProtectionFindingsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamId: Schema.optionalKey(Schema.String),
-          RouteProtectionFindings: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamRouteProtectionFinding), "item"),
+        Struct({
+          IpamId: optionalKey(Schema_String),
+          RouteProtectionFindings: optionalKey(
+            awsXmlList(Schema_Array(IpamRouteProtectionFinding), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamId: "ipamId",
@@ -8473,13 +9120,13 @@ export type GetIpamRouteProtectionFindingsResult =
 
 export const GetIpamRoutingPolicyRegistrationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamRoutingPolicyRegistrations: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamRoutingPolicyRegistration), "item"),
+        Struct({
+          IpamRoutingPolicyRegistrations: optionalKey(
+            awsXmlList(Schema_Array(IpamRoutingPolicyRegistration), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamRoutingPolicyRegistrations: "ipamRoutingPolicyRegistrationSet",
@@ -8494,10 +9141,10 @@ export type GetIpamRoutingPolicyRegistrationsResult =
 
 export const GetManagedResourceVisibilityResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Visibility: Schema.optionalKey(ManagedResourceVisibilitySettings),
+        Struct({
+          Visibility: optionalKey(ManagedResourceVisibilitySettings),
         }),
         {
           Visibility: "visibility",
@@ -8517,24 +9164,24 @@ export type ModifyManagedResourceVisibilityResult =
 
 export const GetReservedInstancesExchangeQuoteResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CurrencyCode: Schema.optionalKey(Schema.String),
-          IsValidExchange: Schema.optionalKey(Schema.Boolean),
-          OutputReservedInstancesWillExpireAt: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+        Struct({
+          CurrencyCode: optionalKey(Schema_String),
+          IsValidExchange: optionalKey(Schema_Boolean),
+          OutputReservedInstancesWillExpireAt: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
           ),
-          PaymentDue: Schema.optionalKey(Schema.String),
-          ReservedInstanceValueRollup: Schema.optionalKey(ReservationValue),
-          ReservedInstanceValueSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(ReservedInstanceReservationValue), "item"),
+          PaymentDue: optionalKey(Schema_String),
+          ReservedInstanceValueRollup: optionalKey(ReservationValue),
+          ReservedInstanceValueSet: optionalKey(
+            awsXmlList(Schema_Array(ReservedInstanceReservationValue), "item"),
           ),
-          TargetConfigurationValueRollup: Schema.optionalKey(ReservationValue),
-          TargetConfigurationValueSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(TargetReservationValue), "item"),
+          TargetConfigurationValueRollup: optionalKey(ReservationValue),
+          TargetConfigurationValueSet: optionalKey(
+            awsXmlList(Schema_Array(TargetReservationValue), "item"),
           ),
-          ValidationFailureReason: Schema.optionalKey(Schema.String),
+          ValidationFailureReason: optionalKey(Schema_String),
         }),
         {
           CurrencyCode: "currencyCode",
@@ -8557,21 +9204,21 @@ export type GetReservedInstancesExchangeQuoteResult =
 
 export const GetTransitGatewayAttachmentNatConfigurationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayAttachmentId: Schema.optionalKey(Schema.String),
-          NatGatewaySupport: Schema.optionalKey(
+        Struct({
+          TransitGatewayAttachmentId: optionalKey(Schema_String),
+          NatGatewaySupport: optionalKey(
             TransitGatewayAttachmentNatGatewaySupportState,
           ),
-          NatSystemRouteSupport: Schema.optionalKey(
+          NatSystemRouteSupport: optionalKey(
             TransitGatewayAttachmentNatSystemRouteSupportValue,
           ),
-          NatGatewayRules: Schema.optionalKey(
+          NatGatewayRules: optionalKey(
             awsXmlList(
-              Schema.Array(TransitGatewayNatRule).check(
-                Schema.isMinLength(0),
-                Schema.isMaxLength(50),
+              Schema_Array(TransitGatewayNatRule).check(
+                isMinLength(0),
+                isMaxLength(50),
               ),
               "item",
             ),
@@ -8597,32 +9244,32 @@ export type ModifyTransitGatewayAttachmentNatConfigurationResult =
   typeof ModifyTransitGatewayAttachmentNatConfigurationResult.Type;
 
 export const ImportImageResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Architecture: Schema.optionalKey(Schema.String),
-        Description: Schema.optionalKey(Schema.String),
-        Encrypted: Schema.optionalKey(Schema.Boolean),
-        Hypervisor: Schema.optionalKey(Schema.String),
-        ImageId: Schema.optionalKey(Schema.String),
-        ImportTaskId: Schema.optionalKey(Schema.String),
-        KmsKeyId: Schema.optionalKey(Schema.String),
-        LicenseType: Schema.optionalKey(Schema.String),
-        Platform: Schema.optionalKey(Schema.String),
-        Progress: Schema.optionalKey(Schema.String),
-        SnapshotDetails: Schema.optionalKey(
-          awsXmlList(Schema.Array(SnapshotDetail), "item"),
+      Struct({
+        Architecture: optionalKey(Schema_String),
+        Description: optionalKey(Schema_String),
+        Encrypted: optionalKey(Schema_Boolean),
+        Hypervisor: optionalKey(Schema_String),
+        ImageId: optionalKey(Schema_String),
+        ImportTaskId: optionalKey(Schema_String),
+        KmsKeyId: optionalKey(Schema_String),
+        LicenseType: optionalKey(Schema_String),
+        Platform: optionalKey(Schema_String),
+        Progress: optionalKey(Schema_String),
+        SnapshotDetails: optionalKey(
+          awsXmlList(Schema_Array(SnapshotDetail), "item"),
         ),
-        Status: Schema.optionalKey(Schema.String),
-        StatusMessage: Schema.optionalKey(Schema.String),
-        LicenseSpecifications: Schema.optionalKey(
+        Status: optionalKey(Schema_String),
+        StatusMessage: optionalKey(Schema_String),
+        LicenseSpecifications: optionalKey(
           awsXmlList(
-            Schema.Array(ImportImageLicenseConfigurationResponse),
+            Schema_Array(ImportImageLicenseConfigurationResponse),
             "item",
           ),
         ),
-        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
-        UsageOperation: Schema.optionalKey(Schema.String),
+        Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
+        UsageOperation: optionalKey(Schema_String),
       }),
       {
         Architecture: "architecture",
@@ -8649,13 +9296,13 @@ export const ImportImageResult = /* @__PURE__ */ initializeSchema(() =>
 export type ImportImageResult = typeof ImportImageResult.Type;
 
 export const ImportSnapshotResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Description: Schema.optionalKey(Schema.String),
-        ImportTaskId: Schema.optionalKey(Schema.String),
-        SnapshotTaskDetail: Schema.optionalKey(SnapshotTaskDetail),
-        Tags: Schema.optionalKey(awsXmlList(Schema.Array(Tag), "item")),
+      Struct({
+        Description: optionalKey(Schema_String),
+        ImportTaskId: optionalKey(Schema_String),
+        SnapshotTaskDetail: optionalKey(SnapshotTaskDetail),
+        Tags: optionalKey(awsXmlList(Schema_Array(Tag), "item")),
       }),
       {
         Description: "description",
@@ -8671,10 +9318,10 @@ export type ImportSnapshotResult = typeof ImportSnapshotResult.Type;
 
 export const ModifyInstanceEventStartTimeResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Event: Schema.optionalKey(InstanceStatusEvent),
+        Struct({
+          Event: optionalKey(InstanceStatusEvent),
         }),
         {
           Event: "event",
@@ -8688,13 +9335,11 @@ export type ModifyInstanceEventStartTimeResult =
 
 export const ModifyInstanceMetadataOptionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceId: Schema.optionalKey(Schema.String),
-          InstanceMetadataOptions: Schema.optionalKey(
-            InstanceMetadataOptionsResponse,
-          ),
+        Struct({
+          InstanceId: optionalKey(Schema_String),
+          InstanceMetadataOptions: optionalKey(InstanceMetadataOptionsResponse),
         }),
         {
           InstanceId: "instanceId",
@@ -8707,14 +9352,39 @@ export const ModifyInstanceMetadataOptionsResult =
 export type ModifyInstanceMetadataOptionsResult =
   typeof ModifyInstanceMetadataOptionsResult.Type;
 
+export const ModifySecurityGroupAttributeResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          GroupId: optionalKey(Schema_String),
+          MaxRulesUpdate: optionalKey(MaxRulesUpdate),
+        }),
+        {
+          GroupId: "groupId",
+          MaxRulesUpdate: "maxRulesUpdate",
+        },
+      ),
+    ),
+  );
+
+export type ModifySecurityGroupAttributeResult =
+  typeof ModifySecurityGroupAttributeResult.Type;
+
+export const ResetSecurityGroupAttributeResult =
+  ModifySecurityGroupAttributeResult;
+
+export type ResetSecurityGroupAttributeResult =
+  typeof ResetSecurityGroupAttributeResult.Type;
+
 export const ModifyVpcEndpointPayerResponsibilityResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpcEndpointId: Schema.optionalKey(Schema.String),
-          PayerResponsibilities: Schema.optionalKey(
-            awsXmlList(Schema.Array(PayerResponsibilityEntry), "item"),
+        Struct({
+          VpcEndpointId: optionalKey(Schema_String),
+          PayerResponsibilities: optionalKey(
+            awsXmlList(Schema_Array(PayerResponsibilityEntry), "item"),
           ),
         }),
         {
@@ -8728,17 +9398,41 @@ export const ModifyVpcEndpointPayerResponsibilityResult =
 export type ModifyVpcEndpointPayerResponsibilityResult =
   typeof ModifyVpcEndpointPayerResponsibilityResult.Type;
 
+export const ModifyVpcPeeringConnectionOptionsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          AccepterPeeringConnectionOptions: optionalKey(
+            PeeringConnectionOptions,
+          ),
+          RequesterPeeringConnectionOptions: optionalKey(
+            PeeringConnectionOptions,
+          ),
+        }),
+        {
+          AccepterPeeringConnectionOptions: "accepterPeeringConnectionOptions",
+          RequesterPeeringConnectionOptions:
+            "requesterPeeringConnectionOptions",
+        },
+      ),
+    ),
+  );
+
+export type ModifyVpcPeeringConnectionOptionsResult =
+  typeof ModifyVpcPeeringConnectionOptionsResult.Type;
+
 export const RevokeSecurityGroupEgressResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Return: Schema.optionalKey(Schema.Boolean),
-          UnknownIpPermissions: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpPermission), "item"),
+        Struct({
+          Return: optionalKey(Schema_Boolean),
+          UnknownIpPermissions: optionalKey(
+            awsXmlList(Schema_Array(IpPermission), "item"),
           ),
-          RevokedSecurityGroupRules: Schema.optionalKey(
-            awsXmlList(Schema.Array(RevokedSecurityGroupRule), "item"),
+          RevokedSecurityGroupRules: optionalKey(
+            awsXmlList(Schema_Array(RevokedSecurityGroupRule), "item"),
           ),
         }),
         {
@@ -8760,13 +9454,13 @@ export type RevokeSecurityGroupIngressResult =
 
 export const SearchTransitGatewayMulticastGroupsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          MulticastGroups: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayMulticastGroup), "item"),
+        Struct({
+          MulticastGroups: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayMulticastGroup), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           MulticastGroups: "multicastGroups",
@@ -8779,90 +9473,11 @@ export const SearchTransitGatewayMulticastGroupsResult =
 export type SearchTransitGatewayMulticastGroupsResult =
   typeof SearchTransitGatewayMulticastGroupsResult.Type;
 
-export const CopyVolumesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
-    awsXmlStruct(
-      Schema.Struct({
-        Volumes: Schema.optionalKey(awsXmlList(Schema.Array(Volume), "item")),
-      }),
-      {
-        Volumes: "volumeSet",
-      },
-    ),
-  ),
-);
-
-export type CopyVolumesResult = typeof CopyVolumesResult.Type;
-
-export const DescribeVolumesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
-    awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        Volumes: Schema.optionalKey(awsXmlList(Schema.Array(Volume), "item")),
-      }),
-      {
-        NextToken: "nextToken",
-        Volumes: "volumeSet",
-      },
-    ),
-  ),
-);
-
-export type DescribeVolumesResult = typeof DescribeVolumesResult.Type;
-
-export const ImageAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
-    awsXmlStruct(
-      Schema.Struct({
-        Description: Schema.optionalKey(AttributeValue),
-        KernelId: Schema.optionalKey(AttributeValue),
-        RamdiskId: Schema.optionalKey(AttributeValue),
-        SriovNetSupport: Schema.optionalKey(AttributeValue),
-        BootMode: Schema.optionalKey(AttributeValue),
-        TpmSupport: Schema.optionalKey(AttributeValue),
-        UefiData: Schema.optionalKey(AttributeValue),
-        LastLaunchedTime: Schema.optionalKey(AttributeValue),
-        ImdsSupport: Schema.optionalKey(AttributeValue),
-        DeregistrationProtection: Schema.optionalKey(AttributeValue),
-        ImageId: Schema.optionalKey(Schema.String),
-        LaunchPermissions: Schema.optionalKey(
-          awsXmlList(Schema.Array(LaunchPermission), "item"),
-        ),
-        ProductCodes: Schema.optionalKey(
-          awsXmlList(Schema.Array(ProductCode), "item"),
-        ),
-        BlockDeviceMappings: Schema.optionalKey(
-          awsXmlList(Schema.Array(BlockDeviceMapping), "item"),
-        ),
-      }),
-      {
-        Description: "description",
-        KernelId: "kernel",
-        RamdiskId: "ramdisk",
-        SriovNetSupport: "sriovNetSupport",
-        BootMode: "bootMode",
-        TpmSupport: "tpmSupport",
-        UefiData: "uefiData",
-        LastLaunchedTime: "lastLaunchedTime",
-        ImdsSupport: "imdsSupport",
-        DeregistrationProtection: "deregistrationProtection",
-        ImageId: "imageId",
-        LaunchPermissions: "launchPermission",
-        ProductCodes: "productCodes",
-        BlockDeviceMappings: "blockDeviceMapping",
-      },
-    ),
-  ),
-);
-
-export type ImageAttribute = typeof ImageAttribute.Type;
-
 export const CreateDhcpOptionsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        DhcpOptions: Schema.optionalKey(DhcpOptions),
+      Struct({
+        DhcpOptions: optionalKey(DhcpOptions),
       }),
       {
         DhcpOptions: "dhcpOptions",
@@ -8874,13 +9489,11 @@ export const CreateDhcpOptionsResult = /* @__PURE__ */ initializeSchema(() =>
 export type CreateDhcpOptionsResult = typeof CreateDhcpOptionsResult.Type;
 
 export const DescribeDhcpOptionsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        DhcpOptions: Schema.optionalKey(
-          awsXmlList(Schema.Array(DhcpOptions), "item"),
-        ),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        DhcpOptions: optionalKey(awsXmlList(Schema_Array(DhcpOptions), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -8894,10 +9507,10 @@ export type DescribeDhcpOptionsResult = typeof DescribeDhcpOptionsResult.Type;
 
 export const CreateTransitGatewayMeteringPolicyEntryResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayMeteringPolicyEntry: Schema.optionalKey(
+        Struct({
+          TransitGatewayMeteringPolicyEntry: optionalKey(
             TransitGatewayMeteringPolicyEntry,
           ),
         }),
@@ -8920,13 +9533,13 @@ export type DeleteTransitGatewayMeteringPolicyEntryResult =
 
 export const GetTransitGatewayMeteringPolicyEntriesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayMeteringPolicyEntries: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayMeteringPolicyEntry), "item"),
+        Struct({
+          TransitGatewayMeteringPolicyEntries: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayMeteringPolicyEntry), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayMeteringPolicyEntries:
@@ -8942,10 +9555,10 @@ export type GetTransitGatewayMeteringPolicyEntriesResult =
 
 export const CreateTransitGatewayPrefixListReferenceResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayPrefixListReference: Schema.optionalKey(
+        Struct({
+          TransitGatewayPrefixListReference: optionalKey(
             TransitGatewayPrefixListReference,
           ),
         }),
@@ -8968,13 +9581,13 @@ export type DeleteTransitGatewayPrefixListReferenceResult =
 
 export const GetTransitGatewayPrefixListReferencesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayPrefixListReferences: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayPrefixListReference), "item"),
+        Struct({
+          TransitGatewayPrefixListReferences: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayPrefixListReference), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayPrefixListReferences:
@@ -8996,10 +9609,10 @@ export type ModifyTransitGatewayPrefixListReferenceResult =
 
 export const CreateTransitGatewayRouteResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Route: Schema.optionalKey(TransitGatewayRoute),
+        Struct({
+          Route: optionalKey(TransitGatewayRoute),
         }),
         {
           Route: "route",
@@ -9023,14 +9636,14 @@ export type ReplaceTransitGatewayRouteResult =
 
 export const SearchTransitGatewayRoutesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Routes: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayRoute), "item"),
+        Struct({
+          Routes: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayRoute), "item"),
           ),
-          AdditionalRoutesAvailable: Schema.optionalKey(Schema.Boolean),
-          NextToken: Schema.optionalKey(Schema.String),
+          AdditionalRoutesAvailable: optionalKey(Schema_Boolean),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Routes: "routeSet",
@@ -9046,13 +9659,13 @@ export type SearchTransitGatewayRoutesResult =
 
 export const DescribeClientVpnTargetNetworksResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ClientVpnTargetNetworks: Schema.optionalKey(
-            awsXmlList(Schema.Array(TargetNetwork), "item"),
+        Struct({
+          ClientVpnTargetNetworks: optionalKey(
+            awsXmlList(Schema_Array(TargetNetwork), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ClientVpnTargetNetworks: "clientVpnTargetNetworks",
@@ -9066,10 +9679,10 @@ export type DescribeClientVpnTargetNetworksResult =
   typeof DescribeClientVpnTargetNetworksResult.Type;
 
 export const AdvertiseByoipCidrResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ByoipCidr: Schema.optionalKey(ByoipCidr),
+      Struct({
+        ByoipCidr: optionalKey(ByoipCidr),
       }),
       {
         ByoipCidr: "byoipCidr",
@@ -9085,13 +9698,11 @@ export const DeprovisionByoipCidrResult = AdvertiseByoipCidrResult;
 export type DeprovisionByoipCidrResult = typeof DeprovisionByoipCidrResult.Type;
 
 export const DescribeByoipCidrsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ByoipCidrs: Schema.optionalKey(
-          awsXmlList(Schema.Array(ByoipCidr), "item"),
-        ),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        ByoipCidrs: optionalKey(awsXmlList(Schema_Array(ByoipCidr), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         ByoipCidrs: "byoipCidrSet",
@@ -9115,15 +9726,32 @@ export const WithdrawByoipCidrResult = AdvertiseByoipCidrResult;
 
 export type WithdrawByoipCidrResult = typeof WithdrawByoipCidrResult.Type;
 
+export const AcceptTransitGatewaySseConnectAttachmentResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          TransitGatewayAttachment: optionalKey(TransitGatewayAttachment),
+        }),
+        {
+          TransitGatewayAttachment: "transitGatewayAttachment",
+        },
+      ),
+    ),
+  );
+
+export type AcceptTransitGatewaySseConnectAttachmentResult =
+  typeof AcceptTransitGatewaySseConnectAttachmentResult.Type;
+
 export const DescribeTransitGatewayAttachmentsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayAttachments: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayAttachment), "item"),
+        Struct({
+          TransitGatewayAttachments: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayAttachment), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayAttachments: "transitGatewayAttachments",
@@ -9136,15 +9764,19 @@ export const DescribeTransitGatewayAttachmentsResult =
 export type DescribeTransitGatewayAttachmentsResult =
   typeof DescribeTransitGatewayAttachmentsResult.Type;
 
+export const RejectTransitGatewaySseConnectAttachmentResult =
+  AcceptTransitGatewaySseConnectAttachmentResult;
+
+export type RejectTransitGatewaySseConnectAttachmentResult =
+  typeof RejectTransitGatewaySseConnectAttachmentResult.Type;
+
 export const AttachVerifiedAccessTrustProviderResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessTrustProvider: Schema.optionalKey(
-            VerifiedAccessTrustProvider,
-          ),
-          VerifiedAccessInstance: Schema.optionalKey(VerifiedAccessInstance),
+        Struct({
+          VerifiedAccessTrustProvider: optionalKey(VerifiedAccessTrustProvider),
+          VerifiedAccessInstance: optionalKey(VerifiedAccessInstance),
         }),
         {
           VerifiedAccessTrustProvider: "verifiedAccessTrustProvider",
@@ -9159,10 +9791,10 @@ export type AttachVerifiedAccessTrustProviderResult =
 
 export const CreateVerifiedAccessInstanceResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessInstance: Schema.optionalKey(VerifiedAccessInstance),
+        Struct({
+          VerifiedAccessInstance: optionalKey(VerifiedAccessInstance),
         }),
         {
           VerifiedAccessInstance: "verifiedAccessInstance",
@@ -9182,13 +9814,13 @@ export type DeleteVerifiedAccessInstanceResult =
 
 export const DescribeVerifiedAccessInstancesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessInstances: Schema.optionalKey(
-            awsXmlList(Schema.Array(VerifiedAccessInstance), "item"),
+        Struct({
+          VerifiedAccessInstances: optionalKey(
+            awsXmlList(Schema_Array(VerifiedAccessInstance), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VerifiedAccessInstances: "verifiedAccessInstanceSet",
@@ -9214,10 +9846,10 @@ export type ModifyVerifiedAccessInstanceResult =
   typeof ModifyVerifiedAccessInstanceResult.Type;
 
 export const CreateVpnGatewayResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        VpnGateway: Schema.optionalKey(VpnGateway),
+      Struct({
+        VpnGateway: optionalKey(VpnGateway),
       }),
       {
         VpnGateway: "vpnGateway",
@@ -9229,12 +9861,10 @@ export const CreateVpnGatewayResult = /* @__PURE__ */ initializeSchema(() =>
 export type CreateVpnGatewayResult = typeof CreateVpnGatewayResult.Type;
 
 export const DescribeVpnGatewaysResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        VpnGateways: Schema.optionalKey(
-          awsXmlList(Schema.Array(VpnGateway), "item"),
-        ),
+      Struct({
+        VpnGateways: optionalKey(awsXmlList(Schema_Array(VpnGateway), "item")),
       }),
       {
         VpnGateways: "vpnGatewaySet",
@@ -9247,13 +9877,11 @@ export type DescribeVpnGatewaysResult = typeof DescribeVpnGatewaysResult.Type;
 
 export const CreateEgressOnlyInternetGatewayResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ClientToken: Schema.optionalKey(Schema.String),
-          EgressOnlyInternetGateway: Schema.optionalKey(
-            EgressOnlyInternetGateway,
-          ),
+        Struct({
+          ClientToken: optionalKey(Schema_String),
+          EgressOnlyInternetGateway: optionalKey(EgressOnlyInternetGateway),
         }),
         {
           ClientToken: "clientToken",
@@ -9268,13 +9896,13 @@ export type CreateEgressOnlyInternetGatewayResult =
 
 export const DescribeEgressOnlyInternetGatewaysResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          EgressOnlyInternetGateways: Schema.optionalKey(
-            awsXmlList(Schema.Array(EgressOnlyInternetGateway), "item"),
+        Struct({
+          EgressOnlyInternetGateways: optionalKey(
+            awsXmlList(Schema_Array(EgressOnlyInternetGateway), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           EgressOnlyInternetGateways: "egressOnlyInternetGatewaySet",
@@ -9289,10 +9917,10 @@ export type DescribeEgressOnlyInternetGatewaysResult =
 
 export const CreateInternetGatewayResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InternetGateway: Schema.optionalKey(InternetGateway),
+        Struct({
+          InternetGateway: optionalKey(InternetGateway),
         }),
         {
           InternetGateway: "internetGateway",
@@ -9306,13 +9934,13 @@ export type CreateInternetGatewayResult =
 
 export const DescribeInternetGatewaysResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InternetGateways: Schema.optionalKey(
-            awsXmlList(Schema.Array(InternetGateway), "item"),
+        Struct({
+          InternetGateways: optionalKey(
+            awsXmlList(Schema_Array(InternetGateway), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InternetGateways: "internetGatewaySet",
@@ -9325,68 +9953,15 @@ export const DescribeInternetGatewaysResult = /* @__PURE__ */ initializeSchema(
 export type DescribeInternetGatewaysResult =
   typeof DescribeInternetGatewaysResult.Type;
 
-export const InstanceAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
-    awsXmlStruct(
-      Schema.Struct({
-        BlockDeviceMappings: Schema.optionalKey(
-          awsXmlList(Schema.Array(InstanceBlockDeviceMapping), "item"),
-        ),
-        DisableApiTermination: Schema.optionalKey(AttributeBooleanValue),
-        EnaSupport: Schema.optionalKey(AttributeBooleanValue),
-        EnclaveOptions: Schema.optionalKey(EnclaveOptions),
-        EbsOptimized: Schema.optionalKey(AttributeBooleanValue),
-        InstanceId: Schema.optionalKey(Schema.String),
-        InstanceInitiatedShutdownBehavior: Schema.optionalKey(AttributeValue),
-        InstanceType: Schema.optionalKey(AttributeValue),
-        KernelId: Schema.optionalKey(AttributeValue),
-        ProductCodes: Schema.optionalKey(
-          awsXmlList(Schema.Array(ProductCode), "item"),
-        ),
-        RamdiskId: Schema.optionalKey(AttributeValue),
-        RootDeviceName: Schema.optionalKey(AttributeValue),
-        SourceDestCheck: Schema.optionalKey(AttributeBooleanValue),
-        SriovNetSupport: Schema.optionalKey(AttributeValue),
-        UserData: Schema.optionalKey(AttributeValue),
-        DisableApiStop: Schema.optionalKey(AttributeBooleanValue),
-        Groups: Schema.optionalKey(
-          awsXmlList(Schema.Array(GroupIdentifier), "item"),
-        ),
-      }),
-      {
-        BlockDeviceMappings: "blockDeviceMapping",
-        DisableApiTermination: "disableApiTermination",
-        EnaSupport: "enaSupport",
-        EnclaveOptions: "enclaveOptions",
-        EbsOptimized: "ebsOptimized",
-        InstanceId: "instanceId",
-        InstanceInitiatedShutdownBehavior: "instanceInitiatedShutdownBehavior",
-        InstanceType: "instanceType",
-        KernelId: "kernel",
-        ProductCodes: "productCodes",
-        RamdiskId: "ramdisk",
-        RootDeviceName: "rootDeviceName",
-        SourceDestCheck: "sourceDestCheck",
-        SriovNetSupport: "sriovNetSupport",
-        UserData: "userData",
-        DisableApiStop: "disableApiStop",
-        Groups: "groupSet",
-      },
-    ),
-  ),
-);
-
-export type InstanceAttribute = typeof InstanceAttribute.Type;
-
 export const DescribeSecondaryInterfacesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SecondaryInterfaces: Schema.optionalKey(
-            awsXmlList(Schema.Array(SecondaryInterface), "item"),
+        Struct({
+          SecondaryInterfaces: optionalKey(
+            awsXmlList(Schema_Array(SecondaryInterface), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           SecondaryInterfaces: "secondaryInterfaceSet",
@@ -9401,13 +9976,13 @@ export type DescribeSecondaryInterfacesResult =
 
 export const DescribeClientVpnAuthorizationRulesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AuthorizationRules: Schema.optionalKey(
-            awsXmlList(Schema.Array(AuthorizationRule), "item"),
+        Struct({
+          AuthorizationRules: optionalKey(
+            awsXmlList(Schema_Array(AuthorizationRule), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           AuthorizationRules: "authorizationRule",
@@ -9422,12 +9997,12 @@ export type DescribeClientVpnAuthorizationRulesResult =
 
 export const DescribeCapacityReservationBillingRequestsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          CapacityReservationBillingRequests: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityReservationBillingRequest), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          CapacityReservationBillingRequests: optionalKey(
+            awsXmlList(Schema_Array(CapacityReservationBillingRequest), "item"),
           ),
         }),
         {
@@ -9444,13 +10019,11 @@ export type DescribeCapacityReservationBillingRequestsResult =
 
 export const DescribeClientVpnRoutesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Routes: Schema.optionalKey(
-            awsXmlList(Schema.Array(ClientVpnRoute), "item"),
-          ),
-          NextToken: Schema.optionalKey(Schema.String),
+        Struct({
+          Routes: optionalKey(awsXmlList(Schema_Array(ClientVpnRoute), "item")),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Routes: "routes",
@@ -9465,11 +10038,11 @@ export type DescribeClientVpnRoutesResult =
 
 export const CreateTrafficMirrorFilterResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorFilter: Schema.optionalKey(TrafficMirrorFilter),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          TrafficMirrorFilter: optionalKey(TrafficMirrorFilter),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorFilter: "trafficMirrorFilter",
@@ -9484,13 +10057,13 @@ export type CreateTrafficMirrorFilterResult =
 
 export const DescribeTrafficMirrorFiltersResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorFilters: Schema.optionalKey(
-            awsXmlList(Schema.Array(TrafficMirrorFilter), "item"),
+        Struct({
+          TrafficMirrorFilters: optionalKey(
+            awsXmlList(Schema_Array(TrafficMirrorFilter), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TrafficMirrorFilters: "trafficMirrorFilterSet",
@@ -9505,10 +10078,10 @@ export type DescribeTrafficMirrorFiltersResult =
 
 export const ModifyTrafficMirrorFilterNetworkServicesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TrafficMirrorFilter: Schema.optionalKey(TrafficMirrorFilter),
+        Struct({
+          TrafficMirrorFilter: optionalKey(TrafficMirrorFilter),
         }),
         {
           TrafficMirrorFilter: "trafficMirrorFilter",
@@ -9520,12 +10093,101 @@ export const ModifyTrafficMirrorFilterNetworkServicesResult =
 export type ModifyTrafficMirrorFilterNetworkServicesResult =
   typeof ModifyTrafficMirrorFilterNetworkServicesResult.Type;
 
+export const CopyVolumesResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        Volumes: optionalKey(awsXmlList(Schema_Array(Volume), "item")),
+      }),
+      {
+        Volumes: "volumeSet",
+      },
+    ),
+  ),
+);
+
+export type CopyVolumesResult = typeof CopyVolumesResult.Type;
+
+export const DescribeVolumesResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        Volumes: optionalKey(awsXmlList(Schema_Array(Volume), "item")),
+      }),
+      {
+        NextToken: "nextToken",
+        Volumes: "volumeSet",
+      },
+    ),
+  ),
+);
+
+export type DescribeVolumesResult = typeof DescribeVolumesResult.Type;
+
+export const DescribeVolumesModificationsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          VolumesModifications: optionalKey(
+            awsXmlList(Schema_Array(VolumeModification), "item"),
+          ),
+        }),
+        {
+          NextToken: "nextToken",
+          VolumesModifications: "volumeModificationSet",
+        },
+      ),
+    ),
+  );
+
+export type DescribeVolumesModificationsResult =
+  typeof DescribeVolumesModificationsResult.Type;
+
+export const ModifyVolumeResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        VolumeModification: optionalKey(VolumeModification),
+      }),
+      {
+        VolumeModification: "volumeModification",
+      },
+    ),
+  ),
+);
+
+export type ModifyVolumeResult = typeof ModifyVolumeResult.Type;
+
+export const ListVolumesInRecycleBinResult = /* @__PURE__ */ initializeSchema(
+  () =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          Volumes: optionalKey(
+            awsXmlList(Schema_Array(VolumeRecycleBinInfo), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          Volumes: "volumeSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+);
+
+export type ListVolumesInRecycleBinResult =
+  typeof ListVolumesInRecycleBinResult.Type;
+
 export const DescribeFpgaImageAttributeResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          FpgaImageAttribute: Schema.optionalKey(FpgaImageAttribute),
+        Struct({
+          FpgaImageAttribute: optionalKey(FpgaImageAttribute),
         }),
         {
           FpgaImageAttribute: "fpgaImageAttribute",
@@ -9544,14 +10206,14 @@ export type ModifyFpgaImageAttributeResult =
 
 export const GetAllowedImagesSettingsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          State: Schema.optionalKey(Schema.String),
-          ImageCriteria: Schema.optionalKey(
-            awsXmlList(Schema.Array(ImageCriterion), "item"),
+        Struct({
+          State: optionalKey(Schema_String),
+          ImageCriteria: optionalKey(
+            awsXmlList(Schema_Array(ImageCriterion), "item"),
           ),
-          ManagedBy: Schema.optionalKey(ManagedBy),
+          ManagedBy: optionalKey(ManagedBy),
         }),
         {
           State: "state",
@@ -9567,13 +10229,13 @@ export type GetAllowedImagesSettingsResult =
 
 export const DescribeImportImageTasksResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ImportImageTasks: Schema.optionalKey(
-            awsXmlList(Schema.Array(ImportImageTask), "item"),
+        Struct({
+          ImportImageTasks: optionalKey(
+            awsXmlList(Schema_Array(ImportImageTask), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ImportImageTasks: "importImageTaskSet",
@@ -9588,13 +10250,13 @@ export type DescribeImportImageTasksResult =
 
 export const DescribeImportSnapshotTasksResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ImportSnapshotTasks: Schema.optionalKey(
-            awsXmlList(Schema.Array(ImportSnapshotTask), "item"),
+        Struct({
+          ImportSnapshotTasks: optionalKey(
+            awsXmlList(Schema_Array(ImportSnapshotTask), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ImportSnapshotTasks: "importSnapshotTaskSet",
@@ -9609,13 +10271,13 @@ export type DescribeImportSnapshotTasksResult =
 
 export const DescribeVpcEndpointConnectionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpcEndpointConnections: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpcEndpointConnection), "item"),
+        Struct({
+          VpcEndpointConnections: optionalKey(
+            awsXmlList(Schema_Array(VpcEndpointConnection), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VpcEndpointConnections: "vpcEndpointConnectionSet",
@@ -9630,12 +10292,12 @@ export type DescribeVpcEndpointConnectionsResult =
 
 export const DescribeStaleSecurityGroupsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          StaleSecurityGroupSet: Schema.optionalKey(
-            awsXmlList(Schema.Array(StaleSecurityGroup), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          StaleSecurityGroupSet: optionalKey(
+            awsXmlList(Schema_Array(StaleSecurityGroup), "item"),
           ),
         }),
         {
@@ -9651,12 +10313,12 @@ export type DescribeStaleSecurityGroupsResult =
 
 export const DescribeSecurityGroupsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          SecurityGroups: Schema.optionalKey(
-            awsXmlList(Schema.Array(SecurityGroup), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          SecurityGroups: optionalKey(
+            awsXmlList(Schema_Array(SecurityGroup), "item"),
           ),
         }),
         {
@@ -9672,12 +10334,10 @@ export type DescribeSecurityGroupsResult =
 
 export const AcceptTransitGatewayMulticastDomainAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Associations: Schema.optionalKey(
-            TransitGatewayMulticastDomainAssociations,
-          ),
+        Struct({
+          Associations: optionalKey(TransitGatewayMulticastDomainAssociations),
         }),
         {
           Associations: "associations",
@@ -9709,16 +10369,16 @@ export type RejectTransitGatewayMulticastDomainAssociationsResult =
 
 export const GetTransitGatewayMulticastDomainAssociationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          MulticastDomainAssociations: Schema.optionalKey(
+        Struct({
+          MulticastDomainAssociations: optionalKey(
             awsXmlList(
-              Schema.Array(TransitGatewayMulticastDomainAssociation),
+              Schema_Array(TransitGatewayMulticastDomainAssociation),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           MulticastDomainAssociations: "multicastDomainAssociations",
@@ -9733,10 +10393,10 @@ export type GetTransitGatewayMulticastDomainAssociationsResult =
 
 export const AcceptTransitGatewayPeeringAttachmentResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayPeeringAttachment: Schema.optionalKey(
+        Struct({
+          TransitGatewayPeeringAttachment: optionalKey(
             TransitGatewayPeeringAttachment,
           ),
         }),
@@ -9764,13 +10424,13 @@ export type DeleteTransitGatewayPeeringAttachmentResult =
 
 export const DescribeTransitGatewayPeeringAttachmentsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayPeeringAttachments: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayPeeringAttachment), "item"),
+        Struct({
+          TransitGatewayPeeringAttachments: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayPeeringAttachment), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayPeeringAttachments: "transitGatewayPeeringAttachments",
@@ -9783,6 +10443,12 @@ export const DescribeTransitGatewayPeeringAttachmentsResult =
 export type DescribeTransitGatewayPeeringAttachmentsResult =
   typeof DescribeTransitGatewayPeeringAttachmentsResult.Type;
 
+export const ModifyTransitGatewayPeeringAttachmentResult =
+  AcceptTransitGatewayPeeringAttachmentResult;
+
+export type ModifyTransitGatewayPeeringAttachmentResult =
+  typeof ModifyTransitGatewayPeeringAttachmentResult.Type;
+
 export const RejectTransitGatewayPeeringAttachmentResult =
   AcceptTransitGatewayPeeringAttachmentResult;
 
@@ -9791,12 +10457,10 @@ export type RejectTransitGatewayPeeringAttachmentResult =
 
 export const AcceptTransitGatewayVpcAttachmentResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayVpcAttachment: Schema.optionalKey(
-            TransitGatewayVpcAttachment,
-          ),
+        Struct({
+          TransitGatewayVpcAttachment: optionalKey(TransitGatewayVpcAttachment),
         }),
         {
           TransitGatewayVpcAttachment: "transitGatewayVpcAttachment",
@@ -9822,13 +10486,13 @@ export type DeleteTransitGatewayVpcAttachmentResult =
 
 export const DescribeTransitGatewayVpcAttachmentsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayVpcAttachments: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayVpcAttachment), "item"),
+        Struct({
+          TransitGatewayVpcAttachments: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayVpcAttachment), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayVpcAttachments: "transitGatewayVpcAttachments",
@@ -9853,56 +10517,12 @@ export const RejectTransitGatewayVpcAttachmentResult =
 export type RejectTransitGatewayVpcAttachmentResult =
   typeof RejectTransitGatewayVpcAttachmentResult.Type;
 
-export const AcceptVpcPeeringConnectionResult =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
-      awsXmlStruct(
-        Schema.Struct({
-          VpcPeeringConnection: Schema.optionalKey(VpcPeeringConnection),
-        }),
-        {
-          VpcPeeringConnection: "vpcPeeringConnection",
-        },
-      ),
-    ),
-  );
-
-export type AcceptVpcPeeringConnectionResult =
-  typeof AcceptVpcPeeringConnectionResult.Type;
-
-export const CreateVpcPeeringConnectionResult =
-  AcceptVpcPeeringConnectionResult;
-
-export type CreateVpcPeeringConnectionResult =
-  typeof CreateVpcPeeringConnectionResult.Type;
-
-export const DescribeVpcPeeringConnectionsResult =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
-      awsXmlStruct(
-        Schema.Struct({
-          VpcPeeringConnections: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpcPeeringConnection), "item"),
-          ),
-          NextToken: Schema.optionalKey(Schema.String),
-        }),
-        {
-          VpcPeeringConnections: "vpcPeeringConnectionSet",
-          NextToken: "nextToken",
-        },
-      ),
-    ),
-  );
-
-export type DescribeVpcPeeringConnectionsResult =
-  typeof DescribeVpcPeeringConnectionsResult.Type;
-
 export const AssociateInstanceEventWindowResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceEventWindow: Schema.optionalKey(InstanceEventWindow),
+        Struct({
+          InstanceEventWindow: optionalKey(InstanceEventWindow),
         }),
         {
           InstanceEventWindow: "instanceEventWindow",
@@ -9922,13 +10542,13 @@ export type CreateInstanceEventWindowResult =
 
 export const DescribeInstanceEventWindowsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceEventWindows: Schema.optionalKey(
-            awsXmlList(Schema.Array(InstanceEventWindow), "item"),
+        Struct({
+          InstanceEventWindows: optionalKey(
+            awsXmlList(Schema_Array(InstanceEventWindow), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InstanceEventWindows: "instanceEventWindowSet",
@@ -9955,13 +10575,11 @@ export type ModifyInstanceEventWindowResult =
 
 export const AssociateSubnetCidrBlockResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Ipv6CidrBlockAssociation: Schema.optionalKey(
-            SubnetIpv6CidrBlockAssociation,
-          ),
-          SubnetId: Schema.optionalKey(Schema.String),
+        Struct({
+          Ipv6CidrBlockAssociation: optionalKey(SubnetIpv6CidrBlockAssociation),
+          SubnetId: optionalKey(Schema_String),
         }),
         {
           Ipv6CidrBlockAssociation: "ipv6CidrBlockAssociation",
@@ -9981,14 +10599,12 @@ export type DisassociateSubnetCidrBlockResult =
 
 export const AssociateVpcCidrBlockResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Ipv6CidrBlockAssociation: Schema.optionalKey(
-            VpcIpv6CidrBlockAssociation,
-          ),
-          CidrBlockAssociation: Schema.optionalKey(VpcCidrBlockAssociation),
-          VpcId: Schema.optionalKey(Schema.String),
+        Struct({
+          Ipv6CidrBlockAssociation: optionalKey(VpcIpv6CidrBlockAssociation),
+          CidrBlockAssociation: optionalKey(VpcCidrBlockAssociation),
+          VpcId: optionalKey(Schema_String),
         }),
         {
           Ipv6CidrBlockAssociation: "ipv6CidrBlockAssociation",
@@ -10008,10 +10624,10 @@ export type DisassociateVpcCidrBlockResult =
   typeof DisassociateVpcCidrBlockResult.Type;
 
 export const BundleInstanceResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        BundleTask: Schema.optionalKey(BundleTask),
+      Struct({
+        BundleTask: optionalKey(BundleTask),
       }),
       {
         BundleTask: "bundleInstanceTask",
@@ -10027,12 +10643,10 @@ export const CancelBundleTaskResult = BundleInstanceResult;
 export type CancelBundleTaskResult = typeof CancelBundleTaskResult.Type;
 
 export const DescribeBundleTasksResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        BundleTasks: Schema.optionalKey(
-          awsXmlList(Schema.Array(BundleTask), "item"),
-        ),
+      Struct({
+        BundleTasks: optionalKey(awsXmlList(Schema_Array(BundleTask), "item")),
       }),
       {
         BundleTasks: "bundleInstanceTasksSet",
@@ -10045,11 +10659,11 @@ export type DescribeBundleTasksResult = typeof DescribeBundleTasksResult.Type;
 
 export const CancelReservedInstancesListingResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReservedInstancesListings: Schema.optionalKey(
-            awsXmlList(Schema.Array(ReservedInstancesListing), "item"),
+        Struct({
+          ReservedInstancesListings: optionalKey(
+            awsXmlList(Schema_Array(ReservedInstancesListing), "item"),
           ),
         }),
         {
@@ -10076,17 +10690,17 @@ export type DescribeReservedInstancesListingsResult =
 
 export const CancelSpotFleetRequestsResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SuccessfulFleetRequests: Schema.optionalKey(
+        Struct({
+          SuccessfulFleetRequests: optionalKey(
             awsXmlList(
-              Schema.Array(CancelSpotFleetRequestsSuccessItem),
+              Schema_Array(CancelSpotFleetRequestsSuccessItem),
               "item",
             ),
           ),
-          UnsuccessfulFleetRequests: Schema.optionalKey(
-            awsXmlList(Schema.Array(CancelSpotFleetRequestsErrorItem), "item"),
+          UnsuccessfulFleetRequests: optionalKey(
+            awsXmlList(Schema_Array(CancelSpotFleetRequestsErrorItem), "item"),
           ),
         }),
         {
@@ -10102,10 +10716,10 @@ export type CancelSpotFleetRequestsResponse =
 
 export const CreateApplicationStatusCheckResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ApplicationStatusCheck: Schema.optionalKey(
+        Struct({
+          ApplicationStatusCheck: optionalKey(
             ApplicationStatusCheckResponseObject,
           ),
         }),
@@ -10127,16 +10741,16 @@ export type DeleteApplicationStatusCheckResult =
 
 export const DescribeApplicationStatusChecksResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ApplicationStatusChecks: Schema.optionalKey(
+        Struct({
+          ApplicationStatusChecks: optionalKey(
             awsXmlList(
-              Schema.Array(ApplicationStatusCheckResponseObject),
+              Schema_Array(ApplicationStatusCheckResponseObject),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ApplicationStatusChecks: "applicationStatusCheckSet",
@@ -10157,10 +10771,10 @@ export type ModifyApplicationStatusCheckResult =
 
 export const CreateCapacityReservationResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityReservation: Schema.optionalKey(CapacityReservation),
+        Struct({
+          CapacityReservation: optionalKey(CapacityReservation),
         }),
         {
           CapacityReservation: "capacityReservation",
@@ -10174,15 +10788,12 @@ export type CreateCapacityReservationResult =
 
 export const CreateCapacityReservationBySplittingResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SourceCapacityReservation: Schema.optionalKey(CapacityReservation),
-          DestinationCapacityReservation:
-            Schema.optionalKey(CapacityReservation),
-          InstanceCount: Schema.optionalKey(
-            Schema.Number.check(Schema.isFinite()),
-          ),
+        Struct({
+          SourceCapacityReservation: optionalKey(CapacityReservation),
+          DestinationCapacityReservation: optionalKey(CapacityReservation),
+          InstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
         }),
         {
           SourceCapacityReservation: "sourceCapacityReservation",
@@ -10198,12 +10809,12 @@ export type CreateCapacityReservationBySplittingResult =
 
 export const DescribeCapacityReservationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          CapacityReservations: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityReservation), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          CapacityReservations: optionalKey(
+            awsXmlList(Schema_Array(CapacityReservation), "item"),
           ),
         }),
         {
@@ -10225,17 +10836,21 @@ export type MoveCapacityReservationInstancesResult =
 
 export const PurchaseCapacityBlockResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityReservation: Schema.optionalKey(CapacityReservation),
-          CapacityBlocks: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityBlock), "item"),
+        Struct({
+          CapacityReservation: optionalKey(CapacityReservation),
+          CapacityBlocks: optionalKey(
+            awsXmlList(Schema_Array(CapacityBlock), "item"),
+          ),
+          CapacityReservations: optionalKey(
+            awsXmlList(Schema_Array(CapacityReservation), "item"),
           ),
         }),
         {
           CapacityReservation: "capacityReservation",
           CapacityBlocks: "capacityBlockSet",
+          CapacityReservations: "capacityReservationSet",
         },
       ),
     ),
@@ -10246,10 +10861,10 @@ export type PurchaseCapacityBlockResult =
 
 export const CreateCapacityReservationCancellationQuoteResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityReservationCancellationQuote: Schema.optionalKey(
+        Struct({
+          CapacityReservationCancellationQuote: optionalKey(
             CapacityReservationCancellationQuote,
           ),
         }),
@@ -10266,16 +10881,16 @@ export type CreateCapacityReservationCancellationQuoteResult =
 
 export const DescribeCapacityReservationCancellationQuotesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityReservationCancellationQuotes: Schema.optionalKey(
+        Struct({
+          CapacityReservationCancellationQuotes: optionalKey(
             awsXmlList(
-              Schema.Array(CapacityReservationCancellationQuote),
+              Schema_Array(CapacityReservationCancellationQuote),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CapacityReservationCancellationQuotes:
@@ -10291,10 +10906,10 @@ export type DescribeCapacityReservationCancellationQuotesResult =
 
 export const CreateCapacityReservationDateChangeQuoteResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityReservationModificationQuote: Schema.optionalKey(
+        Struct({
+          CapacityReservationModificationQuote: optionalKey(
             CapacityReservationModificationQuote,
           ),
         }),
@@ -10311,16 +10926,16 @@ export type CreateCapacityReservationDateChangeQuoteResult =
 
 export const DescribeCapacityReservationDateChangeQuotesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityReservationModificationQuotes: Schema.optionalKey(
+        Struct({
+          CapacityReservationModificationQuotes: optionalKey(
             awsXmlList(
-              Schema.Array(CapacityReservationModificationQuote),
+              Schema_Array(CapacityReservationModificationQuote),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CapacityReservationModificationQuotes:
@@ -10336,10 +10951,10 @@ export type DescribeCapacityReservationDateChangeQuotesResult =
 
 export const CreateDelegateMacVolumeOwnershipTaskResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          MacModificationTask: Schema.optionalKey(MacModificationTask),
+        Struct({
+          MacModificationTask: optionalKey(MacModificationTask),
         }),
         {
           MacModificationTask: "macModificationTask",
@@ -10359,13 +10974,13 @@ export type CreateMacSystemIntegrityProtectionModificationTaskResult =
 
 export const DescribeMacModificationTasksResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          MacModificationTasks: Schema.optionalKey(
-            awsXmlList(Schema.Array(MacModificationTask), "item"),
+        Struct({
+          MacModificationTasks: optionalKey(
+            awsXmlList(Schema_Array(MacModificationTask), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           MacModificationTasks: "macModificationTaskSet",
@@ -10380,13 +10995,11 @@ export type DescribeMacModificationTasksResult =
 
 export const CreateInstanceConnectEndpointResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceConnectEndpoint: Schema.optionalKey(
-            Ec2InstanceConnectEndpoint,
-          ),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          InstanceConnectEndpoint: optionalKey(Ec2InstanceConnectEndpoint),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           InstanceConnectEndpoint: "instanceConnectEndpoint",
@@ -10401,12 +11014,10 @@ export type CreateInstanceConnectEndpointResult =
 
 export const DeleteInstanceConnectEndpointResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceConnectEndpoint: Schema.optionalKey(
-            Ec2InstanceConnectEndpoint,
-          ),
+        Struct({
+          InstanceConnectEndpoint: optionalKey(Ec2InstanceConnectEndpoint),
         }),
         {
           InstanceConnectEndpoint: "instanceConnectEndpoint",
@@ -10420,13 +11031,13 @@ export type DeleteInstanceConnectEndpointResult =
 
 export const DescribeInstanceConnectEndpointsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceConnectEndpoints: Schema.optionalKey(
-            awsXmlList(Schema.Array(Ec2InstanceConnectEndpoint), "item"),
+        Struct({
+          InstanceConnectEndpoints: optionalKey(
+            awsXmlList(Schema_Array(Ec2InstanceConnectEndpoint), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InstanceConnectEndpoints: "instanceConnectEndpointSet",
@@ -10441,10 +11052,10 @@ export type DescribeInstanceConnectEndpointsResult =
 
 export const CreateInstanceExportTaskResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ExportTask: Schema.optionalKey(ExportTask),
+        Struct({
+          ExportTask: optionalKey(ExportTask),
         }),
         {
           ExportTask: "exportTask",
@@ -10457,12 +11068,10 @@ export type CreateInstanceExportTaskResult =
   typeof CreateInstanceExportTaskResult.Type;
 
 export const DescribeExportTasksResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ExportTasks: Schema.optionalKey(
-          awsXmlList(Schema.Array(ExportTask), "item"),
-        ),
+      Struct({
+        ExportTasks: optionalKey(awsXmlList(Schema_Array(ExportTask), "item")),
       }),
       {
         ExportTasks: "exportTaskSet",
@@ -10474,10 +11083,10 @@ export const DescribeExportTasksResult = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeExportTasksResult = typeof DescribeExportTasksResult.Type;
 
 export const CreateIpamPoolResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        IpamPool: Schema.optionalKey(IpamPool),
+      Struct({
+        IpamPool: optionalKey(IpamPool),
       }),
       {
         IpamPool: "ipamPool",
@@ -10493,13 +11102,11 @@ export const DeleteIpamPoolResult = CreateIpamPoolResult;
 export type DeleteIpamPoolResult = typeof DeleteIpamPoolResult.Type;
 
 export const DescribeIpamPoolsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        IpamPools: Schema.optionalKey(
-          awsXmlList(Schema.Array(IpamPool), "item"),
-        ),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        IpamPools: optionalKey(awsXmlList(Schema_Array(IpamPool), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -10516,10 +11123,10 @@ export const ModifyIpamPoolResult = CreateIpamPoolResult;
 export type ModifyIpamPoolResult = typeof ModifyIpamPoolResult.Type;
 
 export const CreateIpamScopeResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        IpamScope: Schema.optionalKey(IpamScope),
+      Struct({
+        IpamScope: optionalKey(IpamScope),
       }),
       {
         IpamScope: "ipamScope",
@@ -10535,13 +11142,11 @@ export const DeleteIpamScopeResult = CreateIpamScopeResult;
 export type DeleteIpamScopeResult = typeof DeleteIpamScopeResult.Type;
 
 export const DescribeIpamScopesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        IpamScopes: Schema.optionalKey(
-          awsXmlList(Schema.Array(IpamScope), "item"),
-        ),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        IpamScopes: optionalKey(awsXmlList(Schema_Array(IpamScope), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -10558,11 +11163,11 @@ export const ModifyIpamScopeResult = CreateIpamScopeResult;
 export type ModifyIpamScopeResult = typeof ModifyIpamScopeResult.Type;
 
 export const CreateNatGatewayResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ClientToken: Schema.optionalKey(Schema.String),
-        NatGateway: Schema.optionalKey(NatGateway),
+      Struct({
+        ClientToken: optionalKey(Schema_String),
+        NatGateway: optionalKey(NatGateway),
       }),
       {
         ClientToken: "clientToken",
@@ -10575,13 +11180,11 @@ export const CreateNatGatewayResult = /* @__PURE__ */ initializeSchema(() =>
 export type CreateNatGatewayResult = typeof CreateNatGatewayResult.Type;
 
 export const DescribeNatGatewaysResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NatGateways: Schema.optionalKey(
-          awsXmlList(Schema.Array(NatGateway), "item"),
-        ),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        NatGateways: optionalKey(awsXmlList(Schema_Array(NatGateway), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         NatGateways: "natGatewaySet",
@@ -10594,11 +11197,11 @@ export const DescribeNatGatewaysResult = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeNatGatewaysResult = typeof DescribeNatGatewaysResult.Type;
 
 export const CreateNetworkAclResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NetworkAcl: Schema.optionalKey(NetworkAcl),
-        ClientToken: Schema.optionalKey(Schema.String),
+      Struct({
+        NetworkAcl: optionalKey(NetworkAcl),
+        ClientToken: optionalKey(Schema_String),
       }),
       {
         NetworkAcl: "networkAcl",
@@ -10611,13 +11214,11 @@ export const CreateNetworkAclResult = /* @__PURE__ */ initializeSchema(() =>
 export type CreateNetworkAclResult = typeof CreateNetworkAclResult.Type;
 
 export const DescribeNetworkAclsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NetworkAcls: Schema.optionalKey(
-          awsXmlList(Schema.Array(NetworkAcl), "item"),
-        ),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        NetworkAcls: optionalKey(awsXmlList(Schema_Array(NetworkAcl), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         NetworkAcls: "networkAclSet",
@@ -10631,10 +11232,10 @@ export type DescribeNetworkAclsResult = typeof DescribeNetworkAclsResult.Type;
 
 export const CreateNetworkInsightsPathResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsPath: Schema.optionalKey(NetworkInsightsPath),
+        Struct({
+          NetworkInsightsPath: optionalKey(NetworkInsightsPath),
         }),
         {
           NetworkInsightsPath: "networkInsightsPath",
@@ -10648,13 +11249,13 @@ export type CreateNetworkInsightsPathResult =
 
 export const DescribeNetworkInsightsPathsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsPaths: Schema.optionalKey(
-            awsXmlList(Schema.Array(NetworkInsightsPath), "item"),
+        Struct({
+          NetworkInsightsPaths: optionalKey(
+            awsXmlList(Schema_Array(NetworkInsightsPath), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           NetworkInsightsPaths: "networkInsightsPathSet",
@@ -10669,10 +11270,10 @@ export type DescribeNetworkInsightsPathsResult =
 
 export const CreateNetworkInterfacePermissionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InterfacePermission: Schema.optionalKey(NetworkInterfacePermission),
+        Struct({
+          InterfacePermission: optionalKey(NetworkInterfacePermission),
         }),
         {
           InterfacePermission: "interfacePermission",
@@ -10686,13 +11287,13 @@ export type CreateNetworkInterfacePermissionResult =
 
 export const DescribeNetworkInterfacePermissionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInterfacePermissions: Schema.optionalKey(
-            awsXmlList(Schema.Array(NetworkInterfacePermission), "item"),
+        Struct({
+          NetworkInterfacePermissions: optionalKey(
+            awsXmlList(Schema_Array(NetworkInterfacePermission), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           NetworkInterfacePermissions: "networkInterfacePermissions",
@@ -10707,10 +11308,10 @@ export type DescribeNetworkInterfacePermissionsResult =
 
 export const CreateRouteServerPeerResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          RouteServerPeer: Schema.optionalKey(RouteServerPeer),
+        Struct({
+          RouteServerPeer: optionalKey(RouteServerPeer),
         }),
         {
           RouteServerPeer: "routeServerPeer",
@@ -10729,13 +11330,13 @@ export type DeleteRouteServerPeerResult =
 
 export const DescribeRouteServerPeersResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          RouteServerPeers: Schema.optionalKey(
-            awsXmlList(Schema.Array(RouteServerPeer), "item"),
+        Struct({
+          RouteServerPeers: optionalKey(
+            awsXmlList(Schema_Array(RouteServerPeer), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           RouteServerPeers: "routeServerPeerSet",
@@ -10750,11 +11351,11 @@ export type DescribeRouteServerPeersResult =
 
 export const CreateSecondaryNetworkResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SecondaryNetwork: Schema.optionalKey(SecondaryNetwork),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          SecondaryNetwork: optionalKey(SecondaryNetwork),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           SecondaryNetwork: "secondaryNetwork",
@@ -10774,13 +11375,13 @@ export type DeleteSecondaryNetworkResult =
 
 export const DescribeSecondaryNetworksResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SecondaryNetworks: Schema.optionalKey(
-            awsXmlList(Schema.Array(SecondaryNetwork), "item"),
+        Struct({
+          SecondaryNetworks: optionalKey(
+            awsXmlList(Schema_Array(SecondaryNetwork), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           SecondaryNetworks: "secondaryNetworkSet",
@@ -10795,11 +11396,11 @@ export type DescribeSecondaryNetworksResult =
 
 export const CreateSecondarySubnetResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SecondarySubnet: Schema.optionalKey(SecondarySubnet),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          SecondarySubnet: optionalKey(SecondarySubnet),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           SecondarySubnet: "secondarySubnet",
@@ -10819,13 +11420,13 @@ export type DeleteSecondarySubnetResult =
 
 export const DescribeSecondarySubnetsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SecondarySubnets: Schema.optionalKey(
-            awsXmlList(Schema.Array(SecondarySubnet), "item"),
+        Struct({
+          SecondarySubnets: optionalKey(
+            awsXmlList(Schema_Array(SecondarySubnet), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           SecondarySubnets: "secondarySubnetSet",
@@ -10840,10 +11441,10 @@ export type DescribeSecondarySubnetsResult =
 
 export const CreateTransitGatewayConnectResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayConnect: Schema.optionalKey(TransitGatewayConnect),
+        Struct({
+          TransitGatewayConnect: optionalKey(TransitGatewayConnect),
         }),
         {
           TransitGatewayConnect: "transitGatewayConnect",
@@ -10863,13 +11464,13 @@ export type DeleteTransitGatewayConnectResult =
 
 export const DescribeTransitGatewayConnectsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayConnects: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayConnect), "item"),
+        Struct({
+          TransitGatewayConnects: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayConnect), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayConnects: "transitGatewayConnectSet",
@@ -10884,10 +11485,10 @@ export type DescribeTransitGatewayConnectsResult =
 
 export const CreateTransitGatewayMulticastDomainResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayMulticastDomain: Schema.optionalKey(
+        Struct({
+          TransitGatewayMulticastDomain: optionalKey(
             TransitGatewayMulticastDomain,
           ),
         }),
@@ -10909,13 +11510,13 @@ export type DeleteTransitGatewayMulticastDomainResult =
 
 export const DescribeTransitGatewayMulticastDomainsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayMulticastDomains: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayMulticastDomain), "item"),
+        Struct({
+          TransitGatewayMulticastDomains: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayMulticastDomain), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayMulticastDomains: "transitGatewayMulticastDomains",
@@ -10930,10 +11531,10 @@ export type DescribeTransitGatewayMulticastDomainsResult =
 
 export const CreateTransitGatewayPolicyTableEntryResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayPolicyTableEntry: Schema.optionalKey(
+        Struct({
+          TransitGatewayPolicyTableEntry: optionalKey(
             TransitGatewayPolicyTableEntry,
           ),
         }),
@@ -10955,13 +11556,13 @@ export type DeleteTransitGatewayPolicyTableEntryResult =
 
 export const GetTransitGatewayPolicyTableEntriesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayPolicyTableEntries: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayPolicyTableEntry), "item"),
+        Struct({
+          TransitGatewayPolicyTableEntries: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayPolicyTableEntry), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayPolicyTableEntries: "transitGatewayPolicyTableEntries",
@@ -10982,10 +11583,10 @@ export type ModifyTransitGatewayPolicyTableEntryResult =
 
 export const CreateVerifiedAccessEndpointResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessEndpoint: Schema.optionalKey(VerifiedAccessEndpoint),
+        Struct({
+          VerifiedAccessEndpoint: optionalKey(VerifiedAccessEndpoint),
         }),
         {
           VerifiedAccessEndpoint: "verifiedAccessEndpoint",
@@ -11005,13 +11606,13 @@ export type DeleteVerifiedAccessEndpointResult =
 
 export const DescribeVerifiedAccessEndpointsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VerifiedAccessEndpoints: Schema.optionalKey(
-            awsXmlList(Schema.Array(VerifiedAccessEndpoint), "item"),
+        Struct({
+          VerifiedAccessEndpoints: optionalKey(
+            awsXmlList(Schema_Array(VerifiedAccessEndpoint), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VerifiedAccessEndpoints: "verifiedAccessEndpointSet",
@@ -11030,12 +11631,115 @@ export const ModifyVerifiedAccessEndpointResult =
 export type ModifyVerifiedAccessEndpointResult =
   typeof ModifyVerifiedAccessEndpointResult.Type;
 
+export const CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGatewayRouteTableAssociation: optionalKey(
+            VirtualEdgeNetworkGatewayRouteTableAssociation,
+          ),
+          ClientToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkGatewayRouteTableAssociation:
+            "virtualEdgeNetworkGatewayRouteTableAssociation",
+          ClientToken: "clientToken",
+        },
+      ),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult =
+  typeof CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult.Type;
+
+export const DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult =
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult;
+
+export type DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult =
+  typeof DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult.Type;
+
+export const DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkGatewayRouteTableAssociations: optionalKey(
+            awsXmlList(
+              Schema_Array(VirtualEdgeNetworkGatewayRouteTableAssociation),
+              "item",
+            ),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkGatewayRouteTableAssociations:
+            "virtualEdgeNetworkGatewayRouteTableAssociationSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult =
+  typeof DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult.Type;
+
+export const CreateVirtualEdgeNetworkRouteServerPeerResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkRouteServerPeer: optionalKey(
+            VirtualEdgeNetworkRouteServerPeer,
+          ),
+          ClientToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkRouteServerPeer:
+            "virtualEdgeNetworkRouteServerPeer",
+          ClientToken: "clientToken",
+        },
+      ),
+    ),
+  );
+
+export type CreateVirtualEdgeNetworkRouteServerPeerResult =
+  typeof CreateVirtualEdgeNetworkRouteServerPeerResult.Type;
+
+export const DeleteVirtualEdgeNetworkRouteServerPeerResult =
+  CreateVirtualEdgeNetworkRouteServerPeerResult;
+
+export type DeleteVirtualEdgeNetworkRouteServerPeerResult =
+  typeof DeleteVirtualEdgeNetworkRouteServerPeerResult.Type;
+
+export const DescribeVirtualEdgeNetworkRouteServerPeersResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VirtualEdgeNetworkRouteServerPeers: optionalKey(
+            awsXmlList(Schema_Array(VirtualEdgeNetworkRouteServerPeer), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          VirtualEdgeNetworkRouteServerPeers:
+            "virtualEdgeNetworkRouteServerPeerSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeVirtualEdgeNetworkRouteServerPeersResult =
+  typeof DescribeVirtualEdgeNetworkRouteServerPeersResult.Type;
+
 export const CreateVpcEndpointResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        VpcEndpoint: Schema.optionalKey(VpcEndpoint),
-        ClientToken: Schema.optionalKey(Schema.String),
+      Struct({
+        VpcEndpoint: optionalKey(VpcEndpoint),
+        ClientToken: optionalKey(Schema_String),
       }),
       {
         VpcEndpoint: "vpcEndpoint",
@@ -11048,13 +11752,13 @@ export const CreateVpcEndpointResult = /* @__PURE__ */ initializeSchema(() =>
 export type CreateVpcEndpointResult = typeof CreateVpcEndpointResult.Type;
 
 export const DescribeVpcEndpointsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        VpcEndpoints: Schema.optionalKey(
-          awsXmlList(Schema.Array(VpcEndpoint), "item"),
+      Struct({
+        VpcEndpoints: optionalKey(
+          awsXmlList(Schema_Array(VpcEndpoint), "item"),
         ),
-        NextToken: Schema.optionalKey(Schema.String),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         VpcEndpoints: "vpcEndpointSet",
@@ -11068,11 +11772,11 @@ export type DescribeVpcEndpointsResult = typeof DescribeVpcEndpointsResult.Type;
 
 export const CreateVpcEndpointServiceConfigurationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ServiceConfiguration: Schema.optionalKey(ServiceConfiguration),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          ServiceConfiguration: optionalKey(ServiceConfiguration),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           ServiceConfiguration: "serviceConfiguration",
@@ -11087,13 +11791,13 @@ export type CreateVpcEndpointServiceConfigurationResult =
 
 export const DescribeVpcEndpointServiceConfigurationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ServiceConfigurations: Schema.optionalKey(
-            awsXmlList(Schema.Array(ServiceConfiguration), "item"),
+        Struct({
+          ServiceConfigurations: optionalKey(
+            awsXmlList(Schema_Array(ServiceConfiguration), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ServiceConfigurations: "serviceConfigurationSet",
@@ -11108,16 +11812,16 @@ export type DescribeVpcEndpointServiceConfigurationsResult =
 
 export const DescribeVpcEndpointServicesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ServiceNames: Schema.optionalKey(
-            awsXmlList(Schema.Array(Schema.String), "item"),
+        Struct({
+          ServiceNames: optionalKey(
+            awsXmlList(Schema_Array(Schema_String), "item"),
           ),
-          ServiceDetails: Schema.optionalKey(
-            awsXmlList(Schema.Array(ServiceDetail), "item"),
+          ServiceDetails: optionalKey(
+            awsXmlList(Schema_Array(ServiceDetail), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ServiceNames: "serviceNameSet",
@@ -11132,14 +11836,14 @@ export type DescribeVpcEndpointServicesResult =
   typeof DescribeVpcEndpointServicesResult.Type;
 
 export const DeleteFleetsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        SuccessfulFleetDeletions: Schema.optionalKey(
-          awsXmlList(Schema.Array(DeleteFleetSuccessItem), "item"),
+      Struct({
+        SuccessfulFleetDeletions: optionalKey(
+          awsXmlList(Schema_Array(DeleteFleetSuccessItem), "item"),
         ),
-        UnsuccessfulFleetDeletions: Schema.optionalKey(
-          awsXmlList(Schema.Array(DeleteFleetErrorItem), "item"),
+        UnsuccessfulFleetDeletions: optionalKey(
+          awsXmlList(Schema_Array(DeleteFleetErrorItem), "item"),
         ),
       }),
       {
@@ -11154,18 +11858,18 @@ export type DeleteFleetsResult = typeof DeleteFleetsResult.Type;
 
 export const DeleteLaunchTemplateVersionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SuccessfullyDeletedLaunchTemplateVersions: Schema.optionalKey(
+        Struct({
+          SuccessfullyDeletedLaunchTemplateVersions: optionalKey(
             awsXmlList(
-              Schema.Array(DeleteLaunchTemplateVersionsResponseSuccessItem),
+              Schema_Array(DeleteLaunchTemplateVersionsResponseSuccessItem),
               "item",
             ),
           ),
-          UnsuccessfullyDeletedLaunchTemplateVersions: Schema.optionalKey(
+          UnsuccessfullyDeletedLaunchTemplateVersions: optionalKey(
             awsXmlList(
-              Schema.Array(DeleteLaunchTemplateVersionsResponseErrorItem),
+              Schema_Array(DeleteLaunchTemplateVersionsResponseErrorItem),
               "item",
             ),
           ),
@@ -11185,14 +11889,14 @@ export type DeleteLaunchTemplateVersionsResult =
 
 export const DeleteQueuedReservedInstancesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SuccessfulQueuedPurchaseDeletions: Schema.optionalKey(
-            awsXmlList(Schema.Array(SuccessfulQueuedPurchaseDeletion), "item"),
+        Struct({
+          SuccessfulQueuedPurchaseDeletions: optionalKey(
+            awsXmlList(Schema_Array(SuccessfulQueuedPurchaseDeletion), "item"),
           ),
-          FailedQueuedPurchaseDeletions: Schema.optionalKey(
-            awsXmlList(Schema.Array(FailedQueuedPurchaseDeletion), "item"),
+          FailedQueuedPurchaseDeletions: optionalKey(
+            awsXmlList(Schema_Array(FailedQueuedPurchaseDeletion), "item"),
           ),
         }),
         {
@@ -11209,10 +11913,10 @@ export type DeleteQueuedReservedInstancesResult =
 
 export const DeprovisionIpamPoolCidrResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamPoolCidr: Schema.optionalKey(IpamPoolCidr),
+        Struct({
+          IpamPoolCidr: optionalKey(IpamPoolCidr),
         }),
         {
           IpamPoolCidr: "ipamPoolCidr",
@@ -11225,13 +11929,13 @@ export type DeprovisionIpamPoolCidrResult =
   typeof DeprovisionIpamPoolCidrResult.Type;
 
 export const GetIpamPoolCidrsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        IpamPoolCidrs: Schema.optionalKey(
-          awsXmlList(Schema.Array(IpamPoolCidr), "item"),
+      Struct({
+        IpamPoolCidrs: optionalKey(
+          awsXmlList(Schema_Array(IpamPoolCidr), "item"),
         ),
-        NextToken: Schema.optionalKey(Schema.String),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         IpamPoolCidrs: "ipamPoolCidrSet",
@@ -11250,12 +11954,10 @@ export type ProvisionIpamPoolCidrResult =
 
 export const DescribeAccountVpcEncryptionControlResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AccountVpcEncryptionControl: Schema.optionalKey(
-            AccountVpcEncryptionControl,
-          ),
+        Struct({
+          AccountVpcEncryptionControl: optionalKey(AccountVpcEncryptionControl),
         }),
         {
           AccountVpcEncryptionControl: "accountVpcEncryptionControl",
@@ -11275,13 +11977,13 @@ export type ModifyAccountVpcEncryptionControlResult =
 
 export const DescribeClientVpnConnectionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Connections: Schema.optionalKey(
-            awsXmlList(Schema.Array(ClientVpnConnection), "item"),
+        Struct({
+          Connections: optionalKey(
+            awsXmlList(Schema_Array(ClientVpnConnection), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Connections: "connections",
@@ -11296,13 +11998,13 @@ export type DescribeClientVpnConnectionsResult =
 
 export const TerminateClientVpnConnectionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ClientVpnEndpointId: Schema.optionalKey(Schema.String),
-          Username: Schema.optionalKey(Schema.String),
-          ConnectionStatuses: Schema.optionalKey(
-            awsXmlList(Schema.Array(TerminateConnectionStatus), "item"),
+        Struct({
+          ClientVpnEndpointId: optionalKey(Schema_String),
+          Username: optionalKey(Schema_String),
+          ConnectionStatuses: optionalKey(
+            awsXmlList(Schema_Array(TerminateConnectionStatus), "item"),
           ),
         }),
         {
@@ -11318,14 +12020,14 @@ export type TerminateClientVpnConnectionsResult =
   typeof TerminateClientVpnConnectionsResult.Type;
 
 export const DescribeElasticGpusResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ElasticGpuSet: Schema.optionalKey(
-          awsXmlList(Schema.Array(ElasticGpus), "item"),
+      Struct({
+        ElasticGpuSet: optionalKey(
+          awsXmlList(Schema_Array(ElasticGpus), "item"),
         ),
-        MaxResults: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-        NextToken: Schema.optionalKey(Schema.String),
+        MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         ElasticGpuSet: "elasticGpuSet",
@@ -11339,11 +12041,11 @@ export const DescribeElasticGpusResult = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeElasticGpusResult = typeof DescribeElasticGpusResult.Type;
 
 export const DescribeFlowLogsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        FlowLogs: Schema.optionalKey(awsXmlList(Schema.Array(FlowLog), "item")),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        FlowLogs: optionalKey(awsXmlList(Schema_Array(FlowLog), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         FlowLogs: "flowLogSet",
@@ -11356,13 +12058,11 @@ export const DescribeFlowLogsResult = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeFlowLogsResult = typeof DescribeFlowLogsResult.Type;
 
 export const DescribeFpgaImagesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        FpgaImages: Schema.optionalKey(
-          awsXmlList(Schema.Array(FpgaImage), "item"),
-        ),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        FpgaImages: optionalKey(awsXmlList(Schema_Array(FpgaImage), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         FpgaImages: "fpgaImageSet",
@@ -11375,11 +12075,11 @@ export const DescribeFpgaImagesResult = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeFpgaImagesResult = typeof DescribeFpgaImagesResult.Type;
 
 export const DescribeHostsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Hosts: Schema.optionalKey(awsXmlList(Schema.Array(Host), "item")),
-        NextToken: Schema.optionalKey(Schema.String),
+      Struct({
+        Hosts: optionalKey(awsXmlList(Schema_Array(Host), "item")),
+        NextToken: optionalKey(Schema_String),
       }),
       {
         Hosts: "hostSet",
@@ -11393,12 +12093,12 @@ export type DescribeHostsResult = typeof DescribeHostsResult.Type;
 
 export const DescribeImageUsageReportsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          ImageUsageReports: Schema.optionalKey(
-            awsXmlList(Schema.Array(ImageUsageReport), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          ImageUsageReports: optionalKey(
+            awsXmlList(Schema_Array(ImageUsageReport), "item"),
           ),
         }),
         {
@@ -11414,13 +12114,13 @@ export type DescribeImageUsageReportsResult =
 
 export const DescribeInstanceImageMetadataResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceImageMetadata: Schema.optionalKey(
-            awsXmlList(Schema.Array(InstanceImageMetadata), "item"),
+        Struct({
+          InstanceImageMetadata: optionalKey(
+            awsXmlList(Schema_Array(InstanceImageMetadata), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InstanceImageMetadata: "instanceImageMetadataSet",
@@ -11434,11 +12134,11 @@ export type DescribeInstanceImageMetadataResult =
   typeof DescribeInstanceImageMetadataResult.Type;
 
 export const StartInstancesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        StartingInstances: Schema.optionalKey(
-          awsXmlList(Schema.Array(InstanceStateChange), "item"),
+      Struct({
+        StartingInstances: optionalKey(
+          awsXmlList(Schema_Array(InstanceStateChange), "item"),
         ),
       }),
       {
@@ -11451,11 +12151,11 @@ export const StartInstancesResult = /* @__PURE__ */ initializeSchema(() =>
 export type StartInstancesResult = typeof StartInstancesResult.Type;
 
 export const StopInstancesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        StoppingInstances: Schema.optionalKey(
-          awsXmlList(Schema.Array(InstanceStateChange), "item"),
+      Struct({
+        StoppingInstances: optionalKey(
+          awsXmlList(Schema_Array(InstanceStateChange), "item"),
         ),
       }),
       {
@@ -11468,11 +12168,11 @@ export const StopInstancesResult = /* @__PURE__ */ initializeSchema(() =>
 export type StopInstancesResult = typeof StopInstancesResult.Type;
 
 export const TerminateInstancesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        TerminatingInstances: Schema.optionalKey(
-          awsXmlList(Schema.Array(InstanceStateChange), "item"),
+      Struct({
+        TerminatingInstances: optionalKey(
+          awsXmlList(Schema_Array(InstanceStateChange), "item"),
         ),
       }),
       {
@@ -11486,17 +12186,17 @@ export type TerminateInstancesResult = typeof TerminateInstancesResult.Type;
 
 export const DescribeNetworkInterfaceAttributeResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Attachment: Schema.optionalKey(NetworkInterfaceAttachment),
-          Description: Schema.optionalKey(AttributeValue),
-          Groups: Schema.optionalKey(
-            awsXmlList(Schema.Array(GroupIdentifier), "item"),
+        Struct({
+          Attachment: optionalKey(NetworkInterfaceAttachment),
+          Description: optionalKey(AttributeValue),
+          Groups: optionalKey(
+            awsXmlList(Schema_Array(GroupIdentifier), "item"),
           ),
-          NetworkInterfaceId: Schema.optionalKey(Schema.String),
-          SourceDestCheck: Schema.optionalKey(AttributeBooleanValue),
-          AssociatePublicIpAddress: Schema.optionalKey(Schema.Boolean),
+          NetworkInterfaceId: optionalKey(Schema_String),
+          SourceDestCheck: optionalKey(AttributeBooleanValue),
+          AssociatePublicIpAddress: optionalKey(Schema_Boolean),
         }),
         {
           Attachment: "attachment",
@@ -11515,11 +12215,11 @@ export type DescribeNetworkInterfaceAttributeResult =
 
 export const DescribeReservedInstancesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ReservedInstances: Schema.optionalKey(
-            awsXmlList(Schema.Array(ReservedInstances), "item"),
+        Struct({
+          ReservedInstances: optionalKey(
+            awsXmlList(Schema_Array(ReservedInstances), "item"),
           ),
         }),
         {
@@ -11534,12 +12234,12 @@ export type DescribeReservedInstancesResult =
 
 export const DescribeReservedInstancesOfferingsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          ReservedInstancesOfferings: Schema.optionalKey(
-            awsXmlList(Schema.Array(ReservedInstancesOffering), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          ReservedInstancesOfferings: optionalKey(
+            awsXmlList(Schema_Array(ReservedInstancesOffering), "item"),
           ),
         }),
         {
@@ -11555,18 +12255,18 @@ export type DescribeReservedInstancesOfferingsResult =
 
 export const DisableFastSnapshotRestoresResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Successful: Schema.optionalKey(
+        Struct({
+          Successful: optionalKey(
             awsXmlList(
-              Schema.Array(DisableFastSnapshotRestoreSuccessItem),
+              Schema_Array(DisableFastSnapshotRestoreSuccessItem),
               "item",
             ),
           ),
-          Unsuccessful: Schema.optionalKey(
+          Unsuccessful: optionalKey(
             awsXmlList(
-              Schema.Array(DisableFastSnapshotRestoreErrorItem),
+              Schema_Array(DisableFastSnapshotRestoreErrorItem),
               "item",
             ),
           ),
@@ -11584,18 +12284,18 @@ export type DisableFastSnapshotRestoresResult =
 
 export const EnableFastSnapshotRestoresResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Successful: Schema.optionalKey(
+        Struct({
+          Successful: optionalKey(
             awsXmlList(
-              Schema.Array(EnableFastSnapshotRestoreSuccessItem),
+              Schema_Array(EnableFastSnapshotRestoreSuccessItem),
               "item",
             ),
           ),
-          Unsuccessful: Schema.optionalKey(
+          Unsuccessful: optionalKey(
             awsXmlList(
-              Schema.Array(EnableFastSnapshotRestoreErrorItem),
+              Schema_Array(EnableFastSnapshotRestoreErrorItem),
               "item",
             ),
           ),
@@ -11613,13 +12313,13 @@ export type EnableFastSnapshotRestoresResult =
 
 export const GetCapacityManagerMetricDataResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          MetricDataResults: Schema.optionalKey(
-            awsXmlList(Schema.Array(MetricDataResult), "item"),
+        Struct({
+          MetricDataResults: optionalKey(
+            awsXmlList(Schema_Array(MetricDataResult), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           MetricDataResults: "metricDataResultSet",
@@ -11634,13 +12334,13 @@ export type GetCapacityManagerMetricDataResult =
 
 export const GetIpamDiscoveredAccountsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamDiscoveredAccounts: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamDiscoveredAccount), "item"),
+        Struct({
+          IpamDiscoveredAccounts: optionalKey(
+            awsXmlList(Schema_Array(IpamDiscoveredAccount), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamDiscoveredAccounts: "ipamDiscoveredAccountSet",
@@ -11655,16 +12355,16 @@ export type GetIpamDiscoveredAccountsResult =
 
 export const GetIpamDiscoveredPublicAddressesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          IpamDiscoveredPublicAddresses: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamDiscoveredPublicAddress), "item"),
+        Struct({
+          IpamDiscoveredPublicAddresses: optionalKey(
+            awsXmlList(Schema_Array(IpamDiscoveredPublicAddress), "item"),
           ),
-          OldestSampleTime: Schema.optionalKey(
-            Schema.String.annotate({ format: "date-time" }),
+          OldestSampleTime: optionalKey(
+            Schema_String.annotate({ format: "date-time" }),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           IpamDiscoveredPublicAddresses: "ipamDiscoveredPublicAddressSet",
@@ -11680,13 +12380,13 @@ export type GetIpamDiscoveredPublicAddressesResult =
 
 export const GetIpamPrefixListResolverRulesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          Rules: Schema.optionalKey(
-            awsXmlList(Schema.Array(IpamPrefixListResolverRule), "item"),
+        Struct({
+          Rules: optionalKey(
+            awsXmlList(Schema_Array(IpamPrefixListResolverRule), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           Rules: "ruleSet",
@@ -11701,14 +12401,14 @@ export type GetIpamPrefixListResolverRulesResult =
 
 export const GetRouteServerRoutingDatabaseResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          AreRoutesPersisted: Schema.optionalKey(Schema.Boolean),
-          Routes: Schema.optionalKey(
-            awsXmlList(Schema.Array(RouteServerRoute), "item"),
+        Struct({
+          AreRoutesPersisted: optionalKey(Schema_Boolean),
+          Routes: optionalKey(
+            awsXmlList(Schema_Array(RouteServerRoute), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           AreRoutesPersisted: "areRoutesPersisted",
@@ -11724,18 +12424,18 @@ export type GetRouteServerRoutingDatabaseResult =
 
 export const ModifyInstanceCreditSpecificationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          SuccessfulInstanceCreditSpecifications: Schema.optionalKey(
+        Struct({
+          SuccessfulInstanceCreditSpecifications: optionalKey(
             awsXmlList(
-              Schema.Array(SuccessfulInstanceCreditSpecificationItem),
+              Schema_Array(SuccessfulInstanceCreditSpecificationItem),
               "item",
             ),
           ),
-          UnsuccessfulInstanceCreditSpecifications: Schema.optionalKey(
+          UnsuccessfulInstanceCreditSpecifications: optionalKey(
             awsXmlList(
-              Schema.Array(UnsuccessfulInstanceCreditSpecificationItem),
+              Schema_Array(UnsuccessfulInstanceCreditSpecificationItem),
               "item",
             ),
           ),
@@ -11754,11 +12454,11 @@ export type ModifyInstanceCreditSpecificationResult =
   typeof ModifyInstanceCreditSpecificationResult.Type;
 
 export const MonitorInstancesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        InstanceMonitorings: Schema.optionalKey(
-          awsXmlList(Schema.Array(InstanceMonitoring), "item"),
+      Struct({
+        InstanceMonitorings: optionalKey(
+          awsXmlList(Schema_Array(InstanceMonitoring), "item"),
         ),
       }),
       {
@@ -11774,67 +12474,112 @@ export const UnmonitorInstancesResult = MonitorInstancesResult;
 
 export type UnmonitorInstancesResult = typeof UnmonitorInstancesResult.Type;
 
-export const DescribeImagesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+export const ImageAttribute = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        Images: Schema.optionalKey(awsXmlList(Schema.Array(Image), "item")),
-      }),
-      {
-        NextToken: "nextToken",
-        Images: "imagesSet",
-      },
-    ),
-  ),
-);
-
-export type DescribeImagesResult = typeof DescribeImagesResult.Type;
-
-export const CreateRouteTableResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
-    awsXmlStruct(
-      Schema.Struct({
-        RouteTable: Schema.optionalKey(RouteTable),
-        ClientToken: Schema.optionalKey(Schema.String),
-      }),
-      {
-        RouteTable: "routeTable",
-        ClientToken: "clientToken",
-      },
-    ),
-  ),
-);
-
-export type CreateRouteTableResult = typeof CreateRouteTableResult.Type;
-
-export const DescribeRouteTablesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
-    awsXmlStruct(
-      Schema.Struct({
-        RouteTables: Schema.optionalKey(
-          awsXmlList(Schema.Array(RouteTable), "item"),
+      Struct({
+        Description: optionalKey(AttributeValue),
+        KernelId: optionalKey(AttributeValue),
+        RamdiskId: optionalKey(AttributeValue),
+        SriovNetSupport: optionalKey(AttributeValue),
+        BootMode: optionalKey(AttributeValue),
+        TpmSupport: optionalKey(AttributeValue),
+        UefiData: optionalKey(AttributeValue),
+        LastLaunchedTime: optionalKey(AttributeValue),
+        ImdsSupport: optionalKey(AttributeValue),
+        DeregistrationProtection: optionalKey(AttributeValue),
+        ImageId: optionalKey(Schema_String),
+        LaunchPermissions: optionalKey(
+          awsXmlList(Schema_Array(LaunchPermission), "item"),
         ),
-        NextToken: Schema.optionalKey(Schema.String),
+        ProductCodes: optionalKey(
+          awsXmlList(Schema_Array(ProductCode), "item"),
+        ),
+        BlockDeviceMappings: optionalKey(
+          awsXmlList(Schema_Array(BlockDeviceMapping), "item"),
+        ),
       }),
       {
-        RouteTables: "routeTableSet",
-        NextToken: "nextToken",
+        Description: "description",
+        KernelId: "kernel",
+        RamdiskId: "ramdisk",
+        SriovNetSupport: "sriovNetSupport",
+        BootMode: "bootMode",
+        TpmSupport: "tpmSupport",
+        UefiData: "uefiData",
+        LastLaunchedTime: "lastLaunchedTime",
+        ImdsSupport: "imdsSupport",
+        DeregistrationProtection: "deregistrationProtection",
+        ImageId: "imageId",
+        LaunchPermissions: "launchPermission",
+        ProductCodes: "productCodes",
+        BlockDeviceMappings: "blockDeviceMapping",
       },
     ),
   ),
 );
 
-export type DescribeRouteTablesResult = typeof DescribeRouteTablesResult.Type;
+export type ImageAttribute = typeof ImageAttribute.Type;
+
+export const InstanceAttribute = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        BlockDeviceMappings: optionalKey(
+          awsXmlList(Schema_Array(InstanceBlockDeviceMapping), "item"),
+        ),
+        DisableApiTermination: optionalKey(AttributeBooleanValue),
+        EnaSupport: optionalKey(AttributeBooleanValue),
+        EnclaveOptions: optionalKey(EnclaveOptions),
+        EbsOptimized: optionalKey(AttributeBooleanValue),
+        InstanceId: optionalKey(Schema_String),
+        InstanceInitiatedShutdownBehavior: optionalKey(AttributeValue),
+        InstanceType: optionalKey(AttributeValue),
+        KernelId: optionalKey(AttributeValue),
+        ProductCodes: optionalKey(
+          awsXmlList(Schema_Array(ProductCode), "item"),
+        ),
+        RamdiskId: optionalKey(AttributeValue),
+        RootDeviceName: optionalKey(AttributeValue),
+        SourceDestCheck: optionalKey(AttributeBooleanValue),
+        SriovNetSupport: optionalKey(AttributeValue),
+        UserData: optionalKey(AttributeValue),
+        DisableApiStop: optionalKey(AttributeBooleanValue),
+        Groups: optionalKey(awsXmlList(Schema_Array(GroupIdentifier), "item")),
+      }),
+      {
+        BlockDeviceMappings: "blockDeviceMapping",
+        DisableApiTermination: "disableApiTermination",
+        EnaSupport: "enaSupport",
+        EnclaveOptions: "enclaveOptions",
+        EbsOptimized: "ebsOptimized",
+        InstanceId: "instanceId",
+        InstanceInitiatedShutdownBehavior: "instanceInitiatedShutdownBehavior",
+        InstanceType: "instanceType",
+        KernelId: "kernel",
+        ProductCodes: "productCodes",
+        RamdiskId: "ramdisk",
+        RootDeviceName: "rootDeviceName",
+        SourceDestCheck: "sourceDestCheck",
+        SriovNetSupport: "sriovNetSupport",
+        UserData: "userData",
+        DisableApiStop: "disableApiStop",
+        Groups: "groupSet",
+      },
+    ),
+  ),
+);
+
+export type InstanceAttribute = typeof InstanceAttribute.Type;
 
 export const DescribeReservedInstancesModificationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          ReservedInstancesModifications: Schema.optionalKey(
-            awsXmlList(Schema.Array(ReservedInstancesModification), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          ReservedInstancesModifications: optionalKey(
+            awsXmlList(Schema_Array(ReservedInstancesModification), "item"),
           ),
         }),
         {
@@ -11848,11 +12593,55 @@ export const DescribeReservedInstancesModificationsResult =
 export type DescribeReservedInstancesModificationsResult =
   typeof DescribeReservedInstancesModificationsResult.Type;
 
+export const AcceptVpcPeeringConnectionResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VpcPeeringConnection: optionalKey(VpcPeeringConnection),
+        }),
+        {
+          VpcPeeringConnection: "vpcPeeringConnection",
+        },
+      ),
+    ),
+  );
+
+export type AcceptVpcPeeringConnectionResult =
+  typeof AcceptVpcPeeringConnectionResult.Type;
+
+export const CreateVpcPeeringConnectionResult =
+  AcceptVpcPeeringConnectionResult;
+
+export type CreateVpcPeeringConnectionResult =
+  typeof CreateVpcPeeringConnectionResult.Type;
+
+export const DescribeVpcPeeringConnectionsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          VpcPeeringConnections: optionalKey(
+            awsXmlList(Schema_Array(VpcPeeringConnection), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          VpcPeeringConnections: "vpcPeeringConnectionSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeVpcPeeringConnectionsResult =
+  typeof DescribeVpcPeeringConnectionsResult.Type;
+
 export const CreateDefaultSubnetResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Subnet: Schema.optionalKey(Subnet),
+      Struct({
+        Subnet: optionalKey(Subnet),
       }),
       {
         Subnet: "subnet",
@@ -11868,11 +12657,11 @@ export const CreateSubnetResult = CreateDefaultSubnetResult;
 export type CreateSubnetResult = typeof CreateSubnetResult.Type;
 
 export const DescribeSubnetsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        Subnets: Schema.optionalKey(awsXmlList(Schema.Array(Subnet), "item")),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        Subnets: optionalKey(awsXmlList(Schema_Array(Subnet), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -11884,12 +12673,46 @@ export const DescribeSubnetsResult = /* @__PURE__ */ initializeSchema(() =>
 
 export type DescribeSubnetsResult = typeof DescribeSubnetsResult.Type;
 
+export const CreateRouteTableResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        RouteTable: optionalKey(RouteTable),
+        ClientToken: optionalKey(Schema_String),
+      }),
+      {
+        RouteTable: "routeTable",
+        ClientToken: "clientToken",
+      },
+    ),
+  ),
+);
+
+export type CreateRouteTableResult = typeof CreateRouteTableResult.Type;
+
+export const DescribeRouteTablesResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        RouteTables: optionalKey(awsXmlList(Schema_Array(RouteTable), "item")),
+        NextToken: optionalKey(Schema_String),
+      }),
+      {
+        RouteTables: "routeTableSet",
+        NextToken: "nextToken",
+      },
+    ),
+  ),
+);
+
+export type DescribeRouteTablesResult = typeof DescribeRouteTablesResult.Type;
+
 export const CreateVpcEncryptionControlResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpcEncryptionControl: Schema.optionalKey(VpcEncryptionControl),
+        Struct({
+          VpcEncryptionControl: optionalKey(VpcEncryptionControl),
         }),
         {
           VpcEncryptionControl: "vpcEncryptionControl",
@@ -11909,13 +12732,13 @@ export type DeleteVpcEncryptionControlResult =
 
 export const DescribeVpcEncryptionControlsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpcEncryptionControls: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpcEncryptionControl), "item"),
+        Struct({
+          VpcEncryptionControls: optionalKey(
+            awsXmlList(Schema_Array(VpcEncryptionControl), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           VpcEncryptionControls: "vpcEncryptionControlSet",
@@ -11936,11 +12759,11 @@ export type ModifyVpcEncryptionControlResult =
 
 export const CreateNetworkInterfaceResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInterface: Schema.optionalKey(NetworkInterface),
-          ClientToken: Schema.optionalKey(Schema.String),
+        Struct({
+          NetworkInterface: optionalKey(NetworkInterface),
+          ClientToken: optionalKey(Schema_String),
         }),
         {
           NetworkInterface: "networkInterface",
@@ -11955,13 +12778,13 @@ export type CreateNetworkInterfaceResult =
 
 export const DescribeNetworkInterfacesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInterfaces: Schema.optionalKey(
-            awsXmlList(Schema.Array(NetworkInterface), "item"),
+        Struct({
+          NetworkInterfaces: optionalKey(
+            awsXmlList(Schema_Array(NetworkInterface), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           NetworkInterfaces: "networkInterfaceSet",
@@ -11975,10 +12798,10 @@ export type DescribeNetworkInterfacesResult =
   typeof DescribeNetworkInterfacesResult.Type;
 
 export const CreateTransitGatewayResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        TransitGateway: Schema.optionalKey(TransitGateway),
+      Struct({
+        TransitGateway: optionalKey(TransitGateway),
       }),
       {
         TransitGateway: "transitGateway",
@@ -11995,13 +12818,13 @@ export type DeleteTransitGatewayResult = typeof DeleteTransitGatewayResult.Type;
 
 export const DescribeTransitGatewaysResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGateways: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGateway), "item"),
+        Struct({
+          TransitGateways: optionalKey(
+            awsXmlList(Schema_Array(TransitGateway), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGateways: "transitGatewaySet",
@@ -12020,12 +12843,10 @@ export type ModifyTransitGatewayResult = typeof ModifyTransitGatewayResult.Type;
 
 export const CreateTransitGatewayConnectPeerResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayConnectPeer: Schema.optionalKey(
-            TransitGatewayConnectPeer,
-          ),
+        Struct({
+          TransitGatewayConnectPeer: optionalKey(TransitGatewayConnectPeer),
         }),
         {
           TransitGatewayConnectPeer: "transitGatewayConnectPeer",
@@ -12045,13 +12866,13 @@ export type DeleteTransitGatewayConnectPeerResult =
 
 export const DescribeTransitGatewayConnectPeersResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          TransitGatewayConnectPeers: Schema.optionalKey(
-            awsXmlList(Schema.Array(TransitGatewayConnectPeer), "item"),
+        Struct({
+          TransitGatewayConnectPeers: optionalKey(
+            awsXmlList(Schema_Array(TransitGatewayConnectPeer), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           TransitGatewayConnectPeers: "transitGatewayConnectPeerSet",
@@ -12066,13 +12887,13 @@ export type DescribeTransitGatewayConnectPeersResult =
 
 export const DescribeClientVpnEndpointsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ClientVpnEndpoints: Schema.optionalKey(
-            awsXmlList(Schema.Array(ClientVpnEndpoint), "item"),
+        Struct({
+          ClientVpnEndpoints: optionalKey(
+            awsXmlList(Schema_Array(ClientVpnEndpoint), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ClientVpnEndpoints: "clientVpnEndpoint",
@@ -12087,13 +12908,13 @@ export type DescribeClientVpnEndpointsResult =
 
 export const DescribeInstanceStatusResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceStatuses: Schema.optionalKey(
-            awsXmlList(Schema.Array(InstanceStatus), "item"),
+        Struct({
+          InstanceStatuses: optionalKey(
+            awsXmlList(Schema_Array(InstanceStatus), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InstanceStatuses: "instanceStatusSet",
@@ -12108,13 +12929,13 @@ export type DescribeInstanceStatusResult =
 
 export const DescribeInstanceTypesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          InstanceTypes: Schema.optionalKey(
-            awsXmlList(Schema.Array(InstanceTypeInfo), "item"),
+        Struct({
+          InstanceTypes: optionalKey(
+            awsXmlList(Schema_Array(InstanceTypeInfo), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           InstanceTypes: "instanceTypeSet",
@@ -12127,13 +12948,56 @@ export const DescribeInstanceTypesResult = /* @__PURE__ */ initializeSchema(
 export type DescribeInstanceTypesResult =
   typeof DescribeInstanceTypesResult.Type;
 
+export const DescribeNetworkingFlexCostAllocationPoliciesResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          FlexCostAllocationPolicies: optionalKey(
+            awsXmlList(
+              Schema_Array(FlexCostAllocationPolicyDescription),
+              "item",
+            ),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          FlexCostAllocationPolicies: "flexCostAllocationPolicies",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeNetworkingFlexCostAllocationPoliciesResult =
+  typeof DescribeNetworkingFlexCostAllocationPoliciesResult.Type;
+
+export const GetNetworkingFlexCostAllocationPolicyVersionsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          FcaPolicyVersions: optionalKey(
+            awsXmlList(Schema_Array(FlexCostAllocationPolicyVersion), "item"),
+          ),
+        }),
+        {
+          FcaPolicyVersions: "fcaPolicyVersions",
+        },
+      ),
+    ),
+  );
+
+export type GetNetworkingFlexCostAllocationPolicyVersionsResult =
+  typeof GetNetworkingFlexCostAllocationPolicyVersionsResult.Type;
+
 export const DescribeVolumeStatusResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        VolumeStatuses: Schema.optionalKey(
-          awsXmlList(Schema.Array(VolumeStatusItem), "item"),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        VolumeStatuses: optionalKey(
+          awsXmlList(Schema_Array(VolumeStatusItem), "item"),
         ),
       }),
       {
@@ -12148,11 +13012,11 @@ export type DescribeVolumeStatusResult = typeof DescribeVolumeStatusResult.Type;
 
 export const DescribeConversionTasksResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ConversionTasks: Schema.optionalKey(
-            awsXmlList(Schema.Array(ConversionTask), "item"),
+        Struct({
+          ConversionTasks: optionalKey(
+            awsXmlList(Schema_Array(ConversionTask), "item"),
           ),
         }),
         {
@@ -12166,10 +13030,10 @@ export type DescribeConversionTasksResult =
   typeof DescribeConversionTasksResult.Type;
 
 export const ImportInstanceResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ConversionTask: Schema.optionalKey(ConversionTask),
+      Struct({
+        ConversionTask: optionalKey(ConversionTask),
       }),
       {
         ConversionTask: "conversionTask",
@@ -12186,13 +13050,11 @@ export type ImportVolumeResult = typeof ImportVolumeResult.Type;
 
 export const CreateNetworkInsightsAccessScopeResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAccessScope: Schema.optionalKey(
-            NetworkInsightsAccessScope,
-          ),
-          NetworkInsightsAccessScopeContent: Schema.optionalKey(
+        Struct({
+          NetworkInsightsAccessScope: optionalKey(NetworkInsightsAccessScope),
+          NetworkInsightsAccessScopeContent: optionalKey(
             NetworkInsightsAccessScopeContent,
           ),
         }),
@@ -12210,10 +13072,10 @@ export type CreateNetworkInsightsAccessScopeResult =
 
 export const GetNetworkInsightsAccessScopeContentResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAccessScopeContent: Schema.optionalKey(
+        Struct({
+          NetworkInsightsAccessScopeContent: optionalKey(
             NetworkInsightsAccessScopeContent,
           ),
         }),
@@ -12228,11 +13090,28 @@ export const GetNetworkInsightsAccessScopeContentResult =
 export type GetNetworkInsightsAccessScopeContentResult =
   typeof GetNetworkInsightsAccessScopeContentResult.Type;
 
-export const CreateDefaultVpcResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+export const DescribeImagesResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        Vpc: Schema.optionalKey(Vpc),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        Images: optionalKey(awsXmlList(Schema_Array(Image), "item")),
+      }),
+      {
+        NextToken: "nextToken",
+        Images: "imagesSet",
+      },
+    ),
+  ),
+);
+
+export type DescribeImagesResult = typeof DescribeImagesResult.Type;
+
+export const CreateDefaultVpcResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        Vpc: optionalKey(Vpc),
       }),
       {
         Vpc: "vpc",
@@ -12248,11 +13127,11 @@ export const CreateVpcResult = CreateDefaultVpcResult;
 export type CreateVpcResult = typeof CreateVpcResult.Type;
 
 export const DescribeVpcsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        Vpcs: Schema.optionalKey(awsXmlList(Schema.Array(Vpc), "item")),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        Vpcs: optionalKey(awsXmlList(Schema_Array(Vpc), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -12266,13 +13145,13 @@ export type DescribeVpcsResult = typeof DescribeVpcsResult.Type;
 
 export const DescribeNetworkInsightsAnalysesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAnalyses: Schema.optionalKey(
-            awsXmlList(Schema.Array(NetworkInsightsAnalysis), "item"),
+        Struct({
+          NetworkInsightsAnalyses: optionalKey(
+            awsXmlList(Schema_Array(NetworkInsightsAnalysis), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           NetworkInsightsAnalyses: "networkInsightsAnalysisSet",
@@ -12287,10 +13166,10 @@ export type DescribeNetworkInsightsAnalysesResult =
 
 export const StartNetworkInsightsAnalysisResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAnalysis: Schema.optionalKey(NetworkInsightsAnalysis),
+        Struct({
+          NetworkInsightsAnalysis: optionalKey(NetworkInsightsAnalysis),
         }),
         {
           NetworkInsightsAnalysis: "networkInsightsAnalysis",
@@ -12304,17 +13183,15 @@ export type StartNetworkInsightsAnalysisResult =
 
 export const GetNetworkInsightsAccessScopeAnalysisFindingsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NetworkInsightsAccessScopeAnalysisId: Schema.optionalKey(
-            Schema.String,
+        Struct({
+          NetworkInsightsAccessScopeAnalysisId: optionalKey(Schema_String),
+          AnalysisStatus: optionalKey(AnalysisStatus),
+          AnalysisFindings: optionalKey(
+            awsXmlList(Schema_Array(AccessScopeAnalysisFinding), "item"),
           ),
-          AnalysisStatus: Schema.optionalKey(AnalysisStatus),
-          AnalysisFindings: Schema.optionalKey(
-            awsXmlList(Schema.Array(AccessScopeAnalysisFinding), "item"),
-          ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           NetworkInsightsAccessScopeAnalysisId:
@@ -12331,10 +13208,10 @@ export type GetNetworkInsightsAccessScopeAnalysisFindingsResult =
   typeof GetNetworkInsightsAccessScopeAnalysisFindingsResult.Type;
 
 export const CreateVpnConnectionResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        VpnConnection: Schema.optionalKey(VpnConnection),
+      Struct({
+        VpnConnection: optionalKey(VpnConnection),
       }),
       {
         VpnConnection: "vpnConnection",
@@ -12347,11 +13224,11 @@ export type CreateVpnConnectionResult = typeof CreateVpnConnectionResult.Type;
 
 export const DescribeVpnConnectionsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          VpnConnections: Schema.optionalKey(
-            awsXmlList(Schema.Array(VpnConnection), "item"),
+        Struct({
+          VpnConnections: optionalKey(
+            awsXmlList(Schema_Array(VpnConnection), "item"),
           ),
         }),
         {
@@ -12385,13 +13262,11 @@ export type ModifyVpnTunnelOptionsResult =
 
 export const DescribeApplicationStatusResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          ApplicationStatuses: Schema.optionalKey(
-            ApplicationStatusesResponseType,
-          ),
-          NextToken: Schema.optionalKey(Schema.String),
+        Struct({
+          ApplicationStatuses: optionalKey(ApplicationStatusesResponseType),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           ApplicationStatuses: "applicationStatusesResponseType",
@@ -12406,13 +13281,13 @@ export type DescribeApplicationStatusResult =
 
 export const DescribeCapacityReservationFleetsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          CapacityReservationFleets: Schema.optionalKey(
-            awsXmlList(Schema.Array(CapacityReservationFleet), "item"),
+        Struct({
+          CapacityReservationFleets: optionalKey(
+            awsXmlList(Schema_Array(CapacityReservationFleet), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           CapacityReservationFleets: "capacityReservationFleetSet",
@@ -12425,56 +13300,18 @@ export const DescribeCapacityReservationFleetsResult =
 export type DescribeCapacityReservationFleetsResult =
   typeof DescribeCapacityReservationFleetsResult.Type;
 
-export const DescribeSpotInstanceRequestsResult =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
-      awsXmlStruct(
-        Schema.Struct({
-          SpotInstanceRequests: Schema.optionalKey(
-            awsXmlList(Schema.Array(SpotInstanceRequest), "item"),
-          ),
-          NextToken: Schema.optionalKey(Schema.String),
-        }),
-        {
-          SpotInstanceRequests: "spotInstanceRequestSet",
-          NextToken: "nextToken",
-        },
-      ),
-    ),
-  );
-
-export type DescribeSpotInstanceRequestsResult =
-  typeof DescribeSpotInstanceRequestsResult.Type;
-
-export const RequestSpotInstancesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
-    awsXmlStruct(
-      Schema.Struct({
-        SpotInstanceRequests: Schema.optionalKey(
-          awsXmlList(Schema.Array(SpotInstanceRequest), "item"),
-        ),
-      }),
-      {
-        SpotInstanceRequests: "spotInstanceRequestSet",
-      },
-    ),
-  ),
-);
-
-export type RequestSpotInstancesResult = typeof RequestSpotInstancesResult.Type;
-
 export const DescribeVerifiedAccessInstanceLoggingConfigurationsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LoggingConfigurations: Schema.optionalKey(
+        Struct({
+          LoggingConfigurations: optionalKey(
             awsXmlList(
-              Schema.Array(VerifiedAccessInstanceLoggingConfiguration),
+              Schema_Array(VerifiedAccessInstanceLoggingConfiguration),
               "item",
             ),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           LoggingConfigurations: "loggingConfigurationSet",
@@ -12489,10 +13326,10 @@ export type DescribeVerifiedAccessInstanceLoggingConfigurationsResult =
 
 export const ModifyVerifiedAccessInstanceLoggingConfigurationResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LoggingConfiguration: Schema.optionalKey(
+        Struct({
+          LoggingConfiguration: optionalKey(
             VerifiedAccessInstanceLoggingConfiguration,
           ),
         }),
@@ -12508,10 +13345,10 @@ export type ModifyVerifiedAccessInstanceLoggingConfigurationResult =
 
 export const GetLaunchTemplateDataResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LaunchTemplateData: Schema.optionalKey(ResponseLaunchTemplateData),
+        Struct({
+          LaunchTemplateData: optionalKey(ResponseLaunchTemplateData),
         }),
         {
           LaunchTemplateData: "launchTemplateData",
@@ -12524,18 +13361,14 @@ export type GetLaunchTemplateDataResult =
   typeof GetLaunchTemplateDataResult.Type;
 
 export const Reservation1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        ReservationId: Schema.optionalKey(Schema.String),
-        OwnerId: Schema.optionalKey(Schema.String),
-        RequesterId: Schema.optionalKey(Schema.String),
-        Groups: Schema.optionalKey(
-          awsXmlList(Schema.Array(GroupIdentifier), "item"),
-        ),
-        Instances: Schema.optionalKey(
-          awsXmlList(Schema.Array(Instance), "item"),
-        ),
+      Struct({
+        ReservationId: optionalKey(Schema_String),
+        OwnerId: optionalKey(Schema_String),
+        RequesterId: optionalKey(Schema_String),
+        Groups: optionalKey(awsXmlList(Schema_Array(GroupIdentifier), "item")),
+        Instances: optionalKey(awsXmlList(Schema_Array(Instance), "item")),
       }),
       {
         ReservationId: "reservationId",
@@ -12550,13 +13383,51 @@ export const Reservation1 = /* @__PURE__ */ initializeSchema(() =>
 
 export type Reservation1 = typeof Reservation1.Type;
 
+export const DescribeSpotInstanceRequestsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    revealCodec(
+      awsXmlStruct(
+        Struct({
+          SpotInstanceRequests: optionalKey(
+            awsXmlList(Schema_Array(SpotInstanceRequest), "item"),
+          ),
+          NextToken: optionalKey(Schema_String),
+        }),
+        {
+          SpotInstanceRequests: "spotInstanceRequestSet",
+          NextToken: "nextToken",
+        },
+      ),
+    ),
+  );
+
+export type DescribeSpotInstanceRequestsResult =
+  typeof DescribeSpotInstanceRequestsResult.Type;
+
+export const RequestSpotInstancesResult = /* @__PURE__ */ initializeSchema(() =>
+  revealCodec(
+    awsXmlStruct(
+      Struct({
+        SpotInstanceRequests: optionalKey(
+          awsXmlList(Schema_Array(SpotInstanceRequest), "item"),
+        ),
+      }),
+      {
+        SpotInstanceRequests: "spotInstanceRequestSet",
+      },
+    ),
+  ),
+);
+
+export type RequestSpotInstancesResult = typeof RequestSpotInstancesResult.Type;
+
 export const CreateLaunchTemplateVersionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LaunchTemplateVersion: Schema.optionalKey(LaunchTemplateVersion),
-          Warning: Schema.optionalKey(ValidationWarning),
+        Struct({
+          LaunchTemplateVersion: optionalKey(LaunchTemplateVersion),
+          Warning: optionalKey(ValidationWarning),
         }),
         {
           LaunchTemplateVersion: "launchTemplateVersion",
@@ -12571,13 +13442,13 @@ export type CreateLaunchTemplateVersionResult =
 
 export const DescribeLaunchTemplateVersionsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          LaunchTemplateVersions: Schema.optionalKey(
-            awsXmlList(Schema.Array(LaunchTemplateVersion), "item"),
+        Struct({
+          LaunchTemplateVersions: optionalKey(
+            awsXmlList(Schema_Array(LaunchTemplateVersion), "item"),
           ),
-          NextToken: Schema.optionalKey(Schema.String),
+          NextToken: optionalKey(Schema_String),
         }),
         {
           LaunchTemplateVersions: "launchTemplateVersionSet",
@@ -12591,12 +13462,12 @@ export type DescribeLaunchTemplateVersionsResult =
   typeof DescribeLaunchTemplateVersionsResult.Type;
 
 export const DescribeInstancesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        Reservations: Schema.optionalKey(
-          awsXmlList(Schema.Array(Reservation), "item"),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        Reservations: optionalKey(
+          awsXmlList(Schema_Array(Reservation), "item"),
         ),
       }),
       {
@@ -12610,15 +13481,13 @@ export const DescribeInstancesResult = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeInstancesResult = typeof DescribeInstancesResult.Type;
 
 export const CreateFleetResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        FleetId: Schema.optionalKey(Schema.String),
-        Errors: Schema.optionalKey(
-          awsXmlList(Schema.Array(CreateFleetError), "item"),
-        ),
-        Instances: Schema.optionalKey(
-          awsXmlList(Schema.Array(CreateFleetInstance), "item"),
+      Struct({
+        FleetId: optionalKey(Schema_String),
+        Errors: optionalKey(awsXmlList(Schema_Array(CreateFleetError), "item")),
+        Instances: optionalKey(
+          awsXmlList(Schema_Array(CreateFleetInstance), "item"),
         ),
       }),
       {
@@ -12633,11 +13502,11 @@ export const CreateFleetResult = /* @__PURE__ */ initializeSchema(() =>
 export type CreateFleetResult = typeof CreateFleetResult.Type;
 
 export const DescribeFleetsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.revealCodec(
+  revealCodec(
     awsXmlStruct(
-      Schema.Struct({
-        NextToken: Schema.optionalKey(Schema.String),
-        Fleets: Schema.optionalKey(awsXmlList(Schema.Array(FleetData), "item")),
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        Fleets: optionalKey(awsXmlList(Schema_Array(FleetData), "item")),
       }),
       {
         NextToken: "nextToken",
@@ -12651,12 +13520,12 @@ export type DescribeFleetsResult = typeof DescribeFleetsResult.Type;
 
 export const DescribeSpotFleetRequestsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.revealCodec(
+    revealCodec(
       awsXmlStruct(
-        Schema.Struct({
-          NextToken: Schema.optionalKey(Schema.String),
-          SpotFleetRequestConfigs: Schema.optionalKey(
-            awsXmlList(Schema.Array(SpotFleetRequestConfig), "item"),
+        Struct({
+          NextToken: optionalKey(Schema_String),
+          SpotFleetRequestConfigs: optionalKey(
+            awsXmlList(Schema_Array(SpotFleetRequestConfig), "item"),
           ),
         }),
         {

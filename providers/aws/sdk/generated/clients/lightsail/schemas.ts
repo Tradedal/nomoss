@@ -3,60 +3,60 @@
 
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Literal as Schema_Literal,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\w[\\w\\-]*\\w$", "u")),
+  isPattern(new globalThis.RegExp("^\\w[\\w\\-]*\\w$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("\\S", "u")),
+  isPattern(new globalThis.RegExp("\\S", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-z0-9][a-z0-9-]{1,52}[a-z0-9]$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[a-z0-9][a-z0-9-]{1,52}[a-z0-9]$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^[a-z0-9]{1,2}|[a-z0-9][a-z0-9-]+[a-z0-9]$", "u"),
   ),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z0-9+/=]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9+/=]+$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[\\w!#$%&.'*+\\/=?^_\\x60{|}~\\-]{1,64}@[a-zA-Z0-9\\-]{1,63}(\\.[a-zA-Z0-9\\-]{1,63}){0,8}(\\.[a-zA-Z]{2,63})$",
       "u",
@@ -65,7 +65,7 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-zA-Z0-9\\-]{1,63}(\\.[a-zA-Z0-9\\-]{1,63}){0,8}(\\.[a-zA-Z]{2,63})$",
       "u",
@@ -74,7 +74,7 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws[^:]*):([a-zA-Z0-9-]+):([a-z0-9-]+):([0-9]+):([a-zA-Z]+)\\/([a-zA-Z0-9-]+)$",
       "u",
@@ -83,332 +83,481 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Z0-9]{20}$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Z0-9]{20}$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^([0-9]{1,3}\\.){3}[0-9]{1,3}$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^([0-9]{1,3}\\.){3}[0-9]{1,3}$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^([A-F0-9]{1,4}:){7}[A-F0-9]{1,4}$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^([A-F0-9]{1,4}:){7}[A-F0-9]{1,4}$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w/!.*')(-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w/!.*')(-]+$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$", "u")),
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(DELETE|GET|HEAD|POST|PUT)$", "u")),
+  isPattern(new globalThis.RegExp("^(DELETE|GET|HEAD|POST|PUT)$", "u")),
 );
 
 export const InvalidInputException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    code: Schema_optionalKey(Schema_String),
-    docs: Schema_optionalKey(Schema_String),
-    message: Schema_optionalKey(Schema_String),
-    tip: Schema_optionalKey(Schema_String),
+  Struct({
+    code: optionalKey(Schema_String),
+    docs: optionalKey(Schema_String),
+    message: optionalKey(Schema_String),
+    tip: optionalKey(Schema_String),
   }),
 );
 
-export type InvalidInputException = typeof InvalidInputException.Type;
+export type InvalidInputException = {
+  readonly code?: typeof Schema_String.Type;
+  readonly docs?: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+  readonly tip?: typeof Schema_String.Type;
+};
 
 export const OperationFailureException = InvalidInputException;
 
-export type OperationFailureException = typeof OperationFailureException.Type;
+export type OperationFailureException = {
+  readonly code?: typeof Schema_String.Type;
+  readonly docs?: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+  readonly tip?: typeof Schema_String.Type;
+};
 
 export const UnauthenticatedException = InvalidInputException;
 
-export type UnauthenticatedException = typeof UnauthenticatedException.Type;
+export type UnauthenticatedException = {
+  readonly code?: typeof Schema_String.Type;
+  readonly docs?: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+  readonly tip?: typeof Schema_String.Type;
+};
 
 export const AccessDeniedException = InvalidInputException;
 
-export type AccessDeniedException = typeof AccessDeniedException.Type;
+export type AccessDeniedException = {
+  readonly code?: typeof Schema_String.Type;
+  readonly docs?: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+  readonly tip?: typeof Schema_String.Type;
+};
 
 export const NotFoundException = InvalidInputException;
 
-export type NotFoundException = typeof NotFoundException.Type;
+export type NotFoundException = {
+  readonly code?: typeof Schema_String.Type;
+  readonly docs?: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+  readonly tip?: typeof Schema_String.Type;
+};
 
 export const AccountSetupInProgressException = InvalidInputException;
 
-export type AccountSetupInProgressException =
-  typeof AccountSetupInProgressException.Type;
+export type AccountSetupInProgressException = {
+  readonly code?: typeof Schema_String.Type;
+  readonly docs?: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+  readonly tip?: typeof Schema_String.Type;
+};
 
 export const RegionSetupInProgressException = InvalidInputException;
 
-export type RegionSetupInProgressException =
-  typeof RegionSetupInProgressException.Type;
+export type RegionSetupInProgressException = {
+  readonly code?: typeof Schema_String.Type;
+  readonly docs?: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+  readonly tip?: typeof Schema_String.Type;
+};
 
 export const ServiceException = InvalidInputException;
 
-export type ServiceException = typeof ServiceException.Type;
+export type ServiceException = {
+  readonly code?: typeof Schema_String.Type;
+  readonly docs?: typeof Schema_String.Type;
+  readonly message?: typeof Schema_String.Type;
+  readonly tip?: typeof Schema_String.Type;
+};
 
-export const CreateContainerServiceRegistryLoginRequest =
+export const CheckSubdomainAvailabilityRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Record(Schema_String, Schema_Never),
+    Struct({
+      subdomainName: Schema_String,
+      reserve: optionalKey(Schema_Boolean),
+    }),
   );
 
-export type CreateContainerServiceRegistryLoginRequest =
-  typeof CreateContainerServiceRegistryLoginRequest.Type;
+export type CheckSubdomainAvailabilityRequest = {
+  readonly subdomainName: typeof Schema_String.Type;
+  readonly reserve?: typeof Schema_Boolean.Type;
+};
+
+export const CheckSubdomainAvailabilityResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      available: optionalKey(Schema_Boolean),
+      reservationExpiresAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      subdomainName: optionalKey(Schema_String),
+    }),
+  );
+
+export type CheckSubdomainAvailabilityResult = {
+  readonly available?: typeof Schema_Boolean.Type;
+  readonly reservationExpiresAt?: typeof Schema_Number.Type;
+  readonly subdomainName?: typeof Schema_String.Type;
+};
+
+export const CreateContainerServiceRegistryLoginRequest =
+  /* @__PURE__ */ initializeSchema(() => Schema_Record(Schema_String, Never));
+
+export type CreateContainerServiceRegistryLoginRequest = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
 
 export const DeleteCertificateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     certificateName: Schema_String,
   }),
 );
 
-export type DeleteCertificateRequest = typeof DeleteCertificateRequest.Type;
+export type DeleteCertificateRequest = {
+  readonly certificateName: typeof Schema_String.Type;
+};
 
 export const DeleteDomainRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     domainName: Schema_String,
   }),
 );
 
-export type DeleteDomainRequest = typeof DeleteDomainRequest.Type;
+export type DeleteDomainRequest = {
+  readonly domainName: typeof Schema_String.Type;
+};
+
+export const DeleteSubdomainRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    subdomainName: Schema_String,
+  }),
+);
+
+export type DeleteSubdomainRequest = {
+  readonly subdomainName: typeof Schema_String.Type;
+};
 
 export const DownloadDefaultKeyPairRequest =
   CreateContainerServiceRegistryLoginRequest;
 
-export type DownloadDefaultKeyPairRequest =
-  typeof DownloadDefaultKeyPairRequest.Type;
+export type DownloadDefaultKeyPairRequest = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
 
 export const DownloadDefaultKeyPairResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      publicKeyBase64: Schema_optionalKey(Schema_String),
-      privateKeyBase64: Schema_optionalKey(Schema_String),
-      createdAt: Schema_optionalKey(
+    Struct({
+      publicKeyBase64: optionalKey(Schema_String),
+      privateKeyBase64: optionalKey(
+        Schema_String.annotate({ format: "password" }),
+      ),
+      createdAt: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
 );
 
-export type DownloadDefaultKeyPairResult =
-  typeof DownloadDefaultKeyPairResult.Type;
+export type DownloadDefaultKeyPairResult = {
+  readonly publicKeyBase64?: typeof Schema_String.Type;
+  readonly privateKeyBase64?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+};
 
 export const GetActiveNamesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    pageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    pageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetActiveNamesRequest = typeof GetActiveNamesRequest.Type;
+export type GetActiveNamesRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetActiveNamesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    activeNames: Schema_optionalKey(Schema_Array(Schema_String)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    activeNames: optionalKey(Schema_Array(Schema_String)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetActiveNamesResult = typeof GetActiveNamesResult.Type;
+export type GetActiveNamesResult = {
+  readonly activeNames?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetBucketBundlesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    includeInactive: Schema_optionalKey(Schema_Boolean),
+  Struct({
+    includeInactive: optionalKey(Schema_Boolean),
   }),
 );
 
-export type GetBucketBundlesRequest = typeof GetBucketBundlesRequest.Type;
+export type GetBucketBundlesRequest = {
+  readonly includeInactive?: typeof Schema_Boolean.Type;
+};
 
 export const GetCloudFormationStackRecordsRequest = GetActiveNamesRequest;
 
-export type GetCloudFormationStackRecordsRequest =
-  typeof GetCloudFormationStackRecordsRequest.Type;
+export type GetCloudFormationStackRecordsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetContainerAPIMetadataRequest =
   CreateContainerServiceRegistryLoginRequest;
 
-export type GetContainerAPIMetadataRequest =
-  typeof GetContainerAPIMetadataRequest.Type;
+export type GetContainerAPIMetadataRequest = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
 
 export const GetContainerServicePowersRequest =
   CreateContainerServiceRegistryLoginRequest;
 
-export type GetContainerServicePowersRequest =
-  typeof GetContainerServicePowersRequest.Type;
+export type GetContainerServicePowersRequest = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
 
 export const GetDiskSnapshotsRequest = GetActiveNamesRequest;
 
-export type GetDiskSnapshotsRequest = typeof GetDiskSnapshotsRequest.Type;
+export type GetDiskSnapshotsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetDisksRequest = GetActiveNamesRequest;
 
-export type GetDisksRequest = typeof GetDisksRequest.Type;
+export type GetDisksRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetDistributionBundlesRequest =
   CreateContainerServiceRegistryLoginRequest;
 
-export type GetDistributionBundlesRequest =
-  typeof GetDistributionBundlesRequest.Type;
+export type GetDistributionBundlesRequest = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
 
 export const GetDistributionLatestCacheResetResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      status: Schema_optionalKey(Schema_String),
-      createTime: Schema_optionalKey(
+    Struct({
+      status: optionalKey(Schema_String),
+      createTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
   );
 
-export type GetDistributionLatestCacheResetResult =
-  typeof GetDistributionLatestCacheResetResult.Type;
+export type GetDistributionLatestCacheResetResult = {
+  readonly status?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+};
 
 export const GetDomainRequest = DeleteDomainRequest;
 
-export type GetDomainRequest = typeof GetDomainRequest.Type;
+export type GetDomainRequest = {
+  readonly domainName: typeof Schema_String.Type;
+};
 
 export const GetDomainsRequest = GetActiveNamesRequest;
 
-export type GetDomainsRequest = typeof GetDomainsRequest.Type;
+export type GetDomainsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetExportSnapshotRecordsRequest = GetActiveNamesRequest;
 
-export type GetExportSnapshotRecordsRequest =
-  typeof GetExportSnapshotRecordsRequest.Type;
+export type GetExportSnapshotRecordsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetInstanceSnapshotsRequest = GetActiveNamesRequest;
 
-export type GetInstanceSnapshotsRequest =
-  typeof GetInstanceSnapshotsRequest.Type;
+export type GetInstanceSnapshotsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    pageToken: Schema_optionalKey(Schema_String),
-    includeHealthStatus: Schema_optionalKey(Schema_Boolean),
+  Struct({
+    pageToken: optionalKey(Schema_String),
+    includeHealthStatus: optionalKey(Schema_Boolean),
   }),
 );
 
-export type GetInstancesRequest = typeof GetInstancesRequest.Type;
+export type GetInstancesRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+  readonly includeHealthStatus?: typeof Schema_Boolean.Type;
+};
 
 export const GetKeyPairsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    pageToken: Schema_optionalKey(Schema_String),
-    includeDefaultKeyPair: Schema_optionalKey(Schema_Boolean),
+  Struct({
+    pageToken: optionalKey(Schema_String),
+    includeDefaultKeyPair: optionalKey(Schema_Boolean),
   }),
 );
 
-export type GetKeyPairsRequest = typeof GetKeyPairsRequest.Type;
+export type GetKeyPairsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+  readonly includeDefaultKeyPair?: typeof Schema_Boolean.Type;
+};
 
 export const GetLoadBalancerTlsPoliciesRequest = GetActiveNamesRequest;
 
-export type GetLoadBalancerTlsPoliciesRequest =
-  typeof GetLoadBalancerTlsPoliciesRequest.Type;
+export type GetLoadBalancerTlsPoliciesRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetLoadBalancersRequest = GetActiveNamesRequest;
 
-export type GetLoadBalancersRequest = typeof GetLoadBalancersRequest.Type;
+export type GetLoadBalancersRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetOperationsRequest = GetActiveNamesRequest;
 
-export type GetOperationsRequest = typeof GetOperationsRequest.Type;
+export type GetOperationsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetProfileRequest = CreateContainerServiceRegistryLoginRequest;
 
-export type GetProfileRequest = typeof GetProfileRequest.Type;
+export type GetProfileRequest = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
 
 export const GetRegionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    includeAvailabilityZones: Schema_optionalKey(Schema_Boolean),
-    includeRelationalDatabaseAvailabilityZones:
-      Schema_optionalKey(Schema_Boolean),
+  Struct({
+    includeAvailabilityZones: optionalKey(Schema_Boolean),
+    includeRelationalDatabaseAvailabilityZones: optionalKey(Schema_Boolean),
   }),
 );
 
-export type GetRegionsRequest = typeof GetRegionsRequest.Type;
+export type GetRegionsRequest = {
+  readonly includeAvailabilityZones?: typeof Schema_Boolean.Type;
+  readonly includeRelationalDatabaseAvailabilityZones?: typeof Schema_Boolean.Type;
+};
 
 export const GetRelationalDatabaseBlueprintsRequest = GetActiveNamesRequest;
 
-export type GetRelationalDatabaseBlueprintsRequest =
-  typeof GetRelationalDatabaseBlueprintsRequest.Type;
+export type GetRelationalDatabaseBlueprintsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseBundlesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      pageToken: Schema_optionalKey(Schema_String),
-      includeInactive: Schema_optionalKey(Schema_Boolean),
+    Struct({
+      pageToken: optionalKey(Schema_String),
+      includeInactive: optionalKey(Schema_Boolean),
     }),
   );
 
-export type GetRelationalDatabaseBundlesRequest =
-  typeof GetRelationalDatabaseBundlesRequest.Type;
+export type GetRelationalDatabaseBundlesRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+  readonly includeInactive?: typeof Schema_Boolean.Type;
+};
 
 export const GetRelationalDatabaseLogStreamsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      logStreams: Schema_optionalKey(Schema_Array(Schema_String)),
+    Struct({
+      logStreams: optionalKey(Schema_Array(Schema_String)),
     }),
   );
 
-export type GetRelationalDatabaseLogStreamsResult =
-  typeof GetRelationalDatabaseLogStreamsResult.Type;
+export type GetRelationalDatabaseLogStreamsResult = {
+  readonly logStreams?: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const GetRelationalDatabaseMasterUserPasswordResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      masterUserPassword: Schema_optionalKey(
+    Struct({
+      masterUserPassword: optionalKey(
         Schema_String.annotate({ format: "password" }),
       ),
-      createdAt: Schema_optionalKey(
+      createdAt: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
   );
 
-export type GetRelationalDatabaseMasterUserPasswordResult =
-  typeof GetRelationalDatabaseMasterUserPasswordResult.Type;
+export type GetRelationalDatabaseMasterUserPasswordResult = {
+  readonly masterUserPassword?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+};
 
 export const GetRelationalDatabaseSnapshotsRequest = GetActiveNamesRequest;
 
-export type GetRelationalDatabaseSnapshotsRequest =
-  typeof GetRelationalDatabaseSnapshotsRequest.Type;
+export type GetRelationalDatabaseSnapshotsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabasesRequest = GetActiveNamesRequest;
 
-export type GetRelationalDatabasesRequest =
-  typeof GetRelationalDatabasesRequest.Type;
+export type GetRelationalDatabasesRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetStaticIpsRequest = GetActiveNamesRequest;
 
-export type GetStaticIpsRequest = typeof GetStaticIpsRequest.Type;
+export type GetStaticIpsRequest = {
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
-export const IsVpcPeeredRequest = CreateContainerServiceRegistryLoginRequest;
-
-export type IsVpcPeeredRequest = typeof IsVpcPeeredRequest.Type;
-
-export const IsVpcPeeredResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    isPeered: Schema_optionalKey(Schema_Boolean),
+export const GetSubdomainsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    subdomainName: optionalKey(Schema_String),
+    pageToken: optionalKey(Schema_String),
   }),
 );
 
-export type IsVpcPeeredResult = typeof IsVpcPeeredResult.Type;
+export type GetSubdomainsRequest = {
+  readonly subdomainName?: typeof Schema_String.Type;
+  readonly pageToken?: typeof Schema_String.Type;
+};
+
+export const IsVpcPeeredRequest = CreateContainerServiceRegistryLoginRequest;
+
+export type IsVpcPeeredRequest = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
+
+export const IsVpcPeeredResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    isPeered: optionalKey(Schema_Boolean),
+  }),
+);
+
+export type IsVpcPeeredResult = {
+  readonly isPeered?: typeof Schema_Boolean.Type;
+};
 
 export const PeerVpcRequest = CreateContainerServiceRegistryLoginRequest;
 
-export type PeerVpcRequest = typeof PeerVpcRequest.Type;
+export type PeerVpcRequest = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
 
 export const UnpeerVpcRequest = CreateContainerServiceRegistryLoginRequest;
 
-export type UnpeerVpcRequest = typeof UnpeerVpcRequest.Type;
+export type UnpeerVpcRequest = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
 
 export const ResourceName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(schemaPattern.annotate({ identifier: "ResourceName" })),
 );
 
-export type ResourceName = typeof ResourceName.Type;
+export type ResourceName = typeof Schema_String.Type;
 
 export const NonEmptyString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
@@ -416,178 +565,227 @@ export const NonEmptyString = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-export type NonEmptyString = typeof NonEmptyString.Type;
+export type NonEmptyString = typeof Schema_String.Type;
 
 export const RegionName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("us-east-1"),
-    Schema_Literal("us-east-2"),
-    Schema_Literal("us-west-1"),
-    Schema_Literal("us-west-2"),
-    Schema_Literal("eu-west-1"),
-    Schema_Literal("eu-west-2"),
-    Schema_Literal("eu-west-3"),
-    Schema_Literal("eu-central-1"),
-    Schema_Literal("eu-north-1"),
-    Schema_Literal("eu-south-2"),
-    Schema_Literal("ca-central-1"),
-    Schema_Literal("ap-east-1"),
-    Schema_Literal("ap-south-1"),
-    Schema_Literal("ap-southeast-1"),
-    Schema_Literal("ap-southeast-2"),
-    Schema_Literal("ap-northeast-1"),
-    Schema_Literal("ap-northeast-2"),
-    Schema_Literal("ap-southeast-3"),
-    Schema_Literal("ap-southeast-5"),
-    Schema_Literal("sa-east-1"),
+  Union([
+    Literal("us-east-1"),
+    Literal("us-east-2"),
+    Literal("us-west-1"),
+    Literal("us-west-2"),
+    Literal("eu-west-1"),
+    Literal("eu-west-2"),
+    Literal("eu-west-3"),
+    Literal("eu-central-1"),
+    Literal("eu-north-1"),
+    Literal("eu-south-2"),
+    Literal("ca-central-1"),
+    Literal("ap-east-1"),
+    Literal("ap-south-1"),
+    Literal("ap-southeast-1"),
+    Literal("ap-southeast-2"),
+    Literal("ap-northeast-1"),
+    Literal("ap-northeast-2"),
+    Literal("ap-southeast-3"),
+    Literal("ap-southeast-5"),
+    Literal("sa-east-1"),
   ]).annotate({ identifier: "RegionName" }),
 );
 
-export type RegionName = typeof RegionName.Type;
+export type RegionName =
+  | "us-east-1"
+  | "us-east-2"
+  | "us-west-1"
+  | "us-west-2"
+  | "eu-west-1"
+  | "eu-west-2"
+  | "eu-west-3"
+  | "eu-central-1"
+  | "eu-north-1"
+  | "eu-south-2"
+  | "ca-central-1"
+  | "ap-east-1"
+  | "ap-south-1"
+  | "ap-southeast-1"
+  | "ap-southeast-2"
+  | "ap-northeast-1"
+  | "ap-northeast-2"
+  | "ap-southeast-3"
+  | "ap-southeast-5"
+  | "sa-east-1";
 
 export const BucketName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(54),
+    isMinCodePoints(3),
+    isMaxCodePoints(54),
     schemaPattern_3.annotate({ identifier: "BucketName" }),
   ),
 );
 
-export type BucketName = typeof BucketName.Type;
+export type BucketName = typeof Schema_String.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    key: Schema_optionalKey(Schema_String),
-    value: Schema_optionalKey(Schema_String),
+  Struct({
+    key: optionalKey(Schema_String),
+    value: optionalKey(Schema_String),
   }).annotate({ identifier: "Tag" }),
 );
 
-export type Tag = typeof Tag.Type;
+export type Tag = {
+  readonly key?: typeof Schema_String.Type;
+  readonly value?: typeof Schema_String.Type;
+};
 
 export const ContactProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("Email"), Schema_Literal("SMS")]).annotate({
+  Union([Literal("Email"), Literal("SMS")]).annotate({
     identifier: "ContactProtocol",
   }),
 );
 
-export type ContactProtocol = typeof ContactProtocol.Type;
+export type ContactProtocol = "Email" | "SMS";
 
 export const StringMax256 = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "StringMax256" }),
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "StringMax256" }),
   ),
 );
 
-export type StringMax256 = typeof StringMax256.Type;
+export type StringMax256 = typeof Schema_String.Type;
 
 export const ContainerServiceName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(63),
+    isMinLength(1),
+    isMaxCodePoints(63),
     schemaPattern_4.annotate({ identifier: "ContainerServiceName" }),
   ),
 );
 
-export type ContainerServiceName = typeof ContainerServiceName.Type;
+export type ContainerServiceName = typeof Schema_String.Type;
 
 export const ContainerServicePowerName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("nano"),
-    Schema_Literal("micro"),
-    Schema_Literal("small"),
-    Schema_Literal("medium"),
-    Schema_Literal("large"),
-    Schema_Literal("xlarge"),
+  Union([
+    Literal("nano"),
+    Literal("micro"),
+    Literal("small"),
+    Literal("medium"),
+    Literal("large"),
+    Literal("xlarge"),
   ]).annotate({ identifier: "ContainerServicePowerName" }),
 );
 
-export type ContainerServicePowerName = typeof ContainerServicePowerName.Type;
+export type ContainerServicePowerName =
+  | "nano"
+  | "micro"
+  | "small"
+  | "medium"
+  | "large"
+  | "xlarge";
 
 export const ContainerServicePublicDomains = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(Schema_String, Schema_Array(Schema_String)).check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "ContainerServicePublicDomains",
         expected: "an object with property names matching the schema",
       }),
     ),
 );
 
-export type ContainerServicePublicDomains =
-  typeof ContainerServicePublicDomains.Type;
+export type ContainerServicePublicDomains = Readonly<
+  Record<typeof Schema_String.Type, ReadonlyArray<typeof Schema_String.Type>>
+>;
 
 export const ContainerServiceRegistryLogin = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      username: Schema_optionalKey(Schema_String),
-      password: Schema_optionalKey(Schema_String),
-      expiresAt: Schema_optionalKey(
+    Struct({
+      username: optionalKey(Schema_String),
+      password: optionalKey(Schema_String.annotate({ format: "password" })),
+      expiresAt: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      registry: Schema_optionalKey(Schema_String),
+      registry: optionalKey(Schema_String),
     }).annotate({ identifier: "ContainerServiceRegistryLogin" }),
 );
 
-export type ContainerServiceRegistryLogin =
-  typeof ContainerServiceRegistryLogin.Type;
+export type ContainerServiceRegistryLogin = {
+  readonly username?: typeof Schema_String.Type;
+  readonly password?: typeof Schema_String.Type;
+  readonly expiresAt?: typeof Schema_Number.Type;
+  readonly registry?: typeof Schema_String.Type;
+};
 
 export const IpAddressType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("dualstack"),
-    Schema_Literal("ipv4"),
-    Schema_Literal("ipv6"),
-  ]).annotate({ identifier: "IpAddressType" }),
+  Union([Literal("dualstack"), Literal("ipv4"), Literal("ipv6")]).annotate({
+    identifier: "IpAddressType",
+  }),
 );
 
-export type IpAddressType = typeof IpAddressType.Type;
+export type IpAddressType = "dualstack" | "ipv4" | "ipv6";
 
 export const ViewerMinimumTlsProtocolVersionEnum =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("TLSv1.1_2016"),
-      Schema_Literal("TLSv1.2_2018"),
-      Schema_Literal("TLSv1.2_2019"),
-      Schema_Literal("TLSv1.2_2021"),
+    Union([
+      Literal("TLSv1.1_2016"),
+      Literal("TLSv1.2_2018"),
+      Literal("TLSv1.2_2019"),
+      Literal("TLSv1.2_2021"),
     ]).annotate({ identifier: "ViewerMinimumTlsProtocolVersionEnum" }),
   );
 
 export type ViewerMinimumTlsProtocolVersionEnum =
-  typeof ViewerMinimumTlsProtocolVersionEnum.Type;
+  | "TLSv1.1_2016"
+  | "TLSv1.2_2018"
+  | "TLSv1.2_2019"
+  | "TLSv1.2_2021";
 
 export const DistributionCustomErrorResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      errorCode: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    Struct({
+      errorCode: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      responseCode: Schema_optionalKey(Schema_String),
-      responsePagePath: Schema_optionalKey(Schema_String),
-      errorCachingMinTTL: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      responseCode: optionalKey(Schema_String),
+      responsePagePath: optionalKey(Schema_String),
+      errorCachingMinTTL: optionalKey(
+        Schema_Number.annotate({ format: "int64" }).check(isInt()),
       ),
     }).annotate({ identifier: "DistributionCustomErrorResponse" }),
 );
 
-export type DistributionCustomErrorResponse =
-  typeof DistributionCustomErrorResponse.Type;
+export type DistributionCustomErrorResponse = {
+  readonly errorCode?: typeof Schema_Number.Type;
+  readonly responseCode?: typeof Schema_String.Type;
+  readonly responsePagePath?: typeof Schema_String.Type;
+  readonly errorCachingMinTTL?: typeof Schema_Number.Type;
+};
 
 export const Status = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("startExpired"),
-    Schema_Literal("notStarted"),
-    Schema_Literal("started"),
-    Schema_Literal("starting"),
-    Schema_Literal("stopped"),
-    Schema_Literal("stopping"),
-    Schema_Literal("settingUpInstance"),
-    Schema_Literal("failedInstanceCreation"),
-    Schema_Literal("failedStartingGUISession"),
-    Schema_Literal("failedStoppingGUISession"),
+  Union([
+    Literal("startExpired"),
+    Literal("notStarted"),
+    Literal("started"),
+    Literal("starting"),
+    Literal("stopped"),
+    Literal("stopping"),
+    Literal("settingUpInstance"),
+    Literal("failedInstanceCreation"),
+    Literal("failedStartingGUISession"),
+    Literal("failedStoppingGUISession"),
   ]).annotate({ identifier: "Status" }),
 );
 
-export type Status = typeof Status.Type;
+export type Status =
+  | "startExpired"
+  | "notStarted"
+  | "started"
+  | "starting"
+  | "stopped"
+  | "stopping"
+  | "settingUpInstance"
+  | "failedInstanceCreation"
+  | "failedStartingGUISession"
+  | "failedStoppingGUISession";
 
 export const AutoSnapshotDate = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
@@ -595,808 +793,971 @@ export const AutoSnapshotDate = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-export type AutoSnapshotDate = typeof AutoSnapshotDate.Type;
+export type AutoSnapshotDate = typeof Schema_String.Type;
 
 export const AddOnType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AutoSnapshot"),
-    Schema_Literal("StopInstanceOnIdle"),
-  ]).annotate({ identifier: "AddOnType" }),
+  Union([Literal("AutoSnapshot"), Literal("StopInstanceOnIdle")]).annotate({
+    identifier: "AddOnType",
+  }),
 );
 
-export type AddOnType = typeof AddOnType.Type;
+export type AddOnType = "AutoSnapshot" | "StopInstanceOnIdle";
 
 export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ContainerService"),
-    Schema_Literal("Instance"),
-    Schema_Literal("StaticIp"),
-    Schema_Literal("KeyPair"),
-    Schema_Literal("InstanceSnapshot"),
-    Schema_Literal("Domain"),
-    Schema_Literal("PeeredVpc"),
-    Schema_Literal("LoadBalancer"),
-    Schema_Literal("LoadBalancerTlsCertificate"),
-    Schema_Literal("Disk"),
-    Schema_Literal("DiskSnapshot"),
-    Schema_Literal("RelationalDatabase"),
-    Schema_Literal("RelationalDatabaseSnapshot"),
-    Schema_Literal("ExportSnapshotRecord"),
-    Schema_Literal("CloudFormationStackRecord"),
-    Schema_Literal("Alarm"),
-    Schema_Literal("ContactMethod"),
-    Schema_Literal("Distribution"),
-    Schema_Literal("Certificate"),
-    Schema_Literal("Bucket"),
+  Union([
+    Literal("ContainerService"),
+    Literal("Instance"),
+    Literal("StaticIp"),
+    Literal("KeyPair"),
+    Literal("InstanceSnapshot"),
+    Literal("Domain"),
+    Literal("PeeredVpc"),
+    Literal("LoadBalancer"),
+    Literal("LoadBalancerTlsCertificate"),
+    Literal("Disk"),
+    Literal("DiskSnapshot"),
+    Literal("RelationalDatabase"),
+    Literal("RelationalDatabaseSnapshot"),
+    Literal("ExportSnapshotRecord"),
+    Literal("CloudFormationStackRecord"),
+    Literal("Alarm"),
+    Literal("ContactMethod"),
+    Literal("Distribution"),
+    Literal("Certificate"),
+    Literal("Bucket"),
+    Literal("Subdomain"),
   ]).annotate({ identifier: "ResourceType" }),
 );
 
-export type ResourceType = typeof ResourceType.Type;
+export type ResourceType =
+  | "ContainerService"
+  | "Instance"
+  | "StaticIp"
+  | "KeyPair"
+  | "InstanceSnapshot"
+  | "Domain"
+  | "PeeredVpc"
+  | "LoadBalancer"
+  | "LoadBalancerTlsCertificate"
+  | "Disk"
+  | "DiskSnapshot"
+  | "RelationalDatabase"
+  | "RelationalDatabaseSnapshot"
+  | "ExportSnapshotRecord"
+  | "CloudFormationStackRecord"
+  | "Alarm"
+  | "ContactMethod"
+  | "Distribution"
+  | "Certificate"
+  | "Bucket"
+  | "Subdomain";
 
 export const AppCategory = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("LfR").annotate({ identifier: "AppCategory" }),
+  Literal("LfR").annotate({ identifier: "AppCategory" }),
 );
 
-export type AppCategory = typeof AppCategory.Type;
+export type AppCategory = "LfR";
 
 export const BucketMetricName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BucketSizeBytes"),
-    Schema_Literal("NumberOfObjects"),
-  ]).annotate({ identifier: "BucketMetricName" }),
+  Union([Literal("BucketSizeBytes"), Literal("NumberOfObjects")]).annotate({
+    identifier: "BucketMetricName",
+  }),
 );
 
-export type BucketMetricName = typeof BucketMetricName.Type;
+export type BucketMetricName = "BucketSizeBytes" | "NumberOfObjects";
 
 export const MetricStatistic = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Minimum"),
-    Schema_Literal("Maximum"),
-    Schema_Literal("Sum"),
-    Schema_Literal("Average"),
-    Schema_Literal("SampleCount"),
+  Union([
+    Literal("Minimum"),
+    Literal("Maximum"),
+    Literal("Sum"),
+    Literal("Average"),
+    Literal("SampleCount"),
   ]).annotate({ identifier: "MetricStatistic" }),
 );
 
-export type MetricStatistic = typeof MetricStatistic.Type;
+export type MetricStatistic =
+  | "Minimum"
+  | "Maximum"
+  | "Sum"
+  | "Average"
+  | "SampleCount";
 
 export const MetricUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Seconds"),
-    Schema_Literal("Microseconds"),
-    Schema_Literal("Milliseconds"),
-    Schema_Literal("Bytes"),
-    Schema_Literal("Kilobytes"),
-    Schema_Literal("Megabytes"),
-    Schema_Literal("Gigabytes"),
-    Schema_Literal("Terabytes"),
-    Schema_Literal("Bits"),
-    Schema_Literal("Kilobits"),
-    Schema_Literal("Megabits"),
-    Schema_Literal("Gigabits"),
-    Schema_Literal("Terabits"),
-    Schema_Literal("Percent"),
-    Schema_Literal("Count"),
-    Schema_Literal("Bytes/Second"),
-    Schema_Literal("Kilobytes/Second"),
-    Schema_Literal("Megabytes/Second"),
-    Schema_Literal("Gigabytes/Second"),
-    Schema_Literal("Terabytes/Second"),
-    Schema_Literal("Bits/Second"),
-    Schema_Literal("Kilobits/Second"),
-    Schema_Literal("Megabits/Second"),
-    Schema_Literal("Gigabits/Second"),
-    Schema_Literal("Terabits/Second"),
-    Schema_Literal("Count/Second"),
-    Schema_Literal("None"),
+  Union([
+    Literal("Seconds"),
+    Literal("Microseconds"),
+    Literal("Milliseconds"),
+    Literal("Bytes"),
+    Literal("Kilobytes"),
+    Literal("Megabytes"),
+    Literal("Gigabytes"),
+    Literal("Terabytes"),
+    Literal("Bits"),
+    Literal("Kilobits"),
+    Literal("Megabits"),
+    Literal("Gigabits"),
+    Literal("Terabits"),
+    Literal("Percent"),
+    Literal("Count"),
+    Literal("Bytes/Second"),
+    Literal("Kilobytes/Second"),
+    Literal("Megabytes/Second"),
+    Literal("Gigabytes/Second"),
+    Literal("Terabytes/Second"),
+    Literal("Bits/Second"),
+    Literal("Kilobits/Second"),
+    Literal("Megabits/Second"),
+    Literal("Gigabits/Second"),
+    Literal("Terabits/Second"),
+    Literal("Count/Second"),
+    Literal("None"),
   ]).annotate({ identifier: "MetricUnit" }),
 );
 
-export type MetricUnit = typeof MetricUnit.Type;
+export type MetricUnit =
+  | "Seconds"
+  | "Microseconds"
+  | "Milliseconds"
+  | "Bytes"
+  | "Kilobytes"
+  | "Megabytes"
+  | "Gigabytes"
+  | "Terabytes"
+  | "Bits"
+  | "Kilobits"
+  | "Megabits"
+  | "Gigabits"
+  | "Terabits"
+  | "Percent"
+  | "Count"
+  | "Bytes/Second"
+  | "Kilobytes/Second"
+  | "Megabytes/Second"
+  | "Gigabytes/Second"
+  | "Terabytes/Second"
+  | "Bits/Second"
+  | "Kilobits/Second"
+  | "Megabits/Second"
+  | "Gigabits/Second"
+  | "Terabits/Second"
+  | "Count/Second"
+  | "None";
 
 export const CertificateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PENDING_VALIDATION"),
-    Schema_Literal("ISSUED"),
-    Schema_Literal("INACTIVE"),
-    Schema_Literal("EXPIRED"),
-    Schema_Literal("VALIDATION_TIMED_OUT"),
-    Schema_Literal("REVOKED"),
-    Schema_Literal("FAILED"),
+  Union([
+    Literal("PENDING_VALIDATION"),
+    Literal("ISSUED"),
+    Literal("INACTIVE"),
+    Literal("EXPIRED"),
+    Literal("VALIDATION_TIMED_OUT"),
+    Literal("REVOKED"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "CertificateStatus" }),
 );
 
-export type CertificateStatus = typeof CertificateStatus.Type;
+export type CertificateStatus =
+  | "PENDING_VALIDATION"
+  | "ISSUED"
+  | "INACTIVE"
+  | "EXPIRED"
+  | "VALIDATION_TIMED_OUT"
+  | "REVOKED"
+  | "FAILED";
 
 export const ContainerServiceMetadataEntry = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(Schema_String, Schema_String).check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "ContainerServiceMetadataEntry",
         expected: "an object with property names matching the schema",
       }),
     ),
 );
 
-export type ContainerServiceMetadataEntry =
-  typeof ContainerServiceMetadataEntry.Type;
+export type ContainerServiceMetadataEntry = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
 
 export const ContainerImage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    image: Schema_optionalKey(Schema_String),
-    digest: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    image: optionalKey(Schema_String),
+    digest: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ContainerImage" }),
 );
 
-export type ContainerImage = typeof ContainerImage.Type;
+export type ContainerImage = {
+  readonly image?: typeof Schema_String.Type;
+  readonly digest?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+};
 
 export const ContainerServiceLogEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    createdAt: Schema_optionalKey(
+  Struct({
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    message: Schema_optionalKey(Schema_String),
+    message: optionalKey(Schema_String),
   }).annotate({ identifier: "ContainerServiceLogEvent" }),
 );
 
-export type ContainerServiceLogEvent = typeof ContainerServiceLogEvent.Type;
+export type ContainerServiceLogEvent = {
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly message?: typeof Schema_String.Type;
+};
 
 export const ContainerServiceMetricName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CPUUtilization"),
-    Schema_Literal("MemoryUtilization"),
-  ]).annotate({ identifier: "ContainerServiceMetricName" }),
+  Union([Literal("CPUUtilization"), Literal("MemoryUtilization")]).annotate({
+    identifier: "ContainerServiceMetricName",
+  }),
 );
 
-export type ContainerServiceMetricName = typeof ContainerServiceMetricName.Type;
+export type ContainerServiceMetricName = "CPUUtilization" | "MemoryUtilization";
 
 export const ContainerServicePower = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    powerId: Schema_optionalKey(Schema_String),
-    price: Schema_optionalKey(
+  Struct({
+    powerId: optionalKey(Schema_String),
+    price: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    cpuCount: Schema_optionalKey(
+    cpuCount: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    ramSizeInGb: Schema_optionalKey(
+    ramSizeInGb: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    name: Schema_optionalKey(Schema_String),
-    isActive: Schema_optionalKey(Schema_Boolean),
+    name: optionalKey(Schema_String),
+    isActive: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "ContainerServicePower" }),
 );
 
-export type ContainerServicePower = typeof ContainerServicePower.Type;
+export type ContainerServicePower = {
+  readonly powerId?: typeof Schema_String.Type;
+  readonly price?: typeof Schema_Number.Type;
+  readonly cpuCount?: typeof Schema_Number.Type;
+  readonly ramSizeInGb?: typeof Schema_Number.Type;
+  readonly name?: typeof Schema_String.Type;
+  readonly isActive?: typeof Schema_Boolean.Type;
+};
 
 export const DistributionBundle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bundleId: Schema_optionalKey(Schema_String),
-    name: Schema_optionalKey(Schema_String),
-    price: Schema_optionalKey(
+  Struct({
+    bundleId: optionalKey(Schema_String),
+    name: optionalKey(Schema_String),
+    price: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    transferPerMonthInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    transferPerMonthInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    isActive: Schema_optionalKey(Schema_Boolean),
+    isActive: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "DistributionBundle" }),
 );
 
-export type DistributionBundle = typeof DistributionBundle.Type;
+export type DistributionBundle = {
+  readonly bundleId?: typeof Schema_String.Type;
+  readonly name?: typeof Schema_String.Type;
+  readonly price?: typeof Schema_Number.Type;
+  readonly transferPerMonthInGb?: typeof Schema_Number.Type;
+  readonly isActive?: typeof Schema_Boolean.Type;
+};
 
 export const DistributionMetricName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Requests"),
-    Schema_Literal("BytesDownloaded"),
-    Schema_Literal("BytesUploaded"),
-    Schema_Literal("TotalErrorRate"),
-    Schema_Literal("Http4xxErrorRate"),
-    Schema_Literal("Http5xxErrorRate"),
-    Schema_Literal("WafAllowedRequests"),
-    Schema_Literal("WafBlockedRequests"),
+  Union([
+    Literal("Requests"),
+    Literal("BytesDownloaded"),
+    Literal("BytesUploaded"),
+    Literal("TotalErrorRate"),
+    Literal("Http4xxErrorRate"),
+    Literal("Http5xxErrorRate"),
+    Literal("WafAllowedRequests"),
+    Literal("WafBlockedRequests"),
   ]).annotate({ identifier: "DistributionMetricName" }),
 );
 
-export type DistributionMetricName = typeof DistributionMetricName.Type;
+export type DistributionMetricName =
+  | "Requests"
+  | "BytesDownloaded"
+  | "BytesUploaded"
+  | "TotalErrorRate"
+  | "Http4xxErrorRate"
+  | "Http5xxErrorRate"
+  | "WafAllowedRequests"
+  | "WafBlockedRequests";
 
 export const InstanceAccessProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("ssh"), Schema_Literal("rdp")]).annotate({
+  Union([Literal("ssh"), Literal("rdp")]).annotate({
     identifier: "InstanceAccessProtocol",
   }),
 );
 
-export type InstanceAccessProtocol = typeof InstanceAccessProtocol.Type;
+export type InstanceAccessProtocol = "ssh" | "rdp";
 
 export const InstanceMetricName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CPUUtilization"),
-    Schema_Literal("NetworkIn"),
-    Schema_Literal("NetworkOut"),
-    Schema_Literal("StatusCheckFailed"),
-    Schema_Literal("StatusCheckFailed_Instance"),
-    Schema_Literal("StatusCheckFailed_System"),
-    Schema_Literal("BurstCapacityTime"),
-    Schema_Literal("BurstCapacityPercentage"),
-    Schema_Literal("MetadataNoToken"),
-    Schema_Literal("DiskReadOps"),
-    Schema_Literal("DiskWriteOps"),
-    Schema_Literal("DiskReadBytes"),
-    Schema_Literal("DiskWriteBytes"),
-    Schema_Literal("DiskTotalReadTime"),
-    Schema_Literal("DiskTotalWriteTime"),
-    Schema_Literal("DiskQueueLength"),
+  Union([
+    Literal("CPUUtilization"),
+    Literal("NetworkIn"),
+    Literal("NetworkOut"),
+    Literal("StatusCheckFailed"),
+    Literal("StatusCheckFailed_Instance"),
+    Literal("StatusCheckFailed_System"),
+    Literal("BurstCapacityTime"),
+    Literal("BurstCapacityPercentage"),
+    Literal("MetadataNoToken"),
+    Literal("DiskReadOps"),
+    Literal("DiskWriteOps"),
+    Literal("DiskReadBytes"),
+    Literal("DiskWriteBytes"),
+    Literal("DiskTotalReadTime"),
+    Literal("DiskTotalWriteTime"),
+    Literal("DiskQueueLength"),
   ]).annotate({ identifier: "InstanceMetricName" }),
 );
 
-export type InstanceMetricName = typeof InstanceMetricName.Type;
+export type InstanceMetricName =
+  | "CPUUtilization"
+  | "NetworkIn"
+  | "NetworkOut"
+  | "StatusCheckFailed"
+  | "StatusCheckFailed_Instance"
+  | "StatusCheckFailed_System"
+  | "BurstCapacityTime"
+  | "BurstCapacityPercentage"
+  | "MetadataNoToken"
+  | "DiskReadOps"
+  | "DiskWriteOps"
+  | "DiskReadBytes"
+  | "DiskWriteBytes"
+  | "DiskTotalReadTime"
+  | "DiskTotalWriteTime"
+  | "DiskQueueLength";
 
 export const InstanceState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    code: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    code: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    name: Schema_optionalKey(Schema_String),
+    name: optionalKey(Schema_String),
   }).annotate({ identifier: "InstanceState" }),
 );
 
-export type InstanceState = typeof InstanceState.Type;
+export type InstanceState = {
+  readonly code?: typeof Schema_Number.Type;
+  readonly name?: typeof Schema_String.Type;
+};
 
 export const LoadBalancerMetricName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ClientTLSNegotiationErrorCount"),
-    Schema_Literal("HealthyHostCount"),
-    Schema_Literal("UnhealthyHostCount"),
-    Schema_Literal("HTTPCode_LB_4XX_Count"),
-    Schema_Literal("HTTPCode_LB_5XX_Count"),
-    Schema_Literal("HTTPCode_Instance_2XX_Count"),
-    Schema_Literal("HTTPCode_Instance_3XX_Count"),
-    Schema_Literal("HTTPCode_Instance_4XX_Count"),
-    Schema_Literal("HTTPCode_Instance_5XX_Count"),
-    Schema_Literal("InstanceResponseTime"),
-    Schema_Literal("RejectedConnectionCount"),
-    Schema_Literal("RequestCount"),
+  Union([
+    Literal("ClientTLSNegotiationErrorCount"),
+    Literal("HealthyHostCount"),
+    Literal("UnhealthyHostCount"),
+    Literal("HTTPCode_LB_4XX_Count"),
+    Literal("HTTPCode_LB_5XX_Count"),
+    Literal("HTTPCode_Instance_2XX_Count"),
+    Literal("HTTPCode_Instance_3XX_Count"),
+    Literal("HTTPCode_Instance_4XX_Count"),
+    Literal("HTTPCode_Instance_5XX_Count"),
+    Literal("InstanceResponseTime"),
+    Literal("RejectedConnectionCount"),
+    Literal("RequestCount"),
   ]).annotate({ identifier: "LoadBalancerMetricName" }),
 );
 
-export type LoadBalancerMetricName = typeof LoadBalancerMetricName.Type;
+export type LoadBalancerMetricName =
+  | "ClientTLSNegotiationErrorCount"
+  | "HealthyHostCount"
+  | "UnhealthyHostCount"
+  | "HTTPCode_LB_4XX_Count"
+  | "HTTPCode_LB_5XX_Count"
+  | "HTTPCode_Instance_2XX_Count"
+  | "HTTPCode_Instance_3XX_Count"
+  | "HTTPCode_Instance_4XX_Count"
+  | "HTTPCode_Instance_5XX_Count"
+  | "InstanceResponseTime"
+  | "RejectedConnectionCount"
+  | "RequestCount";
 
 export const ProfileType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Lightsailor"),
-    Schema_Literal("LightsailPartner"),
-  ]).annotate({ identifier: "ProfileType" }),
+  Union([Literal("Lightsailor"), Literal("LightsailPartner")]).annotate({
+    identifier: "ProfileType",
+  }),
 );
 
-export type ProfileType = typeof ProfileType.Type;
+export type ProfileType = "Lightsailor" | "LightsailPartner";
 
 export const RelationalDatabaseBundle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bundleId: Schema_optionalKey(Schema_String),
-    name: Schema_optionalKey(Schema_String),
-    price: Schema_optionalKey(
+  Struct({
+    bundleId: optionalKey(Schema_String),
+    name: optionalKey(Schema_String),
+    price: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    ramSizeInGb: Schema_optionalKey(
+    ramSizeInGb: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    diskSizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    diskSizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    transferPerMonthInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    transferPerMonthInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    cpuCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    cpuCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    isEncrypted: Schema_optionalKey(Schema_Boolean),
-    isActive: Schema_optionalKey(Schema_Boolean),
+    isEncrypted: optionalKey(Schema_Boolean),
+    isActive: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "RelationalDatabaseBundle" }),
 );
 
-export type RelationalDatabaseBundle = typeof RelationalDatabaseBundle.Type;
+export type RelationalDatabaseBundle = {
+  readonly bundleId?: typeof Schema_String.Type;
+  readonly name?: typeof Schema_String.Type;
+  readonly price?: typeof Schema_Number.Type;
+  readonly ramSizeInGb?: typeof Schema_Number.Type;
+  readonly diskSizeInGb?: typeof Schema_Number.Type;
+  readonly transferPerMonthInGb?: typeof Schema_Number.Type;
+  readonly cpuCount?: typeof Schema_Number.Type;
+  readonly isEncrypted?: typeof Schema_Boolean.Type;
+  readonly isActive?: typeof Schema_Boolean.Type;
+};
 
 export const LogEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    createdAt: Schema_optionalKey(
+  Struct({
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    message: Schema_optionalKey(Schema_String),
+    message: optionalKey(Schema_String),
   }).annotate({ identifier: "LogEvent" }),
 );
 
-export type LogEvent = typeof LogEvent.Type;
+export type LogEvent = {
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly message?: typeof Schema_String.Type;
+};
 
 export const RelationalDatabasePasswordVersion =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("CURRENT"),
-      Schema_Literal("PREVIOUS"),
-      Schema_Literal("PENDING"),
+    Union([
+      Literal("CURRENT"),
+      Literal("PREVIOUS"),
+      Literal("PENDING"),
     ]).annotate({ identifier: "RelationalDatabasePasswordVersion" }),
   );
 
 export type RelationalDatabasePasswordVersion =
-  typeof RelationalDatabasePasswordVersion.Type;
+  | "CURRENT"
+  | "PREVIOUS"
+  | "PENDING";
 
 export const RelationalDatabaseMetricName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("CPUUtilization"),
-      Schema_Literal("DatabaseConnections"),
-      Schema_Literal("DiskQueueDepth"),
-      Schema_Literal("FreeStorageSpace"),
-      Schema_Literal("NetworkReceiveThroughput"),
-      Schema_Literal("NetworkTransmitThroughput"),
-      Schema_Literal("FreeableMemory"),
-      Schema_Literal("SwapUsage"),
+    Union([
+      Literal("CPUUtilization"),
+      Literal("DatabaseConnections"),
+      Literal("DiskQueueDepth"),
+      Literal("FreeStorageSpace"),
+      Literal("NetworkReceiveThroughput"),
+      Literal("NetworkTransmitThroughput"),
+      Literal("FreeableMemory"),
+      Literal("SwapUsage"),
     ]).annotate({ identifier: "RelationalDatabaseMetricName" }),
 );
 
 export type RelationalDatabaseMetricName =
-  typeof RelationalDatabaseMetricName.Type;
+  | "CPUUtilization"
+  | "DatabaseConnections"
+  | "DiskQueueDepth"
+  | "FreeStorageSpace"
+  | "NetworkReceiveThroughput"
+  | "NetworkTransmitThroughput"
+  | "FreeableMemory"
+  | "SwapUsage";
 
 export const RelationalDatabaseParameter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      allowedValues: Schema_optionalKey(Schema_String),
-      applyMethod: Schema_optionalKey(Schema_String),
-      applyType: Schema_optionalKey(Schema_String),
-      dataType: Schema_optionalKey(Schema_String),
-      description: Schema_optionalKey(Schema_String),
-      isModifiable: Schema_optionalKey(Schema_Boolean),
-      parameterName: Schema_optionalKey(Schema_String),
-      parameterValue: Schema_optionalKey(Schema_String),
+    Struct({
+      allowedValues: optionalKey(Schema_String),
+      applyMethod: optionalKey(Schema_String),
+      applyType: optionalKey(Schema_String),
+      dataType: optionalKey(Schema_String),
+      description: optionalKey(Schema_String),
+      isModifiable: optionalKey(Schema_Boolean),
+      parameterName: optionalKey(Schema_String),
+      parameterValue: optionalKey(Schema_String),
     }).annotate({ identifier: "RelationalDatabaseParameter" }),
 );
 
-export type RelationalDatabaseParameter =
-  typeof RelationalDatabaseParameter.Type;
+export type RelationalDatabaseParameter = {
+  readonly allowedValues?: typeof Schema_String.Type;
+  readonly applyMethod?: typeof Schema_String.Type;
+  readonly applyType?: typeof Schema_String.Type;
+  readonly dataType?: typeof Schema_String.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly isModifiable?: typeof Schema_Boolean.Type;
+  readonly parameterName?: typeof Schema_String.Type;
+  readonly parameterValue?: typeof Schema_String.Type;
+};
 
 export const SetupHistoryPageToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(24),
-    Schema_isMaxCodePoints(40),
+    isMinCodePoints(24),
+    isMaxCodePoints(40),
     schemaPattern_6.annotate({ identifier: "SetupHistoryPageToken" }),
   ),
 );
 
-export type SetupHistoryPageToken = typeof SetupHistoryPageToken.Type;
+export type SetupHistoryPageToken = typeof Schema_String.Type;
 
 export const MetricName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CPUUtilization"),
-    Schema_Literal("NetworkIn"),
-    Schema_Literal("NetworkOut"),
-    Schema_Literal("StatusCheckFailed"),
-    Schema_Literal("StatusCheckFailed_Instance"),
-    Schema_Literal("StatusCheckFailed_System"),
-    Schema_Literal("ClientTLSNegotiationErrorCount"),
-    Schema_Literal("HealthyHostCount"),
-    Schema_Literal("UnhealthyHostCount"),
-    Schema_Literal("HTTPCode_LB_4XX_Count"),
-    Schema_Literal("HTTPCode_LB_5XX_Count"),
-    Schema_Literal("HTTPCode_Instance_2XX_Count"),
-    Schema_Literal("HTTPCode_Instance_3XX_Count"),
-    Schema_Literal("HTTPCode_Instance_4XX_Count"),
-    Schema_Literal("HTTPCode_Instance_5XX_Count"),
-    Schema_Literal("InstanceResponseTime"),
-    Schema_Literal("RejectedConnectionCount"),
-    Schema_Literal("RequestCount"),
-    Schema_Literal("DatabaseConnections"),
-    Schema_Literal("DiskQueueDepth"),
-    Schema_Literal("FreeStorageSpace"),
-    Schema_Literal("NetworkReceiveThroughput"),
-    Schema_Literal("NetworkTransmitThroughput"),
-    Schema_Literal("FreeableMemory"),
-    Schema_Literal("SwapUsage"),
-    Schema_Literal("BurstCapacityTime"),
-    Schema_Literal("BurstCapacityPercentage"),
-    Schema_Literal("DiskReadOps"),
-    Schema_Literal("DiskWriteOps"),
-    Schema_Literal("DiskReadBytes"),
-    Schema_Literal("DiskWriteBytes"),
-    Schema_Literal("DiskTotalReadTime"),
-    Schema_Literal("DiskTotalWriteTime"),
-    Schema_Literal("DiskQueueLength"),
+  Union([
+    Literal("CPUUtilization"),
+    Literal("NetworkIn"),
+    Literal("NetworkOut"),
+    Literal("StatusCheckFailed"),
+    Literal("StatusCheckFailed_Instance"),
+    Literal("StatusCheckFailed_System"),
+    Literal("ClientTLSNegotiationErrorCount"),
+    Literal("HealthyHostCount"),
+    Literal("UnhealthyHostCount"),
+    Literal("HTTPCode_LB_4XX_Count"),
+    Literal("HTTPCode_LB_5XX_Count"),
+    Literal("HTTPCode_Instance_2XX_Count"),
+    Literal("HTTPCode_Instance_3XX_Count"),
+    Literal("HTTPCode_Instance_4XX_Count"),
+    Literal("HTTPCode_Instance_5XX_Count"),
+    Literal("InstanceResponseTime"),
+    Literal("RejectedConnectionCount"),
+    Literal("RequestCount"),
+    Literal("DatabaseConnections"),
+    Literal("DiskQueueDepth"),
+    Literal("FreeStorageSpace"),
+    Literal("NetworkReceiveThroughput"),
+    Literal("NetworkTransmitThroughput"),
+    Literal("FreeableMemory"),
+    Literal("SwapUsage"),
+    Literal("BurstCapacityTime"),
+    Literal("BurstCapacityPercentage"),
+    Literal("DiskReadOps"),
+    Literal("DiskWriteOps"),
+    Literal("DiskReadBytes"),
+    Literal("DiskWriteBytes"),
+    Literal("DiskTotalReadTime"),
+    Literal("DiskTotalWriteTime"),
+    Literal("DiskQueueLength"),
   ]).annotate({ identifier: "MetricName" }),
 );
 
-export type MetricName = typeof MetricName.Type;
+export type MetricName =
+  | "CPUUtilization"
+  | "NetworkIn"
+  | "NetworkOut"
+  | "StatusCheckFailed"
+  | "StatusCheckFailed_Instance"
+  | "StatusCheckFailed_System"
+  | "ClientTLSNegotiationErrorCount"
+  | "HealthyHostCount"
+  | "UnhealthyHostCount"
+  | "HTTPCode_LB_4XX_Count"
+  | "HTTPCode_LB_5XX_Count"
+  | "HTTPCode_Instance_2XX_Count"
+  | "HTTPCode_Instance_3XX_Count"
+  | "HTTPCode_Instance_4XX_Count"
+  | "HTTPCode_Instance_5XX_Count"
+  | "InstanceResponseTime"
+  | "RejectedConnectionCount"
+  | "RequestCount"
+  | "DatabaseConnections"
+  | "DiskQueueDepth"
+  | "FreeStorageSpace"
+  | "NetworkReceiveThroughput"
+  | "NetworkTransmitThroughput"
+  | "FreeableMemory"
+  | "SwapUsage"
+  | "BurstCapacityTime"
+  | "BurstCapacityPercentage"
+  | "DiskReadOps"
+  | "DiskWriteOps"
+  | "DiskReadBytes"
+  | "DiskWriteBytes"
+  | "DiskTotalReadTime"
+  | "DiskTotalWriteTime"
+  | "DiskQueueLength";
 
 export const ComparisonOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("GreaterThanOrEqualToThreshold"),
-    Schema_Literal("GreaterThanThreshold"),
-    Schema_Literal("LessThanThreshold"),
-    Schema_Literal("LessThanOrEqualToThreshold"),
+  Union([
+    Literal("GreaterThanOrEqualToThreshold"),
+    Literal("GreaterThanThreshold"),
+    Literal("LessThanThreshold"),
+    Literal("LessThanOrEqualToThreshold"),
   ]).annotate({ identifier: "ComparisonOperator" }),
 );
 
-export type ComparisonOperator = typeof ComparisonOperator.Type;
+export type ComparisonOperator =
+  | "GreaterThanOrEqualToThreshold"
+  | "GreaterThanThreshold"
+  | "LessThanThreshold"
+  | "LessThanOrEqualToThreshold";
 
 export const TreatMissingData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("breaching"),
-    Schema_Literal("notBreaching"),
-    Schema_Literal("ignore"),
-    Schema_Literal("missing"),
+  Union([
+    Literal("breaching"),
+    Literal("notBreaching"),
+    Literal("ignore"),
+    Literal("missing"),
   ]).annotate({ identifier: "TreatMissingData" }),
 );
 
-export type TreatMissingData = typeof TreatMissingData.Type;
+export type TreatMissingData =
+  | "breaching"
+  | "notBreaching"
+  | "ignore"
+  | "missing";
 
 export const AlarmState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("OK"),
-    Schema_Literal("ALARM"),
-    Schema_Literal("INSUFFICIENT_DATA"),
+  Union([
+    Literal("OK"),
+    Literal("ALARM"),
+    Literal("INSUFFICIENT_DATA"),
   ]).annotate({ identifier: "AlarmState" }),
 );
 
-export type AlarmState = typeof AlarmState.Type;
+export type AlarmState = "OK" | "ALARM" | "INSUFFICIENT_DATA";
 
 export const ContainerLabel = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(53),
+    isMinLength(1),
+    isMaxCodePoints(53),
     schemaPattern_4.annotate({ identifier: "ContainerLabel" }),
   ),
 );
 
-export type ContainerLabel = typeof ContainerLabel.Type;
+export type ContainerLabel = typeof Schema_String.Type;
 
 export const ContactMethodVerificationProtocol =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Literal("Email").annotate({
+    Literal("Email").annotate({
       identifier: "ContactMethodVerificationProtocol",
     }),
   );
 
-export type ContactMethodVerificationProtocol =
-  typeof ContactMethodVerificationProtocol.Type;
+export type ContactMethodVerificationProtocol = "Email";
 
 export const ResourceBucketAccess = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("allow"), Schema_Literal("deny")]).annotate({
+  Union([Literal("allow"), Literal("deny")]).annotate({
     identifier: "ResourceBucketAccess",
   }),
 );
 
-export type ResourceBucketAccess = typeof ResourceBucketAccess.Type;
+export type ResourceBucketAccess = "allow" | "deny";
 
 export const EmailAddress = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinCodePoints(6),
-    Schema_isMaxCodePoints(254),
+    isMinCodePoints(6),
+    isMaxCodePoints(254),
     schemaPattern_7.annotate({ identifier: "EmailAddress" }),
   ),
 );
 
-export type EmailAddress = typeof EmailAddress.Type;
+export type EmailAddress = typeof Schema_String.Type;
 
 export const SetupDomainName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(4),
-    Schema_isMaxCodePoints(253),
+    isMinCodePoints(4),
+    isMaxCodePoints(253),
     schemaPattern_8.annotate({ identifier: "SetupDomainName" }),
   ),
 );
 
-export type SetupDomainName = typeof SetupDomainName.Type;
+export type SetupDomainName = typeof Schema_String.Type;
 
 export const CertificateProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("LetsEncrypt").annotate({ identifier: "CertificateProvider" }),
+  Literal("LetsEncrypt").annotate({ identifier: "CertificateProvider" }),
 );
 
-export type CertificateProvider = typeof CertificateProvider.Type;
+export type CertificateProvider = "LetsEncrypt";
 
 export const ResourceArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(schemaPattern_9.annotate({ identifier: "ResourceArn" })),
 );
 
-export type ResourceArn = typeof ResourceArn.Type;
+export type ResourceArn = typeof Schema_String.Type;
 
 export const HttpTokens = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("optional"),
-    Schema_Literal("required"),
-  ]).annotate({ identifier: "HttpTokens" }),
+  Union([Literal("optional"), Literal("required")]).annotate({
+    identifier: "HttpTokens",
+  }),
 );
 
-export type HttpTokens = typeof HttpTokens.Type;
+export type HttpTokens = "optional" | "required";
 
 export const HttpEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("disabled"),
-    Schema_Literal("enabled"),
-  ]).annotate({ identifier: "HttpEndpoint" }),
+  Union([Literal("disabled"), Literal("enabled")]).annotate({
+    identifier: "HttpEndpoint",
+  }),
 );
 
-export type HttpEndpoint = typeof HttpEndpoint.Type;
+export type HttpEndpoint = "disabled" | "enabled";
 
 export const HttpProtocolIpv6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("disabled"),
-    Schema_Literal("enabled"),
-  ]).annotate({ identifier: "HttpProtocolIpv6" }),
+  Union([Literal("disabled"), Literal("enabled")]).annotate({
+    identifier: "HttpProtocolIpv6",
+  }),
 );
 
-export type HttpProtocolIpv6 = typeof HttpProtocolIpv6.Type;
+export type HttpProtocolIpv6 = "disabled" | "enabled";
 
 export const LoadBalancerAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("HealthCheckPath"),
-    Schema_Literal("SessionStickinessEnabled"),
-    Schema_Literal("SessionStickiness_LB_CookieDurationSeconds"),
-    Schema_Literal("HttpsRedirectionEnabled"),
-    Schema_Literal("TlsPolicyName"),
+  Union([
+    Literal("HealthCheckPath"),
+    Literal("SessionStickinessEnabled"),
+    Literal("SessionStickiness_LB_CookieDurationSeconds"),
+    Literal("HttpsRedirectionEnabled"),
+    Literal("TlsPolicyName"),
   ]).annotate({ identifier: "LoadBalancerAttributeName" }),
 );
 
-export type LoadBalancerAttributeName = typeof LoadBalancerAttributeName.Type;
+export type LoadBalancerAttributeName =
+  | "HealthCheckPath"
+  | "SessionStickinessEnabled"
+  | "SessionStickiness_LB_CookieDurationSeconds"
+  | "HttpsRedirectionEnabled"
+  | "TlsPolicyName";
+
+export const SubdomainAssociationAction = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("ASSOCIATE"),
+    Literal("DISASSOCIATE"),
+    Literal("TRANSFER"),
+  ]).annotate({ identifier: "SubdomainAssociationAction" }),
+);
+
+export type SubdomainAssociationAction =
+  | "ASSOCIATE"
+  | "DISASSOCIATE"
+  | "TRANSFER";
 
 export const OperationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DeleteKnownHostKeys"),
-    Schema_Literal("DeleteInstance"),
-    Schema_Literal("CreateInstance"),
-    Schema_Literal("StopInstance"),
-    Schema_Literal("StartInstance"),
-    Schema_Literal("RebootInstance"),
-    Schema_Literal("OpenInstancePublicPorts"),
-    Schema_Literal("PutInstancePublicPorts"),
-    Schema_Literal("CloseInstancePublicPorts"),
-    Schema_Literal("AllocateStaticIp"),
-    Schema_Literal("ReleaseStaticIp"),
-    Schema_Literal("AttachStaticIp"),
-    Schema_Literal("DetachStaticIp"),
-    Schema_Literal("UpdateDomainEntry"),
-    Schema_Literal("DeleteDomainEntry"),
-    Schema_Literal("CreateDomain"),
-    Schema_Literal("DeleteDomain"),
-    Schema_Literal("CreateInstanceSnapshot"),
-    Schema_Literal("DeleteInstanceSnapshot"),
-    Schema_Literal("CreateInstancesFromSnapshot"),
-    Schema_Literal("CreateLoadBalancer"),
-    Schema_Literal("DeleteLoadBalancer"),
-    Schema_Literal("AttachInstancesToLoadBalancer"),
-    Schema_Literal("DetachInstancesFromLoadBalancer"),
-    Schema_Literal("UpdateLoadBalancerAttribute"),
-    Schema_Literal("CreateLoadBalancerTlsCertificate"),
-    Schema_Literal("DeleteLoadBalancerTlsCertificate"),
-    Schema_Literal("AttachLoadBalancerTlsCertificate"),
-    Schema_Literal("CreateDisk"),
-    Schema_Literal("DeleteDisk"),
-    Schema_Literal("AttachDisk"),
-    Schema_Literal("DetachDisk"),
-    Schema_Literal("CreateDiskSnapshot"),
-    Schema_Literal("DeleteDiskSnapshot"),
-    Schema_Literal("CreateDiskFromSnapshot"),
-    Schema_Literal("CreateRelationalDatabase"),
-    Schema_Literal("UpdateRelationalDatabase"),
-    Schema_Literal("DeleteRelationalDatabase"),
-    Schema_Literal("CreateRelationalDatabaseFromSnapshot"),
-    Schema_Literal("CreateRelationalDatabaseSnapshot"),
-    Schema_Literal("DeleteRelationalDatabaseSnapshot"),
-    Schema_Literal("UpdateRelationalDatabaseParameters"),
-    Schema_Literal("StartRelationalDatabase"),
-    Schema_Literal("RebootRelationalDatabase"),
-    Schema_Literal("StopRelationalDatabase"),
-    Schema_Literal("EnableAddOn"),
-    Schema_Literal("DisableAddOn"),
-    Schema_Literal("PutAlarm"),
-    Schema_Literal("GetAlarms"),
-    Schema_Literal("DeleteAlarm"),
-    Schema_Literal("TestAlarm"),
-    Schema_Literal("CreateContactMethod"),
-    Schema_Literal("GetContactMethods"),
-    Schema_Literal("SendContactMethodVerification"),
-    Schema_Literal("DeleteContactMethod"),
-    Schema_Literal("CreateDistribution"),
-    Schema_Literal("UpdateDistribution"),
-    Schema_Literal("DeleteDistribution"),
-    Schema_Literal("ResetDistributionCache"),
-    Schema_Literal("AttachCertificateToDistribution"),
-    Schema_Literal("DetachCertificateFromDistribution"),
-    Schema_Literal("UpdateDistributionBundle"),
-    Schema_Literal("SetIpAddressType"),
-    Schema_Literal("CreateCertificate"),
-    Schema_Literal("DeleteCertificate"),
-    Schema_Literal("CreateContainerService"),
-    Schema_Literal("UpdateContainerService"),
-    Schema_Literal("DeleteContainerService"),
-    Schema_Literal("CreateContainerServiceDeployment"),
-    Schema_Literal("CreateContainerServiceRegistryLogin"),
-    Schema_Literal("RegisterContainerImage"),
-    Schema_Literal("DeleteContainerImage"),
-    Schema_Literal("CreateBucket"),
-    Schema_Literal("DeleteBucket"),
-    Schema_Literal("CreateBucketAccessKey"),
-    Schema_Literal("DeleteBucketAccessKey"),
-    Schema_Literal("UpdateBucketBundle"),
-    Schema_Literal("UpdateBucket"),
-    Schema_Literal("SetResourceAccessForBucket"),
-    Schema_Literal("UpdateInstanceMetadataOptions"),
-    Schema_Literal("StartGUISession"),
-    Schema_Literal("StopGUISession"),
-    Schema_Literal("SetupInstanceHttps"),
-    Schema_Literal("GetProfile"),
+  Union([
+    Literal("DeleteKnownHostKeys"),
+    Literal("DeleteInstance"),
+    Literal("CreateInstance"),
+    Literal("StopInstance"),
+    Literal("StartInstance"),
+    Literal("RebootInstance"),
+    Literal("OpenInstancePublicPorts"),
+    Literal("PutInstancePublicPorts"),
+    Literal("CloseInstancePublicPorts"),
+    Literal("AllocateStaticIp"),
+    Literal("ReleaseStaticIp"),
+    Literal("AttachStaticIp"),
+    Literal("DetachStaticIp"),
+    Literal("UpdateDomainEntry"),
+    Literal("DeleteDomainEntry"),
+    Literal("CreateDomain"),
+    Literal("DeleteDomain"),
+    Literal("CreateInstanceSnapshot"),
+    Literal("DeleteInstanceSnapshot"),
+    Literal("CreateInstancesFromSnapshot"),
+    Literal("CreateLoadBalancer"),
+    Literal("DeleteLoadBalancer"),
+    Literal("AttachInstancesToLoadBalancer"),
+    Literal("DetachInstancesFromLoadBalancer"),
+    Literal("UpdateLoadBalancerAttribute"),
+    Literal("CreateLoadBalancerTlsCertificate"),
+    Literal("DeleteLoadBalancerTlsCertificate"),
+    Literal("AttachLoadBalancerTlsCertificate"),
+    Literal("CreateDisk"),
+    Literal("DeleteDisk"),
+    Literal("AttachDisk"),
+    Literal("DetachDisk"),
+    Literal("CreateDiskSnapshot"),
+    Literal("DeleteDiskSnapshot"),
+    Literal("CreateDiskFromSnapshot"),
+    Literal("CreateRelationalDatabase"),
+    Literal("UpdateRelationalDatabase"),
+    Literal("DeleteRelationalDatabase"),
+    Literal("CreateRelationalDatabaseFromSnapshot"),
+    Literal("CreateRelationalDatabaseSnapshot"),
+    Literal("DeleteRelationalDatabaseSnapshot"),
+    Literal("UpdateRelationalDatabaseParameters"),
+    Literal("StartRelationalDatabase"),
+    Literal("RebootRelationalDatabase"),
+    Literal("StopRelationalDatabase"),
+    Literal("EnableAddOn"),
+    Literal("DisableAddOn"),
+    Literal("PutAlarm"),
+    Literal("GetAlarms"),
+    Literal("DeleteAlarm"),
+    Literal("TestAlarm"),
+    Literal("CreateContactMethod"),
+    Literal("GetContactMethods"),
+    Literal("SendContactMethodVerification"),
+    Literal("DeleteContactMethod"),
+    Literal("CreateDistribution"),
+    Literal("UpdateDistribution"),
+    Literal("DeleteDistribution"),
+    Literal("ResetDistributionCache"),
+    Literal("AttachCertificateToDistribution"),
+    Literal("DetachCertificateFromDistribution"),
+    Literal("UpdateDistributionBundle"),
+    Literal("SetIpAddressType"),
+    Literal("CreateCertificate"),
+    Literal("DeleteCertificate"),
+    Literal("CreateContainerService"),
+    Literal("UpdateContainerService"),
+    Literal("DeleteContainerService"),
+    Literal("CreateContainerServiceDeployment"),
+    Literal("CreateContainerServiceRegistryLogin"),
+    Literal("RegisterContainerImage"),
+    Literal("DeleteContainerImage"),
+    Literal("CreateBucket"),
+    Literal("DeleteBucket"),
+    Literal("CreateBucketAccessKey"),
+    Literal("DeleteBucketAccessKey"),
+    Literal("UpdateBucketBundle"),
+    Literal("UpdateBucket"),
+    Literal("SetResourceAccessForBucket"),
+    Literal("UpdateInstanceMetadataOptions"),
+    Literal("StartGUISession"),
+    Literal("StopGUISession"),
+    Literal("SetupInstanceHttps"),
+    Literal("GetProfile"),
+    Literal("CreateSubdomain"),
+    Literal("UpdateSubdomainAssociation"),
+    Literal("DeleteSubdomain"),
   ]).annotate({ identifier: "OperationType" }),
 );
 
-export type OperationType = typeof OperationType.Type;
+export type OperationType =
+  | "DeleteKnownHostKeys"
+  | "DeleteInstance"
+  | "CreateInstance"
+  | "StopInstance"
+  | "StartInstance"
+  | "RebootInstance"
+  | "OpenInstancePublicPorts"
+  | "PutInstancePublicPorts"
+  | "CloseInstancePublicPorts"
+  | "AllocateStaticIp"
+  | "ReleaseStaticIp"
+  | "AttachStaticIp"
+  | "DetachStaticIp"
+  | "UpdateDomainEntry"
+  | "DeleteDomainEntry"
+  | "CreateDomain"
+  | "DeleteDomain"
+  | "CreateInstanceSnapshot"
+  | "DeleteInstanceSnapshot"
+  | "CreateInstancesFromSnapshot"
+  | "CreateLoadBalancer"
+  | "DeleteLoadBalancer"
+  | "AttachInstancesToLoadBalancer"
+  | "DetachInstancesFromLoadBalancer"
+  | "UpdateLoadBalancerAttribute"
+  | "CreateLoadBalancerTlsCertificate"
+  | "DeleteLoadBalancerTlsCertificate"
+  | "AttachLoadBalancerTlsCertificate"
+  | "CreateDisk"
+  | "DeleteDisk"
+  | "AttachDisk"
+  | "DetachDisk"
+  | "CreateDiskSnapshot"
+  | "DeleteDiskSnapshot"
+  | "CreateDiskFromSnapshot"
+  | "CreateRelationalDatabase"
+  | "UpdateRelationalDatabase"
+  | "DeleteRelationalDatabase"
+  | "CreateRelationalDatabaseFromSnapshot"
+  | "CreateRelationalDatabaseSnapshot"
+  | "DeleteRelationalDatabaseSnapshot"
+  | "UpdateRelationalDatabaseParameters"
+  | "StartRelationalDatabase"
+  | "RebootRelationalDatabase"
+  | "StopRelationalDatabase"
+  | "EnableAddOn"
+  | "DisableAddOn"
+  | "PutAlarm"
+  | "GetAlarms"
+  | "DeleteAlarm"
+  | "TestAlarm"
+  | "CreateContactMethod"
+  | "GetContactMethods"
+  | "SendContactMethodVerification"
+  | "DeleteContactMethod"
+  | "CreateDistribution"
+  | "UpdateDistribution"
+  | "DeleteDistribution"
+  | "ResetDistributionCache"
+  | "AttachCertificateToDistribution"
+  | "DetachCertificateFromDistribution"
+  | "UpdateDistributionBundle"
+  | "SetIpAddressType"
+  | "CreateCertificate"
+  | "DeleteCertificate"
+  | "CreateContainerService"
+  | "UpdateContainerService"
+  | "DeleteContainerService"
+  | "CreateContainerServiceDeployment"
+  | "CreateContainerServiceRegistryLogin"
+  | "RegisterContainerImage"
+  | "DeleteContainerImage"
+  | "CreateBucket"
+  | "DeleteBucket"
+  | "CreateBucketAccessKey"
+  | "DeleteBucketAccessKey"
+  | "UpdateBucketBundle"
+  | "UpdateBucket"
+  | "SetResourceAccessForBucket"
+  | "UpdateInstanceMetadataOptions"
+  | "StartGUISession"
+  | "StopGUISession"
+  | "SetupInstanceHttps"
+  | "GetProfile"
+  | "CreateSubdomain"
+  | "UpdateSubdomainAssociation"
+  | "DeleteSubdomain";
 
 export const OperationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("NotStarted"),
-    Schema_Literal("Started"),
-    Schema_Literal("Failed"),
-    Schema_Literal("Completed"),
-    Schema_Literal("Succeeded"),
+  Union([
+    Literal("NotStarted"),
+    Literal("Started"),
+    Literal("Failed"),
+    Literal("Completed"),
+    Literal("Succeeded"),
   ]).annotate({ identifier: "OperationStatus" }),
 );
 
-export type OperationStatus = typeof OperationStatus.Type;
+export type OperationStatus =
+  | "NotStarted"
+  | "Started"
+  | "Failed"
+  | "Completed"
+  | "Succeeded";
 
 export const NetworkProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("tcp"),
-    Schema_Literal("all"),
-    Schema_Literal("udp"),
-    Schema_Literal("icmp"),
-    Schema_Literal("icmpv6"),
+  Union([
+    Literal("tcp"),
+    Literal("all"),
+    Literal("udp"),
+    Literal("icmp"),
+    Literal("icmpv6"),
   ]).annotate({ identifier: "NetworkProtocol" }),
 );
 
-export type NetworkProtocol = typeof NetworkProtocol.Type;
+export type NetworkProtocol = "tcp" | "all" | "udp" | "icmp" | "icmpv6";
 
 export const IAMAccessKeyId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(20),
+    isMinCodePoints(20),
+    isMaxCodePoints(20),
     schemaPattern_10.annotate({ identifier: "IAMAccessKeyId" }),
   ),
 );
 
-export type IAMAccessKeyId = typeof IAMAccessKeyId.Type;
-
-export const StatusType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("Active"), Schema_Literal("Inactive")]).annotate(
-    { identifier: "StatusType" },
-  ),
-);
-
-export type StatusType = typeof StatusType.Type;
-
-export const AccessKeyLastUsed = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    lastUsedDate: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    ),
-    region: Schema_optionalKey(Schema_String),
-    serviceName: Schema_optionalKey(Schema_String),
-  }).annotate({ identifier: "AccessKeyLastUsed" }),
-);
-
-export type AccessKeyLastUsed = typeof AccessKeyLastUsed.Type;
-
-export const PortInfoSourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DEFAULT"),
-    Schema_Literal("INSTANCE"),
-    Schema_Literal("NONE"),
-    Schema_Literal("CLOSED"),
-  ]).annotate({ identifier: "PortInfoSourceType" }),
-);
-
-export type PortInfoSourceType = typeof PortInfoSourceType.Type;
-
-export const ContainerServiceECRImagePullerRoleRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      isActive: Schema_optionalKey(Schema_Boolean),
-    }).annotate({ identifier: "ContainerServiceECRImagePullerRoleRequest" }),
-  );
-
-export type ContainerServiceECRImagePullerRoleRequest =
-  typeof ContainerServiceECRImagePullerRoleRequest.Type;
-
-export const ContainerServiceState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PENDING"),
-    Schema_Literal("READY"),
-    Schema_Literal("RUNNING"),
-    Schema_Literal("UPDATING"),
-    Schema_Literal("DELETING"),
-    Schema_Literal("DISABLED"),
-    Schema_Literal("DEPLOYING"),
-  ]).annotate({ identifier: "ContainerServiceState" }),
-);
-
-export type ContainerServiceState = typeof ContainerServiceState.Type;
-
-export const ContainerServiceHealthCheckConfig =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      healthyThreshold: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-      ),
-      unhealthyThreshold: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-      ),
-      timeoutSeconds: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-      ),
-      intervalSeconds: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-      ),
-      path: Schema_optionalKey(Schema_String),
-      successCodes: Schema_optionalKey(Schema_String),
-    }).annotate({ identifier: "ContainerServiceHealthCheckConfig" }),
-  );
-
-export type ContainerServiceHealthCheckConfig =
-  typeof ContainerServiceHealthCheckConfig.Type;
-
-export const StopInstanceOnIdleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    threshold: Schema_optionalKey(Schema_String),
-    duration: Schema_optionalKey(Schema_String),
-  }).annotate({ identifier: "StopInstanceOnIdleRequest" }),
-);
-
-export type StopInstanceOnIdleRequest = typeof StopInstanceOnIdleRequest.Type;
-
-export const OriginProtocolPolicyEnum = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("http-only"),
-    Schema_Literal("https-only"),
-  ]).annotate({ identifier: "OriginProtocolPolicyEnum" }),
-);
-
-export type OriginProtocolPolicyEnum = typeof OriginProtocolPolicyEnum.Type;
-
-export const OriginIpAddressTypeEnum = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ipv4"),
-    Schema_Literal("ipv6"),
-    Schema_Literal("dualstack"),
-  ]).annotate({ identifier: "OriginIpAddressTypeEnum" }),
-);
-
-export type OriginIpAddressTypeEnum = typeof OriginIpAddressTypeEnum.Type;
-
-export const BehaviorEnum = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("dont-cache"),
-    Schema_Literal("cache"),
-  ]).annotate({ identifier: "BehaviorEnum" }),
-);
-
-export type BehaviorEnum = typeof BehaviorEnum.Type;
-
-export const QueryStringObject = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    option: Schema_optionalKey(Schema_Boolean),
-    queryStringsAllowList: Schema_optionalKey(Schema_Array(Schema_String)),
-  }).annotate({ identifier: "QueryStringObject" }),
-);
-
-export type QueryStringObject = typeof QueryStringObject.Type;
-
-export const DomainEntryOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
-      identifier: "DomainEntryOptions",
-      expected: "an object with property names matching the schema",
-    }),
-  ),
-);
-
-export type DomainEntryOptions = typeof DomainEntryOptions.Type;
+export type IAMAccessKeyId = typeof Schema_String.Type;
 
 export const SensitiveNonEmptyString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
@@ -1404,216 +1765,427 @@ export const SensitiveNonEmptyString = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-export type SensitiveNonEmptyString = typeof SensitiveNonEmptyString.Type;
+export type SensitiveNonEmptyString = typeof Schema_String.Type;
+
+export const StatusType = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("Active"), Literal("Inactive")]).annotate({
+    identifier: "StatusType",
+  }),
+);
+
+export type StatusType = "Active" | "Inactive";
+
+export const AccessKeyLastUsed = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    lastUsedDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    region: optionalKey(Schema_String),
+    serviceName: optionalKey(Schema_String),
+  }).annotate({ identifier: "AccessKeyLastUsed" }),
+);
+
+export type AccessKeyLastUsed = {
+  readonly lastUsedDate?: typeof Schema_Number.Type;
+  readonly region?: typeof Schema_String.Type;
+  readonly serviceName?: typeof Schema_String.Type;
+};
+
+export const PortInfoSourceType = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("DEFAULT"),
+    Literal("INSTANCE"),
+    Literal("NONE"),
+    Literal("CLOSED"),
+  ]).annotate({ identifier: "PortInfoSourceType" }),
+);
+
+export type PortInfoSourceType = "DEFAULT" | "INSTANCE" | "NONE" | "CLOSED";
+
+export const ContainerServiceECRImagePullerRoleRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      isActive: optionalKey(Schema_Boolean),
+    }).annotate({ identifier: "ContainerServiceECRImagePullerRoleRequest" }),
+  );
+
+export type ContainerServiceECRImagePullerRoleRequest = {
+  readonly isActive?: typeof Schema_Boolean.Type;
+};
+
+export const ContainerServiceState = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("PENDING"),
+    Literal("READY"),
+    Literal("RUNNING"),
+    Literal("UPDATING"),
+    Literal("DELETING"),
+    Literal("DISABLED"),
+    Literal("DEPLOYING"),
+  ]).annotate({ identifier: "ContainerServiceState" }),
+);
+
+export type ContainerServiceState =
+  | "PENDING"
+  | "READY"
+  | "RUNNING"
+  | "UPDATING"
+  | "DELETING"
+  | "DISABLED"
+  | "DEPLOYING";
+
+export const ContainerServiceHealthCheckConfig =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      healthyThreshold: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      ),
+      unhealthyThreshold: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      ),
+      timeoutSeconds: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      ),
+      intervalSeconds: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      ),
+      path: optionalKey(Schema_String),
+      successCodes: optionalKey(Schema_String),
+    }).annotate({ identifier: "ContainerServiceHealthCheckConfig" }),
+  );
+
+export type ContainerServiceHealthCheckConfig = {
+  readonly healthyThreshold?: typeof Schema_Number.Type;
+  readonly unhealthyThreshold?: typeof Schema_Number.Type;
+  readonly timeoutSeconds?: typeof Schema_Number.Type;
+  readonly intervalSeconds?: typeof Schema_Number.Type;
+  readonly path?: typeof Schema_String.Type;
+  readonly successCodes?: typeof Schema_String.Type;
+};
+
+export const StopInstanceOnIdleRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    threshold: optionalKey(Schema_String),
+    duration: optionalKey(Schema_String),
+  }).annotate({ identifier: "StopInstanceOnIdleRequest" }),
+);
+
+export type StopInstanceOnIdleRequest = {
+  readonly threshold?: typeof Schema_String.Type;
+  readonly duration?: typeof Schema_String.Type;
+};
+
+export const OriginProtocolPolicyEnum = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("http-only"), Literal("https-only")]).annotate({
+    identifier: "OriginProtocolPolicyEnum",
+  }),
+);
+
+export type OriginProtocolPolicyEnum = "http-only" | "https-only";
+
+export const OriginIpAddressTypeEnum = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ipv4"), Literal("ipv6"), Literal("dualstack")]).annotate({
+    identifier: "OriginIpAddressTypeEnum",
+  }),
+);
+
+export type OriginIpAddressTypeEnum = "ipv4" | "ipv6" | "dualstack";
+
+export const BehaviorEnum = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("dont-cache"), Literal("cache")]).annotate({
+    identifier: "BehaviorEnum",
+  }),
+);
+
+export type BehaviorEnum = "dont-cache" | "cache";
+
+export const QueryStringObject = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    option: optionalKey(Schema_Boolean),
+    queryStringsAllowList: optionalKey(Schema_Array(Schema_String)),
+  }).annotate({ identifier: "QueryStringObject" }),
+);
+
+export type QueryStringObject = {
+  readonly option?: typeof Schema_Boolean.Type;
+  readonly queryStringsAllowList?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const DomainEntryOptions = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
+      identifier: "DomainEntryOptions",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type DomainEntryOptions = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
+
+export const SubdomainState = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("CREATING"),
+    Literal("CREATE_FAILED"),
+    Literal("UNATTACHED"),
+    Literal("ATTACHING"),
+    Literal("ATTACHED"),
+    Literal("DETACHING"),
+    Literal("TRANSFERRING"),
+    Literal("IMPLICIT"),
+  ]).annotate({ identifier: "SubdomainState" }),
+);
+
+export type SubdomainState =
+  | "CREATING"
+  | "CREATE_FAILED"
+  | "UNATTACHED"
+  | "ATTACHING"
+  | "ATTACHED"
+  | "DETACHING"
+  | "TRANSFERRING"
+  | "IMPLICIT";
 
 export const AutoSnapshotStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Success"),
-    Schema_Literal("Failed"),
-    Schema_Literal("InProgress"),
-    Schema_Literal("NotFound"),
+  Union([
+    Literal("Success"),
+    Literal("Failed"),
+    Literal("InProgress"),
+    Literal("NotFound"),
   ]).annotate({ identifier: "AutoSnapshotStatus" }),
 );
 
-export type AutoSnapshotStatus = typeof AutoSnapshotStatus.Type;
+export type AutoSnapshotStatus =
+  | "Success"
+  | "Failed"
+  | "InProgress"
+  | "NotFound";
 
 export const AttachedDisk = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    path: Schema_optionalKey(Schema_String),
-    sizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    path: optionalKey(Schema_String),
+    sizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "AttachedDisk" }),
 );
 
-export type AttachedDisk = typeof AttachedDisk.Type;
+export type AttachedDisk = {
+  readonly path?: typeof Schema_String.Type;
+  readonly sizeInGb?: typeof Schema_Number.Type;
+};
 
 export const BlueprintType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("os"), Schema_Literal("app")]).annotate({
+  Union([Literal("os"), Literal("app")]).annotate({
     identifier: "BlueprintType",
   }),
 );
 
-export type BlueprintType = typeof BlueprintType.Type;
+export type BlueprintType = "os" | "app";
 
 export const InstancePlatform = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("LINUX_UNIX"),
-    Schema_Literal("WINDOWS"),
-  ]).annotate({ identifier: "InstancePlatform" }),
+  Union([Literal("LINUX_UNIX"), Literal("WINDOWS")]).annotate({
+    identifier: "InstancePlatform",
+  }),
 );
 
-export type InstancePlatform = typeof InstancePlatform.Type;
+export type InstancePlatform = "LINUX_UNIX" | "WINDOWS";
 
 export const AccountLevelBpaSyncStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("InSync"),
-    Schema_Literal("Failed"),
-    Schema_Literal("NeverSynced"),
-    Schema_Literal("Defaulted"),
+  Union([
+    Literal("InSync"),
+    Literal("Failed"),
+    Literal("NeverSynced"),
+    Literal("Defaulted"),
   ]).annotate({ identifier: "AccountLevelBpaSyncStatus" }),
 );
 
-export type AccountLevelBpaSyncStatus = typeof AccountLevelBpaSyncStatus.Type;
+export type AccountLevelBpaSyncStatus =
+  | "InSync"
+  | "Failed"
+  | "NeverSynced"
+  | "Defaulted";
 
 export const BPAStatusMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DEFAULTED_FOR_SLR_MISSING"),
-    Schema_Literal("SYNC_ON_HOLD"),
-    Schema_Literal("DEFAULTED_FOR_SLR_MISSING_ON_HOLD"),
-    Schema_Literal("Unknown"),
+  Union([
+    Literal("DEFAULTED_FOR_SLR_MISSING"),
+    Literal("SYNC_ON_HOLD"),
+    Literal("DEFAULTED_FOR_SLR_MISSING_ON_HOLD"),
+    Literal("Unknown"),
   ]).annotate({ identifier: "BPAStatusMessage" }),
 );
 
-export type BPAStatusMessage = typeof BPAStatusMessage.Type;
+export type BPAStatusMessage =
+  | "DEFAULTED_FOR_SLR_MISSING"
+  | "SYNC_ON_HOLD"
+  | "DEFAULTED_FOR_SLR_MISSING_ON_HOLD"
+  | "Unknown";
 
 export const RecordState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Started"),
-    Schema_Literal("Succeeded"),
-    Schema_Literal("Failed"),
-  ]).annotate({ identifier: "RecordState" }),
+  Union([Literal("Started"), Literal("Succeeded"), Literal("Failed")]).annotate(
+    { identifier: "RecordState" },
+  ),
 );
 
-export type RecordState = typeof RecordState.Type;
+export type RecordState = "Started" | "Succeeded" | "Failed";
 
 export const ContactMethodStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PendingVerification"),
-    Schema_Literal("Valid"),
-    Schema_Literal("Invalid"),
+  Union([
+    Literal("PendingVerification"),
+    Literal("Valid"),
+    Literal("Invalid"),
   ]).annotate({ identifier: "ContactMethodStatus" }),
 );
 
-export type ContactMethodStatus = typeof ContactMethodStatus.Type;
+export type ContactMethodStatus = "PendingVerification" | "Valid" | "Invalid";
 
 export const ContainerServiceDeploymentState = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("ACTIVATING"),
-      Schema_Literal("ACTIVE"),
-      Schema_Literal("INACTIVE"),
-      Schema_Literal("FAILED"),
+    Union([
+      Literal("ACTIVATING"),
+      Literal("ACTIVE"),
+      Literal("INACTIVE"),
+      Literal("FAILED"),
     ]).annotate({ identifier: "ContainerServiceDeploymentState" }),
 );
 
 export type ContainerServiceDeploymentState =
-  typeof ContainerServiceDeploymentState.Type;
+  | "ACTIVATING"
+  | "ACTIVE"
+  | "INACTIVE"
+  | "FAILED";
 
 export const DiskState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("pending"),
-    Schema_Literal("error"),
-    Schema_Literal("available"),
-    Schema_Literal("in-use"),
-    Schema_Literal("unknown"),
+  Union([
+    Literal("pending"),
+    Literal("error"),
+    Literal("available"),
+    Literal("in-use"),
+    Literal("unknown"),
   ]).annotate({ identifier: "DiskState" }),
 );
 
-export type DiskState = typeof DiskState.Type;
+export type DiskState =
+  | "pending"
+  | "error"
+  | "available"
+  | "in-use"
+  | "unknown";
 
 export const AutoMountStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Failed"),
-    Schema_Literal("Pending"),
-    Schema_Literal("Mounted"),
-    Schema_Literal("NotMounted"),
+  Union([
+    Literal("Failed"),
+    Literal("Pending"),
+    Literal("Mounted"),
+    Literal("NotMounted"),
   ]).annotate({ identifier: "AutoMountStatus" }),
 );
 
-export type AutoMountStatus = typeof AutoMountStatus.Type;
+export type AutoMountStatus = "Failed" | "Pending" | "Mounted" | "NotMounted";
 
 export const DiskSnapshotState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("pending"),
-    Schema_Literal("completed"),
-    Schema_Literal("error"),
-    Schema_Literal("unknown"),
+  Union([
+    Literal("pending"),
+    Literal("completed"),
+    Literal("error"),
+    Literal("unknown"),
   ]).annotate({ identifier: "DiskSnapshotState" }),
 );
 
-export type DiskSnapshotState = typeof DiskSnapshotState.Type;
+export type DiskSnapshotState = "pending" | "completed" | "error" | "unknown";
 
 export const IpAddress = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(schemaPattern_11.annotate({ identifier: "IpAddress" })),
 );
 
-export type IpAddress = typeof IpAddress.Type;
+export type IpAddress = typeof Schema_String.Type;
 
 export const Ipv6Address = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(schemaPattern_12.annotate({ identifier: "Ipv6Address" })),
 );
 
-export type Ipv6Address = typeof Ipv6Address.Type;
+export type Ipv6Address = typeof Schema_String.Type;
 
 export const HostKeyAttributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    algorithm: Schema_optionalKey(Schema_String),
-    publicKey: Schema_optionalKey(Schema_String),
-    witnessedAt: Schema_optionalKey(
+  Struct({
+    algorithm: optionalKey(Schema_String),
+    publicKey: optionalKey(Schema_String),
+    witnessedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    fingerprintSHA1: Schema_optionalKey(Schema_String),
-    fingerprintSHA256: Schema_optionalKey(Schema_String),
-    notValidBefore: Schema_optionalKey(
+    fingerprintSHA1: optionalKey(Schema_String),
+    fingerprintSHA256: optionalKey(Schema_String),
+    notValidBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    notValidAfter: Schema_optionalKey(
+    notValidAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "HostKeyAttributes" }),
 );
 
-export type HostKeyAttributes = typeof HostKeyAttributes.Type;
+export type HostKeyAttributes = {
+  readonly algorithm?: typeof Schema_String.Type;
+  readonly publicKey?: typeof Schema_String.Type;
+  readonly witnessedAt?: typeof Schema_Number.Type;
+  readonly fingerprintSHA1?: typeof Schema_String.Type;
+  readonly fingerprintSHA256?: typeof Schema_String.Type;
+  readonly notValidBefore?: typeof Schema_Number.Type;
+  readonly notValidAfter?: typeof Schema_Number.Type;
+};
 
 export const PortState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("open"), Schema_Literal("closed")]).annotate({
+  Union([Literal("open"), Literal("closed")]).annotate({
     identifier: "PortState",
   }),
 );
 
-export type PortState = typeof PortState.Type;
+export type PortState = "open" | "closed";
 
 export const InstanceSnapshotState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("pending"),
-    Schema_Literal("error"),
-    Schema_Literal("available"),
-  ]).annotate({ identifier: "InstanceSnapshotState" }),
+  Union([Literal("pending"), Literal("error"), Literal("available")]).annotate({
+    identifier: "InstanceSnapshotState",
+  }),
 );
 
-export type InstanceSnapshotState = typeof InstanceSnapshotState.Type;
+export type InstanceSnapshotState = "pending" | "error" | "available";
 
 export const LoadBalancerState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("active"),
-    Schema_Literal("provisioning"),
-    Schema_Literal("active_impaired"),
-    Schema_Literal("failed"),
-    Schema_Literal("unknown"),
+  Union([
+    Literal("active"),
+    Literal("provisioning"),
+    Literal("active_impaired"),
+    Literal("failed"),
+    Literal("unknown"),
   ]).annotate({ identifier: "LoadBalancerState" }),
 );
 
-export type LoadBalancerState = typeof LoadBalancerState.Type;
+export type LoadBalancerState =
+  | "active"
+  | "provisioning"
+  | "active_impaired"
+  | "failed"
+  | "unknown";
 
 export const LoadBalancerProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("HTTP_HTTPS"), Schema_Literal("HTTP")]).annotate(
-    { identifier: "LoadBalancerProtocol" },
-  ),
+  Union([Literal("HTTP_HTTPS"), Literal("HTTP")]).annotate({
+    identifier: "LoadBalancerProtocol",
+  }),
 );
 
-export type LoadBalancerProtocol = typeof LoadBalancerProtocol.Type;
+export type LoadBalancerProtocol = "HTTP_HTTPS" | "HTTP";
 
 export const LoadBalancerConfigurationOptions =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(Schema_String, Schema_String).check(
-      Schema_isPropertyNames(
-        Schema_Union([
-          Schema_Literal("HealthCheckPath"),
-          Schema_Literal("SessionStickinessEnabled"),
-          Schema_Literal("SessionStickiness_LB_CookieDurationSeconds"),
-          Schema_Literal("HttpsRedirectionEnabled"),
-          Schema_Literal("TlsPolicyName"),
+      isPropertyNames(
+        Union([
+          Literal("HealthCheckPath"),
+          Literal("SessionStickinessEnabled"),
+          Literal("SessionStickiness_LB_CookieDurationSeconds"),
+          Literal("HttpsRedirectionEnabled"),
+          Literal("TlsPolicyName"),
         ]),
       ).annotate({
         identifier: "LoadBalancerConfigurationOptions",
@@ -1622,378 +2194,476 @@ export const LoadBalancerConfigurationOptions =
     ),
   );
 
-export type LoadBalancerConfigurationOptions =
-  typeof LoadBalancerConfigurationOptions.Type;
+export type LoadBalancerConfigurationOptions = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
 
 export const LoadBalancerTlsCertificateStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("PENDING_VALIDATION"),
-      Schema_Literal("ISSUED"),
-      Schema_Literal("INACTIVE"),
-      Schema_Literal("EXPIRED"),
-      Schema_Literal("VALIDATION_TIMED_OUT"),
-      Schema_Literal("REVOKED"),
-      Schema_Literal("FAILED"),
-      Schema_Literal("UNKNOWN"),
+    Union([
+      Literal("PENDING_VALIDATION"),
+      Literal("ISSUED"),
+      Literal("INACTIVE"),
+      Literal("EXPIRED"),
+      Literal("VALIDATION_TIMED_OUT"),
+      Literal("REVOKED"),
+      Literal("FAILED"),
+      Literal("UNKNOWN"),
     ]).annotate({ identifier: "LoadBalancerTlsCertificateStatus" }),
   );
 
 export type LoadBalancerTlsCertificateStatus =
-  typeof LoadBalancerTlsCertificateStatus.Type;
+  | "PENDING_VALIDATION"
+  | "ISSUED"
+  | "INACTIVE"
+  | "EXPIRED"
+  | "VALIDATION_TIMED_OUT"
+  | "REVOKED"
+  | "FAILED"
+  | "UNKNOWN";
 
 export const LoadBalancerTlsCertificateFailureReason =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("NO_AVAILABLE_CONTACTS"),
-      Schema_Literal("ADDITIONAL_VERIFICATION_REQUIRED"),
-      Schema_Literal("DOMAIN_NOT_ALLOWED"),
-      Schema_Literal("INVALID_PUBLIC_DOMAIN"),
-      Schema_Literal("OTHER"),
+    Union([
+      Literal("NO_AVAILABLE_CONTACTS"),
+      Literal("ADDITIONAL_VERIFICATION_REQUIRED"),
+      Literal("DOMAIN_NOT_ALLOWED"),
+      Literal("INVALID_PUBLIC_DOMAIN"),
+      Literal("OTHER"),
     ]).annotate({ identifier: "LoadBalancerTlsCertificateFailureReason" }),
   );
 
 export type LoadBalancerTlsCertificateFailureReason =
-  typeof LoadBalancerTlsCertificateFailureReason.Type;
+  | "NO_AVAILABLE_CONTACTS"
+  | "ADDITIONAL_VERIFICATION_REQUIRED"
+  | "DOMAIN_NOT_ALLOWED"
+  | "INVALID_PUBLIC_DOMAIN"
+  | "OTHER";
 
 export const LoadBalancerTlsCertificateRevocationReason =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("UNSPECIFIED"),
-      Schema_Literal("KEY_COMPROMISE"),
-      Schema_Literal("CA_COMPROMISE"),
-      Schema_Literal("AFFILIATION_CHANGED"),
-      Schema_Literal("SUPERCEDED"),
-      Schema_Literal("CESSATION_OF_OPERATION"),
-      Schema_Literal("CERTIFICATE_HOLD"),
-      Schema_Literal("REMOVE_FROM_CRL"),
-      Schema_Literal("PRIVILEGE_WITHDRAWN"),
-      Schema_Literal("A_A_COMPROMISE"),
+    Union([
+      Literal("UNSPECIFIED"),
+      Literal("KEY_COMPROMISE"),
+      Literal("CA_COMPROMISE"),
+      Literal("AFFILIATION_CHANGED"),
+      Literal("SUPERCEDED"),
+      Literal("CESSATION_OF_OPERATION"),
+      Literal("CERTIFICATE_HOLD"),
+      Literal("REMOVE_FROM_CRL"),
+      Literal("PRIVILEGE_WITHDRAWN"),
+      Literal("A_A_COMPROMISE"),
     ]).annotate({ identifier: "LoadBalancerTlsCertificateRevocationReason" }),
   );
 
 export type LoadBalancerTlsCertificateRevocationReason =
-  typeof LoadBalancerTlsCertificateRevocationReason.Type;
+  | "UNSPECIFIED"
+  | "KEY_COMPROMISE"
+  | "CA_COMPROMISE"
+  | "AFFILIATION_CHANGED"
+  | "SUPERCEDED"
+  | "CESSATION_OF_OPERATION"
+  | "CERTIFICATE_HOLD"
+  | "REMOVE_FROM_CRL"
+  | "PRIVILEGE_WITHDRAWN"
+  | "A_A_COMPROMISE";
 
 export const TierName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Essential"),
-    Schema_Literal("Growth"),
-    Schema_Literal("Accelerate"),
-    Schema_Literal("Premier"),
+  Union([
+    Literal("Essential"),
+    Literal("Growth"),
+    Literal("Accelerate"),
+    Literal("Premier"),
   ]).annotate({ identifier: "TierName" }),
 );
 
-export type TierName = typeof TierName.Type;
+export type TierName = "Essential" | "Growth" | "Accelerate" | "Premier";
 
 export const PartnerStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Active"),
-    Schema_Literal("Suspended"),
-  ]).annotate({ identifier: "PartnerStatus" }),
+  Union([Literal("Active"), Literal("Suspended")]).annotate({
+    identifier: "PartnerStatus",
+  }),
 );
 
-export type PartnerStatus = typeof PartnerStatus.Type;
+export type PartnerStatus = "Active" | "Suspended";
 
 export const RelationalDatabaseHardware = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cpuCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    cpuCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    diskSizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    diskSizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ramSizeInGb: Schema_optionalKey(
+    ramSizeInGb: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "RelationalDatabaseHardware" }),
 );
 
-export type RelationalDatabaseHardware = typeof RelationalDatabaseHardware.Type;
+export type RelationalDatabaseHardware = {
+  readonly cpuCount?: typeof Schema_Number.Type;
+  readonly diskSizeInGb?: typeof Schema_Number.Type;
+  readonly ramSizeInGb?: typeof Schema_Number.Type;
+};
 
 export const PendingModifiedRelationalDatabaseValues =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      masterUserPassword: Schema_optionalKey(Schema_String),
-      engineVersion: Schema_optionalKey(Schema_String),
-      backupRetentionEnabled: Schema_optionalKey(Schema_Boolean),
+    Struct({
+      masterUserPassword: optionalKey(
+        Schema_String.annotate({ format: "password" }),
+      ),
+      engineVersion: optionalKey(Schema_String),
+      backupRetentionEnabled: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "PendingModifiedRelationalDatabaseValues" }),
   );
 
-export type PendingModifiedRelationalDatabaseValues =
-  typeof PendingModifiedRelationalDatabaseValues.Type;
+export type PendingModifiedRelationalDatabaseValues = {
+  readonly masterUserPassword?: typeof Schema_String.Type;
+  readonly engineVersion?: typeof Schema_String.Type;
+  readonly backupRetentionEnabled?: typeof Schema_Boolean.Type;
+};
 
 export const RelationalDatabaseEngine = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("mysql").annotate({ identifier: "RelationalDatabaseEngine" }),
+  Literal("mysql").annotate({ identifier: "RelationalDatabaseEngine" }),
 );
 
-export type RelationalDatabaseEngine = typeof RelationalDatabaseEngine.Type;
+export type RelationalDatabaseEngine = "mysql";
 
 export const SetupStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("succeeded"),
-    Schema_Literal("failed"),
-    Schema_Literal("inProgress"),
+  Union([
+    Literal("succeeded"),
+    Literal("failed"),
+    Literal("inProgress"),
   ]).annotate({ identifier: "SetupStatus" }),
 );
 
-export type SetupStatus = typeof SetupStatus.Type;
+export type SetupStatus = "succeeded" | "failed" | "inProgress";
 
 export const AccessType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("public"), Schema_Literal("private")]).annotate({
+  Union([Literal("public"), Literal("private")]).annotate({
     identifier: "AccessType",
   }),
 );
 
-export type AccessType = typeof AccessType.Type;
+export type AccessType = "public" | "private";
 
 export const BucketAccessLogPrefix = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern_13.annotate({ identifier: "BucketAccessLogPrefix" }),
   ),
 );
 
-export type BucketAccessLogPrefix = typeof BucketAccessLogPrefix.Type;
+export type BucketAccessLogPrefix = typeof Schema_String.Type;
 
 export const ContainerServiceStateDetailCode = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("CREATING_SYSTEM_RESOURCES"),
-      Schema_Literal("CREATING_NETWORK_INFRASTRUCTURE"),
-      Schema_Literal("PROVISIONING_CERTIFICATE"),
-      Schema_Literal("PROVISIONING_SERVICE"),
-      Schema_Literal("CREATING_DEPLOYMENT"),
-      Schema_Literal("EVALUATING_HEALTH_CHECK"),
-      Schema_Literal("ACTIVATING_DEPLOYMENT"),
-      Schema_Literal("CERTIFICATE_LIMIT_EXCEEDED"),
-      Schema_Literal("UNKNOWN_ERROR"),
+    Union([
+      Literal("CREATING_SYSTEM_RESOURCES"),
+      Literal("CREATING_NETWORK_INFRASTRUCTURE"),
+      Literal("PROVISIONING_CERTIFICATE"),
+      Literal("PROVISIONING_SERVICE"),
+      Literal("CREATING_DEPLOYMENT"),
+      Literal("EVALUATING_HEALTH_CHECK"),
+      Literal("ACTIVATING_DEPLOYMENT"),
+      Literal("CERTIFICATE_LIMIT_EXCEEDED"),
+      Literal("UNKNOWN_ERROR"),
     ]).annotate({ identifier: "ContainerServiceStateDetailCode" }),
 );
 
 export type ContainerServiceStateDetailCode =
-  typeof ContainerServiceStateDetailCode.Type;
+  | "CREATING_SYSTEM_RESOURCES"
+  | "CREATING_NETWORK_INFRASTRUCTURE"
+  | "PROVISIONING_CERTIFICATE"
+  | "PROVISIONING_SERVICE"
+  | "CREATING_DEPLOYMENT"
+  | "EVALUATING_HEALTH_CHECK"
+  | "ACTIVATING_DEPLOYMENT"
+  | "CERTIFICATE_LIMIT_EXCEEDED"
+  | "UNKNOWN_ERROR";
 
 export const ContainerServiceECRImagePullerRole =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      isActive: Schema_optionalKey(Schema_Boolean),
-      principalArn: Schema_optionalKey(Schema_String),
+    Struct({
+      isActive: optionalKey(Schema_Boolean),
+      principalArn: optionalKey(Schema_String),
     }).annotate({ identifier: "ContainerServiceECRImagePullerRole" }),
   );
 
-export type ContainerServiceECRImagePullerRole =
-  typeof ContainerServiceECRImagePullerRole.Type;
+export type ContainerServiceECRImagePullerRole = {
+  readonly isActive?: typeof Schema_Boolean.Type;
+  readonly principalArn?: typeof Schema_String.Type;
+};
 
 export const Environment = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "Environment",
       expected: "an object with property names matching the schema",
     }),
   ),
 );
 
-export type Environment = typeof Environment.Type;
+export type Environment = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
 
 export const TimeOfDay = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(schemaPattern_14.annotate({ identifier: "TimeOfDay" })),
 );
 
-export type TimeOfDay = typeof TimeOfDay.Type;
+export type TimeOfDay = typeof Schema_String.Type;
 
 export const ForwardValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("none"),
-    Schema_Literal("allow-list"),
-    Schema_Literal("all"),
-  ]).annotate({ identifier: "ForwardValues" }),
+  Union([Literal("none"), Literal("allow-list"), Literal("all")]).annotate({
+    identifier: "ForwardValues",
+  }),
 );
 
-export type ForwardValues = typeof ForwardValues.Type;
+export type ForwardValues = "none" | "allow-list" | "all";
 
 export const HeaderEnum = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Accept"),
-    Schema_Literal("Accept-Charset"),
-    Schema_Literal("Accept-Datetime"),
-    Schema_Literal("Accept-Encoding"),
-    Schema_Literal("Accept-Language"),
-    Schema_Literal("Authorization"),
-    Schema_Literal("CloudFront-Forwarded-Proto"),
-    Schema_Literal("CloudFront-Is-Desktop-Viewer"),
-    Schema_Literal("CloudFront-Is-Mobile-Viewer"),
-    Schema_Literal("CloudFront-Is-SmartTV-Viewer"),
-    Schema_Literal("CloudFront-Is-Tablet-Viewer"),
-    Schema_Literal("CloudFront-Viewer-Country"),
-    Schema_Literal("Host"),
-    Schema_Literal("Origin"),
-    Schema_Literal("Referer"),
+  Union([
+    Literal("Accept"),
+    Literal("Accept-Charset"),
+    Literal("Accept-Datetime"),
+    Literal("Accept-Encoding"),
+    Literal("Accept-Language"),
+    Literal("Authorization"),
+    Literal("CloudFront-Forwarded-Proto"),
+    Literal("CloudFront-Is-Desktop-Viewer"),
+    Literal("CloudFront-Is-Mobile-Viewer"),
+    Literal("CloudFront-Is-SmartTV-Viewer"),
+    Literal("CloudFront-Is-Tablet-Viewer"),
+    Literal("CloudFront-Viewer-Country"),
+    Literal("Host"),
+    Literal("Origin"),
+    Literal("Referer"),
   ]).annotate({ identifier: "HeaderEnum" }),
 );
 
-export type HeaderEnum = typeof HeaderEnum.Type;
+export type HeaderEnum =
+  | "Accept"
+  | "Accept-Charset"
+  | "Accept-Datetime"
+  | "Accept-Encoding"
+  | "Accept-Language"
+  | "Authorization"
+  | "CloudFront-Forwarded-Proto"
+  | "CloudFront-Is-Desktop-Viewer"
+  | "CloudFront-Is-Mobile-Viewer"
+  | "CloudFront-Is-SmartTV-Viewer"
+  | "CloudFront-Is-Tablet-Viewer"
+  | "CloudFront-Viewer-Country"
+  | "Host"
+  | "Origin"
+  | "Referer";
 
 export const WafPayloadTypeEnum = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("JSON"),
-    Schema_Literal("FORM_ENCODED"),
-  ]).annotate({ identifier: "WafPayloadTypeEnum" }),
+  Union([Literal("JSON"), Literal("FORM_ENCODED")]).annotate({
+    identifier: "WafPayloadTypeEnum",
+  }),
 );
 
-export type WafPayloadTypeEnum = typeof WafPayloadTypeEnum.Type;
+export type WafPayloadTypeEnum = "JSON" | "FORM_ENCODED";
 
 export const WafResponseInspection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    successCodes: Schema_optionalKey(
-      Schema_Array(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-      ),
+  Struct({
+    successCodes: optionalKey(
+      Schema_Array(Schema_Number.annotate({ format: "int32" }).check(isInt())),
     ),
-    failureCodes: Schema_optionalKey(
-      Schema_Array(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-      ),
+    failureCodes: optionalKey(
+      Schema_Array(Schema_Number.annotate({ format: "int32" }).check(isInt())),
     ),
   }).annotate({ identifier: "WafResponseInspection" }),
 );
 
-export type WafResponseInspection = typeof WafResponseInspection.Type;
+export type WafResponseInspection = {
+  readonly successCodes?: ReadonlyArray<typeof Schema_Number.Type>;
+  readonly failureCodes?: ReadonlyArray<typeof Schema_Number.Type>;
+};
 
 export const WafInspectionLevelEnum = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("COMMON"), Schema_Literal("TARGETED")]).annotate(
-    { identifier: "WafInspectionLevelEnum" },
-  ),
+  Union([Literal("COMMON"), Literal("TARGETED")]).annotate({
+    identifier: "WafInspectionLevelEnum",
+  }),
 );
 
-export type WafInspectionLevelEnum = typeof WafInspectionLevelEnum.Type;
+export type WafInspectionLevelEnum = "COMMON" | "TARGETED";
+
+export const LightsailDistributionSubdomainStateEnum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("Creating"),
+      Literal("Attaching"),
+      Literal("Attached"),
+      Literal("Error"),
+    ]).annotate({ identifier: "LightsailDistributionSubdomainStateEnum" }),
+  );
+
+export type LightsailDistributionSubdomainStateEnum =
+  | "Creating"
+  | "Attaching"
+  | "Attached"
+  | "Error";
 
 export const CloudFormationStackRecordSourceType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Literal("ExportSnapshotRecord").annotate({
+    Literal("ExportSnapshotRecord").annotate({
       identifier: "CloudFormationStackRecordSourceType",
     }),
   );
 
-export type CloudFormationStackRecordSourceType =
-  typeof CloudFormationStackRecordSourceType.Type;
+export type CloudFormationStackRecordSourceType = "ExportSnapshotRecord";
 
 export const ExportSnapshotRecordSourceType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("InstanceSnapshot"),
-      Schema_Literal("DiskSnapshot"),
-    ]).annotate({ identifier: "ExportSnapshotRecordSourceType" }),
+    Union([Literal("InstanceSnapshot"), Literal("DiskSnapshot")]).annotate({
+      identifier: "ExportSnapshotRecordSourceType",
+    }),
 );
 
 export type ExportSnapshotRecordSourceType =
-  typeof ExportSnapshotRecordSourceType.Type;
+  | "InstanceSnapshot"
+  | "DiskSnapshot";
 
 export const DiskSnapshotInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    sizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "DiskSnapshotInfo" }),
 );
 
-export type DiskSnapshotInfo = typeof DiskSnapshotInfo.Type;
+export type DiskSnapshotInfo = {
+  readonly sizeInGb?: typeof Schema_Number.Type;
+};
 
 export const MonthlyTransfer = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    gbPerMonthAllocated: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    gbPerMonthAllocated: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "MonthlyTransfer" }),
 );
 
-export type MonthlyTransfer = typeof MonthlyTransfer.Type;
+export type MonthlyTransfer = {
+  readonly gbPerMonthAllocated?: typeof Schema_Number.Type;
+};
 
 export const InstanceMetadataState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("pending"), Schema_Literal("applied")]).annotate(
-    { identifier: "InstanceMetadataState" },
-  ),
+  Union([Literal("pending"), Literal("applied")]).annotate({
+    identifier: "InstanceMetadataState",
+  }),
 );
 
-export type InstanceMetadataState = typeof InstanceMetadataState.Type;
+export type InstanceMetadataState = "pending" | "applied";
 
 export const InstanceHealthStatusValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ok"),
-    Schema_Literal("impaired"),
-    Schema_Literal("initializing"),
-    Schema_Literal("insufficient-data"),
-    Schema_Literal("not-applicable"),
+  Union([
+    Literal("ok"),
+    Literal("impaired"),
+    Literal("initializing"),
+    Literal("insufficient-data"),
+    Literal("not-applicable"),
   ]).annotate({ identifier: "InstanceHealthStatusValue" }),
 );
 
-export type InstanceHealthStatusValue = typeof InstanceHealthStatusValue.Type;
+export type InstanceHealthStatusValue =
+  | "ok"
+  | "impaired"
+  | "initializing"
+  | "insufficient-data"
+  | "not-applicable";
 
 export const InstanceHealthState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("initial"),
-    Schema_Literal("healthy"),
-    Schema_Literal("unhealthy"),
-    Schema_Literal("unused"),
-    Schema_Literal("draining"),
-    Schema_Literal("unavailable"),
+  Union([
+    Literal("initial"),
+    Literal("healthy"),
+    Literal("unhealthy"),
+    Literal("unused"),
+    Literal("draining"),
+    Literal("unavailable"),
   ]).annotate({ identifier: "InstanceHealthState" }),
 );
 
-export type InstanceHealthState = typeof InstanceHealthState.Type;
+export type InstanceHealthState =
+  | "initial"
+  | "healthy"
+  | "unhealthy"
+  | "unused"
+  | "draining"
+  | "unavailable";
 
 export const InstanceHealthReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("Lb.RegistrationInProgress"),
-    Schema_Literal("Lb.InitialHealthChecking"),
-    Schema_Literal("Lb.InternalError"),
-    Schema_Literal("Instance.ResponseCodeMismatch"),
-    Schema_Literal("Instance.Timeout"),
-    Schema_Literal("Instance.FailedHealthChecks"),
-    Schema_Literal("Instance.NotRegistered"),
-    Schema_Literal("Instance.NotInUse"),
-    Schema_Literal("Instance.DeregistrationInProgress"),
-    Schema_Literal("Instance.InvalidState"),
-    Schema_Literal("Instance.IpUnusable"),
+  Union([
+    Literal("Lb.RegistrationInProgress"),
+    Literal("Lb.InitialHealthChecking"),
+    Literal("Lb.InternalError"),
+    Literal("Instance.ResponseCodeMismatch"),
+    Literal("Instance.Timeout"),
+    Literal("Instance.FailedHealthChecks"),
+    Literal("Instance.NotRegistered"),
+    Literal("Instance.NotInUse"),
+    Literal("Instance.DeregistrationInProgress"),
+    Literal("Instance.InvalidState"),
+    Literal("Instance.IpUnusable"),
   ]).annotate({ identifier: "InstanceHealthReason" }),
 );
 
-export type InstanceHealthReason = typeof InstanceHealthReason.Type;
+export type InstanceHealthReason =
+  | "Lb.RegistrationInProgress"
+  | "Lb.InitialHealthChecking"
+  | "Lb.InternalError"
+  | "Instance.ResponseCodeMismatch"
+  | "Instance.Timeout"
+  | "Instance.FailedHealthChecks"
+  | "Instance.NotRegistered"
+  | "Instance.NotInUse"
+  | "Instance.DeregistrationInProgress"
+  | "Instance.InvalidState"
+  | "Instance.IpUnusable";
 
 export const LoadBalancerTlsCertificateDomainStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("PENDING_VALIDATION"),
-      Schema_Literal("FAILED"),
-      Schema_Literal("SUCCESS"),
+    Union([
+      Literal("PENDING_VALIDATION"),
+      Literal("FAILED"),
+      Literal("SUCCESS"),
     ]).annotate({ identifier: "LoadBalancerTlsCertificateDomainStatus" }),
   );
 
 export type LoadBalancerTlsCertificateDomainStatus =
-  typeof LoadBalancerTlsCertificateDomainStatus.Type;
+  | "PENDING_VALIDATION"
+  | "FAILED"
+  | "SUCCESS";
 
 export const LoadBalancerTlsCertificateRenewalStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("PENDING_AUTO_RENEWAL"),
-      Schema_Literal("PENDING_VALIDATION"),
-      Schema_Literal("SUCCESS"),
-      Schema_Literal("FAILED"),
+    Union([
+      Literal("PENDING_AUTO_RENEWAL"),
+      Literal("PENDING_VALIDATION"),
+      Literal("SUCCESS"),
+      Literal("FAILED"),
     ]).annotate({ identifier: "LoadBalancerTlsCertificateRenewalStatus" }),
   );
 
 export type LoadBalancerTlsCertificateRenewalStatus =
-  typeof LoadBalancerTlsCertificateRenewalStatus.Type;
+  | "PENDING_AUTO_RENEWAL"
+  | "PENDING_VALIDATION"
+  | "SUCCESS"
+  | "FAILED";
 
 export const BucketCorsRuleId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "BucketCorsRuleId" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(255).annotate({ identifier: "BucketCorsRuleId" }),
   ),
 );
 
-export type BucketCorsRuleId = typeof BucketCorsRuleId.Type;
+export type BucketCorsRuleId = typeof Schema_String.Type;
 
 export const BucketCorsAllowedMethod = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
@@ -2001,394 +2671,469 @@ export const BucketCorsAllowedMethod = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-export type BucketCorsAllowedMethod = typeof BucketCorsAllowedMethod.Type;
+export type BucketCorsAllowedMethod = typeof Schema_String.Type;
 
 export const ResourceRecord = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(Schema_String),
-    type: Schema_optionalKey(Schema_String),
-    value: Schema_optionalKey(Schema_String),
+  Struct({
+    name: optionalKey(Schema_String),
+    type: optionalKey(Schema_String),
+    value: optionalKey(Schema_String),
   }).annotate({ identifier: "ResourceRecord" }),
 );
 
-export type ResourceRecord = typeof ResourceRecord.Type;
+export type ResourceRecord = {
+  readonly name?: typeof Schema_String.Type;
+  readonly type?: typeof Schema_String.Type;
+  readonly value?: typeof Schema_String.Type;
+};
 
 export const CertificateDomainValidationStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("PENDING_VALIDATION"),
-      Schema_Literal("FAILED"),
-      Schema_Literal("SUCCESS"),
+    Union([
+      Literal("PENDING_VALIDATION"),
+      Literal("FAILED"),
+      Literal("SUCCESS"),
     ]).annotate({ identifier: "CertificateDomainValidationStatus" }),
   );
 
 export type CertificateDomainValidationStatus =
-  typeof CertificateDomainValidationStatus.Type;
+  | "PENDING_VALIDATION"
+  | "FAILED"
+  | "SUCCESS";
 
 export const RenewalStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PendingAutoRenewal"),
-    Schema_Literal("PendingValidation"),
-    Schema_Literal("Success"),
-    Schema_Literal("Failed"),
+  Union([
+    Literal("PendingAutoRenewal"),
+    Literal("PendingValidation"),
+    Literal("Success"),
+    Literal("Failed"),
   ]).annotate({ identifier: "RenewalStatus" }),
 );
 
-export type RenewalStatus = typeof RenewalStatus.Type;
+export type RenewalStatus =
+  | "PendingAutoRenewal"
+  | "PendingValidation"
+  | "Success"
+  | "Failed";
 
 export const ContainerServiceProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("HTTP"),
-    Schema_Literal("HTTPS"),
-    Schema_Literal("TCP"),
-    Schema_Literal("UDP"),
+  Union([
+    Literal("HTTP"),
+    Literal("HTTPS"),
+    Literal("TCP"),
+    Literal("UDP"),
   ]).annotate({ identifier: "ContainerServiceProtocol" }),
 );
 
-export type ContainerServiceProtocol = typeof ContainerServiceProtocol.Type;
+export type ContainerServiceProtocol = "HTTP" | "HTTPS" | "TCP" | "UDP";
 
 export const PricingUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("GB"),
-    Schema_Literal("Hrs"),
-    Schema_Literal("GB-Mo"),
-    Schema_Literal("Bundles"),
-    Schema_Literal("Queries"),
+  Union([
+    Literal("GB"),
+    Literal("Hrs"),
+    Literal("GB-Mo"),
+    Literal("Bundles"),
+    Literal("Queries"),
   ]).annotate({ identifier: "PricingUnit" }),
 );
 
-export type PricingUnit = typeof PricingUnit.Type;
+export type PricingUnit = "GB" | "Hrs" | "GB-Mo" | "Bundles" | "Queries";
 
 export const Currency = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("USD").annotate({ identifier: "Currency" }),
+  Literal("USD").annotate({ identifier: "Currency" }),
 );
 
-export type Currency = typeof Currency.Type;
+export type Currency = "USD";
 
 export const TimePeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    start: Schema_optionalKey(
+  Struct({
+    start: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    end: Schema_optionalKey(
+    end: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "TimePeriod" }),
 );
 
-export type TimePeriod = typeof TimePeriod.Type;
+export type TimePeriod = {
+  readonly start?: typeof Schema_Number.Type;
+  readonly end?: typeof Schema_Number.Type;
+};
 
 export const NameServersUpdateStateCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SUCCEEDED"),
-    Schema_Literal("PENDING"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("STARTED"),
+  Union([
+    Literal("SUCCEEDED"),
+    Literal("PENDING"),
+    Literal("FAILED"),
+    Literal("STARTED"),
   ]).annotate({ identifier: "NameServersUpdateStateCode" }),
 );
 
-export type NameServersUpdateStateCode = typeof NameServersUpdateStateCode.Type;
+export type NameServersUpdateStateCode =
+  | "SUCCEEDED"
+  | "PENDING"
+  | "FAILED"
+  | "STARTED";
 
 export const R53HostedZoneDeletionStateCode = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("SUCCEEDED"),
-      Schema_Literal("PENDING"),
-      Schema_Literal("FAILED"),
-      Schema_Literal("STARTED"),
+    Union([
+      Literal("SUCCEEDED"),
+      Literal("PENDING"),
+      Literal("FAILED"),
+      Literal("STARTED"),
     ]).annotate({ identifier: "R53HostedZoneDeletionStateCode" }),
 );
 
 export type R53HostedZoneDeletionStateCode =
-  typeof R53HostedZoneDeletionStateCode.Type;
+  | "SUCCEEDED"
+  | "PENDING"
+  | "FAILED"
+  | "STARTED";
 
 export const PortAccessType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("Public"), Schema_Literal("Private")]).annotate({
+  Union([Literal("Public"), Literal("Private")]).annotate({
     identifier: "PortAccessType",
   }),
 );
 
-export type PortAccessType = typeof PortAccessType.Type;
+export type PortAccessType = "Public" | "Private";
 
 export const AccessDirection = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("inbound"),
-    Schema_Literal("outbound"),
-  ]).annotate({ identifier: "AccessDirection" }),
+  Union([Literal("inbound"), Literal("outbound")]).annotate({
+    identifier: "AccessDirection",
+  }),
 );
 
-export type AccessDirection = typeof AccessDirection.Type;
+export type AccessDirection = "inbound" | "outbound";
 
 export const InstanceHealthStatusDetailName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Literal("reachability").annotate({
+    Literal("reachability").annotate({
       identifier: "InstanceHealthStatusDetailName",
     }),
 );
 
-export type InstanceHealthStatusDetailName =
-  typeof InstanceHealthStatusDetailName.Type;
+export type InstanceHealthStatusDetailName = "reachability";
 
 export const InstanceHealthStatusDetailValue = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("passed"),
-      Schema_Literal("failed"),
-      Schema_Literal("insufficient-data"),
-      Schema_Literal("initializing"),
+    Union([
+      Literal("passed"),
+      Literal("failed"),
+      Literal("insufficient-data"),
+      Literal("initializing"),
     ]).annotate({ identifier: "InstanceHealthStatusDetailValue" }),
 );
 
 export type InstanceHealthStatusDetailValue =
-  typeof InstanceHealthStatusDetailValue.Type;
+  | "passed"
+  | "failed"
+  | "insufficient-data"
+  | "initializing";
 
 export const LoadBalancerTlsCertificateDnsRecordCreationStateCode =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([
-      Schema_Literal("SUCCEEDED"),
-      Schema_Literal("STARTED"),
-      Schema_Literal("FAILED"),
+    Union([
+      Literal("SUCCEEDED"),
+      Literal("STARTED"),
+      Literal("FAILED"),
     ]).annotate({
       identifier: "LoadBalancerTlsCertificateDnsRecordCreationStateCode",
     }),
   );
 
 export type LoadBalancerTlsCertificateDnsRecordCreationStateCode =
-  typeof LoadBalancerTlsCertificateDnsRecordCreationStateCode.Type;
+  | "SUCCEEDED"
+  | "STARTED"
+  | "FAILED";
 
 export const DnsRecordCreationStateCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SUCCEEDED"),
-    Schema_Literal("STARTED"),
-    Schema_Literal("FAILED"),
-  ]).annotate({ identifier: "DnsRecordCreationStateCode" }),
+  Union([Literal("SUCCEEDED"), Literal("STARTED"), Literal("FAILED")]).annotate(
+    { identifier: "DnsRecordCreationStateCode" },
+  ),
 );
 
-export type DnsRecordCreationStateCode = typeof DnsRecordCreationStateCode.Type;
+export type DnsRecordCreationStateCode = "SUCCEEDED" | "STARTED" | "FAILED";
 
 export const AllocateStaticIpRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     staticIpName: ResourceName,
   }),
 );
 
-export type AllocateStaticIpRequest = typeof AllocateStaticIpRequest.Type;
+export type AllocateStaticIpRequest = {
+  readonly staticIpName: ResourceName;
+};
 
 export const AttachCertificateToDistributionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       distributionName: ResourceName,
       certificateName: ResourceName,
     }),
   );
 
-export type AttachCertificateToDistributionRequest =
-  typeof AttachCertificateToDistributionRequest.Type;
+export type AttachCertificateToDistributionRequest = {
+  readonly distributionName: ResourceName;
+  readonly certificateName: ResourceName;
+};
 
 export const AttachInstancesToLoadBalancerRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       loadBalancerName: ResourceName,
       instanceNames: Schema_Array(ResourceName),
     }),
   );
 
-export type AttachInstancesToLoadBalancerRequest =
-  typeof AttachInstancesToLoadBalancerRequest.Type;
+export type AttachInstancesToLoadBalancerRequest = {
+  readonly loadBalancerName: ResourceName;
+  readonly instanceNames: ReadonlyArray<ResourceName>;
+};
 
 export const AttachLoadBalancerTlsCertificateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       loadBalancerName: ResourceName,
       certificateName: ResourceName,
     }),
   );
 
-export type AttachLoadBalancerTlsCertificateRequest =
-  typeof AttachLoadBalancerTlsCertificateRequest.Type;
+export type AttachLoadBalancerTlsCertificateRequest = {
+  readonly loadBalancerName: ResourceName;
+  readonly certificateName: ResourceName;
+};
 
 export const AttachStaticIpRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     staticIpName: ResourceName,
     instanceName: ResourceName,
   }),
 );
 
-export type AttachStaticIpRequest = typeof AttachStaticIpRequest.Type;
+export type AttachStaticIpRequest = {
+  readonly staticIpName: ResourceName;
+  readonly instanceName: ResourceName;
+};
 
 export const CreateGUISessionAccessDetailsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       resourceName: ResourceName,
     }),
   );
 
-export type CreateGUISessionAccessDetailsRequest =
-  typeof CreateGUISessionAccessDetailsRequest.Type;
+export type CreateGUISessionAccessDetailsRequest = {
+  readonly resourceName: ResourceName;
+};
 
 export const DeleteAlarmRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     alarmName: ResourceName,
   }),
 );
 
-export type DeleteAlarmRequest = typeof DeleteAlarmRequest.Type;
+export type DeleteAlarmRequest = {
+  readonly alarmName: ResourceName;
+};
 
 export const DeleteDiskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     diskName: ResourceName,
-    forceDeleteAddOns: Schema_optionalKey(Schema_Boolean),
+    forceDeleteAddOns: optionalKey(Schema_Boolean),
   }),
 );
 
-export type DeleteDiskRequest = typeof DeleteDiskRequest.Type;
+export type DeleteDiskRequest = {
+  readonly diskName: ResourceName;
+  readonly forceDeleteAddOns?: typeof Schema_Boolean.Type;
+};
 
 export const DeleteDiskSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     diskSnapshotName: ResourceName,
   }),
 );
 
-export type DeleteDiskSnapshotRequest = typeof DeleteDiskSnapshotRequest.Type;
+export type DeleteDiskSnapshotRequest = {
+  readonly diskSnapshotName: ResourceName;
+};
 
 export const DeleteDistributionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    distributionName: Schema_optionalKey(ResourceName),
+  Struct({
+    distributionName: optionalKey(ResourceName),
   }),
 );
 
-export type DeleteDistributionRequest = typeof DeleteDistributionRequest.Type;
+export type DeleteDistributionRequest = {
+  readonly distributionName?: ResourceName;
+};
 
 export const DeleteInstanceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     instanceName: ResourceName,
-    forceDeleteAddOns: Schema_optionalKey(Schema_Boolean),
+    forceDeleteAddOns: optionalKey(Schema_Boolean),
   }),
 );
 
-export type DeleteInstanceRequest = typeof DeleteInstanceRequest.Type;
+export type DeleteInstanceRequest = {
+  readonly instanceName: ResourceName;
+  readonly forceDeleteAddOns?: typeof Schema_Boolean.Type;
+};
 
 export const DeleteInstanceSnapshotRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       instanceSnapshotName: ResourceName,
     }),
 );
 
-export type DeleteInstanceSnapshotRequest =
-  typeof DeleteInstanceSnapshotRequest.Type;
+export type DeleteInstanceSnapshotRequest = {
+  readonly instanceSnapshotName: ResourceName;
+};
 
 export const DeleteKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     keyPairName: ResourceName,
-    expectedFingerprint: Schema_optionalKey(Schema_String),
+    expectedFingerprint: optionalKey(Schema_String),
   }),
 );
 
-export type DeleteKeyPairRequest = typeof DeleteKeyPairRequest.Type;
+export type DeleteKeyPairRequest = {
+  readonly keyPairName: ResourceName;
+  readonly expectedFingerprint?: typeof Schema_String.Type;
+};
 
 export const DeleteKnownHostKeysRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     instanceName: ResourceName,
   }),
 );
 
-export type DeleteKnownHostKeysRequest = typeof DeleteKnownHostKeysRequest.Type;
+export type DeleteKnownHostKeysRequest = {
+  readonly instanceName: ResourceName;
+};
 
 export const DeleteLoadBalancerRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     loadBalancerName: ResourceName,
   }),
 );
 
-export type DeleteLoadBalancerRequest = typeof DeleteLoadBalancerRequest.Type;
+export type DeleteLoadBalancerRequest = {
+  readonly loadBalancerName: ResourceName;
+};
 
 export const DeleteLoadBalancerTlsCertificateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       loadBalancerName: ResourceName,
       certificateName: ResourceName,
-      force: Schema_optionalKey(Schema_Boolean),
+      force: optionalKey(Schema_Boolean),
     }),
   );
 
-export type DeleteLoadBalancerTlsCertificateRequest =
-  typeof DeleteLoadBalancerTlsCertificateRequest.Type;
+export type DeleteLoadBalancerTlsCertificateRequest = {
+  readonly loadBalancerName: ResourceName;
+  readonly certificateName: ResourceName;
+  readonly force?: typeof Schema_Boolean.Type;
+};
 
 export const DeleteRelationalDatabaseRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
-      skipFinalSnapshot: Schema_optionalKey(Schema_Boolean),
-      finalRelationalDatabaseSnapshotName: Schema_optionalKey(ResourceName),
+      skipFinalSnapshot: optionalKey(Schema_Boolean),
+      finalRelationalDatabaseSnapshotName: optionalKey(ResourceName),
     }),
 );
 
-export type DeleteRelationalDatabaseRequest =
-  typeof DeleteRelationalDatabaseRequest.Type;
+export type DeleteRelationalDatabaseRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly skipFinalSnapshot?: typeof Schema_Boolean.Type;
+  readonly finalRelationalDatabaseSnapshotName?: ResourceName;
+};
 
 export const DeleteRelationalDatabaseSnapshotRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseSnapshotName: ResourceName,
     }),
   );
 
-export type DeleteRelationalDatabaseSnapshotRequest =
-  typeof DeleteRelationalDatabaseSnapshotRequest.Type;
+export type DeleteRelationalDatabaseSnapshotRequest = {
+  readonly relationalDatabaseSnapshotName: ResourceName;
+};
 
 export const DetachCertificateFromDistributionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       distributionName: ResourceName,
     }),
   );
 
-export type DetachCertificateFromDistributionRequest =
-  typeof DetachCertificateFromDistributionRequest.Type;
+export type DetachCertificateFromDistributionRequest = {
+  readonly distributionName: ResourceName;
+};
 
 export const DetachDiskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     diskName: ResourceName,
   }),
 );
 
-export type DetachDiskRequest = typeof DetachDiskRequest.Type;
+export type DetachDiskRequest = {
+  readonly diskName: ResourceName;
+};
 
 export const DetachInstancesFromLoadBalancerRequest =
   AttachInstancesToLoadBalancerRequest;
 
-export type DetachInstancesFromLoadBalancerRequest =
-  typeof DetachInstancesFromLoadBalancerRequest.Type;
+export type DetachInstancesFromLoadBalancerRequest = {
+  readonly loadBalancerName: ResourceName;
+  readonly instanceNames: ReadonlyArray<ResourceName>;
+};
 
 export const DetachStaticIpRequest = AllocateStaticIpRequest;
 
-export type DetachStaticIpRequest = typeof DetachStaticIpRequest.Type;
+export type DetachStaticIpRequest = {
+  readonly staticIpName: ResourceName;
+};
 
 export const ExportSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     sourceSnapshotName: ResourceName,
   }),
 );
 
-export type ExportSnapshotRequest = typeof ExportSnapshotRequest.Type;
+export type ExportSnapshotRequest = {
+  readonly sourceSnapshotName: ResourceName;
+};
 
 export const GetAlarmsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alarmName: Schema_optionalKey(ResourceName),
-    pageToken: Schema_optionalKey(Schema_String),
-    monitoredResourceName: Schema_optionalKey(ResourceName),
+  Struct({
+    alarmName: optionalKey(ResourceName),
+    pageToken: optionalKey(Schema_String),
+    monitoredResourceName: optionalKey(ResourceName),
   }),
 );
 
-export type GetAlarmsRequest = typeof GetAlarmsRequest.Type;
+export type GetAlarmsRequest = {
+  readonly alarmName?: ResourceName;
+  readonly pageToken?: typeof Schema_String.Type;
+  readonly monitoredResourceName?: ResourceName;
+};
 
 export const GetAutoSnapshotsRequest = CreateGUISessionAccessDetailsRequest;
 
-export type GetAutoSnapshotsRequest = typeof GetAutoSnapshotsRequest.Type;
+export type GetAutoSnapshotsRequest = {
+  readonly resourceName: ResourceName;
+};
 
 export const GetCostEstimateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceName: ResourceName,
     startTime: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
@@ -2399,789 +3144,1082 @@ export const GetCostEstimateRequest = /* @__PURE__ */ initializeSchema(() =>
   }),
 );
 
-export type GetCostEstimateRequest = typeof GetCostEstimateRequest.Type;
+export type GetCostEstimateRequest = {
+  readonly resourceName: ResourceName;
+  readonly startTime: typeof Schema_Number.Type;
+  readonly endTime: typeof Schema_Number.Type;
+};
 
 export const GetDiskRequest = DetachDiskRequest;
 
-export type GetDiskRequest = typeof GetDiskRequest.Type;
+export type GetDiskRequest = {
+  readonly diskName: ResourceName;
+};
 
 export const GetDiskSnapshotRequest = DeleteDiskSnapshotRequest;
 
-export type GetDiskSnapshotRequest = typeof GetDiskSnapshotRequest.Type;
+export type GetDiskSnapshotRequest = {
+  readonly diskSnapshotName: ResourceName;
+};
 
 export const GetDistributionLatestCacheResetRequest = DeleteDistributionRequest;
 
-export type GetDistributionLatestCacheResetRequest =
-  typeof GetDistributionLatestCacheResetRequest.Type;
+export type GetDistributionLatestCacheResetRequest = {
+  readonly distributionName?: ResourceName;
+};
 
 export const GetDistributionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    distributionName: Schema_optionalKey(ResourceName),
-    pageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    distributionName: optionalKey(ResourceName),
+    pageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetDistributionsRequest = typeof GetDistributionsRequest.Type;
+export type GetDistributionsRequest = {
+  readonly distributionName?: ResourceName;
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetInstanceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     instanceName: ResourceName,
-    includeHealthStatus: Schema_optionalKey(Schema_Boolean),
+    includeHealthStatus: optionalKey(Schema_Boolean),
   }),
 );
 
-export type GetInstanceRequest = typeof GetInstanceRequest.Type;
+export type GetInstanceRequest = {
+  readonly instanceName: ResourceName;
+  readonly includeHealthStatus?: typeof Schema_Boolean.Type;
+};
 
 export const GetInstancePortStatesRequest = DeleteKnownHostKeysRequest;
 
-export type GetInstancePortStatesRequest =
-  typeof GetInstancePortStatesRequest.Type;
+export type GetInstancePortStatesRequest = {
+  readonly instanceName: ResourceName;
+};
 
 export const GetInstanceSnapshotRequest = DeleteInstanceSnapshotRequest;
 
-export type GetInstanceSnapshotRequest = typeof GetInstanceSnapshotRequest.Type;
+export type GetInstanceSnapshotRequest = {
+  readonly instanceSnapshotName: ResourceName;
+};
 
 export const GetInstanceStateRequest = DeleteKnownHostKeysRequest;
 
-export type GetInstanceStateRequest = typeof GetInstanceStateRequest.Type;
+export type GetInstanceStateRequest = {
+  readonly instanceName: ResourceName;
+};
 
 export const GetKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     keyPairName: ResourceName,
   }),
 );
 
-export type GetKeyPairRequest = typeof GetKeyPairRequest.Type;
+export type GetKeyPairRequest = {
+  readonly keyPairName: ResourceName;
+};
 
 export const GetLoadBalancerRequest = DeleteLoadBalancerRequest;
 
-export type GetLoadBalancerRequest = typeof GetLoadBalancerRequest.Type;
+export type GetLoadBalancerRequest = {
+  readonly loadBalancerName: ResourceName;
+};
 
 export const GetLoadBalancerTlsCertificatesRequest = DeleteLoadBalancerRequest;
 
-export type GetLoadBalancerTlsCertificatesRequest =
-  typeof GetLoadBalancerTlsCertificatesRequest.Type;
+export type GetLoadBalancerTlsCertificatesRequest = {
+  readonly loadBalancerName: ResourceName;
+};
 
 export const GetOperationsForResourceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       resourceName: ResourceName,
-      pageToken: Schema_optionalKey(Schema_String),
+      pageToken: optionalKey(Schema_String),
     }),
 );
 
-export type GetOperationsForResourceRequest =
-  typeof GetOperationsForResourceRequest.Type;
+export type GetOperationsForResourceRequest = {
+  readonly resourceName: ResourceName;
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
     }),
 );
 
-export type GetRelationalDatabaseRequest =
-  typeof GetRelationalDatabaseRequest.Type;
+export type GetRelationalDatabaseRequest = {
+  readonly relationalDatabaseName: ResourceName;
+};
 
 export const GetRelationalDatabaseEventsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
-      durationInMinutes: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      durationInMinutes: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      pageToken: Schema_optionalKey(Schema_String),
+      pageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetRelationalDatabaseEventsRequest =
-  typeof GetRelationalDatabaseEventsRequest.Type;
+export type GetRelationalDatabaseEventsRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly durationInMinutes?: typeof Schema_Number.Type;
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseLogEventsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
       logStreamName: Schema_String,
-      startTime: Schema_optionalKey(
+      startTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      endTime: Schema_optionalKey(
+      endTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      startFromHead: Schema_optionalKey(Schema_Boolean),
-      pageToken: Schema_optionalKey(Schema_String),
+      startFromHead: optionalKey(Schema_Boolean),
+      pageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetRelationalDatabaseLogEventsRequest =
-  typeof GetRelationalDatabaseLogEventsRequest.Type;
+export type GetRelationalDatabaseLogEventsRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly logStreamName: typeof Schema_String.Type;
+  readonly startTime?: typeof Schema_Number.Type;
+  readonly endTime?: typeof Schema_Number.Type;
+  readonly startFromHead?: typeof Schema_Boolean.Type;
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseLogStreamsRequest =
   GetRelationalDatabaseRequest;
 
-export type GetRelationalDatabaseLogStreamsRequest =
-  typeof GetRelationalDatabaseLogStreamsRequest.Type;
+export type GetRelationalDatabaseLogStreamsRequest = {
+  readonly relationalDatabaseName: ResourceName;
+};
 
 export const GetRelationalDatabaseParametersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
-      pageToken: Schema_optionalKey(Schema_String),
+      pageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetRelationalDatabaseParametersRequest =
-  typeof GetRelationalDatabaseParametersRequest.Type;
+export type GetRelationalDatabaseParametersRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseSnapshotRequest =
   DeleteRelationalDatabaseSnapshotRequest;
 
-export type GetRelationalDatabaseSnapshotRequest =
-  typeof GetRelationalDatabaseSnapshotRequest.Type;
+export type GetRelationalDatabaseSnapshotRequest = {
+  readonly relationalDatabaseSnapshotName: ResourceName;
+};
 
 export const GetStaticIpRequest = AllocateStaticIpRequest;
 
-export type GetStaticIpRequest = typeof GetStaticIpRequest.Type;
+export type GetStaticIpRequest = {
+  readonly staticIpName: ResourceName;
+};
 
 export const ImportKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     keyPairName: ResourceName,
     publicKeyBase64: Schema_String,
   }),
 );
 
-export type ImportKeyPairRequest = typeof ImportKeyPairRequest.Type;
+export type ImportKeyPairRequest = {
+  readonly keyPairName: ResourceName;
+  readonly publicKeyBase64: typeof Schema_String.Type;
+};
 
 export const RebootInstanceRequest = DeleteKnownHostKeysRequest;
 
-export type RebootInstanceRequest = typeof RebootInstanceRequest.Type;
+export type RebootInstanceRequest = {
+  readonly instanceName: ResourceName;
+};
 
 export const RebootRelationalDatabaseRequest = GetRelationalDatabaseRequest;
 
-export type RebootRelationalDatabaseRequest =
-  typeof RebootRelationalDatabaseRequest.Type;
+export type RebootRelationalDatabaseRequest = {
+  readonly relationalDatabaseName: ResourceName;
+};
 
 export const ReleaseStaticIpRequest = AllocateStaticIpRequest;
 
-export type ReleaseStaticIpRequest = typeof ReleaseStaticIpRequest.Type;
+export type ReleaseStaticIpRequest = {
+  readonly staticIpName: ResourceName;
+};
 
 export const ResetDistributionCacheRequest = DeleteDistributionRequest;
 
-export type ResetDistributionCacheRequest =
-  typeof ResetDistributionCacheRequest.Type;
+export type ResetDistributionCacheRequest = {
+  readonly distributionName?: ResourceName;
+};
 
 export const StartGUISessionRequest = CreateGUISessionAccessDetailsRequest;
 
-export type StartGUISessionRequest = typeof StartGUISessionRequest.Type;
+export type StartGUISessionRequest = {
+  readonly resourceName: ResourceName;
+};
 
 export const StartRelationalDatabaseRequest = GetRelationalDatabaseRequest;
 
-export type StartRelationalDatabaseRequest =
-  typeof StartRelationalDatabaseRequest.Type;
+export type StartRelationalDatabaseRequest = {
+  readonly relationalDatabaseName: ResourceName;
+};
 
 export const StopGUISessionRequest = CreateGUISessionAccessDetailsRequest;
 
-export type StopGUISessionRequest = typeof StopGUISessionRequest.Type;
+export type StopGUISessionRequest = {
+  readonly resourceName: ResourceName;
+};
 
 export const StopInstanceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     instanceName: ResourceName,
-    force: Schema_optionalKey(Schema_Boolean),
+    force: optionalKey(Schema_Boolean),
   }),
 );
 
-export type StopInstanceRequest = typeof StopInstanceRequest.Type;
+export type StopInstanceRequest = {
+  readonly instanceName: ResourceName;
+  readonly force?: typeof Schema_Boolean.Type;
+};
 
 export const StopRelationalDatabaseRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
-      relationalDatabaseSnapshotName: Schema_optionalKey(ResourceName),
+      relationalDatabaseSnapshotName: optionalKey(ResourceName),
     }),
 );
 
-export type StopRelationalDatabaseRequest =
-  typeof StopRelationalDatabaseRequest.Type;
+export type StopRelationalDatabaseRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly relationalDatabaseSnapshotName?: ResourceName;
+};
 
 export const UpdateDistributionBundleRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      distributionName: Schema_optionalKey(ResourceName),
-      bundleId: Schema_optionalKey(Schema_String),
+    Struct({
+      distributionName: optionalKey(ResourceName),
+      bundleId: optionalKey(Schema_String),
     }),
 );
 
-export type UpdateDistributionBundleRequest =
-  typeof UpdateDistributionBundleRequest.Type;
+export type UpdateDistributionBundleRequest = {
+  readonly distributionName?: ResourceName;
+  readonly bundleId?: typeof Schema_String.Type;
+};
 
 export const UpdateRelationalDatabaseRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
-      masterUserPassword: Schema_optionalKey(
+      masterUserPassword: optionalKey(
         Schema_String.annotate({ format: "password" }),
       ),
-      rotateMasterUserPassword: Schema_optionalKey(Schema_Boolean),
-      preferredBackupWindow: Schema_optionalKey(Schema_String),
-      preferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-      enableBackupRetention: Schema_optionalKey(Schema_Boolean),
-      disableBackupRetention: Schema_optionalKey(Schema_Boolean),
-      publiclyAccessible: Schema_optionalKey(Schema_Boolean),
-      applyImmediately: Schema_optionalKey(Schema_Boolean),
-      caCertificateIdentifier: Schema_optionalKey(Schema_String),
-      relationalDatabaseBlueprintId: Schema_optionalKey(Schema_String),
+      rotateMasterUserPassword: optionalKey(Schema_Boolean),
+      preferredBackupWindow: optionalKey(Schema_String),
+      preferredMaintenanceWindow: optionalKey(Schema_String),
+      enableBackupRetention: optionalKey(Schema_Boolean),
+      disableBackupRetention: optionalKey(Schema_Boolean),
+      publiclyAccessible: optionalKey(Schema_Boolean),
+      applyImmediately: optionalKey(Schema_Boolean),
+      caCertificateIdentifier: optionalKey(Schema_String),
+      relationalDatabaseBlueprintId: optionalKey(Schema_String),
     }),
 );
 
-export type UpdateRelationalDatabaseRequest =
-  typeof UpdateRelationalDatabaseRequest.Type;
+export type UpdateRelationalDatabaseRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly masterUserPassword?: typeof Schema_String.Type;
+  readonly rotateMasterUserPassword?: typeof Schema_Boolean.Type;
+  readonly preferredBackupWindow?: typeof Schema_String.Type;
+  readonly preferredMaintenanceWindow?: typeof Schema_String.Type;
+  readonly enableBackupRetention?: typeof Schema_Boolean.Type;
+  readonly disableBackupRetention?: typeof Schema_Boolean.Type;
+  readonly publiclyAccessible?: typeof Schema_Boolean.Type;
+  readonly applyImmediately?: typeof Schema_Boolean.Type;
+  readonly caCertificateIdentifier?: typeof Schema_String.Type;
+  readonly relationalDatabaseBlueprintId?: typeof Schema_String.Type;
+};
 
 export const LoadBalancerTlsPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    isDefault: Schema_optionalKey(Schema_Boolean),
-    description: Schema_optionalKey(Schema_String),
-    protocols: Schema_optionalKey(Schema_Array(Schema_String)),
-    ciphers: Schema_optionalKey(Schema_Array(Schema_String)),
+  Struct({
+    name: optionalKey(ResourceName),
+    isDefault: optionalKey(Schema_Boolean),
+    description: optionalKey(Schema_String),
+    protocols: optionalKey(Schema_Array(Schema_String)),
+    ciphers: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "LoadBalancerTlsPolicy" }),
 );
 
-export type LoadBalancerTlsPolicy = typeof LoadBalancerTlsPolicy.Type;
+export type LoadBalancerTlsPolicy = {
+  readonly name?: ResourceName;
+  readonly isDefault?: typeof Schema_Boolean.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly protocols?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly ciphers?: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const RelationalDatabaseEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    resource: Schema_optionalKey(ResourceName),
-    createdAt: Schema_optionalKey(
+  Struct({
+    resource: optionalKey(ResourceName),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    message: Schema_optionalKey(Schema_String),
-    eventCategories: Schema_optionalKey(Schema_Array(Schema_String)),
+    message: optionalKey(Schema_String),
+    eventCategories: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "RelationalDatabaseEvent" }),
 );
 
-export type RelationalDatabaseEvent = typeof RelationalDatabaseEvent.Type;
+export type RelationalDatabaseEvent = {
+  readonly resource?: ResourceName;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly message?: typeof Schema_String.Type;
+  readonly eventCategories?: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const PasswordData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ciphertext: Schema_optionalKey(Schema_String),
-    keyPairName: Schema_optionalKey(ResourceName),
+  Struct({
+    ciphertext: optionalKey(Schema_String.annotate({ format: "password" })),
+    keyPairName: optionalKey(ResourceName),
   }).annotate({ identifier: "PasswordData" }),
 );
 
-export type PasswordData = typeof PasswordData.Type;
+export type PasswordData = {
+  readonly ciphertext?: typeof Schema_String.Type;
+  readonly keyPairName?: ResourceName;
+};
 
 export const LoadBalancerTlsCertificateSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      name: Schema_optionalKey(ResourceName),
-      isAttached: Schema_optionalKey(Schema_Boolean),
+    Struct({
+      name: optionalKey(ResourceName),
+      isAttached: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "LoadBalancerTlsCertificateSummary" }),
   );
 
-export type LoadBalancerTlsCertificateSummary =
-  typeof LoadBalancerTlsCertificateSummary.Type;
+export type LoadBalancerTlsCertificateSummary = {
+  readonly name?: ResourceName;
+  readonly isAttached?: typeof Schema_Boolean.Type;
+};
 
 export const AttachDiskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     diskName: ResourceName,
     instanceName: ResourceName,
     diskPath: NonEmptyString,
-    autoMounting: Schema_optionalKey(Schema_Boolean),
+    autoMounting: optionalKey(Schema_Boolean),
   }),
 );
 
-export type AttachDiskRequest = typeof AttachDiskRequest.Type;
+export type AttachDiskRequest = {
+  readonly diskName: ResourceName;
+  readonly instanceName: ResourceName;
+  readonly diskPath: NonEmptyString;
+  readonly autoMounting?: typeof Schema_Boolean.Type;
+};
 
 export const GetOperationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     operationId: NonEmptyString,
   }),
 );
 
-export type GetOperationRequest = typeof GetOperationRequest.Type;
+export type GetOperationRequest = {
+  readonly operationId: NonEmptyString;
+};
 
 export const BucketBundle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bundleId: Schema_optionalKey(NonEmptyString),
-    name: Schema_optionalKey(NonEmptyString),
-    price: Schema_optionalKey(
+  Struct({
+    bundleId: optionalKey(NonEmptyString),
+    name: optionalKey(NonEmptyString),
+    price: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    storagePerMonthInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    storagePerMonthInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    transferPerMonthInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    transferPerMonthInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    isActive: Schema_optionalKey(Schema_Boolean),
+    isActive: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "BucketBundle" }),
 );
 
-export type BucketBundle = typeof BucketBundle.Type;
+export type BucketBundle = {
+  readonly bundleId?: NonEmptyString;
+  readonly name?: NonEmptyString;
+  readonly price?: typeof Schema_Number.Type;
+  readonly storagePerMonthInGb?: typeof Schema_Number.Type;
+  readonly transferPerMonthInGb?: typeof Schema_Number.Type;
+  readonly isActive?: typeof Schema_Boolean.Type;
+};
 
 export const InstanceAttributeUpdates = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bundleId: Schema_optionalKey(NonEmptyString),
+  Struct({
+    bundleId: optionalKey(NonEmptyString),
   }).annotate({ identifier: "InstanceAttributeUpdates" }),
 );
 
-export type InstanceAttributeUpdates = typeof InstanceAttributeUpdates.Type;
+export type InstanceAttributeUpdates = {
+  readonly bundleId?: NonEmptyString;
+};
 
 export const ResourceReceivingAccess = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(NonEmptyString),
-    resourceType: Schema_optionalKey(NonEmptyString),
+  Struct({
+    name: optionalKey(NonEmptyString),
+    resourceType: optionalKey(NonEmptyString),
   }).annotate({ identifier: "ResourceReceivingAccess" }),
 );
 
-export type ResourceReceivingAccess = typeof ResourceReceivingAccess.Type;
+export type ResourceReceivingAccess = {
+  readonly name?: NonEmptyString;
+  readonly resourceType?: NonEmptyString;
+};
 
 export const BucketState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    code: Schema_optionalKey(NonEmptyString),
-    message: Schema_optionalKey(Schema_String),
+  Struct({
+    code: optionalKey(NonEmptyString),
+    message: optionalKey(Schema_String),
   }).annotate({ identifier: "BucketState" }),
 );
 
-export type BucketState = typeof BucketState.Type;
+export type BucketState = {
+  readonly code?: NonEmptyString;
+  readonly message?: typeof Schema_String.Type;
+};
 
 export const DiskMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    originalDiskPath: Schema_optionalKey(NonEmptyString),
-    newDiskName: Schema_optionalKey(ResourceName),
+  Struct({
+    originalDiskPath: optionalKey(NonEmptyString),
+    newDiskName: optionalKey(ResourceName),
   }).annotate({ identifier: "DiskMap" }),
 );
 
-export type DiskMap = typeof DiskMap.Type;
+export type DiskMap = {
+  readonly originalDiskPath?: NonEmptyString;
+  readonly newDiskName?: ResourceName;
+};
+
+export const SubdomainAttachableResource = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      arn: optionalKey(NonEmptyString),
+      name: optionalKey(ResourceName),
+      attachedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    }).annotate({ identifier: "SubdomainAttachableResource" }),
+);
+
+export type SubdomainAttachableResource = {
+  readonly arn?: NonEmptyString;
+  readonly name?: ResourceName;
+  readonly attachedAt?: typeof Schema_Number.Type;
+};
 
 export const DestinationInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(NonEmptyString),
-    service: Schema_optionalKey(NonEmptyString),
+  Struct({
+    id: optionalKey(NonEmptyString),
+    service: optionalKey(NonEmptyString),
   }).annotate({ identifier: "DestinationInfo" }),
 );
 
-export type DestinationInfo = typeof DestinationInfo.Type;
+export type DestinationInfo = {
+  readonly id?: NonEmptyString;
+  readonly service?: NonEmptyString;
+};
 
 export const AvailabilityZone = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    zoneName: Schema_optionalKey(NonEmptyString),
-    state: Schema_optionalKey(NonEmptyString),
+  Struct({
+    zoneName: optionalKey(NonEmptyString),
+    state: optionalKey(NonEmptyString),
   }).annotate({ identifier: "AvailabilityZone" }),
 );
 
-export type AvailabilityZone = typeof AvailabilityZone.Type;
+export type AvailabilityZone = {
+  readonly zoneName?: NonEmptyString;
+  readonly state?: NonEmptyString;
+};
 
 export const RelationalDatabaseEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    port: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    port: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    address: Schema_optionalKey(NonEmptyString),
+    address: optionalKey(NonEmptyString),
   }).annotate({ identifier: "RelationalDatabaseEndpoint" }),
 );
 
-export type RelationalDatabaseEndpoint = typeof RelationalDatabaseEndpoint.Type;
+export type RelationalDatabaseEndpoint = {
+  readonly port?: typeof Schema_Number.Type;
+  readonly address?: NonEmptyString;
+};
 
 export const PendingMaintenanceAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    action: Schema_optionalKey(NonEmptyString),
-    description: Schema_optionalKey(NonEmptyString),
-    currentApplyDate: Schema_optionalKey(
+  Struct({
+    action: optionalKey(NonEmptyString),
+    description: optionalKey(NonEmptyString),
+    currentApplyDate: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "PendingMaintenanceAction" }),
 );
 
-export type PendingMaintenanceAction = typeof PendingMaintenanceAction.Type;
+export type PendingMaintenanceAction = {
+  readonly action?: NonEmptyString;
+  readonly description?: NonEmptyString;
+  readonly currentApplyDate?: typeof Schema_Number.Type;
+};
 
 export const DiskInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(Schema_String),
-    path: Schema_optionalKey(NonEmptyString),
-    sizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    name: optionalKey(Schema_String),
+    path: optionalKey(NonEmptyString),
+    sizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    isSystemDisk: Schema_optionalKey(Schema_Boolean),
+    isSystemDisk: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "DiskInfo" }),
 );
 
-export type DiskInfo = typeof DiskInfo.Type;
+export type DiskInfo = {
+  readonly name?: typeof Schema_String.Type;
+  readonly path?: NonEmptyString;
+  readonly sizeInGb?: typeof Schema_Number.Type;
+  readonly isSystemDisk?: typeof Schema_Boolean.Type;
+};
 
 export const CopySnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourceSnapshotName: Schema_optionalKey(ResourceName),
-    sourceResourceName: Schema_optionalKey(Schema_String),
-    restoreDate: Schema_optionalKey(Schema_String),
-    useLatestRestorableAutoSnapshot: Schema_optionalKey(Schema_Boolean),
+  Struct({
+    sourceSnapshotName: optionalKey(ResourceName),
+    sourceResourceName: optionalKey(Schema_String),
+    restoreDate: optionalKey(Schema_String),
+    useLatestRestorableAutoSnapshot: optionalKey(Schema_Boolean),
     targetSnapshotName: ResourceName,
     sourceRegion: RegionName,
   }),
 );
 
-export type CopySnapshotRequest = typeof CopySnapshotRequest.Type;
+export type CopySnapshotRequest = {
+  readonly sourceSnapshotName?: ResourceName;
+  readonly sourceResourceName?: typeof Schema_String.Type;
+  readonly restoreDate?: typeof Schema_String.Type;
+  readonly useLatestRestorableAutoSnapshot?: typeof Schema_Boolean.Type;
+  readonly targetSnapshotName: ResourceName;
+  readonly sourceRegion: RegionName;
+};
 
 export const ResourceLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    availabilityZone: Schema_optionalKey(Schema_String),
-    regionName: Schema_optionalKey(RegionName),
+  Struct({
+    availabilityZone: optionalKey(Schema_String),
+    regionName: optionalKey(RegionName),
   }).annotate({ identifier: "ResourceLocation" }),
 );
 
-export type ResourceLocation = typeof ResourceLocation.Type;
+export type ResourceLocation = {
+  readonly availabilityZone?: typeof Schema_String.Type;
+  readonly regionName?: RegionName;
+};
 
 export const CreateBucketAccessKeyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       bucketName: BucketName,
     }),
 );
 
-export type CreateBucketAccessKeyRequest =
-  typeof CreateBucketAccessKeyRequest.Type;
+export type CreateBucketAccessKeyRequest = {
+  readonly bucketName: BucketName;
+};
 
 export const DeleteBucketRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bucketName: BucketName,
-    forceDelete: Schema_optionalKey(Schema_Boolean),
+    forceDelete: optionalKey(Schema_Boolean),
   }),
 );
 
-export type DeleteBucketRequest = typeof DeleteBucketRequest.Type;
+export type DeleteBucketRequest = {
+  readonly bucketName: BucketName;
+  readonly forceDelete?: typeof Schema_Boolean.Type;
+};
 
 export const DeleteBucketAccessKeyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       bucketName: BucketName,
       accessKeyId: NonEmptyString,
     }),
 );
 
-export type DeleteBucketAccessKeyRequest =
-  typeof DeleteBucketAccessKeyRequest.Type;
+export type DeleteBucketAccessKeyRequest = {
+  readonly bucketName: BucketName;
+  readonly accessKeyId: NonEmptyString;
+};
 
 export const GetBucketAccessKeysRequest = CreateBucketAccessKeyRequest;
 
-export type GetBucketAccessKeysRequest = typeof GetBucketAccessKeysRequest.Type;
+export type GetBucketAccessKeysRequest = {
+  readonly bucketName: BucketName;
+};
 
 export const GetBucketsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bucketName: Schema_optionalKey(BucketName),
-    pageToken: Schema_optionalKey(Schema_String),
-    includeConnectedResources: Schema_optionalKey(Schema_Boolean),
-    includeCors: Schema_optionalKey(Schema_Boolean),
+  Struct({
+    bucketName: optionalKey(BucketName),
+    pageToken: optionalKey(Schema_String),
+    includeConnectedResources: optionalKey(Schema_Boolean),
+    includeCors: optionalKey(Schema_Boolean),
   }),
 );
 
-export type GetBucketsRequest = typeof GetBucketsRequest.Type;
+export type GetBucketsRequest = {
+  readonly bucketName?: BucketName;
+  readonly pageToken?: typeof Schema_String.Type;
+  readonly includeConnectedResources?: typeof Schema_Boolean.Type;
+  readonly includeCors?: typeof Schema_Boolean.Type;
+};
 
 export const UpdateBucketBundleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bucketName: BucketName,
     bundleId: NonEmptyString,
   }),
 );
 
-export type UpdateBucketBundleRequest = typeof UpdateBucketBundleRequest.Type;
+export type UpdateBucketBundleRequest = {
+  readonly bucketName: BucketName;
+  readonly bundleId: NonEmptyString;
+};
 
 export const CreateBucketRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bucketName: BucketName,
     bundleId: NonEmptyString,
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    enableObjectVersioning: Schema_optionalKey(Schema_Boolean),
+    tags: optionalKey(Schema_Array(Tag)),
+    enableObjectVersioning: optionalKey(Schema_Boolean),
   }),
 );
 
-export type CreateBucketRequest = typeof CreateBucketRequest.Type;
+export type CreateBucketRequest = {
+  readonly bucketName: BucketName;
+  readonly bundleId: NonEmptyString;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly enableObjectVersioning?: typeof Schema_Boolean.Type;
+};
 
 export const CreateCertificateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     certificateName: Schema_String,
     domainName: Schema_String,
-    subjectAlternativeNames: Schema_optionalKey(Schema_Array(Schema_String)),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
+    subjectAlternativeNames: optionalKey(Schema_Array(Schema_String)),
+    tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
-export type CreateCertificateRequest = typeof CreateCertificateRequest.Type;
+export type CreateCertificateRequest = {
+  readonly certificateName: typeof Schema_String.Type;
+  readonly domainName: typeof Schema_String.Type;
+  readonly subjectAlternativeNames?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CreateDiskSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    diskName: Schema_optionalKey(ResourceName),
+  Struct({
+    diskName: optionalKey(ResourceName),
     diskSnapshotName: ResourceName,
-    instanceName: Schema_optionalKey(ResourceName),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
+    instanceName: optionalKey(ResourceName),
+    tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
-export type CreateDiskSnapshotRequest = typeof CreateDiskSnapshotRequest.Type;
+export type CreateDiskSnapshotRequest = {
+  readonly diskName?: ResourceName;
+  readonly diskSnapshotName: ResourceName;
+  readonly instanceName?: ResourceName;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CreateDomainRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     domainName: Schema_String,
-    tags: Schema_optionalKey(Schema_Array(Tag)),
+    tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
-export type CreateDomainRequest = typeof CreateDomainRequest.Type;
+export type CreateDomainRequest = {
+  readonly domainName: typeof Schema_String.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CreateInstanceSnapshotRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       instanceSnapshotName: ResourceName,
       instanceName: ResourceName,
-      tags: Schema_optionalKey(Schema_Array(Tag)),
+      tags: optionalKey(Schema_Array(Tag)),
     }),
 );
 
-export type CreateInstanceSnapshotRequest =
-  typeof CreateInstanceSnapshotRequest.Type;
+export type CreateInstanceSnapshotRequest = {
+  readonly instanceSnapshotName: ResourceName;
+  readonly instanceName: ResourceName;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CreateKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     keyPairName: ResourceName,
-    tags: Schema_optionalKey(Schema_Array(Tag)),
+    tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
-export type CreateKeyPairRequest = typeof CreateKeyPairRequest.Type;
+export type CreateKeyPairRequest = {
+  readonly keyPairName: ResourceName;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CreateLoadBalancerTlsCertificateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       loadBalancerName: ResourceName,
       certificateName: ResourceName,
       certificateDomainName: Schema_String,
-      certificateAlternativeNames: Schema_optionalKey(
-        Schema_Array(Schema_String),
-      ),
-      tags: Schema_optionalKey(Schema_Array(Tag)),
+      certificateAlternativeNames: optionalKey(Schema_Array(Schema_String)),
+      tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
-export type CreateLoadBalancerTlsCertificateRequest =
-  typeof CreateLoadBalancerTlsCertificateRequest.Type;
+export type CreateLoadBalancerTlsCertificateRequest = {
+  readonly loadBalancerName: ResourceName;
+  readonly certificateName: ResourceName;
+  readonly certificateDomainName: typeof Schema_String.Type;
+  readonly certificateAlternativeNames?: ReadonlyArray<
+    typeof Schema_String.Type
+  >;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CreateRelationalDatabaseRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
-      availabilityZone: Schema_optionalKey(Schema_String),
+      availabilityZone: optionalKey(Schema_String),
       relationalDatabaseBlueprintId: Schema_String,
       relationalDatabaseBundleId: Schema_String,
       masterDatabaseName: Schema_String,
       masterUsername: Schema_String,
-      masterUserPassword: Schema_optionalKey(
+      masterUserPassword: optionalKey(
         Schema_String.annotate({ format: "password" }),
       ),
-      preferredBackupWindow: Schema_optionalKey(Schema_String),
-      preferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-      publiclyAccessible: Schema_optionalKey(Schema_Boolean),
-      tags: Schema_optionalKey(Schema_Array(Tag)),
+      preferredBackupWindow: optionalKey(Schema_String),
+      preferredMaintenanceWindow: optionalKey(Schema_String),
+      publiclyAccessible: optionalKey(Schema_Boolean),
+      tags: optionalKey(Schema_Array(Tag)),
     }),
 );
 
-export type CreateRelationalDatabaseRequest =
-  typeof CreateRelationalDatabaseRequest.Type;
+export type CreateRelationalDatabaseRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly availabilityZone?: typeof Schema_String.Type;
+  readonly relationalDatabaseBlueprintId: typeof Schema_String.Type;
+  readonly relationalDatabaseBundleId: typeof Schema_String.Type;
+  readonly masterDatabaseName: typeof Schema_String.Type;
+  readonly masterUsername: typeof Schema_String.Type;
+  readonly masterUserPassword?: typeof Schema_String.Type;
+  readonly preferredBackupWindow?: typeof Schema_String.Type;
+  readonly preferredMaintenanceWindow?: typeof Schema_String.Type;
+  readonly publiclyAccessible?: typeof Schema_Boolean.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CreateRelationalDatabaseFromSnapshotRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
-      availabilityZone: Schema_optionalKey(Schema_String),
-      publiclyAccessible: Schema_optionalKey(Schema_Boolean),
-      relationalDatabaseSnapshotName: Schema_optionalKey(ResourceName),
-      relationalDatabaseBundleId: Schema_optionalKey(Schema_String),
-      sourceRelationalDatabaseName: Schema_optionalKey(ResourceName),
-      restoreTime: Schema_optionalKey(
+      availabilityZone: optionalKey(Schema_String),
+      publiclyAccessible: optionalKey(Schema_Boolean),
+      relationalDatabaseSnapshotName: optionalKey(ResourceName),
+      relationalDatabaseBundleId: optionalKey(Schema_String),
+      sourceRelationalDatabaseName: optionalKey(ResourceName),
+      restoreTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      useLatestRestorableTime: Schema_optionalKey(Schema_Boolean),
-      tags: Schema_optionalKey(Schema_Array(Tag)),
+      useLatestRestorableTime: optionalKey(Schema_Boolean),
+      tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
-export type CreateRelationalDatabaseFromSnapshotRequest =
-  typeof CreateRelationalDatabaseFromSnapshotRequest.Type;
+export type CreateRelationalDatabaseFromSnapshotRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly availabilityZone?: typeof Schema_String.Type;
+  readonly publiclyAccessible?: typeof Schema_Boolean.Type;
+  readonly relationalDatabaseSnapshotName?: ResourceName;
+  readonly relationalDatabaseBundleId?: typeof Schema_String.Type;
+  readonly sourceRelationalDatabaseName?: ResourceName;
+  readonly restoreTime?: typeof Schema_Number.Type;
+  readonly useLatestRestorableTime?: typeof Schema_Boolean.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CreateRelationalDatabaseSnapshotRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
       relationalDatabaseSnapshotName: ResourceName,
-      tags: Schema_optionalKey(Schema_Array(Tag)),
+      tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
-export type CreateRelationalDatabaseSnapshotRequest =
-  typeof CreateRelationalDatabaseSnapshotRequest.Type;
+export type CreateRelationalDatabaseSnapshotRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly relationalDatabaseSnapshotName: ResourceName;
+  readonly tags?: ReadonlyArray<Tag>;
+};
+
+export const CreateSubdomainRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    subdomainName: Schema_String,
+    tags: optionalKey(Schema_Array(Tag)),
+  }),
+);
+
+export type CreateSubdomainRequest = {
+  readonly subdomainName: typeof Schema_String.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const DeleteContactMethodRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     protocol: ContactProtocol,
   }),
 );
 
-export type DeleteContactMethodRequest = typeof DeleteContactMethodRequest.Type;
+export type DeleteContactMethodRequest = {
+  readonly protocol: ContactProtocol;
+};
 
 export const GetContactMethodsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    protocols: Schema_optionalKey(Schema_Array(ContactProtocol)),
+  Struct({
+    protocols: optionalKey(Schema_Array(ContactProtocol)),
   }),
 );
 
-export type GetContactMethodsRequest = typeof GetContactMethodsRequest.Type;
+export type GetContactMethodsRequest = {
+  readonly protocols?: ReadonlyArray<ContactProtocol>;
+};
 
 export const CreateContactMethodRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     protocol: ContactProtocol,
     contactEndpoint: StringMax256,
-    tags: Schema_optionalKey(Schema_Array(Tag)),
+    tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
-export type CreateContactMethodRequest = typeof CreateContactMethodRequest.Type;
+export type CreateContactMethodRequest = {
+  readonly protocol: ContactProtocol;
+  readonly contactEndpoint: StringMax256;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const DeleteContainerImageRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       serviceName: ContainerServiceName,
       image: Schema_String,
     }),
 );
 
-export type DeleteContainerImageRequest =
-  typeof DeleteContainerImageRequest.Type;
+export type DeleteContainerImageRequest = {
+  readonly serviceName: ContainerServiceName;
+  readonly image: typeof Schema_String.Type;
+};
 
 export const DeleteContainerServiceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       serviceName: ContainerServiceName,
     }),
 );
 
-export type DeleteContainerServiceRequest =
-  typeof DeleteContainerServiceRequest.Type;
+export type DeleteContainerServiceRequest = {
+  readonly serviceName: ContainerServiceName;
+};
 
 export const GetContainerImagesRequest = DeleteContainerServiceRequest;
 
-export type GetContainerImagesRequest = typeof GetContainerImagesRequest.Type;
+export type GetContainerImagesRequest = {
+  readonly serviceName: ContainerServiceName;
+};
 
 export const GetContainerLogRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     serviceName: ContainerServiceName,
     containerName: Schema_String,
-    startTime: Schema_optionalKey(
+    startTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    filterPattern: Schema_optionalKey(Schema_String),
-    pageToken: Schema_optionalKey(Schema_String),
+    filterPattern: optionalKey(Schema_String),
+    pageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetContainerLogRequest = typeof GetContainerLogRequest.Type;
+export type GetContainerLogRequest = {
+  readonly serviceName: ContainerServiceName;
+  readonly containerName: typeof Schema_String.Type;
+  readonly startTime?: typeof Schema_Number.Type;
+  readonly endTime?: typeof Schema_Number.Type;
+  readonly filterPattern?: typeof Schema_String.Type;
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetContainerServiceDeploymentsRequest =
   DeleteContainerServiceRequest;
 
-export type GetContainerServiceDeploymentsRequest =
-  typeof GetContainerServiceDeploymentsRequest.Type;
+export type GetContainerServiceDeploymentsRequest = {
+  readonly serviceName: ContainerServiceName;
+};
 
 export const GetContainerServicesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      serviceName: Schema_optionalKey(ContainerServiceName),
+    Struct({
+      serviceName: optionalKey(ContainerServiceName),
     }),
 );
 
-export type GetContainerServicesRequest =
-  typeof GetContainerServicesRequest.Type;
+export type GetContainerServicesRequest = {
+  readonly serviceName?: ContainerServiceName;
+};
 
 export const CreateContainerServiceRegistryLoginResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      registryLogin: Schema_optionalKey(ContainerServiceRegistryLogin),
+    Struct({
+      registryLogin: optionalKey(ContainerServiceRegistryLogin),
     }),
   );
 
-export type CreateContainerServiceRegistryLoginResult =
-  typeof CreateContainerServiceRegistryLoginResult.Type;
+export type CreateContainerServiceRegistryLoginResult = {
+  readonly registryLogin?: ContainerServiceRegistryLogin;
+};
 
 export const CreateLoadBalancerRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     loadBalancerName: ResourceName,
     instancePort: Schema_Number.annotate({ format: "int32", default: 0 }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(-1).annotate({
+      isInt(),
+      isGreaterThanOrEqualTo(-1).annotate({
         expected: "a value greater than or equal to -1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    healthCheckPath: Schema_optionalKey(Schema_String),
-    certificateName: Schema_optionalKey(ResourceName),
-    certificateDomainName: Schema_optionalKey(Schema_String),
-    certificateAlternativeNames: Schema_optionalKey(
-      Schema_Array(Schema_String),
-    ),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    ipAddressType: Schema_optionalKey(IpAddressType),
-    tlsPolicyName: Schema_optionalKey(Schema_String),
+    healthCheckPath: optionalKey(Schema_String),
+    certificateName: optionalKey(ResourceName),
+    certificateDomainName: optionalKey(Schema_String),
+    certificateAlternativeNames: optionalKey(Schema_Array(Schema_String)),
+    tags: optionalKey(Schema_Array(Tag)),
+    ipAddressType: optionalKey(IpAddressType),
+    tlsPolicyName: optionalKey(Schema_String),
   }),
 );
 
-export type CreateLoadBalancerRequest = typeof CreateLoadBalancerRequest.Type;
+export type CreateLoadBalancerRequest = {
+  readonly loadBalancerName: ResourceName;
+  readonly instancePort: typeof Schema_Number.Type;
+  readonly healthCheckPath?: typeof Schema_String.Type;
+  readonly certificateName?: ResourceName;
+  readonly certificateDomainName?: typeof Schema_String.Type;
+  readonly certificateAlternativeNames?: ReadonlyArray<
+    typeof Schema_String.Type
+  >;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly ipAddressType?: IpAddressType;
+  readonly tlsPolicyName?: typeof Schema_String.Type;
+};
 
 export const DeleteAutoSnapshotRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceName: ResourceName,
     date: AutoSnapshotDate,
   }),
 );
 
-export type DeleteAutoSnapshotRequest = typeof DeleteAutoSnapshotRequest.Type;
+export type DeleteAutoSnapshotRequest = {
+  readonly resourceName: ResourceName;
+  readonly date: AutoSnapshotDate;
+};
 
 export const DisableAddOnRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     addOnType: AddOnType,
     resourceName: ResourceName,
   }),
 );
 
-export type DisableAddOnRequest = typeof DisableAddOnRequest.Type;
+export type DisableAddOnRequest = {
+  readonly addOnType: AddOnType;
+  readonly resourceName: ResourceName;
+};
 
 export const SetIpAddressTypeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceType: ResourceType,
     resourceName: ResourceName,
     ipAddressType: IpAddressType,
-    acceptBundleUpdate: Schema_optionalKey(Schema_Boolean),
+    acceptBundleUpdate: optionalKey(Schema_Boolean),
   }),
 );
 
-export type SetIpAddressTypeRequest = typeof SetIpAddressTypeRequest.Type;
+export type SetIpAddressTypeRequest = {
+  readonly resourceType: ResourceType;
+  readonly resourceName: ResourceName;
+  readonly ipAddressType: IpAddressType;
+  readonly acceptBundleUpdate?: typeof Schema_Boolean.Type;
+};
 
 export const GetBlueprintsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    includeInactive: Schema_optionalKey(Schema_Boolean),
-    pageToken: Schema_optionalKey(Schema_String),
-    appCategory: Schema_optionalKey(AppCategory),
+  Struct({
+    includeInactive: optionalKey(Schema_Boolean),
+    pageToken: optionalKey(Schema_String),
+    appCategory: optionalKey(AppCategory),
   }),
 );
 
-export type GetBlueprintsRequest = typeof GetBlueprintsRequest.Type;
+export type GetBlueprintsRequest = {
+  readonly includeInactive?: typeof Schema_Boolean.Type;
+  readonly pageToken?: typeof Schema_String.Type;
+  readonly appCategory?: AppCategory;
+};
 
 export const GetBundlesRequest = GetBlueprintsRequest;
 
-export type GetBundlesRequest = typeof GetBundlesRequest.Type;
+export type GetBundlesRequest = {
+  readonly includeInactive?: typeof Schema_Boolean.Type;
+  readonly pageToken?: typeof Schema_String.Type;
+  readonly appCategory?: AppCategory;
+};
 
 export const GetBucketMetricDataRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bucketName: BucketName,
     metricName: BucketMetricName,
     startTime: Schema_Number.annotate({ format: "double" }).check(
@@ -3191,11 +4229,11 @@ export const GetBucketMetricDataRequest = /* @__PURE__ */ initializeSchema(() =>
       Schema_isFinite(),
     ),
     period: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(60).annotate({
+      isInt(),
+      isGreaterThanOrEqualTo(60).annotate({
         expected: "a value greater than or equal to 60",
       }),
-      Schema_isLessThanOrEqualTo(86400).annotate({
+      isLessThanOrEqualTo(86400).annotate({
         expected: "a value less than or equal to 86400",
       }),
     ),
@@ -3204,87 +4242,115 @@ export const GetBucketMetricDataRequest = /* @__PURE__ */ initializeSchema(() =>
   }),
 );
 
-export type GetBucketMetricDataRequest = typeof GetBucketMetricDataRequest.Type;
+export type GetBucketMetricDataRequest = {
+  readonly bucketName: BucketName;
+  readonly metricName: BucketMetricName;
+  readonly startTime: typeof Schema_Number.Type;
+  readonly endTime: typeof Schema_Number.Type;
+  readonly period: typeof Schema_Number.Type;
+  readonly statistics: ReadonlyArray<MetricStatistic>;
+  readonly unit: MetricUnit;
+};
 
 export const MetricDatapoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    average: Schema_optionalKey(
+  Struct({
+    average: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    maximum: Schema_optionalKey(
+    maximum: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    minimum: Schema_optionalKey(
+    minimum: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    sampleCount: Schema_optionalKey(
+    sampleCount: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    sum: Schema_optionalKey(
+    sum: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    timestamp: Schema_optionalKey(
+    timestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    unit: Schema_optionalKey(MetricUnit),
+    unit: optionalKey(MetricUnit),
   }).annotate({ identifier: "MetricDatapoint" }),
 );
 
-export type MetricDatapoint = typeof MetricDatapoint.Type;
+export type MetricDatapoint = {
+  readonly average?: typeof Schema_Number.Type;
+  readonly maximum?: typeof Schema_Number.Type;
+  readonly minimum?: typeof Schema_Number.Type;
+  readonly sampleCount?: typeof Schema_Number.Type;
+  readonly sum?: typeof Schema_Number.Type;
+  readonly timestamp?: typeof Schema_Number.Type;
+  readonly unit?: MetricUnit;
+};
 
 export const GetCertificatesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certificateStatuses: Schema_optionalKey(Schema_Array(CertificateStatus)),
-    includeCertificateDetails: Schema_optionalKey(
+  Struct({
+    certificateStatuses: optionalKey(Schema_Array(CertificateStatus)),
+    includeCertificateDetails: optionalKey(
       Schema_Boolean.annotate({ default: false }),
     ),
-    certificateName: Schema_optionalKey(Schema_String),
-    pageToken: Schema_optionalKey(Schema_String),
+    certificateName: optionalKey(Schema_String),
+    pageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetCertificatesRequest = typeof GetCertificatesRequest.Type;
+export type GetCertificatesRequest = {
+  readonly certificateStatuses?: ReadonlyArray<CertificateStatus>;
+  readonly includeCertificateDetails?: typeof Schema_Boolean.Type;
+  readonly certificateName?: typeof Schema_String.Type;
+  readonly pageToken?: typeof Schema_String.Type;
+};
 
 export const GetContainerAPIMetadataResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      metadata: Schema_optionalKey(Schema_Array(ContainerServiceMetadataEntry)),
+    Struct({
+      metadata: optionalKey(Schema_Array(ContainerServiceMetadataEntry)),
     }),
 );
 
-export type GetContainerAPIMetadataResult =
-  typeof GetContainerAPIMetadataResult.Type;
+export type GetContainerAPIMetadataResult = {
+  readonly metadata?: ReadonlyArray<ContainerServiceMetadataEntry>;
+};
 
 export const GetContainerImagesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containerImages: Schema_optionalKey(Schema_Array(ContainerImage)),
+  Struct({
+    containerImages: optionalKey(Schema_Array(ContainerImage)),
   }),
 );
 
-export type GetContainerImagesResult = typeof GetContainerImagesResult.Type;
+export type GetContainerImagesResult = {
+  readonly containerImages?: ReadonlyArray<ContainerImage>;
+};
 
 export const RegisterContainerImageResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      containerImage: Schema_optionalKey(ContainerImage),
+    Struct({
+      containerImage: optionalKey(ContainerImage),
     }),
 );
 
-export type RegisterContainerImageResult =
-  typeof RegisterContainerImageResult.Type;
+export type RegisterContainerImageResult = {
+  readonly containerImage?: ContainerImage;
+};
 
 export const GetContainerLogResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    logEvents: Schema_optionalKey(Schema_Array(ContainerServiceLogEvent)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    logEvents: optionalKey(Schema_Array(ContainerServiceLogEvent)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetContainerLogResult = typeof GetContainerLogResult.Type;
+export type GetContainerLogResult = {
+  readonly logEvents?: ReadonlyArray<ContainerServiceLogEvent>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetContainerServiceMetricDataRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       serviceName: ContainerServiceName,
       metricName: ContainerServiceMetricName,
       startTime: Schema_Number.annotate({ format: "double" }).check(
@@ -3294,11 +4360,11 @@ export const GetContainerServiceMetricDataRequest =
         Schema_isFinite(),
       ),
       period: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(60).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(60).annotate({
           expected: "a value greater than or equal to 60",
         }),
-        Schema_isLessThanOrEqualTo(86400).annotate({
+        isLessThanOrEqualTo(86400).annotate({
           expected: "a value less than or equal to 86400",
         }),
       ),
@@ -3306,32 +4372,40 @@ export const GetContainerServiceMetricDataRequest =
     }),
   );
 
-export type GetContainerServiceMetricDataRequest =
-  typeof GetContainerServiceMetricDataRequest.Type;
+export type GetContainerServiceMetricDataRequest = {
+  readonly serviceName: ContainerServiceName;
+  readonly metricName: ContainerServiceMetricName;
+  readonly startTime: typeof Schema_Number.Type;
+  readonly endTime: typeof Schema_Number.Type;
+  readonly period: typeof Schema_Number.Type;
+  readonly statistics: ReadonlyArray<MetricStatistic>;
+};
 
 export const GetContainerServicePowersResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      powers: Schema_optionalKey(Schema_Array(ContainerServicePower)),
+    Struct({
+      powers: optionalKey(Schema_Array(ContainerServicePower)),
     }),
 );
 
-export type GetContainerServicePowersResult =
-  typeof GetContainerServicePowersResult.Type;
+export type GetContainerServicePowersResult = {
+  readonly powers?: ReadonlyArray<ContainerServicePower>;
+};
 
 export const GetDistributionBundlesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      bundles: Schema_optionalKey(Schema_Array(DistributionBundle)),
+    Struct({
+      bundles: optionalKey(Schema_Array(DistributionBundle)),
     }),
 );
 
-export type GetDistributionBundlesResult =
-  typeof GetDistributionBundlesResult.Type;
+export type GetDistributionBundlesResult = {
+  readonly bundles?: ReadonlyArray<DistributionBundle>;
+};
 
 export const GetDistributionMetricDataRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       distributionName: ResourceName,
       metricName: DistributionMetricName,
       startTime: Schema_Number.annotate({ format: "double" }).check(
@@ -3341,11 +4415,11 @@ export const GetDistributionMetricDataRequest =
         Schema_isFinite(),
       ),
       period: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(60).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(60).annotate({
           expected: "a value greater than or equal to 60",
         }),
-        Schema_isLessThanOrEqualTo(86400).annotate({
+        isLessThanOrEqualTo(86400).annotate({
           expected: "a value less than or equal to 86400",
         }),
       ),
@@ -3354,31 +4428,40 @@ export const GetDistributionMetricDataRequest =
     }),
   );
 
-export type GetDistributionMetricDataRequest =
-  typeof GetDistributionMetricDataRequest.Type;
+export type GetDistributionMetricDataRequest = {
+  readonly distributionName: ResourceName;
+  readonly metricName: DistributionMetricName;
+  readonly startTime: typeof Schema_Number.Type;
+  readonly endTime: typeof Schema_Number.Type;
+  readonly period: typeof Schema_Number.Type;
+  readonly unit: MetricUnit;
+  readonly statistics: ReadonlyArray<MetricStatistic>;
+};
 
 export const GetInstanceAccessDetailsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       instanceName: ResourceName,
-      protocol: Schema_optionalKey(InstanceAccessProtocol),
+      protocol: optionalKey(InstanceAccessProtocol),
     }),
 );
 
-export type GetInstanceAccessDetailsRequest =
-  typeof GetInstanceAccessDetailsRequest.Type;
+export type GetInstanceAccessDetailsRequest = {
+  readonly instanceName: ResourceName;
+  readonly protocol?: InstanceAccessProtocol;
+};
 
 export const GetInstanceMetricDataRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       instanceName: ResourceName,
       metricName: InstanceMetricName,
       period: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(60).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(60).annotate({
           expected: "a value greater than or equal to 60",
         }),
-        Schema_isLessThanOrEqualTo(86400).annotate({
+        isLessThanOrEqualTo(86400).annotate({
           expected: "a value less than or equal to 86400",
         }),
       ),
@@ -3393,28 +4476,37 @@ export const GetInstanceMetricDataRequest = /* @__PURE__ */ initializeSchema(
     }),
 );
 
-export type GetInstanceMetricDataRequest =
-  typeof GetInstanceMetricDataRequest.Type;
+export type GetInstanceMetricDataRequest = {
+  readonly instanceName: ResourceName;
+  readonly metricName: InstanceMetricName;
+  readonly period: typeof Schema_Number.Type;
+  readonly startTime: typeof Schema_Number.Type;
+  readonly endTime: typeof Schema_Number.Type;
+  readonly unit: MetricUnit;
+  readonly statistics: ReadonlyArray<MetricStatistic>;
+};
 
 export const GetInstanceStateResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    state: Schema_optionalKey(InstanceState),
+  Struct({
+    state: optionalKey(InstanceState),
   }),
 );
 
-export type GetInstanceStateResult = typeof GetInstanceStateResult.Type;
+export type GetInstanceStateResult = {
+  readonly state?: InstanceState;
+};
 
 export const GetLoadBalancerMetricDataRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       loadBalancerName: ResourceName,
       metricName: LoadBalancerMetricName,
       period: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(60).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(60).annotate({
           expected: "a value greater than or equal to 60",
         }),
-        Schema_isLessThanOrEqualTo(86400).annotate({
+        isLessThanOrEqualTo(86400).annotate({
           expected: "a value less than or equal to 86400",
         }),
       ),
@@ -3429,54 +4521,68 @@ export const GetLoadBalancerMetricDataRequest =
     }),
   );
 
-export type GetLoadBalancerMetricDataRequest =
-  typeof GetLoadBalancerMetricDataRequest.Type;
+export type GetLoadBalancerMetricDataRequest = {
+  readonly loadBalancerName: ResourceName;
+  readonly metricName: LoadBalancerMetricName;
+  readonly period: typeof Schema_Number.Type;
+  readonly startTime: typeof Schema_Number.Type;
+  readonly endTime: typeof Schema_Number.Type;
+  readonly unit: MetricUnit;
+  readonly statistics: ReadonlyArray<MetricStatistic>;
+};
 
 export const GetRelationalDatabaseBundlesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      bundles: Schema_optionalKey(Schema_Array(RelationalDatabaseBundle)),
-      nextPageToken: Schema_optionalKey(Schema_String),
+    Struct({
+      bundles: optionalKey(Schema_Array(RelationalDatabaseBundle)),
+      nextPageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetRelationalDatabaseBundlesResult =
-  typeof GetRelationalDatabaseBundlesResult.Type;
+export type GetRelationalDatabaseBundlesResult = {
+  readonly bundles?: ReadonlyArray<RelationalDatabaseBundle>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseLogEventsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      resourceLogEvents: Schema_optionalKey(Schema_Array(LogEvent)),
-      nextBackwardToken: Schema_optionalKey(Schema_String),
-      nextForwardToken: Schema_optionalKey(Schema_String),
+    Struct({
+      resourceLogEvents: optionalKey(Schema_Array(LogEvent)),
+      nextBackwardToken: optionalKey(Schema_String),
+      nextForwardToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetRelationalDatabaseLogEventsResult =
-  typeof GetRelationalDatabaseLogEventsResult.Type;
+export type GetRelationalDatabaseLogEventsResult = {
+  readonly resourceLogEvents?: ReadonlyArray<LogEvent>;
+  readonly nextBackwardToken?: typeof Schema_String.Type;
+  readonly nextForwardToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseMasterUserPasswordRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
-      passwordVersion: Schema_optionalKey(RelationalDatabasePasswordVersion),
+      passwordVersion: optionalKey(RelationalDatabasePasswordVersion),
     }),
   );
 
-export type GetRelationalDatabaseMasterUserPasswordRequest =
-  typeof GetRelationalDatabaseMasterUserPasswordRequest.Type;
+export type GetRelationalDatabaseMasterUserPasswordRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly passwordVersion?: RelationalDatabasePasswordVersion;
+};
 
 export const GetRelationalDatabaseMetricDataRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
       metricName: RelationalDatabaseMetricName,
       period: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(60).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(60).annotate({
           expected: "a value greater than or equal to 60",
         }),
-        Schema_isLessThanOrEqualTo(86400).annotate({
+        isLessThanOrEqualTo(86400).annotate({
           expected: "a value less than or equal to 86400",
         }),
       ),
@@ -3491,42 +4597,56 @@ export const GetRelationalDatabaseMetricDataRequest =
     }),
   );
 
-export type GetRelationalDatabaseMetricDataRequest =
-  typeof GetRelationalDatabaseMetricDataRequest.Type;
+export type GetRelationalDatabaseMetricDataRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly metricName: RelationalDatabaseMetricName;
+  readonly period: typeof Schema_Number.Type;
+  readonly startTime: typeof Schema_Number.Type;
+  readonly endTime: typeof Schema_Number.Type;
+  readonly unit: MetricUnit;
+  readonly statistics: ReadonlyArray<MetricStatistic>;
+};
 
 export const GetRelationalDatabaseParametersResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      parameters: Schema_optionalKey(Schema_Array(RelationalDatabaseParameter)),
-      nextPageToken: Schema_optionalKey(Schema_String),
+    Struct({
+      parameters: optionalKey(Schema_Array(RelationalDatabaseParameter)),
+      nextPageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetRelationalDatabaseParametersResult =
-  typeof GetRelationalDatabaseParametersResult.Type;
+export type GetRelationalDatabaseParametersResult = {
+  readonly parameters?: ReadonlyArray<RelationalDatabaseParameter>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const UpdateRelationalDatabaseParametersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       relationalDatabaseName: ResourceName,
       parameters: Schema_Array(RelationalDatabaseParameter),
     }),
   );
 
-export type UpdateRelationalDatabaseParametersRequest =
-  typeof UpdateRelationalDatabaseParametersRequest.Type;
+export type UpdateRelationalDatabaseParametersRequest = {
+  readonly relationalDatabaseName: ResourceName;
+  readonly parameters: ReadonlyArray<RelationalDatabaseParameter>;
+};
 
 export const GetSetupHistoryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceName: ResourceName,
-    pageToken: Schema_optionalKey(SetupHistoryPageToken),
+    pageToken: optionalKey(SetupHistoryPageToken),
   }),
 );
 
-export type GetSetupHistoryRequest = typeof GetSetupHistoryRequest.Type;
+export type GetSetupHistoryRequest = {
+  readonly resourceName: ResourceName;
+  readonly pageToken?: SetupHistoryPageToken;
+};
 
 export const PutAlarmRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     alarmName: ResourceName,
     metricName: MetricName,
     monitoredResourceName: ResourceName,
@@ -3535,1549 +4655,2177 @@ export const PutAlarmRequest = /* @__PURE__ */ initializeSchema(() =>
       Schema_isFinite(),
     ),
     evaluationPeriods: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
+      isInt(),
     ),
-    datapointsToAlarm: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    datapointsToAlarm: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    treatMissingData: Schema_optionalKey(TreatMissingData),
-    contactProtocols: Schema_optionalKey(Schema_Array(ContactProtocol)),
-    notificationTriggers: Schema_optionalKey(Schema_Array(AlarmState)),
-    notificationEnabled: Schema_optionalKey(Schema_Boolean),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
+    treatMissingData: optionalKey(TreatMissingData),
+    contactProtocols: optionalKey(Schema_Array(ContactProtocol)),
+    notificationTriggers: optionalKey(Schema_Array(AlarmState)),
+    notificationEnabled: optionalKey(Schema_Boolean),
+    tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
-export type PutAlarmRequest = typeof PutAlarmRequest.Type;
+export type PutAlarmRequest = {
+  readonly alarmName: ResourceName;
+  readonly metricName: MetricName;
+  readonly monitoredResourceName: ResourceName;
+  readonly comparisonOperator: ComparisonOperator;
+  readonly threshold: typeof Schema_Number.Type;
+  readonly evaluationPeriods: typeof Schema_Number.Type;
+  readonly datapointsToAlarm?: typeof Schema_Number.Type;
+  readonly treatMissingData?: TreatMissingData;
+  readonly contactProtocols?: ReadonlyArray<ContactProtocol>;
+  readonly notificationTriggers?: ReadonlyArray<AlarmState>;
+  readonly notificationEnabled?: typeof Schema_Boolean.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const TestAlarmRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     alarmName: ResourceName,
     state: AlarmState,
   }),
 );
 
-export type TestAlarmRequest = typeof TestAlarmRequest.Type;
+export type TestAlarmRequest = {
+  readonly alarmName: ResourceName;
+  readonly state: AlarmState;
+};
 
 export const RegisterContainerImageRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       serviceName: ContainerServiceName,
       label: ContainerLabel,
       digest: Schema_String,
     }),
 );
 
-export type RegisterContainerImageRequest =
-  typeof RegisterContainerImageRequest.Type;
+export type RegisterContainerImageRequest = {
+  readonly serviceName: ContainerServiceName;
+  readonly label: ContainerLabel;
+  readonly digest: typeof Schema_String.Type;
+};
 
 export const SendContactMethodVerificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       protocol: ContactMethodVerificationProtocol,
     }),
   );
 
-export type SendContactMethodVerificationRequest =
-  typeof SendContactMethodVerificationRequest.Type;
+export type SendContactMethodVerificationRequest = {
+  readonly protocol: ContactMethodVerificationProtocol;
+};
 
 export const SetResourceAccessForBucketRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       resourceName: ResourceName,
       bucketName: BucketName,
       access: ResourceBucketAccess,
     }),
   );
 
-export type SetResourceAccessForBucketRequest =
-  typeof SetResourceAccessForBucketRequest.Type;
+export type SetResourceAccessForBucketRequest = {
+  readonly resourceName: ResourceName;
+  readonly bucketName: BucketName;
+  readonly access: ResourceBucketAccess;
+};
 
 export const SetupInstanceHttpsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     instanceName: ResourceName,
     emailAddress: EmailAddress,
     domainNames: Schema_Array(SetupDomainName).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
+      isMinLength(1),
+      isMaxLength(10),
     ),
     certificateProvider: CertificateProvider,
   }),
 );
 
-export type SetupInstanceHttpsRequest = typeof SetupInstanceHttpsRequest.Type;
+export type SetupInstanceHttpsRequest = {
+  readonly instanceName: ResourceName;
+  readonly emailAddress: EmailAddress;
+  readonly domainNames: ReadonlyArray<SetupDomainName>;
+  readonly certificateProvider: CertificateProvider;
+};
 
 export const SetupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    instanceName: Schema_optionalKey(ResourceName),
-    domainNames: Schema_optionalKey(
-      Schema_Array(SetupDomainName).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+  Struct({
+    instanceName: optionalKey(ResourceName),
+    domainNames: optionalKey(
+      Schema_Array(SetupDomainName).check(isMinLength(1), isMaxLength(10)),
     ),
-    certificateProvider: Schema_optionalKey(CertificateProvider),
+    certificateProvider: optionalKey(CertificateProvider),
   }).annotate({ identifier: "SetupRequest" }),
 );
 
-export type SetupRequest = typeof SetupRequest.Type;
+export type SetupRequest = {
+  readonly instanceName?: ResourceName;
+  readonly domainNames?: ReadonlyArray<SetupDomainName>;
+  readonly certificateProvider?: CertificateProvider;
+};
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceName: ResourceName,
-    resourceArn: Schema_optionalKey(ResourceArn),
+    resourceArn: optionalKey(ResourceArn),
     tags: Schema_Array(Tag),
   }),
 );
 
-export type TagResourceRequest = typeof TagResourceRequest.Type;
+export type TagResourceRequest = {
+  readonly resourceName: ResourceName;
+  readonly resourceArn?: ResourceArn;
+  readonly tags: ReadonlyArray<Tag>;
+};
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceName: ResourceName,
-    resourceArn: Schema_optionalKey(ResourceArn),
+    resourceArn: optionalKey(ResourceArn),
     tagKeys: Schema_Array(Schema_String),
   }),
 );
 
-export type UntagResourceRequest = typeof UntagResourceRequest.Type;
+export type UntagResourceRequest = {
+  readonly resourceName: ResourceName;
+  readonly resourceArn?: ResourceArn;
+  readonly tagKeys: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const MonitoredResourceInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(ResourceArn),
-    name: Schema_optionalKey(ResourceName),
-    resourceType: Schema_optionalKey(ResourceType),
+  Struct({
+    arn: optionalKey(ResourceArn),
+    name: optionalKey(ResourceName),
+    resourceType: optionalKey(ResourceType),
   }).annotate({ identifier: "MonitoredResourceInfo" }),
 );
 
-export type MonitoredResourceInfo = typeof MonitoredResourceInfo.Type;
+export type MonitoredResourceInfo = {
+  readonly arn?: ResourceArn;
+  readonly name?: ResourceName;
+  readonly resourceType?: ResourceType;
+};
 
 export const UpdateInstanceMetadataOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       instanceName: ResourceName,
-      httpTokens: Schema_optionalKey(HttpTokens),
-      httpEndpoint: Schema_optionalKey(HttpEndpoint),
-      httpPutResponseHopLimit: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+      httpTokens: optionalKey(HttpTokens),
+      httpEndpoint: optionalKey(HttpEndpoint),
+      httpPutResponseHopLimit: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
       ),
-      httpProtocolIpv6: Schema_optionalKey(HttpProtocolIpv6),
+      httpProtocolIpv6: optionalKey(HttpProtocolIpv6),
     }),
   );
 
-export type UpdateInstanceMetadataOptionsRequest =
-  typeof UpdateInstanceMetadataOptionsRequest.Type;
+export type UpdateInstanceMetadataOptionsRequest = {
+  readonly instanceName: ResourceName;
+  readonly httpTokens?: HttpTokens;
+  readonly httpEndpoint?: HttpEndpoint;
+  readonly httpPutResponseHopLimit?: typeof Schema_Number.Type;
+  readonly httpProtocolIpv6?: HttpProtocolIpv6;
+};
 
 export const UpdateLoadBalancerAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       loadBalancerName: ResourceName,
       attributeName: LoadBalancerAttributeName,
       attributeValue: StringMax256,
     }),
   );
 
-export type UpdateLoadBalancerAttributeRequest =
-  typeof UpdateLoadBalancerAttributeRequest.Type;
+export type UpdateLoadBalancerAttributeRequest = {
+  readonly loadBalancerName: ResourceName;
+  readonly attributeName: LoadBalancerAttributeName;
+  readonly attributeValue: StringMax256;
+};
+
+export const UpdateSubdomainAssociationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      subdomainName: Schema_String,
+      action: SubdomainAssociationAction,
+      targetResourceArn: optionalKey(Schema_String),
+    }),
+  );
+
+export type UpdateSubdomainAssociationRequest = {
+  readonly subdomainName: typeof Schema_String.Type;
+  readonly action: SubdomainAssociationAction;
+  readonly targetResourceArn?: typeof Schema_String.Type;
+};
 
 export const PortInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fromPort: Schema_optionalKey(
+  Struct({
+    fromPort: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(-1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(-1).annotate({
           expected: "a value greater than or equal to -1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    toPort: Schema_optionalKey(
+    toPort: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(-1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(-1).annotate({
           expected: "a value greater than or equal to -1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    protocol: Schema_optionalKey(NetworkProtocol),
-    cidrs: Schema_optionalKey(Schema_Array(Schema_String)),
-    ipv6Cidrs: Schema_optionalKey(Schema_Array(Schema_String)),
-    cidrListAliases: Schema_optionalKey(Schema_Array(Schema_String)),
+    protocol: optionalKey(NetworkProtocol),
+    cidrs: optionalKey(Schema_Array(Schema_String)),
+    ipv6Cidrs: optionalKey(Schema_Array(Schema_String)),
+    cidrListAliases: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "PortInfo" }),
 );
 
-export type PortInfo = typeof PortInfo.Type;
+export type PortInfo = {
+  readonly fromPort?: typeof Schema_Number.Type;
+  readonly toPort?: typeof Schema_Number.Type;
+  readonly protocol?: NetworkProtocol;
+  readonly cidrs?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly ipv6Cidrs?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly cidrListAliases?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const Session = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: optionalKey(NonEmptyString),
+    url: optionalKey(SensitiveNonEmptyString),
+    isPrimary: optionalKey(Schema_Boolean),
+  }).annotate({ identifier: "Session" }),
+);
+
+export type Session = {
+  readonly name?: NonEmptyString;
+  readonly url?: SensitiveNonEmptyString;
+  readonly isPrimary?: typeof Schema_Boolean.Type;
+};
 
 export const AccessKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accessKeyId: Schema_optionalKey(IAMAccessKeyId),
-    secretAccessKey: Schema_optionalKey(NonEmptyString),
-    status: Schema_optionalKey(StatusType),
-    createdAt: Schema_optionalKey(
+  Struct({
+    accessKeyId: optionalKey(IAMAccessKeyId),
+    secretAccessKey: optionalKey(SensitiveNonEmptyString),
+    status: optionalKey(StatusType),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    lastUsed: Schema_optionalKey(AccessKeyLastUsed),
+    lastUsed: optionalKey(AccessKeyLastUsed),
   }).annotate({ identifier: "AccessKey" }),
 );
 
-export type AccessKey = typeof AccessKey.Type;
+export type AccessKey = {
+  readonly accessKeyId?: IAMAccessKeyId;
+  readonly secretAccessKey?: SensitiveNonEmptyString;
+  readonly status?: StatusType;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly lastUsed?: AccessKeyLastUsed;
+};
 
 export const InstanceEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     sourceName: ResourceName,
     instanceType: NonEmptyString,
     portInfoSource: PortInfoSourceType,
-    userData: Schema_optionalKey(Schema_String),
+    userData: optionalKey(Schema_String),
     availabilityZone: Schema_String,
   }).annotate({ identifier: "InstanceEntry" }),
 );
 
-export type InstanceEntry = typeof InstanceEntry.Type;
+export type InstanceEntry = {
+  readonly sourceName: ResourceName;
+  readonly instanceType: NonEmptyString;
+  readonly portInfoSource: PortInfoSourceType;
+  readonly userData?: typeof Schema_String.Type;
+  readonly availabilityZone: typeof Schema_String.Type;
+};
 
 export const PrivateRegistryAccessRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ecrImagePullerRole: Schema_optionalKey(
+    Struct({
+      ecrImagePullerRole: optionalKey(
         ContainerServiceECRImagePullerRoleRequest,
       ),
     }).annotate({ identifier: "PrivateRegistryAccessRequest" }),
 );
 
-export type PrivateRegistryAccessRequest =
-  typeof PrivateRegistryAccessRequest.Type;
+export type PrivateRegistryAccessRequest = {
+  readonly ecrImagePullerRole?: ContainerServiceECRImagePullerRoleRequest;
+};
 
 export const EndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     containerName: Schema_String,
-    containerPort: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-    ),
-    healthCheck: Schema_optionalKey(ContainerServiceHealthCheckConfig),
+    containerPort: Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    healthCheck: optionalKey(ContainerServiceHealthCheckConfig),
   }).annotate({ identifier: "EndpointRequest" }),
 );
 
-export type EndpointRequest = typeof EndpointRequest.Type;
+export type EndpointRequest = {
+  readonly containerName: typeof Schema_String.Type;
+  readonly containerPort: typeof Schema_Number.Type;
+  readonly healthCheck?: ContainerServiceHealthCheckConfig;
+};
 
 export const ContainerServiceEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containerName: Schema_optionalKey(Schema_String),
-    containerPort: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    containerName: optionalKey(Schema_String),
+    containerPort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    healthCheck: Schema_optionalKey(ContainerServiceHealthCheckConfig),
+    healthCheck: optionalKey(ContainerServiceHealthCheckConfig),
   }).annotate({ identifier: "ContainerServiceEndpoint" }),
 );
 
-export type ContainerServiceEndpoint = typeof ContainerServiceEndpoint.Type;
+export type ContainerServiceEndpoint = {
+  readonly containerName?: typeof Schema_String.Type;
+  readonly containerPort?: typeof Schema_Number.Type;
+  readonly healthCheck?: ContainerServiceHealthCheckConfig;
+};
 
 export const InputOrigin = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    regionName: Schema_optionalKey(RegionName),
-    protocolPolicy: Schema_optionalKey(OriginProtocolPolicyEnum),
-    responseTimeout: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    name: optionalKey(ResourceName),
+    regionName: optionalKey(RegionName),
+    protocolPolicy: optionalKey(OriginProtocolPolicyEnum),
+    responseTimeout: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ipAddressType: Schema_optionalKey(OriginIpAddressTypeEnum),
+    ipAddressType: optionalKey(OriginIpAddressTypeEnum),
   }).annotate({ identifier: "InputOrigin" }),
 );
 
-export type InputOrigin = typeof InputOrigin.Type;
+export type InputOrigin = {
+  readonly name?: ResourceName;
+  readonly regionName?: RegionName;
+  readonly protocolPolicy?: OriginProtocolPolicyEnum;
+  readonly responseTimeout?: typeof Schema_Number.Type;
+  readonly ipAddressType?: OriginIpAddressTypeEnum;
+};
 
 export const Origin = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    resourceType: Schema_optionalKey(ResourceType),
-    regionName: Schema_optionalKey(RegionName),
-    protocolPolicy: Schema_optionalKey(OriginProtocolPolicyEnum),
-    responseTimeout: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    name: optionalKey(ResourceName),
+    resourceType: optionalKey(ResourceType),
+    regionName: optionalKey(RegionName),
+    protocolPolicy: optionalKey(OriginProtocolPolicyEnum),
+    responseTimeout: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ipAddressType: Schema_optionalKey(OriginIpAddressTypeEnum),
-    isPrivateOriginAccessEnabled: Schema_optionalKey(Schema_Boolean),
+    ipAddressType: optionalKey(OriginIpAddressTypeEnum),
+    isPrivateOriginAccessEnabled: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "Origin" }),
 );
 
-export type Origin = typeof Origin.Type;
+export type Origin = {
+  readonly name?: ResourceName;
+  readonly resourceType?: ResourceType;
+  readonly regionName?: RegionName;
+  readonly protocolPolicy?: OriginProtocolPolicyEnum;
+  readonly responseTimeout?: typeof Schema_Number.Type;
+  readonly ipAddressType?: OriginIpAddressTypeEnum;
+  readonly isPrivateOriginAccessEnabled?: typeof Schema_Boolean.Type;
+};
 
 export const CacheBehavior = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    behavior: Schema_optionalKey(BehaviorEnum),
+  Struct({
+    behavior: optionalKey(BehaviorEnum),
   }).annotate({ identifier: "CacheBehavior" }),
 );
 
-export type CacheBehavior = typeof CacheBehavior.Type;
+export type CacheBehavior = {
+  readonly behavior?: BehaviorEnum;
+};
 
 export const CacheBehaviorPerPath = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    path: Schema_optionalKey(Schema_String),
-    behavior: Schema_optionalKey(BehaviorEnum),
+  Struct({
+    path: optionalKey(Schema_String),
+    behavior: optionalKey(BehaviorEnum),
   }).annotate({ identifier: "CacheBehaviorPerPath" }),
 );
 
-export type CacheBehaviorPerPath = typeof CacheBehaviorPerPath.Type;
+export type CacheBehaviorPerPath = {
+  readonly path?: typeof Schema_String.Type;
+  readonly behavior?: BehaviorEnum;
+};
 
 export const DomainEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(NonEmptyString),
-    name: Schema_optionalKey(Schema_String),
-    target: Schema_optionalKey(Schema_String),
-    isAlias: Schema_optionalKey(Schema_Boolean),
-    type: Schema_optionalKey(Schema_String),
-    options: Schema_optionalKey(DomainEntryOptions),
+  Struct({
+    id: optionalKey(NonEmptyString),
+    name: optionalKey(Schema_String),
+    target: optionalKey(Schema_String),
+    isAlias: optionalKey(Schema_Boolean),
+    type: optionalKey(Schema_String),
+    options: optionalKey(DomainEntryOptions),
   }).annotate({ identifier: "DomainEntry" }),
 );
 
-export type DomainEntry = typeof DomainEntry.Type;
-
-export const Session = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(NonEmptyString),
-    url: Schema_optionalKey(SensitiveNonEmptyString),
-    isPrimary: Schema_optionalKey(Schema_Boolean),
-  }).annotate({ identifier: "Session" }),
-);
-
-export type Session = typeof Session.Type;
+export type DomainEntry = {
+  readonly id?: NonEmptyString;
+  readonly name?: typeof Schema_String.Type;
+  readonly target?: typeof Schema_String.Type;
+  readonly isAlias?: typeof Schema_Boolean.Type;
+  readonly type?: typeof Schema_String.Type;
+  readonly options?: DomainEntryOptions;
+};
 
 export const AutoSnapshotDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    date: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    date: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    status: Schema_optionalKey(AutoSnapshotStatus),
-    fromAttachedDisks: Schema_optionalKey(Schema_Array(AttachedDisk)),
+    status: optionalKey(AutoSnapshotStatus),
+    fromAttachedDisks: optionalKey(Schema_Array(AttachedDisk)),
   }).annotate({ identifier: "AutoSnapshotDetails" }),
 );
 
-export type AutoSnapshotDetails = typeof AutoSnapshotDetails.Type;
+export type AutoSnapshotDetails = {
+  readonly date?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly status?: AutoSnapshotStatus;
+  readonly fromAttachedDisks?: ReadonlyArray<AttachedDisk>;
+};
 
 export const Blueprint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    blueprintId: Schema_optionalKey(NonEmptyString),
-    name: Schema_optionalKey(ResourceName),
-    group: Schema_optionalKey(NonEmptyString),
-    type: Schema_optionalKey(BlueprintType),
-    description: Schema_optionalKey(Schema_String),
-    isActive: Schema_optionalKey(Schema_Boolean),
-    minPower: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    blueprintId: optionalKey(NonEmptyString),
+    name: optionalKey(ResourceName),
+    group: optionalKey(NonEmptyString),
+    type: optionalKey(BlueprintType),
+    description: optionalKey(Schema_String),
+    isActive: optionalKey(Schema_Boolean),
+    minPower: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    version: Schema_optionalKey(Schema_String),
-    versionCode: Schema_optionalKey(Schema_String),
-    productUrl: Schema_optionalKey(Schema_String),
-    licenseUrl: Schema_optionalKey(Schema_String),
-    platform: Schema_optionalKey(InstancePlatform),
-    appCategory: Schema_optionalKey(AppCategory),
+    version: optionalKey(Schema_String),
+    versionCode: optionalKey(Schema_String),
+    productUrl: optionalKey(Schema_String),
+    licenseUrl: optionalKey(Schema_String),
+    platform: optionalKey(InstancePlatform),
+    appCategory: optionalKey(AppCategory),
   }).annotate({ identifier: "Blueprint" }),
 );
 
-export type Blueprint = typeof Blueprint.Type;
+export type Blueprint = {
+  readonly blueprintId?: NonEmptyString;
+  readonly name?: ResourceName;
+  readonly group?: NonEmptyString;
+  readonly type?: BlueprintType;
+  readonly description?: typeof Schema_String.Type;
+  readonly isActive?: typeof Schema_Boolean.Type;
+  readonly minPower?: typeof Schema_Number.Type;
+  readonly version?: typeof Schema_String.Type;
+  readonly versionCode?: typeof Schema_String.Type;
+  readonly productUrl?: typeof Schema_String.Type;
+  readonly licenseUrl?: typeof Schema_String.Type;
+  readonly platform?: InstancePlatform;
+  readonly appCategory?: AppCategory;
+};
 
 export const Bundle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    price: Schema_optionalKey(
+  Struct({
+    price: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    cpuCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    cpuCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    diskSizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    diskSizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    bundleId: Schema_optionalKey(NonEmptyString),
-    instanceType: Schema_optionalKey(Schema_String),
-    isActive: Schema_optionalKey(Schema_Boolean),
-    name: Schema_optionalKey(Schema_String),
-    power: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    bundleId: optionalKey(NonEmptyString),
+    instanceType: optionalKey(Schema_String),
+    isActive: optionalKey(Schema_Boolean),
+    name: optionalKey(Schema_String),
+    power: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    ramSizeInGb: Schema_optionalKey(
+    ramSizeInGb: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
-    transferPerMonthInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    transferPerMonthInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    supportedPlatforms: Schema_optionalKey(Schema_Array(InstancePlatform)),
-    supportedAppCategories: Schema_optionalKey(Schema_Array(AppCategory)),
-    publicIpv4AddressCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    supportedPlatforms: optionalKey(Schema_Array(InstancePlatform)),
+    supportedAppCategories: optionalKey(Schema_Array(AppCategory)),
+    publicIpv4AddressCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "Bundle" }),
 );
 
-export type Bundle = typeof Bundle.Type;
+export type Bundle = {
+  readonly price?: typeof Schema_Number.Type;
+  readonly cpuCount?: typeof Schema_Number.Type;
+  readonly diskSizeInGb?: typeof Schema_Number.Type;
+  readonly bundleId?: NonEmptyString;
+  readonly instanceType?: typeof Schema_String.Type;
+  readonly isActive?: typeof Schema_Boolean.Type;
+  readonly name?: typeof Schema_String.Type;
+  readonly power?: typeof Schema_Number.Type;
+  readonly ramSizeInGb?: typeof Schema_Number.Type;
+  readonly transferPerMonthInGb?: typeof Schema_Number.Type;
+  readonly supportedPlatforms?: ReadonlyArray<InstancePlatform>;
+  readonly supportedAppCategories?: ReadonlyArray<AppCategory>;
+  readonly publicIpv4AddressCount?: typeof Schema_Number.Type;
+};
 
 export const AccountLevelBpaSync = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    status: Schema_optionalKey(AccountLevelBpaSyncStatus),
-    lastSyncedAt: Schema_optionalKey(
+  Struct({
+    status: optionalKey(AccountLevelBpaSyncStatus),
+    lastSyncedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    message: Schema_optionalKey(BPAStatusMessage),
-    bpaImpactsLightsail: Schema_optionalKey(Schema_Boolean),
+    message: optionalKey(BPAStatusMessage),
+    bpaImpactsLightsail: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "AccountLevelBpaSync" }),
 );
 
-export type AccountLevelBpaSync = typeof AccountLevelBpaSync.Type;
+export type AccountLevelBpaSync = {
+  readonly status?: AccountLevelBpaSyncStatus;
+  readonly lastSyncedAt?: typeof Schema_Number.Type;
+  readonly message?: BPAStatusMessage;
+  readonly bpaImpactsLightsail?: typeof Schema_Boolean.Type;
+};
 
 export const InstancePortState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fromPort: Schema_optionalKey(
+  Struct({
+    fromPort: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(-1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(-1).annotate({
           expected: "a value greater than or equal to -1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    toPort: Schema_optionalKey(
+    toPort: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(-1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(-1).annotate({
           expected: "a value greater than or equal to -1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    protocol: Schema_optionalKey(NetworkProtocol),
-    state: Schema_optionalKey(PortState),
-    cidrs: Schema_optionalKey(Schema_Array(Schema_String)),
-    ipv6Cidrs: Schema_optionalKey(Schema_Array(Schema_String)),
-    cidrListAliases: Schema_optionalKey(Schema_Array(Schema_String)),
+    protocol: optionalKey(NetworkProtocol),
+    state: optionalKey(PortState),
+    cidrs: optionalKey(Schema_Array(Schema_String)),
+    ipv6Cidrs: optionalKey(Schema_Array(Schema_String)),
+    cidrListAliases: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "InstancePortState" }),
 );
 
-export type InstancePortState = typeof InstancePortState.Type;
+export type InstancePortState = {
+  readonly fromPort?: typeof Schema_Number.Type;
+  readonly toPort?: typeof Schema_Number.Type;
+  readonly protocol?: NetworkProtocol;
+  readonly state?: PortState;
+  readonly cidrs?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly ipv6Cidrs?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly cidrListAliases?: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const PartnerInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enrolledAt: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
-    tierName: Schema_optionalKey(TierName),
+    tierName: optionalKey(TierName),
     status: PartnerStatus,
   }).annotate({ identifier: "PartnerInfo" }),
 );
 
-export type PartnerInfo = typeof PartnerInfo.Type;
+export type PartnerInfo = {
+  readonly enrolledAt: typeof Schema_Number.Type;
+  readonly tierName?: TierName;
+  readonly status: PartnerStatus;
+};
 
 export const RelationalDatabaseBlueprint = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      blueprintId: Schema_optionalKey(Schema_String),
-      engine: Schema_optionalKey(RelationalDatabaseEngine),
-      engineVersion: Schema_optionalKey(Schema_String),
-      engineDescription: Schema_optionalKey(Schema_String),
-      engineVersionDescription: Schema_optionalKey(Schema_String),
-      isEngineDefault: Schema_optionalKey(Schema_Boolean),
+    Struct({
+      blueprintId: optionalKey(Schema_String),
+      engine: optionalKey(RelationalDatabaseEngine),
+      engineVersion: optionalKey(Schema_String),
+      engineDescription: optionalKey(Schema_String),
+      engineVersionDescription: optionalKey(Schema_String),
+      isEngineDefault: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "RelationalDatabaseBlueprint" }),
 );
 
-export type RelationalDatabaseBlueprint =
-  typeof RelationalDatabaseBlueprint.Type;
+export type RelationalDatabaseBlueprint = {
+  readonly blueprintId?: typeof Schema_String.Type;
+  readonly engine?: RelationalDatabaseEngine;
+  readonly engineVersion?: typeof Schema_String.Type;
+  readonly engineDescription?: typeof Schema_String.Type;
+  readonly engineVersionDescription?: typeof Schema_String.Type;
+  readonly isEngineDefault?: typeof Schema_Boolean.Type;
+};
 
 export const SetupExecutionDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    command: Schema_optionalKey(Schema_String),
-    dateTime: Schema_optionalKey(
+  Struct({
+    command: optionalKey(Schema_String),
+    dateTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    name: Schema_optionalKey(NonEmptyString),
-    status: Schema_optionalKey(SetupStatus),
-    standardError: Schema_optionalKey(Schema_String),
-    standardOutput: Schema_optionalKey(Schema_String),
-    version: Schema_optionalKey(Schema_String),
+    name: optionalKey(NonEmptyString),
+    status: optionalKey(SetupStatus),
+    standardError: optionalKey(Schema_String),
+    standardOutput: optionalKey(Schema_String),
+    version: optionalKey(Schema_String),
   }).annotate({ identifier: "SetupExecutionDetails" }),
 );
 
-export type SetupExecutionDetails = typeof SetupExecutionDetails.Type;
+export type SetupExecutionDetails = {
+  readonly command?: typeof Schema_String.Type;
+  readonly dateTime?: typeof Schema_Number.Type;
+  readonly name?: NonEmptyString;
+  readonly status?: SetupStatus;
+  readonly standardError?: typeof Schema_String.Type;
+  readonly standardOutput?: typeof Schema_String.Type;
+  readonly version?: typeof Schema_String.Type;
+};
 
 export const AccessRules = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    getObject: Schema_optionalKey(AccessType),
-    allowPublicOverrides: Schema_optionalKey(Schema_Boolean),
+  Struct({
+    getObject: optionalKey(AccessType),
+    allowPublicOverrides: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "AccessRules" }),
 );
 
-export type AccessRules = typeof AccessRules.Type;
+export type AccessRules = {
+  readonly getObject?: AccessType;
+  readonly allowPublicOverrides?: typeof Schema_Boolean.Type;
+};
 
 export const BucketAccessLogConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     enabled: Schema_Boolean,
-    destination: Schema_optionalKey(BucketName),
-    prefix: Schema_optionalKey(BucketAccessLogPrefix),
+    destination: optionalKey(BucketName),
+    prefix: optionalKey(BucketAccessLogPrefix),
   }).annotate({ identifier: "BucketAccessLogConfig" }),
 );
 
-export type BucketAccessLogConfig = typeof BucketAccessLogConfig.Type;
+export type BucketAccessLogConfig = {
+  readonly enabled: typeof Schema_Boolean.Type;
+  readonly destination?: BucketName;
+  readonly prefix?: BucketAccessLogPrefix;
+};
 
 export const ContainerServiceStateDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      code: Schema_optionalKey(ContainerServiceStateDetailCode),
-      message: Schema_optionalKey(Schema_String),
+    Struct({
+      code: optionalKey(ContainerServiceStateDetailCode),
+      message: optionalKey(Schema_String),
     }).annotate({ identifier: "ContainerServiceStateDetail" }),
 );
 
-export type ContainerServiceStateDetail =
-  typeof ContainerServiceStateDetail.Type;
+export type ContainerServiceStateDetail = {
+  readonly code?: ContainerServiceStateDetailCode;
+  readonly message?: typeof Schema_String.Type;
+};
 
 export const PrivateRegistryAccess = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ecrImagePullerRole: Schema_optionalKey(ContainerServiceECRImagePullerRole),
+  Struct({
+    ecrImagePullerRole: optionalKey(ContainerServiceECRImagePullerRole),
   }).annotate({ identifier: "PrivateRegistryAccess" }),
 );
 
-export type PrivateRegistryAccess = typeof PrivateRegistryAccess.Type;
+export type PrivateRegistryAccess = {
+  readonly ecrImagePullerRole?: ContainerServiceECRImagePullerRole;
+};
 
 export const AutoSnapshotAddOnRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    snapshotTimeOfDay: Schema_optionalKey(TimeOfDay),
+  Struct({
+    snapshotTimeOfDay: optionalKey(TimeOfDay),
   }).annotate({ identifier: "AutoSnapshotAddOnRequest" }),
 );
 
-export type AutoSnapshotAddOnRequest = typeof AutoSnapshotAddOnRequest.Type;
+export type AutoSnapshotAddOnRequest = {
+  readonly snapshotTimeOfDay?: TimeOfDay;
+};
 
 export const AddOn = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(Schema_String),
-    status: Schema_optionalKey(Schema_String),
-    snapshotTimeOfDay: Schema_optionalKey(TimeOfDay),
-    nextSnapshotTimeOfDay: Schema_optionalKey(TimeOfDay),
-    threshold: Schema_optionalKey(Schema_String),
-    duration: Schema_optionalKey(Schema_String),
+  Struct({
+    name: optionalKey(Schema_String),
+    status: optionalKey(Schema_String),
+    snapshotTimeOfDay: optionalKey(TimeOfDay),
+    nextSnapshotTimeOfDay: optionalKey(TimeOfDay),
+    threshold: optionalKey(Schema_String),
+    duration: optionalKey(Schema_String),
   }).annotate({ identifier: "AddOn" }),
 );
 
-export type AddOn = typeof AddOn.Type;
+export type AddOn = {
+  readonly name?: typeof Schema_String.Type;
+  readonly status?: typeof Schema_String.Type;
+  readonly snapshotTimeOfDay?: TimeOfDay;
+  readonly nextSnapshotTimeOfDay?: TimeOfDay;
+  readonly threshold?: typeof Schema_String.Type;
+  readonly duration?: typeof Schema_String.Type;
+};
 
 export const CookieObject = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    option: Schema_optionalKey(ForwardValues),
-    cookiesAllowList: Schema_optionalKey(Schema_Array(Schema_String)),
+  Struct({
+    option: optionalKey(ForwardValues),
+    cookiesAllowList: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "CookieObject" }),
 );
 
-export type CookieObject = typeof CookieObject.Type;
+export type CookieObject = {
+  readonly option?: ForwardValues;
+  readonly cookiesAllowList?: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const HeaderObject = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    option: Schema_optionalKey(ForwardValues),
-    headersAllowList: Schema_optionalKey(Schema_Array(HeaderEnum)),
+  Struct({
+    option: optionalKey(ForwardValues),
+    headersAllowList: optionalKey(Schema_Array(HeaderEnum)),
   }).annotate({ identifier: "HeaderObject" }),
 );
 
-export type HeaderObject = typeof HeaderObject.Type;
+export type HeaderObject = {
+  readonly option?: ForwardValues;
+  readonly headersAllowList?: ReadonlyArray<HeaderEnum>;
+};
 
 export const WafAtpConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    loginPath: Schema_optionalKey(Schema_String),
-    payloadType: Schema_optionalKey(WafPayloadTypeEnum),
-    usernameField: Schema_optionalKey(Schema_String),
-    passwordField: Schema_optionalKey(Schema_String),
-    responseInspection: Schema_optionalKey(WafResponseInspection),
+  Struct({
+    loginPath: optionalKey(Schema_String),
+    payloadType: optionalKey(WafPayloadTypeEnum),
+    usernameField: optionalKey(Schema_String),
+    passwordField: optionalKey(Schema_String),
+    responseInspection: optionalKey(WafResponseInspection),
   }).annotate({ identifier: "WafAtpConfig" }),
 );
 
-export type WafAtpConfig = typeof WafAtpConfig.Type;
+export type WafAtpConfig = {
+  readonly loginPath?: typeof Schema_String.Type;
+  readonly payloadType?: WafPayloadTypeEnum;
+  readonly usernameField?: typeof Schema_String.Type;
+  readonly passwordField?: typeof Schema_String.Type;
+  readonly responseInspection?: WafResponseInspection;
+};
 
 export const WafAcfpConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    payloadType: Schema_optionalKey(WafPayloadTypeEnum),
-    creationPath: Schema_optionalKey(Schema_String),
-    registrationPagePath: Schema_optionalKey(Schema_String),
-    responseInspection: Schema_optionalKey(WafResponseInspection),
+  Struct({
+    payloadType: optionalKey(WafPayloadTypeEnum),
+    creationPath: optionalKey(Schema_String),
+    registrationPagePath: optionalKey(Schema_String),
+    responseInspection: optionalKey(WafResponseInspection),
   }).annotate({ identifier: "WafAcfpConfig" }),
 );
 
-export type WafAcfpConfig = typeof WafAcfpConfig.Type;
+export type WafAcfpConfig = {
+  readonly payloadType?: WafPayloadTypeEnum;
+  readonly creationPath?: typeof Schema_String.Type;
+  readonly registrationPagePath?: typeof Schema_String.Type;
+  readonly responseInspection?: WafResponseInspection;
+};
 
 export const WafBotControlConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inspectionLevel: Schema_optionalKey(WafInspectionLevelEnum),
+  Struct({
+    inspectionLevel: optionalKey(WafInspectionLevelEnum),
   }).annotate({ identifier: "WafBotControlConfig" }),
 );
 
-export type WafBotControlConfig = typeof WafBotControlConfig.Type;
+export type WafBotControlConfig = {
+  readonly inspectionLevel?: WafInspectionLevelEnum;
+};
+
+export const LightsailDistributionSubdomain = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      name: Schema_String,
+      state: LightsailDistributionSubdomainStateEnum,
+      errorCode: optionalKey(Schema_String),
+      errorDetails: optionalKey(Schema_String),
+    }).annotate({ identifier: "LightsailDistributionSubdomain" }),
+);
+
+export type LightsailDistributionSubdomain = {
+  readonly name: typeof Schema_String.Type;
+  readonly state: LightsailDistributionSubdomainStateEnum;
+  readonly errorCode?: typeof Schema_String.Type;
+  readonly errorDetails?: typeof Schema_String.Type;
+};
 
 export const CloudFormationStackRecordSourceInfo =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      resourceType: Schema_optionalKey(CloudFormationStackRecordSourceType),
-      name: Schema_optionalKey(NonEmptyString),
-      arn: Schema_optionalKey(NonEmptyString),
+    Struct({
+      resourceType: optionalKey(CloudFormationStackRecordSourceType),
+      name: optionalKey(NonEmptyString),
+      arn: optionalKey(NonEmptyString),
     }).annotate({ identifier: "CloudFormationStackRecordSourceInfo" }),
   );
 
-export type CloudFormationStackRecordSourceInfo =
-  typeof CloudFormationStackRecordSourceInfo.Type;
+export type CloudFormationStackRecordSourceInfo = {
+  readonly resourceType?: CloudFormationStackRecordSourceType;
+  readonly name?: NonEmptyString;
+  readonly arn?: NonEmptyString;
+};
 
 export const InstanceMetadataOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    state: Schema_optionalKey(InstanceMetadataState),
-    httpTokens: Schema_optionalKey(HttpTokens),
-    httpEndpoint: Schema_optionalKey(HttpEndpoint),
-    httpPutResponseHopLimit: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    state: optionalKey(InstanceMetadataState),
+    httpTokens: optionalKey(HttpTokens),
+    httpEndpoint: optionalKey(HttpEndpoint),
+    httpPutResponseHopLimit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    httpProtocolIpv6: Schema_optionalKey(HttpProtocolIpv6),
+    httpProtocolIpv6: optionalKey(HttpProtocolIpv6),
   }).annotate({ identifier: "InstanceMetadataOptions" }),
 );
 
-export type InstanceMetadataOptions = typeof InstanceMetadataOptions.Type;
+export type InstanceMetadataOptions = {
+  readonly state?: InstanceMetadataState;
+  readonly httpTokens?: HttpTokens;
+  readonly httpEndpoint?: HttpEndpoint;
+  readonly httpPutResponseHopLimit?: typeof Schema_Number.Type;
+  readonly httpProtocolIpv6?: HttpProtocolIpv6;
+};
 
 export const InstanceHealthSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    instanceName: Schema_optionalKey(ResourceName),
-    instanceHealth: Schema_optionalKey(InstanceHealthState),
-    instanceHealthReason: Schema_optionalKey(InstanceHealthReason),
+  Struct({
+    instanceName: optionalKey(ResourceName),
+    instanceHealth: optionalKey(InstanceHealthState),
+    instanceHealthReason: optionalKey(InstanceHealthReason),
   }).annotate({ identifier: "InstanceHealthSummary" }),
 );
 
-export type InstanceHealthSummary = typeof InstanceHealthSummary.Type;
+export type InstanceHealthSummary = {
+  readonly instanceName?: ResourceName;
+  readonly instanceHealth?: InstanceHealthState;
+  readonly instanceHealthReason?: InstanceHealthReason;
+};
 
 export const LoadBalancerTlsCertificateDomainValidationOption =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      domainName: Schema_optionalKey(Schema_String),
-      validationStatus: Schema_optionalKey(
-        LoadBalancerTlsCertificateDomainStatus,
-      ),
+    Struct({
+      domainName: optionalKey(Schema_String),
+      validationStatus: optionalKey(LoadBalancerTlsCertificateDomainStatus),
     }).annotate({
       identifier: "LoadBalancerTlsCertificateDomainValidationOption",
     }),
   );
 
-export type LoadBalancerTlsCertificateDomainValidationOption =
-  typeof LoadBalancerTlsCertificateDomainValidationOption.Type;
+export type LoadBalancerTlsCertificateDomainValidationOption = {
+  readonly domainName?: typeof Schema_String.Type;
+  readonly validationStatus?: LoadBalancerTlsCertificateDomainStatus;
+};
 
 export const BucketCorsRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(BucketCorsRuleId),
+  Struct({
+    id: optionalKey(BucketCorsRuleId),
     allowedMethods: Schema_Array(BucketCorsAllowedMethod),
     allowedOrigins: Schema_Array(Schema_String),
-    allowedHeaders: Schema_optionalKey(Schema_Array(Schema_String)),
-    exposeHeaders: Schema_optionalKey(Schema_Array(Schema_String)),
-    maxAgeSeconds: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    allowedHeaders: optionalKey(Schema_Array(Schema_String)),
+    exposeHeaders: optionalKey(Schema_Array(Schema_String)),
+    maxAgeSeconds: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
   }).annotate({ identifier: "BucketCorsRule" }),
 );
 
-export type BucketCorsRule = typeof BucketCorsRule.Type;
+export type BucketCorsRule = {
+  readonly id?: BucketCorsRuleId;
+  readonly allowedMethods: ReadonlyArray<BucketCorsAllowedMethod>;
+  readonly allowedOrigins: ReadonlyArray<typeof Schema_String.Type>;
+  readonly allowedHeaders?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly exposeHeaders?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly maxAgeSeconds?: typeof Schema_Number.Type;
+};
 
 export const PortMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, ContainerServiceProtocol).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "PortMap",
       expected: "an object with property names matching the schema",
     }),
   ),
 );
 
-export type PortMap = typeof PortMap.Type;
+export type PortMap = Readonly<
+  Record<typeof Schema_String.Type, ContainerServiceProtocol>
+>;
 
 export const EstimateByTime = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    usageCost: Schema_optionalKey(
+  Struct({
+    usageCost: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    pricingUnit: Schema_optionalKey(PricingUnit),
-    unit: Schema_optionalKey(
+    pricingUnit: optionalKey(PricingUnit),
+    unit: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    currency: Schema_optionalKey(Currency),
-    timePeriod: Schema_optionalKey(TimePeriod),
+    currency: optionalKey(Currency),
+    timePeriod: optionalKey(TimePeriod),
   }).annotate({ identifier: "EstimateByTime" }),
 );
 
-export type EstimateByTime = typeof EstimateByTime.Type;
+export type EstimateByTime = {
+  readonly usageCost?: typeof Schema_Number.Type;
+  readonly pricingUnit?: PricingUnit;
+  readonly unit?: typeof Schema_Number.Type;
+  readonly currency?: Currency;
+  readonly timePeriod?: TimePeriod;
+};
 
 export const NameServersUpdateState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    code: Schema_optionalKey(NameServersUpdateStateCode),
-    message: Schema_optionalKey(Schema_String),
+  Struct({
+    code: optionalKey(NameServersUpdateStateCode),
+    message: optionalKey(Schema_String),
   }).annotate({ identifier: "NameServersUpdateState" }),
 );
 
-export type NameServersUpdateState = typeof NameServersUpdateState.Type;
+export type NameServersUpdateState = {
+  readonly code?: NameServersUpdateStateCode;
+  readonly message?: typeof Schema_String.Type;
+};
 
 export const R53HostedZoneDeletionState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    code: Schema_optionalKey(R53HostedZoneDeletionStateCode),
-    message: Schema_optionalKey(Schema_String),
+  Struct({
+    code: optionalKey(R53HostedZoneDeletionStateCode),
+    message: optionalKey(Schema_String),
   }).annotate({ identifier: "R53HostedZoneDeletionState" }),
 );
 
-export type R53HostedZoneDeletionState = typeof R53HostedZoneDeletionState.Type;
+export type R53HostedZoneDeletionState = {
+  readonly code?: R53HostedZoneDeletionStateCode;
+  readonly message?: typeof Schema_String.Type;
+};
 
 export const InstancePortInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fromPort: Schema_optionalKey(
+  Struct({
+    fromPort: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(-1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(-1).annotate({
           expected: "a value greater than or equal to -1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    toPort: Schema_optionalKey(
+    toPort: optionalKey(
       Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(-1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(-1).annotate({
           expected: "a value greater than or equal to -1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    protocol: Schema_optionalKey(NetworkProtocol),
-    accessFrom: Schema_optionalKey(Schema_String),
-    accessType: Schema_optionalKey(PortAccessType),
-    commonName: Schema_optionalKey(Schema_String),
-    accessDirection: Schema_optionalKey(AccessDirection),
-    cidrs: Schema_optionalKey(Schema_Array(Schema_String)),
-    ipv6Cidrs: Schema_optionalKey(Schema_Array(Schema_String)),
-    cidrListAliases: Schema_optionalKey(Schema_Array(Schema_String)),
+    protocol: optionalKey(NetworkProtocol),
+    accessFrom: optionalKey(Schema_String),
+    accessType: optionalKey(PortAccessType),
+    commonName: optionalKey(Schema_String),
+    accessDirection: optionalKey(AccessDirection),
+    cidrs: optionalKey(Schema_Array(Schema_String)),
+    ipv6Cidrs: optionalKey(Schema_Array(Schema_String)),
+    cidrListAliases: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "InstancePortInfo" }),
 );
 
-export type InstancePortInfo = typeof InstancePortInfo.Type;
+export type InstancePortInfo = {
+  readonly fromPort?: typeof Schema_Number.Type;
+  readonly toPort?: typeof Schema_Number.Type;
+  readonly protocol?: NetworkProtocol;
+  readonly accessFrom?: typeof Schema_String.Type;
+  readonly accessType?: PortAccessType;
+  readonly commonName?: typeof Schema_String.Type;
+  readonly accessDirection?: AccessDirection;
+  readonly cidrs?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly ipv6Cidrs?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly cidrListAliases?: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const InstanceHealthStatusDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(InstanceHealthStatusDetailName),
-    status: Schema_optionalKey(InstanceHealthStatusDetailValue),
-    impairedSince: Schema_optionalKey(
+  Struct({
+    name: optionalKey(InstanceHealthStatusDetailName),
+    status: optionalKey(InstanceHealthStatusDetailValue),
+    impairedSince: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "InstanceHealthStatusDetail" }),
 );
 
-export type InstanceHealthStatusDetail = typeof InstanceHealthStatusDetail.Type;
+export type InstanceHealthStatusDetail = {
+  readonly name?: InstanceHealthStatusDetailName;
+  readonly status?: InstanceHealthStatusDetailValue;
+  readonly impairedSince?: typeof Schema_Number.Type;
+};
 
 export const LoadBalancerTlsCertificateDnsRecordCreationState =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      code: Schema_optionalKey(
-        LoadBalancerTlsCertificateDnsRecordCreationStateCode,
-      ),
-      message: Schema_optionalKey(Schema_String),
+    Struct({
+      code: optionalKey(LoadBalancerTlsCertificateDnsRecordCreationStateCode),
+      message: optionalKey(Schema_String),
     }).annotate({
       identifier: "LoadBalancerTlsCertificateDnsRecordCreationState",
     }),
   );
 
-export type LoadBalancerTlsCertificateDnsRecordCreationState =
-  typeof LoadBalancerTlsCertificateDnsRecordCreationState.Type;
+export type LoadBalancerTlsCertificateDnsRecordCreationState = {
+  readonly code?: LoadBalancerTlsCertificateDnsRecordCreationStateCode;
+  readonly message?: typeof Schema_String.Type;
+};
 
 export const DnsRecordCreationState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    code: Schema_optionalKey(DnsRecordCreationStateCode),
-    message: Schema_optionalKey(Schema_String),
+  Struct({
+    code: optionalKey(DnsRecordCreationStateCode),
+    message: optionalKey(Schema_String),
   }).annotate({ identifier: "DnsRecordCreationState" }),
 );
 
-export type DnsRecordCreationState = typeof DnsRecordCreationState.Type;
+export type DnsRecordCreationState = {
+  readonly code?: DnsRecordCreationStateCode;
+  readonly message?: typeof Schema_String.Type;
+};
 
 export const GetLoadBalancerTlsPoliciesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tlsPolicies: Schema_optionalKey(Schema_Array(LoadBalancerTlsPolicy)),
-      nextPageToken: Schema_optionalKey(Schema_String),
+    Struct({
+      tlsPolicies: optionalKey(Schema_Array(LoadBalancerTlsPolicy)),
+      nextPageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetLoadBalancerTlsPoliciesResult =
-  typeof GetLoadBalancerTlsPoliciesResult.Type;
+export type GetLoadBalancerTlsPoliciesResult = {
+  readonly tlsPolicies?: ReadonlyArray<LoadBalancerTlsPolicy>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseEventsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      relationalDatabaseEvents: Schema_optionalKey(
+    Struct({
+      relationalDatabaseEvents: optionalKey(
         Schema_Array(RelationalDatabaseEvent),
       ),
-      nextPageToken: Schema_optionalKey(Schema_String),
+      nextPageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetRelationalDatabaseEventsResult =
-  typeof GetRelationalDatabaseEventsResult.Type;
+export type GetRelationalDatabaseEventsResult = {
+  readonly relationalDatabaseEvents?: ReadonlyArray<RelationalDatabaseEvent>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const InstanceAccessDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certKey: Schema_optionalKey(Schema_String),
-    expiresAt: Schema_optionalKey(
+  Struct({
+    certKey: optionalKey(Schema_String),
+    expiresAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ipAddress: Schema_optionalKey(IpAddress),
-    ipv6Addresses: Schema_optionalKey(Schema_Array(Ipv6Address)),
-    password: Schema_optionalKey(Schema_String),
-    passwordData: Schema_optionalKey(PasswordData),
-    privateKey: Schema_optionalKey(Schema_String),
-    protocol: Schema_optionalKey(InstanceAccessProtocol),
-    instanceName: Schema_optionalKey(ResourceName),
-    username: Schema_optionalKey(Schema_String),
-    hostKeys: Schema_optionalKey(Schema_Array(HostKeyAttributes)),
+    ipAddress: optionalKey(IpAddress),
+    ipv6Addresses: optionalKey(Schema_Array(Ipv6Address)),
+    password: optionalKey(Schema_String.annotate({ format: "password" })),
+    passwordData: optionalKey(PasswordData),
+    privateKey: optionalKey(Schema_String.annotate({ format: "password" })),
+    protocol: optionalKey(InstanceAccessProtocol),
+    instanceName: optionalKey(ResourceName),
+    username: optionalKey(Schema_String),
+    hostKeys: optionalKey(Schema_Array(HostKeyAttributes)),
   }).annotate({ identifier: "InstanceAccessDetails" }),
 );
 
-export type InstanceAccessDetails = typeof InstanceAccessDetails.Type;
+export type InstanceAccessDetails = {
+  readonly certKey?: typeof Schema_String.Type;
+  readonly expiresAt?: typeof Schema_Number.Type;
+  readonly ipAddress?: IpAddress;
+  readonly ipv6Addresses?: ReadonlyArray<Ipv6Address>;
+  readonly password?: typeof Schema_String.Type;
+  readonly passwordData?: PasswordData;
+  readonly privateKey?: typeof Schema_String.Type;
+  readonly protocol?: InstanceAccessProtocol;
+  readonly instanceName?: ResourceName;
+  readonly username?: typeof Schema_String.Type;
+  readonly hostKeys?: ReadonlyArray<HostKeyAttributes>;
+};
 
 export const GetBucketBundlesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bundles: Schema_optionalKey(Schema_Array(BucketBundle)),
+  Struct({
+    bundles: optionalKey(Schema_Array(BucketBundle)),
   }),
 );
 
-export type GetBucketBundlesResult = typeof GetBucketBundlesResult.Type;
+export type GetBucketBundlesResult = {
+  readonly bundles?: ReadonlyArray<BucketBundle>;
+};
 
 export const StartInstanceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     instanceName: ResourceName,
-    attributeUpdates: Schema_optionalKey(InstanceAttributeUpdates),
+    attributeUpdates: optionalKey(InstanceAttributeUpdates),
   }),
 );
 
-export type StartInstanceRequest = typeof StartInstanceRequest.Type;
+export type StartInstanceRequest = {
+  readonly instanceName: ResourceName;
+  readonly attributeUpdates?: InstanceAttributeUpdates;
+};
 
 export const AttachedDiskMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_Array(DiskMap)).check(
-    Schema_isPropertyNames(Schema_String.check(schemaPattern)).annotate({
+    isPropertyNames(Schema_String.check(schemaPattern)).annotate({
       identifier: "AttachedDiskMap",
       expected: "an object with property names matching the schema",
     }),
   ),
 );
 
-export type AttachedDiskMap = typeof AttachedDiskMap.Type;
+export type AttachedDiskMap = Readonly<
+  Record<typeof Schema_String.Type, ReadonlyArray<DiskMap>>
+>;
 
 export const Region = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    continentCode: Schema_optionalKey(Schema_String),
-    description: Schema_optionalKey(Schema_String),
-    displayName: Schema_optionalKey(Schema_String),
-    name: Schema_optionalKey(RegionName),
-    availabilityZones: Schema_optionalKey(Schema_Array(AvailabilityZone)),
-    relationalDatabaseAvailabilityZones: Schema_optionalKey(
+  Struct({
+    continentCode: optionalKey(Schema_String),
+    description: optionalKey(Schema_String),
+    displayName: optionalKey(Schema_String),
+    name: optionalKey(RegionName),
+    availabilityZones: optionalKey(Schema_Array(AvailabilityZone)),
+    relationalDatabaseAvailabilityZones: optionalKey(
       Schema_Array(AvailabilityZone),
     ),
   }).annotate({ identifier: "Region" }),
 );
 
-export type Region = typeof Region.Type;
+export type Region = {
+  readonly continentCode?: typeof Schema_String.Type;
+  readonly description?: typeof Schema_String.Type;
+  readonly displayName?: typeof Schema_String.Type;
+  readonly name?: RegionName;
+  readonly availabilityZones?: ReadonlyArray<AvailabilityZone>;
+  readonly relationalDatabaseAvailabilityZones?: ReadonlyArray<AvailabilityZone>;
+};
 
 export const InstanceSnapshotInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fromBundleId: Schema_optionalKey(NonEmptyString),
-    fromBlueprintId: Schema_optionalKey(NonEmptyString),
-    fromDiskInfo: Schema_optionalKey(Schema_Array(DiskInfo)),
+  Struct({
+    fromBundleId: optionalKey(NonEmptyString),
+    fromBlueprintId: optionalKey(NonEmptyString),
+    fromDiskInfo: optionalKey(Schema_Array(DiskInfo)),
   }).annotate({ identifier: "InstanceSnapshotInfo" }),
 );
 
-export type InstanceSnapshotInfo = typeof InstanceSnapshotInfo.Type;
+export type InstanceSnapshotInfo = {
+  readonly fromBundleId?: NonEmptyString;
+  readonly fromBlueprintId?: NonEmptyString;
+  readonly fromDiskInfo?: ReadonlyArray<DiskInfo>;
+};
 
 export const Operation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id: Schema_optionalKey(NonEmptyString),
-    resourceName: Schema_optionalKey(ResourceName),
-    resourceType: Schema_optionalKey(ResourceType),
-    createdAt: Schema_optionalKey(
+  Struct({
+    id: optionalKey(NonEmptyString),
+    resourceName: optionalKey(ResourceName),
+    resourceType: optionalKey(ResourceType),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    isTerminal: Schema_optionalKey(Schema_Boolean),
-    operationDetails: Schema_optionalKey(Schema_String),
-    operationType: Schema_optionalKey(OperationType),
-    status: Schema_optionalKey(OperationStatus),
-    statusChangedAt: Schema_optionalKey(
+    location: optionalKey(ResourceLocation),
+    isTerminal: optionalKey(Schema_Boolean),
+    operationDetails: optionalKey(Schema_String),
+    operationType: optionalKey(OperationType),
+    status: optionalKey(OperationStatus),
+    statusChangedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    errorCode: Schema_optionalKey(Schema_String),
-    errorDetails: Schema_optionalKey(Schema_String),
+    errorCode: optionalKey(Schema_String),
+    errorDetails: optionalKey(Schema_String),
   }).annotate({ identifier: "Operation" }),
 );
 
-export type Operation = typeof Operation.Type;
+export type Operation = {
+  readonly id?: NonEmptyString;
+  readonly resourceName?: ResourceName;
+  readonly resourceType?: ResourceType;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly isTerminal?: typeof Schema_Boolean.Type;
+  readonly operationDetails?: typeof Schema_String.Type;
+  readonly operationType?: OperationType;
+  readonly status?: OperationStatus;
+  readonly statusChangedAt?: typeof Schema_Number.Type;
+  readonly errorCode?: typeof Schema_String.Type;
+  readonly errorDetails?: typeof Schema_String.Type;
+};
 
 export const KeyPair = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    fingerprint: Schema_optionalKey(Schema_String),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    fingerprint: optionalKey(Schema_String),
   }).annotate({ identifier: "KeyPair" }),
 );
 
-export type KeyPair = typeof KeyPair.Type;
+export type KeyPair = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly fingerprint?: typeof Schema_String.Type;
+};
+
+export const Subdomain: Codec<Subdomain> = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      subdomainName: optionalKey(Schema_String),
+      arn: optionalKey(NonEmptyString),
+      fqdn: optionalKey(Schema_String),
+      depth: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      ),
+      state: optionalKey(SubdomainState),
+      attachedResource: optionalKey(SubdomainAttachableResource),
+      attachingResource: optionalKey(SubdomainAttachableResource),
+      location: optionalKey(ResourceLocation),
+      createdAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      parentFqdn: optionalKey(Schema_String),
+      children: optionalKey(
+        Schema_Array(suspend((): Codec<Subdomain> => Subdomain)),
+      ),
+      tags: optionalKey(Schema_Array(Tag)),
+    }).annotate({ identifier: "Subdomain" }),
+);
+
+export type Subdomain = {
+  readonly subdomainName?: typeof Schema_String.Type;
+  readonly arn?: NonEmptyString;
+  readonly fqdn?: typeof Schema_String.Type;
+  readonly depth?: typeof Schema_Number.Type;
+  readonly state?: SubdomainState;
+  readonly attachedResource?: SubdomainAttachableResource;
+  readonly attachingResource?: SubdomainAttachableResource;
+  readonly location?: ResourceLocation;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly parentFqdn?: typeof Schema_String.Type;
+  readonly children?: ReadonlyArray<Subdomain>;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const ContactMethod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    contactEndpoint: Schema_optionalKey(NonEmptyString),
-    status: Schema_optionalKey(ContactMethodStatus),
-    protocol: Schema_optionalKey(ContactProtocol),
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    createdAt: Schema_optionalKey(
+  Struct({
+    contactEndpoint: optionalKey(NonEmptyString),
+    status: optionalKey(ContactMethodStatus),
+    protocol: optionalKey(ContactProtocol),
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    supportCode: Schema_optionalKey(Schema_String),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    supportCode: optionalKey(Schema_String),
+    tags: optionalKey(Schema_Array(Tag)),
   }).annotate({ identifier: "ContactMethod" }),
 );
 
-export type ContactMethod = typeof ContactMethod.Type;
+export type ContactMethod = {
+  readonly contactEndpoint?: NonEmptyString;
+  readonly status?: ContactMethodStatus;
+  readonly protocol?: ContactProtocol;
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const DiskSnapshot = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    sizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    sizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    state: Schema_optionalKey(DiskSnapshotState),
-    progress: Schema_optionalKey(Schema_String),
-    fromDiskName: Schema_optionalKey(ResourceName),
-    fromDiskArn: Schema_optionalKey(NonEmptyString),
-    fromInstanceName: Schema_optionalKey(ResourceName),
-    fromInstanceArn: Schema_optionalKey(NonEmptyString),
-    isFromAutoSnapshot: Schema_optionalKey(Schema_Boolean),
+    state: optionalKey(DiskSnapshotState),
+    progress: optionalKey(Schema_String),
+    fromDiskName: optionalKey(ResourceName),
+    fromDiskArn: optionalKey(NonEmptyString),
+    fromInstanceName: optionalKey(ResourceName),
+    fromInstanceArn: optionalKey(NonEmptyString),
+    isFromAutoSnapshot: optionalKey(Schema_Boolean),
+    fullSnapshotSizeInBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
+    ),
   }).annotate({ identifier: "DiskSnapshot" }),
 );
 
-export type DiskSnapshot = typeof DiskSnapshot.Type;
+export type DiskSnapshot = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly sizeInGb?: typeof Schema_Number.Type;
+  readonly state?: DiskSnapshotState;
+  readonly progress?: typeof Schema_String.Type;
+  readonly fromDiskName?: ResourceName;
+  readonly fromDiskArn?: NonEmptyString;
+  readonly fromInstanceName?: ResourceName;
+  readonly fromInstanceArn?: NonEmptyString;
+  readonly isFromAutoSnapshot?: typeof Schema_Boolean.Type;
+  readonly fullSnapshotSizeInBytes?: typeof Schema_Number.Type;
+};
 
 export const RelationalDatabase = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    relationalDatabaseBlueprintId: Schema_optionalKey(NonEmptyString),
-    relationalDatabaseBundleId: Schema_optionalKey(NonEmptyString),
-    masterDatabaseName: Schema_optionalKey(Schema_String),
-    hardware: Schema_optionalKey(RelationalDatabaseHardware),
-    state: Schema_optionalKey(NonEmptyString),
-    secondaryAvailabilityZone: Schema_optionalKey(Schema_String),
-    backupRetentionEnabled: Schema_optionalKey(Schema_Boolean),
-    pendingModifiedValues: Schema_optionalKey(
-      PendingModifiedRelationalDatabaseValues,
-    ),
-    engine: Schema_optionalKey(NonEmptyString),
-    engineVersion: Schema_optionalKey(NonEmptyString),
-    latestRestorableTime: Schema_optionalKey(
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    relationalDatabaseBlueprintId: optionalKey(NonEmptyString),
+    relationalDatabaseBundleId: optionalKey(NonEmptyString),
+    masterDatabaseName: optionalKey(Schema_String),
+    hardware: optionalKey(RelationalDatabaseHardware),
+    state: optionalKey(NonEmptyString),
+    secondaryAvailabilityZone: optionalKey(Schema_String),
+    backupRetentionEnabled: optionalKey(Schema_Boolean),
+    pendingModifiedValues: optionalKey(PendingModifiedRelationalDatabaseValues),
+    engine: optionalKey(NonEmptyString),
+    engineVersion: optionalKey(NonEmptyString),
+    latestRestorableTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    masterUsername: Schema_optionalKey(NonEmptyString),
-    parameterApplyStatus: Schema_optionalKey(NonEmptyString),
-    preferredBackupWindow: Schema_optionalKey(NonEmptyString),
-    preferredMaintenanceWindow: Schema_optionalKey(NonEmptyString),
-    publiclyAccessible: Schema_optionalKey(Schema_Boolean),
-    masterEndpoint: Schema_optionalKey(RelationalDatabaseEndpoint),
-    pendingMaintenanceActions: Schema_optionalKey(
+    masterUsername: optionalKey(NonEmptyString),
+    parameterApplyStatus: optionalKey(NonEmptyString),
+    preferredBackupWindow: optionalKey(NonEmptyString),
+    preferredMaintenanceWindow: optionalKey(NonEmptyString),
+    publiclyAccessible: optionalKey(Schema_Boolean),
+    masterEndpoint: optionalKey(RelationalDatabaseEndpoint),
+    pendingMaintenanceActions: optionalKey(
       Schema_Array(PendingMaintenanceAction),
     ),
-    caCertificateIdentifier: Schema_optionalKey(Schema_String),
+    caCertificateIdentifier: optionalKey(Schema_String),
   }).annotate({ identifier: "RelationalDatabase" }),
 );
 
-export type RelationalDatabase = typeof RelationalDatabase.Type;
+export type RelationalDatabase = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly relationalDatabaseBlueprintId?: NonEmptyString;
+  readonly relationalDatabaseBundleId?: NonEmptyString;
+  readonly masterDatabaseName?: typeof Schema_String.Type;
+  readonly hardware?: RelationalDatabaseHardware;
+  readonly state?: NonEmptyString;
+  readonly secondaryAvailabilityZone?: typeof Schema_String.Type;
+  readonly backupRetentionEnabled?: typeof Schema_Boolean.Type;
+  readonly pendingModifiedValues?: PendingModifiedRelationalDatabaseValues;
+  readonly engine?: NonEmptyString;
+  readonly engineVersion?: NonEmptyString;
+  readonly latestRestorableTime?: typeof Schema_Number.Type;
+  readonly masterUsername?: NonEmptyString;
+  readonly parameterApplyStatus?: NonEmptyString;
+  readonly preferredBackupWindow?: NonEmptyString;
+  readonly preferredMaintenanceWindow?: NonEmptyString;
+  readonly publiclyAccessible?: typeof Schema_Boolean.Type;
+  readonly masterEndpoint?: RelationalDatabaseEndpoint;
+  readonly pendingMaintenanceActions?: ReadonlyArray<PendingMaintenanceAction>;
+  readonly caCertificateIdentifier?: typeof Schema_String.Type;
+};
 
 export const RelationalDatabaseSnapshot = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    engine: Schema_optionalKey(NonEmptyString),
-    engineVersion: Schema_optionalKey(NonEmptyString),
-    sizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    engine: optionalKey(NonEmptyString),
+    engineVersion: optionalKey(NonEmptyString),
+    sizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    state: Schema_optionalKey(NonEmptyString),
-    fromRelationalDatabaseName: Schema_optionalKey(NonEmptyString),
-    fromRelationalDatabaseArn: Schema_optionalKey(NonEmptyString),
-    fromRelationalDatabaseBundleId: Schema_optionalKey(Schema_String),
-    fromRelationalDatabaseBlueprintId: Schema_optionalKey(Schema_String),
+    state: optionalKey(NonEmptyString),
+    fromRelationalDatabaseName: optionalKey(NonEmptyString),
+    fromRelationalDatabaseArn: optionalKey(NonEmptyString),
+    fromRelationalDatabaseBundleId: optionalKey(Schema_String),
+    fromRelationalDatabaseBlueprintId: optionalKey(Schema_String),
   }).annotate({ identifier: "RelationalDatabaseSnapshot" }),
 );
 
-export type RelationalDatabaseSnapshot = typeof RelationalDatabaseSnapshot.Type;
+export type RelationalDatabaseSnapshot = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly engine?: NonEmptyString;
+  readonly engineVersion?: NonEmptyString;
+  readonly sizeInGb?: typeof Schema_Number.Type;
+  readonly state?: NonEmptyString;
+  readonly fromRelationalDatabaseName?: NonEmptyString;
+  readonly fromRelationalDatabaseArn?: NonEmptyString;
+  readonly fromRelationalDatabaseBundleId?: typeof Schema_String.Type;
+  readonly fromRelationalDatabaseBlueprintId?: typeof Schema_String.Type;
+};
 
 export const StaticIp = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    ipAddress: Schema_optionalKey(IpAddress),
-    attachedTo: Schema_optionalKey(ResourceName),
-    isAttached: Schema_optionalKey(Schema_Boolean),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    ipAddress: optionalKey(IpAddress),
+    attachedTo: optionalKey(ResourceName),
+    isAttached: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "StaticIp" }),
 );
 
-export type StaticIp = typeof StaticIp.Type;
+export type StaticIp = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly ipAddress?: IpAddress;
+  readonly attachedTo?: ResourceName;
+  readonly isAttached?: typeof Schema_Boolean.Type;
+};
 
 export const SetupHistoryResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
   }).annotate({ identifier: "SetupHistoryResource" }),
 );
 
-export type SetupHistoryResource = typeof SetupHistoryResource.Type;
+export type SetupHistoryResource = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+};
 
 export const GetBucketMetricDataResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    metricName: Schema_optionalKey(BucketMetricName),
-    metricData: Schema_optionalKey(Schema_Array(MetricDatapoint)),
+  Struct({
+    metricName: optionalKey(BucketMetricName),
+    metricData: optionalKey(Schema_Array(MetricDatapoint)),
   }),
 );
 
-export type GetBucketMetricDataResult = typeof GetBucketMetricDataResult.Type;
+export type GetBucketMetricDataResult = {
+  readonly metricName?: BucketMetricName;
+  readonly metricData?: ReadonlyArray<MetricDatapoint>;
+};
 
 export const GetContainerServiceMetricDataResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      metricName: Schema_optionalKey(ContainerServiceMetricName),
-      metricData: Schema_optionalKey(Schema_Array(MetricDatapoint)),
+    Struct({
+      metricName: optionalKey(ContainerServiceMetricName),
+      metricData: optionalKey(Schema_Array(MetricDatapoint)),
     }),
   );
 
-export type GetContainerServiceMetricDataResult =
-  typeof GetContainerServiceMetricDataResult.Type;
+export type GetContainerServiceMetricDataResult = {
+  readonly metricName?: ContainerServiceMetricName;
+  readonly metricData?: ReadonlyArray<MetricDatapoint>;
+};
 
 export const GetDistributionMetricDataResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      metricName: Schema_optionalKey(DistributionMetricName),
-      metricData: Schema_optionalKey(Schema_Array(MetricDatapoint)),
+    Struct({
+      metricName: optionalKey(DistributionMetricName),
+      metricData: optionalKey(Schema_Array(MetricDatapoint)),
     }),
 );
 
-export type GetDistributionMetricDataResult =
-  typeof GetDistributionMetricDataResult.Type;
+export type GetDistributionMetricDataResult = {
+  readonly metricName?: DistributionMetricName;
+  readonly metricData?: ReadonlyArray<MetricDatapoint>;
+};
 
 export const GetInstanceMetricDataResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      metricName: Schema_optionalKey(InstanceMetricName),
-      metricData: Schema_optionalKey(Schema_Array(MetricDatapoint)),
+    Struct({
+      metricName: optionalKey(InstanceMetricName),
+      metricData: optionalKey(Schema_Array(MetricDatapoint)),
     }),
 );
 
-export type GetInstanceMetricDataResult =
-  typeof GetInstanceMetricDataResult.Type;
+export type GetInstanceMetricDataResult = {
+  readonly metricName?: InstanceMetricName;
+  readonly metricData?: ReadonlyArray<MetricDatapoint>;
+};
 
 export const GetLoadBalancerMetricDataResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      metricName: Schema_optionalKey(LoadBalancerMetricName),
-      metricData: Schema_optionalKey(Schema_Array(MetricDatapoint)),
+    Struct({
+      metricName: optionalKey(LoadBalancerMetricName),
+      metricData: optionalKey(Schema_Array(MetricDatapoint)),
     }),
 );
 
-export type GetLoadBalancerMetricDataResult =
-  typeof GetLoadBalancerMetricDataResult.Type;
+export type GetLoadBalancerMetricDataResult = {
+  readonly metricName?: LoadBalancerMetricName;
+  readonly metricData?: ReadonlyArray<MetricDatapoint>;
+};
 
 export const GetRelationalDatabaseMetricDataResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      metricName: Schema_optionalKey(RelationalDatabaseMetricName),
-      metricData: Schema_optionalKey(Schema_Array(MetricDatapoint)),
+    Struct({
+      metricName: optionalKey(RelationalDatabaseMetricName),
+      metricData: optionalKey(Schema_Array(MetricDatapoint)),
     }),
   );
 
-export type GetRelationalDatabaseMetricDataResult =
-  typeof GetRelationalDatabaseMetricDataResult.Type;
+export type GetRelationalDatabaseMetricDataResult = {
+  readonly metricName?: RelationalDatabaseMetricName;
+  readonly metricData?: ReadonlyArray<MetricDatapoint>;
+};
 
 export const Alarm = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    supportCode: Schema_optionalKey(Schema_String),
-    monitoredResourceInfo: Schema_optionalKey(MonitoredResourceInfo),
-    comparisonOperator: Schema_optionalKey(ComparisonOperator),
-    evaluationPeriods: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    supportCode: optionalKey(Schema_String),
+    monitoredResourceInfo: optionalKey(MonitoredResourceInfo),
+    comparisonOperator: optionalKey(ComparisonOperator),
+    evaluationPeriods: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    period: Schema_optionalKey(
+    period: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(60).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(60).annotate({
           expected: "a value greater than or equal to 60",
         }),
-        Schema_isLessThanOrEqualTo(86400).annotate({
+        isLessThanOrEqualTo(86400).annotate({
           expected: "a value less than or equal to 86400",
         }),
       ),
     ),
-    threshold: Schema_optionalKey(
+    threshold: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    datapointsToAlarm: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    datapointsToAlarm: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    treatMissingData: Schema_optionalKey(TreatMissingData),
-    statistic: Schema_optionalKey(MetricStatistic),
-    metricName: Schema_optionalKey(MetricName),
-    state: Schema_optionalKey(AlarmState),
-    unit: Schema_optionalKey(MetricUnit),
-    contactProtocols: Schema_optionalKey(Schema_Array(ContactProtocol)),
-    notificationTriggers: Schema_optionalKey(Schema_Array(AlarmState)),
-    notificationEnabled: Schema_optionalKey(Schema_Boolean),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
+    treatMissingData: optionalKey(TreatMissingData),
+    statistic: optionalKey(MetricStatistic),
+    metricName: optionalKey(MetricName),
+    state: optionalKey(AlarmState),
+    unit: optionalKey(MetricUnit),
+    contactProtocols: optionalKey(Schema_Array(ContactProtocol)),
+    notificationTriggers: optionalKey(Schema_Array(AlarmState)),
+    notificationEnabled: optionalKey(Schema_Boolean),
+    tags: optionalKey(Schema_Array(Tag)),
   }).annotate({ identifier: "Alarm" }),
 );
 
-export type Alarm = typeof Alarm.Type;
+export type Alarm = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly monitoredResourceInfo?: MonitoredResourceInfo;
+  readonly comparisonOperator?: ComparisonOperator;
+  readonly evaluationPeriods?: typeof Schema_Number.Type;
+  readonly period?: typeof Schema_Number.Type;
+  readonly threshold?: typeof Schema_Number.Type;
+  readonly datapointsToAlarm?: typeof Schema_Number.Type;
+  readonly treatMissingData?: TreatMissingData;
+  readonly statistic?: MetricStatistic;
+  readonly metricName?: MetricName;
+  readonly state?: AlarmState;
+  readonly unit?: MetricUnit;
+  readonly contactProtocols?: ReadonlyArray<ContactProtocol>;
+  readonly notificationTriggers?: ReadonlyArray<AlarmState>;
+  readonly notificationEnabled?: typeof Schema_Boolean.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CloseInstancePublicPortsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       portInfo: PortInfo,
       instanceName: ResourceName,
     }),
 );
 
-export type CloseInstancePublicPortsRequest =
-  typeof CloseInstancePublicPortsRequest.Type;
+export type CloseInstancePublicPortsRequest = {
+  readonly portInfo: PortInfo;
+  readonly instanceName: ResourceName;
+};
 
 export const OpenInstancePublicPortsRequest = CloseInstancePublicPortsRequest;
 
-export type OpenInstancePublicPortsRequest =
-  typeof OpenInstancePublicPortsRequest.Type;
+export type OpenInstancePublicPortsRequest = {
+  readonly portInfo: PortInfo;
+  readonly instanceName: ResourceName;
+};
 
 export const PutInstancePublicPortsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       portInfos: Schema_Array(PortInfo),
       instanceName: ResourceName,
     }),
 );
 
-export type PutInstancePublicPortsRequest =
-  typeof PutInstancePublicPortsRequest.Type;
+export type PutInstancePublicPortsRequest = {
+  readonly portInfos: ReadonlyArray<PortInfo>;
+  readonly instanceName: ResourceName;
+};
+
+export const CreateGUISessionAccessDetailsResult =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      resourceName: optionalKey(ResourceName),
+      status: optionalKey(Status),
+      percentageComplete: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      ),
+      failureReason: optionalKey(Schema_String),
+      sessions: optionalKey(Schema_Array(Session)),
+    }),
+  );
+
+export type CreateGUISessionAccessDetailsResult = {
+  readonly resourceName?: ResourceName;
+  readonly status?: Status;
+  readonly percentageComplete?: typeof Schema_Number.Type;
+  readonly failureReason?: typeof Schema_String.Type;
+  readonly sessions?: ReadonlyArray<Session>;
+};
 
 export const GetBucketAccessKeysResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accessKeys: Schema_optionalKey(Schema_Array(AccessKey)),
+  Struct({
+    accessKeys: optionalKey(Schema_Array(AccessKey)),
   }),
 );
 
-export type GetBucketAccessKeysResult = typeof GetBucketAccessKeysResult.Type;
+export type GetBucketAccessKeysResult = {
+  readonly accessKeys?: ReadonlyArray<AccessKey>;
+};
 
 export const CreateCloudFormationStackRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       instances: Schema_Array(InstanceEntry),
     }),
   );
 
-export type CreateCloudFormationStackRequest =
-  typeof CreateCloudFormationStackRequest.Type;
+export type CreateCloudFormationStackRequest = {
+  readonly instances: ReadonlyArray<InstanceEntry>;
+};
 
 export const UpdateContainerServiceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       serviceName: ContainerServiceName,
-      power: Schema_optionalKey(ContainerServicePowerName),
-      scale: Schema_optionalKey(
+      power: optionalKey(ContainerServicePowerName),
+      scale: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
-      isDisabled: Schema_optionalKey(Schema_Boolean),
-      publicDomainNames: Schema_optionalKey(ContainerServicePublicDomains),
-      privateRegistryAccess: Schema_optionalKey(PrivateRegistryAccessRequest),
+      isDisabled: optionalKey(Schema_Boolean),
+      publicDomainNames: optionalKey(ContainerServicePublicDomains),
+      privateRegistryAccess: optionalKey(PrivateRegistryAccessRequest),
     }),
 );
 
-export type UpdateContainerServiceRequest =
-  typeof UpdateContainerServiceRequest.Type;
+export type UpdateContainerServiceRequest = {
+  readonly serviceName: ContainerServiceName;
+  readonly power?: ContainerServicePowerName;
+  readonly scale?: typeof Schema_Number.Type;
+  readonly isDisabled?: typeof Schema_Boolean.Type;
+  readonly publicDomainNames?: ContainerServicePublicDomains;
+  readonly privateRegistryAccess?: PrivateRegistryAccessRequest;
+};
 
 export const CreateDomainEntryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     domainName: Schema_String,
     domainEntry: DomainEntry,
   }),
 );
 
-export type CreateDomainEntryRequest = typeof CreateDomainEntryRequest.Type;
+export type CreateDomainEntryRequest = {
+  readonly domainName: typeof Schema_String.Type;
+  readonly domainEntry: DomainEntry;
+};
 
 export const DeleteDomainEntryRequest = CreateDomainEntryRequest;
 
-export type DeleteDomainEntryRequest = typeof DeleteDomainEntryRequest.Type;
+export type DeleteDomainEntryRequest = {
+  readonly domainName: typeof Schema_String.Type;
+  readonly domainEntry: DomainEntry;
+};
 
 export const UpdateDomainEntryRequest = CreateDomainEntryRequest;
 
-export type UpdateDomainEntryRequest = typeof UpdateDomainEntryRequest.Type;
-
-export const CreateGUISessionAccessDetailsResult =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      resourceName: Schema_optionalKey(ResourceName),
-      status: Schema_optionalKey(Status),
-      percentageComplete: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-      ),
-      failureReason: Schema_optionalKey(Schema_String),
-      sessions: Schema_optionalKey(Schema_Array(Session)),
-    }),
-  );
-
-export type CreateGUISessionAccessDetailsResult =
-  typeof CreateGUISessionAccessDetailsResult.Type;
+export type UpdateDomainEntryRequest = {
+  readonly domainName: typeof Schema_String.Type;
+  readonly domainEntry: DomainEntry;
+};
 
 export const GetAutoSnapshotsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    resourceName: Schema_optionalKey(ResourceName),
-    resourceType: Schema_optionalKey(ResourceType),
-    autoSnapshots: Schema_optionalKey(Schema_Array(AutoSnapshotDetails)),
+  Struct({
+    resourceName: optionalKey(ResourceName),
+    resourceType: optionalKey(ResourceType),
+    autoSnapshots: optionalKey(Schema_Array(AutoSnapshotDetails)),
   }),
 );
 
-export type GetAutoSnapshotsResult = typeof GetAutoSnapshotsResult.Type;
+export type GetAutoSnapshotsResult = {
+  readonly resourceName?: ResourceName;
+  readonly resourceType?: ResourceType;
+  readonly autoSnapshots?: ReadonlyArray<AutoSnapshotDetails>;
+};
 
 export const GetBlueprintsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    blueprints: Schema_optionalKey(Schema_Array(Blueprint)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    blueprints: optionalKey(Schema_Array(Blueprint)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetBlueprintsResult = typeof GetBlueprintsResult.Type;
+export type GetBlueprintsResult = {
+  readonly blueprints?: ReadonlyArray<Blueprint>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetBundlesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bundles: Schema_optionalKey(Schema_Array(Bundle)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    bundles: optionalKey(Schema_Array(Bundle)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetBundlesResult = typeof GetBundlesResult.Type;
+export type GetBundlesResult = {
+  readonly bundles?: ReadonlyArray<Bundle>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetInstancePortStatesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      portStates: Schema_optionalKey(Schema_Array(InstancePortState)),
+    Struct({
+      portStates: optionalKey(Schema_Array(InstancePortState)),
     }),
 );
 
-export type GetInstancePortStatesResult =
-  typeof GetInstancePortStatesResult.Type;
+export type GetInstancePortStatesResult = {
+  readonly portStates?: ReadonlyArray<InstancePortState>;
+};
 
 export const GetProfileResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     profileType: ProfileType,
-    partner: Schema_optionalKey(PartnerInfo),
+    partner: optionalKey(PartnerInfo),
   }),
 );
 
-export type GetProfileResult = typeof GetProfileResult.Type;
+export type GetProfileResult = {
+  readonly profileType: ProfileType;
+  readonly partner?: PartnerInfo;
+};
 
 export const GetRelationalDatabaseBlueprintsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      blueprints: Schema_optionalKey(Schema_Array(RelationalDatabaseBlueprint)),
-      nextPageToken: Schema_optionalKey(Schema_String),
+    Struct({
+      blueprints: optionalKey(Schema_Array(RelationalDatabaseBlueprint)),
+      nextPageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetRelationalDatabaseBlueprintsResult =
-  typeof GetRelationalDatabaseBlueprintsResult.Type;
+export type GetRelationalDatabaseBlueprintsResult = {
+  readonly blueprints?: ReadonlyArray<RelationalDatabaseBlueprint>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const AddOnRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     addOnType: AddOnType,
-    autoSnapshotAddOnRequest: Schema_optionalKey(AutoSnapshotAddOnRequest),
-    stopInstanceOnIdleRequest: Schema_optionalKey(StopInstanceOnIdleRequest),
+    autoSnapshotAddOnRequest: optionalKey(AutoSnapshotAddOnRequest),
+    stopInstanceOnIdleRequest: optionalKey(StopInstanceOnIdleRequest),
   }).annotate({ identifier: "AddOnRequest" }),
 );
 
-export type AddOnRequest = typeof AddOnRequest.Type;
+export type AddOnRequest = {
+  readonly addOnType: AddOnType;
+  readonly autoSnapshotAddOnRequest?: AutoSnapshotAddOnRequest;
+  readonly stopInstanceOnIdleRequest?: StopInstanceOnIdleRequest;
+};
 
 export const Disk = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    addOns: Schema_optionalKey(Schema_Array(AddOn)),
-    sizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    addOns: optionalKey(Schema_Array(AddOn)),
+    sizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    isSystemDisk: Schema_optionalKey(Schema_Boolean),
-    iops: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    isSystemDisk: optionalKey(Schema_Boolean),
+    iops: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    path: Schema_optionalKey(Schema_String),
-    state: Schema_optionalKey(DiskState),
-    attachedTo: Schema_optionalKey(ResourceName),
-    isAttached: Schema_optionalKey(Schema_Boolean),
-    attachmentState: Schema_optionalKey(Schema_String),
-    gbInUse: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    path: optionalKey(Schema_String),
+    state: optionalKey(DiskState),
+    attachedTo: optionalKey(ResourceName),
+    isAttached: optionalKey(Schema_Boolean),
+    attachmentState: optionalKey(Schema_String),
+    gbInUse: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    autoMountStatus: Schema_optionalKey(AutoMountStatus),
+    autoMountStatus: optionalKey(AutoMountStatus),
   }).annotate({ identifier: "Disk" }),
 );
 
-export type Disk = typeof Disk.Type;
+export type Disk = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly addOns?: ReadonlyArray<AddOn>;
+  readonly sizeInGb?: typeof Schema_Number.Type;
+  readonly isSystemDisk?: typeof Schema_Boolean.Type;
+  readonly iops?: typeof Schema_Number.Type;
+  readonly path?: typeof Schema_String.Type;
+  readonly state?: DiskState;
+  readonly attachedTo?: ResourceName;
+  readonly isAttached?: typeof Schema_Boolean.Type;
+  readonly attachmentState?: typeof Schema_String.Type;
+  readonly gbInUse?: typeof Schema_Number.Type;
+  readonly autoMountStatus?: AutoMountStatus;
+};
 
 export const CacheSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    defaultTTL: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    defaultTTL: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    minimumTTL: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    minimumTTL: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    maximumTTL: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    maximumTTL: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
-    allowedHTTPMethods: Schema_optionalKey(NonEmptyString),
-    cachedHTTPMethods: Schema_optionalKey(NonEmptyString),
-    forwardedCookies: Schema_optionalKey(CookieObject),
-    forwardedHeaders: Schema_optionalKey(HeaderObject),
-    forwardedQueryStrings: Schema_optionalKey(QueryStringObject),
+    allowedHTTPMethods: optionalKey(NonEmptyString),
+    cachedHTTPMethods: optionalKey(NonEmptyString),
+    forwardedCookies: optionalKey(CookieObject),
+    forwardedHeaders: optionalKey(HeaderObject),
+    forwardedQueryStrings: optionalKey(QueryStringObject),
   }).annotate({ identifier: "CacheSettings" }),
 );
 
-export type CacheSettings = typeof CacheSettings.Type;
+export type CacheSettings = {
+  readonly defaultTTL?: typeof Schema_Number.Type;
+  readonly minimumTTL?: typeof Schema_Number.Type;
+  readonly maximumTTL?: typeof Schema_Number.Type;
+  readonly allowedHTTPMethods?: NonEmptyString;
+  readonly cachedHTTPMethods?: NonEmptyString;
+  readonly forwardedCookies?: CookieObject;
+  readonly forwardedHeaders?: HeaderObject;
+  readonly forwardedQueryStrings?: QueryStringObject;
+};
 
 export const WafRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
-    atpConfig: Schema_optionalKey(WafAtpConfig),
-    acfpConfig: Schema_optionalKey(WafAcfpConfig),
-    botControlConfig: Schema_optionalKey(WafBotControlConfig),
+    atpConfig: optionalKey(WafAtpConfig),
+    acfpConfig: optionalKey(WafAcfpConfig),
+    botControlConfig: optionalKey(WafBotControlConfig),
   }).annotate({ identifier: "WafRule" }),
 );
 
-export type WafRule = typeof WafRule.Type;
+export type WafRule = {
+  readonly name: typeof Schema_String.Type;
+  readonly atpConfig?: WafAtpConfig;
+  readonly acfpConfig?: WafAcfpConfig;
+  readonly botControlConfig?: WafBotControlConfig;
+};
 
 export const CloudFormationStackRecord = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    state: Schema_optionalKey(RecordState),
-    sourceInfo: Schema_optionalKey(
-      Schema_Array(CloudFormationStackRecordSourceInfo),
-    ),
-    destinationInfo: Schema_optionalKey(DestinationInfo),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    state: optionalKey(RecordState),
+    sourceInfo: optionalKey(Schema_Array(CloudFormationStackRecordSourceInfo)),
+    destinationInfo: optionalKey(DestinationInfo),
   }).annotate({ identifier: "CloudFormationStackRecord" }),
 );
 
-export type CloudFormationStackRecord = typeof CloudFormationStackRecord.Type;
+export type CloudFormationStackRecord = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly state?: RecordState;
+  readonly sourceInfo?: ReadonlyArray<CloudFormationStackRecordSourceInfo>;
+  readonly destinationInfo?: DestinationInfo;
+};
 
 export const LoadBalancer = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    dnsName: Schema_optionalKey(NonEmptyString),
-    state: Schema_optionalKey(LoadBalancerState),
-    protocol: Schema_optionalKey(LoadBalancerProtocol),
-    publicPorts: Schema_optionalKey(
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    dnsName: optionalKey(NonEmptyString),
+    state: optionalKey(LoadBalancerState),
+    protocol: optionalKey(LoadBalancerProtocol),
+    publicPorts: optionalKey(
       Schema_Array(
         Schema_Number.annotate({ format: "int32", default: 0 }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(-1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    healthCheckPath: Schema_optionalKey(NonEmptyString),
-    instancePort: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    healthCheckPath: optionalKey(NonEmptyString),
+    instancePort: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    instanceHealthSummary: Schema_optionalKey(
-      Schema_Array(InstanceHealthSummary),
-    ),
-    tlsCertificateSummaries: Schema_optionalKey(
+    instanceHealthSummary: optionalKey(Schema_Array(InstanceHealthSummary)),
+    tlsCertificateSummaries: optionalKey(
       Schema_Array(LoadBalancerTlsCertificateSummary),
     ),
-    configurationOptions: Schema_optionalKey(LoadBalancerConfigurationOptions),
-    ipAddressType: Schema_optionalKey(IpAddressType),
-    httpsRedirectionEnabled: Schema_optionalKey(Schema_Boolean),
-    tlsPolicyName: Schema_optionalKey(ResourceName),
+    configurationOptions: optionalKey(LoadBalancerConfigurationOptions),
+    ipAddressType: optionalKey(IpAddressType),
+    httpsRedirectionEnabled: optionalKey(Schema_Boolean),
+    tlsPolicyName: optionalKey(ResourceName),
   }).annotate({ identifier: "LoadBalancer" }),
 );
 
-export type LoadBalancer = typeof LoadBalancer.Type;
+export type LoadBalancer = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly dnsName?: NonEmptyString;
+  readonly state?: LoadBalancerState;
+  readonly protocol?: LoadBalancerProtocol;
+  readonly publicPorts?: ReadonlyArray<typeof Schema_Number.Type>;
+  readonly healthCheckPath?: NonEmptyString;
+  readonly instancePort?: typeof Schema_Number.Type;
+  readonly instanceHealthSummary?: ReadonlyArray<InstanceHealthSummary>;
+  readonly tlsCertificateSummaries?: ReadonlyArray<LoadBalancerTlsCertificateSummary>;
+  readonly configurationOptions?: LoadBalancerConfigurationOptions;
+  readonly ipAddressType?: IpAddressType;
+  readonly httpsRedirectionEnabled?: typeof Schema_Boolean.Type;
+  readonly tlsPolicyName?: ResourceName;
+};
 
 export const LoadBalancerTlsCertificateRenewalSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      renewalStatus: Schema_optionalKey(
-        LoadBalancerTlsCertificateRenewalStatus,
-      ),
-      domainValidationOptions: Schema_optionalKey(
+    Struct({
+      renewalStatus: optionalKey(LoadBalancerTlsCertificateRenewalStatus),
+      domainValidationOptions: optionalKey(
         Schema_Array(LoadBalancerTlsCertificateDomainValidationOption),
       ),
     }).annotate({ identifier: "LoadBalancerTlsCertificateRenewalSummary" }),
   );
 
-export type LoadBalancerTlsCertificateRenewalSummary =
-  typeof LoadBalancerTlsCertificateRenewalSummary.Type;
+export type LoadBalancerTlsCertificateRenewalSummary = {
+  readonly renewalStatus?: LoadBalancerTlsCertificateRenewalStatus;
+  readonly domainValidationOptions?: ReadonlyArray<LoadBalancerTlsCertificateDomainValidationOption>;
+};
 
 export const BucketCorsConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    rules: Schema_optionalKey(
-      Schema_Array(BucketCorsRule).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(20),
-      ),
+  Struct({
+    rules: optionalKey(
+      Schema_Array(BucketCorsRule).check(isMinLength(0), isMaxLength(20)),
     ),
   }).annotate({ identifier: "BucketCorsConfig" }),
 );
 
-export type BucketCorsConfig = typeof BucketCorsConfig.Type;
+export type BucketCorsConfig = {
+  readonly rules?: ReadonlyArray<BucketCorsRule>;
+};
 
 export const Container = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    image: Schema_optionalKey(Schema_String),
-    command: Schema_optionalKey(Schema_Array(Schema_String)),
-    environment: Schema_optionalKey(Environment),
-    ports: Schema_optionalKey(PortMap),
+  Struct({
+    image: optionalKey(Schema_String),
+    command: optionalKey(Schema_Array(Schema_String)),
+    environment: optionalKey(Environment),
+    ports: optionalKey(PortMap),
   }).annotate({ identifier: "Container" }),
 );
 
-export type Container = typeof Container.Type;
+export type Container = {
+  readonly image?: typeof Schema_String.Type;
+  readonly command?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly environment?: Environment;
+  readonly ports?: PortMap;
+};
 
 export const CostEstimate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    usageType: Schema_optionalKey(NonEmptyString),
-    resultsByTime: Schema_optionalKey(Schema_Array(EstimateByTime)),
+  Struct({
+    usageType: optionalKey(NonEmptyString),
+    resultsByTime: optionalKey(Schema_Array(EstimateByTime)),
   }).annotate({ identifier: "CostEstimate" }),
 );
 
-export type CostEstimate = typeof CostEstimate.Type;
+export type CostEstimate = {
+  readonly usageType?: NonEmptyString;
+  readonly resultsByTime?: ReadonlyArray<EstimateByTime>;
+};
 
 export const RegisteredDomainDelegationInfo = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nameServersUpdateState: Schema_optionalKey(NameServersUpdateState),
-      r53HostedZoneDeletionState: Schema_optionalKey(
-        R53HostedZoneDeletionState,
-      ),
+    Struct({
+      nameServersUpdateState: optionalKey(NameServersUpdateState),
+      r53HostedZoneDeletionState: optionalKey(R53HostedZoneDeletionState),
     }).annotate({ identifier: "RegisteredDomainDelegationInfo" }),
 );
 
-export type RegisteredDomainDelegationInfo =
-  typeof RegisteredDomainDelegationInfo.Type;
+export type RegisteredDomainDelegationInfo = {
+  readonly nameServersUpdateState?: NameServersUpdateState;
+  readonly r53HostedZoneDeletionState?: R53HostedZoneDeletionState;
+};
 
 export const InstanceNetworking = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    monthlyTransfer: Schema_optionalKey(MonthlyTransfer),
-    ports: Schema_optionalKey(Schema_Array(InstancePortInfo)),
+  Struct({
+    monthlyTransfer: optionalKey(MonthlyTransfer),
+    ports: optionalKey(Schema_Array(InstancePortInfo)),
   }).annotate({ identifier: "InstanceNetworking" }),
 );
 
-export type InstanceNetworking = typeof InstanceNetworking.Type;
+export type InstanceNetworking = {
+  readonly monthlyTransfer?: MonthlyTransfer;
+  readonly ports?: ReadonlyArray<InstancePortInfo>;
+};
 
 export const InstanceHealthStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    status: Schema_optionalKey(InstanceHealthStatusValue),
-    details: Schema_optionalKey(Schema_Array(InstanceHealthStatusDetail)),
+  Struct({
+    status: optionalKey(InstanceHealthStatusValue),
+    details: optionalKey(Schema_Array(InstanceHealthStatusDetail)),
   }).annotate({ identifier: "InstanceHealthStatus" }),
 );
 
-export type InstanceHealthStatus = typeof InstanceHealthStatus.Type;
+export type InstanceHealthStatus = {
+  readonly status?: InstanceHealthStatusValue;
+  readonly details?: ReadonlyArray<InstanceHealthStatusDetail>;
+};
 
 export const LoadBalancerTlsCertificateDomainValidationRecord =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      name: Schema_optionalKey(NonEmptyString),
-      type: Schema_optionalKey(NonEmptyString),
-      value: Schema_optionalKey(NonEmptyString),
-      validationStatus: Schema_optionalKey(
-        LoadBalancerTlsCertificateDomainStatus,
-      ),
-      domainName: Schema_optionalKey(Schema_String),
-      dnsRecordCreationState: Schema_optionalKey(
+    Struct({
+      name: optionalKey(NonEmptyString),
+      type: optionalKey(NonEmptyString),
+      value: optionalKey(NonEmptyString),
+      validationStatus: optionalKey(LoadBalancerTlsCertificateDomainStatus),
+      domainName: optionalKey(Schema_String),
+      dnsRecordCreationState: optionalKey(
         LoadBalancerTlsCertificateDnsRecordCreationState,
       ),
     }).annotate({
@@ -5085,894 +6833,1259 @@ export const LoadBalancerTlsCertificateDomainValidationRecord =
     }),
   );
 
-export type LoadBalancerTlsCertificateDomainValidationRecord =
-  typeof LoadBalancerTlsCertificateDomainValidationRecord.Type;
+export type LoadBalancerTlsCertificateDomainValidationRecord = {
+  readonly name?: NonEmptyString;
+  readonly type?: NonEmptyString;
+  readonly value?: NonEmptyString;
+  readonly validationStatus?: LoadBalancerTlsCertificateDomainStatus;
+  readonly domainName?: typeof Schema_String.Type;
+  readonly dnsRecordCreationState?: LoadBalancerTlsCertificateDnsRecordCreationState;
+};
 
 export const DomainValidationRecord = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainName: Schema_optionalKey(Schema_String),
-    resourceRecord: Schema_optionalKey(ResourceRecord),
-    dnsRecordCreationState: Schema_optionalKey(DnsRecordCreationState),
-    validationStatus: Schema_optionalKey(CertificateDomainValidationStatus),
+  Struct({
+    domainName: optionalKey(Schema_String),
+    resourceRecord: optionalKey(ResourceRecord),
+    dnsRecordCreationState: optionalKey(DnsRecordCreationState),
+    validationStatus: optionalKey(CertificateDomainValidationStatus),
   }).annotate({ identifier: "DomainValidationRecord" }),
 );
 
-export type DomainValidationRecord = typeof DomainValidationRecord.Type;
+export type DomainValidationRecord = {
+  readonly domainName?: typeof Schema_String.Type;
+  readonly resourceRecord?: ResourceRecord;
+  readonly dnsRecordCreationState?: DnsRecordCreationState;
+  readonly validationStatus?: CertificateDomainValidationStatus;
+};
 
 export const GetInstanceAccessDetailsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      accessDetails: Schema_optionalKey(InstanceAccessDetails),
+    Struct({
+      accessDetails: optionalKey(InstanceAccessDetails),
     }),
 );
 
-export type GetInstanceAccessDetailsResult =
-  typeof GetInstanceAccessDetailsResult.Type;
+export type GetInstanceAccessDetailsResult = {
+  readonly accessDetails?: InstanceAccessDetails;
+};
 
 export const GetRegionsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    regions: Schema_optionalKey(Schema_Array(Region)),
+  Struct({
+    regions: optionalKey(Schema_Array(Region)),
   }),
 );
 
-export type GetRegionsResult = typeof GetRegionsResult.Type;
+export type GetRegionsResult = {
+  readonly regions?: ReadonlyArray<Region>;
+};
 
 export const ExportSnapshotRecordSourceInfo = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      resourceType: Schema_optionalKey(ExportSnapshotRecordSourceType),
-      createdAt: Schema_optionalKey(
+    Struct({
+      resourceType: optionalKey(ExportSnapshotRecordSourceType),
+      createdAt: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      name: Schema_optionalKey(NonEmptyString),
-      arn: Schema_optionalKey(NonEmptyString),
-      fromResourceName: Schema_optionalKey(NonEmptyString),
-      fromResourceArn: Schema_optionalKey(NonEmptyString),
-      instanceSnapshotInfo: Schema_optionalKey(InstanceSnapshotInfo),
-      diskSnapshotInfo: Schema_optionalKey(DiskSnapshotInfo),
+      name: optionalKey(NonEmptyString),
+      arn: optionalKey(NonEmptyString),
+      fromResourceName: optionalKey(NonEmptyString),
+      fromResourceArn: optionalKey(NonEmptyString),
+      instanceSnapshotInfo: optionalKey(InstanceSnapshotInfo),
+      diskSnapshotInfo: optionalKey(DiskSnapshotInfo),
     }).annotate({ identifier: "ExportSnapshotRecordSourceInfo" }),
 );
 
-export type ExportSnapshotRecordSourceInfo =
-  typeof ExportSnapshotRecordSourceInfo.Type;
+export type ExportSnapshotRecordSourceInfo = {
+  readonly resourceType?: ExportSnapshotRecordSourceType;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly name?: NonEmptyString;
+  readonly arn?: NonEmptyString;
+  readonly fromResourceName?: NonEmptyString;
+  readonly fromResourceArn?: NonEmptyString;
+  readonly instanceSnapshotInfo?: InstanceSnapshotInfo;
+  readonly diskSnapshotInfo?: DiskSnapshotInfo;
+};
 
 export const AllocateStaticIpResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    operations: Schema_optionalKey(Schema_Array(Operation)),
+  Struct({
+    operations: optionalKey(Schema_Array(Operation)),
   }),
 );
 
-export type AllocateStaticIpResult = typeof AllocateStaticIpResult.Type;
+export type AllocateStaticIpResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const AttachCertificateToDistributionResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      operation: Schema_optionalKey(Operation),
+    Struct({
+      operation: optionalKey(Operation),
     }),
   );
 
-export type AttachCertificateToDistributionResult =
-  typeof AttachCertificateToDistributionResult.Type;
+export type AttachCertificateToDistributionResult = {
+  readonly operation?: Operation;
+};
 
 export const AttachDiskResult = AllocateStaticIpResult;
 
-export type AttachDiskResult = typeof AttachDiskResult.Type;
+export type AttachDiskResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const AttachInstancesToLoadBalancerResult = AllocateStaticIpResult;
 
-export type AttachInstancesToLoadBalancerResult =
-  typeof AttachInstancesToLoadBalancerResult.Type;
+export type AttachInstancesToLoadBalancerResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const AttachLoadBalancerTlsCertificateResult = AllocateStaticIpResult;
 
-export type AttachLoadBalancerTlsCertificateResult =
-  typeof AttachLoadBalancerTlsCertificateResult.Type;
+export type AttachLoadBalancerTlsCertificateResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const AttachStaticIpResult = AllocateStaticIpResult;
 
-export type AttachStaticIpResult = typeof AttachStaticIpResult.Type;
+export type AttachStaticIpResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CloseInstancePublicPortsResult =
   AttachCertificateToDistributionResult;
 
-export type CloseInstancePublicPortsResult =
-  typeof CloseInstancePublicPortsResult.Type;
+export type CloseInstancePublicPortsResult = {
+  readonly operation?: Operation;
+};
 
 export const CopySnapshotResult = AllocateStaticIpResult;
 
-export type CopySnapshotResult = typeof CopySnapshotResult.Type;
+export type CopySnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateBucketAccessKeyResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      accessKey: Schema_optionalKey(AccessKey),
-      operations: Schema_optionalKey(Schema_Array(Operation)),
+    Struct({
+      accessKey: optionalKey(AccessKey),
+      operations: optionalKey(Schema_Array(Operation)),
     }),
 );
 
-export type CreateBucketAccessKeyResult =
-  typeof CreateBucketAccessKeyResult.Type;
+export type CreateBucketAccessKeyResult = {
+  readonly accessKey?: AccessKey;
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateCloudFormationStackResult = AllocateStaticIpResult;
 
-export type CreateCloudFormationStackResult =
-  typeof CreateCloudFormationStackResult.Type;
+export type CreateCloudFormationStackResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateContactMethodResult = AllocateStaticIpResult;
 
-export type CreateContactMethodResult = typeof CreateContactMethodResult.Type;
+export type CreateContactMethodResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateDiskResult = AllocateStaticIpResult;
 
-export type CreateDiskResult = typeof CreateDiskResult.Type;
+export type CreateDiskResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateDiskFromSnapshotResult = AllocateStaticIpResult;
 
-export type CreateDiskFromSnapshotResult =
-  typeof CreateDiskFromSnapshotResult.Type;
+export type CreateDiskFromSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateDiskSnapshotResult = AllocateStaticIpResult;
 
-export type CreateDiskSnapshotResult = typeof CreateDiskSnapshotResult.Type;
+export type CreateDiskSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateDomainResult = AttachCertificateToDistributionResult;
 
-export type CreateDomainResult = typeof CreateDomainResult.Type;
+export type CreateDomainResult = {
+  readonly operation?: Operation;
+};
 
 export const CreateDomainEntryResult = AttachCertificateToDistributionResult;
 
-export type CreateDomainEntryResult = typeof CreateDomainEntryResult.Type;
+export type CreateDomainEntryResult = {
+  readonly operation?: Operation;
+};
 
 export const CreateInstanceSnapshotResult = AllocateStaticIpResult;
 
-export type CreateInstanceSnapshotResult =
-  typeof CreateInstanceSnapshotResult.Type;
+export type CreateInstanceSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateInstancesResult = AllocateStaticIpResult;
 
-export type CreateInstancesResult = typeof CreateInstancesResult.Type;
+export type CreateInstancesResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateInstancesFromSnapshotResult = AllocateStaticIpResult;
 
-export type CreateInstancesFromSnapshotResult =
-  typeof CreateInstancesFromSnapshotResult.Type;
+export type CreateInstancesFromSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateLoadBalancerResult = AllocateStaticIpResult;
 
-export type CreateLoadBalancerResult = typeof CreateLoadBalancerResult.Type;
+export type CreateLoadBalancerResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateLoadBalancerTlsCertificateResult = AllocateStaticIpResult;
 
-export type CreateLoadBalancerTlsCertificateResult =
-  typeof CreateLoadBalancerTlsCertificateResult.Type;
+export type CreateLoadBalancerTlsCertificateResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateRelationalDatabaseResult = AllocateStaticIpResult;
 
-export type CreateRelationalDatabaseResult =
-  typeof CreateRelationalDatabaseResult.Type;
+export type CreateRelationalDatabaseResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateRelationalDatabaseFromSnapshotResult =
   AllocateStaticIpResult;
 
-export type CreateRelationalDatabaseFromSnapshotResult =
-  typeof CreateRelationalDatabaseFromSnapshotResult.Type;
+export type CreateRelationalDatabaseFromSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateRelationalDatabaseSnapshotResult = AllocateStaticIpResult;
 
-export type CreateRelationalDatabaseSnapshotResult =
-  typeof CreateRelationalDatabaseSnapshotResult.Type;
+export type CreateRelationalDatabaseSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteAlarmResult = AllocateStaticIpResult;
 
-export type DeleteAlarmResult = typeof DeleteAlarmResult.Type;
+export type DeleteAlarmResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteAutoSnapshotResult = AllocateStaticIpResult;
 
-export type DeleteAutoSnapshotResult = typeof DeleteAutoSnapshotResult.Type;
+export type DeleteAutoSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteBucketResult = AllocateStaticIpResult;
 
-export type DeleteBucketResult = typeof DeleteBucketResult.Type;
+export type DeleteBucketResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteBucketAccessKeyResult = AllocateStaticIpResult;
 
-export type DeleteBucketAccessKeyResult =
-  typeof DeleteBucketAccessKeyResult.Type;
+export type DeleteBucketAccessKeyResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteCertificateResult = AllocateStaticIpResult;
 
-export type DeleteCertificateResult = typeof DeleteCertificateResult.Type;
+export type DeleteCertificateResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteContactMethodResult = AllocateStaticIpResult;
 
-export type DeleteContactMethodResult = typeof DeleteContactMethodResult.Type;
+export type DeleteContactMethodResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteDiskResult = AllocateStaticIpResult;
 
-export type DeleteDiskResult = typeof DeleteDiskResult.Type;
+export type DeleteDiskResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteDiskSnapshotResult = AllocateStaticIpResult;
 
-export type DeleteDiskSnapshotResult = typeof DeleteDiskSnapshotResult.Type;
+export type DeleteDiskSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteDistributionResult = AttachCertificateToDistributionResult;
 
-export type DeleteDistributionResult = typeof DeleteDistributionResult.Type;
+export type DeleteDistributionResult = {
+  readonly operation?: Operation;
+};
 
 export const DeleteDomainResult = AttachCertificateToDistributionResult;
 
-export type DeleteDomainResult = typeof DeleteDomainResult.Type;
+export type DeleteDomainResult = {
+  readonly operation?: Operation;
+};
 
 export const DeleteDomainEntryResult = AttachCertificateToDistributionResult;
 
-export type DeleteDomainEntryResult = typeof DeleteDomainEntryResult.Type;
+export type DeleteDomainEntryResult = {
+  readonly operation?: Operation;
+};
 
 export const DeleteInstanceResult = AllocateStaticIpResult;
 
-export type DeleteInstanceResult = typeof DeleteInstanceResult.Type;
+export type DeleteInstanceResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteInstanceSnapshotResult = AllocateStaticIpResult;
 
-export type DeleteInstanceSnapshotResult =
-  typeof DeleteInstanceSnapshotResult.Type;
+export type DeleteInstanceSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteKeyPairResult = AttachCertificateToDistributionResult;
 
-export type DeleteKeyPairResult = typeof DeleteKeyPairResult.Type;
+export type DeleteKeyPairResult = {
+  readonly operation?: Operation;
+};
 
 export const DeleteKnownHostKeysResult = AllocateStaticIpResult;
 
-export type DeleteKnownHostKeysResult = typeof DeleteKnownHostKeysResult.Type;
+export type DeleteKnownHostKeysResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteLoadBalancerResult = AllocateStaticIpResult;
 
-export type DeleteLoadBalancerResult = typeof DeleteLoadBalancerResult.Type;
+export type DeleteLoadBalancerResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteLoadBalancerTlsCertificateResult = AllocateStaticIpResult;
 
-export type DeleteLoadBalancerTlsCertificateResult =
-  typeof DeleteLoadBalancerTlsCertificateResult.Type;
+export type DeleteLoadBalancerTlsCertificateResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteRelationalDatabaseResult = AllocateStaticIpResult;
 
-export type DeleteRelationalDatabaseResult =
-  typeof DeleteRelationalDatabaseResult.Type;
+export type DeleteRelationalDatabaseResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DeleteRelationalDatabaseSnapshotResult = AllocateStaticIpResult;
 
-export type DeleteRelationalDatabaseSnapshotResult =
-  typeof DeleteRelationalDatabaseSnapshotResult.Type;
+export type DeleteRelationalDatabaseSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DetachCertificateFromDistributionResult =
   AttachCertificateToDistributionResult;
 
-export type DetachCertificateFromDistributionResult =
-  typeof DetachCertificateFromDistributionResult.Type;
+export type DetachCertificateFromDistributionResult = {
+  readonly operation?: Operation;
+};
 
 export const DetachDiskResult = AllocateStaticIpResult;
 
-export type DetachDiskResult = typeof DetachDiskResult.Type;
+export type DetachDiskResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DetachInstancesFromLoadBalancerResult = AllocateStaticIpResult;
 
-export type DetachInstancesFromLoadBalancerResult =
-  typeof DetachInstancesFromLoadBalancerResult.Type;
+export type DetachInstancesFromLoadBalancerResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DetachStaticIpResult = AllocateStaticIpResult;
 
-export type DetachStaticIpResult = typeof DetachStaticIpResult.Type;
+export type DetachStaticIpResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const DisableAddOnResult = AllocateStaticIpResult;
 
-export type DisableAddOnResult = typeof DisableAddOnResult.Type;
+export type DisableAddOnResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const EnableAddOnResult = AllocateStaticIpResult;
 
-export type EnableAddOnResult = typeof EnableAddOnResult.Type;
+export type EnableAddOnResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const ExportSnapshotResult = AllocateStaticIpResult;
 
-export type ExportSnapshotResult = typeof ExportSnapshotResult.Type;
+export type ExportSnapshotResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const GetOperationResult = AttachCertificateToDistributionResult;
 
-export type GetOperationResult = typeof GetOperationResult.Type;
+export type GetOperationResult = {
+  readonly operation?: Operation;
+};
 
 export const GetOperationsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    operations: Schema_optionalKey(Schema_Array(Operation)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    operations: optionalKey(Schema_Array(Operation)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetOperationsResult = typeof GetOperationsResult.Type;
+export type GetOperationsResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetOperationsForResourceResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      operations: Schema_optionalKey(Schema_Array(Operation)),
-      nextPageCount: Schema_optionalKey(Schema_String),
-      nextPageToken: Schema_optionalKey(Schema_String),
+    Struct({
+      operations: optionalKey(Schema_Array(Operation)),
+      nextPageCount: optionalKey(Schema_String),
+      nextPageToken: optionalKey(Schema_String),
     }),
 );
 
-export type GetOperationsForResourceResult =
-  typeof GetOperationsForResourceResult.Type;
+export type GetOperationsForResourceResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+  readonly nextPageCount?: typeof Schema_String.Type;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const ImportKeyPairResult = AttachCertificateToDistributionResult;
 
-export type ImportKeyPairResult = typeof ImportKeyPairResult.Type;
+export type ImportKeyPairResult = {
+  readonly operation?: Operation;
+};
 
 export const OpenInstancePublicPortsResult =
   AttachCertificateToDistributionResult;
 
-export type OpenInstancePublicPortsResult =
-  typeof OpenInstancePublicPortsResult.Type;
+export type OpenInstancePublicPortsResult = {
+  readonly operation?: Operation;
+};
 
 export const PeerVpcResult = AttachCertificateToDistributionResult;
 
-export type PeerVpcResult = typeof PeerVpcResult.Type;
+export type PeerVpcResult = {
+  readonly operation?: Operation;
+};
 
 export const PutAlarmResult = AllocateStaticIpResult;
 
-export type PutAlarmResult = typeof PutAlarmResult.Type;
+export type PutAlarmResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const PutInstancePublicPortsResult =
   AttachCertificateToDistributionResult;
 
-export type PutInstancePublicPortsResult =
-  typeof PutInstancePublicPortsResult.Type;
+export type PutInstancePublicPortsResult = {
+  readonly operation?: Operation;
+};
 
 export const RebootInstanceResult = AllocateStaticIpResult;
 
-export type RebootInstanceResult = typeof RebootInstanceResult.Type;
+export type RebootInstanceResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const RebootRelationalDatabaseResult = AllocateStaticIpResult;
 
-export type RebootRelationalDatabaseResult =
-  typeof RebootRelationalDatabaseResult.Type;
+export type RebootRelationalDatabaseResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const ReleaseStaticIpResult = AllocateStaticIpResult;
 
-export type ReleaseStaticIpResult = typeof ReleaseStaticIpResult.Type;
+export type ReleaseStaticIpResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const ResetDistributionCacheResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      status: Schema_optionalKey(Schema_String),
-      createTime: Schema_optionalKey(
+    Struct({
+      status: optionalKey(Schema_String),
+      createTime: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      operation: Schema_optionalKey(Operation),
+      operation: optionalKey(Operation),
     }),
 );
 
-export type ResetDistributionCacheResult =
-  typeof ResetDistributionCacheResult.Type;
+export type ResetDistributionCacheResult = {
+  readonly status?: typeof Schema_String.Type;
+  readonly createTime?: typeof Schema_Number.Type;
+  readonly operation?: Operation;
+};
 
 export const SendContactMethodVerificationResult = AllocateStaticIpResult;
 
-export type SendContactMethodVerificationResult =
-  typeof SendContactMethodVerificationResult.Type;
+export type SendContactMethodVerificationResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const SetIpAddressTypeResult = AllocateStaticIpResult;
 
-export type SetIpAddressTypeResult = typeof SetIpAddressTypeResult.Type;
+export type SetIpAddressTypeResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const SetResourceAccessForBucketResult = AllocateStaticIpResult;
 
-export type SetResourceAccessForBucketResult =
-  typeof SetResourceAccessForBucketResult.Type;
+export type SetResourceAccessForBucketResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const SetupInstanceHttpsResult = AllocateStaticIpResult;
 
-export type SetupInstanceHttpsResult = typeof SetupInstanceHttpsResult.Type;
+export type SetupInstanceHttpsResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const StartGUISessionResult = AllocateStaticIpResult;
 
-export type StartGUISessionResult = typeof StartGUISessionResult.Type;
+export type StartGUISessionResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const StartInstanceResult = AllocateStaticIpResult;
 
-export type StartInstanceResult = typeof StartInstanceResult.Type;
+export type StartInstanceResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const StartRelationalDatabaseResult = AllocateStaticIpResult;
 
-export type StartRelationalDatabaseResult =
-  typeof StartRelationalDatabaseResult.Type;
+export type StartRelationalDatabaseResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const StopGUISessionResult = AllocateStaticIpResult;
 
-export type StopGUISessionResult = typeof StopGUISessionResult.Type;
+export type StopGUISessionResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const StopInstanceResult = AllocateStaticIpResult;
 
-export type StopInstanceResult = typeof StopInstanceResult.Type;
+export type StopInstanceResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const StopRelationalDatabaseResult = AllocateStaticIpResult;
 
-export type StopRelationalDatabaseResult =
-  typeof StopRelationalDatabaseResult.Type;
+export type StopRelationalDatabaseResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const TagResourceResult = AllocateStaticIpResult;
 
-export type TagResourceResult = typeof TagResourceResult.Type;
+export type TagResourceResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const TestAlarmResult = AllocateStaticIpResult;
 
-export type TestAlarmResult = typeof TestAlarmResult.Type;
+export type TestAlarmResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const UnpeerVpcResult = AttachCertificateToDistributionResult;
 
-export type UnpeerVpcResult = typeof UnpeerVpcResult.Type;
+export type UnpeerVpcResult = {
+  readonly operation?: Operation;
+};
 
 export const UntagResourceResult = AllocateStaticIpResult;
 
-export type UntagResourceResult = typeof UntagResourceResult.Type;
+export type UntagResourceResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const UpdateBucketBundleResult = AllocateStaticIpResult;
 
-export type UpdateBucketBundleResult = typeof UpdateBucketBundleResult.Type;
+export type UpdateBucketBundleResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const UpdateDistributionResult = AttachCertificateToDistributionResult;
 
-export type UpdateDistributionResult = typeof UpdateDistributionResult.Type;
+export type UpdateDistributionResult = {
+  readonly operation?: Operation;
+};
 
 export const UpdateDistributionBundleResult =
   AttachCertificateToDistributionResult;
 
-export type UpdateDistributionBundleResult =
-  typeof UpdateDistributionBundleResult.Type;
+export type UpdateDistributionBundleResult = {
+  readonly operation?: Operation;
+};
 
 export const UpdateDomainEntryResult = AllocateStaticIpResult;
 
-export type UpdateDomainEntryResult = typeof UpdateDomainEntryResult.Type;
+export type UpdateDomainEntryResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const UpdateInstanceMetadataOptionsResult =
   AttachCertificateToDistributionResult;
 
-export type UpdateInstanceMetadataOptionsResult =
-  typeof UpdateInstanceMetadataOptionsResult.Type;
+export type UpdateInstanceMetadataOptionsResult = {
+  readonly operation?: Operation;
+};
 
 export const UpdateLoadBalancerAttributeResult = AllocateStaticIpResult;
 
-export type UpdateLoadBalancerAttributeResult =
-  typeof UpdateLoadBalancerAttributeResult.Type;
+export type UpdateLoadBalancerAttributeResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const UpdateRelationalDatabaseResult = AllocateStaticIpResult;
 
-export type UpdateRelationalDatabaseResult =
-  typeof UpdateRelationalDatabaseResult.Type;
+export type UpdateRelationalDatabaseResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const UpdateRelationalDatabaseParametersResult = AllocateStaticIpResult;
 
-export type UpdateRelationalDatabaseParametersResult =
-  typeof UpdateRelationalDatabaseParametersResult.Type;
+export type UpdateRelationalDatabaseParametersResult = {
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateKeyPairResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    keyPair: Schema_optionalKey(KeyPair),
-    publicKeyBase64: Schema_optionalKey(Schema_String),
-    privateKeyBase64: Schema_optionalKey(Schema_String),
-    operation: Schema_optionalKey(Operation),
+  Struct({
+    keyPair: optionalKey(KeyPair),
+    publicKeyBase64: optionalKey(Schema_String),
+    privateKeyBase64: optionalKey(
+      Schema_String.annotate({ format: "password" }),
+    ),
+    operation: optionalKey(Operation),
   }),
 );
 
-export type CreateKeyPairResult = typeof CreateKeyPairResult.Type;
+export type CreateKeyPairResult = {
+  readonly keyPair?: KeyPair;
+  readonly publicKeyBase64?: typeof Schema_String.Type;
+  readonly privateKeyBase64?: typeof Schema_String.Type;
+  readonly operation?: Operation;
+};
 
 export const GetKeyPairResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    keyPair: Schema_optionalKey(KeyPair),
+  Struct({
+    keyPair: optionalKey(KeyPair),
   }),
 );
 
-export type GetKeyPairResult = typeof GetKeyPairResult.Type;
+export type GetKeyPairResult = {
+  readonly keyPair?: KeyPair;
+};
 
 export const GetKeyPairsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    keyPairs: Schema_optionalKey(Schema_Array(KeyPair)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    keyPairs: optionalKey(Schema_Array(KeyPair)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetKeyPairsResult = typeof GetKeyPairsResult.Type;
+export type GetKeyPairsResult = {
+  readonly keyPairs?: ReadonlyArray<KeyPair>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
+
+export const CreateSubdomainResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    subdomain: optionalKey(Subdomain),
+    operation: optionalKey(Operation),
+  }),
+);
+
+export type CreateSubdomainResult = {
+  readonly subdomain?: Subdomain;
+  readonly operation?: Operation;
+};
+
+export const DeleteSubdomainResult = CreateSubdomainResult;
+
+export type DeleteSubdomainResult = {
+  readonly subdomain?: Subdomain;
+  readonly operation?: Operation;
+};
+
+export const GetSubdomainsResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    subdomains: optionalKey(Schema_Array(Subdomain)),
+    nextPageToken: optionalKey(Schema_String),
+  }),
+);
+
+export type GetSubdomainsResult = {
+  readonly subdomains?: ReadonlyArray<Subdomain>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
+
+export const UpdateSubdomainAssociationResult = CreateSubdomainResult;
+
+export type UpdateSubdomainAssociationResult = {
+  readonly subdomain?: Subdomain;
+  readonly operation?: Operation;
+};
 
 export const GetContactMethodsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    contactMethods: Schema_optionalKey(Schema_Array(ContactMethod)),
+  Struct({
+    contactMethods: optionalKey(Schema_Array(ContactMethod)),
   }),
 );
 
-export type GetContactMethodsResult = typeof GetContactMethodsResult.Type;
+export type GetContactMethodsResult = {
+  readonly contactMethods?: ReadonlyArray<ContactMethod>;
+};
 
 export const GetDiskSnapshotResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    diskSnapshot: Schema_optionalKey(DiskSnapshot),
+  Struct({
+    diskSnapshot: optionalKey(DiskSnapshot),
   }),
 );
 
-export type GetDiskSnapshotResult = typeof GetDiskSnapshotResult.Type;
+export type GetDiskSnapshotResult = {
+  readonly diskSnapshot?: DiskSnapshot;
+};
 
 export const GetDiskSnapshotsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    diskSnapshots: Schema_optionalKey(Schema_Array(DiskSnapshot)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    diskSnapshots: optionalKey(Schema_Array(DiskSnapshot)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetDiskSnapshotsResult = typeof GetDiskSnapshotsResult.Type;
+export type GetDiskSnapshotsResult = {
+  readonly diskSnapshots?: ReadonlyArray<DiskSnapshot>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      relationalDatabase: Schema_optionalKey(RelationalDatabase),
+    Struct({
+      relationalDatabase: optionalKey(RelationalDatabase),
     }),
 );
 
-export type GetRelationalDatabaseResult =
-  typeof GetRelationalDatabaseResult.Type;
+export type GetRelationalDatabaseResult = {
+  readonly relationalDatabase?: RelationalDatabase;
+};
 
 export const GetRelationalDatabasesResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      relationalDatabases: Schema_optionalKey(Schema_Array(RelationalDatabase)),
-      nextPageToken: Schema_optionalKey(Schema_String),
+    Struct({
+      relationalDatabases: optionalKey(Schema_Array(RelationalDatabase)),
+      nextPageToken: optionalKey(Schema_String),
     }),
 );
 
-export type GetRelationalDatabasesResult =
-  typeof GetRelationalDatabasesResult.Type;
+export type GetRelationalDatabasesResult = {
+  readonly relationalDatabases?: ReadonlyArray<RelationalDatabase>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetRelationalDatabaseSnapshotResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      relationalDatabaseSnapshot: Schema_optionalKey(
-        RelationalDatabaseSnapshot,
-      ),
+    Struct({
+      relationalDatabaseSnapshot: optionalKey(RelationalDatabaseSnapshot),
     }),
   );
 
-export type GetRelationalDatabaseSnapshotResult =
-  typeof GetRelationalDatabaseSnapshotResult.Type;
+export type GetRelationalDatabaseSnapshotResult = {
+  readonly relationalDatabaseSnapshot?: RelationalDatabaseSnapshot;
+};
 
 export const GetRelationalDatabaseSnapshotsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      relationalDatabaseSnapshots: Schema_optionalKey(
+    Struct({
+      relationalDatabaseSnapshots: optionalKey(
         Schema_Array(RelationalDatabaseSnapshot),
       ),
-      nextPageToken: Schema_optionalKey(Schema_String),
+      nextPageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetRelationalDatabaseSnapshotsResult =
-  typeof GetRelationalDatabaseSnapshotsResult.Type;
+export type GetRelationalDatabaseSnapshotsResult = {
+  readonly relationalDatabaseSnapshots?: ReadonlyArray<RelationalDatabaseSnapshot>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetStaticIpResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    staticIp: Schema_optionalKey(StaticIp),
+  Struct({
+    staticIp: optionalKey(StaticIp),
   }),
 );
 
-export type GetStaticIpResult = typeof GetStaticIpResult.Type;
+export type GetStaticIpResult = {
+  readonly staticIp?: StaticIp;
+};
 
 export const GetStaticIpsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    staticIps: Schema_optionalKey(Schema_Array(StaticIp)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    staticIps: optionalKey(Schema_Array(StaticIp)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetStaticIpsResult = typeof GetStaticIpsResult.Type;
+export type GetStaticIpsResult = {
+  readonly staticIps?: ReadonlyArray<StaticIp>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const SetupHistory = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    operationId: Schema_optionalKey(NonEmptyString),
-    request: Schema_optionalKey(SetupRequest),
-    resource: Schema_optionalKey(SetupHistoryResource),
-    executionDetails: Schema_optionalKey(Schema_Array(SetupExecutionDetails)),
-    status: Schema_optionalKey(SetupStatus),
+  Struct({
+    operationId: optionalKey(NonEmptyString),
+    request: optionalKey(SetupRequest),
+    resource: optionalKey(SetupHistoryResource),
+    executionDetails: optionalKey(Schema_Array(SetupExecutionDetails)),
+    status: optionalKey(SetupStatus),
   }).annotate({ identifier: "SetupHistory" }),
 );
 
-export type SetupHistory = typeof SetupHistory.Type;
+export type SetupHistory = {
+  readonly operationId?: NonEmptyString;
+  readonly request?: SetupRequest;
+  readonly resource?: SetupHistoryResource;
+  readonly executionDetails?: ReadonlyArray<SetupExecutionDetails>;
+  readonly status?: SetupStatus;
+};
 
 export const GetAlarmsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alarms: Schema_optionalKey(Schema_Array(Alarm)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    alarms: optionalKey(Schema_Array(Alarm)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetAlarmsResult = typeof GetAlarmsResult.Type;
+export type GetAlarmsResult = {
+  readonly alarms?: ReadonlyArray<Alarm>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const CreateDiskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     diskName: ResourceName,
     availabilityZone: NonEmptyString,
-    sizeInGb: Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    addOns: Schema_optionalKey(Schema_Array(AddOnRequest)),
+    sizeInGb: Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    tags: optionalKey(Schema_Array(Tag)),
+    addOns: optionalKey(Schema_Array(AddOnRequest)),
   }),
 );
 
-export type CreateDiskRequest = typeof CreateDiskRequest.Type;
+export type CreateDiskRequest = {
+  readonly diskName: ResourceName;
+  readonly availabilityZone: NonEmptyString;
+  readonly sizeInGb: typeof Schema_Number.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly addOns?: ReadonlyArray<AddOnRequest>;
+};
 
 export const CreateDiskFromSnapshotRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       diskName: ResourceName,
-      diskSnapshotName: Schema_optionalKey(ResourceName),
+      diskSnapshotName: optionalKey(ResourceName),
       availabilityZone: NonEmptyString,
-      sizeInGb: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-      ),
-      tags: Schema_optionalKey(Schema_Array(Tag)),
-      addOns: Schema_optionalKey(Schema_Array(AddOnRequest)),
-      sourceDiskName: Schema_optionalKey(Schema_String),
-      restoreDate: Schema_optionalKey(Schema_String),
-      useLatestRestorableAutoSnapshot: Schema_optionalKey(Schema_Boolean),
+      sizeInGb: Schema_Number.annotate({ format: "int32" }).check(isInt()),
+      tags: optionalKey(Schema_Array(Tag)),
+      addOns: optionalKey(Schema_Array(AddOnRequest)),
+      sourceDiskName: optionalKey(Schema_String),
+      restoreDate: optionalKey(Schema_String),
+      useLatestRestorableAutoSnapshot: optionalKey(Schema_Boolean),
     }),
 );
 
-export type CreateDiskFromSnapshotRequest =
-  typeof CreateDiskFromSnapshotRequest.Type;
+export type CreateDiskFromSnapshotRequest = {
+  readonly diskName: ResourceName;
+  readonly diskSnapshotName?: ResourceName;
+  readonly availabilityZone: NonEmptyString;
+  readonly sizeInGb: typeof Schema_Number.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly addOns?: ReadonlyArray<AddOnRequest>;
+  readonly sourceDiskName?: typeof Schema_String.Type;
+  readonly restoreDate?: typeof Schema_String.Type;
+  readonly useLatestRestorableAutoSnapshot?: typeof Schema_Boolean.Type;
+};
 
 export const CreateInstancesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     instanceNames: Schema_Array(Schema_String),
     availabilityZone: Schema_String,
-    customImageName: Schema_optionalKey(Schema_String.check(schemaPattern)),
+    customImageName: optionalKey(Schema_String.check(schemaPattern)),
     blueprintId: NonEmptyString,
     bundleId: NonEmptyString,
-    userData: Schema_optionalKey(Schema_String),
-    keyPairName: Schema_optionalKey(ResourceName),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    addOns: Schema_optionalKey(Schema_Array(AddOnRequest)),
-    ipAddressType: Schema_optionalKey(IpAddressType),
+    userData: optionalKey(Schema_String),
+    keyPairName: optionalKey(ResourceName),
+    tags: optionalKey(Schema_Array(Tag)),
+    addOns: optionalKey(Schema_Array(AddOnRequest)),
+    ipAddressType: optionalKey(IpAddressType),
   }),
 );
 
-export type CreateInstancesRequest = typeof CreateInstancesRequest.Type;
+export type CreateInstancesRequest = {
+  readonly instanceNames: ReadonlyArray<typeof Schema_String.Type>;
+  readonly availabilityZone: typeof Schema_String.Type;
+  readonly customImageName?: typeof Schema_String.Type;
+  readonly blueprintId: NonEmptyString;
+  readonly bundleId: NonEmptyString;
+  readonly userData?: typeof Schema_String.Type;
+  readonly keyPairName?: ResourceName;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly addOns?: ReadonlyArray<AddOnRequest>;
+  readonly ipAddressType?: IpAddressType;
+};
 
 export const CreateInstancesFromSnapshotRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       instanceNames: Schema_Array(Schema_String),
-      attachedDiskMapping: Schema_optionalKey(AttachedDiskMap),
+      attachedDiskMapping: optionalKey(AttachedDiskMap),
       availabilityZone: Schema_String,
-      instanceSnapshotName: Schema_optionalKey(ResourceName),
+      instanceSnapshotName: optionalKey(ResourceName),
       bundleId: NonEmptyString,
-      userData: Schema_optionalKey(Schema_String),
-      keyPairName: Schema_optionalKey(ResourceName),
-      tags: Schema_optionalKey(Schema_Array(Tag)),
-      addOns: Schema_optionalKey(Schema_Array(AddOnRequest)),
-      ipAddressType: Schema_optionalKey(IpAddressType),
-      sourceInstanceName: Schema_optionalKey(Schema_String),
-      restoreDate: Schema_optionalKey(Schema_String),
-      useLatestRestorableAutoSnapshot: Schema_optionalKey(Schema_Boolean),
+      userData: optionalKey(Schema_String),
+      keyPairName: optionalKey(ResourceName),
+      tags: optionalKey(Schema_Array(Tag)),
+      addOns: optionalKey(Schema_Array(AddOnRequest)),
+      ipAddressType: optionalKey(IpAddressType),
+      sourceInstanceName: optionalKey(Schema_String),
+      restoreDate: optionalKey(Schema_String),
+      useLatestRestorableAutoSnapshot: optionalKey(Schema_Boolean),
     }),
   );
 
-export type CreateInstancesFromSnapshotRequest =
-  typeof CreateInstancesFromSnapshotRequest.Type;
+export type CreateInstancesFromSnapshotRequest = {
+  readonly instanceNames: ReadonlyArray<typeof Schema_String.Type>;
+  readonly attachedDiskMapping?: AttachedDiskMap;
+  readonly availabilityZone: typeof Schema_String.Type;
+  readonly instanceSnapshotName?: ResourceName;
+  readonly bundleId: NonEmptyString;
+  readonly userData?: typeof Schema_String.Type;
+  readonly keyPairName?: ResourceName;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly addOns?: ReadonlyArray<AddOnRequest>;
+  readonly ipAddressType?: IpAddressType;
+  readonly sourceInstanceName?: typeof Schema_String.Type;
+  readonly restoreDate?: typeof Schema_String.Type;
+  readonly useLatestRestorableAutoSnapshot?: typeof Schema_Boolean.Type;
+};
 
 export const EnableAddOnRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceName: ResourceName,
     addOnRequest: AddOnRequest,
   }),
 );
 
-export type EnableAddOnRequest = typeof EnableAddOnRequest.Type;
+export type EnableAddOnRequest = {
+  readonly resourceName: ResourceName;
+  readonly addOnRequest: AddOnRequest;
+};
 
 export const GetDiskResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    disk: Schema_optionalKey(Disk),
+  Struct({
+    disk: optionalKey(Disk),
   }),
 );
 
-export type GetDiskResult = typeof GetDiskResult.Type;
+export type GetDiskResult = {
+  readonly disk?: Disk;
+};
 
 export const GetDisksResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    disks: Schema_optionalKey(Schema_Array(Disk)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    disks: optionalKey(Schema_Array(Disk)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetDisksResult = typeof GetDisksResult.Type;
+export type GetDisksResult = {
+  readonly disks?: ReadonlyArray<Disk>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const InstanceSnapshot = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    state: Schema_optionalKey(InstanceSnapshotState),
-    progress: Schema_optionalKey(Schema_String),
-    fromAttachedDisks: Schema_optionalKey(Schema_Array(Disk)),
-    fromInstanceName: Schema_optionalKey(ResourceName),
-    fromInstanceArn: Schema_optionalKey(NonEmptyString),
-    fromBlueprintId: Schema_optionalKey(Schema_String),
-    fromBundleId: Schema_optionalKey(Schema_String),
-    isFromAutoSnapshot: Schema_optionalKey(Schema_Boolean),
-    sizeInGb: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    state: optionalKey(InstanceSnapshotState),
+    progress: optionalKey(Schema_String),
+    fromAttachedDisks: optionalKey(Schema_Array(Disk)),
+    fromInstanceName: optionalKey(ResourceName),
+    fromInstanceArn: optionalKey(NonEmptyString),
+    fromBlueprintId: optionalKey(Schema_String),
+    fromBundleId: optionalKey(Schema_String),
+    isFromAutoSnapshot: optionalKey(Schema_Boolean),
+    sizeInGb: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    ),
+    fullSnapshotSizeInBytes: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
     ),
   }).annotate({ identifier: "InstanceSnapshot" }),
 );
 
-export type InstanceSnapshot = typeof InstanceSnapshot.Type;
+export type InstanceSnapshot = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly state?: InstanceSnapshotState;
+  readonly progress?: typeof Schema_String.Type;
+  readonly fromAttachedDisks?: ReadonlyArray<Disk>;
+  readonly fromInstanceName?: ResourceName;
+  readonly fromInstanceArn?: NonEmptyString;
+  readonly fromBlueprintId?: typeof Schema_String.Type;
+  readonly fromBundleId?: typeof Schema_String.Type;
+  readonly isFromAutoSnapshot?: typeof Schema_Boolean.Type;
+  readonly sizeInGb?: typeof Schema_Number.Type;
+  readonly fullSnapshotSizeInBytes?: typeof Schema_Number.Type;
+};
 
 export const InstanceHardware = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cpuCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    cpuCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    disks: Schema_optionalKey(Schema_Array(Disk)),
-    ramSizeInGb: Schema_optionalKey(
+    disks: optionalKey(Schema_Array(Disk)),
+    ramSizeInGb: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "InstanceHardware" }),
 );
 
-export type InstanceHardware = typeof InstanceHardware.Type;
+export type InstanceHardware = {
+  readonly cpuCount?: typeof Schema_Number.Type;
+  readonly disks?: ReadonlyArray<Disk>;
+  readonly ramSizeInGb?: typeof Schema_Number.Type;
+};
 
 export const CreateDistributionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     distributionName: ResourceName,
     origin: InputOrigin,
     defaultCacheBehavior: CacheBehavior,
-    cacheBehaviorSettings: Schema_optionalKey(CacheSettings),
-    cacheBehaviors: Schema_optionalKey(Schema_Array(CacheBehaviorPerPath)),
+    cacheBehaviorSettings: optionalKey(CacheSettings),
+    cacheBehaviors: optionalKey(Schema_Array(CacheBehaviorPerPath)),
     bundleId: Schema_String,
-    ipAddressType: Schema_optionalKey(IpAddressType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    certificateName: Schema_optionalKey(ResourceName),
-    viewerMinimumTlsProtocolVersion: Schema_optionalKey(
+    ipAddressType: optionalKey(IpAddressType),
+    tags: optionalKey(Schema_Array(Tag)),
+    certificateName: optionalKey(ResourceName),
+    viewerMinimumTlsProtocolVersion: optionalKey(
       ViewerMinimumTlsProtocolVersionEnum,
     ),
-    enablePrivateOriginAccess: Schema_optionalKey(Schema_Boolean),
-    defaultRootObject: Schema_optionalKey(Schema_String),
-    customErrorResponses: Schema_optionalKey(
+    enablePrivateOriginAccess: optionalKey(Schema_Boolean),
+    defaultRootObject: optionalKey(Schema_String),
+    customErrorResponses: optionalKey(
       Schema_Array(DistributionCustomErrorResponse),
     ),
-    enableWaf: Schema_optionalKey(Schema_Boolean),
-    wafRules: Schema_optionalKey(Schema_Array(WafRule)),
+    enableWaf: optionalKey(Schema_Boolean),
+    wafRules: optionalKey(Schema_Array(WafRule)),
+    subdomainName: optionalKey(Schema_String),
   }),
 );
 
-export type CreateDistributionRequest = typeof CreateDistributionRequest.Type;
+export type CreateDistributionRequest = {
+  readonly distributionName: ResourceName;
+  readonly origin: InputOrigin;
+  readonly defaultCacheBehavior: CacheBehavior;
+  readonly cacheBehaviorSettings?: CacheSettings;
+  readonly cacheBehaviors?: ReadonlyArray<CacheBehaviorPerPath>;
+  readonly bundleId: typeof Schema_String.Type;
+  readonly ipAddressType?: IpAddressType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly certificateName?: ResourceName;
+  readonly viewerMinimumTlsProtocolVersion?: ViewerMinimumTlsProtocolVersionEnum;
+  readonly enablePrivateOriginAccess?: typeof Schema_Boolean.Type;
+  readonly defaultRootObject?: typeof Schema_String.Type;
+  readonly customErrorResponses?: ReadonlyArray<DistributionCustomErrorResponse>;
+  readonly enableWaf?: typeof Schema_Boolean.Type;
+  readonly wafRules?: ReadonlyArray<WafRule>;
+  readonly subdomainName?: typeof Schema_String.Type;
+};
 
 export const UpdateDistributionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     distributionName: ResourceName,
-    origin: Schema_optionalKey(InputOrigin),
-    defaultCacheBehavior: Schema_optionalKey(CacheBehavior),
-    cacheBehaviorSettings: Schema_optionalKey(CacheSettings),
-    cacheBehaviors: Schema_optionalKey(Schema_Array(CacheBehaviorPerPath)),
-    isEnabled: Schema_optionalKey(Schema_Boolean),
-    viewerMinimumTlsProtocolVersion: Schema_optionalKey(
+    origin: optionalKey(InputOrigin),
+    defaultCacheBehavior: optionalKey(CacheBehavior),
+    cacheBehaviorSettings: optionalKey(CacheSettings),
+    cacheBehaviors: optionalKey(Schema_Array(CacheBehaviorPerPath)),
+    isEnabled: optionalKey(Schema_Boolean),
+    viewerMinimumTlsProtocolVersion: optionalKey(
       ViewerMinimumTlsProtocolVersionEnum,
     ),
-    certificateName: Schema_optionalKey(ResourceName),
-    useDefaultCertificate: Schema_optionalKey(Schema_Boolean),
-    enablePrivateOriginAccess: Schema_optionalKey(Schema_Boolean),
-    defaultRootObject: Schema_optionalKey(Schema_String),
-    customErrorResponses: Schema_optionalKey(
+    certificateName: optionalKey(ResourceName),
+    useDefaultCertificate: optionalKey(Schema_Boolean),
+    enablePrivateOriginAccess: optionalKey(Schema_Boolean),
+    defaultRootObject: optionalKey(Schema_String),
+    customErrorResponses: optionalKey(
       Schema_Array(DistributionCustomErrorResponse),
     ),
-    enableWaf: Schema_optionalKey(Schema_Boolean),
-    wafRules: Schema_optionalKey(Schema_Array(WafRule)),
+    enableWaf: optionalKey(Schema_Boolean),
+    wafRules: optionalKey(Schema_Array(WafRule)),
   }),
 );
 
-export type UpdateDistributionRequest = typeof UpdateDistributionRequest.Type;
+export type UpdateDistributionRequest = {
+  readonly distributionName: ResourceName;
+  readonly origin?: InputOrigin;
+  readonly defaultCacheBehavior?: CacheBehavior;
+  readonly cacheBehaviorSettings?: CacheSettings;
+  readonly cacheBehaviors?: ReadonlyArray<CacheBehaviorPerPath>;
+  readonly isEnabled?: typeof Schema_Boolean.Type;
+  readonly viewerMinimumTlsProtocolVersion?: ViewerMinimumTlsProtocolVersionEnum;
+  readonly certificateName?: ResourceName;
+  readonly useDefaultCertificate?: typeof Schema_Boolean.Type;
+  readonly enablePrivateOriginAccess?: typeof Schema_Boolean.Type;
+  readonly defaultRootObject?: typeof Schema_String.Type;
+  readonly customErrorResponses?: ReadonlyArray<DistributionCustomErrorResponse>;
+  readonly enableWaf?: typeof Schema_Boolean.Type;
+  readonly wafRules?: ReadonlyArray<WafRule>;
+};
 
 export const WafConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    isWafEnabled: Schema_optionalKey(Schema_Boolean),
-    wafRules: Schema_optionalKey(Schema_Array(WafRule)),
+  Struct({
+    isWafEnabled: optionalKey(Schema_Boolean),
+    wafRules: optionalKey(Schema_Array(WafRule)),
   }).annotate({ identifier: "WafConfig" }),
 );
 
-export type WafConfig = typeof WafConfig.Type;
+export type WafConfig = {
+  readonly isWafEnabled?: typeof Schema_Boolean.Type;
+  readonly wafRules?: ReadonlyArray<WafRule>;
+};
 
 export const GetCloudFormationStackRecordsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      cloudFormationStackRecords: Schema_optionalKey(
+    Struct({
+      cloudFormationStackRecords: optionalKey(
         Schema_Array(CloudFormationStackRecord),
       ),
-      nextPageToken: Schema_optionalKey(Schema_String),
+      nextPageToken: optionalKey(Schema_String),
     }),
   );
 
-export type GetCloudFormationStackRecordsResult =
-  typeof GetCloudFormationStackRecordsResult.Type;
+export type GetCloudFormationStackRecordsResult = {
+  readonly cloudFormationStackRecords?: ReadonlyArray<CloudFormationStackRecord>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetLoadBalancerResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    loadBalancer: Schema_optionalKey(LoadBalancer),
+  Struct({
+    loadBalancer: optionalKey(LoadBalancer),
   }),
 );
 
-export type GetLoadBalancerResult = typeof GetLoadBalancerResult.Type;
+export type GetLoadBalancerResult = {
+  readonly loadBalancer?: LoadBalancer;
+};
 
 export const GetLoadBalancersResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    loadBalancers: Schema_optionalKey(Schema_Array(LoadBalancer)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    loadBalancers: optionalKey(Schema_Array(LoadBalancer)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetLoadBalancersResult = typeof GetLoadBalancersResult.Type;
+export type GetLoadBalancersResult = {
+  readonly loadBalancers?: ReadonlyArray<LoadBalancer>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const UpdateBucketRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bucketName: BucketName,
-    accessRules: Schema_optionalKey(AccessRules),
-    versioning: Schema_optionalKey(NonEmptyString),
-    readonlyAccessAccounts: Schema_optionalKey(
-      Schema_Array(NonEmptyString).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
+    accessRules: optionalKey(AccessRules),
+    versioning: optionalKey(NonEmptyString),
+    readonlyAccessAccounts: optionalKey(
+      Schema_Array(NonEmptyString).check(isMinLength(0), isMaxLength(10)),
     ),
-    accessLogConfig: Schema_optionalKey(BucketAccessLogConfig),
-    cors: Schema_optionalKey(BucketCorsConfig),
+    accessLogConfig: optionalKey(BucketAccessLogConfig),
+    cors: optionalKey(BucketCorsConfig),
   }),
 );
 
-export type UpdateBucketRequest = typeof UpdateBucketRequest.Type;
+export type UpdateBucketRequest = {
+  readonly bucketName: BucketName;
+  readonly accessRules?: AccessRules;
+  readonly versioning?: NonEmptyString;
+  readonly readonlyAccessAccounts?: ReadonlyArray<NonEmptyString>;
+  readonly accessLogConfig?: BucketAccessLogConfig;
+  readonly cors?: BucketCorsConfig;
+};
 
 export const Bucket = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    resourceType: Schema_optionalKey(NonEmptyString),
-    accessRules: Schema_optionalKey(AccessRules),
-    arn: Schema_optionalKey(NonEmptyString),
-    bundleId: Schema_optionalKey(NonEmptyString),
-    createdAt: Schema_optionalKey(
+  Struct({
+    resourceType: optionalKey(NonEmptyString),
+    accessRules: optionalKey(AccessRules),
+    arn: optionalKey(NonEmptyString),
+    bundleId: optionalKey(NonEmptyString),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    url: Schema_optionalKey(NonEmptyString),
-    location: Schema_optionalKey(ResourceLocation),
-    name: Schema_optionalKey(BucketName),
-    supportCode: Schema_optionalKey(NonEmptyString),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    objectVersioning: Schema_optionalKey(NonEmptyString),
-    ableToUpdateBundle: Schema_optionalKey(Schema_Boolean),
-    readonlyAccessAccounts: Schema_optionalKey(
-      Schema_Array(NonEmptyString).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
+    url: optionalKey(NonEmptyString),
+    location: optionalKey(ResourceLocation),
+    name: optionalKey(BucketName),
+    supportCode: optionalKey(NonEmptyString),
+    tags: optionalKey(Schema_Array(Tag)),
+    objectVersioning: optionalKey(NonEmptyString),
+    ableToUpdateBundle: optionalKey(Schema_Boolean),
+    readonlyAccessAccounts: optionalKey(
+      Schema_Array(NonEmptyString).check(isMinLength(0), isMaxLength(10)),
     ),
-    resourcesReceivingAccess: Schema_optionalKey(
+    resourcesReceivingAccess: optionalKey(
       Schema_Array(ResourceReceivingAccess),
     ),
-    state: Schema_optionalKey(BucketState),
-    accessLogConfig: Schema_optionalKey(BucketAccessLogConfig),
-    cors: Schema_optionalKey(BucketCorsConfig),
+    state: optionalKey(BucketState),
+    accessLogConfig: optionalKey(BucketAccessLogConfig),
+    cors: optionalKey(BucketCorsConfig),
   }).annotate({ identifier: "Bucket" }),
 );
 
-export type Bucket = typeof Bucket.Type;
+export type Bucket = {
+  readonly resourceType?: NonEmptyString;
+  readonly accessRules?: AccessRules;
+  readonly arn?: NonEmptyString;
+  readonly bundleId?: NonEmptyString;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly url?: NonEmptyString;
+  readonly location?: ResourceLocation;
+  readonly name?: BucketName;
+  readonly supportCode?: NonEmptyString;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly objectVersioning?: NonEmptyString;
+  readonly ableToUpdateBundle?: typeof Schema_Boolean.Type;
+  readonly readonlyAccessAccounts?: ReadonlyArray<NonEmptyString>;
+  readonly resourcesReceivingAccess?: ReadonlyArray<ResourceReceivingAccess>;
+  readonly state?: BucketState;
+  readonly accessLogConfig?: BucketAccessLogConfig;
+  readonly cors?: BucketCorsConfig;
+};
 
 export const ContainerMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Container).check(
-    Schema_isPropertyNames(
-      Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(53),
-        schemaPattern_4,
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(53), schemaPattern_4),
     ).annotate({
       identifier: "ContainerMap",
       expected: "an object with property names matching the schema",
@@ -5980,540 +8093,748 @@ export const ContainerMap = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-export type ContainerMap = typeof ContainerMap.Type;
+export type ContainerMap = Readonly<
+  Record<typeof Schema_String.Type, Container>
+>;
 
 export const ResourceBudgetEstimate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    resourceName: Schema_optionalKey(ResourceName),
-    resourceType: Schema_optionalKey(ResourceType),
-    costEstimates: Schema_optionalKey(Schema_Array(CostEstimate)),
-    startTime: Schema_optionalKey(
+  Struct({
+    resourceName: optionalKey(ResourceName),
+    resourceType: optionalKey(ResourceType),
+    costEstimates: optionalKey(Schema_Array(CostEstimate)),
+    startTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    endTime: Schema_optionalKey(
+    endTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ResourceBudgetEstimate" }),
 );
 
-export type ResourceBudgetEstimate = typeof ResourceBudgetEstimate.Type;
+export type ResourceBudgetEstimate = {
+  readonly resourceName?: ResourceName;
+  readonly resourceType?: ResourceType;
+  readonly costEstimates?: ReadonlyArray<CostEstimate>;
+  readonly startTime?: typeof Schema_Number.Type;
+  readonly endTime?: typeof Schema_Number.Type;
+};
 
 export const Domain = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    domainEntries: Schema_optionalKey(Schema_Array(DomainEntry)),
-    registeredDomainDelegationInfo: Schema_optionalKey(
-      RegisteredDomainDelegationInfo,
-    ),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    domainEntries: optionalKey(Schema_Array(DomainEntry)),
+    registeredDomainDelegationInfo: optionalKey(RegisteredDomainDelegationInfo),
   }).annotate({ identifier: "Domain" }),
 );
 
-export type Domain = typeof Domain.Type;
+export type Domain = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly domainEntries?: ReadonlyArray<DomainEntry>;
+  readonly registeredDomainDelegationInfo?: RegisteredDomainDelegationInfo;
+};
 
 export const LoadBalancerTlsCertificate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    loadBalancerName: Schema_optionalKey(ResourceName),
-    isAttached: Schema_optionalKey(Schema_Boolean),
-    status: Schema_optionalKey(LoadBalancerTlsCertificateStatus),
-    domainName: Schema_optionalKey(Schema_String),
-    domainValidationRecords: Schema_optionalKey(
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    loadBalancerName: optionalKey(ResourceName),
+    isAttached: optionalKey(Schema_Boolean),
+    status: optionalKey(LoadBalancerTlsCertificateStatus),
+    domainName: optionalKey(Schema_String),
+    domainValidationRecords: optionalKey(
       Schema_Array(LoadBalancerTlsCertificateDomainValidationRecord),
     ),
-    failureReason: Schema_optionalKey(LoadBalancerTlsCertificateFailureReason),
-    issuedAt: Schema_optionalKey(
+    failureReason: optionalKey(LoadBalancerTlsCertificateFailureReason),
+    issuedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    issuer: Schema_optionalKey(NonEmptyString),
-    keyAlgorithm: Schema_optionalKey(NonEmptyString),
-    notAfter: Schema_optionalKey(
+    issuer: optionalKey(NonEmptyString),
+    keyAlgorithm: optionalKey(NonEmptyString),
+    notAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    notBefore: Schema_optionalKey(
+    notBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    renewalSummary: Schema_optionalKey(
-      LoadBalancerTlsCertificateRenewalSummary,
-    ),
-    revocationReason: Schema_optionalKey(
-      LoadBalancerTlsCertificateRevocationReason,
-    ),
-    revokedAt: Schema_optionalKey(
+    renewalSummary: optionalKey(LoadBalancerTlsCertificateRenewalSummary),
+    revocationReason: optionalKey(LoadBalancerTlsCertificateRevocationReason),
+    revokedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    serial: Schema_optionalKey(NonEmptyString),
-    signatureAlgorithm: Schema_optionalKey(NonEmptyString),
-    subject: Schema_optionalKey(NonEmptyString),
-    subjectAlternativeNames: Schema_optionalKey(Schema_Array(Schema_String)),
+    serial: optionalKey(NonEmptyString),
+    signatureAlgorithm: optionalKey(NonEmptyString),
+    subject: optionalKey(NonEmptyString),
+    subjectAlternativeNames: optionalKey(Schema_Array(Schema_String)),
   }).annotate({ identifier: "LoadBalancerTlsCertificate" }),
 );
 
-export type LoadBalancerTlsCertificate = typeof LoadBalancerTlsCertificate.Type;
+export type LoadBalancerTlsCertificate = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly loadBalancerName?: ResourceName;
+  readonly isAttached?: typeof Schema_Boolean.Type;
+  readonly status?: LoadBalancerTlsCertificateStatus;
+  readonly domainName?: typeof Schema_String.Type;
+  readonly domainValidationRecords?: ReadonlyArray<LoadBalancerTlsCertificateDomainValidationRecord>;
+  readonly failureReason?: LoadBalancerTlsCertificateFailureReason;
+  readonly issuedAt?: typeof Schema_Number.Type;
+  readonly issuer?: NonEmptyString;
+  readonly keyAlgorithm?: NonEmptyString;
+  readonly notAfter?: typeof Schema_Number.Type;
+  readonly notBefore?: typeof Schema_Number.Type;
+  readonly renewalSummary?: LoadBalancerTlsCertificateRenewalSummary;
+  readonly revocationReason?: LoadBalancerTlsCertificateRevocationReason;
+  readonly revokedAt?: typeof Schema_Number.Type;
+  readonly serial?: NonEmptyString;
+  readonly signatureAlgorithm?: NonEmptyString;
+  readonly subject?: NonEmptyString;
+  readonly subjectAlternativeNames?: ReadonlyArray<typeof Schema_String.Type>;
+};
 
 export const RenewalSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domainValidationRecords: Schema_optionalKey(
-      Schema_Array(DomainValidationRecord),
-    ),
-    renewalStatus: Schema_optionalKey(RenewalStatus),
-    renewalStatusReason: Schema_optionalKey(Schema_String),
-    updatedAt: Schema_optionalKey(
+  Struct({
+    domainValidationRecords: optionalKey(Schema_Array(DomainValidationRecord)),
+    renewalStatus: optionalKey(RenewalStatus),
+    renewalStatusReason: optionalKey(Schema_String),
+    updatedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "RenewalSummary" }),
 );
 
-export type RenewalSummary = typeof RenewalSummary.Type;
+export type RenewalSummary = {
+  readonly domainValidationRecords?: ReadonlyArray<DomainValidationRecord>;
+  readonly renewalStatus?: RenewalStatus;
+  readonly renewalStatusReason?: typeof Schema_String.Type;
+  readonly updatedAt?: typeof Schema_Number.Type;
+};
 
 export const ExportSnapshotRecord = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    state: Schema_optionalKey(RecordState),
-    sourceInfo: Schema_optionalKey(ExportSnapshotRecordSourceInfo),
-    destinationInfo: Schema_optionalKey(DestinationInfo),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    state: optionalKey(RecordState),
+    sourceInfo: optionalKey(ExportSnapshotRecordSourceInfo),
+    destinationInfo: optionalKey(DestinationInfo),
   }).annotate({ identifier: "ExportSnapshotRecord" }),
 );
 
-export type ExportSnapshotRecord = typeof ExportSnapshotRecord.Type;
+export type ExportSnapshotRecord = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly state?: RecordState;
+  readonly sourceInfo?: ExportSnapshotRecordSourceInfo;
+  readonly destinationInfo?: DestinationInfo;
+};
 
 export const GetSetupHistoryResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    setupHistory: Schema_optionalKey(Schema_Array(SetupHistory)),
-    nextPageToken: Schema_optionalKey(SetupHistoryPageToken),
+  Struct({
+    setupHistory: optionalKey(Schema_Array(SetupHistory)),
+    nextPageToken: optionalKey(SetupHistoryPageToken),
   }),
 );
 
-export type GetSetupHistoryResult = typeof GetSetupHistoryResult.Type;
+export type GetSetupHistoryResult = {
+  readonly setupHistory?: ReadonlyArray<SetupHistory>;
+  readonly nextPageToken?: SetupHistoryPageToken;
+};
 
 export const GetInstanceSnapshotResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    instanceSnapshot: Schema_optionalKey(InstanceSnapshot),
+  Struct({
+    instanceSnapshot: optionalKey(InstanceSnapshot),
   }),
 );
 
-export type GetInstanceSnapshotResult = typeof GetInstanceSnapshotResult.Type;
+export type GetInstanceSnapshotResult = {
+  readonly instanceSnapshot?: InstanceSnapshot;
+};
 
 export const GetInstanceSnapshotsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    instanceSnapshots: Schema_optionalKey(Schema_Array(InstanceSnapshot)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    instanceSnapshots: optionalKey(Schema_Array(InstanceSnapshot)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetInstanceSnapshotsResult = typeof GetInstanceSnapshotsResult.Type;
+export type GetInstanceSnapshotsResult = {
+  readonly instanceSnapshots?: ReadonlyArray<InstanceSnapshot>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const Instance = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    blueprintId: Schema_optionalKey(NonEmptyString),
-    blueprintName: Schema_optionalKey(NonEmptyString),
-    bundleId: Schema_optionalKey(NonEmptyString),
-    addOns: Schema_optionalKey(Schema_Array(AddOn)),
-    isStaticIp: Schema_optionalKey(Schema_Boolean),
-    privateIpAddress: Schema_optionalKey(IpAddress),
-    publicIpAddress: Schema_optionalKey(IpAddress),
-    ipv6Addresses: Schema_optionalKey(Schema_Array(Ipv6Address)),
-    ipAddressType: Schema_optionalKey(IpAddressType),
-    hardware: Schema_optionalKey(InstanceHardware),
-    networking: Schema_optionalKey(InstanceNetworking),
-    state: Schema_optionalKey(InstanceState),
-    username: Schema_optionalKey(NonEmptyString),
-    sshKeyName: Schema_optionalKey(ResourceName),
-    metadataOptions: Schema_optionalKey(InstanceMetadataOptions),
-    instanceStatus: Schema_optionalKey(InstanceHealthStatus),
-    systemStatus: Schema_optionalKey(InstanceHealthStatus),
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    blueprintId: optionalKey(NonEmptyString),
+    blueprintName: optionalKey(NonEmptyString),
+    bundleId: optionalKey(NonEmptyString),
+    addOns: optionalKey(Schema_Array(AddOn)),
+    isStaticIp: optionalKey(Schema_Boolean),
+    privateIpAddress: optionalKey(IpAddress),
+    publicIpAddress: optionalKey(IpAddress),
+    ipv6Addresses: optionalKey(Schema_Array(Ipv6Address)),
+    ipAddressType: optionalKey(IpAddressType),
+    hardware: optionalKey(InstanceHardware),
+    networking: optionalKey(InstanceNetworking),
+    state: optionalKey(InstanceState),
+    username: optionalKey(NonEmptyString),
+    sshKeyName: optionalKey(ResourceName),
+    metadataOptions: optionalKey(InstanceMetadataOptions),
+    instanceStatus: optionalKey(InstanceHealthStatus),
+    systemStatus: optionalKey(InstanceHealthStatus),
   }).annotate({ identifier: "Instance" }),
 );
 
-export type Instance = typeof Instance.Type;
+export type Instance = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly blueprintId?: NonEmptyString;
+  readonly blueprintName?: NonEmptyString;
+  readonly bundleId?: NonEmptyString;
+  readonly addOns?: ReadonlyArray<AddOn>;
+  readonly isStaticIp?: typeof Schema_Boolean.Type;
+  readonly privateIpAddress?: IpAddress;
+  readonly publicIpAddress?: IpAddress;
+  readonly ipv6Addresses?: ReadonlyArray<Ipv6Address>;
+  readonly ipAddressType?: IpAddressType;
+  readonly hardware?: InstanceHardware;
+  readonly networking?: InstanceNetworking;
+  readonly state?: InstanceState;
+  readonly username?: NonEmptyString;
+  readonly sshKeyName?: ResourceName;
+  readonly metadataOptions?: InstanceMetadataOptions;
+  readonly instanceStatus?: InstanceHealthStatus;
+  readonly systemStatus?: InstanceHealthStatus;
+};
 
 export const LightsailDistribution = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(ResourceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    supportCode: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+  Struct({
+    name: optionalKey(ResourceName),
+    arn: optionalKey(NonEmptyString),
+    supportCode: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    alternativeDomainNames: Schema_optionalKey(Schema_Array(Schema_String)),
-    status: Schema_optionalKey(Schema_String),
-    isEnabled: Schema_optionalKey(Schema_Boolean),
-    domainName: Schema_optionalKey(Schema_String),
-    bundleId: Schema_optionalKey(Schema_String),
-    certificateName: Schema_optionalKey(ResourceName),
-    origin: Schema_optionalKey(Origin),
-    originPublicDNS: Schema_optionalKey(Schema_String),
-    defaultCacheBehavior: Schema_optionalKey(CacheBehavior),
-    cacheBehaviorSettings: Schema_optionalKey(CacheSettings),
-    cacheBehaviors: Schema_optionalKey(Schema_Array(CacheBehaviorPerPath)),
-    ableToUpdateBundle: Schema_optionalKey(Schema_Boolean),
-    ipAddressType: Schema_optionalKey(IpAddressType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    viewerMinimumTlsProtocolVersion: Schema_optionalKey(Schema_String),
-    defaultRootObject: Schema_optionalKey(Schema_String),
-    customErrorResponses: Schema_optionalKey(
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    alternativeDomainNames: optionalKey(Schema_Array(Schema_String)),
+    status: optionalKey(Schema_String),
+    isEnabled: optionalKey(Schema_Boolean),
+    domainName: optionalKey(Schema_String),
+    bundleId: optionalKey(Schema_String),
+    certificateName: optionalKey(ResourceName),
+    origin: optionalKey(Origin),
+    originPublicDNS: optionalKey(Schema_String),
+    defaultCacheBehavior: optionalKey(CacheBehavior),
+    cacheBehaviorSettings: optionalKey(CacheSettings),
+    cacheBehaviors: optionalKey(Schema_Array(CacheBehaviorPerPath)),
+    ableToUpdateBundle: optionalKey(Schema_Boolean),
+    ipAddressType: optionalKey(IpAddressType),
+    tags: optionalKey(Schema_Array(Tag)),
+    viewerMinimumTlsProtocolVersion: optionalKey(Schema_String),
+    defaultRootObject: optionalKey(Schema_String),
+    customErrorResponses: optionalKey(
       Schema_Array(DistributionCustomErrorResponse),
     ),
-    waf: Schema_optionalKey(WafConfig),
+    waf: optionalKey(WafConfig),
+    subdomain: optionalKey(LightsailDistributionSubdomain),
   }).annotate({ identifier: "LightsailDistribution" }),
 );
 
-export type LightsailDistribution = typeof LightsailDistribution.Type;
+export type LightsailDistribution = {
+  readonly name?: ResourceName;
+  readonly arn?: NonEmptyString;
+  readonly supportCode?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly alternativeDomainNames?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly status?: typeof Schema_String.Type;
+  readonly isEnabled?: typeof Schema_Boolean.Type;
+  readonly domainName?: typeof Schema_String.Type;
+  readonly bundleId?: typeof Schema_String.Type;
+  readonly certificateName?: ResourceName;
+  readonly origin?: Origin;
+  readonly originPublicDNS?: typeof Schema_String.Type;
+  readonly defaultCacheBehavior?: CacheBehavior;
+  readonly cacheBehaviorSettings?: CacheSettings;
+  readonly cacheBehaviors?: ReadonlyArray<CacheBehaviorPerPath>;
+  readonly ableToUpdateBundle?: typeof Schema_Boolean.Type;
+  readonly ipAddressType?: IpAddressType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly viewerMinimumTlsProtocolVersion?: typeof Schema_String.Type;
+  readonly defaultRootObject?: typeof Schema_String.Type;
+  readonly customErrorResponses?: ReadonlyArray<DistributionCustomErrorResponse>;
+  readonly waf?: WafConfig;
+  readonly subdomain?: LightsailDistributionSubdomain;
+};
 
 export const CreateBucketResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bucket: Schema_optionalKey(Bucket),
-    operations: Schema_optionalKey(Schema_Array(Operation)),
+  Struct({
+    bucket: optionalKey(Bucket),
+    operations: optionalKey(Schema_Array(Operation)),
   }),
 );
 
-export type CreateBucketResult = typeof CreateBucketResult.Type;
+export type CreateBucketResult = {
+  readonly bucket?: Bucket;
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const GetBucketsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    buckets: Schema_optionalKey(Schema_Array(Bucket)),
-    nextPageToken: Schema_optionalKey(Schema_String),
-    accountLevelBpaSync: Schema_optionalKey(AccountLevelBpaSync),
+  Struct({
+    buckets: optionalKey(Schema_Array(Bucket)),
+    nextPageToken: optionalKey(Schema_String),
+    accountLevelBpaSync: optionalKey(AccountLevelBpaSync),
   }),
 );
 
-export type GetBucketsResult = typeof GetBucketsResult.Type;
+export type GetBucketsResult = {
+  readonly buckets?: ReadonlyArray<Bucket>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+  readonly accountLevelBpaSync?: AccountLevelBpaSync;
+};
 
 export const UpdateBucketResult = CreateBucketResult;
 
-export type UpdateBucketResult = typeof UpdateBucketResult.Type;
+export type UpdateBucketResult = {
+  readonly bucket?: Bucket;
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const CreateContainerServiceDeploymentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       serviceName: ContainerServiceName,
-      containers: Schema_optionalKey(ContainerMap),
-      publicEndpoint: Schema_optionalKey(EndpointRequest),
+      containers: optionalKey(ContainerMap),
+      publicEndpoint: optionalKey(EndpointRequest),
     }),
   );
 
-export type CreateContainerServiceDeploymentRequest =
-  typeof CreateContainerServiceDeploymentRequest.Type;
+export type CreateContainerServiceDeploymentRequest = {
+  readonly serviceName: ContainerServiceName;
+  readonly containers?: ContainerMap;
+  readonly publicEndpoint?: EndpointRequest;
+};
 
 export const ContainerServiceDeploymentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      containers: Schema_optionalKey(ContainerMap),
-      publicEndpoint: Schema_optionalKey(EndpointRequest),
+    Struct({
+      containers: optionalKey(ContainerMap),
+      publicEndpoint: optionalKey(EndpointRequest),
     }).annotate({ identifier: "ContainerServiceDeploymentRequest" }),
   );
 
-export type ContainerServiceDeploymentRequest =
-  typeof ContainerServiceDeploymentRequest.Type;
+export type ContainerServiceDeploymentRequest = {
+  readonly containers?: ContainerMap;
+  readonly publicEndpoint?: EndpointRequest;
+};
 
 export const ContainerServiceDeployment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    version: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(Schema_isInt()),
+  Struct({
+    version: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
     ),
-    state: Schema_optionalKey(ContainerServiceDeploymentState),
-    containers: Schema_optionalKey(ContainerMap),
-    publicEndpoint: Schema_optionalKey(ContainerServiceEndpoint),
-    createdAt: Schema_optionalKey(
+    state: optionalKey(ContainerServiceDeploymentState),
+    containers: optionalKey(ContainerMap),
+    publicEndpoint: optionalKey(ContainerServiceEndpoint),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ContainerServiceDeployment" }),
 );
 
-export type ContainerServiceDeployment = typeof ContainerServiceDeployment.Type;
+export type ContainerServiceDeployment = {
+  readonly version?: typeof Schema_Number.Type;
+  readonly state?: ContainerServiceDeploymentState;
+  readonly containers?: ContainerMap;
+  readonly publicEndpoint?: ContainerServiceEndpoint;
+  readonly createdAt?: typeof Schema_Number.Type;
+};
 
 export const GetCostEstimateResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    resourcesBudgetEstimate: Schema_optionalKey(
-      Schema_Array(ResourceBudgetEstimate),
-    ),
+  Struct({
+    resourcesBudgetEstimate: optionalKey(Schema_Array(ResourceBudgetEstimate)),
   }),
 );
 
-export type GetCostEstimateResult = typeof GetCostEstimateResult.Type;
+export type GetCostEstimateResult = {
+  readonly resourcesBudgetEstimate?: ReadonlyArray<ResourceBudgetEstimate>;
+};
 
 export const GetDomainResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domain: Schema_optionalKey(Domain),
+  Struct({
+    domain: optionalKey(Domain),
   }),
 );
 
-export type GetDomainResult = typeof GetDomainResult.Type;
+export type GetDomainResult = {
+  readonly domain?: Domain;
+};
 
 export const GetDomainsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    domains: Schema_optionalKey(Schema_Array(Domain)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    domains: optionalKey(Schema_Array(Domain)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetDomainsResult = typeof GetDomainsResult.Type;
+export type GetDomainsResult = {
+  readonly domains?: ReadonlyArray<Domain>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetLoadBalancerTlsCertificatesResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tlsCertificates: Schema_optionalKey(
-        Schema_Array(LoadBalancerTlsCertificate),
-      ),
+    Struct({
+      tlsCertificates: optionalKey(Schema_Array(LoadBalancerTlsCertificate)),
     }),
   );
 
-export type GetLoadBalancerTlsCertificatesResult =
-  typeof GetLoadBalancerTlsCertificatesResult.Type;
+export type GetLoadBalancerTlsCertificatesResult = {
+  readonly tlsCertificates?: ReadonlyArray<LoadBalancerTlsCertificate>;
+};
 
 export const Certificate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(NonEmptyString),
-    name: Schema_optionalKey(Schema_String),
-    domainName: Schema_optionalKey(Schema_String),
-    status: Schema_optionalKey(CertificateStatus),
-    serialNumber: Schema_optionalKey(Schema_String),
-    subjectAlternativeNames: Schema_optionalKey(Schema_Array(Schema_String)),
-    domainValidationRecords: Schema_optionalKey(
-      Schema_Array(DomainValidationRecord),
+  Struct({
+    arn: optionalKey(NonEmptyString),
+    name: optionalKey(Schema_String),
+    domainName: optionalKey(Schema_String),
+    status: optionalKey(CertificateStatus),
+    serialNumber: optionalKey(Schema_String),
+    subjectAlternativeNames: optionalKey(Schema_Array(Schema_String)),
+    domainValidationRecords: optionalKey(Schema_Array(DomainValidationRecord)),
+    requestFailureReason: optionalKey(Schema_String),
+    inUseResourceCount: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 0 }).check(isInt()),
     ),
-    requestFailureReason: Schema_optionalKey(Schema_String),
-    inUseResourceCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
-      ),
-    ),
-    keyAlgorithm: Schema_optionalKey(Schema_String),
-    createdAt: Schema_optionalKey(
+    keyAlgorithm: optionalKey(Schema_String),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    issuedAt: Schema_optionalKey(
+    issuedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    issuerCA: Schema_optionalKey(Schema_String),
-    notBefore: Schema_optionalKey(
+    issuerCA: optionalKey(Schema_String),
+    notBefore: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    notAfter: Schema_optionalKey(
+    notAfter: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    eligibleToRenew: Schema_optionalKey(Schema_String),
-    renewalSummary: Schema_optionalKey(RenewalSummary),
-    revokedAt: Schema_optionalKey(
+    eligibleToRenew: optionalKey(Schema_String),
+    renewalSummary: optionalKey(RenewalSummary),
+    revokedAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    revocationReason: Schema_optionalKey(Schema_String),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    supportCode: Schema_optionalKey(Schema_String),
+    revocationReason: optionalKey(Schema_String),
+    tags: optionalKey(Schema_Array(Tag)),
+    supportCode: optionalKey(Schema_String),
   }).annotate({ identifier: "Certificate" }),
 );
 
-export type Certificate = typeof Certificate.Type;
+export type Certificate = {
+  readonly arn?: NonEmptyString;
+  readonly name?: typeof Schema_String.Type;
+  readonly domainName?: typeof Schema_String.Type;
+  readonly status?: CertificateStatus;
+  readonly serialNumber?: typeof Schema_String.Type;
+  readonly subjectAlternativeNames?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly domainValidationRecords?: ReadonlyArray<DomainValidationRecord>;
+  readonly requestFailureReason?: typeof Schema_String.Type;
+  readonly inUseResourceCount?: typeof Schema_Number.Type;
+  readonly keyAlgorithm?: typeof Schema_String.Type;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly issuedAt?: typeof Schema_Number.Type;
+  readonly issuerCA?: typeof Schema_String.Type;
+  readonly notBefore?: typeof Schema_Number.Type;
+  readonly notAfter?: typeof Schema_Number.Type;
+  readonly eligibleToRenew?: typeof Schema_String.Type;
+  readonly renewalSummary?: RenewalSummary;
+  readonly revokedAt?: typeof Schema_Number.Type;
+  readonly revocationReason?: typeof Schema_String.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly supportCode?: typeof Schema_String.Type;
+};
 
 export const GetExportSnapshotRecordsResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      exportSnapshotRecords: Schema_optionalKey(
-        Schema_Array(ExportSnapshotRecord),
-      ),
-      nextPageToken: Schema_optionalKey(Schema_String),
+    Struct({
+      exportSnapshotRecords: optionalKey(Schema_Array(ExportSnapshotRecord)),
+      nextPageToken: optionalKey(Schema_String),
     }),
 );
 
-export type GetExportSnapshotRecordsResult =
-  typeof GetExportSnapshotRecordsResult.Type;
+export type GetExportSnapshotRecordsResult = {
+  readonly exportSnapshotRecords?: ReadonlyArray<ExportSnapshotRecord>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const GetInstanceResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    instance: Schema_optionalKey(Instance),
+  Struct({
+    instance: optionalKey(Instance),
   }),
 );
 
-export type GetInstanceResult = typeof GetInstanceResult.Type;
+export type GetInstanceResult = {
+  readonly instance?: Instance;
+};
 
 export const GetInstancesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    instances: Schema_optionalKey(Schema_Array(Instance)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    instances: optionalKey(Schema_Array(Instance)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetInstancesResult = typeof GetInstancesResult.Type;
+export type GetInstancesResult = {
+  readonly instances?: ReadonlyArray<Instance>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const CreateDistributionResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    distribution: Schema_optionalKey(LightsailDistribution),
-    operation: Schema_optionalKey(Operation),
+  Struct({
+    distribution: optionalKey(LightsailDistribution),
+    operation: optionalKey(Operation),
   }),
 );
 
-export type CreateDistributionResult = typeof CreateDistributionResult.Type;
+export type CreateDistributionResult = {
+  readonly distribution?: LightsailDistribution;
+  readonly operation?: Operation;
+};
 
 export const GetDistributionsResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    distributions: Schema_optionalKey(Schema_Array(LightsailDistribution)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    distributions: optionalKey(Schema_Array(LightsailDistribution)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetDistributionsResult = typeof GetDistributionsResult.Type;
+export type GetDistributionsResult = {
+  readonly distributions?: ReadonlyArray<LightsailDistribution>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};
 
 export const CreateContainerServiceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       serviceName: ContainerServiceName,
       power: ContainerServicePowerName,
       scale: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(20).annotate({
+        isLessThanOrEqualTo(20).annotate({
           expected: "a value less than or equal to 20",
         }),
       ),
-      tags: Schema_optionalKey(Schema_Array(Tag)),
-      publicDomainNames: Schema_optionalKey(ContainerServicePublicDomains),
-      deployment: Schema_optionalKey(ContainerServiceDeploymentRequest),
-      privateRegistryAccess: Schema_optionalKey(PrivateRegistryAccessRequest),
+      tags: optionalKey(Schema_Array(Tag)),
+      publicDomainNames: optionalKey(ContainerServicePublicDomains),
+      deployment: optionalKey(ContainerServiceDeploymentRequest),
+      privateRegistryAccess: optionalKey(PrivateRegistryAccessRequest),
     }),
 );
 
-export type CreateContainerServiceRequest =
-  typeof CreateContainerServiceRequest.Type;
+export type CreateContainerServiceRequest = {
+  readonly serviceName: ContainerServiceName;
+  readonly power: ContainerServicePowerName;
+  readonly scale: typeof Schema_Number.Type;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly publicDomainNames?: ContainerServicePublicDomains;
+  readonly deployment?: ContainerServiceDeploymentRequest;
+  readonly privateRegistryAccess?: PrivateRegistryAccessRequest;
+};
 
 export const GetContainerServiceDeploymentsResult =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      deployments: Schema_optionalKey(Schema_Array(ContainerServiceDeployment)),
+    Struct({
+      deployments: optionalKey(Schema_Array(ContainerServiceDeployment)),
     }),
   );
 
-export type GetContainerServiceDeploymentsResult =
-  typeof GetContainerServiceDeploymentsResult.Type;
+export type GetContainerServiceDeploymentsResult = {
+  readonly deployments?: ReadonlyArray<ContainerServiceDeployment>;
+};
 
 export const ContainerService = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containerServiceName: Schema_optionalKey(ContainerServiceName),
-    arn: Schema_optionalKey(NonEmptyString),
-    createdAt: Schema_optionalKey(
+  Struct({
+    containerServiceName: optionalKey(ContainerServiceName),
+    arn: optionalKey(NonEmptyString),
+    createdAt: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    location: Schema_optionalKey(ResourceLocation),
-    resourceType: Schema_optionalKey(ResourceType),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
-    power: Schema_optionalKey(ContainerServicePowerName),
-    powerId: Schema_optionalKey(Schema_String),
-    state: Schema_optionalKey(ContainerServiceState),
-    stateDetail: Schema_optionalKey(ContainerServiceStateDetail),
-    scale: Schema_optionalKey(
+    location: optionalKey(ResourceLocation),
+    resourceType: optionalKey(ResourceType),
+    tags: optionalKey(Schema_Array(Tag)),
+    power: optionalKey(ContainerServicePowerName),
+    powerId: optionalKey(Schema_String),
+    state: optionalKey(ContainerServiceState),
+    stateDetail: optionalKey(ContainerServiceStateDetail),
+    scale: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(20).annotate({
+        isLessThanOrEqualTo(20).annotate({
           expected: "a value less than or equal to 20",
         }),
       ),
     ),
-    currentDeployment: Schema_optionalKey(ContainerServiceDeployment),
-    nextDeployment: Schema_optionalKey(ContainerServiceDeployment),
-    isDisabled: Schema_optionalKey(Schema_Boolean),
-    principalArn: Schema_optionalKey(Schema_String),
-    privateDomainName: Schema_optionalKey(Schema_String),
-    publicDomainNames: Schema_optionalKey(ContainerServicePublicDomains),
-    url: Schema_optionalKey(Schema_String),
-    privateRegistryAccess: Schema_optionalKey(PrivateRegistryAccess),
+    currentDeployment: optionalKey(ContainerServiceDeployment),
+    nextDeployment: optionalKey(ContainerServiceDeployment),
+    isDisabled: optionalKey(Schema_Boolean),
+    principalArn: optionalKey(Schema_String),
+    privateDomainName: optionalKey(Schema_String),
+    publicDomainNames: optionalKey(ContainerServicePublicDomains),
+    url: optionalKey(Schema_String),
+    privateRegistryAccess: optionalKey(PrivateRegistryAccess),
   }).annotate({ identifier: "ContainerService" }),
 );
 
-export type ContainerService = typeof ContainerService.Type;
+export type ContainerService = {
+  readonly containerServiceName?: ContainerServiceName;
+  readonly arn?: NonEmptyString;
+  readonly createdAt?: typeof Schema_Number.Type;
+  readonly location?: ResourceLocation;
+  readonly resourceType?: ResourceType;
+  readonly tags?: ReadonlyArray<Tag>;
+  readonly power?: ContainerServicePowerName;
+  readonly powerId?: typeof Schema_String.Type;
+  readonly state?: ContainerServiceState;
+  readonly stateDetail?: ContainerServiceStateDetail;
+  readonly scale?: typeof Schema_Number.Type;
+  readonly currentDeployment?: ContainerServiceDeployment;
+  readonly nextDeployment?: ContainerServiceDeployment;
+  readonly isDisabled?: typeof Schema_Boolean.Type;
+  readonly principalArn?: typeof Schema_String.Type;
+  readonly privateDomainName?: typeof Schema_String.Type;
+  readonly publicDomainNames?: ContainerServicePublicDomains;
+  readonly url?: typeof Schema_String.Type;
+  readonly privateRegistryAccess?: PrivateRegistryAccess;
+};
 
 export const CertificateSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certificateArn: Schema_optionalKey(NonEmptyString),
-    certificateName: Schema_optionalKey(Schema_String),
-    domainName: Schema_optionalKey(Schema_String),
-    certificateDetail: Schema_optionalKey(Certificate),
-    tags: Schema_optionalKey(Schema_Array(Tag)),
+  Struct({
+    certificateArn: optionalKey(NonEmptyString),
+    certificateName: optionalKey(Schema_String),
+    domainName: optionalKey(Schema_String),
+    certificateDetail: optionalKey(Certificate),
+    tags: optionalKey(Schema_Array(Tag)),
   }).annotate({ identifier: "CertificateSummary" }),
 );
 
-export type CertificateSummary = typeof CertificateSummary.Type;
+export type CertificateSummary = {
+  readonly certificateArn?: NonEmptyString;
+  readonly certificateName?: typeof Schema_String.Type;
+  readonly domainName?: typeof Schema_String.Type;
+  readonly certificateDetail?: Certificate;
+  readonly tags?: ReadonlyArray<Tag>;
+};
 
 export const CreateContainerServiceResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      containerService: Schema_optionalKey(ContainerService),
+    Struct({
+      containerService: optionalKey(ContainerService),
     }),
 );
 
-export type CreateContainerServiceResult =
-  typeof CreateContainerServiceResult.Type;
+export type CreateContainerServiceResult = {
+  readonly containerService?: ContainerService;
+};
 
 export const CreateContainerServiceDeploymentResult =
   CreateContainerServiceResult;
 
-export type CreateContainerServiceDeploymentResult =
-  typeof CreateContainerServiceDeploymentResult.Type;
+export type CreateContainerServiceDeploymentResult = {
+  readonly containerService?: ContainerService;
+};
 
 export const ContainerServicesListResult = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      containerServices: Schema_optionalKey(Schema_Array(ContainerService)),
+    Struct({
+      containerServices: optionalKey(Schema_Array(ContainerService)),
     }),
 );
 
-export type ContainerServicesListResult =
-  typeof ContainerServicesListResult.Type;
+export type ContainerServicesListResult = {
+  readonly containerServices?: ReadonlyArray<ContainerService>;
+};
 
 export const UpdateContainerServiceResult = CreateContainerServiceResult;
 
-export type UpdateContainerServiceResult =
-  typeof UpdateContainerServiceResult.Type;
+export type UpdateContainerServiceResult = {
+  readonly containerService?: ContainerService;
+};
 
 export const CreateCertificateResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certificate: Schema_optionalKey(CertificateSummary),
-    operations: Schema_optionalKey(Schema_Array(Operation)),
+  Struct({
+    certificate: optionalKey(CertificateSummary),
+    operations: optionalKey(Schema_Array(Operation)),
   }),
 );
 
-export type CreateCertificateResult = typeof CreateCertificateResult.Type;
+export type CreateCertificateResult = {
+  readonly certificate?: CertificateSummary;
+  readonly operations?: ReadonlyArray<Operation>;
+};
 
 export const GetCertificatesResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certificates: Schema_optionalKey(Schema_Array(CertificateSummary)),
-    nextPageToken: Schema_optionalKey(Schema_String),
+  Struct({
+    certificates: optionalKey(Schema_Array(CertificateSummary)),
+    nextPageToken: optionalKey(Schema_String),
   }),
 );
 
-export type GetCertificatesResult = typeof GetCertificatesResult.Type;
+export type GetCertificatesResult = {
+  readonly certificates?: ReadonlyArray<CertificateSummary>;
+  readonly nextPageToken?: typeof Schema_String.Type;
+};

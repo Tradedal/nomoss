@@ -3,37 +3,37 @@
 
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Literal as Schema_Literal,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
+  isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(?![^:\\\\]*\\/action\\/|(?i:.*<script>.*<\\/script>.*))[^:\\\\]+$",
       "u",
@@ -42,7 +42,7 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-eusc|-cn|-us-gov|-iso|-iso-[a-z]{1})?:iam::\\d{12}:role(\\u002F[\\u0021-\\u007F]+\\u002F|\\u002F)[\\w+=,.@-]+$",
       "u",
@@ -51,7 +51,7 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
       "u",
@@ -60,11 +60,15 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp(".*", "u")),
+  isPattern(new globalThis.RegExp(".*", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9+/=_-]+$", "u")),
+);
+
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview\\/[a-zA-Z0-9/:_\\+=\\.\\-@]{0,75}[a-zA-Z0-9]$",
       "u",
@@ -72,20 +76,29 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(.*[\\n\\r\\t\\f ]?)*$", "u")),
-);
-
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^([0-9]*\\.)?[0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^(.*[\\n\\r\\t\\f ]?)*$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\S\\s]*$", "u")),
+  isPattern(new globalThis.RegExp("^([0-9]*\\.)?[0-9]+$", "u")),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
+    new globalThis.RegExp(
+      "^(([0-9a-f]{10}-)?[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}|arn:aws(-[a-z]+)*:(iam::[0-9]{12}:(root|(role|user)\\/([\\x21-\\x7E]{1,510}\\/)?[A-Za-z0-9+=,.@_-]{1,64})|sts::[0-9]{12}:(assumed-role\\/[A-Za-z0-9+=,.@_-]{1,64}\\/[A-Za-z0-9+=,.@_-]{2,64}|federated-user\\/[A-Za-z0-9+=,.@_-]{2,32})))$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[\\S\\s]*$", "u")),
+);
+
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-eusc|-cn|-us-gov|-iso|-iso-[a-z]{1})?:iam::(\\d{12}|aws):policy(\\u002F[\\u0021-\\u007F]+\\u002F|\\u002F)[\\w+=,.@-]+$",
       "u",
@@ -93,18 +106,18 @@ const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp("^([\\u0021-\\u007F]+\\u002F)?[\\w+=,.@-]+$", "u"),
   ),
 );
 
-const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^p-[0-9a-zA-Z_]{8,128}$", "u")),
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^p-[0-9a-zA-Z_]{8,128}$", "u")),
 );
 
-const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$)|(\\d{12})$",
       "u",
@@ -112,12 +125,12 @@ const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\w{2,4}-\\w+(-\\w+)?-\\d$", "u")),
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^\\w{2,4}-\\w+(-\\w+)?-\\d$", "u")),
 );
 
-const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^i-(\\w{8}|\\w{17})$|^[a-zA-Z]([\\w-]{0,61}\\w)?$",
       "u",
@@ -125,10 +138,14 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[^\\x00-\\x1F\\x7F\\r\\n]*$", "u")),
+);
+
 export const BillingViewHealthStatusException =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Message: Schema_optionalKey(Schema_String),
+    Struct({
+      Message: optionalKey(Schema_String),
     }),
   );
 
@@ -204,8 +221,8 @@ export type ExpiredNextTokenException = {
 
 export const AccountId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(12),
-    Schema_isMaxCodePoints(12),
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
     schemaPattern.annotate({ identifier: "AccountId" }),
   ),
 );
@@ -214,8 +231,8 @@ export type AccountId = typeof Schema_String.Type;
 
 export const BudgetName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(100),
+    isMinLength(1),
+    isMaxCodePoints(100),
     schemaPattern_2.annotate({ identifier: "BudgetName" }),
   ),
 );
@@ -223,31 +240,32 @@ export const BudgetName = /* @__PURE__ */ initializeSchema(() =>
 export type BudgetName = typeof Schema_String.Type;
 
 export const NotificationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ACTUAL"),
-    Schema_Literal("FORECASTED"),
-  ]).annotate({ identifier: "NotificationType" }),
+  Union([Literal("ACTUAL"), Literal("FORECASTED")]).annotate({
+    identifier: "NotificationType",
+  }),
 );
 
 export type NotificationType = "ACTUAL" | "FORECASTED";
 
 export const ActionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("APPLY_IAM_POLICY"),
-    Schema_Literal("APPLY_SCP_POLICY"),
-    Schema_Literal("RUN_SSM_DOCUMENTS"),
+  Union([
+    Literal("APPLY_IAM_POLICY"),
+    Literal("APPLY_SCP_POLICY"),
+    Literal("RUN_SSM_DOCUMENTS"),
+    Literal("BLOCK_SERVICE"),
   ]).annotate({ identifier: "ActionType" }),
 );
 
 export type ActionType =
   | "APPLY_IAM_POLICY"
   | "APPLY_SCP_POLICY"
-  | "RUN_SSM_DOCUMENTS";
+  | "RUN_SSM_DOCUMENTS"
+  | "BLOCK_SERVICE";
 
 export const RoleArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(32),
-    Schema_isMaxCodePoints(618),
+    isMinCodePoints(32),
+    isMaxCodePoints(618),
     schemaPattern_3.annotate({ identifier: "RoleArn" }),
   ),
 );
@@ -255,18 +273,17 @@ export const RoleArn = /* @__PURE__ */ initializeSchema(() =>
 export type RoleArn = typeof Schema_String.Type;
 
 export const ApprovalModel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AUTOMATIC"),
-    Schema_Literal("MANUAL"),
-  ]).annotate({ identifier: "ApprovalModel" }),
+  Union([Literal("AUTOMATIC"), Literal("MANUAL")]).annotate({
+    identifier: "ApprovalModel",
+  }),
 );
 
 export type ApprovalModel = "AUTOMATIC" | "MANUAL";
 
 export const ActionId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(36),
-    Schema_isMaxCodePoints(36),
+    isMinCodePoints(36),
+    isMaxCodePoints(36),
     schemaPattern_4.annotate({ identifier: "ActionId" }),
   ),
 );
@@ -274,11 +291,11 @@ export const ActionId = /* @__PURE__ */ initializeSchema(() =>
 export type ActionId = typeof Schema_String.Type;
 
 export const TimePeriod = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Start: Schema_optionalKey(
+  Struct({
+    Start: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    End: Schema_optionalKey(
+    End: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "TimePeriod" }),
@@ -291,20 +308,57 @@ export type TimePeriod = {
 
 export const GenericString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(2147483647),
+    isMinCodePoints(0),
+    isMaxCodePoints(2147483647),
     schemaPattern_5.annotate({ identifier: "GenericString" }),
   ),
 );
 
 export type GenericString = typeof Schema_String.Type;
 
+export const Metric = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("BlendedCost"),
+    Literal("UnblendedCost"),
+    Literal("AmortizedCost"),
+    Literal("NetUnblendedCost"),
+    Literal("NetAmortizedCost"),
+    Literal("UsageQuantity"),
+    Literal("NormalizedUsageAmount"),
+    Literal("Hours"),
+    Literal("PublicOnDemandCost"),
+    Literal("EstimatedContractedCost"),
+  ]).annotate({ identifier: "Metric" }),
+);
+
+export type Metric =
+  | "BlendedCost"
+  | "UnblendedCost"
+  | "AmortizedCost"
+  | "NetUnblendedCost"
+  | "NetAmortizedCost"
+  | "UsageQuantity"
+  | "NormalizedUsageAmount"
+  | "Hours"
+  | "PublicOnDemandCost"
+  | "EstimatedContractedCost";
+
+export const SpendPaginationToken = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(4096),
+    schemaPattern_6.annotate({ identifier: "SpendPaginationToken" }),
+  ),
+);
+
+export type SpendPaginationToken = typeof Schema_String.Type;
+
 export const ExecutionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("APPROVE_BUDGET_ACTION"),
-    Schema_Literal("RETRY_BUDGET_ACTION"),
-    Schema_Literal("REVERSE_BUDGET_ACTION"),
-    Schema_Literal("RESET_BUDGET_ACTION"),
+  Union([
+    Literal("APPROVE_BUDGET_ACTION"),
+    Literal("RETRY_BUDGET_ACTION"),
+    Literal("REVERSE_BUDGET_ACTION"),
+    Literal("RESET_BUDGET_ACTION"),
   ]).annotate({ identifier: "ExecutionType" }),
 );
 
@@ -316,8 +370,8 @@ export type ExecutionType =
 
 export const AmazonResourceName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1011).annotate({ identifier: "AmazonResourceName" }),
+    isMinLength(1),
+    isMaxCodePoints(1011).annotate({ identifier: "AmazonResourceName" }),
   ),
 );
 
@@ -325,26 +379,34 @@ export type AmazonResourceName = typeof Schema_String.Type;
 
 export const ResourceTagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "ResourceTagKey" }),
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "ResourceTagKey" }),
   ),
 );
 
 export type ResourceTagKey = typeof Schema_String.Type;
 
+export const SpendAttribution = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("IDENTITY_CENTER_USER"), Literal("IAM_PRINCIPAL")]).annotate({
+    identifier: "SpendAttribution",
+  }),
+);
+
+export type SpendAttribution = "IDENTITY_CENTER_USER" | "IAM_PRINCIPAL";
+
 export const CostTypes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IncludeTax: Schema_optionalKey(Schema_Boolean),
-    IncludeSubscription: Schema_optionalKey(Schema_Boolean),
-    UseBlended: Schema_optionalKey(Schema_Boolean),
-    IncludeRefund: Schema_optionalKey(Schema_Boolean),
-    IncludeCredit: Schema_optionalKey(Schema_Boolean),
-    IncludeUpfront: Schema_optionalKey(Schema_Boolean),
-    IncludeRecurring: Schema_optionalKey(Schema_Boolean),
-    IncludeOtherSubscription: Schema_optionalKey(Schema_Boolean),
-    IncludeSupport: Schema_optionalKey(Schema_Boolean),
-    IncludeDiscount: Schema_optionalKey(Schema_Boolean),
-    UseAmortized: Schema_optionalKey(Schema_Boolean),
+  Struct({
+    IncludeTax: optionalKey(Schema_Boolean),
+    IncludeSubscription: optionalKey(Schema_Boolean),
+    UseBlended: optionalKey(Schema_Boolean),
+    IncludeRefund: optionalKey(Schema_Boolean),
+    IncludeCredit: optionalKey(Schema_Boolean),
+    IncludeUpfront: optionalKey(Schema_Boolean),
+    IncludeRecurring: optionalKey(Schema_Boolean),
+    IncludeOtherSubscription: optionalKey(Schema_Boolean),
+    IncludeSupport: optionalKey(Schema_Boolean),
+    IncludeDiscount: optionalKey(Schema_Boolean),
+    UseAmortized: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "CostTypes" }),
 );
 
@@ -363,30 +425,32 @@ export type CostTypes = {
 };
 
 export const TimeUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DAILY"),
-    Schema_Literal("MONTHLY"),
-    Schema_Literal("QUARTERLY"),
-    Schema_Literal("ANNUALLY"),
-    Schema_Literal("CUSTOM"),
+  Union([
+    Literal("DAILY"),
+    Literal("WEEKLY"),
+    Literal("MONTHLY"),
+    Literal("QUARTERLY"),
+    Literal("ANNUALLY"),
+    Literal("CUSTOM"),
   ]).annotate({ identifier: "TimeUnit" }),
 );
 
 export type TimeUnit =
   | "DAILY"
+  | "WEEKLY"
   | "MONTHLY"
   | "QUARTERLY"
   | "ANNUALLY"
   | "CUSTOM";
 
 export const BudgetType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("USAGE"),
-    Schema_Literal("COST"),
-    Schema_Literal("RI_UTILIZATION"),
-    Schema_Literal("RI_COVERAGE"),
-    Schema_Literal("SAVINGS_PLANS_UTILIZATION"),
-    Schema_Literal("SAVINGS_PLANS_COVERAGE"),
+  Union([
+    Literal("USAGE"),
+    Literal("COST"),
+    Literal("RI_UTILIZATION"),
+    Literal("RI_COVERAGE"),
+    Literal("SAVINGS_PLANS_UTILIZATION"),
+    Literal("SAVINGS_PLANS_COVERAGE"),
   ]).annotate({ identifier: "BudgetType" }),
 );
 
@@ -398,34 +462,11 @@ export type BudgetType =
   | "SAVINGS_PLANS_UTILIZATION"
   | "SAVINGS_PLANS_COVERAGE";
 
-export const Metric = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BlendedCost"),
-    Schema_Literal("UnblendedCost"),
-    Schema_Literal("AmortizedCost"),
-    Schema_Literal("NetUnblendedCost"),
-    Schema_Literal("NetAmortizedCost"),
-    Schema_Literal("UsageQuantity"),
-    Schema_Literal("NormalizedUsageAmount"),
-    Schema_Literal("Hours"),
-  ]).annotate({ identifier: "Metric" }),
-);
-
-export type Metric =
-  | "BlendedCost"
-  | "UnblendedCost"
-  | "AmortizedCost"
-  | "NetUnblendedCost"
-  | "NetAmortizedCost"
-  | "UsageQuantity"
-  | "NormalizedUsageAmount"
-  | "Hours";
-
 export const BillingViewArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_6.annotate({ identifier: "BillingViewArn" }),
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_7.annotate({ identifier: "BillingViewArn" }),
   ),
 );
 
@@ -433,24 +474,23 @@ export type BillingViewArn = typeof Schema_String.Type;
 
 export const ResourceTagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "ResourceTagValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "ResourceTagValue" }),
   ),
 );
 
 export type ResourceTagValue = typeof Schema_String.Type;
 
 export const ThresholdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PERCENTAGE"),
-    Schema_Literal("ABSOLUTE_VALUE"),
-  ]).annotate({ identifier: "ThresholdType" }),
+  Union([Literal("PERCENTAGE"), Literal("ABSOLUTE_VALUE")]).annotate({
+    identifier: "ThresholdType",
+  }),
 );
 
 export type ThresholdType = "PERCENTAGE" | "ABSOLUTE_VALUE";
 
 export const SubscriptionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("SNS"), Schema_Literal("EMAIL")]).annotate({
+  Union([Literal("SNS"), Literal("EMAIL")]).annotate({
     identifier: "SubscriptionType",
   }),
 );
@@ -459,26 +499,26 @@ export type SubscriptionType = "SNS" | "EMAIL";
 
 export const SubscriberAddress = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ format: "password" }).check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2147483647),
-    schemaPattern_7.annotate({ identifier: "SubscriberAddress" }),
+    isMinLength(1),
+    isMaxCodePoints(2147483647),
+    schemaPattern_8.annotate({ identifier: "SubscriberAddress" }),
   ),
 );
 
 export type SubscriberAddress = typeof Schema_String.Type;
 
 export const ComparisonOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("GREATER_THAN"),
-    Schema_Literal("LESS_THAN"),
-    Schema_Literal("EQUAL_TO"),
+  Union([
+    Literal("GREATER_THAN"),
+    Literal("LESS_THAN"),
+    Literal("EQUAL_TO"),
   ]).annotate({ identifier: "ComparisonOperator" }),
 );
 
 export type ComparisonOperator = "GREATER_THAN" | "LESS_THAN" | "EQUAL_TO";
 
 export const NotificationState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("OK"), Schema_Literal("ALARM")]).annotate({
+  Union([Literal("OK"), Literal("ALARM")]).annotate({
     identifier: "NotificationState",
   }),
 );
@@ -486,17 +526,17 @@ export const NotificationState = /* @__PURE__ */ initializeSchema(() =>
 export type NotificationState = "OK" | "ALARM";
 
 export const ActionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("STANDBY"),
-    Schema_Literal("PENDING"),
-    Schema_Literal("EXECUTION_IN_PROGRESS"),
-    Schema_Literal("EXECUTION_SUCCESS"),
-    Schema_Literal("EXECUTION_FAILURE"),
-    Schema_Literal("REVERSE_IN_PROGRESS"),
-    Schema_Literal("REVERSE_SUCCESS"),
-    Schema_Literal("REVERSE_FAILURE"),
-    Schema_Literal("RESET_IN_PROGRESS"),
-    Schema_Literal("RESET_FAILURE"),
+  Union([
+    Literal("STANDBY"),
+    Literal("PENDING"),
+    Literal("EXECUTION_IN_PROGRESS"),
+    Literal("EXECUTION_SUCCESS"),
+    Literal("EXECUTION_FAILURE"),
+    Literal("REVERSE_IN_PROGRESS"),
+    Literal("REVERSE_SUCCESS"),
+    Literal("REVERSE_FAILURE"),
+    Literal("RESET_IN_PROGRESS"),
+    Literal("RESET_FAILURE"),
   ]).annotate({ identifier: "ActionStatus" }),
 );
 
@@ -513,12 +553,12 @@ export type ActionStatus =
   | "RESET_FAILURE";
 
 export const EventType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SYSTEM"),
-    Schema_Literal("CREATE_ACTION"),
-    Schema_Literal("DELETE_ACTION"),
-    Schema_Literal("UPDATE_ACTION"),
-    Schema_Literal("EXECUTE_ACTION"),
+  Union([
+    Literal("SYSTEM"),
+    Literal("CREATE_ACTION"),
+    Literal("DELETE_ACTION"),
+    Literal("UPDATE_ACTION"),
+    Literal("EXECUTE_ACTION"),
   ]).annotate({ identifier: "EventType" }),
 );
 
@@ -529,11 +569,26 @@ export type EventType =
   | "UPDATE_ACTION"
   | "EXECUTE_ACTION";
 
+export const BudgetLimitDimensionType = /* @__PURE__ */ initializeSchema(() =>
+  Literal("DIMENSION").annotate({ identifier: "BudgetLimitDimensionType" }),
+);
+
+export type BudgetLimitDimensionType = "DIMENSION";
+
+export const BudgetLimitDimensionKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "BudgetLimitDimensionKey" }),
+  ),
+);
+
+export type BudgetLimitDimensionKey = typeof Schema_String.Type;
+
 export const NumericValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2147483647),
-    schemaPattern_8.annotate({ identifier: "NumericValue" }),
+    isMinLength(1),
+    isMaxCodePoints(2147483647),
+    schemaPattern_9.annotate({ identifier: "NumericValue" }),
   ),
 );
 
@@ -541,51 +596,85 @@ export type NumericValue = typeof Schema_String.Type;
 
 export const UnitValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2147483647),
+    isMinLength(1),
+    isMaxCodePoints(2147483647),
     schemaPattern_5.annotate({ identifier: "UnitValue" }),
   ),
 );
 
 export type UnitValue = typeof Schema_String.Type;
 
+export const SpendGroupKey = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ format: "password" }).check(
+    isMinCodePoints(0),
+    isMaxCodePoints(2048).annotate({ identifier: "SpendGroupKey" }),
+  ),
+);
+
+export type SpendGroupKey = typeof Schema_String.Type;
+
+export const LimitStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("WITHIN_LIMIT"), Literal("LIMIT_REACHED")]).annotate({
+    identifier: "LimitStatus",
+  }),
+);
+
+export type LimitStatus = "WITHIN_LIMIT" | "LIMIT_REACHED";
+
+export const SpendPrincipalType = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("IDENTITY_CENTER_USER"), Literal("IAM_PRINCIPAL")]).annotate({
+    identifier: "SpendPrincipalType",
+  }),
+);
+
+export type SpendPrincipalType = "IDENTITY_CENTER_USER" | "IAM_PRINCIPAL";
+
+export const SpendPrincipalInputId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(2048),
+    schemaPattern_10.annotate({ identifier: "SpendPrincipalInputId" }),
+  ),
+);
+
+export type SpendPrincipalInputId = typeof Schema_String.Type;
+
 export const DimensionValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(2147483647),
-    schemaPattern_9.annotate({ identifier: "DimensionValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(2147483647),
+    schemaPattern_11.annotate({ identifier: "DimensionValue" }),
   ),
 );
 
 export type DimensionValue = typeof Schema_String.Type;
 
 export const AutoAdjustType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("HISTORICAL"),
-    Schema_Literal("FORECAST"),
-  ]).annotate({ identifier: "AutoAdjustType" }),
+  Union([Literal("HISTORICAL"), Literal("FORECAST")]).annotate({
+    identifier: "AutoAdjustType",
+  }),
 );
 
 export type AutoAdjustType = "HISTORICAL" | "FORECAST";
 
 export const HistoricalOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BudgetAdjustmentPeriod: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(60).annotate({
+      isLessThanOrEqualTo(60).annotate({
         expected: "a value less than or equal to 60",
       }),
     ),
-    LookBackAvailablePeriods: Schema_optionalKey(
+    LookBackAvailablePeriods: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(60).annotate({
+        isLessThanOrEqualTo(60).annotate({
           expected: "a value less than or equal to 60",
         }),
       ),
@@ -599,20 +688,20 @@ export type HistoricalOptions = {
 };
 
 export const HealthStatusValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("HEALTHY"),
-    Schema_Literal("UNHEALTHY"),
-  ]).annotate({ identifier: "HealthStatusValue" }),
+  Union([Literal("HEALTHY"), Literal("UNHEALTHY")]).annotate({
+    identifier: "HealthStatusValue",
+  }),
 );
 
 export type HealthStatusValue = "HEALTHY" | "UNHEALTHY";
 
 export const HealthStatusReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("BILLING_VIEW_NO_ACCESS"),
-    Schema_Literal("BILLING_VIEW_UNHEALTHY"),
-    Schema_Literal("FILTER_INVALID"),
-    Schema_Literal("MULTI_YEAR_HISTORICAL_DATA_DISABLED"),
+  Union([
+    Literal("BILLING_VIEW_NO_ACCESS"),
+    Literal("BILLING_VIEW_UNHEALTHY"),
+    Literal("FILTER_INVALID"),
+    Literal("MULTI_YEAR_HISTORICAL_DATA_DISABLED"),
+    Literal("IDENTITY_CENTER_PREFERENCE_CHANGED"),
   ]).annotate({ identifier: "HealthStatusReason" }),
 );
 
@@ -620,13 +709,14 @@ export type HealthStatusReason =
   | "BILLING_VIEW_NO_ACCESS"
   | "BILLING_VIEW_UNHEALTHY"
   | "FILTER_INVALID"
-  | "MULTI_YEAR_HISTORICAL_DATA_DISABLED";
+  | "MULTI_YEAR_HISTORICAL_DATA_DISABLED"
+  | "IDENTITY_CENTER_PREFERENCE_CHANGED";
 
 export const PolicyArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(25),
-    Schema_isMaxCodePoints(684),
-    schemaPattern_10.annotate({ identifier: "PolicyArn" }),
+    isMinCodePoints(25),
+    isMaxCodePoints(684),
+    schemaPattern_12.annotate({ identifier: "PolicyArn" }),
   ),
 );
 
@@ -634,9 +724,9 @@ export type PolicyArn = typeof Schema_String.Type;
 
 export const Role = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(576),
-    schemaPattern_11.annotate({ identifier: "Role" }),
+    isMinLength(1),
+    isMaxCodePoints(576),
+    schemaPattern_13.annotate({ identifier: "Role" }),
   ),
 );
 
@@ -644,9 +734,9 @@ export type Role = typeof Schema_String.Type;
 
 export const Group = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(640),
-    schemaPattern_11.annotate({ identifier: "Group" }),
+    isMinLength(1),
+    isMaxCodePoints(640),
+    schemaPattern_13.annotate({ identifier: "Group" }),
   ),
 );
 
@@ -654,9 +744,9 @@ export type Group = typeof Schema_String.Type;
 
 export const User = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(576),
-    schemaPattern_11.annotate({ identifier: "User" }),
+    isMinLength(1),
+    isMaxCodePoints(576),
+    schemaPattern_13.annotate({ identifier: "User" }),
   ),
 );
 
@@ -664,9 +754,9 @@ export type User = typeof Schema_String.Type;
 
 export const PolicyId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(10),
-    Schema_isMaxCodePoints(130),
-    schemaPattern_12.annotate({ identifier: "PolicyId" }),
+    isMinCodePoints(10),
+    isMaxCodePoints(130),
+    schemaPattern_14.annotate({ identifier: "PolicyId" }),
   ),
 );
 
@@ -674,18 +764,18 @@ export type PolicyId = typeof Schema_String.Type;
 
 export const TargetId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(12),
-    Schema_isMaxCodePoints(68),
-    schemaPattern_13.annotate({ identifier: "TargetId" }),
+    isMinCodePoints(12),
+    isMaxCodePoints(68),
+    schemaPattern_15.annotate({ identifier: "TargetId" }),
   ),
 );
 
 export type TargetId = typeof Schema_String.Type;
 
 export const ActionSubType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("STOP_EC2_INSTANCES"),
-    Schema_Literal("STOP_RDS_INSTANCES"),
+  Union([
+    Literal("STOP_EC2_INSTANCES"),
+    Literal("STOP_RDS_INSTANCES"),
   ]).annotate({ identifier: "ActionSubType" }),
 );
 
@@ -693,9 +783,9 @@ export type ActionSubType = "STOP_EC2_INSTANCES" | "STOP_RDS_INSTANCES";
 
 export const Region = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(9),
-    Schema_isMaxCodePoints(20),
-    schemaPattern_14.annotate({ identifier: "Region" }),
+    isMinCodePoints(9),
+    isMaxCodePoints(20),
+    schemaPattern_16.annotate({ identifier: "Region" }),
   ),
 );
 
@@ -703,49 +793,58 @@ export type Region = typeof Schema_String.Type;
 
 export const InstanceId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(63),
-    schemaPattern_15.annotate({ identifier: "InstanceId" }),
+    isMinLength(1),
+    isMaxCodePoints(63),
+    schemaPattern_17.annotate({ identifier: "InstanceId" }),
   ),
 );
 
 export type InstanceId = typeof Schema_String.Type;
 
+export const BlockedService = /* @__PURE__ */ initializeSchema(() =>
+  Literal("BEDROCK").annotate({ identifier: "BlockedService" }),
+);
+
+export type BlockedService = "BEDROCK";
+
 export const Dimension = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("AZ"),
-    Schema_Literal("INSTANCE_TYPE"),
-    Schema_Literal("LINKED_ACCOUNT"),
-    Schema_Literal("LINKED_ACCOUNT_NAME"),
-    Schema_Literal("OPERATION"),
-    Schema_Literal("PURCHASE_TYPE"),
-    Schema_Literal("REGION"),
-    Schema_Literal("SERVICE"),
-    Schema_Literal("SERVICE_CODE"),
-    Schema_Literal("USAGE_TYPE"),
-    Schema_Literal("USAGE_TYPE_GROUP"),
-    Schema_Literal("RECORD_TYPE"),
-    Schema_Literal("OPERATING_SYSTEM"),
-    Schema_Literal("TENANCY"),
-    Schema_Literal("SCOPE"),
-    Schema_Literal("PLATFORM"),
-    Schema_Literal("SUBSCRIPTION_ID"),
-    Schema_Literal("LEGAL_ENTITY_NAME"),
-    Schema_Literal("INVOICING_ENTITY"),
-    Schema_Literal("DEPLOYMENT_OPTION"),
-    Schema_Literal("DATABASE_ENGINE"),
-    Schema_Literal("CACHE_ENGINE"),
-    Schema_Literal("INSTANCE_TYPE_FAMILY"),
-    Schema_Literal("BILLING_ENTITY"),
-    Schema_Literal("RESERVATION_ID"),
-    Schema_Literal("RESOURCE_ID"),
-    Schema_Literal("RIGHTSIZING_TYPE"),
-    Schema_Literal("SAVINGS_PLANS_TYPE"),
-    Schema_Literal("SAVINGS_PLAN_ARN"),
-    Schema_Literal("PAYMENT_OPTION"),
-    Schema_Literal("RESERVATION_MODIFIED"),
-    Schema_Literal("TAG_KEY"),
-    Schema_Literal("COST_CATEGORY_NAME"),
+  Union([
+    Literal("AZ"),
+    Literal("INSTANCE_TYPE"),
+    Literal("LINKED_ACCOUNT"),
+    Literal("LINKED_ACCOUNT_NAME"),
+    Literal("OPERATION"),
+    Literal("PURCHASE_TYPE"),
+    Literal("REGION"),
+    Literal("IDENTITY_CENTER_USER"),
+    Literal("IDENTITY_CENTER_GROUP"),
+    Literal("IAM_PRINCIPAL"),
+    Literal("SERVICE"),
+    Literal("SERVICE_CODE"),
+    Literal("USAGE_TYPE"),
+    Literal("USAGE_TYPE_GROUP"),
+    Literal("RECORD_TYPE"),
+    Literal("OPERATING_SYSTEM"),
+    Literal("TENANCY"),
+    Literal("SCOPE"),
+    Literal("PLATFORM"),
+    Literal("SUBSCRIPTION_ID"),
+    Literal("LEGAL_ENTITY_NAME"),
+    Literal("INVOICING_ENTITY"),
+    Literal("DEPLOYMENT_OPTION"),
+    Literal("DATABASE_ENGINE"),
+    Literal("CACHE_ENGINE"),
+    Literal("INSTANCE_TYPE_FAMILY"),
+    Literal("BILLING_ENTITY"),
+    Literal("RESERVATION_ID"),
+    Literal("RESOURCE_ID"),
+    Literal("RIGHTSIZING_TYPE"),
+    Literal("SAVINGS_PLANS_TYPE"),
+    Literal("SAVINGS_PLAN_ARN"),
+    Literal("PAYMENT_OPTION"),
+    Literal("RESERVATION_MODIFIED"),
+    Literal("TAG_KEY"),
+    Literal("COST_CATEGORY_NAME"),
   ]).annotate({ identifier: "Dimension" }),
 );
 
@@ -757,6 +856,9 @@ export type Dimension =
   | "OPERATION"
   | "PURCHASE_TYPE"
   | "REGION"
+  | "IDENTITY_CENTER_USER"
+  | "IDENTITY_CENTER_GROUP"
+  | "IAM_PRINCIPAL"
   | "SERVICE"
   | "SERVICE_CODE"
   | "USAGE_TYPE"
@@ -786,24 +888,24 @@ export type Dimension =
 
 export const Value = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
-    schemaPattern_9.annotate({ identifier: "Value" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
+    schemaPattern_11.annotate({ identifier: "Value" }),
   ),
 );
 
 export type Value = typeof Schema_String.Type;
 
 export const MatchOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("EQUALS"),
-    Schema_Literal("ABSENT"),
-    Schema_Literal("STARTS_WITH"),
-    Schema_Literal("ENDS_WITH"),
-    Schema_Literal("CONTAINS"),
-    Schema_Literal("GREATER_THAN_OR_EQUAL"),
-    Schema_Literal("CASE_SENSITIVE"),
-    Schema_Literal("CASE_INSENSITIVE"),
+  Union([
+    Literal("EQUALS"),
+    Literal("ABSENT"),
+    Literal("STARTS_WITH"),
+    Literal("ENDS_WITH"),
+    Literal("CONTAINS"),
+    Literal("GREATER_THAN_OR_EQUAL"),
+    Literal("CASE_SENSITIVE"),
+    Literal("CASE_INSENSITIVE"),
   ]).annotate({ identifier: "MatchOption" }),
 );
 
@@ -817,11 +919,38 @@ export type MatchOption =
   | "CASE_SENSITIVE"
   | "CASE_INSENSITIVE";
 
+export const IdentityCenterAttributeName = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([
+      Literal("organization"),
+      Literal("division"),
+      Literal("department"),
+      Literal("costCenter"),
+    ]).annotate({ identifier: "IdentityCenterAttributeName" }),
+);
+
+export type IdentityCenterAttributeName =
+  | "organization"
+  | "division"
+  | "department"
+  | "costCenter";
+
+export const IdentityCenterAttributeValue = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_18.annotate({ identifier: "IdentityCenterAttributeValue" }),
+    ),
+);
+
+export type IdentityCenterAttributeValue = typeof Schema_String.Type;
+
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
-    schemaPattern_9.annotate({ identifier: "TagKey" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
+    schemaPattern_11.annotate({ identifier: "TagKey" }),
   ),
 );
 
@@ -829,16 +958,16 @@ export type TagKey = typeof Schema_String.Type;
 
 export const ProductAttributeName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
-    schemaPattern_9.annotate({ identifier: "ProductAttributeName" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(1024),
+    schemaPattern_11.annotate({ identifier: "ProductAttributeName" }),
   ),
 );
 
 export type ProductAttributeName = typeof Schema_String.Type;
 
 export const DeleteBudgetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
   }),
@@ -850,10 +979,10 @@ export type DeleteBudgetRequest = {
 };
 
 export const DescribeBudgetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
-    ShowFilterExpression: Schema_optionalKey(Schema_Boolean),
+    ShowFilterExpression: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -864,7 +993,7 @@ export type DescribeBudgetRequest = {
 };
 
 export const CreateBudgetActionResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     ActionId: ActionId,
@@ -895,23 +1024,23 @@ export type DescribeBudgetActionRequest = {
 
 export const DescribeBudgetActionHistoriesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AccountId: AccountId,
       BudgetName: BudgetName,
       ActionId: ActionId,
-      TimePeriod: Schema_optionalKey(TimePeriod),
-      MaxResults: Schema_optionalKey(
+      TimePeriod: optionalKey(TimePeriod),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -924,48 +1053,23 @@ export type DescribeBudgetActionHistoriesRequest = {
   readonly NextToken?: GenericString;
 };
 
-export const DescribeBudgetActionsForAccountRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AccountId: AccountId,
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema_isLessThanOrEqualTo(100).annotate({
-            expected: "a value less than or equal to 100",
-          }),
-        ),
-      ),
-      NextToken: Schema_optionalKey(GenericString),
-    }),
-  );
-
-export type DescribeBudgetActionsForAccountRequest = {
-  readonly AccountId: AccountId;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly NextToken?: GenericString;
-};
-
 export const DescribeBudgetActionsForBudgetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AccountId: AccountId,
       BudgetName: BudgetName,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -976,49 +1080,24 @@ export type DescribeBudgetActionsForBudgetRequest = {
   readonly NextToken?: GenericString;
 };
 
-export const DescribeBudgetNotificationsForAccountRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AccountId: AccountId,
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
-            expected: "a value less than or equal to 1000",
-          }),
-        ),
-      ),
-      NextToken: Schema_optionalKey(GenericString),
-    }),
-  );
-
-export type DescribeBudgetNotificationsForAccountRequest = {
-  readonly AccountId: AccountId;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly NextToken?: GenericString;
-};
-
 export const DescribeBudgetPerformanceHistoryRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AccountId: AccountId,
       BudgetName: BudgetName,
-      TimePeriod: Schema_optionalKey(TimePeriod),
-      MaxResults: Schema_optionalKey(
+      TimePeriod: optionalKey(TimePeriod),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1028,32 +1107,6 @@ export type DescribeBudgetPerformanceHistoryRequest = {
   readonly TimePeriod?: TimePeriod;
   readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: GenericString;
-};
-
-export const DescribeBudgetsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AccountId: AccountId,
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-    ),
-    NextToken: Schema_optionalKey(GenericString),
-    ShowFilterExpression: Schema_optionalKey(Schema_Boolean),
-  }),
-);
-
-export type DescribeBudgetsRequest = {
-  readonly AccountId: AccountId;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly NextToken?: GenericString;
-  readonly ShowFilterExpression?: typeof Schema_Boolean.Type;
 };
 
 export const DescribeNotificationsForBudgetRequest =
@@ -1066,8 +1119,96 @@ export type DescribeNotificationsForBudgetRequest = {
   readonly NextToken?: GenericString;
 };
 
+export const DescribeBudgetActionsForAccountRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AccountId: AccountId,
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(GenericString),
+      Metrics: optionalKey(
+        Schema_Array(Metric).check(isMinLength(1), isMaxLength(10)),
+      ),
+    }),
+  );
+
+export type DescribeBudgetActionsForAccountRequest = {
+  readonly AccountId: AccountId;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: GenericString;
+  readonly Metrics?: ReadonlyArray<Metric>;
+};
+
+export const DescribeBudgetNotificationsForAccountRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AccountId: AccountId,
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(GenericString),
+      Metrics: optionalKey(
+        Schema_Array(Metric).check(isMinLength(1), isMaxLength(10)),
+      ),
+    }),
+  );
+
+export type DescribeBudgetNotificationsForAccountRequest = {
+  readonly AccountId: AccountId;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: GenericString;
+  readonly Metrics?: ReadonlyArray<Metric>;
+};
+
+export const DescribeBudgetsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    AccountId: AccountId,
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    NextToken: optionalKey(GenericString),
+    ShowFilterExpression: optionalKey(Schema_Boolean),
+    Metrics: optionalKey(
+      Schema_Array(Metric).check(isMinLength(1), isMaxLength(10)),
+    ),
+  }),
+);
+
+export type DescribeBudgetsRequest = {
+  readonly AccountId: AccountId;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: GenericString;
+  readonly ShowFilterExpression?: typeof Schema_Boolean.Type;
+  readonly Metrics?: ReadonlyArray<Metric>;
+};
+
 export const ExecuteBudgetActionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     ActionId: ActionId,
@@ -1092,7 +1233,7 @@ export type ExecuteBudgetActionResponse = {
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceARN: AmazonResourceName,
   }),
 );
@@ -1102,11 +1243,11 @@ export type ListTagsForResourceRequest = {
 };
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceARN: AmazonResourceName,
     ResourceTagKeys: Schema_Array(ResourceTagKey).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
+      isMinLength(0),
+      isMaxLength(200),
     ),
   }),
 );
@@ -1117,7 +1258,7 @@ export type UntagResourceRequest = {
 };
 
 export const ResourceTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: ResourceTagKey,
     Value: ResourceTagValue,
   }).annotate({ identifier: "ResourceTag" }),
@@ -1129,16 +1270,16 @@ export type ResourceTag = {
 };
 
 export const ActionThreshold = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ActionThresholdValue: Schema_Number.annotate({
       format: "double",
       default: 0,
     }).check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(15000000000000).annotate({
+      isLessThanOrEqualTo(15000000000000).annotate({
         expected: "a value less than or equal to 15000000000000",
       }),
     ),
@@ -1152,7 +1293,7 @@ export type ActionThreshold = {
 };
 
 export const Subscriber = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SubscriptionType: SubscriptionType,
     Address: SubscriberAddress,
   }).annotate({ identifier: "Subscriber" }),
@@ -1164,20 +1305,28 @@ export type Subscriber = {
 };
 
 export const Notification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     NotificationType: NotificationType,
     ComparisonOperator: ComparisonOperator,
     Threshold: Schema_Number.annotate({ format: "double", default: 0 }).check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(15000000000000).annotate({
+      isLessThanOrEqualTo(15000000000000).annotate({
         expected: "a value less than or equal to 15000000000000",
       }),
     ),
-    ThresholdType: Schema_optionalKey(ThresholdType),
-    NotificationState: Schema_optionalKey(NotificationState),
+    ThresholdType: optionalKey(ThresholdType),
+    NotificationState: optionalKey(NotificationState),
+    InAlarmCount: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
   }).annotate({ identifier: "Notification" }),
 );
 
@@ -1187,10 +1336,35 @@ export type Notification = {
   readonly Threshold: typeof Schema_Number.Type;
   readonly ThresholdType?: ThresholdType;
   readonly NotificationState?: NotificationState;
+  readonly InAlarmCount?: typeof Schema_Number.Type;
+};
+
+export const GroupDefinition = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Type: BudgetLimitDimensionType,
+    Key: BudgetLimitDimensionKey,
+  }).annotate({ identifier: "GroupDefinition" }),
+);
+
+export type GroupDefinition = {
+  readonly Type: BudgetLimitDimensionType;
+  readonly Key: BudgetLimitDimensionKey;
+};
+
+export const BudgetLimitDimension = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Type: BudgetLimitDimensionType,
+    Key: BudgetLimitDimensionKey,
+  }).annotate({ identifier: "BudgetLimitDimension" }),
+);
+
+export type BudgetLimitDimension = {
+  readonly Type: BudgetLimitDimensionType;
+  readonly Key: BudgetLimitDimensionKey;
 };
 
 export const Spend = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Amount: NumericValue,
     Unit: UnitValue,
   }).annotate({ identifier: "Spend" }),
@@ -1201,12 +1375,24 @@ export type Spend = {
   readonly Unit: UnitValue;
 };
 
+export const SpendPrincipal = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Type: SpendPrincipalType,
+    Id: SpendPrincipalInputId,
+  }).annotate({ identifier: "SpendPrincipal" }),
+);
+
+export type SpendPrincipal = {
+  readonly Type: SpendPrincipalType;
+  readonly Id: SpendPrincipalInputId;
+};
+
 export const CostFilters = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_Array(DimensionValue)).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(2147483647),
+        isMinCodePoints(0),
+        isMaxCodePoints(2147483647),
         schemaPattern_5,
       ),
     ).annotate({
@@ -1221,10 +1407,10 @@ export type CostFilters = Readonly<
 >;
 
 export const AutoAdjustData = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AutoAdjustType: AutoAdjustType,
-    HistoricalOptions: Schema_optionalKey(HistoricalOptions),
-    LastAutoAdjustTime: Schema_optionalKey(
+    HistoricalOptions: optionalKey(HistoricalOptions),
+    LastAutoAdjustTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AutoAdjustData" }),
@@ -1237,10 +1423,10 @@ export type AutoAdjustData = {
 };
 
 export const HealthStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(HealthStatusValue),
-    StatusReason: Schema_optionalKey(HealthStatusReason),
-    LastUpdatedTime: Schema_optionalKey(
+  Struct({
+    Status: optionalKey(HealthStatusValue),
+    StatusReason: optionalKey(HealthStatusReason),
+    LastUpdatedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "HealthStatus" }),
@@ -1253,16 +1439,16 @@ export type HealthStatus = {
 };
 
 export const IamActionDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     PolicyArn: PolicyArn,
-    Roles: Schema_optionalKey(
-      Schema_Array(Role).check(Schema_isMinLength(1), Schema_isMaxLength(100)),
+    Roles: optionalKey(
+      Schema_Array(Role).check(isMinLength(1), isMaxLength(100)),
     ),
-    Groups: Schema_optionalKey(
-      Schema_Array(Group).check(Schema_isMinLength(1), Schema_isMaxLength(100)),
+    Groups: optionalKey(
+      Schema_Array(Group).check(isMinLength(1), isMaxLength(100)),
     ),
-    Users: Schema_optionalKey(
-      Schema_Array(User).check(Schema_isMinLength(1), Schema_isMaxLength(100)),
+    Users: optionalKey(
+      Schema_Array(User).check(isMinLength(1), isMaxLength(100)),
     ),
   }).annotate({ identifier: "IamActionDefinition" }),
 );
@@ -1275,12 +1461,9 @@ export type IamActionDefinition = {
 };
 
 export const ScpActionDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     PolicyId: PolicyId,
-    TargetIds: Schema_Array(TargetId).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(100),
-    ),
+    TargetIds: Schema_Array(TargetId).check(isMinLength(1), isMaxLength(100)),
   }).annotate({ identifier: "ScpActionDefinition" }),
 );
 
@@ -1290,12 +1473,12 @@ export type ScpActionDefinition = {
 };
 
 export const SsmActionDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ActionSubType: ActionSubType,
     Region: Region,
     InstanceIds: Schema_Array(InstanceId).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(100),
+      isMinLength(1),
+      isMaxLength(100),
     ),
   }).annotate({ identifier: "SsmActionDefinition" }),
 );
@@ -1306,11 +1489,22 @@ export type SsmActionDefinition = {
   readonly InstanceIds: ReadonlyArray<InstanceId>;
 };
 
+export const BlockServiceActionDefinition = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Service: BlockedService,
+    }).annotate({ identifier: "BlockServiceActionDefinition" }),
+);
+
+export type BlockServiceActionDefinition = {
+  readonly Service: BlockedService;
+};
+
 export const ExpressionDimensionValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: Dimension,
-    Values: Schema_Array(Value).check(Schema_isMinLength(1)),
-    MatchOptions: Schema_optionalKey(Schema_Array(MatchOption)),
+    Values: Schema_Array(Value).check(isMinLength(1)),
+    MatchOptions: optionalKey(Schema_Array(MatchOption)),
   }).annotate({ identifier: "ExpressionDimensionValues" }),
 );
 
@@ -1321,12 +1515,10 @@ export type ExpressionDimensionValues = {
 };
 
 export const CostCategoryValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_optionalKey(Schema_String),
-    Values: Schema_optionalKey(
-      Schema_Array(Value).check(Schema_isMinLength(1)),
-    ),
-    MatchOptions: Schema_optionalKey(Schema_Array(MatchOption)),
+  Struct({
+    Key: optionalKey(Schema_String),
+    Values: optionalKey(Schema_Array(Value).check(isMinLength(1))),
+    MatchOptions: optionalKey(Schema_Array(MatchOption)),
   }).annotate({ identifier: "CostCategoryValues" }),
 );
 
@@ -1336,13 +1528,30 @@ export type CostCategoryValues = {
   readonly MatchOptions?: ReadonlyArray<MatchOption>;
 };
 
+export const IdentityCenterAttributeValues = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Key: IdentityCenterAttributeName,
+      Values: optionalKey(
+        Schema_Array(IdentityCenterAttributeValue)
+          .annotate({ format: "password" })
+          .check(isMinLength(1), isMaxLength(200)),
+      ),
+      MatchOptions: optionalKey(Schema_Array(MatchOption)),
+    }).annotate({ identifier: "IdentityCenterAttributeValues" }),
+);
+
+export type IdentityCenterAttributeValues = {
+  readonly Key: IdentityCenterAttributeName;
+  readonly Values?: ReadonlyArray<IdentityCenterAttributeValue>;
+  readonly MatchOptions?: ReadonlyArray<MatchOption>;
+};
+
 export const TagValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_optionalKey(TagKey),
-    Values: Schema_optionalKey(
-      Schema_Array(Value).check(Schema_isMinLength(1)),
-    ),
-    MatchOptions: Schema_optionalKey(Schema_Array(MatchOption)),
+  Struct({
+    Key: optionalKey(TagKey),
+    Values: optionalKey(Schema_Array(Value).check(isMinLength(1))),
+    MatchOptions: optionalKey(Schema_Array(MatchOption)),
   }).annotate({ identifier: "TagValues" }),
 );
 
@@ -1353,12 +1562,10 @@ export type TagValues = {
 };
 
 export const ProductAttributeValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: ProductAttributeName,
-    Values: Schema_optionalKey(
-      Schema_Array(Value).check(Schema_isMinLength(1)),
-    ),
-    MatchOptions: Schema_optionalKey(Schema_Array(MatchOption)),
+    Values: optionalKey(Schema_Array(Value).check(isMinLength(1))),
+    MatchOptions: optionalKey(Schema_Array(MatchOption)),
   }).annotate({ identifier: "ProductAttributeValues" }),
 );
 
@@ -1370,12 +1577,9 @@ export type ProductAttributeValues = {
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ResourceTags: Schema_optionalKey(
-        Schema_Array(ResourceTag).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(200),
-        ),
+    Struct({
+      ResourceTags: optionalKey(
+        Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
       ),
     }),
 );
@@ -1385,11 +1589,11 @@ export type ListTagsForResourceResponse = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceARN: AmazonResourceName,
     ResourceTags: Schema_Array(ResourceTag).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
+      isMinLength(0),
+      isMaxLength(200),
     ),
   }),
 );
@@ -1401,14 +1605,11 @@ export type TagResourceRequest = {
 
 export const DescribeSubscribersForNotificationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Subscribers: Schema_optionalKey(
-        Schema_Array(Subscriber).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(11),
-        ),
+    Struct({
+      Subscribers: optionalKey(
+        Schema_Array(Subscriber).check(isMinLength(1), isMaxLength(11)),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1418,13 +1619,13 @@ export type DescribeSubscribersForNotificationResponse = {
 };
 
 export const CreateNotificationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     Notification: Notification,
     Subscribers: Schema_Array(Subscriber).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(11),
+      isMinLength(1),
+      isMaxLength(11),
     ),
   }),
 );
@@ -1437,7 +1638,7 @@ export type CreateNotificationRequest = {
 };
 
 export const CreateSubscriberRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     Notification: Notification,
@@ -1453,7 +1654,7 @@ export type CreateSubscriberRequest = {
 };
 
 export const DeleteNotificationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     Notification: Notification,
@@ -1477,9 +1678,9 @@ export type DeleteSubscriberRequest = {
 
 export const DescribeNotificationsForBudgetResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Notifications: Schema_optionalKey(Schema_Array(Notification)),
-      NextToken: Schema_optionalKey(GenericString),
+    Struct({
+      Notifications: optionalKey(Schema_Array(Notification)),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1490,22 +1691,22 @@ export type DescribeNotificationsForBudgetResponse = {
 
 export const DescribeSubscribersForNotificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AccountId: AccountId,
       BudgetName: BudgetName,
       Notification: Notification,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1518,7 +1719,7 @@ export type DescribeSubscribersForNotificationRequest = {
 };
 
 export const UpdateNotificationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     OldNotification: Notification,
@@ -1534,7 +1735,7 @@ export type UpdateNotificationRequest = {
 };
 
 export const UpdateSubscriberRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     Notification: Notification,
@@ -1553,11 +1754,11 @@ export type UpdateSubscriberRequest = {
 
 export const NotificationWithSubscribers = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Notification: Notification,
       Subscribers: Schema_Array(Subscriber).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(11),
+        isMinLength(1),
+        isMaxLength(11),
       ),
     }).annotate({ identifier: "NotificationWithSubscribers" }),
 );
@@ -1569,9 +1770,9 @@ export type NotificationWithSubscribers = {
 
 export const BudgetNotificationsForAccount = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Notifications: Schema_optionalKey(Schema_Array(Notification)),
-      BudgetName: Schema_optionalKey(BudgetName),
+    Struct({
+      Notifications: optionalKey(Schema_Array(Notification)),
+      BudgetName: optionalKey(BudgetName),
     }).annotate({ identifier: "BudgetNotificationsForAccount" }),
 );
 
@@ -1580,12 +1781,70 @@ export type BudgetNotificationsForAccount = {
   readonly BudgetName?: BudgetName;
 };
 
+export const SpendGroup = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Keys: optionalKey(
+      Schema_Array(SpendGroupKey)
+        .annotate({ format: "password" })
+        .check(isMinLength(0), isMaxLength(2)),
+    ),
+    Spend: optionalKey(Spend),
+    LimitStatus: optionalKey(LimitStatus),
+    LastUsageTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+  }).annotate({ identifier: "SpendGroup" }),
+);
+
+export type SpendGroup = {
+  readonly Keys?: ReadonlyArray<SpendGroupKey>;
+  readonly Spend?: Spend;
+  readonly LimitStatus?: LimitStatus;
+  readonly LastUsageTime?: typeof Schema_Number.Type;
+};
+
+export const PerBudgetSpendItem = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BudgetName: optionalKey(BudgetName),
+    BudgetLimit: optionalKey(Spend),
+    TimePeriod: optionalKey(TimePeriod),
+    Spend: optionalKey(Spend),
+    LimitStatus: optionalKey(LimitStatus),
+    LastUsageTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    BudgetLimitDimensions: optionalKey(
+      Schema_Array(BudgetLimitDimension).check(isMinLength(0), isMaxLength(1)),
+    ),
+    LastUpdatedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    Keys: optionalKey(
+      Schema_Array(SpendGroupKey)
+        .annotate({ format: "password" })
+        .check(isMinLength(0), isMaxLength(2)),
+    ),
+  }).annotate({ identifier: "PerBudgetSpendItem" }),
+);
+
+export type PerBudgetSpendItem = {
+  readonly BudgetName?: BudgetName;
+  readonly BudgetLimit?: Spend;
+  readonly TimePeriod?: TimePeriod;
+  readonly Spend?: Spend;
+  readonly LimitStatus?: LimitStatus;
+  readonly LastUsageTime?: typeof Schema_Number.Type;
+  readonly BudgetLimitDimensions?: ReadonlyArray<BudgetLimitDimension>;
+  readonly LastUpdatedTime?: typeof Schema_Number.Type;
+  readonly Keys?: ReadonlyArray<SpendGroupKey>;
+};
+
 export const PlannedBudgetLimits = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Spend).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(2147483647),
+        isMinCodePoints(0),
+        isMaxCodePoints(2147483647),
         schemaPattern_5,
       ),
     ).annotate({
@@ -1600,9 +1859,9 @@ export type PlannedBudgetLimits = Readonly<
 >;
 
 export const CalculatedSpend = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ActualSpend: Spend,
-    ForecastedSpend: Schema_optionalKey(Spend),
+    ForecastedSpend: optionalKey(Spend),
   }).annotate({ identifier: "CalculatedSpend" }),
 );
 
@@ -1611,11 +1870,43 @@ export type CalculatedSpend = {
   readonly ForecastedSpend?: Spend;
 };
 
+export const SpendSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    PrincipalsWithSpend: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    LimitsReached: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    TotalSpend: optionalKey(Spend),
+    LastUpdatedTime: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+  }).annotate({ identifier: "SpendSummary" }),
+);
+
+export type SpendSummary = {
+  readonly PrincipalsWithSpend?: typeof Schema_Number.Type;
+  readonly LimitsReached?: typeof Schema_Number.Type;
+  readonly TotalSpend?: Spend;
+  readonly LastUpdatedTime?: typeof Schema_Number.Type;
+};
+
 export const BudgetedAndActualAmounts = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    BudgetedAmount: Schema_optionalKey(Spend),
-    ActualAmount: Schema_optionalKey(Spend),
-    TimePeriod: Schema_optionalKey(TimePeriod),
+  Struct({
+    BudgetedAmount: optionalKey(Spend),
+    ActualAmount: optionalKey(Spend),
+    TimePeriod: optionalKey(TimePeriod),
   }).annotate({ identifier: "BudgetedAndActualAmounts" }),
 );
 
@@ -1625,11 +1916,39 @@ export type BudgetedAndActualAmounts = {
   readonly TimePeriod?: TimePeriod;
 };
 
+export const DescribeBudgetSpendForPrincipalRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AccountId: AccountId,
+      Principal: SpendPrincipal,
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(SpendPaginationToken),
+    }),
+  );
+
+export type DescribeBudgetSpendForPrincipalRequest = {
+  readonly AccountId: AccountId;
+  readonly Principal: SpendPrincipal;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: SpendPaginationToken;
+};
+
 export const Definition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IamActionDefinition: Schema_optionalKey(IamActionDefinition),
-    ScpActionDefinition: Schema_optionalKey(ScpActionDefinition),
-    SsmActionDefinition: Schema_optionalKey(SsmActionDefinition),
+  Struct({
+    IamActionDefinition: optionalKey(IamActionDefinition),
+    ScpActionDefinition: optionalKey(ScpActionDefinition),
+    SsmActionDefinition: optionalKey(SsmActionDefinition),
+    BlockServiceActionDefinition: optionalKey(BlockServiceActionDefinition),
   }).annotate({ identifier: "Definition" }),
 );
 
@@ -1637,36 +1956,33 @@ export type Definition = {
   readonly IamActionDefinition?: IamActionDefinition;
   readonly ScpActionDefinition?: ScpActionDefinition;
   readonly SsmActionDefinition?: SsmActionDefinition;
+  readonly BlockServiceActionDefinition?: BlockServiceActionDefinition;
 };
 
-export const Expression: Schema_Codec<Expression> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Or: Schema_optionalKey(
-        Schema_Array(
-          Schema_suspend((): Schema_Codec<Expression> => Expression),
-        ),
+export const Expression: Codec<Expression> = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Or: optionalKey(
+        Schema_Array(suspend((): Codec<Expression> => Expression)),
       ),
-      And: Schema_optionalKey(
-        Schema_Array(
-          Schema_suspend((): Schema_Codec<Expression> => Expression),
-        ),
+      And: optionalKey(
+        Schema_Array(suspend((): Codec<Expression> => Expression)),
       ),
-      Not: Schema_optionalKey(
-        Schema_suspend((): Schema_Codec<Expression> => Expression),
-      ),
-      Dimensions: Schema_optionalKey(ExpressionDimensionValues),
-      Tags: Schema_optionalKey(TagValues),
-      CostCategories: Schema_optionalKey(CostCategoryValues),
-      ProductAttributes: Schema_optionalKey(ProductAttributeValues),
+      Not: optionalKey(suspend((): Codec<Expression> => Expression)),
+      Dimensions: optionalKey(ExpressionDimensionValues),
+      IdentityCenterAttributes: optionalKey(IdentityCenterAttributeValues),
+      Tags: optionalKey(TagValues),
+      CostCategories: optionalKey(CostCategoryValues),
+      ProductAttributes: optionalKey(ProductAttributeValues),
     }).annotate({ identifier: "Expression" }),
-  );
+);
 
 export type Expression = {
   readonly Or?: ReadonlyArray<Expression>;
   readonly And?: ReadonlyArray<Expression>;
   readonly Not?: Expression;
   readonly Dimensions?: ExpressionDimensionValues;
+  readonly IdentityCenterAttributes?: IdentityCenterAttributeValues;
   readonly Tags?: TagValues;
   readonly CostCategories?: CostCategoryValues;
   readonly ProductAttributes?: ProductAttributeValues;
@@ -1674,14 +1990,14 @@ export type Expression = {
 
 export const DescribeBudgetNotificationsForAccountResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BudgetNotificationsForAccount: Schema_optionalKey(
+    Struct({
+      BudgetNotificationsForAccount: optionalKey(
         Schema_Array(BudgetNotificationsForAccount).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(1000),
+          isMinLength(0),
+          isMaxLength(1000),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1690,8 +2006,53 @@ export type DescribeBudgetNotificationsForAccountResponse = {
   readonly NextToken?: GenericString;
 };
 
+export const DescribeBudgetSpendResponse = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      BudgetLimit: optionalKey(Spend),
+      BudgetLimitDimensions: optionalKey(
+        Schema_Array(BudgetLimitDimension).check(
+          isMinLength(0),
+          isMaxLength(1),
+        ),
+      ),
+      GroupDefinitions: optionalKey(
+        Schema_Array(GroupDefinition).check(isMinLength(0), isMaxLength(2)),
+      ),
+      SpendByGroup: optionalKey(Schema_Array(SpendGroup)),
+      TimePeriod: optionalKey(TimePeriod),
+      LastUpdatedTime: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      NextToken: optionalKey(SpendPaginationToken),
+    }),
+);
+
+export type DescribeBudgetSpendResponse = {
+  readonly BudgetLimit?: Spend;
+  readonly BudgetLimitDimensions?: ReadonlyArray<BudgetLimitDimension>;
+  readonly GroupDefinitions?: ReadonlyArray<GroupDefinition>;
+  readonly SpendByGroup?: ReadonlyArray<SpendGroup>;
+  readonly TimePeriod?: TimePeriod;
+  readonly LastUpdatedTime?: typeof Schema_Number.Type;
+  readonly NextToken?: SpendPaginationToken;
+};
+
+export const DescribeBudgetSpendForPrincipalResponse =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SpendByBudget: Schema_Array(PerBudgetSpendItem),
+      NextToken: optionalKey(SpendPaginationToken),
+    }),
+  );
+
+export type DescribeBudgetSpendForPrincipalResponse = {
+  readonly SpendByBudget: ReadonlyArray<PerBudgetSpendItem>;
+  readonly NextToken?: SpendPaginationToken;
+};
+
 export const CreateBudgetActionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     NotificationType: NotificationType,
@@ -1701,14 +2062,11 @@ export const CreateBudgetActionRequest = /* @__PURE__ */ initializeSchema(() =>
     ExecutionRoleArn: RoleArn,
     ApprovalModel: ApprovalModel,
     Subscribers: Schema_Array(Subscriber).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(11),
+      isMinLength(1),
+      isMaxLength(11),
     ),
-    ResourceTags: Schema_optionalKey(
-      Schema_Array(ResourceTag).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(200),
-      ),
+    ResourceTags: optionalKey(
+      Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -1727,20 +2085,17 @@ export type CreateBudgetActionRequest = {
 };
 
 export const UpdateBudgetActionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     ActionId: ActionId,
-    NotificationType: Schema_optionalKey(NotificationType),
-    ActionThreshold: Schema_optionalKey(ActionThreshold),
-    Definition: Schema_optionalKey(Definition),
-    ExecutionRoleArn: Schema_optionalKey(RoleArn),
-    ApprovalModel: Schema_optionalKey(ApprovalModel),
-    Subscribers: Schema_optionalKey(
-      Schema_Array(Subscriber).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(11),
-      ),
+    NotificationType: optionalKey(NotificationType),
+    ActionThreshold: optionalKey(ActionThreshold),
+    Definition: optionalKey(Definition),
+    ExecutionRoleArn: optionalKey(RoleArn),
+    ApprovalModel: optionalKey(ApprovalModel),
+    Subscribers: optionalKey(
+      Schema_Array(Subscriber).check(isMinLength(1), isMaxLength(11)),
     ),
   }),
 );
@@ -1758,7 +2113,7 @@ export type UpdateBudgetActionRequest = {
 };
 
 export const Action = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ActionId: ActionId,
     BudgetName: BudgetName,
     NotificationType: NotificationType,
@@ -1769,8 +2124,8 @@ export const Action = /* @__PURE__ */ initializeSchema(() =>
     ApprovalModel: ApprovalModel,
     Status: ActionStatus,
     Subscribers: Schema_Array(Subscriber).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(11),
+      isMinLength(1),
+      isMaxLength(11),
     ),
   }).annotate({ identifier: "Action" }),
 );
@@ -1788,33 +2143,74 @@ export type Action = {
   readonly Subscribers: ReadonlyArray<Subscriber>;
 };
 
-export const Budget = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+export const DescribeBudgetSpendRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    AccountId: AccountId,
     BudgetName: BudgetName,
-    BudgetLimit: Schema_optionalKey(Spend),
-    PlannedBudgetLimits: Schema_optionalKey(PlannedBudgetLimits),
-    CostFilters: Schema_optionalKey(CostFilters),
-    CostTypes: Schema_optionalKey(CostTypes),
+    GroupBy: optionalKey(
+      Schema_Array(GroupDefinition).check(isMinLength(0), isMaxLength(2)),
+    ),
+    FilterExpression: optionalKey(Expression),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    NextToken: optionalKey(SpendPaginationToken),
+  }),
+);
+
+export type DescribeBudgetSpendRequest = {
+  readonly AccountId: AccountId;
+  readonly BudgetName: BudgetName;
+  readonly GroupBy?: ReadonlyArray<GroupDefinition>;
+  readonly FilterExpression?: Expression;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: SpendPaginationToken;
+};
+
+export const Budget = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    BudgetName: BudgetName,
+    BudgetLimit: optionalKey(Spend),
+    BudgetLimitDimensions: optionalKey(
+      Schema_Array(BudgetLimitDimension).check(isMinLength(0), isMaxLength(1)),
+    ),
+    SpendAttributions: optionalKey(
+      Schema_Array(SpendAttribution).check(isMinLength(1), isMaxLength(1)),
+    ),
+    PlannedBudgetLimits: optionalKey(PlannedBudgetLimits),
+    CostFilters: optionalKey(CostFilters),
+    CostTypes: optionalKey(CostTypes),
     TimeUnit: TimeUnit,
-    TimePeriod: Schema_optionalKey(TimePeriod),
-    CalculatedSpend: Schema_optionalKey(CalculatedSpend),
+    TimePeriod: optionalKey(TimePeriod),
+    CalculatedSpend: optionalKey(CalculatedSpend),
     BudgetType: BudgetType,
-    LastUpdatedTime: Schema_optionalKey(
+    LastUpdatedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    AutoAdjustData: Schema_optionalKey(AutoAdjustData),
-    FilterExpression: Schema_optionalKey(Expression),
-    Metrics: Schema_optionalKey(
-      Schema_Array(Metric).check(Schema_isMinLength(0), Schema_isMaxLength(1)),
+    AutoAdjustData: optionalKey(AutoAdjustData),
+    FilterExpression: optionalKey(Expression),
+    Metrics: optionalKey(
+      Schema_Array(Metric).check(isMinLength(0), isMaxLength(1)),
     ),
-    BillingViewArn: Schema_optionalKey(BillingViewArn),
-    HealthStatus: Schema_optionalKey(HealthStatus),
+    BillingViewArn: optionalKey(BillingViewArn),
+    HealthStatus: optionalKey(HealthStatus),
+    SpendSummary: optionalKey(SpendSummary),
   }).annotate({ identifier: "Budget" }),
 );
 
 export type Budget = {
   readonly BudgetName: BudgetName;
   readonly BudgetLimit?: Spend;
+  readonly BudgetLimitDimensions?: ReadonlyArray<BudgetLimitDimension>;
+  readonly SpendAttributions?: ReadonlyArray<SpendAttribution>;
   readonly PlannedBudgetLimits?: PlannedBudgetLimits;
   readonly CostFilters?: CostFilters;
   readonly CostTypes?: CostTypes;
@@ -1828,22 +2224,23 @@ export type Budget = {
   readonly Metrics?: ReadonlyArray<Metric>;
   readonly BillingViewArn?: BillingViewArn;
   readonly HealthStatus?: HealthStatus;
+  readonly SpendSummary?: SpendSummary;
 };
 
 export const BudgetPerformanceHistory = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    BudgetName: Schema_optionalKey(BudgetName),
-    BudgetType: Schema_optionalKey(BudgetType),
-    CostFilters: Schema_optionalKey(CostFilters),
-    CostTypes: Schema_optionalKey(CostTypes),
-    TimeUnit: Schema_optionalKey(TimeUnit),
-    BillingViewArn: Schema_optionalKey(BillingViewArn),
-    BudgetedAndActualAmountsList: Schema_optionalKey(
+  Struct({
+    BudgetName: optionalKey(BudgetName),
+    BudgetType: optionalKey(BudgetType),
+    CostFilters: optionalKey(CostFilters),
+    CostTypes: optionalKey(CostTypes),
+    TimeUnit: optionalKey(TimeUnit),
+    BillingViewArn: optionalKey(BillingViewArn),
+    BudgetedAndActualAmountsList: optionalKey(
       Schema_Array(BudgetedAndActualAmounts),
     ),
-    FilterExpression: Schema_optionalKey(Expression),
-    Metrics: Schema_optionalKey(
-      Schema_Array(Metric).check(Schema_isMinLength(0), Schema_isMaxLength(1)),
+    FilterExpression: optionalKey(Expression),
+    Metrics: optionalKey(
+      Schema_Array(Metric).check(isMinLength(0), isMaxLength(1)),
     ),
   }).annotate({ identifier: "BudgetPerformanceHistory" }),
 );
@@ -1861,7 +2258,7 @@ export type BudgetPerformanceHistory = {
 };
 
 export const DeleteBudgetActionResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     Action: Action,
@@ -1884,12 +2281,9 @@ export type DescribeBudgetActionResponse = {
 
 export const DescribeBudgetActionsForAccountResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Actions: Schema_Array(Action).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(100),
-      ),
-      NextToken: Schema_optionalKey(GenericString),
+    Struct({
+      Actions: Schema_Array(Action).check(isMinLength(0), isMaxLength(100)),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1907,7 +2301,7 @@ export type DescribeBudgetActionsForBudgetResponse = {
 };
 
 export const UpdateBudgetActionResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     BudgetName: BudgetName,
     OldAction: Action,
@@ -1923,7 +2317,7 @@ export type UpdateBudgetActionResponse = {
 };
 
 export const ActionHistoryDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Message: GenericString,
     Action: Action,
   }).annotate({ identifier: "ActionHistoryDetails" }),
@@ -1935,20 +2329,17 @@ export type ActionHistoryDetails = {
 };
 
 export const CreateBudgetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     Budget: Budget,
-    NotificationsWithSubscribers: Schema_optionalKey(
+    NotificationsWithSubscribers: optionalKey(
       Schema_Array(NotificationWithSubscribers).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
+        isMinLength(0),
+        isMaxLength(10),
       ),
     ),
-    ResourceTags: Schema_optionalKey(
-      Schema_Array(ResourceTag).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(200),
-      ),
+    ResourceTags: optionalKey(
+      Schema_Array(ResourceTag).check(isMinLength(0), isMaxLength(200)),
     ),
   }),
 );
@@ -1961,8 +2352,8 @@ export type CreateBudgetRequest = {
 };
 
 export const DescribeBudgetResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Budget: Schema_optionalKey(Budget),
+  Struct({
+    Budget: optionalKey(Budget),
   }),
 );
 
@@ -1971,9 +2362,9 @@ export type DescribeBudgetResponse = {
 };
 
 export const DescribeBudgetsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Budgets: Schema_optionalKey(Schema_Array(Budget)),
-    NextToken: Schema_optionalKey(GenericString),
+  Struct({
+    Budgets: optionalKey(Schema_Array(Budget)),
+    NextToken: optionalKey(GenericString),
   }),
 );
 
@@ -1983,7 +2374,7 @@ export type DescribeBudgetsResponse = {
 };
 
 export const UpdateBudgetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AccountId: AccountId,
     NewBudget: Budget,
   }),
@@ -1996,9 +2387,9 @@ export type UpdateBudgetRequest = {
 
 export const DescribeBudgetPerformanceHistoryResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      BudgetPerformanceHistory: Schema_optionalKey(BudgetPerformanceHistory),
-      NextToken: Schema_optionalKey(GenericString),
+    Struct({
+      BudgetPerformanceHistory: optionalKey(BudgetPerformanceHistory),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -2008,7 +2399,7 @@ export type DescribeBudgetPerformanceHistoryResponse = {
 };
 
 export const ActionHistory = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Timestamp: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -2027,12 +2418,12 @@ export type ActionHistory = {
 
 export const DescribeBudgetActionHistoriesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ActionHistories: Schema_Array(ActionHistory).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(100),
+        isMinLength(0),
+        isMaxLength(100),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 

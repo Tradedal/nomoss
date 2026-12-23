@@ -2,7 +2,7 @@
   "serviceName": "ARCZonalShift",
   "smithy": {
     "specification": "refs/aws-api-models/models/arc-zonal-shift/service/2022-10-30/arc-zonal-shift-2022-10-30.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "a4b03f52e11f9049c9791c5c65c976fa766a4bed58bd1b3f9c2cfe5d75fabfc2",
     "serviceId": "com.amazonaws.arczonalshift#PercDataPlane"
   }

@@ -4,49 +4,49 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateClusterRequest as Schemas_CreateClusterRequest,
-  CreateClusterResponse as Schemas_CreateClusterResponse,
-  CreateComputeNodeGroupRequest as Schemas_CreateComputeNodeGroupRequest,
-  CreateComputeNodeGroupResponse as Schemas_CreateComputeNodeGroupResponse,
-  CreateQueueRequest as Schemas_CreateQueueRequest,
-  CreateQueueResponse as Schemas_CreateQueueResponse,
-  DeleteClusterRequest as Schemas_DeleteClusterRequest,
-  DeleteComputeNodeGroupRequest as Schemas_DeleteComputeNodeGroupRequest,
-  DeleteQueueRequest as Schemas_DeleteQueueRequest,
-  GetClusterRequest as Schemas_GetClusterRequest,
-  GetClusterResponse as Schemas_GetClusterResponse,
-  GetComputeNodeGroupRequest as Schemas_GetComputeNodeGroupRequest,
-  GetComputeNodeGroupResponse as Schemas_GetComputeNodeGroupResponse,
-  GetQueueRequest as Schemas_GetQueueRequest,
-  GetQueueResponse as Schemas_GetQueueResponse,
-  InternalServerException as Schemas_InternalServerException,
-  ListClustersRequest as Schemas_ListClustersRequest,
-  ListClustersResponse as Schemas_ListClustersResponse,
-  ListComputeNodeGroupsRequest as Schemas_ListComputeNodeGroupsRequest,
-  ListComputeNodeGroupsResponse as Schemas_ListComputeNodeGroupsResponse,
-  ListQueuesRequest as Schemas_ListQueuesRequest,
-  ListQueuesResponse as Schemas_ListQueuesResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  RegisterComputeNodeGroupInstanceRequest as Schemas_RegisterComputeNodeGroupInstanceRequest,
-  RegisterComputeNodeGroupInstanceResponse as Schemas_RegisterComputeNodeGroupInstanceResponse,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateClusterRequest as Schemas_UpdateClusterRequest,
-  UpdateClusterResponse as Schemas_UpdateClusterResponse,
-  UpdateComputeNodeGroupRequest as Schemas_UpdateComputeNodeGroupRequest,
-  UpdateComputeNodeGroupResponse as Schemas_UpdateComputeNodeGroupResponse,
-  UpdateQueueRequest as Schemas_UpdateQueueRequest,
-  UpdateQueueResponse as Schemas_UpdateQueueResponse,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateClusterRequest,
+  CreateClusterResponse,
+  CreateComputeNodeGroupRequest,
+  CreateComputeNodeGroupResponse,
+  CreateQueueRequest,
+  CreateQueueResponse,
+  DeleteClusterRequest,
+  DeleteComputeNodeGroupRequest,
+  DeleteQueueRequest,
+  GetClusterRequest,
+  GetClusterResponse,
+  GetComputeNodeGroupRequest,
+  GetComputeNodeGroupResponse,
+  GetQueueRequest,
+  GetQueueResponse,
+  InternalServerException,
+  ListClustersRequest,
+  ListClustersResponse,
+  ListComputeNodeGroupsRequest,
+  ListComputeNodeGroupsResponse,
+  ListQueuesRequest,
+  ListQueuesResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  RegisterComputeNodeGroupInstanceRequest,
+  RegisterComputeNodeGroupInstanceResponse,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateClusterRequest,
+  UpdateClusterResponse,
+  UpdateComputeNodeGroupRequest,
+  UpdateComputeNodeGroupResponse,
+  UpdateQueueRequest,
+  UpdateQueueResponse,
+  ValidationException,
 } from "./schemas.js";
 
 export const pcsService: AwsServiceDefinition = {
@@ -179,43 +179,43 @@ export const pcsService: AwsServiceDefinition = {
 const pcsErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const pcsErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const pcsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const pcsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const pcsErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: {},
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const pcsErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const pcsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const createClusterOperation = () =>
@@ -229,14 +229,14 @@ const createClusterOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateClusterRequest,
-    output: Schemas_CreateClusterResponse,
+    input: CreateClusterRequest,
+    output: CreateClusterResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorServiceQuotaExceededException,
@@ -258,14 +258,14 @@ const createComputeNodeGroupOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateComputeNodeGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateComputeNodeGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateComputeNodeGroupRequest,
-    output: Schemas_CreateComputeNodeGroupResponse,
+    input: CreateComputeNodeGroupRequest,
+    output: CreateComputeNodeGroupResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorServiceQuotaExceededException,
@@ -288,14 +288,14 @@ const createQueueOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateQueueRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateQueueRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateQueueRequest,
-    output: Schemas_CreateQueueResponse,
+    input: CreateQueueRequest,
+    output: CreateQueueResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorServiceQuotaExceededException,
@@ -318,13 +318,13 @@ const deleteClusterOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteClusterRequest,
+    input: DeleteClusterRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       pcsErrorValidationException,
@@ -347,13 +347,13 @@ const deleteComputeNodeGroupOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteComputeNodeGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteComputeNodeGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteComputeNodeGroupRequest,
+    input: DeleteComputeNodeGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       pcsErrorValidationException,
@@ -376,13 +376,13 @@ const deleteQueueOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteQueueRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteQueueRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteQueueRequest,
+    input: DeleteQueueRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       pcsErrorValidationException,
@@ -404,14 +404,14 @@ const getClusterOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetClusterRequest,
-    output: Schemas_GetClusterResponse,
+    input: GetClusterRequest,
+    output: GetClusterResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorAccessDeniedException,
@@ -432,14 +432,14 @@ const getComputeNodeGroupOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetComputeNodeGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetComputeNodeGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetComputeNodeGroupRequest,
-    output: Schemas_GetComputeNodeGroupResponse,
+    input: GetComputeNodeGroupRequest,
+    output: GetComputeNodeGroupResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorAccessDeniedException,
@@ -460,14 +460,14 @@ const getQueueOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetQueueRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetQueueRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetQueueRequest,
-    output: Schemas_GetQueueResponse,
+    input: GetQueueRequest,
+    output: GetQueueResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorAccessDeniedException,
@@ -492,14 +492,14 @@ const listClustersOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListClustersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListClustersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListClustersRequest,
-    output: Schemas_ListClustersResponse,
+    input: ListClustersRequest,
+    output: ListClustersResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorAccessDeniedException,
@@ -524,14 +524,14 @@ const listComputeNodeGroupsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListComputeNodeGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListComputeNodeGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListComputeNodeGroupsRequest,
-    output: Schemas_ListComputeNodeGroupsResponse,
+    input: ListComputeNodeGroupsRequest,
+    output: ListComputeNodeGroupsResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorAccessDeniedException,
@@ -556,14 +556,14 @@ const listQueuesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListQueuesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListQueuesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListQueuesRequest,
-    output: Schemas_ListQueuesResponse,
+    input: ListQueuesRequest,
+    output: ListQueuesResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorAccessDeniedException,
@@ -584,14 +584,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [pcsErrorResourceNotFoundException],
   }) as const;
 
@@ -606,14 +606,14 @@ const registerComputeNodeGroupInstanceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_RegisterComputeNodeGroupInstanceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterComputeNodeGroupInstanceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RegisterComputeNodeGroupInstanceRequest,
-    output: Schemas_RegisterComputeNodeGroupInstanceResponse,
+    input: RegisterComputeNodeGroupInstanceRequest,
+    output: RegisterComputeNodeGroupInstanceResponse,
     errors: [pcsErrorAccessDeniedException, pcsErrorInternalServerException],
   }) as const;
 
@@ -627,13 +627,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       pcsErrorServiceQuotaExceededException,
@@ -651,13 +651,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [pcsErrorResourceNotFoundException],
   }) as const;
@@ -673,14 +673,14 @@ const updateClusterOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_UpdateClusterRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateClusterRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateClusterRequest,
-    output: Schemas_UpdateClusterResponse,
+    input: UpdateClusterRequest,
+    output: UpdateClusterResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorAccessDeniedException,
@@ -702,14 +702,14 @@ const updateComputeNodeGroupOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_UpdateComputeNodeGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateComputeNodeGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateComputeNodeGroupRequest,
-    output: Schemas_UpdateComputeNodeGroupResponse,
+    input: UpdateComputeNodeGroupRequest,
+    output: UpdateComputeNodeGroupResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorServiceQuotaExceededException,
@@ -732,14 +732,14 @@ const updateQueueOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_UpdateQueueRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateQueueRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateQueueRequest,
-    output: Schemas_UpdateQueueResponse,
+    input: UpdateQueueRequest,
+    output: UpdateQueueResponse,
     errors: [
       pcsErrorValidationException,
       pcsErrorServiceQuotaExceededException,
@@ -753,120 +753,120 @@ const updateQueueOperation = () =>
 
 /** Creates a cluster in your account. PCS creates the cluster controller in a service-owned account. The cluster controller communicates with the cluster resources in your account. The subnets and security groups for the cluster must already exist before you use this API action. */
 export const makeCreateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(createClusterOperation()),
   );
 
-/** Creates a managed set of compute nodes. You associate a compute node group with a cluster through 1 or more PCS queues or as part of the login fleet. A compute node group includes the definition of the compute properties and lifecycle management. PCS uses the information you provide to this API action to launch compute nodes in your account. You can only specify subnets in the same Amazon VPC as your cluster. You receive billing charges for the compute nodes that PCS launches in your account. You must already have a launch template before you call this API. For more information, see Launch an instance from a launch template in the Amazon Elastic Compute Cloud User Guide for Linux Instances. */
+/** Creates a managed set of compute nodes. You associate a compute node group with a cluster through 1 or more PCS queues or as part of the login fleet. A compute node group includes the definition of the compute properties and lifecycle management. PCS uses the information you provide to this API action to launch compute nodes in your account. You can only specify subnets in the same Amazon VPC as your cluster. You receive billing charges for the compute nodes that PCS launches in your account. You can configure common instance settings, such as the AMI, security groups, and SSH key pair, directly on the compute node group, or you can provide a custom EC2 launch template. To use a launch template that PCS manages, set launchTemplateMode to MANAGED and don't provide customLaunchTemplate. In this case, you must specify amiId and securityGroupIds. For more information, see Configuring instance settings for compute node groups in PCS in the PCS User Guide. */
 export const makeCreateComputeNodeGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(createComputeNodeGroupOperation()),
   );
 
 /** Creates a job queue. You must associate 1 or more compute node groups with the queue. You can associate 1 compute node group with multiple queues. */
 export const makeCreateQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(createQueueOperation()),
   );
 
 /** Deletes a cluster and all its linked resources. You must delete all queues and compute node groups associated with the cluster before you can delete the cluster. Success means AWS accepted the request. */
 export const makeDeleteCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(deleteClusterOperation()),
   );
 
 /** Deletes a compute node group. You must delete all queues associated with the compute node group first. Success means AWS accepted the request. */
 export const makeDeleteComputeNodeGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(deleteComputeNodeGroupOperation()),
   );
 
 /** Deletes a job queue. If the compute node group associated with this queue isn't associated with any other queues, PCS terminates all the compute nodes for this queue. Success means AWS accepted the request. */
 export const makeDeleteQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(deleteQueueOperation()),
   );
 
 /** Returns detailed information about a running cluster in your account. This API action provides networking information, endpoint information for communication with the scheduler, and provisioning status. */
 export const makeGetCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(getClusterOperation()),
   );
 
 /** Returns detailed information about a compute node group. This API action provides networking information, EC2 instance type, compute node group status, and scheduler (such as Slurm) configuration. */
 export const makeGetComputeNodeGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(getComputeNodeGroupOperation()),
   );
 
 /** Returns detailed information about a queue. The information includes the compute node groups that the queue uses to schedule jobs. */
 export const makeGetQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(getQueueOperation()),
   );
 
 /** Returns a list of running clusters in your account. This call returns one page. Use listClustersPages to read subsequent pages. */
 export const makeListClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(listClustersOperation()),
   );
 
 /** Returns a list of all compute node groups associated with a cluster. This call returns one page. Use listComputeNodeGroupsPages to read subsequent pages. */
 export const makeListComputeNodeGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(listComputeNodeGroupsOperation()),
   );
 
 /** Returns a list of all queues associated with a cluster. This call returns one page. Use listQueuesPages to read subsequent pages. */
 export const makeListQueues = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(listQueuesOperation()),
   );
 
 /** Returns a list of all tags on an PCS resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(listTagsForResourceOperation()),
   );
 
 /** This API action isn't intended for you to use. */
 export const makeRegisterComputeNodeGroupInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(registerComputeNodeGroupInstanceOperation()),
   );
 
 /** Adds or edits tags on an PCS resource. Each tag consists of a tag key and a tag value. The tag key and tag value are case-sensitive strings. The tag value can be an empty (null) string. To add a tag, specify a new tag key and a tag value. To edit a tag, specify an existing tag key and a new tag value. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(tagResourceOperation()),
   );
 
 /** Deletes tags from an PCS resource. To delete a tag, specify the tag key and the Amazon Resource Name (ARN) of the PCS resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(untagResourceOperation()),
   );
 
 /** Updates a cluster configuration. You can update the scheduler version, modify scheduler settings, and update accounting configuration for an existing cluster. For more information about updating the scheduler version, see Updating the scheduler version on a cluster in the PCS User Guide. */
 export const makeUpdateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(updateClusterOperation()),
   );
 
 /** Updates a compute node group. You can update many of the fields related to your compute node group including the configurations for networking, compute nodes, and settings specific to your scheduler (such as Slurm). */
 export const makeUpdateComputeNodeGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(updateComputeNodeGroupOperation()),
   );
 
 /** Updates the compute node group configuration of a queue. Use this API to change the compute node groups that the queue can send jobs to. */
 export const makeUpdateQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(pcsService)(updateQueueOperation()),
   );
 
 /** The makePCSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makePCSClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makePCSClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(pcsService);
   const bindOperationPages = aws.bindOperationPages(pcsService);
   const listClustersOperationDefinition = listClustersOperation();
@@ -876,7 +876,7 @@ export const makePCSClient = /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
   return {
     /** Creates a cluster in your account. PCS creates the cluster controller in a service-owned account. The cluster controller communicates with the cluster resources in your account. The subnets and security groups for the cluster must already exist before you use this API action. */
     createCluster: bindOperation(createClusterOperation()),
-    /** Creates a managed set of compute nodes. You associate a compute node group with a cluster through 1 or more PCS queues or as part of the login fleet. A compute node group includes the definition of the compute properties and lifecycle management. PCS uses the information you provide to this API action to launch compute nodes in your account. You can only specify subnets in the same Amazon VPC as your cluster. You receive billing charges for the compute nodes that PCS launches in your account. You must already have a launch template before you call this API. For more information, see Launch an instance from a launch template in the Amazon Elastic Compute Cloud User Guide for Linux Instances. */
+    /** Creates a managed set of compute nodes. You associate a compute node group with a cluster through 1 or more PCS queues or as part of the login fleet. A compute node group includes the definition of the compute properties and lifecycle management. PCS uses the information you provide to this API action to launch compute nodes in your account. You can only specify subnets in the same Amazon VPC as your cluster. You receive billing charges for the compute nodes that PCS launches in your account. You can configure common instance settings, such as the AMI, security groups, and SSH key pair, directly on the compute node group, or you can provide a custom EC2 launch template. To use a launch template that PCS manages, set launchTemplateMode to MANAGED and don't provide customLaunchTemplate. In this case, you must specify amiId and securityGroupIds. For more information, see Configuring instance settings for compute node groups in PCS in the PCS User Guide. */
     createComputeNodeGroup: bindOperation(createComputeNodeGroupOperation()),
     /** Creates a job queue. You must associate 1 or more compute node groups with the queue. You can associate 1 compute node group with multiple queues. */
     createQueue: bindOperation(createQueueOperation()),

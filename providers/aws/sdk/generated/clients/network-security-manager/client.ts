@@ -3,103 +3,107 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateDeploymentInput as Schemas_CreateDeploymentInput,
-  CreateDeploymentResponseContent as Schemas_CreateDeploymentResponseContent,
-  CreateDeploymentSnapshotInput as Schemas_CreateDeploymentSnapshotInput,
-  CreateDeploymentSnapshotResponseContent as Schemas_CreateDeploymentSnapshotResponseContent,
-  CreatePolicyInput as Schemas_CreatePolicyInput,
-  CreatePolicyResponseContent as Schemas_CreatePolicyResponseContent,
-  CreatePolicySnapshotInput as Schemas_CreatePolicySnapshotInput,
-  CreatePolicySnapshotResponseContent as Schemas_CreatePolicySnapshotResponseContent,
-  CreateRuleInput as Schemas_CreateRuleInput,
-  CreateRuleResponseContent as Schemas_CreateRuleResponseContent,
-  CreateRuleSnapshotInput as Schemas_CreateRuleSnapshotInput,
-  CreateRuleSnapshotResponseContent as Schemas_CreateRuleSnapshotResponseContent,
-  CreateScopeInput as Schemas_CreateScopeInput,
-  CreateScopeResponseContent as Schemas_CreateScopeResponseContent,
-  CreateScopeSnapshotInput as Schemas_CreateScopeSnapshotInput,
-  CreateScopeSnapshotResponseContent as Schemas_CreateScopeSnapshotResponseContent,
-  CreateTemplateInput as Schemas_CreateTemplateInput,
-  CreateTemplateResponseContent as Schemas_CreateTemplateResponseContent,
-  CreateTemplateSnapshotInput as Schemas_CreateTemplateSnapshotInput,
-  CreateTemplateSnapshotResponseContent as Schemas_CreateTemplateSnapshotResponseContent,
-  DeleteAdminAccountRequest as Schemas_DeleteAdminAccountRequest,
-  DeleteDeploymentInput as Schemas_DeleteDeploymentInput,
-  DeletePolicyInput as Schemas_DeletePolicyInput,
-  DeleteRuleInput as Schemas_DeleteRuleInput,
-  DeleteScopeInput as Schemas_DeleteScopeInput,
-  DeleteTemplateInput as Schemas_DeleteTemplateInput,
-  GenerateRuleConfigurationRequest as Schemas_GenerateRuleConfigurationRequest,
-  GenerateRuleConfigurationResponseContent as Schemas_GenerateRuleConfigurationResponseContent,
-  GetAdminAccountRequest as Schemas_GetAdminAccountRequest,
-  GetAdminAccountResponseContent as Schemas_GetAdminAccountResponseContent,
-  GetDeploymentInput as Schemas_GetDeploymentInput,
-  GetDeploymentResponseContent as Schemas_GetDeploymentResponseContent,
-  GetPolicyInput as Schemas_GetPolicyInput,
-  GetPolicyResponseContent as Schemas_GetPolicyResponseContent,
-  GetRuleInput as Schemas_GetRuleInput,
-  GetRuleResponseContent as Schemas_GetRuleResponseContent,
-  GetScopeInput as Schemas_GetScopeInput,
-  GetScopeResponseContent as Schemas_GetScopeResponseContent,
-  GetTemplateInput as Schemas_GetTemplateInput,
-  GetTemplateResponseContent as Schemas_GetTemplateResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListAdminAccountsRequest as Schemas_ListAdminAccountsRequest,
-  ListAdminAccountsResponseContent as Schemas_ListAdminAccountsResponseContent,
-  ListAggregateResourceSynchronizationStatusesInput as Schemas_ListAggregateResourceSynchronizationStatusesInput,
-  ListAggregateResourceSynchronizationStatusesResponseContent as Schemas_ListAggregateResourceSynchronizationStatusesResponseContent,
-  ListDeploymentSnapshotsInput as Schemas_ListDeploymentSnapshotsInput,
-  ListDeploymentSnapshotsResponseContent as Schemas_ListDeploymentSnapshotsResponseContent,
-  ListDeploymentsInput as Schemas_ListDeploymentsInput,
-  ListDeploymentsResponseContent as Schemas_ListDeploymentsResponseContent,
-  ListPoliciesInput as Schemas_ListPoliciesInput,
-  ListPoliciesResponseContent as Schemas_ListPoliciesResponseContent,
-  ListPolicySnapshotsInput as Schemas_ListPolicySnapshotsInput,
-  ListPolicySnapshotsResponseContent as Schemas_ListPolicySnapshotsResponseContent,
-  ListResourceAssociationsInput as Schemas_ListResourceAssociationsInput,
-  ListResourceAssociationsResponseContent as Schemas_ListResourceAssociationsResponseContent,
-  ListResourceSynchronizationStatusesInput as Schemas_ListResourceSynchronizationStatusesInput,
-  ListResourceSynchronizationStatusesResponseContent as Schemas_ListResourceSynchronizationStatusesResponseContent,
-  ListRuleSnapshotsInput as Schemas_ListRuleSnapshotsInput,
-  ListRuleSnapshotsResponseContent as Schemas_ListRuleSnapshotsResponseContent,
-  ListRulesInput as Schemas_ListRulesInput,
-  ListRulesResponseContent as Schemas_ListRulesResponseContent,
-  ListScopeSnapshotsInput as Schemas_ListScopeSnapshotsInput,
-  ListScopeSnapshotsResponseContent as Schemas_ListScopeSnapshotsResponseContent,
-  ListScopesInput as Schemas_ListScopesInput,
-  ListScopesResponseContent as Schemas_ListScopesResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTemplateSnapshotsInput as Schemas_ListTemplateSnapshotsInput,
-  ListTemplateSnapshotsResponseContent as Schemas_ListTemplateSnapshotsResponseContent,
-  ListTemplatesInput as Schemas_ListTemplatesInput,
-  ListTemplatesResponseContent as Schemas_ListTemplatesResponseContent,
-  PutAdminAccountRequest as Schemas_PutAdminAccountRequest,
-  PutAdminAccountResponseContent as Schemas_PutAdminAccountResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  TagPolicyViolationException as Schemas_TagPolicyViolationException,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateDeploymentInput as Schemas_UpdateDeploymentInput,
-  UpdateDeploymentResponseContent as Schemas_UpdateDeploymentResponseContent,
-  UpdatePolicyInput as Schemas_UpdatePolicyInput,
-  UpdatePolicyResponseContent as Schemas_UpdatePolicyResponseContent,
-  UpdateRuleInput as Schemas_UpdateRuleInput,
-  UpdateRuleResponseContent as Schemas_UpdateRuleResponseContent,
-  UpdateScopeInput as Schemas_UpdateScopeInput,
-  UpdateScopeResponseContent as Schemas_UpdateScopeResponseContent,
-  UpdateTemplateInput as Schemas_UpdateTemplateInput,
-  UpdateTemplateResponseContent as Schemas_UpdateTemplateResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateDeploymentInput,
+  CreateDeploymentResponseContent,
+  CreateDeploymentSnapshotInput,
+  CreateDeploymentSnapshotResponseContent,
+  CreatePolicyInput,
+  CreatePolicyResponseContent,
+  CreatePolicySnapshotInput,
+  CreatePolicySnapshotResponseContent,
+  CreateRuleInput,
+  CreateRuleResponseContent,
+  CreateRuleSnapshotInput,
+  CreateRuleSnapshotResponseContent,
+  CreateScopeInput,
+  CreateScopeResponseContent,
+  CreateScopeSnapshotInput,
+  CreateScopeSnapshotResponseContent,
+  CreateTemplateInput,
+  CreateTemplateResponseContent,
+  CreateTemplateSnapshotInput,
+  CreateTemplateSnapshotResponseContent,
+  DeleteAdminAccountRequest,
+  DeleteDeploymentInput,
+  DeletePolicyInput,
+  DeleteRuleInput,
+  DeleteScopeInput,
+  DeleteTemplateInput,
+  GenerateRuleConfigurationRequest,
+  GenerateRuleConfigurationResponseContent,
+  GetAdminAccountRequest,
+  GetAdminAccountResponseContent,
+  GetDeploymentInput,
+  GetDeploymentResponseContent,
+  GetPolicyInput,
+  GetPolicyResponseContent,
+  GetRuleInput,
+  GetRuleResponseContent,
+  GetScopeInput,
+  GetScopeResponseContent,
+  GetTemplateInput,
+  GetTemplateResponseContent,
+  InternalServerException,
+  ListAdminAccountsRequest,
+  ListAdminAccountsResponseContent,
+  ListAggregateResourceSynchronizationStatusesInput,
+  ListAggregateResourceSynchronizationStatusesResponseContent,
+  ListDeploymentSnapshotsInput,
+  ListDeploymentSnapshotsResponseContent,
+  ListDeploymentsInput,
+  ListDeploymentsResponseContent,
+  ListEntityCoveragesInput,
+  ListEntityCoveragesResponseContent,
+  ListPoliciesInput,
+  ListPoliciesResponseContent,
+  ListPolicySnapshotsInput,
+  ListPolicySnapshotsResponseContent,
+  ListProtectedResourceCoveragesInput,
+  ListProtectedResourceCoveragesResponseContent,
+  ListResourceAssociationsInput,
+  ListResourceAssociationsResponseContent,
+  ListResourceSynchronizationStatusesInput,
+  ListResourceSynchronizationStatusesResponseContent,
+  ListRuleSnapshotsInput,
+  ListRuleSnapshotsResponseContent,
+  ListRulesInput,
+  ListRulesResponseContent,
+  ListScopeSnapshotsInput,
+  ListScopeSnapshotsResponseContent,
+  ListScopesInput,
+  ListScopesResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  ListTemplateSnapshotsInput,
+  ListTemplateSnapshotsResponseContent,
+  ListTemplatesInput,
+  ListTemplatesResponseContent,
+  PutAdminAccountRequest,
+  PutAdminAccountResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  ServiceUnavailableException,
+  TagPolicyViolationException,
+  TagResourceInput,
+  ThrottlingException,
+  UntagResourceInput,
+  UpdateDeploymentInput,
+  UpdateDeploymentResponseContent,
+  UpdatePolicyInput,
+  UpdatePolicyResponseContent,
+  UpdateRuleInput,
+  UpdateRuleResponseContent,
+  UpdateScopeInput,
+  UpdateScopeResponseContent,
+  UpdateTemplateInput,
+  UpdateTemplateResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const networkSecurityManagerService: AwsServiceDefinition = {
@@ -182,37 +186,37 @@ export const networkSecurityManagerService: AwsServiceDefinition = {
 const networkSecurityManagerErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const networkSecurityManagerErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const networkSecurityManagerErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const networkSecurityManagerErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const networkSecurityManagerErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: {},
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const networkSecurityManagerErrorTagPolicyViolationException = {
   name: "TagPolicyViolationException",
   retryable: null,
-  schema: Schemas_TagPolicyViolationException,
+  schema: TagPolicyViolationException,
 };
 
 const networkSecurityManagerErrorThrottlingException = {
@@ -220,19 +224,19 @@ const networkSecurityManagerErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const networkSecurityManagerErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const networkSecurityManagerErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const createDeploymentOperation = () =>
@@ -245,8 +249,8 @@ const createDeploymentOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateDeploymentInput.mapFields(
-        FxStruct_pick([
+      payload: CreateDeploymentInput.mapFields(
+        pick([
           "deploymentConfiguration",
           "clientToken",
           "isPublished",
@@ -258,8 +262,8 @@ const createDeploymentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDeploymentInput,
-    output: Schemas_CreateDeploymentResponseContent,
+    input: CreateDeploymentInput,
+    output: CreateDeploymentResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -282,21 +286,22 @@ const createDeploymentSnapshotOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateDeploymentSnapshotInput.mapFields(
-        FxStruct_pick(["deploymentIdentifier"]),
+      params: CreateDeploymentSnapshotInput.mapFields(
+        pick(["deploymentIdentifier"]),
       ),
-      payload: Schemas_CreateDeploymentSnapshotInput.mapFields(
-        FxStruct_pick(["clientToken", "tags"]),
+      payload: CreateDeploymentSnapshotInput.mapFields(
+        pick(["clientToken", "tags"]),
       ),
     },
-    input: Schemas_CreateDeploymentSnapshotInput,
-    output: Schemas_CreateDeploymentSnapshotResponseContent,
+    input: CreateDeploymentSnapshotInput,
+    output: CreateDeploymentSnapshotResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
       networkSecurityManagerErrorInternalServerException,
       networkSecurityManagerErrorResourceNotFoundException,
       networkSecurityManagerErrorServiceQuotaExceededException,
+      networkSecurityManagerErrorTagPolicyViolationException,
       networkSecurityManagerErrorThrottlingException,
       networkSecurityManagerErrorValidationException,
     ],
@@ -312,8 +317,8 @@ const createPolicyOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreatePolicyInput.mapFields(
-        FxStruct_pick([
+      payload: CreatePolicyInput.mapFields(
+        pick([
           "policyDescription",
           "policyName",
           "associatedTemplateAndRuleList",
@@ -326,8 +331,8 @@ const createPolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreatePolicyInput,
-    output: Schemas_CreatePolicyResponseContent,
+    input: CreatePolicyInput,
+    output: CreatePolicyResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -350,21 +355,20 @@ const createPolicySnapshotOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreatePolicySnapshotInput.mapFields(
-        FxStruct_pick(["policyIdentifier"]),
-      ),
-      payload: Schemas_CreatePolicySnapshotInput.mapFields(
-        FxStruct_pick(["clientToken", "tags"]),
+      params: CreatePolicySnapshotInput.mapFields(pick(["policyIdentifier"])),
+      payload: CreatePolicySnapshotInput.mapFields(
+        pick(["clientToken", "tags"]),
       ),
     },
-    input: Schemas_CreatePolicySnapshotInput,
-    output: Schemas_CreatePolicySnapshotResponseContent,
+    input: CreatePolicySnapshotInput,
+    output: CreatePolicySnapshotResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
       networkSecurityManagerErrorInternalServerException,
       networkSecurityManagerErrorResourceNotFoundException,
       networkSecurityManagerErrorServiceQuotaExceededException,
+      networkSecurityManagerErrorTagPolicyViolationException,
       networkSecurityManagerErrorThrottlingException,
       networkSecurityManagerErrorValidationException,
     ],
@@ -380,8 +384,8 @@ const createRuleOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateRuleInput.mapFields(
-        FxStruct_pick([
+      payload: CreateRuleInput.mapFields(
+        pick([
           "configuration",
           "clientToken",
           "isPublished",
@@ -393,8 +397,8 @@ const createRuleOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateRuleInput,
-    output: Schemas_CreateRuleResponseContent,
+    input: CreateRuleInput,
+    output: CreateRuleResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -417,21 +421,18 @@ const createRuleSnapshotOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateRuleSnapshotInput.mapFields(
-        FxStruct_pick(["ruleIdentifier"]),
-      ),
-      payload: Schemas_CreateRuleSnapshotInput.mapFields(
-        FxStruct_pick(["clientToken", "tags"]),
-      ),
+      params: CreateRuleSnapshotInput.mapFields(pick(["ruleIdentifier"])),
+      payload: CreateRuleSnapshotInput.mapFields(pick(["clientToken", "tags"])),
     },
-    input: Schemas_CreateRuleSnapshotInput,
-    output: Schemas_CreateRuleSnapshotResponseContent,
+    input: CreateRuleSnapshotInput,
+    output: CreateRuleSnapshotResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
       networkSecurityManagerErrorInternalServerException,
       networkSecurityManagerErrorResourceNotFoundException,
       networkSecurityManagerErrorServiceQuotaExceededException,
+      networkSecurityManagerErrorTagPolicyViolationException,
       networkSecurityManagerErrorThrottlingException,
       networkSecurityManagerErrorValidationException,
     ],
@@ -447,8 +448,9 @@ const createScopeOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateScopeInput.mapFields(
-        FxStruct_pick([
+      payload: CreateScopeInput.mapFields(
+        pick([
+          "specializedScopeType",
           "clientToken",
           "isPublished",
           "scopeName",
@@ -458,8 +460,8 @@ const createScopeOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateScopeInput,
-    output: Schemas_CreateScopeResponseContent,
+    input: CreateScopeInput,
+    output: CreateScopeResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -482,21 +484,20 @@ const createScopeSnapshotOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateScopeSnapshotInput.mapFields(
-        FxStruct_pick(["scopeIdentifier"]),
-      ),
-      payload: Schemas_CreateScopeSnapshotInput.mapFields(
-        FxStruct_pick(["clientToken", "tags"]),
+      params: CreateScopeSnapshotInput.mapFields(pick(["scopeIdentifier"])),
+      payload: CreateScopeSnapshotInput.mapFields(
+        pick(["clientToken", "tags"]),
       ),
     },
-    input: Schemas_CreateScopeSnapshotInput,
-    output: Schemas_CreateScopeSnapshotResponseContent,
+    input: CreateScopeSnapshotInput,
+    output: CreateScopeSnapshotResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
       networkSecurityManagerErrorInternalServerException,
       networkSecurityManagerErrorResourceNotFoundException,
       networkSecurityManagerErrorServiceQuotaExceededException,
+      networkSecurityManagerErrorTagPolicyViolationException,
       networkSecurityManagerErrorThrottlingException,
       networkSecurityManagerErrorValidationException,
     ],
@@ -512,8 +513,8 @@ const createTemplateOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateTemplateInput.mapFields(
-        FxStruct_pick([
+      payload: CreateTemplateInput.mapFields(
+        pick([
           "templateName",
           "clientToken",
           "isPublished",
@@ -524,8 +525,8 @@ const createTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateTemplateInput,
-    output: Schemas_CreateTemplateResponseContent,
+    input: CreateTemplateInput,
+    output: CreateTemplateResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -548,21 +549,22 @@ const createTemplateSnapshotOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateTemplateSnapshotInput.mapFields(
-        FxStruct_pick(["templateIdentifier"]),
+      params: CreateTemplateSnapshotInput.mapFields(
+        pick(["templateIdentifier"]),
       ),
-      payload: Schemas_CreateTemplateSnapshotInput.mapFields(
-        FxStruct_pick(["clientToken", "tags"]),
+      payload: CreateTemplateSnapshotInput.mapFields(
+        pick(["clientToken", "tags"]),
       ),
     },
-    input: Schemas_CreateTemplateSnapshotInput,
-    output: Schemas_CreateTemplateSnapshotResponseContent,
+    input: CreateTemplateSnapshotInput,
+    output: CreateTemplateSnapshotResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
       networkSecurityManagerErrorInternalServerException,
       networkSecurityManagerErrorResourceNotFoundException,
       networkSecurityManagerErrorServiceQuotaExceededException,
+      networkSecurityManagerErrorTagPolicyViolationException,
       networkSecurityManagerErrorThrottlingException,
       networkSecurityManagerErrorValidationException,
     ],
@@ -577,12 +579,10 @@ const deleteAdminAccountOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAdminAccountRequest.mapFields(
-        FxStruct_pick(["accountId"]),
-      ),
+      params: DeleteAdminAccountRequest.mapFields(pick(["accountId"])),
     },
-    input: Schemas_DeleteAdminAccountRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAdminAccountRequest,
+    output: Empty(204),
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -600,12 +600,10 @@ const deleteDeploymentOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteDeploymentInput.mapFields(
-        FxStruct_pick(["deploymentIdentifier"]),
-      ),
+      params: DeleteDeploymentInput.mapFields(pick(["deploymentIdentifier"])),
     },
-    input: Schemas_DeleteDeploymentInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteDeploymentInput,
+    output: Empty(204),
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -624,12 +622,10 @@ const deletePolicyOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeletePolicyInput.mapFields(
-        FxStruct_pick(["policyIdentifier"]),
-      ),
+      params: DeletePolicyInput.mapFields(pick(["policyIdentifier"])),
     },
-    input: Schemas_DeletePolicyInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeletePolicyInput,
+    output: Empty(204),
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -648,12 +644,10 @@ const deleteRuleOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteRuleInput.mapFields(
-        FxStruct_pick(["ruleIdentifier"]),
-      ),
+      params: DeleteRuleInput.mapFields(pick(["ruleIdentifier"])),
     },
-    input: Schemas_DeleteRuleInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteRuleInput,
+    output: Empty(204),
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -672,12 +666,10 @@ const deleteScopeOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteScopeInput.mapFields(
-        FxStruct_pick(["scopeIdentifier"]),
-      ),
+      params: DeleteScopeInput.mapFields(pick(["scopeIdentifier"])),
     },
-    input: Schemas_DeleteScopeInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteScopeInput,
+    output: Empty(204),
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -696,12 +688,10 @@ const deleteTemplateOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteTemplateInput.mapFields(
-        FxStruct_pick(["templateIdentifier"]),
-      ),
+      params: DeleteTemplateInput.mapFields(pick(["templateIdentifier"])),
     },
-    input: Schemas_DeleteTemplateInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteTemplateInput,
+    output: Empty(204),
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -721,8 +711,8 @@ const generateRuleConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GenerateRuleConfigurationRequest.mapFields(
-        FxStruct_pick([
+      payload: GenerateRuleConfigurationRequest.mapFields(
+        pick([
           "clientToken",
           "ruleFirewallType",
           "ruleType",
@@ -732,8 +722,8 @@ const generateRuleConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GenerateRuleConfigurationRequest,
-    output: Schemas_GenerateRuleConfigurationResponseContent,
+    input: GenerateRuleConfigurationRequest,
+    output: GenerateRuleConfigurationResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -751,12 +741,10 @@ const getAdminAccountOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAdminAccountRequest.mapFields(
-        FxStruct_pick(["accountId"]),
-      ),
+      params: GetAdminAccountRequest.mapFields(pick(["accountId"])),
     },
-    input: Schemas_GetAdminAccountRequest,
-    output: Schemas_GetAdminAccountResponseContent,
+    input: GetAdminAccountRequest,
+    output: GetAdminAccountResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -775,12 +763,10 @@ const getDeploymentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDeploymentInput.mapFields(
-        FxStruct_pick(["deploymentIdentifier"]),
-      ),
+      params: GetDeploymentInput.mapFields(pick(["deploymentIdentifier"])),
     },
-    input: Schemas_GetDeploymentInput,
-    output: Schemas_GetDeploymentResponseContent,
+    input: GetDeploymentInput,
+    output: GetDeploymentResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -799,12 +785,10 @@ const getPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetPolicyInput.mapFields(
-        FxStruct_pick(["policyIdentifier"]),
-      ),
+      params: GetPolicyInput.mapFields(pick(["policyIdentifier"])),
     },
-    input: Schemas_GetPolicyInput,
-    output: Schemas_GetPolicyResponseContent,
+    input: GetPolicyInput,
+    output: GetPolicyResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -823,10 +807,10 @@ const getRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRuleInput.mapFields(FxStruct_pick(["ruleIdentifier"])),
+      params: GetRuleInput.mapFields(pick(["ruleIdentifier"])),
     },
-    input: Schemas_GetRuleInput,
-    output: Schemas_GetRuleResponseContent,
+    input: GetRuleInput,
+    output: GetRuleResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -845,12 +829,10 @@ const getScopeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetScopeInput.mapFields(
-        FxStruct_pick(["scopeIdentifier"]),
-      ),
+      params: GetScopeInput.mapFields(pick(["scopeIdentifier"])),
     },
-    input: Schemas_GetScopeInput,
-    output: Schemas_GetScopeResponseContent,
+    input: GetScopeInput,
+    output: GetScopeResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -869,12 +851,10 @@ const getTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTemplateInput.mapFields(
-        FxStruct_pick(["templateIdentifier"]),
-      ),
+      params: GetTemplateInput.mapFields(pick(["templateIdentifier"])),
     },
-    input: Schemas_GetTemplateInput,
-    output: Schemas_GetTemplateResponseContent,
+    input: GetTemplateInput,
+    output: GetTemplateResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -897,12 +877,12 @@ const listAdminAccountsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAdminAccountsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListAdminAccountsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAdminAccountsRequest,
-    output: Schemas_ListAdminAccountsResponseContent,
+    input: ListAdminAccountsRequest,
+    output: ListAdminAccountsResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -924,13 +904,12 @@ const listAggregateResourceSynchronizationStatusesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query:
-        Schemas_ListAggregateResourceSynchronizationStatusesInput.mapFields(
-          FxStruct_pick(["maxResults", "nextToken", "synchronizationStatus"]),
-        ),
+      query: ListAggregateResourceSynchronizationStatusesInput.mapFields(
+        pick(["maxResults", "nextToken", "synchronizationStatus"]),
+      ),
     },
-    input: Schemas_ListAggregateResourceSynchronizationStatusesInput,
-    output: Schemas_ListAggregateResourceSynchronizationStatusesResponseContent,
+    input: ListAggregateResourceSynchronizationStatusesInput,
+    output: ListAggregateResourceSynchronizationStatusesResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -952,15 +931,15 @@ const listDeploymentSnapshotsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDeploymentSnapshotsInput.mapFields(
-        FxStruct_pick(["deploymentIdentifier"]),
+      params: ListDeploymentSnapshotsInput.mapFields(
+        pick(["deploymentIdentifier"]),
       ),
-      query: Schemas_ListDeploymentSnapshotsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListDeploymentSnapshotsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListDeploymentSnapshotsInput,
-    output: Schemas_ListDeploymentSnapshotsResponseContent,
+    input: ListDeploymentSnapshotsInput,
+    output: ListDeploymentSnapshotsResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -983,12 +962,44 @@ const listDeploymentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDeploymentsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "status"]),
+      query: ListDeploymentsInput.mapFields(
+        pick(["maxResults", "nextToken", "status"]),
       ),
     },
-    input: Schemas_ListDeploymentsInput,
-    output: Schemas_ListDeploymentsResponseContent,
+    input: ListDeploymentsInput,
+    output: ListDeploymentsResponseContent,
+    errors: [
+      networkSecurityManagerErrorAccessDeniedException,
+      networkSecurityManagerErrorInternalServerException,
+      networkSecurityManagerErrorThrottlingException,
+      networkSecurityManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listEntityCoveragesOperation = () =>
+  ({
+    name: "ListEntityCoverages",
+    method: "GET",
+    path: "/resource-coverage/entities",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListEntityCoveragesInput.mapFields(
+        pick([
+          "entityArn",
+          "maxResults",
+          "nextToken",
+          "resourceOwnerAccountId",
+        ]),
+      ),
+    },
+    input: ListEntityCoveragesInput,
+    output: ListEntityCoveragesResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1010,12 +1021,12 @@ const listPoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListPoliciesInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "status"]),
+      query: ListPoliciesInput.mapFields(
+        pick(["maxResults", "nextToken", "status"]),
       ),
     },
-    input: Schemas_ListPoliciesInput,
-    output: Schemas_ListPoliciesResponseContent,
+    input: ListPoliciesInput,
+    output: ListPoliciesResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1037,19 +1048,44 @@ const listPolicySnapshotsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPolicySnapshotsInput.mapFields(
-        FxStruct_pick(["policyIdentifier"]),
-      ),
-      query: Schemas_ListPolicySnapshotsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListPolicySnapshotsInput.mapFields(pick(["policyIdentifier"])),
+      query: ListPolicySnapshotsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListPolicySnapshotsInput,
-    output: Schemas_ListPolicySnapshotsResponseContent,
+    input: ListPolicySnapshotsInput,
+    output: ListPolicySnapshotsResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
       networkSecurityManagerErrorResourceNotFoundException,
+      networkSecurityManagerErrorThrottlingException,
+      networkSecurityManagerErrorValidationException,
+    ],
+  }) as const;
+
+const listProtectedResourceCoveragesOperation = () =>
+  ({
+    name: "ListProtectedResourceCoverages",
+    method: "GET",
+    path: "/resource-coverage/protected-resources",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListProtectedResourceCoveragesInput.mapFields(
+        pick(["entityType", "maxResults", "nextToken", "resourceArn"]),
+      ),
+    },
+    input: ListProtectedResourceCoveragesInput,
+    output: ListProtectedResourceCoveragesResponseContent,
+    errors: [
+      networkSecurityManagerErrorAccessDeniedException,
+      networkSecurityManagerErrorInternalServerException,
       networkSecurityManagerErrorThrottlingException,
       networkSecurityManagerErrorValidationException,
     ],
@@ -1068,12 +1104,12 @@ const listResourceAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListResourceAssociationsInput.mapFields(
-        FxStruct_pick(["resourceIdentifier", "maxResults", "nextToken"]),
+      query: ListResourceAssociationsInput.mapFields(
+        pick(["resourceIdentifier", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListResourceAssociationsInput,
-    output: Schemas_ListResourceAssociationsResponseContent,
+    input: ListResourceAssociationsInput,
+    output: ListResourceAssociationsResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1095,8 +1131,8 @@ const listResourceSynchronizationStatusesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListResourceSynchronizationStatusesInput.mapFields(
-        FxStruct_pick([
+      query: ListResourceSynchronizationStatusesInput.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "synchronizationStatus",
@@ -1104,8 +1140,8 @@ const listResourceSynchronizationStatusesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListResourceSynchronizationStatusesInput,
-    output: Schemas_ListResourceSynchronizationStatusesResponseContent,
+    input: ListResourceSynchronizationStatusesInput,
+    output: ListResourceSynchronizationStatusesResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1128,15 +1164,13 @@ const listRuleSnapshotsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListRuleSnapshotsInput.mapFields(
-        FxStruct_pick(["ruleIdentifier"]),
-      ),
-      query: Schemas_ListRuleSnapshotsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListRuleSnapshotsInput.mapFields(pick(["ruleIdentifier"])),
+      query: ListRuleSnapshotsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListRuleSnapshotsInput,
-    output: Schemas_ListRuleSnapshotsResponseContent,
+    input: ListRuleSnapshotsInput,
+    output: ListRuleSnapshotsResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1159,12 +1193,12 @@ const listRulesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListRulesInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "status"]),
+      query: ListRulesInput.mapFields(
+        pick(["maxResults", "nextToken", "status"]),
       ),
     },
-    input: Schemas_ListRulesInput,
-    output: Schemas_ListRulesResponseContent,
+    input: ListRulesInput,
+    output: ListRulesResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1186,15 +1220,13 @@ const listScopeSnapshotsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListScopeSnapshotsInput.mapFields(
-        FxStruct_pick(["scopeIdentifier"]),
-      ),
-      query: Schemas_ListScopeSnapshotsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListScopeSnapshotsInput.mapFields(pick(["scopeIdentifier"])),
+      query: ListScopeSnapshotsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListScopeSnapshotsInput,
-    output: Schemas_ListScopeSnapshotsResponseContent,
+    input: ListScopeSnapshotsInput,
+    output: ListScopeSnapshotsResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1217,12 +1249,12 @@ const listScopesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListScopesInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "status"]),
+      query: ListScopesInput.mapFields(
+        pick(["maxResults", "nextToken", "status"]),
       ),
     },
-    input: Schemas_ListScopesInput,
-    output: Schemas_ListScopesResponseContent,
+    input: ListScopesInput,
+    output: ListScopesResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1240,12 +1272,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceInput.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1268,15 +1298,15 @@ const listTemplateSnapshotsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTemplateSnapshotsInput.mapFields(
-        FxStruct_pick(["templateIdentifier"]),
+      params: ListTemplateSnapshotsInput.mapFields(
+        pick(["templateIdentifier"]),
       ),
-      query: Schemas_ListTemplateSnapshotsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListTemplateSnapshotsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListTemplateSnapshotsInput,
-    output: Schemas_ListTemplateSnapshotsResponseContent,
+    input: ListTemplateSnapshotsInput,
+    output: ListTemplateSnapshotsResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1299,12 +1329,12 @@ const listTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListTemplatesInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "status"]),
+      query: ListTemplatesInput.mapFields(
+        pick(["maxResults", "nextToken", "templateOwner", "status"]),
       ),
     },
-    input: Schemas_ListTemplatesInput,
-    output: Schemas_ListTemplatesResponseContent,
+    input: ListTemplatesInput,
+    output: ListTemplatesResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1322,12 +1352,12 @@ const putAdminAccountOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutAdminAccountRequest.mapFields(
-        FxStruct_pick(["accountId", "adminScope", "priority"]),
+      payload: PutAdminAccountRequest.mapFields(
+        pick(["accountId", "adminScope", "priority"]),
       ),
     },
-    input: Schemas_PutAdminAccountRequest,
-    output: Schemas_PutAdminAccountResponseContent,
+    input: PutAdminAccountRequest,
+    output: PutAdminAccountResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -1348,13 +1378,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceInput.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceInput.mapFields(pick(["resourceArn"])),
+      payload: TagResourceInput.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceInput,
+    output: Empty(204),
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1374,13 +1402,11 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceInput.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceInput.mapFields(pick(["resourceArn"])),
+      query: UntagResourceInput.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceInput,
+    output: Empty(204),
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorInternalServerException,
@@ -1401,11 +1427,9 @@ const updateDeploymentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDeploymentInput.mapFields(
-        FxStruct_pick(["deploymentIdentifier"]),
-      ),
-      payload: Schemas_UpdateDeploymentInput.mapFields(
-        FxStruct_pick([
+      params: UpdateDeploymentInput.mapFields(pick(["deploymentIdentifier"])),
+      payload: UpdateDeploymentInput.mapFields(
+        pick([
           "deploymentConfiguration",
           "updateToken",
           "isPublished",
@@ -1416,8 +1440,8 @@ const updateDeploymentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateDeploymentInput,
-    output: Schemas_UpdateDeploymentResponseContent,
+    input: UpdateDeploymentInput,
+    output: UpdateDeploymentResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -1439,11 +1463,9 @@ const updatePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdatePolicyInput.mapFields(
-        FxStruct_pick(["policyIdentifier"]),
-      ),
-      payload: Schemas_UpdatePolicyInput.mapFields(
-        FxStruct_pick([
+      params: UpdatePolicyInput.mapFields(pick(["policyIdentifier"])),
+      payload: UpdatePolicyInput.mapFields(
+        pick([
           "policyDescription",
           "updateToken",
           "associatedTemplateAndRuleList",
@@ -1454,8 +1476,8 @@ const updatePolicyOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdatePolicyInput,
-    output: Schemas_UpdatePolicyResponseContent,
+    input: UpdatePolicyInput,
+    output: UpdatePolicyResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -1477,11 +1499,9 @@ const updateRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateRuleInput.mapFields(
-        FxStruct_pick(["ruleIdentifier"]),
-      ),
-      payload: Schemas_UpdateRuleInput.mapFields(
-        FxStruct_pick([
+      params: UpdateRuleInput.mapFields(pick(["ruleIdentifier"])),
+      payload: UpdateRuleInput.mapFields(
+        pick([
           "updateToken",
           "configuration",
           "isPublished",
@@ -1491,8 +1511,8 @@ const updateRuleOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateRuleInput,
-    output: Schemas_UpdateRuleResponseContent,
+    input: UpdateRuleInput,
+    output: UpdateRuleResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -1514,11 +1534,9 @@ const updateScopeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateScopeInput.mapFields(
-        FxStruct_pick(["scopeIdentifier"]),
-      ),
-      payload: Schemas_UpdateScopeInput.mapFields(
-        FxStruct_pick([
+      params: UpdateScopeInput.mapFields(pick(["scopeIdentifier"])),
+      payload: UpdateScopeInput.mapFields(
+        pick([
           "updateToken",
           "isPublished",
           "clientToken",
@@ -1527,8 +1545,8 @@ const updateScopeOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateScopeInput,
-    output: Schemas_UpdateScopeResponseContent,
+    input: UpdateScopeInput,
+    output: UpdateScopeResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -1550,11 +1568,9 @@ const updateTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateTemplateInput.mapFields(
-        FxStruct_pick(["templateIdentifier"]),
-      ),
-      payload: Schemas_UpdateTemplateInput.mapFields(
-        FxStruct_pick([
+      params: UpdateTemplateInput.mapFields(pick(["templateIdentifier"])),
+      payload: UpdateTemplateInput.mapFields(
+        pick([
           "updateToken",
           "isPublished",
           "clientToken",
@@ -1563,8 +1579,8 @@ const updateTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateTemplateInput,
-    output: Schemas_UpdateTemplateResponseContent,
+    input: UpdateTemplateInput,
+    output: UpdateTemplateResponseContent,
     errors: [
       networkSecurityManagerErrorAccessDeniedException,
       networkSecurityManagerErrorConflictException,
@@ -1578,7 +1594,7 @@ const updateTemplateOperation = () =>
 
 /** Creates a deployment. A deployment applies one or more policies to the accounts and resources selected by a scope. Use isPublished to create the deployment in published (ACTIVE) or draft (DRAFT) state. The response includes coverage information and any warnings about the deployment. */
 export const makeCreateDeployment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       createDeploymentOperation(),
     ),
@@ -1586,7 +1602,7 @@ export const makeCreateDeployment = () =>
 
 /** Creates a snapshot of the current published version of the specified deployment. */
 export const makeCreateDeploymentSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       createDeploymentSnapshotOperation(),
     ),
@@ -1594,13 +1610,13 @@ export const makeCreateDeploymentSnapshot = () =>
 
 /** Creates a policy. A policy combines templates and rules with enforcement settings for a firewall type, such as AWS WAF or AWS Shield Advanced. Use isPublished to create the policy in published (ACTIVE) or draft (DRAFT) state. */
 export const makeCreatePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(createPolicyOperation()),
   );
 
 /** Creates a snapshot of the current published version of the specified policy. */
 export const makeCreatePolicySnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       createPolicySnapshotOperation(),
     ),
@@ -1608,13 +1624,13 @@ export const makeCreatePolicySnapshot = () =>
 
 /** Creates a rule. A rule defines a network security configuration to enforce, such as an AWS WAF rule group or configuration data. Use isPublished to create the rule in published (ACTIVE) or draft (DRAFT) state. */
 export const makeCreateRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(createRuleOperation()),
   );
 
 /** Creates a snapshot of the current published version of the specified rule. A snapshot is an immutable, versioned copy that other resources can reference. */
 export const makeCreateRuleSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       createRuleSnapshotOperation(),
     ),
@@ -1622,13 +1638,13 @@ export const makeCreateRuleSnapshot = () =>
 
 /** Creates a scope. A scope selects the accounts and resources that a deployment applies to. Use isPublished to create the scope in published (ACTIVE) or draft (DRAFT) state. */
 export const makeCreateScope = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(createScopeOperation()),
   );
 
 /** Creates a snapshot of the current published version of the specified scope. */
 export const makeCreateScopeSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       createScopeSnapshotOperation(),
     ),
@@ -1636,13 +1652,13 @@ export const makeCreateScopeSnapshot = () =>
 
 /** Creates a template. A template groups one or more rules to simplify reuse across policies. You can also associate rules with a policy directly, without a template. Use isPublished to create the template in published (ACTIVE) or draft (DRAFT) state. */
 export const makeCreateTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(createTemplateOperation()),
   );
 
 /** Creates a snapshot of the current published version of the specified template. */
 export const makeCreateTemplateSnapshot = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       createTemplateSnapshotOperation(),
     ),
@@ -1650,7 +1666,7 @@ export const makeCreateTemplateSnapshot = () =>
 
 /** Removes the specified AWS Network Security Manager administrator account. Success means AWS accepted the request. */
 export const makeDeleteAdminAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       deleteAdminAccountOperation(),
     ),
@@ -1658,7 +1674,7 @@ export const makeDeleteAdminAccount = () =>
 
 /** Deletes the specified deployment. Success means AWS accepted the request. */
 export const makeDeleteDeployment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       deleteDeploymentOperation(),
     ),
@@ -1666,31 +1682,31 @@ export const makeDeleteDeployment = () =>
 
 /** Deletes the specified policy. Success means AWS accepted the request. */
 export const makeDeletePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(deletePolicyOperation()),
   );
 
 /** Deletes the specified rule. Success means AWS accepted the request. */
 export const makeDeleteRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(deleteRuleOperation()),
   );
 
 /** Deletes the specified scope. Success means AWS accepted the request. */
 export const makeDeleteScope = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(deleteScopeOperation()),
   );
 
 /** Deletes the specified template. Success means AWS accepted the request. */
 export const makeDeleteTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(deleteTemplateOperation()),
   );
 
 /** Generates a rule configuration from a natural-language description. Provide a prompt along with the rule's firewall type and rule type. The service returns a configuration that you can use when you create or update a rule. If you also provide an existing configuration, the service edits that configuration instead of generating a new one. */
 export const makeGenerateRuleConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       generateRuleConfigurationOperation(),
     ),
@@ -1698,7 +1714,7 @@ export const makeGenerateRuleConfiguration = () =>
 
 /** Retrieves the details of the specified AWS Network Security Manager administrator account. */
 export const makeGetAdminAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       getAdminAccountOperation(),
     ),
@@ -1706,37 +1722,37 @@ export const makeGetAdminAccount = () =>
 
 /** Retrieves the details of the specified deployment, including coverage information and any warnings. */
 export const makeGetDeployment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(getDeploymentOperation()),
   );
 
 /** Retrieves the details of the specified policy. */
 export const makeGetPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(getPolicyOperation()),
   );
 
 /** Retrieves the details of the specified rule. */
 export const makeGetRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(getRuleOperation()),
   );
 
 /** Retrieves the details of the specified scope. */
 export const makeGetScope = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(getScopeOperation()),
   );
 
 /** Retrieves the details of the specified template. */
 export const makeGetTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(getTemplateOperation()),
   );
 
 /** Lists the AWS Network Security Manager administrator accounts in the organization. This call returns one page. Use listAdminAccountsPages to read subsequent pages. */
 export const makeListAdminAccounts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listAdminAccountsOperation(),
     ),
@@ -1744,7 +1760,7 @@ export const makeListAdminAccounts = () =>
 
 /** Lists the aggregated synchronization statuses of resources across the deployments in your administrator account. You can filter the results by synchronization status and page through them. This call returns one page. Use listAggregateResourceSynchronizationStatusesPages to read subsequent pages. */
 export const makeListAggregateResourceSynchronizationStatuses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listAggregateResourceSynchronizationStatusesOperation(),
     ),
@@ -1752,7 +1768,7 @@ export const makeListAggregateResourceSynchronizationStatuses = () =>
 
 /** Lists the snapshots of the specified deployment. This call returns one page. Use listDeploymentSnapshotsPages to read subsequent pages. */
 export const makeListDeploymentSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listDeploymentSnapshotsOperation(),
     ),
@@ -1760,29 +1776,45 @@ export const makeListDeploymentSnapshots = () =>
 
 /** Lists the deployments in the account. You can filter the results by status and page through them using maxResults and nextToken. This call returns one page. Use listDeploymentsPages to read subsequent pages. */
 export const makeListDeployments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listDeploymentsOperation(),
     ),
   );
 
+/** Lists the protected resources that the specified Network Security Manager entity covers. You can filter the results to the resources owned by a single account and page through them. You must call this operation from the administrator account that owns the Network Security Manager entity. This call returns one page. Use listEntityCoveragesPages to read subsequent pages. */
+export const makeListEntityCoverages = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkSecurityManagerService)(
+      listEntityCoveragesOperation(),
+    ),
+  );
+
 /** Lists the policies in the account. You can filter the results by status and page through them using maxResults and nextToken. This call returns one page. Use listPoliciesPages to read subsequent pages. */
 export const makeListPolicies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(listPoliciesOperation()),
   );
 
 /** Lists the snapshots of the specified policy. This call returns one page. Use listPolicySnapshotsPages to read subsequent pages. */
 export const makeListPolicySnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listPolicySnapshotsOperation(),
     ),
   );
 
+/** Lists the AWS Network Security Manager entities that cover the specified protected resource. You can filter the results by entity type and page through them. You must own the resource. This call returns one page. Use listProtectedResourceCoveragesPages to read subsequent pages. */
+export const makeListProtectedResourceCoverages = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(networkSecurityManagerService)(
+      listProtectedResourceCoveragesOperation(),
+    ),
+  );
+
 /** Lists the resources associated with the specified resource. This call returns one page. Use listResourceAssociationsPages to read subsequent pages. */
 export const makeListResourceAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listResourceAssociationsOperation(),
     ),
@@ -1790,7 +1822,7 @@ export const makeListResourceAssociations = () =>
 
 /** Lists the synchronization statuses of the resources covered by the specified deployment. You can filter the results by synchronization status and page through them. This call returns one page. Use listResourceSynchronizationStatusesPages to read subsequent pages. */
 export const makeListResourceSynchronizationStatuses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listResourceSynchronizationStatusesOperation(),
     ),
@@ -1798,7 +1830,7 @@ export const makeListResourceSynchronizationStatuses = () =>
 
 /** Lists the snapshots of the specified rule. This call returns one page. Use listRuleSnapshotsPages to read subsequent pages. */
 export const makeListRuleSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listRuleSnapshotsOperation(),
     ),
@@ -1806,13 +1838,13 @@ export const makeListRuleSnapshots = () =>
 
 /** Lists the rules in the account. You can filter the results by status and page through them using maxResults and nextToken. This call returns one page. Use listRulesPages to read subsequent pages. */
 export const makeListRules = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(listRulesOperation()),
   );
 
 /** Lists the snapshots of the specified scope. This call returns one page. Use listScopeSnapshotsPages to read subsequent pages. */
 export const makeListScopeSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listScopeSnapshotsOperation(),
     ),
@@ -1820,13 +1852,13 @@ export const makeListScopeSnapshots = () =>
 
 /** Lists the scopes in the account. You can filter the results by status and page through them using maxResults and nextToken. This call returns one page. Use listScopesPages to read subsequent pages. */
 export const makeListScopes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(listScopesOperation()),
   );
 
 /** Lists the tags associated with the specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listTagsForResourceOperation(),
     ),
@@ -1834,7 +1866,7 @@ export const makeListTagsForResource = () =>
 
 /** Lists the snapshots of the specified template. This call returns one page. Use listTemplateSnapshotsPages to read subsequent pages. */
 export const makeListTemplateSnapshots = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       listTemplateSnapshotsOperation(),
     ),
@@ -1842,13 +1874,13 @@ export const makeListTemplateSnapshots = () =>
 
 /** Lists the templates in the account. You can filter the results by status and page through them using maxResults and nextToken. This call returns one page. Use listTemplatesPages to read subsequent pages. */
 export const makeListTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(listTemplatesOperation()),
   );
 
 /** Sets the AWS account that serves as an AWS Network Security Manager administrator account, and optionally configures the scope of resources that the administrator can manage. */
 export const makePutAdminAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       putAdminAccountOperation(),
     ),
@@ -1856,19 +1888,19 @@ export const makePutAdminAccount = () =>
 
 /** Adds or overwrites the specified tags on the given resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from the given resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(untagResourceOperation()),
   );
 
 /** Updates the specified deployment. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the deployment as a draft. */
 export const makeUpdateDeployment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(
       updateDeploymentOperation(),
     ),
@@ -1876,30 +1908,30 @@ export const makeUpdateDeployment = () =>
 
 /** Updates the specified policy. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the policy as a draft. */
 export const makeUpdatePolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(updatePolicyOperation()),
   );
 
 /** Updates the specified rule. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the rule as a draft. */
 export const makeUpdateRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(updateRuleOperation()),
   );
 
 /** Updates the specified scope. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the scope as a draft. */
 export const makeUpdateScope = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(updateScopeOperation()),
   );
 
 /** Updates the specified template. To prevent conflicting concurrent updates, provide the current updateToken. Use isPublished to publish the update or keep the template as a draft. */
 export const makeUpdateTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(networkSecurityManagerService)(updateTemplateOperation()),
   );
 
 /** The makeNetworkSecurityManagerClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeNetworkSecurityManagerClient = /* @__PURE__ */ FxEffect_map(
+export const makeNetworkSecurityManagerClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(networkSecurityManagerService);
@@ -1912,9 +1944,13 @@ export const makeNetworkSecurityManagerClient = /* @__PURE__ */ FxEffect_map(
     const listDeploymentSnapshotsOperationDefinition =
       listDeploymentSnapshotsOperation();
     const listDeploymentsOperationDefinition = listDeploymentsOperation();
+    const listEntityCoveragesOperationDefinition =
+      listEntityCoveragesOperation();
     const listPoliciesOperationDefinition = listPoliciesOperation();
     const listPolicySnapshotsOperationDefinition =
       listPolicySnapshotsOperation();
+    const listProtectedResourceCoveragesOperationDefinition =
+      listProtectedResourceCoveragesOperation();
     const listResourceAssociationsOperationDefinition =
       listResourceAssociationsOperation();
     const listResourceSynchronizationStatusesOperationDefinition =
@@ -1989,11 +2025,19 @@ export const makeNetworkSecurityManagerClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Lists the deployments in the account. You can filter the results by status and page through them using maxResults and nextToken. This call returns one page. Use listDeploymentsPages to read subsequent pages. */
       listDeployments: bindOperation(listDeploymentsOperationDefinition),
+      /** Lists the protected resources that the specified Network Security Manager entity covers. You can filter the results to the resources owned by a single account and page through them. You must call this operation from the administrator account that owns the Network Security Manager entity. This call returns one page. Use listEntityCoveragesPages to read subsequent pages. */
+      listEntityCoverages: bindOperation(
+        listEntityCoveragesOperationDefinition,
+      ),
       /** Lists the policies in the account. You can filter the results by status and page through them using maxResults and nextToken. This call returns one page. Use listPoliciesPages to read subsequent pages. */
       listPolicies: bindOperation(listPoliciesOperationDefinition),
       /** Lists the snapshots of the specified policy. This call returns one page. Use listPolicySnapshotsPages to read subsequent pages. */
       listPolicySnapshots: bindOperation(
         listPolicySnapshotsOperationDefinition,
+      ),
+      /** Lists the AWS Network Security Manager entities that cover the specified protected resource. You can filter the results by entity type and page through them. You must own the resource. This call returns one page. Use listProtectedResourceCoveragesPages to read subsequent pages. */
+      listProtectedResourceCoverages: bindOperation(
+        listProtectedResourceCoveragesOperationDefinition,
       ),
       /** Lists the resources associated with the specified resource. This call returns one page. Use listResourceAssociationsPages to read subsequent pages. */
       listResourceAssociations: bindOperation(
@@ -2052,10 +2096,18 @@ export const makeNetworkSecurityManagerClient = /* @__PURE__ */ FxEffect_map(
         listDeploymentsOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listEntityCoveragesPages: bindOperationPages(
+        listEntityCoveragesOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listPoliciesPages: bindOperationPages(listPoliciesOperationDefinition),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listPolicySnapshotsPages: bindOperationPages(
         listPolicySnapshotsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listProtectedResourceCoveragesPages: bindOperationPages(
+        listProtectedResourceCoveragesOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listResourceAssociationsPages: bindOperationPages(

@@ -3,24 +3,57 @@
 
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
+  isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9]{6}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9]{6}$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[ -;=?-~]+$", "u")),
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session\\/[a-zA-Z0-9._-]+\\/[a-zA-Z0-9_-]+$",
+      "u",
+    ),
+  ),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(new globalThis.RegExp("^[ -;=?-~]+$", "u")),
+);
+
+const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:approval-team\\/[a-zA-Z0-9._-]+$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^[\\s]*[\\w+=.#|!&-]+@[\\w.-]+\\.[\\w]+[\\s]*$",
       "u",
@@ -28,28 +61,33 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\s0-9()+-]+$", "u")),
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[\\s0-9()+-]+$", "u")),
 );
 
-const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[+][\\s0-9()-]+$", "u")),
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[+][\\s0-9()-]+$", "u")),
 );
 
 export const AcceptPrimaryEmailUpdateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AccountId: Schema.String.check(schemaPattern),
-      PrimaryEmail: Schema.String.annotate({ format: "password" }).check(
-        Schema.isMinCodePoints(5).annotate({
-          expected: "a string with at least 5 code points",
-        }),
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
+    Struct({
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      Otp: Schema.String.annotate({ format: "password" }).check(
+      PrimaryEmail: Schema_String.annotate({ format: "password" }).check(
+        isMinCodePoints(5),
+        isMaxCodePoints(64),
+      ),
+      Otp: Schema_String.annotate({ format: "password" }).check(
         schemaPattern_2,
+      ),
+      RequesterComment: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMaxCodePoints(200),
+          ),
+        ),
       ),
     }),
 );
@@ -58,9 +96,9 @@ export type AcceptPrimaryEmailUpdateRequest =
   typeof AcceptPrimaryEmailUpdateRequest.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.String,
-    errorType: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
+  Struct({
+    message: Schema_String,
+    errorType: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -82,19 +120,47 @@ export const TooManyRequestsException = AccessDeniedException;
 
 export type TooManyRequestsException = typeof TooManyRequestsException.Type;
 
+export const DeleteMpaConfigurationRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ClientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      RequesterComment: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMaxCodePoints(200),
+          ),
+        ),
+      ),
+    }),
+);
+
+export type DeleteMpaConfigurationRequest =
+  typeof DeleteMpaConfigurationRequest.Type;
+
+export const DeleteMpaConfigurationResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      MpaSessionArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type DeleteMpaConfigurationResponseContent =
+  typeof DeleteMpaConfigurationResponseContent.Type;
+
 export const DisableRegionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+  Struct({
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    RegionName: Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-    ),
+    RegionName: Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
   }),
 );
 
@@ -106,9 +172,9 @@ export type EnableRegionRequest = typeof EnableRegionRequest.Type;
 
 export const GetAccountInformationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    Struct({
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }),
 );
@@ -123,9 +189,9 @@ export type GetContactInformationRequest =
 
 export const GetGovCloudAccountInformationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      StandardAccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    Struct({
+      StandardAccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }),
   );
@@ -138,26 +204,24 @@ export const ResourceUnavailableException = AccessDeniedException;
 export type ResourceUnavailableException =
   typeof ResourceUnavailableException.Type;
 
-export const GetPrimaryEmailRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.String.check(schemaPattern),
-  }),
+export const GetMpaConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(Schema_String, Never),
 );
+
+export type GetMpaConfigurationRequest = typeof GetMpaConfigurationRequest.Type;
+
+export const GetPrimaryEmailRequest = GetAccountInformationRequest;
 
 export type GetPrimaryEmailRequest = typeof GetPrimaryEmailRequest.Type;
 
 export const GetPrimaryEmailResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      PrimaryEmail: Schema.optionalKey(
+    Struct({
+      PrimaryEmail: optionalKey(
         optionalRestJsonMember(
-          Schema.String.annotate({ format: "password" }).check(
-            Schema.isMinCodePoints(5).annotate({
-              expected: "a string with at least 5 code points",
-            }),
-            Schema.isMaxCodePoints(64).annotate({
-              expected: "a string with at most 64 code points",
-            }),
+          Schema_String.annotate({ format: "password" }).check(
+            isMinCodePoints(5),
+            isMaxCodePoints(64),
           ),
         ),
       ),
@@ -177,23 +241,46 @@ export const GetRegionOptStatusRequest = DisableRegionRequest;
 export type GetRegionOptStatusRequest = typeof GetRegionOptStatusRequest.Type;
 
 export const PutAccountNameRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountName: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
-      schemaPattern_3,
+  Struct({
+    AccountName: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(50),
+      schemaPattern_4,
     ),
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }),
 );
 
 export type PutAccountNameRequest = typeof PutAccountNameRequest.Type;
+
+export const PutMpaConfigurationResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CurrentTeamSessionArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+      NewTeamSessionArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type PutMpaConfigurationResponseContent =
+  typeof PutMpaConfigurationResponseContent.Type;
 
 export const SendPhoneNumberVerificationRequest = GetAccountInformationRequest;
 
@@ -202,15 +289,13 @@ export type SendPhoneNumberVerificationRequest =
 
 export const StartPrimaryEmailUpdateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AccountId: Schema.String.check(schemaPattern),
-      PrimaryEmail: Schema.String.annotate({ format: "password" }).check(
-        Schema.isMinCodePoints(5).annotate({
-          expected: "a string with at least 5 code points",
-        }),
-        Schema.isMaxCodePoints(64).annotate({
-          expected: "a string with at most 64 code points",
-        }),
+    Struct({
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+      PrimaryEmail: Schema_String.annotate({ format: "password" }).check(
+        isMinCodePoints(5),
+        isMaxCodePoints(64),
       ),
     }),
 );
@@ -219,169 +304,121 @@ export type StartPrimaryEmailUpdateRequest =
   typeof StartPrimaryEmailUpdateRequest.Type;
 
 export const VerifyPhoneNumberRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+  Struct({
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    Otp: Schema.String.annotate({ format: "password" }).check(schemaPattern_2),
+    Otp: Schema_String.annotate({ format: "password" }).check(schemaPattern_2),
   }),
 );
 
 export type VerifyPhoneNumberRequest = typeof VerifyPhoneNumberRequest.Type;
 
 export const PrimaryEmailUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "PrimaryEmailUpdateStatus" }),
+  Schema_String.annotate({ identifier: "PrimaryEmailUpdateStatus" }),
 );
 
 export type PrimaryEmailUpdateStatus = typeof PrimaryEmailUpdateStatus.Type;
 
 export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "ValidationExceptionReason" }),
+  Schema_String.annotate({ identifier: "ValidationExceptionReason" }),
 );
 
 export type ValidationExceptionReason = typeof ValidationExceptionReason.Type;
 
 export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    name: Schema.String,
-    message: Schema.String.annotate({ format: "password" }),
+  Struct({
+    name: Schema_String,
+    message: Schema_String.annotate({ format: "password" }),
   }).annotate({ identifier: "ValidationExceptionField" }),
 );
 
 export type ValidationExceptionField = typeof ValidationExceptionField.Type;
 
 export const AlternateContactType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AlternateContactType" }),
+  Schema_String.annotate({ identifier: "AlternateContactType" }),
 );
 
 export type AlternateContactType = typeof AlternateContactType.Type;
 
 export const AccountState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AccountState" }),
+  Schema_String.annotate({ identifier: "AccountState" }),
 );
 
 export type AccountState = typeof AccountState.Type;
 
 export const ContactInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FullName: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
+  Struct({
+    FullName: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(50),
     ),
-    AddressLine1: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(60).annotate({
-        expected: "a string with at most 60 code points",
-      }),
+    AddressLine1: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(60),
     ),
-    AddressLine2: Schema.optionalKey(
+    AddressLine2: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(60).annotate({
-            expected: "a string with at most 60 code points",
-          }),
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(60),
         ),
       ),
     ),
-    AddressLine3: Schema.optionalKey(
+    AddressLine3: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(60).annotate({
-            expected: "a string with at most 60 code points",
-          }),
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(60),
         ),
       ),
     ),
-    City: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
+    City: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(50),
     ),
-    StateOrRegion: Schema.optionalKey(
+    StateOrRegion: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(50).annotate({
-            expected: "a string with at most 50 code points",
-          }),
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(50),
         ),
       ),
     ),
-    DistrictOrCounty: Schema.optionalKey(
+    DistrictOrCounty: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(50).annotate({
-            expected: "a string with at most 50 code points",
-          }),
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(50),
         ),
       ),
     ),
-    PostalCode: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
+    PostalCode: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(20),
     ),
-    CountryCode: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinCodePoints(2).annotate({
-        expected: "a string with at least 2 code points",
-      }),
-      Schema.isMaxCodePoints(2).annotate({
-        expected: "a string with at most 2 code points",
-      }),
+    CountryCode: Schema_String.annotate({ format: "password" }).check(
+      isMinCodePoints(2),
+      isMaxCodePoints(2),
     ),
-    PhoneNumber: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(20).annotate({
-        expected: "a string with at most 20 code points",
-      }),
-      schemaPattern_6,
+    PhoneNumber: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(20),
+      schemaPattern_8,
     ),
-    CompanyName: Schema.optionalKey(
+    CompanyName: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(50).annotate({
-            expected: "a string with at most 50 code points",
-          }),
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(50),
         ),
       ),
     ),
-    WebsiteUrl: Schema.optionalKey(
+    WebsiteUrl: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(256).annotate({
-            expected: "a string with at most 256 code points",
-          }),
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(256),
         ),
       ),
     ),
@@ -391,29 +428,61 @@ export const ContactInformation = /* @__PURE__ */ initializeSchema(() =>
 export type ContactInformation = typeof ContactInformation.Type;
 
 export const PhoneNumberVerificationStatus = /* @__PURE__ */ initializeSchema(
-  () => Schema.String.annotate({ identifier: "PhoneNumberVerificationStatus" }),
+  () => Schema_String.annotate({ identifier: "PhoneNumberVerificationStatus" }),
 );
 
 export type PhoneNumberVerificationStatus =
   typeof PhoneNumberVerificationStatus.Type;
 
 export const AwsAccountState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "AwsAccountState" }),
+  Schema_String.annotate({ identifier: "AwsAccountState" }),
 );
 
 export type AwsAccountState = typeof AwsAccountState.Type;
 
+export const ProtectedActionsVersion = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ProtectedActionsVersion" }),
+);
+
+export type ProtectedActionsVersion = typeof ProtectedActionsVersion.Type;
+
 export const RegionOptStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ identifier: "RegionOptStatus" }),
+  Schema_String.annotate({ identifier: "RegionOptStatus" }),
 );
 
 export type RegionOptStatus = typeof RegionOptStatus.Type;
 
+export const Operation = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "Operation" }),
+);
+
+export type Operation = typeof Operation.Type;
+
+export const RequestStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "RequestStatus" }),
+);
+
+export type RequestStatus = typeof RequestStatus.Type;
+
+export const PrimaryEmailMpaSessionStatus = /* @__PURE__ */ initializeSchema(
+  () => Schema_String.annotate({ identifier: "PrimaryEmailMpaSessionStatus" }),
+);
+
+export type PrimaryEmailMpaSessionStatus =
+  typeof PrimaryEmailMpaSessionStatus.Type;
+
 export const AcceptPrimaryEmailUpdateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Status: Schema.optionalKey(
-        optionalRestJsonMember(PrimaryEmailUpdateStatus),
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(PrimaryEmailUpdateStatus)),
+      MpaSessionArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_3,
+          ),
+        ),
       ),
     }),
   );
@@ -421,37 +490,22 @@ export const AcceptPrimaryEmailUpdateResponseContent =
 export type AcceptPrimaryEmailUpdateResponseContent =
   typeof AcceptPrimaryEmailUpdateResponseContent.Type;
 
-export const GetPrimaryEmailUpdateStatusResponseContent =
+export const StartPrimaryEmailUpdateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Status: PrimaryEmailUpdateStatus,
-      UpdatedAt: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.Number.annotate({ format: "double" }).check(
-            Schema.isFinite().annotate({ expected: "a finite number" }),
-          ),
-        ),
-      ),
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(PrimaryEmailUpdateStatus)),
     }),
   );
-
-export type GetPrimaryEmailUpdateStatusResponseContent =
-  typeof GetPrimaryEmailUpdateStatusResponseContent.Type;
-
-export const StartPrimaryEmailUpdateResponseContent =
-  AcceptPrimaryEmailUpdateResponseContent;
 
 export type StartPrimaryEmailUpdateResponseContent =
   typeof StartPrimaryEmailUpdateResponseContent.Type;
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.String.annotate({ format: "password" }),
-    reason: Schema.optionalKey(
-      optionalRestJsonMember(ValidationExceptionReason),
-    ),
-    fieldList: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(ValidationExceptionField)),
+  Struct({
+    message: Schema_String.annotate({ format: "password" }),
+    reason: optionalKey(optionalRestJsonMember(ValidationExceptionReason)),
+    fieldList: optionalKey(
+      optionalRestJsonMember(Schema_Array(ValidationExceptionField)),
     ),
   }),
 );
@@ -460,10 +514,10 @@ export type ValidationException = typeof ValidationException.Type;
 
 export const DeleteAlternateContactRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       AlternateContactType: AlternateContactType,
-      AccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }),
 );
@@ -476,44 +530,28 @@ export const GetAlternateContactRequest = DeleteAlternateContactRequest;
 export type GetAlternateContactRequest = typeof GetAlternateContactRequest.Type;
 
 export const PutAlternateContactRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
+  Struct({
+    Name: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(64),
     ),
-    Title: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(50).annotate({
-        expected: "a string with at most 50 code points",
-      }),
+    Title: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(50),
     ),
-    EmailAddress: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(254).annotate({
-        expected: "a string with at most 254 code points",
-      }),
-      schemaPattern_4,
+    EmailAddress: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(254),
+      schemaPattern_6,
     ),
-    PhoneNumber: Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(25).annotate({
-        expected: "a string with at most 25 code points",
-      }),
-      schemaPattern_5,
+    PhoneNumber: Schema_String.annotate({ format: "password" }).check(
+      isMinLength(1),
+      isMaxCodePoints(25),
+      schemaPattern_7,
     ),
     AlternateContactType: AlternateContactType,
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
   }),
 );
@@ -521,58 +559,42 @@ export const PutAlternateContactRequest = /* @__PURE__ */ initializeSchema(() =>
 export type PutAlternateContactRequest = typeof PutAlternateContactRequest.Type;
 
 export const AlternateContact = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(64).annotate({
-            expected: "a string with at most 64 code points",
-          }),
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(64),
         ),
       ),
     ),
-    Title: Schema.optionalKey(
+    Title: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(50).annotate({
-            expected: "a string with at most 50 code points",
-          }),
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(50),
         ),
       ),
     ),
-    EmailAddress: Schema.optionalKey(
+    EmailAddress: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(254).annotate({
-            expected: "a string with at most 254 code points",
-          }),
-          schemaPattern_4,
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(254),
+          schemaPattern_6,
         ),
       ),
     ),
-    PhoneNumber: Schema.optionalKey(
+    PhoneNumber: optionalKey(
       optionalRestJsonMember(
-        Schema.String.annotate({ format: "password" }).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(25).annotate({
-            expected: "a string with at most 25 code points",
-          }),
-          schemaPattern_5,
+        Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(25),
+          schemaPattern_7,
         ),
       ),
     ),
-    AlternateContactType: Schema.optionalKey(
+    AlternateContactType: optionalKey(
       optionalRestJsonMember(AlternateContactType),
     ),
   }).annotate({ identifier: "AlternateContact" }),
@@ -582,27 +604,23 @@ export type AlternateContact = typeof AlternateContact.Type;
 
 export const GetAccountInformationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+    Struct({
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
-      AccountName: Schema.optionalKey(
+      AccountName: optionalKey(
         optionalRestJsonMember(
-          Schema.String.annotate({ format: "password" }).check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(50).annotate({
-              expected: "a string with at most 50 code points",
-            }),
-            schemaPattern_3,
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(50),
+            schemaPattern_4,
           ),
         ),
       ),
-      AccountCreatedDate: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.annotate({ format: "date-time" })),
+      AccountCreatedDate: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      AccountState: Schema.optionalKey(optionalRestJsonMember(AccountState)),
+      AccountState: optionalKey(optionalRestJsonMember(AccountState)),
     }),
   );
 
@@ -611,10 +629,10 @@ export type GetAccountInformationResponseContent =
 
 export const PutContactInformationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       ContactInformation: ContactInformation,
-      AccountId: Schema.optionalKey(
-        optionalRestJsonMember(Schema.String.check(schemaPattern)),
+      AccountId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
       ),
     }),
 );
@@ -624,11 +642,11 @@ export type PutContactInformationRequest =
 
 export const GetContactInformationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ContactInformation: Schema.optionalKey(
+    Struct({
+      ContactInformation: optionalKey(
         optionalRestJsonMember(ContactInformation),
       ),
-      VerificationStatus: Schema.optionalKey(
+      VerificationStatus: optionalKey(
         optionalRestJsonMember(PhoneNumberVerificationStatus),
       ),
     }),
@@ -639,8 +657,8 @@ export type GetContactInformationResponseContent =
 
 export const SendPhoneNumberVerificationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Status: Schema.optionalKey(
+    Struct({
+      Status: optionalKey(
         optionalRestJsonMember(PhoneNumberVerificationStatus),
       ),
     }),
@@ -657,8 +675,8 @@ export type VerifyPhoneNumberResponseContent =
 
 export const GetGovCloudAccountInformationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      GovCloudAccountId: Schema.String.check(schemaPattern),
+    Struct({
+      GovCloudAccountId: Schema_String.check(schemaPattern),
       AccountState: AwsAccountState,
     }),
   );
@@ -666,24 +684,36 @@ export const GetGovCloudAccountInformationResponseContent =
 export type GetGovCloudAccountInformationResponseContent =
   typeof GetGovCloudAccountInformationResponseContent.Type;
 
-export const GetRegionOptStatusResponseContent =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      RegionName: Schema.optionalKey(
-        optionalRestJsonMember(
-          Schema.String.check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxCodePoints(50).annotate({
-              expected: "a string with at most 50 code points",
-            }),
-          ),
+export const PutMpaConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    MpaApprovalTeamArn: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
+      schemaPattern_5,
+    ),
+    ProtectedActionsVersion: ProtectedActionsVersion,
+    ClientToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    RequesterComment: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.annotate({ format: "password" }).check(
+          isMaxCodePoints(200),
         ),
       ),
-      RegionOptStatus: Schema.optionalKey(
-        optionalRestJsonMember(RegionOptStatus),
+    ),
+  }),
+);
+
+export type PutMpaConfigurationRequest = typeof PutMpaConfigurationRequest.Type;
+
+export const GetRegionOptStatusResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      RegionName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
+        ),
       ),
+      RegionOptStatus: optionalKey(optionalRestJsonMember(RegionOptStatus)),
     }),
   );
 
@@ -691,34 +721,28 @@ export type GetRegionOptStatusResponseContent =
   typeof GetRegionOptStatusResponseContent.Type;
 
 export const ListRegionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountId: Schema.optionalKey(
-      optionalRestJsonMember(Schema.String.check(schemaPattern)),
+  Struct({
+    AccountId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern)),
     ),
-    MaxResults: Schema.optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(
-        Schema.Number.check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    NextToken: Schema.optionalKey(
-      optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMaxCodePoints(1000).annotate({
-            expected: "a string with at most 1000 code points",
-          }),
-        ),
-      ),
+    NextToken: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMaxCodePoints(1000))),
     ),
-    RegionOptStatusContains: Schema.optionalKey(
-      optionalRestJsonMember(Schema.Array(RegionOptStatus)),
+    RegionOptStatusContains: optionalKey(
+      optionalRestJsonMember(Schema_Array(RegionOptStatus)),
     ),
   }),
 );
@@ -726,33 +750,86 @@ export const ListRegionsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListRegionsRequest = typeof ListRegionsRequest.Type;
 
 export const Region = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.optionalKey(
+  Struct({
+    RegionName: optionalKey(
       optionalRestJsonMember(
-        Schema.String.check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxCodePoints(50).annotate({
-            expected: "a string with at most 50 code points",
-          }),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
       ),
     ),
-    RegionOptStatus: Schema.optionalKey(
-      optionalRestJsonMember(RegionOptStatus),
-    ),
+    RegionOptStatus: optionalKey(optionalRestJsonMember(RegionOptStatus)),
   }).annotate({ identifier: "Region" }),
 );
 
 export type Region = typeof Region.Type;
 
+export const ConfigurationRequestDetails = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      CurrentTeamSessionArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+      NewTeamSessionArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_3,
+          ),
+        ),
+      ),
+      Operation: optionalKey(optionalRestJsonMember(Operation)),
+      Status: optionalKey(optionalRestJsonMember(RequestStatus)),
+      RequestedTeamArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_5,
+          ),
+        ),
+      ),
+      RequestedProtectedActionsVersion: optionalKey(
+        optionalRestJsonMember(ProtectedActionsVersion),
+      ),
+      StartedAt: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+      CompletedAt: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
+      ),
+    }).annotate({ identifier: "ConfigurationRequestDetails" }),
+);
+
+export type ConfigurationRequestDetails =
+  typeof ConfigurationRequestDetails.Type;
+
+export const PrimaryEmailMpaStatus = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SessionArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+          schemaPattern_3,
+        ),
+      ),
+    ),
+    Status: optionalKey(optionalRestJsonMember(PrimaryEmailMpaSessionStatus)),
+  }).annotate({ identifier: "PrimaryEmailMpaStatus" }),
+);
+
+export type PrimaryEmailMpaStatus = typeof PrimaryEmailMpaStatus.Type;
+
 export const GetAlternateContactResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AlternateContact: Schema.optionalKey(
-        optionalRestJsonMember(AlternateContact),
-      ),
+    Struct({
+      AlternateContact: optionalKey(optionalRestJsonMember(AlternateContact)),
     }),
   );
 
@@ -760,10 +837,50 @@ export type GetAlternateContactResponseContent =
   typeof GetAlternateContactResponseContent.Type;
 
 export const ListRegionsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(optionalRestJsonMember(Schema.String)),
-    Regions: Schema.optionalKey(optionalRestJsonMember(Schema.Array(Region))),
+  Struct({
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Regions: optionalKey(optionalRestJsonMember(Schema_Array(Region))),
   }),
 );
 
 export type ListRegionsResponseContent = typeof ListRegionsResponseContent.Type;
+
+export const GetMpaConfigurationResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      MpaApprovalTeamArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_5,
+          ),
+        ),
+      ),
+      ProtectedActionsVersion: optionalKey(
+        optionalRestJsonMember(ProtectedActionsVersion),
+      ),
+      ConfigurationRequest: optionalKey(
+        optionalRestJsonMember(ConfigurationRequestDetails),
+      ),
+    }),
+  );
+
+export type GetMpaConfigurationResponseContent =
+  typeof GetMpaConfigurationResponseContent.Type;
+
+export const GetPrimaryEmailUpdateStatusResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Status: PrimaryEmailUpdateStatus,
+      UpdatedAt: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      MpaStatus: optionalKey(optionalRestJsonMember(PrimaryEmailMpaStatus)),
+    }),
+  );
+
+export type GetPrimaryEmailUpdateStatusResponseContent =
+  typeof GetPrimaryEmailUpdateStatusResponseContent.Type;

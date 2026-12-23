@@ -1,0 +1,9 @@
+{
+  "serviceName": "PartnerCentralMarketing",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/partnercentral-marketing/service/2026-05-31/partnercentral-marketing-2026-05-31.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "c19741e885727d2643486b7dbf1a2b17adaef249caf77dcc488aab5b0ad5845b",
+    "serviceId": "com.amazonaws.partnercentralmarketing#AWSPartnerDemandGenerator"
+  }
+}

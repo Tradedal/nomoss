@@ -4,32 +4,32 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  ConcurrentModificationException as Schemas_ConcurrentModificationException,
-  ConstraintViolationException as Schemas_ConstraintViolationException,
-  DescribeReportCreationInput as Schemas_DescribeReportCreationInput,
-  DescribeReportCreationOutput as Schemas_DescribeReportCreationOutput,
-  GetComplianceSummaryInput as Schemas_GetComplianceSummaryInput,
-  GetComplianceSummaryOutput as Schemas_GetComplianceSummaryOutput,
-  GetResourcesInput as Schemas_GetResourcesInput,
-  GetResourcesOutput as Schemas_GetResourcesOutput,
-  GetTagKeysInput as Schemas_GetTagKeysInput,
-  GetTagKeysOutput as Schemas_GetTagKeysOutput,
-  GetTagValuesInput as Schemas_GetTagValuesInput,
-  GetTagValuesOutput as Schemas_GetTagValuesOutput,
-  InternalServiceException as Schemas_InternalServiceException,
-  InvalidParameterException as Schemas_InvalidParameterException,
-  ListRequiredTagsInput as Schemas_ListRequiredTagsInput,
-  ListRequiredTagsOutput as Schemas_ListRequiredTagsOutput,
-  PaginationTokenExpiredException as Schemas_PaginationTokenExpiredException,
-  StartReportCreationInput as Schemas_StartReportCreationInput,
-  TagResourcesInput as Schemas_TagResourcesInput,
-  TagResourcesOutput as Schemas_TagResourcesOutput,
-  ThrottledException as Schemas_ThrottledException,
-  UntagResourcesInput as Schemas_UntagResourcesInput,
-  UntagResourcesOutput as Schemas_UntagResourcesOutput,
+  ConcurrentModificationException,
+  ConstraintViolationException,
+  DescribeReportCreationInput,
+  DescribeReportCreationOutput,
+  GetComplianceSummaryInput,
+  GetComplianceSummaryOutput,
+  GetResourcesInput,
+  GetResourcesOutput,
+  GetTagKeysInput,
+  GetTagKeysOutput,
+  GetTagValuesInput,
+  GetTagValuesOutput,
+  InternalServiceException,
+  InvalidParameterException,
+  ListRequiredTagsInput,
+  ListRequiredTagsOutput,
+  PaginationTokenExpiredException,
+  StartReportCreationInput,
+  TagResourcesInput,
+  TagResourcesOutput,
+  ThrottledException,
+  UntagResourcesInput,
+  UntagResourcesOutput,
 } from "./schemas.js";
 
 export const resourceGroupsTaggingApiService: AwsServiceDefinition = {
@@ -163,37 +163,37 @@ export const resourceGroupsTaggingApiService: AwsServiceDefinition = {
 const resourceGroupsTaggingApiErrorConstraintViolationException = {
   name: "ConstraintViolationException",
   retryable: null,
-  schema: Schemas_ConstraintViolationException,
+  schema: ConstraintViolationException,
 };
 
 const resourceGroupsTaggingApiErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas_InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const resourceGroupsTaggingApiErrorThrottledException = {
   name: "ThrottledException",
   retryable: null,
-  schema: Schemas_ThrottledException,
+  schema: ThrottledException,
 };
 
 const resourceGroupsTaggingApiErrorInternalServiceException = {
   name: "InternalServiceException",
   retryable: null,
-  schema: Schemas_InternalServiceException,
+  schema: InternalServiceException,
 };
 
 const resourceGroupsTaggingApiErrorPaginationTokenExpiredException = {
   name: "PaginationTokenExpiredException",
   retryable: null,
-  schema: Schemas_PaginationTokenExpiredException,
+  schema: PaginationTokenExpiredException,
 };
 
 const resourceGroupsTaggingApiErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas_ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const describeReportCreationOperation = () =>
@@ -207,14 +207,14 @@ const describeReportCreationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeReportCreationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeReportCreationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeReportCreationInput,
-    output: Schemas_DescribeReportCreationOutput,
+    input: DescribeReportCreationInput,
+    output: DescribeReportCreationOutput,
     errors: [
       resourceGroupsTaggingApiErrorConstraintViolationException,
       resourceGroupsTaggingApiErrorInvalidParameterException,
@@ -237,14 +237,14 @@ const getComplianceSummaryOperation = () =>
       outputToken: "PaginationToken",
     },
     requestFields: {
-      payload: Schemas_GetComplianceSummaryInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetComplianceSummaryInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetComplianceSummaryInput,
-    output: Schemas_GetComplianceSummaryOutput,
+    input: GetComplianceSummaryInput,
+    output: GetComplianceSummaryOutput,
     errors: [
       resourceGroupsTaggingApiErrorConstraintViolationException,
       resourceGroupsTaggingApiErrorInvalidParameterException,
@@ -267,14 +267,14 @@ const getResourcesOperation = () =>
       outputToken: "PaginationToken",
     },
     requestFields: {
-      payload: Schemas_GetResourcesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetResourcesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetResourcesInput,
-    output: Schemas_GetResourcesOutput,
+    input: GetResourcesInput,
+    output: GetResourcesOutput,
     errors: [
       resourceGroupsTaggingApiErrorInvalidParameterException,
       resourceGroupsTaggingApiErrorPaginationTokenExpiredException,
@@ -297,14 +297,14 @@ const getTagKeysOperation = () =>
       outputToken: "PaginationToken",
     },
     requestFields: {
-      payload: Schemas_GetTagKeysInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetTagKeysInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetTagKeysInput,
-    output: Schemas_GetTagKeysOutput,
+    input: GetTagKeysInput,
+    output: GetTagKeysOutput,
     errors: [
       resourceGroupsTaggingApiErrorInvalidParameterException,
       resourceGroupsTaggingApiErrorPaginationTokenExpiredException,
@@ -327,14 +327,14 @@ const getTagValuesOperation = () =>
       outputToken: "PaginationToken",
     },
     requestFields: {
-      payload: Schemas_GetTagValuesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetTagValuesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetTagValuesInput,
-    output: Schemas_GetTagValuesOutput,
+    input: GetTagValuesInput,
+    output: GetTagValuesOutput,
     errors: [
       resourceGroupsTaggingApiErrorInvalidParameterException,
       resourceGroupsTaggingApiErrorPaginationTokenExpiredException,
@@ -357,14 +357,14 @@ const listRequiredTagsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListRequiredTagsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRequiredTagsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListRequiredTagsInput,
-    output: Schemas_ListRequiredTagsOutput,
+    input: ListRequiredTagsInput,
+    output: ListRequiredTagsOutput,
     errors: [
       resourceGroupsTaggingApiErrorInvalidParameterException,
       resourceGroupsTaggingApiErrorPaginationTokenExpiredException,
@@ -383,13 +383,13 @@ const startReportCreationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartReportCreationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartReportCreationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartReportCreationInput,
+    input: StartReportCreationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       resourceGroupsTaggingApiErrorConcurrentModificationException,
@@ -410,14 +410,14 @@ const tagResourcesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourcesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourcesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourcesInput,
-    output: Schemas_TagResourcesOutput,
+    input: TagResourcesInput,
+    output: TagResourcesOutput,
     errors: [
       resourceGroupsTaggingApiErrorInvalidParameterException,
       resourceGroupsTaggingApiErrorThrottledException,
@@ -435,14 +435,14 @@ const untagResourcesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourcesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourcesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourcesInput,
-    output: Schemas_UntagResourcesOutput,
+    input: UntagResourcesInput,
+    output: UntagResourcesOutput,
     errors: [
       resourceGroupsTaggingApiErrorInvalidParameterException,
       resourceGroupsTaggingApiErrorThrottledException,
@@ -452,7 +452,7 @@ const untagResourcesOperation = () =>
 
 /** Describes the status of the StartReportCreation operation. */
 export const makeDescribeReportCreation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resourceGroupsTaggingApiService)(
       describeReportCreationOperation(),
     ),
@@ -460,7 +460,7 @@ export const makeDescribeReportCreation = () =>
 
 /** Returns a table that shows counts of resources that are noncompliant with their tag policies. This call returns one page. Use getComplianceSummaryPages to read subsequent pages. */
 export const makeGetComplianceSummary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resourceGroupsTaggingApiService)(
       getComplianceSummaryOperation(),
     ),
@@ -468,25 +468,25 @@ export const makeGetComplianceSummary = () =>
 
 /** Returns all the tagged or previously tagged resources that are located in the specified Amazon Web Services Region for the account. This call returns one page. Use getResourcesPages to read subsequent pages. */
 export const makeGetResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resourceGroupsTaggingApiService)(getResourcesOperation()),
   );
 
 /** Returns all tag keys currently in use in the specified Amazon Web Services Region for the calling account. This call returns one page. Use getTagKeysPages to read subsequent pages. */
 export const makeGetTagKeys = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resourceGroupsTaggingApiService)(getTagKeysOperation()),
   );
 
 /** Returns all tag values for the specified key that are used in the specified Amazon Web Services Region for the calling account. This call returns one page. Use getTagValuesPages to read subsequent pages. */
 export const makeGetTagValues = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resourceGroupsTaggingApiService)(getTagValuesOperation()),
   );
 
 /** Lists the required tags for supported resource types in an Amazon Web Services account. This call returns one page. Use listRequiredTagsPages to read subsequent pages. */
 export const makeListRequiredTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resourceGroupsTaggingApiService)(
       listRequiredTagsOperation(),
     ),
@@ -494,7 +494,7 @@ export const makeListRequiredTags = () =>
 
 /** Generates a report that lists all tagged resources in the accounts across your organization and tells whether each resource is compliant with the effective tag policy. Compliance data is refreshed daily. The report is generated asynchronously. Success means AWS accepted the request. */
 export const makeStartReportCreation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resourceGroupsTaggingApiService)(
       startReportCreationOperation(),
     ),
@@ -502,20 +502,20 @@ export const makeStartReportCreation = () =>
 
 /** Applies one or more tags to the specified resources. Note the following: */
 export const makeTagResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resourceGroupsTaggingApiService)(tagResourcesOperation()),
   );
 
 /** Removes the specified tags from the specified resources. When you specify a tag key, the action removes both that key and its associated value. The operation succeeds even if you attempt to remove tags from a resource that were already removed. Note the following: */
 export const makeUntagResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(resourceGroupsTaggingApiService)(
       untagResourcesOperation(),
     ),
   );
 
 /** The makeResourceGroupsTaggingAPIClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeResourceGroupsTaggingAPIClient = /* @__PURE__ */ FxEffect_map(
+export const makeResourceGroupsTaggingAPIClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(resourceGroupsTaggingApiService);

@@ -1,9 +1,130 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AccountLimitExceededException,
+  AccountSuspendedException,
+  BatchDeleteBuildsInput,
+  BatchDeleteBuildsOutput,
+  BatchGetBuildBatchesInput,
+  BatchGetBuildBatchesOutput,
+  BatchGetBuildsInput,
+  BatchGetBuildsOutput,
+  BatchGetCommandExecutionsInput,
+  BatchGetCommandExecutionsOutput,
+  BatchGetFleetsInput,
+  BatchGetFleetsOutput,
+  BatchGetProjectsInput,
+  BatchGetProjectsOutput,
+  BatchGetReportGroupsInput,
+  BatchGetReportGroupsOutput,
+  BatchGetReportsInput,
+  BatchGetReportsOutput,
+  BatchGetSandboxesInput,
+  BatchGetSandboxesOutput,
+  CreateFleetInput,
+  CreateFleetOutput,
+  CreateProjectInput,
+  CreateProjectOutput,
+  CreateReportGroupInput,
+  CreateReportGroupOutput,
+  CreateWebhookInput,
+  CreateWebhookOutput,
+  DeleteBuildBatchInput,
+  DeleteBuildBatchOutput,
+  DeleteFleetInput,
+  DeleteProjectInput,
+  DeleteReportGroupInput,
+  DeleteReportInput,
+  DeleteResourcePolicyInput,
+  DeleteSourceCredentialsInput,
+  DeleteSourceCredentialsOutput,
+  DeleteWebhookInput,
+  DescribeCodeCoveragesInput,
+  DescribeCodeCoveragesOutput,
+  DescribeTestCasesInput,
+  DescribeTestCasesOutput,
+  GetReportGroupTrendInput,
+  GetReportGroupTrendOutput,
+  GetResourcePolicyInput,
+  GetResourcePolicyOutput,
+  ImportSourceCredentialsInput,
+  ImportSourceCredentialsOutput,
+  InvalidateProjectCacheInput,
+  InvalidInputException,
+  ListBuildBatchesForProjectInput,
+  ListBuildBatchesForProjectOutput,
+  ListBuildBatchesInput,
+  ListBuildBatchesOutput,
+  ListBuildsForProjectInput,
+  ListBuildsForProjectOutput,
+  ListBuildsInput,
+  ListBuildsOutput,
+  ListCommandExecutionsForSandboxInput,
+  ListCommandExecutionsForSandboxOutput,
+  ListCuratedEnvironmentImagesInput,
+  ListCuratedEnvironmentImagesOutput,
+  ListFleetsInput,
+  ListFleetsOutput,
+  ListProjectsInput,
+  ListProjectsOutput,
+  ListReportGroupsInput,
+  ListReportGroupsOutput,
+  ListReportsForReportGroupInput,
+  ListReportsForReportGroupOutput,
+  ListReportsInput,
+  ListReportsOutput,
+  ListSandboxesForProjectInput,
+  ListSandboxesForProjectOutput,
+  ListSandboxesInput,
+  ListSandboxesOutput,
+  ListSharedProjectsInput,
+  ListSharedProjectsOutput,
+  ListSharedReportGroupsInput,
+  ListSharedReportGroupsOutput,
+  ListSourceCredentialsInput,
+  ListSourceCredentialsOutput,
+  OAuthProviderException,
+  PutResourcePolicyInput,
+  PutResourcePolicyOutput,
+  ResourceAlreadyExistsException,
+  ResourceNotFoundException,
+  RetryBuildBatchInput,
+  RetryBuildBatchOutput,
+  RetryBuildInput,
+  RetryBuildOutput,
+  StartBuildBatchInput,
+  StartBuildBatchOutput,
+  StartBuildInput,
+  StartBuildOutput,
+  StartCommandExecutionInput,
+  StartCommandExecutionOutput,
+  StartSandboxConnectionInput,
+  StartSandboxConnectionOutput,
+  StartSandboxInput,
+  StartSandboxOutput,
+  StopBuildBatchInput,
+  StopBuildBatchOutput,
+  StopBuildInput,
+  StopBuildOutput,
+  StopSandboxInput,
+  StopSandboxOutput,
+  UpdateFleetInput,
+  UpdateFleetOutput,
+  UpdateProjectInput,
+  UpdateProjectOutput,
+  UpdateProjectVisibilityInput,
+  UpdateProjectVisibilityOutput,
+  UpdateReportGroupInput,
+  UpdateReportGroupOutput,
+  UpdateWebhookInput,
+  UpdateWebhookOutput,
+} from "./schemas.js";
 
 export const codeBuildService: AwsServiceDefinition = {
   service: "com.amazonaws.codebuild#CodeBuild_20161006",
@@ -135,37 +256,37 @@ export const codeBuildService: AwsServiceDefinition = {
 const codeBuildErrorInvalidInputException = {
   name: "InvalidInputException",
   retryable: null,
-  schema: Schemas.InvalidInputException,
+  schema: InvalidInputException,
 };
 
 const codeBuildErrorAccountLimitExceededException = {
   name: "AccountLimitExceededException",
   retryable: null,
-  schema: Schemas.AccountLimitExceededException,
+  schema: AccountLimitExceededException,
 };
 
 const codeBuildErrorResourceAlreadyExistsException = {
   name: "ResourceAlreadyExistsException",
   retryable: null,
-  schema: Schemas.ResourceAlreadyExistsException,
+  schema: ResourceAlreadyExistsException,
 };
 
 const codeBuildErrorOAuthProviderException = {
   name: "OAuthProviderException",
   retryable: null,
-  schema: Schemas.OAuthProviderException,
+  schema: OAuthProviderException,
 };
 
 const codeBuildErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const codeBuildErrorAccountSuspendedException = {
   name: "AccountSuspendedException",
   retryable: null,
-  schema: Schemas.AccountSuspendedException,
+  schema: AccountSuspendedException,
 };
 
 const batchDeleteBuildsOperation = () =>
@@ -178,14 +299,14 @@ const batchDeleteBuildsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchDeleteBuildsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchDeleteBuildsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchDeleteBuildsInput,
-    output: Schemas.BatchDeleteBuildsOutput,
+    input: BatchDeleteBuildsInput,
+    output: BatchDeleteBuildsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -199,14 +320,14 @@ const batchGetBuildBatchesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetBuildBatchesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetBuildBatchesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetBuildBatchesInput,
-    output: Schemas.BatchGetBuildBatchesOutput,
+    input: BatchGetBuildBatchesInput,
+    output: BatchGetBuildBatchesOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -220,14 +341,14 @@ const batchGetBuildsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetBuildsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetBuildsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetBuildsInput,
-    output: Schemas.BatchGetBuildsOutput,
+    input: BatchGetBuildsInput,
+    output: BatchGetBuildsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -241,14 +362,14 @@ const batchGetCommandExecutionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetCommandExecutionsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetCommandExecutionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetCommandExecutionsInput,
-    output: Schemas.BatchGetCommandExecutionsOutput,
+    input: BatchGetCommandExecutionsInput,
+    output: BatchGetCommandExecutionsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -262,14 +383,14 @@ const batchGetFleetsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetFleetsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetFleetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetFleetsInput,
-    output: Schemas.BatchGetFleetsOutput,
+    input: BatchGetFleetsInput,
+    output: BatchGetFleetsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -283,14 +404,14 @@ const batchGetProjectsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetProjectsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetProjectsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetProjectsInput,
-    output: Schemas.BatchGetProjectsOutput,
+    input: BatchGetProjectsInput,
+    output: BatchGetProjectsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -304,14 +425,14 @@ const batchGetReportGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetReportGroupsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetReportGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetReportGroupsInput,
-    output: Schemas.BatchGetReportGroupsOutput,
+    input: BatchGetReportGroupsInput,
+    output: BatchGetReportGroupsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -325,14 +446,14 @@ const batchGetReportsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetReportsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetReportsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetReportsInput,
-    output: Schemas.BatchGetReportsOutput,
+    input: BatchGetReportsInput,
+    output: BatchGetReportsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -346,14 +467,14 @@ const batchGetSandboxesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchGetSandboxesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchGetSandboxesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchGetSandboxesInput,
-    output: Schemas.BatchGetSandboxesOutput,
+    input: BatchGetSandboxesInput,
+    output: BatchGetSandboxesOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -367,14 +488,14 @@ const createFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateFleetInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateFleetInput,
-    output: Schemas.CreateFleetOutput,
+    input: CreateFleetInput,
+    output: CreateFleetOutput,
     errors: [
       codeBuildErrorAccountLimitExceededException,
       codeBuildErrorInvalidInputException,
@@ -392,14 +513,14 @@ const createProjectOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateProjectInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateProjectInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateProjectInput,
-    output: Schemas.CreateProjectOutput,
+    input: CreateProjectInput,
+    output: CreateProjectOutput,
     errors: [
       codeBuildErrorAccountLimitExceededException,
       codeBuildErrorInvalidInputException,
@@ -417,14 +538,14 @@ const createReportGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateReportGroupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateReportGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateReportGroupInput,
-    output: Schemas.CreateReportGroupOutput,
+    input: CreateReportGroupInput,
+    output: CreateReportGroupOutput,
     errors: [
       codeBuildErrorAccountLimitExceededException,
       codeBuildErrorInvalidInputException,
@@ -442,14 +563,14 @@ const createWebhookOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateWebhookInput.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateWebhookInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateWebhookInput,
-    output: Schemas.CreateWebhookOutput,
+    input: CreateWebhookInput,
+    output: CreateWebhookOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorOAuthProviderException,
@@ -468,14 +589,14 @@ const deleteBuildBatchOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteBuildBatchInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteBuildBatchInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteBuildBatchInput,
-    output: Schemas.DeleteBuildBatchOutput,
+    input: DeleteBuildBatchInput,
+    output: DeleteBuildBatchOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -489,13 +610,13 @@ const deleteFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteFleetInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteFleetInput,
+    input: DeleteFleetInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
@@ -510,13 +631,13 @@ const deleteProjectOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteProjectInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteProjectInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteProjectInput,
+    input: DeleteProjectInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
@@ -531,13 +652,13 @@ const deleteReportOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteReportInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteReportInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteReportInput,
+    input: DeleteReportInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
@@ -552,13 +673,13 @@ const deleteReportGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteReportGroupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteReportGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteReportGroupInput,
+    input: DeleteReportGroupInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
@@ -573,13 +694,13 @@ const deleteResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteResourcePolicyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResourcePolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteResourcePolicyInput,
+    input: DeleteResourcePolicyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
@@ -594,14 +715,14 @@ const deleteSourceCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteSourceCredentialsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteSourceCredentialsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteSourceCredentialsInput,
-    output: Schemas.DeleteSourceCredentialsOutput,
+    input: DeleteSourceCredentialsInput,
+    output: DeleteSourceCredentialsOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -618,13 +739,13 @@ const deleteWebhookOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteWebhookInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteWebhookInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteWebhookInput,
+    input: DeleteWebhookInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeBuildErrorInvalidInputException,
@@ -647,14 +768,14 @@ const describeCodeCoveragesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeCodeCoveragesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeCodeCoveragesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeCodeCoveragesInput,
-    output: Schemas.DescribeCodeCoveragesOutput,
+    input: DescribeCodeCoveragesInput,
+    output: DescribeCodeCoveragesOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -672,14 +793,14 @@ const describeTestCasesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.DescribeTestCasesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTestCasesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeTestCasesInput,
-    output: Schemas.DescribeTestCasesOutput,
+    input: DescribeTestCasesInput,
+    output: DescribeTestCasesOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -696,14 +817,14 @@ const getReportGroupTrendOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetReportGroupTrendInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetReportGroupTrendInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetReportGroupTrendInput,
-    output: Schemas.GetReportGroupTrendOutput,
+    input: GetReportGroupTrendInput,
+    output: GetReportGroupTrendOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -720,14 +841,14 @@ const getResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResourcePolicyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResourcePolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResourcePolicyInput,
-    output: Schemas.GetResourcePolicyOutput,
+    input: GetResourcePolicyInput,
+    output: GetResourcePolicyOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -744,14 +865,14 @@ const importSourceCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ImportSourceCredentialsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ImportSourceCredentialsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ImportSourceCredentialsInput,
-    output: Schemas.ImportSourceCredentialsOutput,
+    input: ImportSourceCredentialsInput,
+    output: ImportSourceCredentialsOutput,
     errors: [
       codeBuildErrorAccountLimitExceededException,
       codeBuildErrorInvalidInputException,
@@ -769,13 +890,13 @@ const invalidateProjectCacheOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.InvalidateProjectCacheInput.pipe(
-        HttpApiSchema.asJson({
+      payload: InvalidateProjectCacheInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.InvalidateProjectCacheInput,
+    input: InvalidateProjectCacheInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       codeBuildErrorInvalidInputException,
@@ -797,14 +918,14 @@ const listBuildBatchesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListBuildBatchesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListBuildBatchesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListBuildBatchesInput,
-    output: Schemas.ListBuildBatchesOutput,
+    input: ListBuildBatchesInput,
+    output: ListBuildBatchesOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -822,14 +943,14 @@ const listBuildBatchesForProjectOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListBuildBatchesForProjectInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListBuildBatchesForProjectInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListBuildBatchesForProjectInput,
-    output: Schemas.ListBuildBatchesForProjectOutput,
+    input: ListBuildBatchesForProjectInput,
+    output: ListBuildBatchesForProjectOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -850,14 +971,14 @@ const listBuildsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListBuildsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListBuildsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListBuildsInput,
-    output: Schemas.ListBuildsOutput,
+    input: ListBuildsInput,
+    output: ListBuildsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -875,14 +996,14 @@ const listBuildsForProjectOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListBuildsForProjectInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListBuildsForProjectInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListBuildsForProjectInput,
-    output: Schemas.ListBuildsForProjectOutput,
+    input: ListBuildsForProjectInput,
+    output: ListBuildsForProjectOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -903,14 +1024,14 @@ const listCommandExecutionsForSandboxOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListCommandExecutionsForSandboxInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListCommandExecutionsForSandboxInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListCommandExecutionsForSandboxInput,
-    output: Schemas.ListCommandExecutionsForSandboxOutput,
+    input: ListCommandExecutionsForSandboxInput,
+    output: ListCommandExecutionsForSandboxOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -927,14 +1048,14 @@ const listCuratedEnvironmentImagesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListCuratedEnvironmentImagesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListCuratedEnvironmentImagesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListCuratedEnvironmentImagesInput,
-    output: Schemas.ListCuratedEnvironmentImagesOutput,
+    input: ListCuratedEnvironmentImagesInput,
+    output: ListCuratedEnvironmentImagesOutput,
     errors: [],
   }) as const;
 
@@ -952,14 +1073,14 @@ const listFleetsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListFleetsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFleetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFleetsInput,
-    output: Schemas.ListFleetsOutput,
+    input: ListFleetsInput,
+    output: ListFleetsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -977,14 +1098,14 @@ const listProjectsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListProjectsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListProjectsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListProjectsInput,
-    output: Schemas.ListProjectsOutput,
+    input: ListProjectsInput,
+    output: ListProjectsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -1002,14 +1123,14 @@ const listReportGroupsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListReportGroupsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListReportGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListReportGroupsInput,
-    output: Schemas.ListReportGroupsOutput,
+    input: ListReportGroupsInput,
+    output: ListReportGroupsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -1027,14 +1148,14 @@ const listReportsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListReportsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListReportsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListReportsInput,
-    output: Schemas.ListReportsOutput,
+    input: ListReportsInput,
+    output: ListReportsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -1052,14 +1173,14 @@ const listReportsForReportGroupOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListReportsForReportGroupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListReportsForReportGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListReportsForReportGroupInput,
-    output: Schemas.ListReportsForReportGroupOutput,
+    input: ListReportsForReportGroupInput,
+    output: ListReportsForReportGroupOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1080,14 +1201,14 @@ const listSandboxesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListSandboxesInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSandboxesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSandboxesInput,
-    output: Schemas.ListSandboxesOutput,
+    input: ListSandboxesInput,
+    output: ListSandboxesOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -1105,14 +1226,14 @@ const listSandboxesForProjectOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListSandboxesForProjectInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSandboxesForProjectInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSandboxesForProjectInput,
-    output: Schemas.ListSandboxesForProjectOutput,
+    input: ListSandboxesForProjectInput,
+    output: ListSandboxesForProjectOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1133,14 +1254,14 @@ const listSharedProjectsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListSharedProjectsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSharedProjectsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSharedProjectsInput,
-    output: Schemas.ListSharedProjectsOutput,
+    input: ListSharedProjectsInput,
+    output: ListSharedProjectsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -1158,14 +1279,14 @@ const listSharedReportGroupsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas.ListSharedReportGroupsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSharedReportGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSharedReportGroupsInput,
-    output: Schemas.ListSharedReportGroupsOutput,
+    input: ListSharedReportGroupsInput,
+    output: ListSharedReportGroupsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -1179,14 +1300,14 @@ const listSourceCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListSourceCredentialsInput.pipe(
-        HttpApiSchema.asJson({
+      payload: ListSourceCredentialsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListSourceCredentialsInput,
-    output: Schemas.ListSourceCredentialsOutput,
+    input: ListSourceCredentialsInput,
+    output: ListSourceCredentialsOutput,
     errors: [codeBuildErrorInvalidInputException],
   }) as const;
 
@@ -1200,14 +1321,14 @@ const putResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutResourcePolicyInput.pipe(
-        HttpApiSchema.asJson({
+      payload: PutResourcePolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutResourcePolicyInput,
-    output: Schemas.PutResourcePolicyOutput,
+    input: PutResourcePolicyInput,
+    output: PutResourcePolicyOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1224,14 +1345,14 @@ const retryBuildOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RetryBuildInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RetryBuildInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RetryBuildInput,
-    output: Schemas.RetryBuildOutput,
+    input: RetryBuildInput,
+    output: RetryBuildOutput,
     errors: [
       codeBuildErrorAccountLimitExceededException,
       codeBuildErrorInvalidInputException,
@@ -1249,14 +1370,14 @@ const retryBuildBatchOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RetryBuildBatchInput.pipe(
-        HttpApiSchema.asJson({
+      payload: RetryBuildBatchInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RetryBuildBatchInput,
-    output: Schemas.RetryBuildBatchOutput,
+    input: RetryBuildBatchInput,
+    output: RetryBuildBatchOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1273,14 +1394,14 @@ const startBuildOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartBuildInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartBuildInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartBuildInput,
-    output: Schemas.StartBuildOutput,
+    input: StartBuildInput,
+    output: StartBuildOutput,
     errors: [
       codeBuildErrorAccountLimitExceededException,
       codeBuildErrorInvalidInputException,
@@ -1298,14 +1419,14 @@ const startBuildBatchOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartBuildBatchInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartBuildBatchInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartBuildBatchInput,
-    output: Schemas.StartBuildBatchOutput,
+    input: StartBuildBatchInput,
+    output: StartBuildBatchOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1322,14 +1443,14 @@ const startCommandExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartCommandExecutionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartCommandExecutionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartCommandExecutionInput,
-    output: Schemas.StartCommandExecutionOutput,
+    input: StartCommandExecutionInput,
+    output: StartCommandExecutionOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1346,14 +1467,14 @@ const startSandboxOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartSandboxInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartSandboxInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartSandboxInput,
-    output: Schemas.StartSandboxOutput,
+    input: StartSandboxInput,
+    output: StartSandboxOutput,
     errors: [
       codeBuildErrorAccountSuspendedException,
       codeBuildErrorInvalidInputException,
@@ -1371,14 +1492,14 @@ const startSandboxConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartSandboxConnectionInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StartSandboxConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartSandboxConnectionInput,
-    output: Schemas.StartSandboxConnectionOutput,
+    input: StartSandboxConnectionInput,
+    output: StartSandboxConnectionOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1395,14 +1516,14 @@ const stopBuildOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopBuildInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StopBuildInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopBuildInput,
-    output: Schemas.StopBuildOutput,
+    input: StopBuildInput,
+    output: StopBuildOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1419,14 +1540,14 @@ const stopBuildBatchOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopBuildBatchInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StopBuildBatchInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopBuildBatchInput,
-    output: Schemas.StopBuildBatchOutput,
+    input: StopBuildBatchInput,
+    output: StopBuildBatchOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1443,14 +1564,14 @@ const stopSandboxOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopSandboxInput.pipe(
-        HttpApiSchema.asJson({
+      payload: StopSandboxInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopSandboxInput,
-    output: Schemas.StopSandboxOutput,
+    input: StopSandboxInput,
+    output: StopSandboxOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1467,14 +1588,14 @@ const updateFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateFleetInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateFleetInput,
-    output: Schemas.UpdateFleetOutput,
+    input: UpdateFleetInput,
+    output: UpdateFleetOutput,
     errors: [
       codeBuildErrorAccountLimitExceededException,
       codeBuildErrorInvalidInputException,
@@ -1492,14 +1613,14 @@ const updateProjectOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateProjectInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateProjectInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateProjectInput,
-    output: Schemas.UpdateProjectOutput,
+    input: UpdateProjectInput,
+    output: UpdateProjectOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1516,14 +1637,14 @@ const updateProjectVisibilityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateProjectVisibilityInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateProjectVisibilityInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateProjectVisibilityInput,
-    output: Schemas.UpdateProjectVisibilityOutput,
+    input: UpdateProjectVisibilityInput,
+    output: UpdateProjectVisibilityOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1540,14 +1661,14 @@ const updateReportGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateReportGroupInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateReportGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateReportGroupInput,
-    output: Schemas.UpdateReportGroupOutput,
+    input: UpdateReportGroupInput,
+    output: UpdateReportGroupOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorResourceNotFoundException,
@@ -1564,14 +1685,14 @@ const updateWebhookOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateWebhookInput.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateWebhookInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateWebhookInput,
-    output: Schemas.UpdateWebhookOutput,
+    input: UpdateWebhookInput,
+    output: UpdateWebhookOutput,
     errors: [
       codeBuildErrorInvalidInputException,
       codeBuildErrorOAuthProviderException,
@@ -1581,193 +1702,193 @@ const updateWebhookOperation = () =>
 
 /** Deletes one or more builds. */
 export const makeBatchDeleteBuilds = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(batchDeleteBuildsOperation()),
   );
 
 /** Retrieves information about one or more batch builds. */
 export const makeBatchGetBuildBatches = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(batchGetBuildBatchesOperation()),
   );
 
 /** Gets information about one or more builds. */
 export const makeBatchGetBuilds = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(batchGetBuildsOperation()),
   );
 
 /** Gets information about the command executions. */
 export const makeBatchGetCommandExecutions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(batchGetCommandExecutionsOperation()),
   );
 
 /** Gets information about one or more compute fleets. */
 export const makeBatchGetFleets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(batchGetFleetsOperation()),
   );
 
 /** Gets information about one or more build projects. */
 export const makeBatchGetProjects = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(batchGetProjectsOperation()),
   );
 
 /** Returns an array of report groups. */
 export const makeBatchGetReportGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(batchGetReportGroupsOperation()),
   );
 
 /** Returns an array of reports. */
 export const makeBatchGetReports = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(batchGetReportsOperation()),
   );
 
 /** Gets information about the sandbox status. */
 export const makeBatchGetSandboxes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(batchGetSandboxesOperation()),
   );
 
 /** Creates a compute fleet. */
 export const makeCreateFleet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(createFleetOperation()),
   );
 
 /** Creates a build project. */
 export const makeCreateProject = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(createProjectOperation()),
   );
 
 /** Creates a report group. A report group contains a collection of reports. */
 export const makeCreateReportGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(createReportGroupOperation()),
   );
 
 /** For an existing CodeBuild build project that has its source code stored in a GitHub or Bitbucket repository, enables CodeBuild to start rebuilding the source code every time a code change is pushed to the repository. */
 export const makeCreateWebhook = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(createWebhookOperation()),
   );
 
 /** Deletes a batch build. */
 export const makeDeleteBuildBatch = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(deleteBuildBatchOperation()),
   );
 
 /** Deletes a compute fleet. When you delete a compute fleet, its builds are not deleted. Success means AWS accepted the request. */
 export const makeDeleteFleet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(deleteFleetOperation()),
   );
 
 /** Deletes a build project. When you delete a project, its builds are not deleted. Success means AWS accepted the request. */
 export const makeDeleteProject = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(deleteProjectOperation()),
   );
 
 /** Deletes a report. Success means AWS accepted the request. */
 export const makeDeleteReport = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(deleteReportOperation()),
   );
 
 /** Deletes a report group. Before you delete a report group, you must delete its reports. Success means AWS accepted the request. */
 export const makeDeleteReportGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(deleteReportGroupOperation()),
   );
 
 /** Deletes a resource policy that is identified by its resource ARN. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(deleteResourcePolicyOperation()),
   );
 
 /** Deletes a set of GitHub, GitHub Enterprise, or Bitbucket source credentials. */
 export const makeDeleteSourceCredentials = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(deleteSourceCredentialsOperation()),
   );
 
 /** For an existing CodeBuild build project that has its source code stored in a GitHub or Bitbucket repository, stops CodeBuild from rebuilding the source code every time a code change is pushed to the repository. Success means AWS accepted the request. */
 export const makeDeleteWebhook = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(deleteWebhookOperation()),
   );
 
 /** Retrieves one or more code coverage reports. This call returns one page. Use describeCodeCoveragesPages to read subsequent pages. */
 export const makeDescribeCodeCoverages = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(describeCodeCoveragesOperation()),
   );
 
 /** Returns a list of details about test cases for a report. This call returns one page. Use describeTestCasesPages to read subsequent pages. */
 export const makeDescribeTestCases = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(describeTestCasesOperation()),
   );
 
 /** Analyzes and accumulates test report values for the specified test reports. */
 export const makeGetReportGroupTrend = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(getReportGroupTrendOperation()),
   );
 
 /** Gets a resource policy that is identified by its resource ARN. */
 export const makeGetResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(getResourcePolicyOperation()),
   );
 
 /** Imports the source repository credentials for an CodeBuild project that has its source code stored in a GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket repository. */
 export const makeImportSourceCredentials = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(importSourceCredentialsOperation()),
   );
 
 /** Resets the cache for a project. Success means AWS accepted the request. */
 export const makeInvalidateProjectCache = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(invalidateProjectCacheOperation()),
   );
 
 /** Retrieves the identifiers of your build batches in the current region. This call returns one page. Use listBuildBatchesPages to read subsequent pages. */
 export const makeListBuildBatches = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listBuildBatchesOperation()),
   );
 
 /** Retrieves the identifiers of the build batches for a specific project. This call returns one page. Use listBuildBatchesForProjectPages to read subsequent pages. */
 export const makeListBuildBatchesForProject = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listBuildBatchesForProjectOperation()),
   );
 
 /** Gets a list of build IDs, with each build ID representing a single build. This call returns one page. Use listBuildsPages to read subsequent pages. */
 export const makeListBuilds = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listBuildsOperation()),
   );
 
 /** Gets a list of build identifiers for the specified build project, with each build identifier representing a single build. This call returns one page. Use listBuildsForProjectPages to read subsequent pages. */
 export const makeListBuildsForProject = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listBuildsForProjectOperation()),
   );
 
 /** Gets a list of command executions for a sandbox. This call returns one page. Use listCommandExecutionsForSandboxPages to read subsequent pages. */
 export const makeListCommandExecutionsForSandbox = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(
       listCommandExecutionsForSandboxOperation(),
     ),
@@ -1775,7 +1896,7 @@ export const makeListCommandExecutionsForSandbox = () =>
 
 /** Gets information about Docker images that are managed by CodeBuild. */
 export const makeListCuratedEnvironmentImages = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(
       listCuratedEnvironmentImagesOperation(),
     ),
@@ -1783,386 +1904,377 @@ export const makeListCuratedEnvironmentImages = () =>
 
 /** Gets a list of compute fleet names with each compute fleet name representing a single compute fleet. This call returns one page. Use listFleetsPages to read subsequent pages. */
 export const makeListFleets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listFleetsOperation()),
   );
 
 /** Gets a list of build project names, with each build project name representing a single build project. This call returns one page. Use listProjectsPages to read subsequent pages. */
 export const makeListProjects = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listProjectsOperation()),
   );
 
 /** Gets a list ARNs for the report groups in the current Amazon Web Services account. This call returns one page. Use listReportGroupsPages to read subsequent pages. */
 export const makeListReportGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listReportGroupsOperation()),
   );
 
 /** Returns a list of ARNs for the reports in the current Amazon Web Services account. This call returns one page. Use listReportsPages to read subsequent pages. */
 export const makeListReports = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listReportsOperation()),
   );
 
 /** Returns a list of ARNs for the reports that belong to a ReportGroup. This call returns one page. Use listReportsForReportGroupPages to read subsequent pages. */
 export const makeListReportsForReportGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listReportsForReportGroupOperation()),
   );
 
 /** Gets a list of sandboxes. This call returns one page. Use listSandboxesPages to read subsequent pages. */
 export const makeListSandboxes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listSandboxesOperation()),
   );
 
 /** Gets a list of sandboxes for a given project. This call returns one page. Use listSandboxesForProjectPages to read subsequent pages. */
 export const makeListSandboxesForProject = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listSandboxesForProjectOperation()),
   );
 
 /** Gets a list of projects that are shared with other Amazon Web Services accounts or users. This call returns one page. Use listSharedProjectsPages to read subsequent pages. */
 export const makeListSharedProjects = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listSharedProjectsOperation()),
   );
 
 /** Gets a list of report groups that are shared with other Amazon Web Services accounts or users. This call returns one page. Use listSharedReportGroupsPages to read subsequent pages. */
 export const makeListSharedReportGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listSharedReportGroupsOperation()),
   );
 
 /** Returns a list of SourceCredentialsInfo objects. */
 export const makeListSourceCredentials = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(listSourceCredentialsOperation()),
   );
 
 /** Stores a resource policy for the ARN of a Project or ReportGroup object. */
 export const makePutResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(putResourcePolicyOperation()),
   );
 
 /** Restarts a build. */
 export const makeRetryBuild = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(retryBuildOperation()),
   );
 
 /** Restarts a failed batch build. Only batch builds that have failed can be retried. */
 export const makeRetryBuildBatch = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(retryBuildBatchOperation()),
   );
 
 /** Starts running a build with the settings defined in the project. These setting include: how to run a build, where to get the source code, which build environment to use, which build commands to run, and where to store the build output. */
 export const makeStartBuild = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(startBuildOperation()),
   );
 
 /** Starts a batch build for a project. */
 export const makeStartBuildBatch = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(startBuildBatchOperation()),
   );
 
 /** Starts a command execution. */
 export const makeStartCommandExecution = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(startCommandExecutionOperation()),
   );
 
 /** Starts a sandbox. */
 export const makeStartSandbox = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(startSandboxOperation()),
   );
 
 /** Starts a sandbox connection. */
 export const makeStartSandboxConnection = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(startSandboxConnectionOperation()),
   );
 
 /** Attempts to stop running a build. */
 export const makeStopBuild = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(stopBuildOperation()),
   );
 
 /** Stops a running batch build. */
 export const makeStopBuildBatch = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(stopBuildBatchOperation()),
   );
 
 /** Stops a sandbox. */
 export const makeStopSandbox = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(stopSandboxOperation()),
   );
 
 /** Updates a compute fleet. */
 export const makeUpdateFleet = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(updateFleetOperation()),
   );
 
 /** Changes the settings of a build project. */
 export const makeUpdateProject = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(updateProjectOperation()),
   );
 
 /** Changes the public visibility for a project. The project's build results, logs, and artifacts are available to the general public. For more information, see Public build projects in the CodeBuild User Guide. */
 export const makeUpdateProjectVisibility = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(updateProjectVisibilityOperation()),
   );
 
 /** Updates a report group. */
 export const makeUpdateReportGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(updateReportGroupOperation()),
   );
 
 /** Updates the webhook associated with an CodeBuild build project. */
 export const makeUpdateWebhook = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(codeBuildService)(updateWebhookOperation()),
   );
 
 /** The makeCodeBuildClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCodeBuildClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(codeBuildService);
-    const bindOperationPages = aws.bindOperationPages(codeBuildService);
-    const describeCodeCoveragesOperationDefinition =
-      describeCodeCoveragesOperation();
-    const describeTestCasesOperationDefinition = describeTestCasesOperation();
-    const listBuildBatchesOperationDefinition = listBuildBatchesOperation();
-    const listBuildBatchesForProjectOperationDefinition =
-      listBuildBatchesForProjectOperation();
-    const listBuildsOperationDefinition = listBuildsOperation();
-    const listBuildsForProjectOperationDefinition =
-      listBuildsForProjectOperation();
-    const listCommandExecutionsForSandboxOperationDefinition =
-      listCommandExecutionsForSandboxOperation();
-    const listFleetsOperationDefinition = listFleetsOperation();
-    const listProjectsOperationDefinition = listProjectsOperation();
-    const listReportGroupsOperationDefinition = listReportGroupsOperation();
-    const listReportsOperationDefinition = listReportsOperation();
-    const listReportsForReportGroupOperationDefinition =
-      listReportsForReportGroupOperation();
-    const listSandboxesOperationDefinition = listSandboxesOperation();
-    const listSandboxesForProjectOperationDefinition =
-      listSandboxesForProjectOperation();
-    const listSharedProjectsOperationDefinition = listSharedProjectsOperation();
-    const listSharedReportGroupsOperationDefinition =
-      listSharedReportGroupsOperation();
-    return {
-      /** Deletes one or more builds. */
-      batchDeleteBuilds: bindOperation(batchDeleteBuildsOperation()),
-      /** Retrieves information about one or more batch builds. */
-      batchGetBuildBatches: bindOperation(batchGetBuildBatchesOperation()),
-      /** Gets information about one or more builds. */
-      batchGetBuilds: bindOperation(batchGetBuildsOperation()),
-      /** Gets information about the command executions. */
-      batchGetCommandExecutions: bindOperation(
-        batchGetCommandExecutionsOperation(),
-      ),
-      /** Gets information about one or more compute fleets. */
-      batchGetFleets: bindOperation(batchGetFleetsOperation()),
-      /** Gets information about one or more build projects. */
-      batchGetProjects: bindOperation(batchGetProjectsOperation()),
-      /** Returns an array of report groups. */
-      batchGetReportGroups: bindOperation(batchGetReportGroupsOperation()),
-      /** Returns an array of reports. */
-      batchGetReports: bindOperation(batchGetReportsOperation()),
-      /** Gets information about the sandbox status. */
-      batchGetSandboxes: bindOperation(batchGetSandboxesOperation()),
-      /** Creates a compute fleet. */
-      createFleet: bindOperation(createFleetOperation()),
-      /** Creates a build project. */
-      createProject: bindOperation(createProjectOperation()),
-      /** Creates a report group. A report group contains a collection of reports. */
-      createReportGroup: bindOperation(createReportGroupOperation()),
-      /** For an existing CodeBuild build project that has its source code stored in a GitHub or Bitbucket repository, enables CodeBuild to start rebuilding the source code every time a code change is pushed to the repository. */
-      createWebhook: bindOperation(createWebhookOperation()),
-      /** Deletes a batch build. */
-      deleteBuildBatch: bindOperation(deleteBuildBatchOperation()),
-      /** Deletes a compute fleet. When you delete a compute fleet, its builds are not deleted. Success means AWS accepted the request. */
-      deleteFleet: bindOperation(deleteFleetOperation()),
-      /** Deletes a build project. When you delete a project, its builds are not deleted. Success means AWS accepted the request. */
-      deleteProject: bindOperation(deleteProjectOperation()),
-      /** Deletes a report. Success means AWS accepted the request. */
-      deleteReport: bindOperation(deleteReportOperation()),
-      /** Deletes a report group. Before you delete a report group, you must delete its reports. Success means AWS accepted the request. */
-      deleteReportGroup: bindOperation(deleteReportGroupOperation()),
-      /** Deletes a resource policy that is identified by its resource ARN. Success means AWS accepted the request. */
-      deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
-      /** Deletes a set of GitHub, GitHub Enterprise, or Bitbucket source credentials. */
-      deleteSourceCredentials: bindOperation(
-        deleteSourceCredentialsOperation(),
-      ),
-      /** For an existing CodeBuild build project that has its source code stored in a GitHub or Bitbucket repository, stops CodeBuild from rebuilding the source code every time a code change is pushed to the repository. Success means AWS accepted the request. */
-      deleteWebhook: bindOperation(deleteWebhookOperation()),
-      /** Retrieves one or more code coverage reports. This call returns one page. Use describeCodeCoveragesPages to read subsequent pages. */
-      describeCodeCoverages: bindOperation(
-        describeCodeCoveragesOperationDefinition,
-      ),
-      /** Returns a list of details about test cases for a report. This call returns one page. Use describeTestCasesPages to read subsequent pages. */
-      describeTestCases: bindOperation(describeTestCasesOperationDefinition),
-      /** Analyzes and accumulates test report values for the specified test reports. */
-      getReportGroupTrend: bindOperation(getReportGroupTrendOperation()),
-      /** Gets a resource policy that is identified by its resource ARN. */
-      getResourcePolicy: bindOperation(getResourcePolicyOperation()),
-      /** Imports the source repository credentials for an CodeBuild project that has its source code stored in a GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket repository. */
-      importSourceCredentials: bindOperation(
-        importSourceCredentialsOperation(),
-      ),
-      /** Resets the cache for a project. Success means AWS accepted the request. */
-      invalidateProjectCache: bindOperation(invalidateProjectCacheOperation()),
-      /** Retrieves the identifiers of your build batches in the current region. This call returns one page. Use listBuildBatchesPages to read subsequent pages. */
-      listBuildBatches: bindOperation(listBuildBatchesOperationDefinition),
-      /** Retrieves the identifiers of the build batches for a specific project. This call returns one page. Use listBuildBatchesForProjectPages to read subsequent pages. */
-      listBuildBatchesForProject: bindOperation(
-        listBuildBatchesForProjectOperationDefinition,
-      ),
-      /** Gets a list of build IDs, with each build ID representing a single build. This call returns one page. Use listBuildsPages to read subsequent pages. */
-      listBuilds: bindOperation(listBuildsOperationDefinition),
-      /** Gets a list of build identifiers for the specified build project, with each build identifier representing a single build. This call returns one page. Use listBuildsForProjectPages to read subsequent pages. */
-      listBuildsForProject: bindOperation(
-        listBuildsForProjectOperationDefinition,
-      ),
-      /** Gets a list of command executions for a sandbox. This call returns one page. Use listCommandExecutionsForSandboxPages to read subsequent pages. */
-      listCommandExecutionsForSandbox: bindOperation(
-        listCommandExecutionsForSandboxOperationDefinition,
-      ),
-      /** Gets information about Docker images that are managed by CodeBuild. */
-      listCuratedEnvironmentImages: bindOperation(
-        listCuratedEnvironmentImagesOperation(),
-      ),
-      /** Gets a list of compute fleet names with each compute fleet name representing a single compute fleet. This call returns one page. Use listFleetsPages to read subsequent pages. */
-      listFleets: bindOperation(listFleetsOperationDefinition),
-      /** Gets a list of build project names, with each build project name representing a single build project. This call returns one page. Use listProjectsPages to read subsequent pages. */
-      listProjects: bindOperation(listProjectsOperationDefinition),
-      /** Gets a list ARNs for the report groups in the current Amazon Web Services account. This call returns one page. Use listReportGroupsPages to read subsequent pages. */
-      listReportGroups: bindOperation(listReportGroupsOperationDefinition),
-      /** Returns a list of ARNs for the reports in the current Amazon Web Services account. This call returns one page. Use listReportsPages to read subsequent pages. */
-      listReports: bindOperation(listReportsOperationDefinition),
-      /** Returns a list of ARNs for the reports that belong to a ReportGroup. This call returns one page. Use listReportsForReportGroupPages to read subsequent pages. */
-      listReportsForReportGroup: bindOperation(
-        listReportsForReportGroupOperationDefinition,
-      ),
-      /** Gets a list of sandboxes. This call returns one page. Use listSandboxesPages to read subsequent pages. */
-      listSandboxes: bindOperation(listSandboxesOperationDefinition),
-      /** Gets a list of sandboxes for a given project. This call returns one page. Use listSandboxesForProjectPages to read subsequent pages. */
-      listSandboxesForProject: bindOperation(
-        listSandboxesForProjectOperationDefinition,
-      ),
-      /** Gets a list of projects that are shared with other Amazon Web Services accounts or users. This call returns one page. Use listSharedProjectsPages to read subsequent pages. */
-      listSharedProjects: bindOperation(listSharedProjectsOperationDefinition),
-      /** Gets a list of report groups that are shared with other Amazon Web Services accounts or users. This call returns one page. Use listSharedReportGroupsPages to read subsequent pages. */
-      listSharedReportGroups: bindOperation(
-        listSharedReportGroupsOperationDefinition,
-      ),
-      /** Returns a list of SourceCredentialsInfo objects. */
-      listSourceCredentials: bindOperation(listSourceCredentialsOperation()),
-      /** Stores a resource policy for the ARN of a Project or ReportGroup object. */
-      putResourcePolicy: bindOperation(putResourcePolicyOperation()),
-      /** Restarts a build. */
-      retryBuild: bindOperation(retryBuildOperation()),
-      /** Restarts a failed batch build. Only batch builds that have failed can be retried. */
-      retryBuildBatch: bindOperation(retryBuildBatchOperation()),
-      /** Starts running a build with the settings defined in the project. These setting include: how to run a build, where to get the source code, which build environment to use, which build commands to run, and where to store the build output. */
-      startBuild: bindOperation(startBuildOperation()),
-      /** Starts a batch build for a project. */
-      startBuildBatch: bindOperation(startBuildBatchOperation()),
-      /** Starts a command execution. */
-      startCommandExecution: bindOperation(startCommandExecutionOperation()),
-      /** Starts a sandbox. */
-      startSandbox: bindOperation(startSandboxOperation()),
-      /** Starts a sandbox connection. */
-      startSandboxConnection: bindOperation(startSandboxConnectionOperation()),
-      /** Attempts to stop running a build. */
-      stopBuild: bindOperation(stopBuildOperation()),
-      /** Stops a running batch build. */
-      stopBuildBatch: bindOperation(stopBuildBatchOperation()),
-      /** Stops a sandbox. */
-      stopSandbox: bindOperation(stopSandboxOperation()),
-      /** Updates a compute fleet. */
-      updateFleet: bindOperation(updateFleetOperation()),
-      /** Changes the settings of a build project. */
-      updateProject: bindOperation(updateProjectOperation()),
-      /** Changes the public visibility for a project. The project's build results, logs, and artifacts are available to the general public. For more information, see Public build projects in the CodeBuild User Guide. */
-      updateProjectVisibility: bindOperation(
-        updateProjectVisibilityOperation(),
-      ),
-      /** Updates a report group. */
-      updateReportGroup: bindOperation(updateReportGroupOperation()),
-      /** Updates the webhook associated with an CodeBuild build project. */
-      updateWebhook: bindOperation(updateWebhookOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeCodeCoveragesPages: bindOperationPages(
-        describeCodeCoveragesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeTestCasesPages: bindOperationPages(
-        describeTestCasesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBuildBatchesPages: bindOperationPages(
-        listBuildBatchesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBuildBatchesForProjectPages: bindOperationPages(
-        listBuildBatchesForProjectOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBuildsPages: bindOperationPages(listBuildsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBuildsForProjectPages: bindOperationPages(
-        listBuildsForProjectOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCommandExecutionsForSandboxPages: bindOperationPages(
-        listCommandExecutionsForSandboxOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFleetsPages: bindOperationPages(listFleetsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProjectsPages: bindOperationPages(listProjectsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listReportGroupsPages: bindOperationPages(
-        listReportGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listReportsPages: bindOperationPages(listReportsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listReportsForReportGroupPages: bindOperationPages(
-        listReportsForReportGroupOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSandboxesPages: bindOperationPages(listSandboxesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSandboxesForProjectPages: bindOperationPages(
-        listSandboxesForProjectOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSharedProjectsPages: bindOperationPages(
-        listSharedProjectsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSharedReportGroupsPages: bindOperationPages(
-        listSharedReportGroupsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeCodeBuildClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(codeBuildService);
+  const bindOperationPages = aws.bindOperationPages(codeBuildService);
+  const describeCodeCoveragesOperationDefinition =
+    describeCodeCoveragesOperation();
+  const describeTestCasesOperationDefinition = describeTestCasesOperation();
+  const listBuildBatchesOperationDefinition = listBuildBatchesOperation();
+  const listBuildBatchesForProjectOperationDefinition =
+    listBuildBatchesForProjectOperation();
+  const listBuildsOperationDefinition = listBuildsOperation();
+  const listBuildsForProjectOperationDefinition =
+    listBuildsForProjectOperation();
+  const listCommandExecutionsForSandboxOperationDefinition =
+    listCommandExecutionsForSandboxOperation();
+  const listFleetsOperationDefinition = listFleetsOperation();
+  const listProjectsOperationDefinition = listProjectsOperation();
+  const listReportGroupsOperationDefinition = listReportGroupsOperation();
+  const listReportsOperationDefinition = listReportsOperation();
+  const listReportsForReportGroupOperationDefinition =
+    listReportsForReportGroupOperation();
+  const listSandboxesOperationDefinition = listSandboxesOperation();
+  const listSandboxesForProjectOperationDefinition =
+    listSandboxesForProjectOperation();
+  const listSharedProjectsOperationDefinition = listSharedProjectsOperation();
+  const listSharedReportGroupsOperationDefinition =
+    listSharedReportGroupsOperation();
+  return {
+    /** Deletes one or more builds. */
+    batchDeleteBuilds: bindOperation(batchDeleteBuildsOperation()),
+    /** Retrieves information about one or more batch builds. */
+    batchGetBuildBatches: bindOperation(batchGetBuildBatchesOperation()),
+    /** Gets information about one or more builds. */
+    batchGetBuilds: bindOperation(batchGetBuildsOperation()),
+    /** Gets information about the command executions. */
+    batchGetCommandExecutions: bindOperation(
+      batchGetCommandExecutionsOperation(),
+    ),
+    /** Gets information about one or more compute fleets. */
+    batchGetFleets: bindOperation(batchGetFleetsOperation()),
+    /** Gets information about one or more build projects. */
+    batchGetProjects: bindOperation(batchGetProjectsOperation()),
+    /** Returns an array of report groups. */
+    batchGetReportGroups: bindOperation(batchGetReportGroupsOperation()),
+    /** Returns an array of reports. */
+    batchGetReports: bindOperation(batchGetReportsOperation()),
+    /** Gets information about the sandbox status. */
+    batchGetSandboxes: bindOperation(batchGetSandboxesOperation()),
+    /** Creates a compute fleet. */
+    createFleet: bindOperation(createFleetOperation()),
+    /** Creates a build project. */
+    createProject: bindOperation(createProjectOperation()),
+    /** Creates a report group. A report group contains a collection of reports. */
+    createReportGroup: bindOperation(createReportGroupOperation()),
+    /** For an existing CodeBuild build project that has its source code stored in a GitHub or Bitbucket repository, enables CodeBuild to start rebuilding the source code every time a code change is pushed to the repository. */
+    createWebhook: bindOperation(createWebhookOperation()),
+    /** Deletes a batch build. */
+    deleteBuildBatch: bindOperation(deleteBuildBatchOperation()),
+    /** Deletes a compute fleet. When you delete a compute fleet, its builds are not deleted. Success means AWS accepted the request. */
+    deleteFleet: bindOperation(deleteFleetOperation()),
+    /** Deletes a build project. When you delete a project, its builds are not deleted. Success means AWS accepted the request. */
+    deleteProject: bindOperation(deleteProjectOperation()),
+    /** Deletes a report. Success means AWS accepted the request. */
+    deleteReport: bindOperation(deleteReportOperation()),
+    /** Deletes a report group. Before you delete a report group, you must delete its reports. Success means AWS accepted the request. */
+    deleteReportGroup: bindOperation(deleteReportGroupOperation()),
+    /** Deletes a resource policy that is identified by its resource ARN. Success means AWS accepted the request. */
+    deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
+    /** Deletes a set of GitHub, GitHub Enterprise, or Bitbucket source credentials. */
+    deleteSourceCredentials: bindOperation(deleteSourceCredentialsOperation()),
+    /** For an existing CodeBuild build project that has its source code stored in a GitHub or Bitbucket repository, stops CodeBuild from rebuilding the source code every time a code change is pushed to the repository. Success means AWS accepted the request. */
+    deleteWebhook: bindOperation(deleteWebhookOperation()),
+    /** Retrieves one or more code coverage reports. This call returns one page. Use describeCodeCoveragesPages to read subsequent pages. */
+    describeCodeCoverages: bindOperation(
+      describeCodeCoveragesOperationDefinition,
+    ),
+    /** Returns a list of details about test cases for a report. This call returns one page. Use describeTestCasesPages to read subsequent pages. */
+    describeTestCases: bindOperation(describeTestCasesOperationDefinition),
+    /** Analyzes and accumulates test report values for the specified test reports. */
+    getReportGroupTrend: bindOperation(getReportGroupTrendOperation()),
+    /** Gets a resource policy that is identified by its resource ARN. */
+    getResourcePolicy: bindOperation(getResourcePolicyOperation()),
+    /** Imports the source repository credentials for an CodeBuild project that has its source code stored in a GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket repository. */
+    importSourceCredentials: bindOperation(importSourceCredentialsOperation()),
+    /** Resets the cache for a project. Success means AWS accepted the request. */
+    invalidateProjectCache: bindOperation(invalidateProjectCacheOperation()),
+    /** Retrieves the identifiers of your build batches in the current region. This call returns one page. Use listBuildBatchesPages to read subsequent pages. */
+    listBuildBatches: bindOperation(listBuildBatchesOperationDefinition),
+    /** Retrieves the identifiers of the build batches for a specific project. This call returns one page. Use listBuildBatchesForProjectPages to read subsequent pages. */
+    listBuildBatchesForProject: bindOperation(
+      listBuildBatchesForProjectOperationDefinition,
+    ),
+    /** Gets a list of build IDs, with each build ID representing a single build. This call returns one page. Use listBuildsPages to read subsequent pages. */
+    listBuilds: bindOperation(listBuildsOperationDefinition),
+    /** Gets a list of build identifiers for the specified build project, with each build identifier representing a single build. This call returns one page. Use listBuildsForProjectPages to read subsequent pages. */
+    listBuildsForProject: bindOperation(
+      listBuildsForProjectOperationDefinition,
+    ),
+    /** Gets a list of command executions for a sandbox. This call returns one page. Use listCommandExecutionsForSandboxPages to read subsequent pages. */
+    listCommandExecutionsForSandbox: bindOperation(
+      listCommandExecutionsForSandboxOperationDefinition,
+    ),
+    /** Gets information about Docker images that are managed by CodeBuild. */
+    listCuratedEnvironmentImages: bindOperation(
+      listCuratedEnvironmentImagesOperation(),
+    ),
+    /** Gets a list of compute fleet names with each compute fleet name representing a single compute fleet. This call returns one page. Use listFleetsPages to read subsequent pages. */
+    listFleets: bindOperation(listFleetsOperationDefinition),
+    /** Gets a list of build project names, with each build project name representing a single build project. This call returns one page. Use listProjectsPages to read subsequent pages. */
+    listProjects: bindOperation(listProjectsOperationDefinition),
+    /** Gets a list ARNs for the report groups in the current Amazon Web Services account. This call returns one page. Use listReportGroupsPages to read subsequent pages. */
+    listReportGroups: bindOperation(listReportGroupsOperationDefinition),
+    /** Returns a list of ARNs for the reports in the current Amazon Web Services account. This call returns one page. Use listReportsPages to read subsequent pages. */
+    listReports: bindOperation(listReportsOperationDefinition),
+    /** Returns a list of ARNs for the reports that belong to a ReportGroup. This call returns one page. Use listReportsForReportGroupPages to read subsequent pages. */
+    listReportsForReportGroup: bindOperation(
+      listReportsForReportGroupOperationDefinition,
+    ),
+    /** Gets a list of sandboxes. This call returns one page. Use listSandboxesPages to read subsequent pages. */
+    listSandboxes: bindOperation(listSandboxesOperationDefinition),
+    /** Gets a list of sandboxes for a given project. This call returns one page. Use listSandboxesForProjectPages to read subsequent pages. */
+    listSandboxesForProject: bindOperation(
+      listSandboxesForProjectOperationDefinition,
+    ),
+    /** Gets a list of projects that are shared with other Amazon Web Services accounts or users. This call returns one page. Use listSharedProjectsPages to read subsequent pages. */
+    listSharedProjects: bindOperation(listSharedProjectsOperationDefinition),
+    /** Gets a list of report groups that are shared with other Amazon Web Services accounts or users. This call returns one page. Use listSharedReportGroupsPages to read subsequent pages. */
+    listSharedReportGroups: bindOperation(
+      listSharedReportGroupsOperationDefinition,
+    ),
+    /** Returns a list of SourceCredentialsInfo objects. */
+    listSourceCredentials: bindOperation(listSourceCredentialsOperation()),
+    /** Stores a resource policy for the ARN of a Project or ReportGroup object. */
+    putResourcePolicy: bindOperation(putResourcePolicyOperation()),
+    /** Restarts a build. */
+    retryBuild: bindOperation(retryBuildOperation()),
+    /** Restarts a failed batch build. Only batch builds that have failed can be retried. */
+    retryBuildBatch: bindOperation(retryBuildBatchOperation()),
+    /** Starts running a build with the settings defined in the project. These setting include: how to run a build, where to get the source code, which build environment to use, which build commands to run, and where to store the build output. */
+    startBuild: bindOperation(startBuildOperation()),
+    /** Starts a batch build for a project. */
+    startBuildBatch: bindOperation(startBuildBatchOperation()),
+    /** Starts a command execution. */
+    startCommandExecution: bindOperation(startCommandExecutionOperation()),
+    /** Starts a sandbox. */
+    startSandbox: bindOperation(startSandboxOperation()),
+    /** Starts a sandbox connection. */
+    startSandboxConnection: bindOperation(startSandboxConnectionOperation()),
+    /** Attempts to stop running a build. */
+    stopBuild: bindOperation(stopBuildOperation()),
+    /** Stops a running batch build. */
+    stopBuildBatch: bindOperation(stopBuildBatchOperation()),
+    /** Stops a sandbox. */
+    stopSandbox: bindOperation(stopSandboxOperation()),
+    /** Updates a compute fleet. */
+    updateFleet: bindOperation(updateFleetOperation()),
+    /** Changes the settings of a build project. */
+    updateProject: bindOperation(updateProjectOperation()),
+    /** Changes the public visibility for a project. The project's build results, logs, and artifacts are available to the general public. For more information, see Public build projects in the CodeBuild User Guide. */
+    updateProjectVisibility: bindOperation(updateProjectVisibilityOperation()),
+    /** Updates a report group. */
+    updateReportGroup: bindOperation(updateReportGroupOperation()),
+    /** Updates the webhook associated with an CodeBuild build project. */
+    updateWebhook: bindOperation(updateWebhookOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeCodeCoveragesPages: bindOperationPages(
+      describeCodeCoveragesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeTestCasesPages: bindOperationPages(
+      describeTestCasesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBuildBatchesPages: bindOperationPages(
+      listBuildBatchesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBuildBatchesForProjectPages: bindOperationPages(
+      listBuildBatchesForProjectOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBuildsPages: bindOperationPages(listBuildsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBuildsForProjectPages: bindOperationPages(
+      listBuildsForProjectOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCommandExecutionsForSandboxPages: bindOperationPages(
+      listCommandExecutionsForSandboxOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFleetsPages: bindOperationPages(listFleetsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProjectsPages: bindOperationPages(listProjectsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listReportGroupsPages: bindOperationPages(
+      listReportGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listReportsPages: bindOperationPages(listReportsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listReportsForReportGroupPages: bindOperationPages(
+      listReportsForReportGroupOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSandboxesPages: bindOperationPages(listSandboxesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSandboxesForProjectPages: bindOperationPages(
+      listSandboxesForProjectOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSharedProjectsPages: bindOperationPages(
+      listSharedProjectsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSharedReportGroupsPages: bindOperationPages(
+      listSharedReportGroupsOperationDefinition,
+    ),
+  };
+});

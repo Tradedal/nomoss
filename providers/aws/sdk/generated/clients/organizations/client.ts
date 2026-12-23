@@ -1,9 +1,172 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AcceptHandshakeRequest,
+  AcceptHandshakeResponse,
+  AccessDeniedException,
+  AccessDeniedForDependencyException,
+  AccountAlreadyClosedException,
+  AccountAlreadyRegisteredException,
+  AccountNotFoundException,
+  AccountNotRegisteredException,
+  AccountOwnerNotVerifiedException,
+  AlreadyInOrganizationException,
+  AttachPolicyRequest,
+  AWSOrganizationsNotInUseException,
+  CancelHandshakeRequest,
+  CancelHandshakeResponse,
+  ChildNotFoundException,
+  CloseAccountRequest,
+  ConcurrentModificationException,
+  ConflictException,
+  ConstraintViolationException,
+  CreateAccountRequest,
+  CreateAccountResponse,
+  CreateAccountStatusNotFoundException,
+  CreateGovCloudAccountRequest,
+  CreateGovCloudAccountResponse,
+  CreateOrganizationalUnitRequest,
+  CreateOrganizationalUnitResponse,
+  CreateOrganizationRequest,
+  CreateOrganizationResponse,
+  CreatePolicyRequest,
+  CreatePolicyResponse,
+  DeclineHandshakeRequest,
+  DeclineHandshakeResponse,
+  DeleteOrganizationalUnitRequest,
+  DeletePolicyRequest,
+  DeregisterDelegatedAdministratorRequest,
+  DescribeAccountRequest,
+  DescribeAccountResponse,
+  DescribeCreateAccountStatusRequest,
+  DescribeCreateAccountStatusResponse,
+  DescribeEffectivePolicyRequest,
+  DescribeEffectivePolicyResponse,
+  DescribeHandshakeRequest,
+  DescribeHandshakeResponse,
+  DescribeOrganizationalUnitRequest,
+  DescribeOrganizationalUnitResponse,
+  DescribeOrganizationResponse,
+  DescribePolicyRequest,
+  DescribePolicyResponse,
+  DescribeResourcePolicyResponse,
+  DescribeResponsibilityTransferRequest,
+  DescribeResponsibilityTransferResponse,
+  DestinationParentNotFoundException,
+  DetachPolicyRequest,
+  DisableAWSServiceAccessRequest,
+  DisablePolicyTypeRequest,
+  DisablePolicyTypeResponse,
+  DuplicateAccountException,
+  DuplicateHandshakeException,
+  DuplicateOrganizationalUnitException,
+  DuplicatePolicyAttachmentException,
+  DuplicatePolicyException,
+  EffectivePolicyNotFoundException,
+  EnableAllFeaturesRequest,
+  EnableAllFeaturesResponse,
+  EnableAWSServiceAccessRequest,
+  EnablePolicyTypeRequest,
+  EnablePolicyTypeResponse,
+  FinalizingOrganizationException,
+  HandshakeAlreadyInStateException,
+  HandshakeConstraintViolationException,
+  HandshakeNotFoundException,
+  InvalidHandshakeTransitionException,
+  InvalidInputException,
+  InvalidResponsibilityTransferTransitionException,
+  InviteAccountToOrganizationRequest,
+  InviteAccountToOrganizationResponse,
+  InviteOrganizationToTransferResponsibilityRequest,
+  InviteOrganizationToTransferResponsibilityResponse,
+  ListAccountsForParentRequest,
+  ListAccountsForParentResponse,
+  ListAccountsRequest,
+  ListAccountsResponse,
+  ListAccountsWithInvalidEffectivePolicyRequest,
+  ListAccountsWithInvalidEffectivePolicyResponse,
+  ListAWSServiceAccessForOrganizationRequest,
+  ListAWSServiceAccessForOrganizationResponse,
+  ListChildrenRequest,
+  ListChildrenResponse,
+  ListCreateAccountStatusRequest,
+  ListCreateAccountStatusResponse,
+  ListDelegatedAdministratorsRequest,
+  ListDelegatedAdministratorsResponse,
+  ListDelegatedServicesForAccountRequest,
+  ListDelegatedServicesForAccountResponse,
+  ListEffectivePolicyValidationErrorsRequest,
+  ListEffectivePolicyValidationErrorsResponse,
+  ListHandshakesForAccountRequest,
+  ListHandshakesForAccountResponse,
+  ListHandshakesForOrganizationRequest,
+  ListHandshakesForOrganizationResponse,
+  ListInboundResponsibilityTransfersRequest,
+  ListInboundResponsibilityTransfersResponse,
+  ListOrganizationalUnitsForParentRequest,
+  ListOrganizationalUnitsForParentResponse,
+  ListOutboundResponsibilityTransfersRequest,
+  ListOutboundResponsibilityTransfersResponse,
+  ListParentsRequest,
+  ListParentsResponse,
+  ListPoliciesForTargetRequest,
+  ListPoliciesForTargetResponse,
+  ListPoliciesRequest,
+  ListPoliciesResponse,
+  ListRootsRequest,
+  ListRootsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListTargetsForPolicyRequest,
+  ListTargetsForPolicyResponse,
+  MalformedPolicyDocumentException,
+  MasterCannotLeaveOrganizationException,
+  MoveAccountRequest,
+  OneTimePasscodeResendCooldownException,
+  OrganizationalUnitNotEmptyException,
+  OrganizationalUnitNotFoundException,
+  OrganizationNotEmptyException,
+  ParentNotFoundException,
+  PolicyChangesInProgressException,
+  PolicyInUseException,
+  PolicyNotAttachedException,
+  PolicyNotFoundException,
+  PolicyTypeAlreadyEnabledException,
+  PolicyTypeNotAvailableForOrganizationException,
+  PolicyTypeNotEnabledException,
+  PutResourcePolicyRequest,
+  PutResourcePolicyResponse,
+  RegisterDelegatedAdministratorRequest,
+  RemoveAccountFromOrganizationRequest,
+  ResendOneTimePasscodeRequest,
+  ResendOneTimePasscodeResponse,
+  ResourcePolicyNotFoundException,
+  ResponsibilityTransferAlreadyInStatusException,
+  ResponsibilityTransferNotFoundException,
+  RootNotFoundException,
+  ServiceException,
+  SourceParentNotFoundException,
+  TagResourceRequest,
+  TargetNotFoundException,
+  TerminateResponsibilityTransferRequest,
+  TerminateResponsibilityTransferResponse,
+  TooManyRequestsException,
+  Unit,
+  UnsupportedAPIEndpointException,
+  UntagResourceRequest,
+  UpdateOrganizationalUnitRequest,
+  UpdateOrganizationalUnitResponse,
+  UpdatePolicyRequest,
+  UpdatePolicyResponse,
+  UpdateResponsibilityTransferRequest,
+  UpdateResponsibilityTransferResponse,
+} from "./schemas.js";
 
 export const organizationsService: AwsServiceDefinition = {
   service: "com.amazonaws.organizations#AWSOrganizationsV20161128",
@@ -263,301 +426,307 @@ export const organizationsService: AwsServiceDefinition = {
 const organizationsErrorInvalidInputException = {
   name: "InvalidInputException",
   retryable: null,
-  schema: Schemas.InvalidInputException,
+  schema: InvalidInputException,
 };
 
 const organizationsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas.AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const organizationsErrorAccessDeniedForDependencyException = {
   name: "AccessDeniedForDependencyException",
   retryable: null,
-  schema: Schemas.AccessDeniedForDependencyException,
+  schema: AccessDeniedForDependencyException,
 };
 
 const organizationsErrorAWSOrganizationsNotInUseException = {
   name: "AWSOrganizationsNotInUseException",
   retryable: null,
-  schema: Schemas.AWSOrganizationsNotInUseException,
+  schema: AWSOrganizationsNotInUseException,
 };
 
 const organizationsErrorHandshakeNotFoundException = {
   name: "HandshakeNotFoundException",
   retryable: null,
-  schema: Schemas.HandshakeNotFoundException,
+  schema: HandshakeNotFoundException,
 };
 
 const organizationsErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas.ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const organizationsErrorConstraintViolationException = {
   name: "ConstraintViolationException",
   retryable: null,
-  schema: Schemas.ConstraintViolationException,
+  schema: ConstraintViolationException,
 };
 
 const organizationsErrorHandshakeAlreadyInStateException = {
   name: "HandshakeAlreadyInStateException",
   retryable: null,
-  schema: Schemas.HandshakeAlreadyInStateException,
+  schema: HandshakeAlreadyInStateException,
 };
 
 const organizationsErrorHandshakeConstraintViolationException = {
   name: "HandshakeConstraintViolationException",
   retryable: null,
-  schema: Schemas.HandshakeConstraintViolationException,
+  schema: HandshakeConstraintViolationException,
 };
 
 const organizationsErrorInvalidHandshakeTransitionException = {
   name: "InvalidHandshakeTransitionException",
   retryable: null,
-  schema: Schemas.InvalidHandshakeTransitionException,
+  schema: InvalidHandshakeTransitionException,
 };
 
 const organizationsErrorMasterCannotLeaveOrganizationException = {
   name: "MasterCannotLeaveOrganizationException",
   retryable: null,
-  schema: Schemas.MasterCannotLeaveOrganizationException,
+  schema: MasterCannotLeaveOrganizationException,
 };
 
 const organizationsErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas.TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const organizationsErrorServiceException = {
   name: "ServiceException",
   retryable: null,
-  schema: Schemas.ServiceException,
+  schema: ServiceException,
 };
 
 const organizationsErrorPolicyChangesInProgressException = {
   name: "PolicyChangesInProgressException",
   retryable: null,
-  schema: Schemas.PolicyChangesInProgressException,
+  schema: PolicyChangesInProgressException,
 };
 
 const organizationsErrorUnsupportedAPIEndpointException = {
   name: "UnsupportedAPIEndpointException",
   retryable: null,
-  schema: Schemas.UnsupportedAPIEndpointException,
+  schema: UnsupportedAPIEndpointException,
 };
 
 const organizationsErrorPolicyNotFoundException = {
   name: "PolicyNotFoundException",
   retryable: null,
-  schema: Schemas.PolicyNotFoundException,
+  schema: PolicyNotFoundException,
 };
 
 const organizationsErrorTargetNotFoundException = {
   name: "TargetNotFoundException",
   retryable: null,
-  schema: Schemas.TargetNotFoundException,
+  schema: TargetNotFoundException,
 };
 
 const organizationsErrorDuplicatePolicyAttachmentException = {
   name: "DuplicatePolicyAttachmentException",
   retryable: null,
-  schema: Schemas.DuplicatePolicyAttachmentException,
+  schema: DuplicatePolicyAttachmentException,
 };
 
 const organizationsErrorPolicyTypeNotEnabledException = {
   name: "PolicyTypeNotEnabledException",
   retryable: null,
-  schema: Schemas.PolicyTypeNotEnabledException,
+  schema: PolicyTypeNotEnabledException,
 };
 
 const organizationsErrorAccountNotFoundException = {
   name: "AccountNotFoundException",
   retryable: null,
-  schema: Schemas.AccountNotFoundException,
+  schema: AccountNotFoundException,
 };
 
 const organizationsErrorAccountAlreadyClosedException = {
   name: "AccountAlreadyClosedException",
   retryable: null,
-  schema: Schemas.AccountAlreadyClosedException,
+  schema: AccountAlreadyClosedException,
 };
 
 const organizationsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const organizationsErrorFinalizingOrganizationException = {
   name: "FinalizingOrganizationException",
   retryable: null,
-  schema: Schemas.FinalizingOrganizationException,
+  schema: FinalizingOrganizationException,
 };
 
 const organizationsErrorAlreadyInOrganizationException = {
   name: "AlreadyInOrganizationException",
   retryable: null,
-  schema: Schemas.AlreadyInOrganizationException,
+  schema: AlreadyInOrganizationException,
 };
 
 const organizationsErrorParentNotFoundException = {
   name: "ParentNotFoundException",
   retryable: null,
-  schema: Schemas.ParentNotFoundException,
+  schema: ParentNotFoundException,
 };
 
 const organizationsErrorDuplicateOrganizationalUnitException = {
   name: "DuplicateOrganizationalUnitException",
   retryable: null,
-  schema: Schemas.DuplicateOrganizationalUnitException,
+  schema: DuplicateOrganizationalUnitException,
 };
 
 const organizationsErrorMalformedPolicyDocumentException = {
   name: "MalformedPolicyDocumentException",
   retryable: null,
-  schema: Schemas.MalformedPolicyDocumentException,
+  schema: MalformedPolicyDocumentException,
 };
 
 const organizationsErrorDuplicatePolicyException = {
   name: "DuplicatePolicyException",
   retryable: null,
-  schema: Schemas.DuplicatePolicyException,
+  schema: DuplicatePolicyException,
 };
 
 const organizationsErrorPolicyTypeNotAvailableForOrganizationException = {
   name: "PolicyTypeNotAvailableForOrganizationException",
   retryable: null,
-  schema: Schemas.PolicyTypeNotAvailableForOrganizationException,
+  schema: PolicyTypeNotAvailableForOrganizationException,
 };
 
 const organizationsErrorOrganizationNotEmptyException = {
   name: "OrganizationNotEmptyException",
   retryable: null,
-  schema: Schemas.OrganizationNotEmptyException,
+  schema: OrganizationNotEmptyException,
 };
 
 const organizationsErrorOrganizationalUnitNotFoundException = {
   name: "OrganizationalUnitNotFoundException",
   retryable: null,
-  schema: Schemas.OrganizationalUnitNotFoundException,
+  schema: OrganizationalUnitNotFoundException,
 };
 
 const organizationsErrorOrganizationalUnitNotEmptyException = {
   name: "OrganizationalUnitNotEmptyException",
   retryable: null,
-  schema: Schemas.OrganizationalUnitNotEmptyException,
+  schema: OrganizationalUnitNotEmptyException,
 };
 
 const organizationsErrorPolicyInUseException = {
   name: "PolicyInUseException",
   retryable: null,
-  schema: Schemas.PolicyInUseException,
+  schema: PolicyInUseException,
 };
 
 const organizationsErrorResourcePolicyNotFoundException = {
   name: "ResourcePolicyNotFoundException",
   retryable: null,
-  schema: Schemas.ResourcePolicyNotFoundException,
+  schema: ResourcePolicyNotFoundException,
 };
 
 const organizationsErrorAccountNotRegisteredException = {
   name: "AccountNotRegisteredException",
   retryable: null,
-  schema: Schemas.AccountNotRegisteredException,
+  schema: AccountNotRegisteredException,
 };
 
 const organizationsErrorCreateAccountStatusNotFoundException = {
   name: "CreateAccountStatusNotFoundException",
   retryable: null,
-  schema: Schemas.CreateAccountStatusNotFoundException,
+  schema: CreateAccountStatusNotFoundException,
 };
 
 const organizationsErrorEffectivePolicyNotFoundException = {
   name: "EffectivePolicyNotFoundException",
   retryable: null,
-  schema: Schemas.EffectivePolicyNotFoundException,
+  schema: EffectivePolicyNotFoundException,
 };
 
 const organizationsErrorResponsibilityTransferNotFoundException = {
   name: "ResponsibilityTransferNotFoundException",
   retryable: null,
-  schema: Schemas.ResponsibilityTransferNotFoundException,
+  schema: ResponsibilityTransferNotFoundException,
 };
 
 const organizationsErrorPolicyNotAttachedException = {
   name: "PolicyNotAttachedException",
   retryable: null,
-  schema: Schemas.PolicyNotAttachedException,
+  schema: PolicyNotAttachedException,
 };
 
 const organizationsErrorRootNotFoundException = {
   name: "RootNotFoundException",
   retryable: null,
-  schema: Schemas.RootNotFoundException,
+  schema: RootNotFoundException,
 };
 
 const organizationsErrorPolicyTypeAlreadyEnabledException = {
   name: "PolicyTypeAlreadyEnabledException",
   retryable: null,
-  schema: Schemas.PolicyTypeAlreadyEnabledException,
+  schema: PolicyTypeAlreadyEnabledException,
 };
 
 const organizationsErrorAccountOwnerNotVerifiedException = {
   name: "AccountOwnerNotVerifiedException",
   retryable: null,
-  schema: Schemas.AccountOwnerNotVerifiedException,
+  schema: AccountOwnerNotVerifiedException,
 };
 
 const organizationsErrorDuplicateHandshakeException = {
   name: "DuplicateHandshakeException",
   retryable: null,
-  schema: Schemas.DuplicateHandshakeException,
+  schema: DuplicateHandshakeException,
 };
 
 const organizationsErrorChildNotFoundException = {
   name: "ChildNotFoundException",
   retryable: null,
-  schema: Schemas.ChildNotFoundException,
+  schema: ChildNotFoundException,
 };
 
 const organizationsErrorDestinationParentNotFoundException = {
   name: "DestinationParentNotFoundException",
   retryable: null,
-  schema: Schemas.DestinationParentNotFoundException,
+  schema: DestinationParentNotFoundException,
 };
 
 const organizationsErrorSourceParentNotFoundException = {
   name: "SourceParentNotFoundException",
   retryable: null,
-  schema: Schemas.SourceParentNotFoundException,
+  schema: SourceParentNotFoundException,
 };
 
 const organizationsErrorDuplicateAccountException = {
   name: "DuplicateAccountException",
   retryable: null,
-  schema: Schemas.DuplicateAccountException,
+  schema: DuplicateAccountException,
 };
 
 const organizationsErrorAccountAlreadyRegisteredException = {
   name: "AccountAlreadyRegisteredException",
   retryable: null,
-  schema: Schemas.AccountAlreadyRegisteredException,
+  schema: AccountAlreadyRegisteredException,
+};
+
+const organizationsErrorOneTimePasscodeResendCooldownException = {
+  name: "OneTimePasscodeResendCooldownException",
+  retryable: null,
+  schema: OneTimePasscodeResendCooldownException,
 };
 
 const organizationsErrorInvalidResponsibilityTransferTransitionException = {
   name: "InvalidResponsibilityTransferTransitionException",
   retryable: null,
-  schema: Schemas.InvalidResponsibilityTransferTransitionException,
+  schema: InvalidResponsibilityTransferTransitionException,
 };
 
 const organizationsErrorResponsibilityTransferAlreadyInStatusException = {
   name: "ResponsibilityTransferAlreadyInStatusException",
   retryable: null,
-  schema: Schemas.ResponsibilityTransferAlreadyInStatusException,
+  schema: ResponsibilityTransferAlreadyInStatusException,
 };
 
 const acceptHandshakeOperation = () =>
@@ -570,14 +739,14 @@ const acceptHandshakeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AcceptHandshakeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AcceptHandshakeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AcceptHandshakeRequest,
-    output: Schemas.AcceptHandshakeResponse,
+    input: AcceptHandshakeRequest,
+    output: AcceptHandshakeResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -605,13 +774,13 @@ const attachPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AttachPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AttachPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AttachPolicyRequest,
+    input: AttachPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -640,14 +809,14 @@ const cancelHandshakeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CancelHandshakeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CancelHandshakeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CancelHandshakeRequest,
-    output: Schemas.CancelHandshakeResponse,
+    input: CancelHandshakeRequest,
+    output: CancelHandshakeResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -670,13 +839,13 @@ const closeAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CloseAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CloseAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CloseAccountRequest,
+    input: CloseAccountRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -703,14 +872,14 @@ const createAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateAccountRequest,
-    output: Schemas.CreateAccountResponse,
+    input: CreateAccountRequest,
+    output: CreateAccountResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -734,14 +903,14 @@ const createGovCloudAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateGovCloudAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateGovCloudAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateGovCloudAccountRequest,
-    output: Schemas.CreateGovCloudAccountResponse,
+    input: CreateGovCloudAccountRequest,
+    output: CreateGovCloudAccountResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -765,14 +934,14 @@ const createOrganizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateOrganizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateOrganizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateOrganizationRequest,
-    output: Schemas.CreateOrganizationResponse,
+    input: CreateOrganizationRequest,
+    output: CreateOrganizationResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -795,14 +964,14 @@ const createOrganizationalUnitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateOrganizationalUnitRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateOrganizationalUnitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateOrganizationalUnitRequest,
-    output: Schemas.CreateOrganizationalUnitResponse,
+    input: CreateOrganizationalUnitRequest,
+    output: CreateOrganizationalUnitResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -826,14 +995,14 @@ const createPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreatePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreatePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreatePolicyRequest,
-    output: Schemas.CreatePolicyResponse,
+    input: CreatePolicyRequest,
+    output: CreatePolicyResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorMalformedPolicyDocumentException,
@@ -859,14 +1028,14 @@ const declineHandshakeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeclineHandshakeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeclineHandshakeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeclineHandshakeRequest,
-    output: Schemas.DeclineHandshakeResponse,
+    input: DeclineHandshakeRequest,
+    output: DeclineHandshakeResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -889,13 +1058,13 @@ const deleteOrganizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.Unit.pipe(
-        HttpApiSchema.asJson({
+      payload: Unit.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.Unit,
+    input: Unit,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -919,13 +1088,13 @@ const deleteOrganizationalUnitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteOrganizationalUnitRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteOrganizationalUnitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteOrganizationalUnitRequest,
+    input: DeleteOrganizationalUnitRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -949,13 +1118,13 @@ const deletePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeletePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeletePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeletePolicyRequest,
+    input: DeletePolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -980,13 +1149,13 @@ const deleteResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.Unit.pipe(
-        HttpApiSchema.asJson({
+      payload: Unit.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.Unit,
+    input: Unit,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorAccessDeniedException,
@@ -1011,13 +1180,13 @@ const deregisterDelegatedAdministratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeregisterDelegatedAdministratorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeregisterDelegatedAdministratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeregisterDelegatedAdministratorRequest,
+    input: DeregisterDelegatedAdministratorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -1043,14 +1212,14 @@ const describeAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeAccountRequest,
-    output: Schemas.DescribeAccountResponse,
+    input: DescribeAccountRequest,
+    output: DescribeAccountResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1071,14 +1240,14 @@ const describeCreateAccountStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeCreateAccountStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeCreateAccountStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeCreateAccountStatusRequest,
-    output: Schemas.DescribeCreateAccountStatusResponse,
+    input: DescribeCreateAccountStatusRequest,
+    output: DescribeCreateAccountStatusResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1100,14 +1269,14 @@ const describeEffectivePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeEffectivePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeEffectivePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeEffectivePolicyRequest,
-    output: Schemas.DescribeEffectivePolicyResponse,
+    input: DescribeEffectivePolicyRequest,
+    output: DescribeEffectivePolicyResponse,
     errors: [
       organizationsErrorEffectivePolicyNotFoundException,
       organizationsErrorInvalidInputException,
@@ -1131,14 +1300,14 @@ const describeHandshakeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeHandshakeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeHandshakeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeHandshakeRequest,
-    output: Schemas.DescribeHandshakeResponse,
+    input: DescribeHandshakeRequest,
+    output: DescribeHandshakeResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1159,14 +1328,14 @@ const describeOrganizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.Unit.pipe(
-        HttpApiSchema.asJson({
+      payload: Unit.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.Unit,
-    output: Schemas.DescribeOrganizationResponse,
+    input: Unit,
+    output: DescribeOrganizationResponse,
     errors: [
       organizationsErrorAccessDeniedException,
       organizationsErrorAWSOrganizationsNotInUseException,
@@ -1186,14 +1355,14 @@ const describeOrganizationalUnitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeOrganizationalUnitRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeOrganizationalUnitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeOrganizationalUnitRequest,
-    output: Schemas.DescribeOrganizationalUnitResponse,
+    input: DescribeOrganizationalUnitRequest,
+    output: DescribeOrganizationalUnitResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1214,14 +1383,14 @@ const describePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribePolicyRequest,
-    output: Schemas.DescribePolicyResponse,
+    input: DescribePolicyRequest,
+    output: DescribePolicyResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1243,14 +1412,14 @@ const describeResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.Unit.pipe(
-        HttpApiSchema.asJson({
+      payload: Unit.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.Unit,
-    output: Schemas.DescribeResourcePolicyResponse,
+    input: Unit,
+    output: DescribeResourcePolicyResponse,
     errors: [
       organizationsErrorAccessDeniedException,
       organizationsErrorUnsupportedAPIEndpointException,
@@ -1273,14 +1442,14 @@ const describeResponsibilityTransferOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeResponsibilityTransferRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeResponsibilityTransferRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeResponsibilityTransferRequest,
-    output: Schemas.DescribeResponsibilityTransferResponse,
+    input: DescribeResponsibilityTransferRequest,
+    output: DescribeResponsibilityTransferResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1302,13 +1471,13 @@ const detachPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DetachPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DetachPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DetachPolicyRequest,
+    input: DetachPolicyRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -1336,13 +1505,13 @@ const disableAWSServiceAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisableAWSServiceAccessRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisableAWSServiceAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisableAWSServiceAccessRequest,
+    input: DisableAWSServiceAccessRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -1366,14 +1535,14 @@ const disablePolicyTypeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisablePolicyTypeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisablePolicyTypeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisablePolicyTypeRequest,
-    output: Schemas.DisablePolicyTypeResponse,
+    input: DisablePolicyTypeRequest,
+    output: DisablePolicyTypeResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorPolicyChangesInProgressException,
@@ -1399,13 +1568,13 @@ const enableAWSServiceAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EnableAWSServiceAccessRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: EnableAWSServiceAccessRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EnableAWSServiceAccessRequest,
+    input: EnableAWSServiceAccessRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -1429,14 +1598,14 @@ const enableAllFeaturesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EnableAllFeaturesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: EnableAllFeaturesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EnableAllFeaturesRequest,
-    output: Schemas.EnableAllFeaturesResponse,
+    input: EnableAllFeaturesRequest,
+    output: EnableAllFeaturesResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1459,14 +1628,14 @@ const enablePolicyTypeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.EnablePolicyTypeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: EnablePolicyTypeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.EnablePolicyTypeRequest,
-    output: Schemas.EnablePolicyTypeResponse,
+    input: EnablePolicyTypeRequest,
+    output: EnablePolicyTypeResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorPolicyChangesInProgressException,
@@ -1493,14 +1662,14 @@ const inviteAccountToOrganizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.InviteAccountToOrganizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: InviteAccountToOrganizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.InviteAccountToOrganizationRequest,
-    output: Schemas.InviteAccountToOrganizationResponse,
+    input: InviteAccountToOrganizationRequest,
+    output: InviteAccountToOrganizationResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1527,14 +1696,14 @@ const inviteOrganizationToTransferResponsibilityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.InviteOrganizationToTransferResponsibilityRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: InviteOrganizationToTransferResponsibilityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.InviteOrganizationToTransferResponsibilityRequest,
-    output: Schemas.InviteOrganizationToTransferResponsibilityResponse,
+    input: InviteOrganizationToTransferResponsibilityRequest,
+    output: InviteOrganizationToTransferResponsibilityResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1559,13 +1728,13 @@ const leaveOrganizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.Unit.pipe(
-        HttpApiSchema.asJson({
+      payload: Unit.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.Unit,
+    input: Unit,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -1595,14 +1764,14 @@ const listAWSServiceAccessForOrganizationOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListAWSServiceAccessForOrganizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAWSServiceAccessForOrganizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAWSServiceAccessForOrganizationRequest,
-    output: Schemas.ListAWSServiceAccessForOrganizationResponse,
+    input: ListAWSServiceAccessForOrganizationRequest,
+    output: ListAWSServiceAccessForOrganizationResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1628,14 +1797,14 @@ const listAccountsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListAccountsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAccountsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAccountsRequest,
-    output: Schemas.ListAccountsResponse,
+    input: ListAccountsRequest,
+    output: ListAccountsResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1659,14 +1828,14 @@ const listAccountsForParentOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListAccountsForParentRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAccountsForParentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAccountsForParentRequest,
-    output: Schemas.ListAccountsForParentResponse,
+    input: ListAccountsForParentRequest,
+    output: ListAccountsForParentResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1692,14 +1861,14 @@ const listAccountsWithInvalidEffectivePolicyOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListAccountsWithInvalidEffectivePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListAccountsWithInvalidEffectivePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListAccountsWithInvalidEffectivePolicyRequest,
-    output: Schemas.ListAccountsWithInvalidEffectivePolicyResponse,
+    input: ListAccountsWithInvalidEffectivePolicyRequest,
+    output: ListAccountsWithInvalidEffectivePolicyResponse,
     errors: [
       organizationsErrorEffectivePolicyNotFoundException,
       organizationsErrorInvalidInputException,
@@ -1726,14 +1895,14 @@ const listChildrenOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListChildrenRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListChildrenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListChildrenRequest,
-    output: Schemas.ListChildrenResponse,
+    input: ListChildrenRequest,
+    output: ListChildrenResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1758,14 +1927,14 @@ const listCreateAccountStatusOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListCreateAccountStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListCreateAccountStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListCreateAccountStatusRequest,
-    output: Schemas.ListCreateAccountStatusResponse,
+    input: ListCreateAccountStatusRequest,
+    output: ListCreateAccountStatusResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1790,14 +1959,14 @@ const listDelegatedAdministratorsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListDelegatedAdministratorsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDelegatedAdministratorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDelegatedAdministratorsRequest,
-    output: Schemas.ListDelegatedAdministratorsResponse,
+    input: ListDelegatedAdministratorsRequest,
+    output: ListDelegatedAdministratorsResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1824,14 +1993,14 @@ const listDelegatedServicesForAccountOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListDelegatedServicesForAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDelegatedServicesForAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDelegatedServicesForAccountRequest,
-    output: Schemas.ListDelegatedServicesForAccountResponse,
+    input: ListDelegatedServicesForAccountRequest,
+    output: ListDelegatedServicesForAccountResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1860,14 +2029,14 @@ const listEffectivePolicyValidationErrorsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListEffectivePolicyValidationErrorsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListEffectivePolicyValidationErrorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListEffectivePolicyValidationErrorsRequest,
-    output: Schemas.ListEffectivePolicyValidationErrorsResponse,
+    input: ListEffectivePolicyValidationErrorsRequest,
+    output: ListEffectivePolicyValidationErrorsResponse,
     errors: [
       organizationsErrorEffectivePolicyNotFoundException,
       organizationsErrorInvalidInputException,
@@ -1895,14 +2064,14 @@ const listHandshakesForAccountOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListHandshakesForAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListHandshakesForAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListHandshakesForAccountRequest,
-    output: Schemas.ListHandshakesForAccountResponse,
+    input: ListHandshakesForAccountRequest,
+    output: ListHandshakesForAccountResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1926,14 +2095,14 @@ const listHandshakesForOrganizationOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListHandshakesForOrganizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListHandshakesForOrganizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListHandshakesForOrganizationRequest,
-    output: Schemas.ListHandshakesForOrganizationResponse,
+    input: ListHandshakesForOrganizationRequest,
+    output: ListHandshakesForOrganizationResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1955,14 +2124,14 @@ const listInboundResponsibilityTransfersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListInboundResponsibilityTransfersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListInboundResponsibilityTransfersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListInboundResponsibilityTransfersRequest,
-    output: Schemas.ListInboundResponsibilityTransfersResponse,
+    input: ListInboundResponsibilityTransfersRequest,
+    output: ListInboundResponsibilityTransfersResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -1990,14 +2159,14 @@ const listOrganizationalUnitsForParentOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListOrganizationalUnitsForParentRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListOrganizationalUnitsForParentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListOrganizationalUnitsForParentRequest,
-    output: Schemas.ListOrganizationalUnitsForParentResponse,
+    input: ListOrganizationalUnitsForParentRequest,
+    output: ListOrganizationalUnitsForParentResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2019,14 +2188,14 @@ const listOutboundResponsibilityTransfersOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListOutboundResponsibilityTransfersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListOutboundResponsibilityTransfersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListOutboundResponsibilityTransfersRequest,
-    output: Schemas.ListOutboundResponsibilityTransfersResponse,
+    input: ListOutboundResponsibilityTransfersRequest,
+    output: ListOutboundResponsibilityTransfersResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2052,14 +2221,14 @@ const listParentsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListParentsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListParentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListParentsRequest,
-    output: Schemas.ListParentsResponse,
+    input: ListParentsRequest,
+    output: ListParentsResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2084,14 +2253,14 @@ const listPoliciesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListPoliciesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListPoliciesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListPoliciesRequest,
-    output: Schemas.ListPoliciesResponse,
+    input: ListPoliciesRequest,
+    output: ListPoliciesResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2116,14 +2285,14 @@ const listPoliciesForTargetOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListPoliciesForTargetRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListPoliciesForTargetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListPoliciesForTargetRequest,
-    output: Schemas.ListPoliciesForTargetResponse,
+    input: ListPoliciesForTargetRequest,
+    output: ListPoliciesForTargetResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2149,14 +2318,14 @@ const listRootsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListRootsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListRootsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListRootsRequest,
-    output: Schemas.ListRootsResponse,
+    input: ListRootsRequest,
+    output: ListRootsResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2180,14 +2349,14 @@ const listTagsForResourceOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2212,14 +2381,14 @@ const listTargetsForPolicyOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListTargetsForPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTargetsForPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTargetsForPolicyRequest,
-    output: Schemas.ListTargetsForPolicyResponse,
+    input: ListTargetsForPolicyRequest,
+    output: ListTargetsForPolicyResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2241,13 +2410,13 @@ const moveAccountOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.MoveAccountRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: MoveAccountRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.MoveAccountRequest,
+    input: MoveAccountRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -2273,14 +2442,14 @@ const putResourcePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutResourcePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutResourcePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutResourcePolicyRequest,
-    output: Schemas.PutResourcePolicyResponse,
+    input: PutResourcePolicyRequest,
+    output: PutResourcePolicyResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2304,13 +2473,13 @@ const registerDelegatedAdministratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RegisterDelegatedAdministratorRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RegisterDelegatedAdministratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RegisterDelegatedAdministratorRequest,
+    input: RegisterDelegatedAdministratorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -2336,13 +2505,13 @@ const removeAccountFromOrganizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RemoveAccountFromOrganizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RemoveAccountFromOrganizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RemoveAccountFromOrganizationRequest,
+    input: RemoveAccountFromOrganizationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -2352,6 +2521,37 @@ const removeAccountFromOrganizationOperation = () =>
       organizationsErrorConcurrentModificationException,
       organizationsErrorConstraintViolationException,
       organizationsErrorMasterCannotLeaveOrganizationException,
+      organizationsErrorTooManyRequestsException,
+      organizationsErrorServiceException,
+    ],
+  }) as const;
+
+const resendOneTimePasscodeOperation = () =>
+  ({
+    name: "ResendOneTimePasscode",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSOrganizationsV20161128.ResendOneTimePasscode",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ResendOneTimePasscodeRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ResendOneTimePasscodeRequest,
+    output: ResendOneTimePasscodeResponse,
+    errors: [
+      organizationsErrorInvalidInputException,
+      organizationsErrorAccessDeniedException,
+      organizationsErrorUnsupportedAPIEndpointException,
+      organizationsErrorHandshakeNotFoundException,
+      organizationsErrorConcurrentModificationException,
+      organizationsErrorConstraintViolationException,
+      organizationsErrorOneTimePasscodeResendCooldownException,
       organizationsErrorTooManyRequestsException,
       organizationsErrorServiceException,
     ],
@@ -2367,13 +2567,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -2398,14 +2598,14 @@ const terminateResponsibilityTransferOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TerminateResponsibilityTransferRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TerminateResponsibilityTransferRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TerminateResponsibilityTransferRequest,
-    output: Schemas.TerminateResponsibilityTransferResponse,
+    input: TerminateResponsibilityTransferRequest,
+    output: TerminateResponsibilityTransferResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2431,13 +2631,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       organizationsErrorInvalidInputException,
@@ -2461,14 +2661,14 @@ const updateOrganizationalUnitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateOrganizationalUnitRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateOrganizationalUnitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateOrganizationalUnitRequest,
-    output: Schemas.UpdateOrganizationalUnitResponse,
+    input: UpdateOrganizationalUnitRequest,
+    output: UpdateOrganizationalUnitResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2491,14 +2691,14 @@ const updatePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdatePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdatePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdatePolicyRequest,
-    output: Schemas.UpdatePolicyResponse,
+    input: UpdatePolicyRequest,
+    output: UpdatePolicyResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorMalformedPolicyDocumentException,
@@ -2525,14 +2725,14 @@ const updateResponsibilityTransferOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateResponsibilityTransferRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateResponsibilityTransferRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateResponsibilityTransferRequest,
-    output: Schemas.UpdateResponsibilityTransferResponse,
+    input: UpdateResponsibilityTransferRequest,
+    output: UpdateResponsibilityTransferResponse,
     errors: [
       organizationsErrorInvalidInputException,
       organizationsErrorAccessDeniedException,
@@ -2547,49 +2747,49 @@ const updateResponsibilityTransferOperation = () =>
 
 /** Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted. */
 export const makeAcceptHandshake = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(acceptHandshakeOperation()),
   );
 
 /** Attaches a policy to a root, an organizational unit (OU), or an individual account. How the policy affects accounts depends on the type of policy. Refer to the Organizations User Guide for information about each policy type: Success means AWS accepted the request. */
 export const makeAttachPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(attachPolicyOperation()),
   );
 
 /** Cancels a Handshake. */
 export const makeCancelHandshake = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(cancelHandshakeOperation()),
   );
 
 /** Closes an Amazon Web Services member account within an organization. You can close an account when all features are enabled . You can't close the management account with this API. This is an asynchronous request that Amazon Web Services performs in the background. Because CloseAccount operates asynchronously, it can return a successful completion message even though account closure might still be in progress. You need to wait a few minutes before the account is fully closed. To check the status of the request, do one of the following: Success means AWS accepted the request. */
 export const makeCloseAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(closeAccountOperation()),
   );
 
 /** Creates an Amazon Web Services account that is automatically a member of the organization whose credentials made the request. This is an asynchronous request that Amazon Web Services performs in the background. Because CreateAccount operates asynchronously, it can return a successful completion message even though account initialization might still be in progress. You might need to wait a few minutes before you can successfully access the account. To check the status of the request, do one of the following: */
 export const makeCreateAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(createAccountOperation()),
   );
 
 /** This action is available if all of the following are true: */
 export const makeCreateGovCloudAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(createGovCloudAccountOperation()),
   );
 
 /** Creates an Amazon Web Services organization. The account whose user is calling the CreateOrganization operation automatically becomes the management account of the new organization. */
 export const makeCreateOrganization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(createOrganizationOperation()),
   );
 
 /** Creates an organizational unit (OU) within a root or parent OU. An OU is a container for accounts that enables you to organize your accounts to apply policies according to your business requirements. The number of levels deep that you can nest OUs is dependent upon the policy types enabled for that root. For service control policies, the limit is five. */
 export const makeCreateOrganizationalUnit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       createOrganizationalUnitOperation(),
     ),
@@ -2597,25 +2797,25 @@ export const makeCreateOrganizationalUnit = () =>
 
 /** Creates a policy of a specified type that you can attach to a root, an organizational unit (OU), or an individual Amazon Web Services account. */
 export const makeCreatePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(createPolicyOperation()),
   );
 
 /** Declines a Handshake. */
 export const makeDeclineHandshake = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(declineHandshakeOperation()),
   );
 
 /** Deletes the organization. You can delete an organization only by using credentials from the management account. The organization must be empty of member accounts. Success means AWS accepted the request. */
 export const makeDeleteOrganization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(deleteOrganizationOperation()),
   );
 
 /** Deletes an organizational unit (OU) from a root or another OU. You must first remove all accounts and child OUs from the OU that you want to delete. Success means AWS accepted the request. */
 export const makeDeleteOrganizationalUnit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       deleteOrganizationalUnitOperation(),
     ),
@@ -2623,19 +2823,19 @@ export const makeDeleteOrganizationalUnit = () =>
 
 /** Deletes the specified policy from your organization. Before you perform this operation, you must first detach the policy from all organizational units (OUs), roots, and accounts. Success means AWS accepted the request. */
 export const makeDeletePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(deletePolicyOperation()),
   );
 
 /** Deletes the resource policy from your organization. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(deleteResourcePolicyOperation()),
   );
 
 /** Removes the specified member Amazon Web Services account as a delegated administrator for the specified Amazon Web Services service. Success means AWS accepted the request. */
 export const makeDeregisterDelegatedAdministrator = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       deregisterDelegatedAdministratorOperation(),
     ),
@@ -2643,13 +2843,13 @@ export const makeDeregisterDelegatedAdministrator = () =>
 
 /** Retrieves Organizations-related information about the specified account. */
 export const makeDescribeAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(describeAccountOperation()),
   );
 
 /** Retrieves the current status of an asynchronous request to create an account. */
 export const makeDescribeCreateAccountStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       describeCreateAccountStatusOperation(),
     ),
@@ -2657,25 +2857,25 @@ export const makeDescribeCreateAccountStatus = () =>
 
 /** Returns the contents of the effective policy for specified policy type and account. The effective policy is the aggregation of any policies of the specified type that the account inherits, plus any policy of that type that is directly attached to the account. */
 export const makeDescribeEffectivePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(describeEffectivePolicyOperation()),
   );
 
 /** Returns details for a handshake. A handshake is the secure exchange of information between two Amazon Web Services accounts: a sender and a recipient. */
 export const makeDescribeHandshake = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(describeHandshakeOperation()),
   );
 
 /** Retrieves information about the organization that the user's account belongs to. */
 export const makeDescribeOrganization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(describeOrganizationOperation()),
   );
 
 /** Retrieves information about an organizational unit (OU). */
 export const makeDescribeOrganizationalUnit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       describeOrganizationalUnitOperation(),
     ),
@@ -2683,19 +2883,19 @@ export const makeDescribeOrganizationalUnit = () =>
 
 /** Retrieves information about a policy. */
 export const makeDescribePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(describePolicyOperation()),
   );
 
 /** Retrieves information about a resource policy. */
 export const makeDescribeResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(describeResourcePolicyOperation()),
   );
 
 /** Returns details for a transfer. A transfer is an arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. */
 export const makeDescribeResponsibilityTransfer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       describeResponsibilityTransferOperation(),
     ),
@@ -2703,43 +2903,43 @@ export const makeDescribeResponsibilityTransfer = () =>
 
 /** Detaches a policy from a target root, organizational unit (OU), or account. Success means AWS accepted the request. */
 export const makeDetachPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(detachPolicyOperation()),
   );
 
 /** Disables the integration of an Amazon Web Services service (the service that is specified by ServicePrincipal) with Organizations. When you disable integration, the specified service no longer can create a service-linked role in new accounts in your organization. This means the service can't perform operations on your behalf on any new accounts in your organization. The service can still perform operations in older accounts until the service completes its clean-up from Organizations. Success means AWS accepted the request. */
 export const makeDisableAWSServiceAccess = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(disableAWSServiceAccessOperation()),
   );
 
 /** Disables an organizational policy type in a root. A policy of a certain type can be attached to entities in a root only if that type is enabled in the root. After you perform this operation, you no longer can attach policies of the specified type to that root or to any organizational unit (OU) or account in that root. You can undo this by using the EnablePolicyType operation. */
 export const makeDisablePolicyType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(disablePolicyTypeOperation()),
   );
 
 /** Provides an Amazon Web Services service (the service that is specified by ServicePrincipal) with permissions to view the structure of an organization, create a service-linked role in all the accounts in the organization, and allow the service to perform operations on behalf of the organization and its accounts. Establishing these permissions can be a first step in enabling the integration of an Amazon Web Services service with Organizations. Success means AWS accepted the request. */
 export const makeEnableAWSServiceAccess = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(enableAWSServiceAccessOperation()),
   );
 
 /** Enables all features in an organization. This enables the use of organization policies that can restrict the services and actions that can be called in each account. Until you enable all features, you have access only to consolidated billing, and you can't use any of the advanced account administration features that Organizations supports. For more information, see Enabling all features in your organization in the Organizations User Guide. */
 export const makeEnableAllFeatures = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(enableAllFeaturesOperation()),
   );
 
 /** Enables a policy type in a root. After you enable a policy type in a root, you can attach policies of that type to the root, any organizational unit (OU), or account in that root. You can undo this by using the DisablePolicyType operation. */
 export const makeEnablePolicyType = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(enablePolicyTypeOperation()),
   );
 
 /** Sends an invitation to another account to join your organization as a member account. Organizations sends email on your behalf to the email address that is associated with the other account's owner. The invitation is implemented as a Handshake whose details are in the response. */
 export const makeInviteAccountToOrganization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       inviteAccountToOrganizationOperation(),
     ),
@@ -2747,7 +2947,7 @@ export const makeInviteAccountToOrganization = () =>
 
 /** Sends an invitation to another organization's management account to designate your account with the specified responsibilities for their organization. The invitation is implemented as a Handshake whose details are in the response. */
 export const makeInviteOrganizationToTransferResponsibility = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       inviteOrganizationToTransferResponsibilityOperation(),
     ),
@@ -2755,13 +2955,13 @@ export const makeInviteOrganizationToTransferResponsibility = () =>
 
 /** Removes a member account from its parent organization. This version of the operation is performed by the account that wants to leave. To remove a member account as a user in the management account, use RemoveAccountFromOrganization instead. Success means AWS accepted the request. */
 export const makeLeaveOrganization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(leaveOrganizationOperation()),
   );
 
 /** Returns a list of the Amazon Web Services services that you enabled to integrate with your organization. After a service on this list creates the resources that it requires for the integration, it can perform operations on your organization and its accounts. This call returns one page. Use listAWSServiceAccessForOrganizationPages to read subsequent pages. */
 export const makeListAWSServiceAccessForOrganization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listAWSServiceAccessForOrganizationOperation(),
     ),
@@ -2769,19 +2969,19 @@ export const makeListAWSServiceAccessForOrganization = () =>
 
 /** Lists all the accounts in the organization. To request only the accounts in a specified root or organizational unit (OU), use the ListAccountsForParent operation instead. This call returns one page. Use listAccountsPages to read subsequent pages. */
 export const makeListAccounts = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listAccountsOperation()),
   );
 
 /** Lists the accounts in an organization that are contained by the specified target root or organizational unit (OU). If you specify the root, you get a list of all the accounts that aren't in any OU. If you specify an OU, you get a list of all the accounts in only that OU and not in any child OUs. To get a list of all accounts in the organization, use the ListAccounts operation. This call returns one page. Use listAccountsForParentPages to read subsequent pages. */
 export const makeListAccountsForParent = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listAccountsForParentOperation()),
   );
 
 /** Lists all the accounts in an organization that have invalid effective policies. An invalid effective policy is an effective policy that fails validation checks, resulting in the effective policy not being fully enforced on all the intended accounts within an organization. This call returns one page. Use listAccountsWithInvalidEffectivePolicyPages to read subsequent pages. */
 export const makeListAccountsWithInvalidEffectivePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listAccountsWithInvalidEffectivePolicyOperation(),
     ),
@@ -2789,19 +2989,19 @@ export const makeListAccountsWithInvalidEffectivePolicy = () =>
 
 /** Lists all of the organizational units (OUs) or accounts that are contained in the specified parent OU or root. This operation, along with ListParents enables you to traverse the tree structure that makes up this root. This call returns one page. Use listChildrenPages to read subsequent pages. */
 export const makeListChildren = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listChildrenOperation()),
   );
 
 /** Lists the account creation requests that match the specified status that is currently being tracked for the organization. This call returns one page. Use listCreateAccountStatusPages to read subsequent pages. */
 export const makeListCreateAccountStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listCreateAccountStatusOperation()),
   );
 
 /** Lists the Amazon Web Services accounts that are designated as delegated administrators in this organization. This call returns one page. Use listDelegatedAdministratorsPages to read subsequent pages. */
 export const makeListDelegatedAdministrators = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listDelegatedAdministratorsOperation(),
     ),
@@ -2809,7 +3009,7 @@ export const makeListDelegatedAdministrators = () =>
 
 /** List the Amazon Web Services services for which the specified account is a delegated administrator. This call returns one page. Use listDelegatedServicesForAccountPages to read subsequent pages. */
 export const makeListDelegatedServicesForAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listDelegatedServicesForAccountOperation(),
     ),
@@ -2817,7 +3017,7 @@ export const makeListDelegatedServicesForAccount = () =>
 
 /** Lists all the validation errors on an effective policy for a specified account and policy type. This call returns one page. Use listEffectivePolicyValidationErrorsPages to read subsequent pages. */
 export const makeListEffectivePolicyValidationErrors = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listEffectivePolicyValidationErrorsOperation(),
     ),
@@ -2825,7 +3025,7 @@ export const makeListEffectivePolicyValidationErrors = () =>
 
 /** Lists the recent handshakes that you have received. This call returns one page. Use listHandshakesForAccountPages to read subsequent pages. */
 export const makeListHandshakesForAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listHandshakesForAccountOperation(),
     ),
@@ -2833,7 +3033,7 @@ export const makeListHandshakesForAccount = () =>
 
 /** Lists the recent handshakes that you have sent. This call returns one page. Use listHandshakesForOrganizationPages to read subsequent pages. */
 export const makeListHandshakesForOrganization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listHandshakesForOrganizationOperation(),
     ),
@@ -2841,7 +3041,7 @@ export const makeListHandshakesForOrganization = () =>
 
 /** Lists transfers that allow you to manage the specified responsibilities for another organization. This operation returns both transfer invitations and transfers. */
 export const makeListInboundResponsibilityTransfers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listInboundResponsibilityTransfersOperation(),
     ),
@@ -2849,7 +3049,7 @@ export const makeListInboundResponsibilityTransfers = () =>
 
 /** Lists the organizational units (OUs) in a parent organizational unit or root. This call returns one page. Use listOrganizationalUnitsForParentPages to read subsequent pages. */
 export const makeListOrganizationalUnitsForParent = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listOrganizationalUnitsForParentOperation(),
     ),
@@ -2857,7 +3057,7 @@ export const makeListOrganizationalUnitsForParent = () =>
 
 /** Lists transfers that allow an account outside your organization to manage the specified responsibilities for your organization. This operation returns both transfer invitations and transfers. */
 export const makeListOutboundResponsibilityTransfers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       listOutboundResponsibilityTransfersOperation(),
     ),
@@ -2865,55 +3065,55 @@ export const makeListOutboundResponsibilityTransfers = () =>
 
 /** Lists the root or organizational units (OUs) that serve as the immediate parent of the specified child OU or account. This operation, along with ListChildren enables you to traverse the tree structure that makes up this root. This call returns one page. Use listParentsPages to read subsequent pages. */
 export const makeListParents = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listParentsOperation()),
   );
 
 /** Retrieves the list of all policies in an organization of a specified type. This call returns one page. Use listPoliciesPages to read subsequent pages. */
 export const makeListPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listPoliciesOperation()),
   );
 
 /** Lists the policies that are directly attached to the specified target root, organizational unit (OU), or account. You must specify the policy type that you want included in the returned list. This call returns one page. Use listPoliciesForTargetPages to read subsequent pages. */
 export const makeListPoliciesForTarget = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listPoliciesForTargetOperation()),
   );
 
 /** Lists the roots that are defined in the current organization. This call returns one page. Use listRootsPages to read subsequent pages. */
 export const makeListRoots = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listRootsOperation()),
   );
 
 /** Lists tags that are attached to the specified resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listTagsForResourceOperation()),
   );
 
 /** Lists all the roots, organizational units (OUs), and accounts that the specified policy is attached to. This call returns one page. Use listTargetsForPolicyPages to read subsequent pages. */
 export const makeListTargetsForPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(listTargetsForPolicyOperation()),
   );
 
 /** Moves an account from its current source parent root or organizational unit (OU) to the specified destination parent root or OU. Success means AWS accepted the request. */
 export const makeMoveAccount = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(moveAccountOperation()),
   );
 
 /** Creates or updates a resource policy. */
 export const makePutResourcePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(putResourcePolicyOperation()),
   );
 
 /** Enables the specified member account to administer the Organizations features of the specified Amazon Web Services service. It grants read-only access to Organizations service data. The account still requires IAM permissions to access and administer the Amazon Web Services service. Success means AWS accepted the request. */
 export const makeRegisterDelegatedAdministrator = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       registerDelegatedAdministratorOperation(),
     ),
@@ -2921,21 +3121,27 @@ export const makeRegisterDelegatedAdministrator = () =>
 
 /** Removes the specified account from the organization. Success means AWS accepted the request. */
 export const makeRemoveAccountFromOrganization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       removeAccountFromOrganizationOperation(),
     ),
   );
 
+/** Sends a new one-time passcode for a resource that requires one. We send the passcode to the primary email address of the account. The new passcode replaces the previous one, which no longer works. The new passcode is valid for 15 minutes. */
+export const makeResendOneTimePasscode = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(organizationsService)(resendOneTimePasscodeOperation()),
+  );
+
 /** Adds one or more tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(tagResourceOperation()),
   );
 
 /** Ends a transfer. A transfer is an arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. */
 export const makeTerminateResponsibilityTransfer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       terminateResponsibilityTransferOperation(),
     ),
@@ -2943,13 +3149,13 @@ export const makeTerminateResponsibilityTransfer = () =>
 
 /** Removes any tags with the specified keys from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(untagResourceOperation()),
   );
 
 /** Renames the specified organizational unit (OU). The ID and ARN don't change. The child OUs and accounts remain in place, and any attached policies of the OU remain attached. */
 export const makeUpdateOrganizationalUnit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       updateOrganizationalUnitOperation(),
     ),
@@ -2957,304 +3163,296 @@ export const makeUpdateOrganizationalUnit = () =>
 
 /** Updates an existing policy with a new name, description, or content. If you don't supply any parameter, that value remains unchanged. You can't change a policy's type. */
 export const makeUpdatePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(updatePolicyOperation()),
   );
 
 /** Updates a transfer. A transfer is the arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. */
 export const makeUpdateResponsibilityTransfer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(organizationsService)(
       updateResponsibilityTransferOperation(),
     ),
   );
 
 /** The makeOrganizationsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeOrganizationsClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(organizationsService);
-    const bindOperationPages = aws.bindOperationPages(organizationsService);
-    const listAWSServiceAccessForOrganizationOperationDefinition =
-      listAWSServiceAccessForOrganizationOperation();
-    const listAccountsOperationDefinition = listAccountsOperation();
-    const listAccountsForParentOperationDefinition =
-      listAccountsForParentOperation();
-    const listAccountsWithInvalidEffectivePolicyOperationDefinition =
-      listAccountsWithInvalidEffectivePolicyOperation();
-    const listChildrenOperationDefinition = listChildrenOperation();
-    const listCreateAccountStatusOperationDefinition =
-      listCreateAccountStatusOperation();
-    const listDelegatedAdministratorsOperationDefinition =
-      listDelegatedAdministratorsOperation();
-    const listDelegatedServicesForAccountOperationDefinition =
-      listDelegatedServicesForAccountOperation();
-    const listEffectivePolicyValidationErrorsOperationDefinition =
-      listEffectivePolicyValidationErrorsOperation();
-    const listHandshakesForAccountOperationDefinition =
-      listHandshakesForAccountOperation();
-    const listHandshakesForOrganizationOperationDefinition =
-      listHandshakesForOrganizationOperation();
-    const listOrganizationalUnitsForParentOperationDefinition =
-      listOrganizationalUnitsForParentOperation();
-    const listParentsOperationDefinition = listParentsOperation();
-    const listPoliciesOperationDefinition = listPoliciesOperation();
-    const listPoliciesForTargetOperationDefinition =
-      listPoliciesForTargetOperation();
-    const listRootsOperationDefinition = listRootsOperation();
-    const listTagsForResourceOperationDefinition =
-      listTagsForResourceOperation();
-    const listTargetsForPolicyOperationDefinition =
-      listTargetsForPolicyOperation();
-    return {
-      /** Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted. */
-      acceptHandshake: bindOperation(acceptHandshakeOperation()),
-      /** Attaches a policy to a root, an organizational unit (OU), or an individual account. How the policy affects accounts depends on the type of policy. Refer to the Organizations User Guide for information about each policy type: Success means AWS accepted the request. */
-      attachPolicy: bindOperation(attachPolicyOperation()),
-      /** Cancels a Handshake. */
-      cancelHandshake: bindOperation(cancelHandshakeOperation()),
-      /** Closes an Amazon Web Services member account within an organization. You can close an account when all features are enabled . You can't close the management account with this API. This is an asynchronous request that Amazon Web Services performs in the background. Because CloseAccount operates asynchronously, it can return a successful completion message even though account closure might still be in progress. You need to wait a few minutes before the account is fully closed. To check the status of the request, do one of the following: Success means AWS accepted the request. */
-      closeAccount: bindOperation(closeAccountOperation()),
-      /** Creates an Amazon Web Services account that is automatically a member of the organization whose credentials made the request. This is an asynchronous request that Amazon Web Services performs in the background. Because CreateAccount operates asynchronously, it can return a successful completion message even though account initialization might still be in progress. You might need to wait a few minutes before you can successfully access the account. To check the status of the request, do one of the following: */
-      createAccount: bindOperation(createAccountOperation()),
-      /** This action is available if all of the following are true: */
-      createGovCloudAccount: bindOperation(createGovCloudAccountOperation()),
-      /** Creates an Amazon Web Services organization. The account whose user is calling the CreateOrganization operation automatically becomes the management account of the new organization. */
-      createOrganization: bindOperation(createOrganizationOperation()),
-      /** Creates an organizational unit (OU) within a root or parent OU. An OU is a container for accounts that enables you to organize your accounts to apply policies according to your business requirements. The number of levels deep that you can nest OUs is dependent upon the policy types enabled for that root. For service control policies, the limit is five. */
-      createOrganizationalUnit: bindOperation(
-        createOrganizationalUnitOperation(),
-      ),
-      /** Creates a policy of a specified type that you can attach to a root, an organizational unit (OU), or an individual Amazon Web Services account. */
-      createPolicy: bindOperation(createPolicyOperation()),
-      /** Declines a Handshake. */
-      declineHandshake: bindOperation(declineHandshakeOperation()),
-      /** Deletes the organization. You can delete an organization only by using credentials from the management account. The organization must be empty of member accounts. Success means AWS accepted the request. */
-      deleteOrganization: bindOperation(deleteOrganizationOperation()),
-      /** Deletes an organizational unit (OU) from a root or another OU. You must first remove all accounts and child OUs from the OU that you want to delete. Success means AWS accepted the request. */
-      deleteOrganizationalUnit: bindOperation(
-        deleteOrganizationalUnitOperation(),
-      ),
-      /** Deletes the specified policy from your organization. Before you perform this operation, you must first detach the policy from all organizational units (OUs), roots, and accounts. Success means AWS accepted the request. */
-      deletePolicy: bindOperation(deletePolicyOperation()),
-      /** Deletes the resource policy from your organization. Success means AWS accepted the request. */
-      deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
-      /** Removes the specified member Amazon Web Services account as a delegated administrator for the specified Amazon Web Services service. Success means AWS accepted the request. */
-      deregisterDelegatedAdministrator: bindOperation(
-        deregisterDelegatedAdministratorOperation(),
-      ),
-      /** Retrieves Organizations-related information about the specified account. */
-      describeAccount: bindOperation(describeAccountOperation()),
-      /** Retrieves the current status of an asynchronous request to create an account. */
-      describeCreateAccountStatus: bindOperation(
-        describeCreateAccountStatusOperation(),
-      ),
-      /** Returns the contents of the effective policy for specified policy type and account. The effective policy is the aggregation of any policies of the specified type that the account inherits, plus any policy of that type that is directly attached to the account. */
-      describeEffectivePolicy: bindOperation(
-        describeEffectivePolicyOperation(),
-      ),
-      /** Returns details for a handshake. A handshake is the secure exchange of information between two Amazon Web Services accounts: a sender and a recipient. */
-      describeHandshake: bindOperation(describeHandshakeOperation()),
-      /** Retrieves information about the organization that the user's account belongs to. */
-      describeOrganization: bindOperation(describeOrganizationOperation()),
-      /** Retrieves information about an organizational unit (OU). */
-      describeOrganizationalUnit: bindOperation(
-        describeOrganizationalUnitOperation(),
-      ),
-      /** Retrieves information about a policy. */
-      describePolicy: bindOperation(describePolicyOperation()),
-      /** Retrieves information about a resource policy. */
-      describeResourcePolicy: bindOperation(describeResourcePolicyOperation()),
-      /** Returns details for a transfer. A transfer is an arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. */
-      describeResponsibilityTransfer: bindOperation(
-        describeResponsibilityTransferOperation(),
-      ),
-      /** Detaches a policy from a target root, organizational unit (OU), or account. Success means AWS accepted the request. */
-      detachPolicy: bindOperation(detachPolicyOperation()),
-      /** Disables the integration of an Amazon Web Services service (the service that is specified by ServicePrincipal) with Organizations. When you disable integration, the specified service no longer can create a service-linked role in new accounts in your organization. This means the service can't perform operations on your behalf on any new accounts in your organization. The service can still perform operations in older accounts until the service completes its clean-up from Organizations. Success means AWS accepted the request. */
-      disableAWSServiceAccess: bindOperation(
-        disableAWSServiceAccessOperation(),
-      ),
-      /** Disables an organizational policy type in a root. A policy of a certain type can be attached to entities in a root only if that type is enabled in the root. After you perform this operation, you no longer can attach policies of the specified type to that root or to any organizational unit (OU) or account in that root. You can undo this by using the EnablePolicyType operation. */
-      disablePolicyType: bindOperation(disablePolicyTypeOperation()),
-      /** Provides an Amazon Web Services service (the service that is specified by ServicePrincipal) with permissions to view the structure of an organization, create a service-linked role in all the accounts in the organization, and allow the service to perform operations on behalf of the organization and its accounts. Establishing these permissions can be a first step in enabling the integration of an Amazon Web Services service with Organizations. Success means AWS accepted the request. */
-      enableAWSServiceAccess: bindOperation(enableAWSServiceAccessOperation()),
-      /** Enables all features in an organization. This enables the use of organization policies that can restrict the services and actions that can be called in each account. Until you enable all features, you have access only to consolidated billing, and you can't use any of the advanced account administration features that Organizations supports. For more information, see Enabling all features in your organization in the Organizations User Guide. */
-      enableAllFeatures: bindOperation(enableAllFeaturesOperation()),
-      /** Enables a policy type in a root. After you enable a policy type in a root, you can attach policies of that type to the root, any organizational unit (OU), or account in that root. You can undo this by using the DisablePolicyType operation. */
-      enablePolicyType: bindOperation(enablePolicyTypeOperation()),
-      /** Sends an invitation to another account to join your organization as a member account. Organizations sends email on your behalf to the email address that is associated with the other account's owner. The invitation is implemented as a Handshake whose details are in the response. */
-      inviteAccountToOrganization: bindOperation(
-        inviteAccountToOrganizationOperation(),
-      ),
-      /** Sends an invitation to another organization's management account to designate your account with the specified responsibilities for their organization. The invitation is implemented as a Handshake whose details are in the response. */
-      inviteOrganizationToTransferResponsibility: bindOperation(
-        inviteOrganizationToTransferResponsibilityOperation(),
-      ),
-      /** Removes a member account from its parent organization. This version of the operation is performed by the account that wants to leave. To remove a member account as a user in the management account, use RemoveAccountFromOrganization instead. Success means AWS accepted the request. */
-      leaveOrganization: bindOperation(leaveOrganizationOperation()),
-      /** Returns a list of the Amazon Web Services services that you enabled to integrate with your organization. After a service on this list creates the resources that it requires for the integration, it can perform operations on your organization and its accounts. This call returns one page. Use listAWSServiceAccessForOrganizationPages to read subsequent pages. */
-      listAWSServiceAccessForOrganization: bindOperation(
-        listAWSServiceAccessForOrganizationOperationDefinition,
-      ),
-      /** Lists all the accounts in the organization. To request only the accounts in a specified root or organizational unit (OU), use the ListAccountsForParent operation instead. This call returns one page. Use listAccountsPages to read subsequent pages. */
-      listAccounts: bindOperation(listAccountsOperationDefinition),
-      /** Lists the accounts in an organization that are contained by the specified target root or organizational unit (OU). If you specify the root, you get a list of all the accounts that aren't in any OU. If you specify an OU, you get a list of all the accounts in only that OU and not in any child OUs. To get a list of all accounts in the organization, use the ListAccounts operation. This call returns one page. Use listAccountsForParentPages to read subsequent pages. */
-      listAccountsForParent: bindOperation(
-        listAccountsForParentOperationDefinition,
-      ),
-      /** Lists all the accounts in an organization that have invalid effective policies. An invalid effective policy is an effective policy that fails validation checks, resulting in the effective policy not being fully enforced on all the intended accounts within an organization. This call returns one page. Use listAccountsWithInvalidEffectivePolicyPages to read subsequent pages. */
-      listAccountsWithInvalidEffectivePolicy: bindOperation(
-        listAccountsWithInvalidEffectivePolicyOperationDefinition,
-      ),
-      /** Lists all of the organizational units (OUs) or accounts that are contained in the specified parent OU or root. This operation, along with ListParents enables you to traverse the tree structure that makes up this root. This call returns one page. Use listChildrenPages to read subsequent pages. */
-      listChildren: bindOperation(listChildrenOperationDefinition),
-      /** Lists the account creation requests that match the specified status that is currently being tracked for the organization. This call returns one page. Use listCreateAccountStatusPages to read subsequent pages. */
-      listCreateAccountStatus: bindOperation(
-        listCreateAccountStatusOperationDefinition,
-      ),
-      /** Lists the Amazon Web Services accounts that are designated as delegated administrators in this organization. This call returns one page. Use listDelegatedAdministratorsPages to read subsequent pages. */
-      listDelegatedAdministrators: bindOperation(
-        listDelegatedAdministratorsOperationDefinition,
-      ),
-      /** List the Amazon Web Services services for which the specified account is a delegated administrator. This call returns one page. Use listDelegatedServicesForAccountPages to read subsequent pages. */
-      listDelegatedServicesForAccount: bindOperation(
-        listDelegatedServicesForAccountOperationDefinition,
-      ),
-      /** Lists all the validation errors on an effective policy for a specified account and policy type. This call returns one page. Use listEffectivePolicyValidationErrorsPages to read subsequent pages. */
-      listEffectivePolicyValidationErrors: bindOperation(
-        listEffectivePolicyValidationErrorsOperationDefinition,
-      ),
-      /** Lists the recent handshakes that you have received. This call returns one page. Use listHandshakesForAccountPages to read subsequent pages. */
-      listHandshakesForAccount: bindOperation(
-        listHandshakesForAccountOperationDefinition,
-      ),
-      /** Lists the recent handshakes that you have sent. This call returns one page. Use listHandshakesForOrganizationPages to read subsequent pages. */
-      listHandshakesForOrganization: bindOperation(
-        listHandshakesForOrganizationOperationDefinition,
-      ),
-      /** Lists transfers that allow you to manage the specified responsibilities for another organization. This operation returns both transfer invitations and transfers. */
-      listInboundResponsibilityTransfers: bindOperation(
-        listInboundResponsibilityTransfersOperation(),
-      ),
-      /** Lists the organizational units (OUs) in a parent organizational unit or root. This call returns one page. Use listOrganizationalUnitsForParentPages to read subsequent pages. */
-      listOrganizationalUnitsForParent: bindOperation(
-        listOrganizationalUnitsForParentOperationDefinition,
-      ),
-      /** Lists transfers that allow an account outside your organization to manage the specified responsibilities for your organization. This operation returns both transfer invitations and transfers. */
-      listOutboundResponsibilityTransfers: bindOperation(
-        listOutboundResponsibilityTransfersOperation(),
-      ),
-      /** Lists the root or organizational units (OUs) that serve as the immediate parent of the specified child OU or account. This operation, along with ListChildren enables you to traverse the tree structure that makes up this root. This call returns one page. Use listParentsPages to read subsequent pages. */
-      listParents: bindOperation(listParentsOperationDefinition),
-      /** Retrieves the list of all policies in an organization of a specified type. This call returns one page. Use listPoliciesPages to read subsequent pages. */
-      listPolicies: bindOperation(listPoliciesOperationDefinition),
-      /** Lists the policies that are directly attached to the specified target root, organizational unit (OU), or account. You must specify the policy type that you want included in the returned list. This call returns one page. Use listPoliciesForTargetPages to read subsequent pages. */
-      listPoliciesForTarget: bindOperation(
-        listPoliciesForTargetOperationDefinition,
-      ),
-      /** Lists the roots that are defined in the current organization. This call returns one page. Use listRootsPages to read subsequent pages. */
-      listRoots: bindOperation(listRootsOperationDefinition),
-      /** Lists tags that are attached to the specified resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
-      listTagsForResource: bindOperation(
-        listTagsForResourceOperationDefinition,
-      ),
-      /** Lists all the roots, organizational units (OUs), and accounts that the specified policy is attached to. This call returns one page. Use listTargetsForPolicyPages to read subsequent pages. */
-      listTargetsForPolicy: bindOperation(
-        listTargetsForPolicyOperationDefinition,
-      ),
-      /** Moves an account from its current source parent root or organizational unit (OU) to the specified destination parent root or OU. Success means AWS accepted the request. */
-      moveAccount: bindOperation(moveAccountOperation()),
-      /** Creates or updates a resource policy. */
-      putResourcePolicy: bindOperation(putResourcePolicyOperation()),
-      /** Enables the specified member account to administer the Organizations features of the specified Amazon Web Services service. It grants read-only access to Organizations service data. The account still requires IAM permissions to access and administer the Amazon Web Services service. Success means AWS accepted the request. */
-      registerDelegatedAdministrator: bindOperation(
-        registerDelegatedAdministratorOperation(),
-      ),
-      /** Removes the specified account from the organization. Success means AWS accepted the request. */
-      removeAccountFromOrganization: bindOperation(
-        removeAccountFromOrganizationOperation(),
-      ),
-      /** Adds one or more tags to the specified resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Ends a transfer. A transfer is an arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. */
-      terminateResponsibilityTransfer: bindOperation(
-        terminateResponsibilityTransferOperation(),
-      ),
-      /** Removes any tags with the specified keys from the specified resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Renames the specified organizational unit (OU). The ID and ARN don't change. The child OUs and accounts remain in place, and any attached policies of the OU remain attached. */
-      updateOrganizationalUnit: bindOperation(
-        updateOrganizationalUnitOperation(),
-      ),
-      /** Updates an existing policy with a new name, description, or content. If you don't supply any parameter, that value remains unchanged. You can't change a policy's type. */
-      updatePolicy: bindOperation(updatePolicyOperation()),
-      /** Updates a transfer. A transfer is the arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. */
-      updateResponsibilityTransfer: bindOperation(
-        updateResponsibilityTransferOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAWSServiceAccessForOrganizationPages: bindOperationPages(
-        listAWSServiceAccessForOrganizationOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccountsPages: bindOperationPages(listAccountsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccountsForParentPages: bindOperationPages(
-        listAccountsForParentOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccountsWithInvalidEffectivePolicyPages: bindOperationPages(
-        listAccountsWithInvalidEffectivePolicyOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listChildrenPages: bindOperationPages(listChildrenOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCreateAccountStatusPages: bindOperationPages(
-        listCreateAccountStatusOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDelegatedAdministratorsPages: bindOperationPages(
-        listDelegatedAdministratorsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDelegatedServicesForAccountPages: bindOperationPages(
-        listDelegatedServicesForAccountOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEffectivePolicyValidationErrorsPages: bindOperationPages(
-        listEffectivePolicyValidationErrorsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listHandshakesForAccountPages: bindOperationPages(
-        listHandshakesForAccountOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listHandshakesForOrganizationPages: bindOperationPages(
-        listHandshakesForOrganizationOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listOrganizationalUnitsForParentPages: bindOperationPages(
-        listOrganizationalUnitsForParentOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listParentsPages: bindOperationPages(listParentsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPoliciesPages: bindOperationPages(listPoliciesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPoliciesForTargetPages: bindOperationPages(
-        listPoliciesForTargetOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRootsPages: bindOperationPages(listRootsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTagsForResourcePages: bindOperationPages(
-        listTagsForResourceOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTargetsForPolicyPages: bindOperationPages(
-        listTargetsForPolicyOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeOrganizationsClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(organizationsService);
+  const bindOperationPages = aws.bindOperationPages(organizationsService);
+  const listAWSServiceAccessForOrganizationOperationDefinition =
+    listAWSServiceAccessForOrganizationOperation();
+  const listAccountsOperationDefinition = listAccountsOperation();
+  const listAccountsForParentOperationDefinition =
+    listAccountsForParentOperation();
+  const listAccountsWithInvalidEffectivePolicyOperationDefinition =
+    listAccountsWithInvalidEffectivePolicyOperation();
+  const listChildrenOperationDefinition = listChildrenOperation();
+  const listCreateAccountStatusOperationDefinition =
+    listCreateAccountStatusOperation();
+  const listDelegatedAdministratorsOperationDefinition =
+    listDelegatedAdministratorsOperation();
+  const listDelegatedServicesForAccountOperationDefinition =
+    listDelegatedServicesForAccountOperation();
+  const listEffectivePolicyValidationErrorsOperationDefinition =
+    listEffectivePolicyValidationErrorsOperation();
+  const listHandshakesForAccountOperationDefinition =
+    listHandshakesForAccountOperation();
+  const listHandshakesForOrganizationOperationDefinition =
+    listHandshakesForOrganizationOperation();
+  const listOrganizationalUnitsForParentOperationDefinition =
+    listOrganizationalUnitsForParentOperation();
+  const listParentsOperationDefinition = listParentsOperation();
+  const listPoliciesOperationDefinition = listPoliciesOperation();
+  const listPoliciesForTargetOperationDefinition =
+    listPoliciesForTargetOperation();
+  const listRootsOperationDefinition = listRootsOperation();
+  const listTagsForResourceOperationDefinition = listTagsForResourceOperation();
+  const listTargetsForPolicyOperationDefinition =
+    listTargetsForPolicyOperation();
+  return {
+    /** Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted. */
+    acceptHandshake: bindOperation(acceptHandshakeOperation()),
+    /** Attaches a policy to a root, an organizational unit (OU), or an individual account. How the policy affects accounts depends on the type of policy. Refer to the Organizations User Guide for information about each policy type: Success means AWS accepted the request. */
+    attachPolicy: bindOperation(attachPolicyOperation()),
+    /** Cancels a Handshake. */
+    cancelHandshake: bindOperation(cancelHandshakeOperation()),
+    /** Closes an Amazon Web Services member account within an organization. You can close an account when all features are enabled . You can't close the management account with this API. This is an asynchronous request that Amazon Web Services performs in the background. Because CloseAccount operates asynchronously, it can return a successful completion message even though account closure might still be in progress. You need to wait a few minutes before the account is fully closed. To check the status of the request, do one of the following: Success means AWS accepted the request. */
+    closeAccount: bindOperation(closeAccountOperation()),
+    /** Creates an Amazon Web Services account that is automatically a member of the organization whose credentials made the request. This is an asynchronous request that Amazon Web Services performs in the background. Because CreateAccount operates asynchronously, it can return a successful completion message even though account initialization might still be in progress. You might need to wait a few minutes before you can successfully access the account. To check the status of the request, do one of the following: */
+    createAccount: bindOperation(createAccountOperation()),
+    /** This action is available if all of the following are true: */
+    createGovCloudAccount: bindOperation(createGovCloudAccountOperation()),
+    /** Creates an Amazon Web Services organization. The account whose user is calling the CreateOrganization operation automatically becomes the management account of the new organization. */
+    createOrganization: bindOperation(createOrganizationOperation()),
+    /** Creates an organizational unit (OU) within a root or parent OU. An OU is a container for accounts that enables you to organize your accounts to apply policies according to your business requirements. The number of levels deep that you can nest OUs is dependent upon the policy types enabled for that root. For service control policies, the limit is five. */
+    createOrganizationalUnit: bindOperation(
+      createOrganizationalUnitOperation(),
+    ),
+    /** Creates a policy of a specified type that you can attach to a root, an organizational unit (OU), or an individual Amazon Web Services account. */
+    createPolicy: bindOperation(createPolicyOperation()),
+    /** Declines a Handshake. */
+    declineHandshake: bindOperation(declineHandshakeOperation()),
+    /** Deletes the organization. You can delete an organization only by using credentials from the management account. The organization must be empty of member accounts. Success means AWS accepted the request. */
+    deleteOrganization: bindOperation(deleteOrganizationOperation()),
+    /** Deletes an organizational unit (OU) from a root or another OU. You must first remove all accounts and child OUs from the OU that you want to delete. Success means AWS accepted the request. */
+    deleteOrganizationalUnit: bindOperation(
+      deleteOrganizationalUnitOperation(),
+    ),
+    /** Deletes the specified policy from your organization. Before you perform this operation, you must first detach the policy from all organizational units (OUs), roots, and accounts. Success means AWS accepted the request. */
+    deletePolicy: bindOperation(deletePolicyOperation()),
+    /** Deletes the resource policy from your organization. Success means AWS accepted the request. */
+    deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
+    /** Removes the specified member Amazon Web Services account as a delegated administrator for the specified Amazon Web Services service. Success means AWS accepted the request. */
+    deregisterDelegatedAdministrator: bindOperation(
+      deregisterDelegatedAdministratorOperation(),
+    ),
+    /** Retrieves Organizations-related information about the specified account. */
+    describeAccount: bindOperation(describeAccountOperation()),
+    /** Retrieves the current status of an asynchronous request to create an account. */
+    describeCreateAccountStatus: bindOperation(
+      describeCreateAccountStatusOperation(),
+    ),
+    /** Returns the contents of the effective policy for specified policy type and account. The effective policy is the aggregation of any policies of the specified type that the account inherits, plus any policy of that type that is directly attached to the account. */
+    describeEffectivePolicy: bindOperation(describeEffectivePolicyOperation()),
+    /** Returns details for a handshake. A handshake is the secure exchange of information between two Amazon Web Services accounts: a sender and a recipient. */
+    describeHandshake: bindOperation(describeHandshakeOperation()),
+    /** Retrieves information about the organization that the user's account belongs to. */
+    describeOrganization: bindOperation(describeOrganizationOperation()),
+    /** Retrieves information about an organizational unit (OU). */
+    describeOrganizationalUnit: bindOperation(
+      describeOrganizationalUnitOperation(),
+    ),
+    /** Retrieves information about a policy. */
+    describePolicy: bindOperation(describePolicyOperation()),
+    /** Retrieves information about a resource policy. */
+    describeResourcePolicy: bindOperation(describeResourcePolicyOperation()),
+    /** Returns details for a transfer. A transfer is an arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. */
+    describeResponsibilityTransfer: bindOperation(
+      describeResponsibilityTransferOperation(),
+    ),
+    /** Detaches a policy from a target root, organizational unit (OU), or account. Success means AWS accepted the request. */
+    detachPolicy: bindOperation(detachPolicyOperation()),
+    /** Disables the integration of an Amazon Web Services service (the service that is specified by ServicePrincipal) with Organizations. When you disable integration, the specified service no longer can create a service-linked role in new accounts in your organization. This means the service can't perform operations on your behalf on any new accounts in your organization. The service can still perform operations in older accounts until the service completes its clean-up from Organizations. Success means AWS accepted the request. */
+    disableAWSServiceAccess: bindOperation(disableAWSServiceAccessOperation()),
+    /** Disables an organizational policy type in a root. A policy of a certain type can be attached to entities in a root only if that type is enabled in the root. After you perform this operation, you no longer can attach policies of the specified type to that root or to any organizational unit (OU) or account in that root. You can undo this by using the EnablePolicyType operation. */
+    disablePolicyType: bindOperation(disablePolicyTypeOperation()),
+    /** Provides an Amazon Web Services service (the service that is specified by ServicePrincipal) with permissions to view the structure of an organization, create a service-linked role in all the accounts in the organization, and allow the service to perform operations on behalf of the organization and its accounts. Establishing these permissions can be a first step in enabling the integration of an Amazon Web Services service with Organizations. Success means AWS accepted the request. */
+    enableAWSServiceAccess: bindOperation(enableAWSServiceAccessOperation()),
+    /** Enables all features in an organization. This enables the use of organization policies that can restrict the services and actions that can be called in each account. Until you enable all features, you have access only to consolidated billing, and you can't use any of the advanced account administration features that Organizations supports. For more information, see Enabling all features in your organization in the Organizations User Guide. */
+    enableAllFeatures: bindOperation(enableAllFeaturesOperation()),
+    /** Enables a policy type in a root. After you enable a policy type in a root, you can attach policies of that type to the root, any organizational unit (OU), or account in that root. You can undo this by using the DisablePolicyType operation. */
+    enablePolicyType: bindOperation(enablePolicyTypeOperation()),
+    /** Sends an invitation to another account to join your organization as a member account. Organizations sends email on your behalf to the email address that is associated with the other account's owner. The invitation is implemented as a Handshake whose details are in the response. */
+    inviteAccountToOrganization: bindOperation(
+      inviteAccountToOrganizationOperation(),
+    ),
+    /** Sends an invitation to another organization's management account to designate your account with the specified responsibilities for their organization. The invitation is implemented as a Handshake whose details are in the response. */
+    inviteOrganizationToTransferResponsibility: bindOperation(
+      inviteOrganizationToTransferResponsibilityOperation(),
+    ),
+    /** Removes a member account from its parent organization. This version of the operation is performed by the account that wants to leave. To remove a member account as a user in the management account, use RemoveAccountFromOrganization instead. Success means AWS accepted the request. */
+    leaveOrganization: bindOperation(leaveOrganizationOperation()),
+    /** Returns a list of the Amazon Web Services services that you enabled to integrate with your organization. After a service on this list creates the resources that it requires for the integration, it can perform operations on your organization and its accounts. This call returns one page. Use listAWSServiceAccessForOrganizationPages to read subsequent pages. */
+    listAWSServiceAccessForOrganization: bindOperation(
+      listAWSServiceAccessForOrganizationOperationDefinition,
+    ),
+    /** Lists all the accounts in the organization. To request only the accounts in a specified root or organizational unit (OU), use the ListAccountsForParent operation instead. This call returns one page. Use listAccountsPages to read subsequent pages. */
+    listAccounts: bindOperation(listAccountsOperationDefinition),
+    /** Lists the accounts in an organization that are contained by the specified target root or organizational unit (OU). If you specify the root, you get a list of all the accounts that aren't in any OU. If you specify an OU, you get a list of all the accounts in only that OU and not in any child OUs. To get a list of all accounts in the organization, use the ListAccounts operation. This call returns one page. Use listAccountsForParentPages to read subsequent pages. */
+    listAccountsForParent: bindOperation(
+      listAccountsForParentOperationDefinition,
+    ),
+    /** Lists all the accounts in an organization that have invalid effective policies. An invalid effective policy is an effective policy that fails validation checks, resulting in the effective policy not being fully enforced on all the intended accounts within an organization. This call returns one page. Use listAccountsWithInvalidEffectivePolicyPages to read subsequent pages. */
+    listAccountsWithInvalidEffectivePolicy: bindOperation(
+      listAccountsWithInvalidEffectivePolicyOperationDefinition,
+    ),
+    /** Lists all of the organizational units (OUs) or accounts that are contained in the specified parent OU or root. This operation, along with ListParents enables you to traverse the tree structure that makes up this root. This call returns one page. Use listChildrenPages to read subsequent pages. */
+    listChildren: bindOperation(listChildrenOperationDefinition),
+    /** Lists the account creation requests that match the specified status that is currently being tracked for the organization. This call returns one page. Use listCreateAccountStatusPages to read subsequent pages. */
+    listCreateAccountStatus: bindOperation(
+      listCreateAccountStatusOperationDefinition,
+    ),
+    /** Lists the Amazon Web Services accounts that are designated as delegated administrators in this organization. This call returns one page. Use listDelegatedAdministratorsPages to read subsequent pages. */
+    listDelegatedAdministrators: bindOperation(
+      listDelegatedAdministratorsOperationDefinition,
+    ),
+    /** List the Amazon Web Services services for which the specified account is a delegated administrator. This call returns one page. Use listDelegatedServicesForAccountPages to read subsequent pages. */
+    listDelegatedServicesForAccount: bindOperation(
+      listDelegatedServicesForAccountOperationDefinition,
+    ),
+    /** Lists all the validation errors on an effective policy for a specified account and policy type. This call returns one page. Use listEffectivePolicyValidationErrorsPages to read subsequent pages. */
+    listEffectivePolicyValidationErrors: bindOperation(
+      listEffectivePolicyValidationErrorsOperationDefinition,
+    ),
+    /** Lists the recent handshakes that you have received. This call returns one page. Use listHandshakesForAccountPages to read subsequent pages. */
+    listHandshakesForAccount: bindOperation(
+      listHandshakesForAccountOperationDefinition,
+    ),
+    /** Lists the recent handshakes that you have sent. This call returns one page. Use listHandshakesForOrganizationPages to read subsequent pages. */
+    listHandshakesForOrganization: bindOperation(
+      listHandshakesForOrganizationOperationDefinition,
+    ),
+    /** Lists transfers that allow you to manage the specified responsibilities for another organization. This operation returns both transfer invitations and transfers. */
+    listInboundResponsibilityTransfers: bindOperation(
+      listInboundResponsibilityTransfersOperation(),
+    ),
+    /** Lists the organizational units (OUs) in a parent organizational unit or root. This call returns one page. Use listOrganizationalUnitsForParentPages to read subsequent pages. */
+    listOrganizationalUnitsForParent: bindOperation(
+      listOrganizationalUnitsForParentOperationDefinition,
+    ),
+    /** Lists transfers that allow an account outside your organization to manage the specified responsibilities for your organization. This operation returns both transfer invitations and transfers. */
+    listOutboundResponsibilityTransfers: bindOperation(
+      listOutboundResponsibilityTransfersOperation(),
+    ),
+    /** Lists the root or organizational units (OUs) that serve as the immediate parent of the specified child OU or account. This operation, along with ListChildren enables you to traverse the tree structure that makes up this root. This call returns one page. Use listParentsPages to read subsequent pages. */
+    listParents: bindOperation(listParentsOperationDefinition),
+    /** Retrieves the list of all policies in an organization of a specified type. This call returns one page. Use listPoliciesPages to read subsequent pages. */
+    listPolicies: bindOperation(listPoliciesOperationDefinition),
+    /** Lists the policies that are directly attached to the specified target root, organizational unit (OU), or account. You must specify the policy type that you want included in the returned list. This call returns one page. Use listPoliciesForTargetPages to read subsequent pages. */
+    listPoliciesForTarget: bindOperation(
+      listPoliciesForTargetOperationDefinition,
+    ),
+    /** Lists the roots that are defined in the current organization. This call returns one page. Use listRootsPages to read subsequent pages. */
+    listRoots: bindOperation(listRootsOperationDefinition),
+    /** Lists tags that are attached to the specified resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
+    listTagsForResource: bindOperation(listTagsForResourceOperationDefinition),
+    /** Lists all the roots, organizational units (OUs), and accounts that the specified policy is attached to. This call returns one page. Use listTargetsForPolicyPages to read subsequent pages. */
+    listTargetsForPolicy: bindOperation(
+      listTargetsForPolicyOperationDefinition,
+    ),
+    /** Moves an account from its current source parent root or organizational unit (OU) to the specified destination parent root or OU. Success means AWS accepted the request. */
+    moveAccount: bindOperation(moveAccountOperation()),
+    /** Creates or updates a resource policy. */
+    putResourcePolicy: bindOperation(putResourcePolicyOperation()),
+    /** Enables the specified member account to administer the Organizations features of the specified Amazon Web Services service. It grants read-only access to Organizations service data. The account still requires IAM permissions to access and administer the Amazon Web Services service. Success means AWS accepted the request. */
+    registerDelegatedAdministrator: bindOperation(
+      registerDelegatedAdministratorOperation(),
+    ),
+    /** Removes the specified account from the organization. Success means AWS accepted the request. */
+    removeAccountFromOrganization: bindOperation(
+      removeAccountFromOrganizationOperation(),
+    ),
+    /** Sends a new one-time passcode for a resource that requires one. We send the passcode to the primary email address of the account. The new passcode replaces the previous one, which no longer works. The new passcode is valid for 15 minutes. */
+    resendOneTimePasscode: bindOperation(resendOneTimePasscodeOperation()),
+    /** Adds one or more tags to the specified resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Ends a transfer. A transfer is an arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. */
+    terminateResponsibilityTransfer: bindOperation(
+      terminateResponsibilityTransferOperation(),
+    ),
+    /** Removes any tags with the specified keys from the specified resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Renames the specified organizational unit (OU). The ID and ARN don't change. The child OUs and accounts remain in place, and any attached policies of the OU remain attached. */
+    updateOrganizationalUnit: bindOperation(
+      updateOrganizationalUnitOperation(),
+    ),
+    /** Updates an existing policy with a new name, description, or content. If you don't supply any parameter, that value remains unchanged. You can't change a policy's type. */
+    updatePolicy: bindOperation(updatePolicyOperation()),
+    /** Updates a transfer. A transfer is the arrangement between two management accounts where one account designates the other with specified responsibilities for their organization. */
+    updateResponsibilityTransfer: bindOperation(
+      updateResponsibilityTransferOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAWSServiceAccessForOrganizationPages: bindOperationPages(
+      listAWSServiceAccessForOrganizationOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountsPages: bindOperationPages(listAccountsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountsForParentPages: bindOperationPages(
+      listAccountsForParentOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountsWithInvalidEffectivePolicyPages: bindOperationPages(
+      listAccountsWithInvalidEffectivePolicyOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listChildrenPages: bindOperationPages(listChildrenOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCreateAccountStatusPages: bindOperationPages(
+      listCreateAccountStatusOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDelegatedAdministratorsPages: bindOperationPages(
+      listDelegatedAdministratorsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDelegatedServicesForAccountPages: bindOperationPages(
+      listDelegatedServicesForAccountOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEffectivePolicyValidationErrorsPages: bindOperationPages(
+      listEffectivePolicyValidationErrorsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listHandshakesForAccountPages: bindOperationPages(
+      listHandshakesForAccountOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listHandshakesForOrganizationPages: bindOperationPages(
+      listHandshakesForOrganizationOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listOrganizationalUnitsForParentPages: bindOperationPages(
+      listOrganizationalUnitsForParentOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listParentsPages: bindOperationPages(listParentsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPoliciesPages: bindOperationPages(listPoliciesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPoliciesForTargetPages: bindOperationPages(
+      listPoliciesForTargetOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRootsPages: bindOperationPages(listRootsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTagsForResourcePages: bindOperationPages(
+      listTagsForResourceOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTargetsForPolicyPages: bindOperationPages(
+      listTargetsForPolicyOperationDefinition,
+    ),
+  };
+});

@@ -2,8 +2,8 @@
   "serviceName": "Route53Domains",
   "smithy": {
     "specification": "refs/aws-api-models/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "2f689be08b89f1753431ff804eab875f7931e5af684e3cc0f192e0d1e4ba6abb",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "26ad2cc5b46273ef50ad230d532e333a79ccbcd1ef4d6444306d01d8575a59a9",
     "serviceId": "com.amazonaws.route53domains#Route53Domains_v20140515",
     "operations": [
       "GetDomainDetail",

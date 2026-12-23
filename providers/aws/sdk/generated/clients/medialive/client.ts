@@ -3,258 +3,252 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { flow as FxFunction_flow } from "effect/Function";
+import { map } from "effect/Effect";
+import { flow } from "effect/Function";
 import {
-  Empty as HttpApiSchema_Empty,
-  StreamUint8Array as HttpApiSchema_StreamUint8Array,
-  WithHeaders as HttpApiSchema_WithHeaders,
+  Empty,
+  StreamUint8Array,
+  WithHeaders,
 } from "effect/http-api/HttpApiSchema";
+import { encodeKeys, toCodecStringTree } from "effect/Schema";
+import { assign, pick } from "effect/Struct";
 import {
-  encodeKeys as FxSchema_encodeKeys,
-  toCodecStringTree as FxSchema_toCodecStringTree,
-} from "effect/Schema";
-import {
-  assign as FxStruct_assign,
-  pick as FxStruct_pick,
-} from "effect/Struct";
-import {
-  AcceptInputDeviceTransferRequest as Schemas_AcceptInputDeviceTransferRequest,
-  BadGatewayException as Schemas_BadGatewayException,
-  BadRequestException as Schemas_BadRequestException,
-  BatchDeleteRequest as Schemas_BatchDeleteRequest,
-  BatchDeleteResponseContent as Schemas_BatchDeleteResponseContent,
-  BatchStartRequest as Schemas_BatchStartRequest,
-  BatchStartResponseContent as Schemas_BatchStartResponseContent,
-  BatchStopRequest as Schemas_BatchStopRequest,
-  BatchStopResponseContent as Schemas_BatchStopResponseContent,
-  BatchUpdateScheduleRequest as Schemas_BatchUpdateScheduleRequest,
-  BatchUpdateScheduleResponseContent as Schemas_BatchUpdateScheduleResponseContent,
-  CancelInputDeviceTransferRequest as Schemas_CancelInputDeviceTransferRequest,
-  ClaimDeviceRequest as Schemas_ClaimDeviceRequest,
-  ConflictException as Schemas_ConflictException,
-  CreateChannelPlacementGroupRequest as Schemas_CreateChannelPlacementGroupRequest,
-  CreateChannelPlacementGroupResponseContent as Schemas_CreateChannelPlacementGroupResponseContent,
-  CreateChannelRequest as Schemas_CreateChannelRequest,
-  CreateChannelResponseContent as Schemas_CreateChannelResponseContent,
-  CreateCloudWatchAlarmTemplateGroupRequest as Schemas_CreateCloudWatchAlarmTemplateGroupRequest,
-  CreateCloudWatchAlarmTemplateGroupResponseContent as Schemas_CreateCloudWatchAlarmTemplateGroupResponseContent,
-  CreateCloudWatchAlarmTemplateRequest as Schemas_CreateCloudWatchAlarmTemplateRequest,
-  CreateCloudWatchAlarmTemplateResponseContent as Schemas_CreateCloudWatchAlarmTemplateResponseContent,
-  CreateClusterRequest as Schemas_CreateClusterRequest,
-  CreateClusterResponseContent as Schemas_CreateClusterResponseContent,
-  CreateEventBridgeRuleTemplateGroupRequest as Schemas_CreateEventBridgeRuleTemplateGroupRequest,
-  CreateEventBridgeRuleTemplateGroupResponseContent as Schemas_CreateEventBridgeRuleTemplateGroupResponseContent,
-  CreateEventBridgeRuleTemplateRequest as Schemas_CreateEventBridgeRuleTemplateRequest,
-  CreateEventBridgeRuleTemplateResponseContent as Schemas_CreateEventBridgeRuleTemplateResponseContent,
-  CreateInputRequest as Schemas_CreateInputRequest,
-  CreateInputResponseContent as Schemas_CreateInputResponseContent,
-  CreateInputSecurityGroupRequest as Schemas_CreateInputSecurityGroupRequest,
-  CreateInputSecurityGroupResponseContent as Schemas_CreateInputSecurityGroupResponseContent,
-  CreateMultiplexProgramRequest as Schemas_CreateMultiplexProgramRequest,
-  CreateMultiplexProgramResponseContent as Schemas_CreateMultiplexProgramResponseContent,
-  CreateMultiplexRequest as Schemas_CreateMultiplexRequest,
-  CreateMultiplexResponseContent as Schemas_CreateMultiplexResponseContent,
-  CreateNetworkRequest as Schemas_CreateNetworkRequest,
-  CreateNetworkResponseContent as Schemas_CreateNetworkResponseContent,
-  CreateNodeRegistrationScriptRequest as Schemas_CreateNodeRegistrationScriptRequest,
-  CreateNodeRegistrationScriptResponseContent as Schemas_CreateNodeRegistrationScriptResponseContent,
-  CreateNodeRequest as Schemas_CreateNodeRequest,
-  CreateNodeResponseContent as Schemas_CreateNodeResponseContent,
-  CreatePartnerInputRequest as Schemas_CreatePartnerInputRequest,
-  CreatePartnerInputResponseContent as Schemas_CreatePartnerInputResponseContent,
-  CreateSdiSourceRequest as Schemas_CreateSdiSourceRequest,
-  CreateSdiSourceResponseContent as Schemas_CreateSdiSourceResponseContent,
-  CreateSignalMapRequest as Schemas_CreateSignalMapRequest,
-  CreateSignalMapResponseContent as Schemas_CreateSignalMapResponseContent,
-  CreateTagsRequest as Schemas_CreateTagsRequest,
-  DeleteChannelPlacementGroupRequest as Schemas_DeleteChannelPlacementGroupRequest,
-  DeleteChannelPlacementGroupResponseContent as Schemas_DeleteChannelPlacementGroupResponseContent,
-  DeleteChannelRequest as Schemas_DeleteChannelRequest,
-  DeleteChannelResponseContent as Schemas_DeleteChannelResponseContent,
-  DeleteCloudWatchAlarmTemplateGroupRequest as Schemas_DeleteCloudWatchAlarmTemplateGroupRequest,
-  DeleteCloudWatchAlarmTemplateRequest as Schemas_DeleteCloudWatchAlarmTemplateRequest,
-  DeleteClusterRequest as Schemas_DeleteClusterRequest,
-  DeleteClusterResponseContent as Schemas_DeleteClusterResponseContent,
-  DeleteEventBridgeRuleTemplateGroupRequest as Schemas_DeleteEventBridgeRuleTemplateGroupRequest,
-  DeleteEventBridgeRuleTemplateRequest as Schemas_DeleteEventBridgeRuleTemplateRequest,
-  DeleteInputRequest as Schemas_DeleteInputRequest,
-  DeleteInputSecurityGroupRequest as Schemas_DeleteInputSecurityGroupRequest,
-  DeleteMultiplexProgramRequest as Schemas_DeleteMultiplexProgramRequest,
-  DeleteMultiplexProgramResponseContent as Schemas_DeleteMultiplexProgramResponseContent,
-  DeleteMultiplexRequest as Schemas_DeleteMultiplexRequest,
-  DeleteMultiplexResponseContent as Schemas_DeleteMultiplexResponseContent,
-  DeleteNetworkRequest as Schemas_DeleteNetworkRequest,
-  DeleteNetworkResponseContent as Schemas_DeleteNetworkResponseContent,
-  DeleteNodeRequest as Schemas_DeleteNodeRequest,
-  DeleteNodeResponseContent as Schemas_DeleteNodeResponseContent,
-  DeleteReservationRequest as Schemas_DeleteReservationRequest,
-  DeleteReservationResponseContent as Schemas_DeleteReservationResponseContent,
-  DeleteScheduleRequest as Schemas_DeleteScheduleRequest,
-  DeleteSdiSourceRequest as Schemas_DeleteSdiSourceRequest,
-  DeleteSdiSourceResponseContent as Schemas_DeleteSdiSourceResponseContent,
-  DeleteSignalMapRequest as Schemas_DeleteSignalMapRequest,
-  DeleteTagsRequest as Schemas_DeleteTagsRequest,
-  DescribeAccountConfigurationRequest as Schemas_DescribeAccountConfigurationRequest,
-  DescribeAccountConfigurationResponseContent as Schemas_DescribeAccountConfigurationResponseContent,
-  DescribeChannelPlacementGroupRequest as Schemas_DescribeChannelPlacementGroupRequest,
-  DescribeChannelPlacementGroupResponseContent as Schemas_DescribeChannelPlacementGroupResponseContent,
-  DescribeChannelRequest as Schemas_DescribeChannelRequest,
-  DescribeChannelResponseContent as Schemas_DescribeChannelResponseContent,
-  DescribeClusterRequest as Schemas_DescribeClusterRequest,
-  DescribeClusterResponseContent as Schemas_DescribeClusterResponseContent,
-  DescribeInputDeviceRequest as Schemas_DescribeInputDeviceRequest,
-  DescribeInputDeviceResponseContent as Schemas_DescribeInputDeviceResponseContent,
-  DescribeInputDeviceThumbnailRequest as Schemas_DescribeInputDeviceThumbnailRequest,
-  DescribeInputDeviceThumbnailResponse as Schemas_DescribeInputDeviceThumbnailResponse,
-  DescribeInputRequest as Schemas_DescribeInputRequest,
-  DescribeInputResponseContent as Schemas_DescribeInputResponseContent,
-  DescribeInputSecurityGroupRequest as Schemas_DescribeInputSecurityGroupRequest,
-  DescribeInputSecurityGroupResponseContent as Schemas_DescribeInputSecurityGroupResponseContent,
-  DescribeMultiplexProgramRequest as Schemas_DescribeMultiplexProgramRequest,
-  DescribeMultiplexProgramResponseContent as Schemas_DescribeMultiplexProgramResponseContent,
-  DescribeMultiplexRequest as Schemas_DescribeMultiplexRequest,
-  DescribeMultiplexResponseContent as Schemas_DescribeMultiplexResponseContent,
-  DescribeNetworkRequest as Schemas_DescribeNetworkRequest,
-  DescribeNetworkResponseContent as Schemas_DescribeNetworkResponseContent,
-  DescribeNodeRequest as Schemas_DescribeNodeRequest,
-  DescribeNodeResponseContent as Schemas_DescribeNodeResponseContent,
-  DescribeOfferingRequest as Schemas_DescribeOfferingRequest,
-  DescribeOfferingResponseContent as Schemas_DescribeOfferingResponseContent,
-  DescribeReservationRequest as Schemas_DescribeReservationRequest,
-  DescribeReservationResponseContent as Schemas_DescribeReservationResponseContent,
-  DescribeScheduleRequest as Schemas_DescribeScheduleRequest,
-  DescribeScheduleResponseContent as Schemas_DescribeScheduleResponseContent,
-  DescribeSdiSourceRequest as Schemas_DescribeSdiSourceRequest,
-  DescribeSdiSourceResponseContent as Schemas_DescribeSdiSourceResponseContent,
-  DescribeThumbnailsRequest as Schemas_DescribeThumbnailsRequest,
-  DescribeThumbnailsResponseContent as Schemas_DescribeThumbnailsResponseContent,
-  ForbiddenException as Schemas_ForbiddenException,
-  GatewayTimeoutException as Schemas_GatewayTimeoutException,
-  GetCloudWatchAlarmTemplateGroupRequest as Schemas_GetCloudWatchAlarmTemplateGroupRequest,
-  GetCloudWatchAlarmTemplateGroupResponseContent as Schemas_GetCloudWatchAlarmTemplateGroupResponseContent,
-  GetCloudWatchAlarmTemplateRequest as Schemas_GetCloudWatchAlarmTemplateRequest,
-  GetCloudWatchAlarmTemplateResponseContent as Schemas_GetCloudWatchAlarmTemplateResponseContent,
-  GetEventBridgeRuleTemplateGroupRequest as Schemas_GetEventBridgeRuleTemplateGroupRequest,
-  GetEventBridgeRuleTemplateGroupResponseContent as Schemas_GetEventBridgeRuleTemplateGroupResponseContent,
-  GetEventBridgeRuleTemplateRequest as Schemas_GetEventBridgeRuleTemplateRequest,
-  GetEventBridgeRuleTemplateResponseContent as Schemas_GetEventBridgeRuleTemplateResponseContent,
-  GetSignalMapRequest as Schemas_GetSignalMapRequest,
-  GetSignalMapResponseContent as Schemas_GetSignalMapResponseContent,
-  InternalServerErrorException as Schemas_InternalServerErrorException,
-  ListAlertsRequest as Schemas_ListAlertsRequest,
-  ListAlertsResponseContent as Schemas_ListAlertsResponseContent,
-  ListChannelPlacementGroupsRequest as Schemas_ListChannelPlacementGroupsRequest,
-  ListChannelPlacementGroupsResponseContent as Schemas_ListChannelPlacementGroupsResponseContent,
-  ListChannelsRequest as Schemas_ListChannelsRequest,
-  ListChannelsResponseContent as Schemas_ListChannelsResponseContent,
-  ListCloudWatchAlarmTemplateGroupsRequest as Schemas_ListCloudWatchAlarmTemplateGroupsRequest,
-  ListCloudWatchAlarmTemplateGroupsResponseContent as Schemas_ListCloudWatchAlarmTemplateGroupsResponseContent,
-  ListCloudWatchAlarmTemplatesRequest as Schemas_ListCloudWatchAlarmTemplatesRequest,
-  ListCloudWatchAlarmTemplatesResponseContent as Schemas_ListCloudWatchAlarmTemplatesResponseContent,
-  ListClusterAlertsRequest as Schemas_ListClusterAlertsRequest,
-  ListClusterAlertsResponseContent as Schemas_ListClusterAlertsResponseContent,
-  ListClustersRequest as Schemas_ListClustersRequest,
-  ListClustersResponseContent as Schemas_ListClustersResponseContent,
-  ListEventBridgeRuleTemplateGroupsRequest as Schemas_ListEventBridgeRuleTemplateGroupsRequest,
-  ListEventBridgeRuleTemplateGroupsResponseContent as Schemas_ListEventBridgeRuleTemplateGroupsResponseContent,
-  ListEventBridgeRuleTemplatesRequest as Schemas_ListEventBridgeRuleTemplatesRequest,
-  ListEventBridgeRuleTemplatesResponseContent as Schemas_ListEventBridgeRuleTemplatesResponseContent,
-  ListInputDevicesRequest as Schemas_ListInputDevicesRequest,
-  ListInputDevicesResponseContent as Schemas_ListInputDevicesResponseContent,
-  ListInputDeviceTransfersRequest as Schemas_ListInputDeviceTransfersRequest,
-  ListInputDeviceTransfersResponseContent as Schemas_ListInputDeviceTransfersResponseContent,
-  ListInputSecurityGroupsRequest as Schemas_ListInputSecurityGroupsRequest,
-  ListInputSecurityGroupsResponseContent as Schemas_ListInputSecurityGroupsResponseContent,
-  ListInputsRequest as Schemas_ListInputsRequest,
-  ListInputsResponseContent as Schemas_ListInputsResponseContent,
-  ListMultiplexAlertsRequest as Schemas_ListMultiplexAlertsRequest,
-  ListMultiplexAlertsResponseContent as Schemas_ListMultiplexAlertsResponseContent,
-  ListMultiplexesRequest as Schemas_ListMultiplexesRequest,
-  ListMultiplexesResponseContent as Schemas_ListMultiplexesResponseContent,
-  ListMultiplexProgramsRequest as Schemas_ListMultiplexProgramsRequest,
-  ListMultiplexProgramsResponseContent as Schemas_ListMultiplexProgramsResponseContent,
-  ListNetworksRequest as Schemas_ListNetworksRequest,
-  ListNetworksResponseContent as Schemas_ListNetworksResponseContent,
-  ListNodesRequest as Schemas_ListNodesRequest,
-  ListNodesResponseContent as Schemas_ListNodesResponseContent,
-  ListOfferingsRequest as Schemas_ListOfferingsRequest,
-  ListOfferingsResponseContent as Schemas_ListOfferingsResponseContent,
-  ListReservationsRequest as Schemas_ListReservationsRequest,
-  ListReservationsResponseContent as Schemas_ListReservationsResponseContent,
-  ListSdiSourcesRequest as Schemas_ListSdiSourcesRequest,
-  ListSdiSourcesResponseContent as Schemas_ListSdiSourcesResponseContent,
-  ListSignalMapsRequest as Schemas_ListSignalMapsRequest,
-  ListSignalMapsResponseContent as Schemas_ListSignalMapsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListVersionsRequest as Schemas_ListVersionsRequest,
-  ListVersionsResponseContent as Schemas_ListVersionsResponseContent,
-  NotFoundException as Schemas_NotFoundException,
-  PurchaseOfferingRequest as Schemas_PurchaseOfferingRequest,
-  PurchaseOfferingResponseContent as Schemas_PurchaseOfferingResponseContent,
-  RebootInputDeviceRequest as Schemas_RebootInputDeviceRequest,
-  RejectInputDeviceTransferRequest as Schemas_RejectInputDeviceTransferRequest,
-  RestartChannelPipelinesRequest as Schemas_RestartChannelPipelinesRequest,
-  RestartChannelPipelinesResponseContent as Schemas_RestartChannelPipelinesResponseContent,
-  StartChannelRequest as Schemas_StartChannelRequest,
-  StartChannelResponseContent as Schemas_StartChannelResponseContent,
-  StartDeleteMonitorDeploymentRequest as Schemas_StartDeleteMonitorDeploymentRequest,
-  StartDeleteMonitorDeploymentResponseContent as Schemas_StartDeleteMonitorDeploymentResponseContent,
-  StartInputDeviceMaintenanceWindowRequest as Schemas_StartInputDeviceMaintenanceWindowRequest,
-  StartInputDeviceRequest as Schemas_StartInputDeviceRequest,
-  StartMonitorDeploymentRequest as Schemas_StartMonitorDeploymentRequest,
-  StartMonitorDeploymentResponseContent as Schemas_StartMonitorDeploymentResponseContent,
-  StartMultiplexRequest as Schemas_StartMultiplexRequest,
-  StartMultiplexResponseContent as Schemas_StartMultiplexResponseContent,
-  StartUpdateSignalMapRequest as Schemas_StartUpdateSignalMapRequest,
-  StartUpdateSignalMapResponseContent as Schemas_StartUpdateSignalMapResponseContent,
-  StopChannelRequest as Schemas_StopChannelRequest,
-  StopChannelResponseContent as Schemas_StopChannelResponseContent,
-  StopInputDeviceRequest as Schemas_StopInputDeviceRequest,
-  StopMultiplexRequest as Schemas_StopMultiplexRequest,
-  StopMultiplexResponseContent as Schemas_StopMultiplexResponseContent,
-  TooManyRequestsException as Schemas_TooManyRequestsException,
-  TransferInputDeviceRequest as Schemas_TransferInputDeviceRequest,
-  UnprocessableEntityException as Schemas_UnprocessableEntityException,
-  UpdateAccountConfigurationRequest as Schemas_UpdateAccountConfigurationRequest,
-  UpdateAccountConfigurationResponseContent as Schemas_UpdateAccountConfigurationResponseContent,
-  UpdateChannelClassRequest as Schemas_UpdateChannelClassRequest,
-  UpdateChannelClassResponseContent as Schemas_UpdateChannelClassResponseContent,
-  UpdateChannelPlacementGroupRequest as Schemas_UpdateChannelPlacementGroupRequest,
-  UpdateChannelPlacementGroupResponseContent as Schemas_UpdateChannelPlacementGroupResponseContent,
-  UpdateChannelRequest as Schemas_UpdateChannelRequest,
-  UpdateChannelResponseContent as Schemas_UpdateChannelResponseContent,
-  UpdateCloudWatchAlarmTemplateGroupRequest as Schemas_UpdateCloudWatchAlarmTemplateGroupRequest,
-  UpdateCloudWatchAlarmTemplateGroupResponseContent as Schemas_UpdateCloudWatchAlarmTemplateGroupResponseContent,
-  UpdateCloudWatchAlarmTemplateRequest as Schemas_UpdateCloudWatchAlarmTemplateRequest,
-  UpdateCloudWatchAlarmTemplateResponseContent as Schemas_UpdateCloudWatchAlarmTemplateResponseContent,
-  UpdateClusterRequest as Schemas_UpdateClusterRequest,
-  UpdateClusterResponseContent as Schemas_UpdateClusterResponseContent,
-  UpdateEventBridgeRuleTemplateGroupRequest as Schemas_UpdateEventBridgeRuleTemplateGroupRequest,
-  UpdateEventBridgeRuleTemplateGroupResponseContent as Schemas_UpdateEventBridgeRuleTemplateGroupResponseContent,
-  UpdateEventBridgeRuleTemplateRequest as Schemas_UpdateEventBridgeRuleTemplateRequest,
-  UpdateEventBridgeRuleTemplateResponseContent as Schemas_UpdateEventBridgeRuleTemplateResponseContent,
-  UpdateInputDeviceRequest as Schemas_UpdateInputDeviceRequest,
-  UpdateInputDeviceResponseContent as Schemas_UpdateInputDeviceResponseContent,
-  UpdateInputRequest as Schemas_UpdateInputRequest,
-  UpdateInputResponseContent as Schemas_UpdateInputResponseContent,
-  UpdateInputSecurityGroupRequest as Schemas_UpdateInputSecurityGroupRequest,
-  UpdateInputSecurityGroupResponseContent as Schemas_UpdateInputSecurityGroupResponseContent,
-  UpdateMultiplexProgramRequest as Schemas_UpdateMultiplexProgramRequest,
-  UpdateMultiplexProgramResponseContent as Schemas_UpdateMultiplexProgramResponseContent,
-  UpdateMultiplexRequest as Schemas_UpdateMultiplexRequest,
-  UpdateMultiplexResponseContent as Schemas_UpdateMultiplexResponseContent,
-  UpdateNetworkRequest as Schemas_UpdateNetworkRequest,
-  UpdateNetworkResponseContent as Schemas_UpdateNetworkResponseContent,
-  UpdateNodeRequest as Schemas_UpdateNodeRequest,
-  UpdateNodeResponseContent as Schemas_UpdateNodeResponseContent,
-  UpdateNodeStateRequest as Schemas_UpdateNodeStateRequest,
-  UpdateNodeStateResponseContent as Schemas_UpdateNodeStateResponseContent,
-  UpdateReservationRequest as Schemas_UpdateReservationRequest,
-  UpdateReservationResponseContent as Schemas_UpdateReservationResponseContent,
-  UpdateSdiSourceRequest as Schemas_UpdateSdiSourceRequest,
-  UpdateSdiSourceResponseContent as Schemas_UpdateSdiSourceResponseContent,
+  AcceptInputDeviceTransferRequest,
+  BadGatewayException,
+  BadRequestException,
+  BatchDeleteRequest,
+  BatchDeleteResponseContent,
+  BatchStartRequest,
+  BatchStartResponseContent,
+  BatchStopRequest,
+  BatchStopResponseContent,
+  BatchUpdateScheduleRequest,
+  BatchUpdateScheduleResponseContent,
+  CancelInputDeviceTransferRequest,
+  ClaimDeviceRequest,
+  ConflictException,
+  CreateChannelPlacementGroupRequest,
+  CreateChannelPlacementGroupResponseContent,
+  CreateChannelRequest,
+  CreateChannelResponseContent,
+  CreateCloudWatchAlarmTemplateGroupRequest,
+  CreateCloudWatchAlarmTemplateGroupResponseContent,
+  CreateCloudWatchAlarmTemplateRequest,
+  CreateCloudWatchAlarmTemplateResponseContent,
+  CreateClusterRequest,
+  CreateClusterResponseContent,
+  CreateEventBridgeRuleTemplateGroupRequest,
+  CreateEventBridgeRuleTemplateGroupResponseContent,
+  CreateEventBridgeRuleTemplateRequest,
+  CreateEventBridgeRuleTemplateResponseContent,
+  CreateInputRequest,
+  CreateInputResponseContent,
+  CreateInputSecurityGroupRequest,
+  CreateInputSecurityGroupResponseContent,
+  CreateMultiplexProgramRequest,
+  CreateMultiplexProgramResponseContent,
+  CreateMultiplexRequest,
+  CreateMultiplexResponseContent,
+  CreateNetworkRequest,
+  CreateNetworkResponseContent,
+  CreateNodeRegistrationScriptRequest,
+  CreateNodeRegistrationScriptResponseContent,
+  CreateNodeRequest,
+  CreateNodeResponseContent,
+  CreatePartnerInputRequest,
+  CreatePartnerInputResponseContent,
+  CreateSdiSourceRequest,
+  CreateSdiSourceResponseContent,
+  CreateSignalMapRequest,
+  CreateSignalMapResponseContent,
+  CreateTagsRequest,
+  DeleteChannelPlacementGroupRequest,
+  DeleteChannelPlacementGroupResponseContent,
+  DeleteChannelRequest,
+  DeleteChannelResponseContent,
+  DeleteCloudWatchAlarmTemplateGroupRequest,
+  DeleteCloudWatchAlarmTemplateRequest,
+  DeleteClusterRequest,
+  DeleteClusterResponseContent,
+  DeleteEventBridgeRuleTemplateGroupRequest,
+  DeleteEventBridgeRuleTemplateRequest,
+  DeleteInputRequest,
+  DeleteInputSecurityGroupRequest,
+  DeleteMultiplexProgramRequest,
+  DeleteMultiplexProgramResponseContent,
+  DeleteMultiplexRequest,
+  DeleteMultiplexResponseContent,
+  DeleteNetworkRequest,
+  DeleteNetworkResponseContent,
+  DeleteNodeRequest,
+  DeleteNodeResponseContent,
+  DeleteReservationRequest,
+  DeleteReservationResponseContent,
+  DeleteScheduleRequest,
+  DeleteSdiSourceRequest,
+  DeleteSdiSourceResponseContent,
+  DeleteSignalMapRequest,
+  DeleteTagsRequest,
+  DescribeAccountConfigurationRequest,
+  DescribeAccountConfigurationResponseContent,
+  DescribeChannelPlacementGroupRequest,
+  DescribeChannelPlacementGroupResponseContent,
+  DescribeChannelRequest,
+  DescribeChannelResponseContent,
+  DescribeClusterRequest,
+  DescribeClusterResponseContent,
+  DescribeInputDeviceRequest,
+  DescribeInputDeviceResponseContent,
+  DescribeInputDeviceThumbnailRequest,
+  DescribeInputDeviceThumbnailResponse,
+  DescribeInputRequest,
+  DescribeInputResponseContent,
+  DescribeInputSecurityGroupRequest,
+  DescribeInputSecurityGroupResponseContent,
+  DescribeMultiplexProgramRequest,
+  DescribeMultiplexProgramResponseContent,
+  DescribeMultiplexRequest,
+  DescribeMultiplexResponseContent,
+  DescribeNetworkRequest,
+  DescribeNetworkResponseContent,
+  DescribeNodeRequest,
+  DescribeNodeResponseContent,
+  DescribeOfferingRequest,
+  DescribeOfferingResponseContent,
+  DescribeReservationRequest,
+  DescribeReservationResponseContent,
+  DescribeScheduleRequest,
+  DescribeScheduleResponseContent,
+  DescribeSdiSourceRequest,
+  DescribeSdiSourceResponseContent,
+  DescribeThumbnailsRequest,
+  DescribeThumbnailsResponseContent,
+  ForbiddenException,
+  GatewayTimeoutException,
+  GetCloudWatchAlarmTemplateGroupRequest,
+  GetCloudWatchAlarmTemplateGroupResponseContent,
+  GetCloudWatchAlarmTemplateRequest,
+  GetCloudWatchAlarmTemplateResponseContent,
+  GetEventBridgeRuleTemplateGroupRequest,
+  GetEventBridgeRuleTemplateGroupResponseContent,
+  GetEventBridgeRuleTemplateRequest,
+  GetEventBridgeRuleTemplateResponseContent,
+  GetSignalMapRequest,
+  GetSignalMapResponseContent,
+  InternalServerErrorException,
+  ListAlertsRequest,
+  ListAlertsResponseContent,
+  ListChannelPlacementGroupsRequest,
+  ListChannelPlacementGroupsResponseContent,
+  ListChannelsRequest,
+  ListChannelsResponseContent,
+  ListCloudWatchAlarmTemplateGroupsRequest,
+  ListCloudWatchAlarmTemplateGroupsResponseContent,
+  ListCloudWatchAlarmTemplatesRequest,
+  ListCloudWatchAlarmTemplatesResponseContent,
+  ListClusterAlertsRequest,
+  ListClusterAlertsResponseContent,
+  ListClustersRequest,
+  ListClustersResponseContent,
+  ListEventBridgeRuleTemplateGroupsRequest,
+  ListEventBridgeRuleTemplateGroupsResponseContent,
+  ListEventBridgeRuleTemplatesRequest,
+  ListEventBridgeRuleTemplatesResponseContent,
+  ListInputDevicesRequest,
+  ListInputDevicesResponseContent,
+  ListInputDeviceTransfersRequest,
+  ListInputDeviceTransfersResponseContent,
+  ListInputSecurityGroupsRequest,
+  ListInputSecurityGroupsResponseContent,
+  ListInputsRequest,
+  ListInputsResponseContent,
+  ListMultiplexAlertsRequest,
+  ListMultiplexAlertsResponseContent,
+  ListMultiplexesRequest,
+  ListMultiplexesResponseContent,
+  ListMultiplexProgramsRequest,
+  ListMultiplexProgramsResponseContent,
+  ListNetworksRequest,
+  ListNetworksResponseContent,
+  ListNodesRequest,
+  ListNodesResponseContent,
+  ListOfferingsRequest,
+  ListOfferingsResponseContent,
+  ListReservationsRequest,
+  ListReservationsResponseContent,
+  ListSdiSourcesRequest,
+  ListSdiSourcesResponseContent,
+  ListSignalMapsRequest,
+  ListSignalMapsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListVersionsRequest,
+  ListVersionsResponseContent,
+  NotFoundException,
+  PurchaseOfferingRequest,
+  PurchaseOfferingResponseContent,
+  RebootInputDeviceRequest,
+  RejectInputDeviceTransferRequest,
+  RestartChannelPipelinesRequest,
+  RestartChannelPipelinesResponseContent,
+  StartChannelRequest,
+  StartChannelResponseContent,
+  StartDeleteMonitorDeploymentRequest,
+  StartDeleteMonitorDeploymentResponseContent,
+  StartInputDeviceMaintenanceWindowRequest,
+  StartInputDeviceRequest,
+  StartMonitorDeploymentRequest,
+  StartMonitorDeploymentResponseContent,
+  StartMultiplexRequest,
+  StartMultiplexResponseContent,
+  StartUpdateSignalMapRequest,
+  StartUpdateSignalMapResponseContent,
+  StopChannelRequest,
+  StopChannelResponseContent,
+  StopInputDeviceRequest,
+  StopMultiplexRequest,
+  StopMultiplexResponseContent,
+  TooManyRequestsException,
+  TransferInputDeviceRequest,
+  UnprocessableEntityException,
+  UpdateAccountConfigurationRequest,
+  UpdateAccountConfigurationResponseContent,
+  UpdateChannelClassRequest,
+  UpdateChannelClassResponseContent,
+  UpdateChannelPlacementGroupRequest,
+  UpdateChannelPlacementGroupResponseContent,
+  UpdateChannelRequest,
+  UpdateChannelResponseContent,
+  UpdateCloudWatchAlarmTemplateGroupRequest,
+  UpdateCloudWatchAlarmTemplateGroupResponseContent,
+  UpdateCloudWatchAlarmTemplateRequest,
+  UpdateCloudWatchAlarmTemplateResponseContent,
+  UpdateClusterRequest,
+  UpdateClusterResponseContent,
+  UpdateEventBridgeRuleTemplateGroupRequest,
+  UpdateEventBridgeRuleTemplateGroupResponseContent,
+  UpdateEventBridgeRuleTemplateRequest,
+  UpdateEventBridgeRuleTemplateResponseContent,
+  UpdateInputDeviceRequest,
+  UpdateInputDeviceResponseContent,
+  UpdateInputRequest,
+  UpdateInputResponseContent,
+  UpdateInputSecurityGroupRequest,
+  UpdateInputSecurityGroupResponseContent,
+  UpdateMultiplexProgramRequest,
+  UpdateMultiplexProgramResponseContent,
+  UpdateMultiplexRequest,
+  UpdateMultiplexResponseContent,
+  UpdateNetworkRequest,
+  UpdateNetworkResponseContent,
+  UpdateNodeRequest,
+  UpdateNodeResponseContent,
+  UpdateNodeStateRequest,
+  UpdateNodeStateResponseContent,
+  UpdateReservationRequest,
+  UpdateReservationResponseContent,
+  UpdateSdiSourceRequest,
+  UpdateSdiSourceResponseContent,
 } from "./schemas.js";
 
 export const mediaLiveService: AwsServiceDefinition = {
@@ -387,55 +381,55 @@ export const mediaLiveService: AwsServiceDefinition = {
 const mediaLiveErrorBadGatewayException = {
   name: "BadGatewayException",
   retryable: null,
-  schema: Schemas_BadGatewayException,
+  schema: BadGatewayException,
 };
 
 const mediaLiveErrorBadRequestException = {
   name: "BadRequestException",
   retryable: null,
-  schema: Schemas_BadRequestException,
+  schema: BadRequestException,
 };
 
 const mediaLiveErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const mediaLiveErrorForbiddenException = {
   name: "ForbiddenException",
   retryable: null,
-  schema: Schemas_ForbiddenException,
+  schema: ForbiddenException,
 };
 
 const mediaLiveErrorGatewayTimeoutException = {
   name: "GatewayTimeoutException",
   retryable: null,
-  schema: Schemas_GatewayTimeoutException,
+  schema: GatewayTimeoutException,
 };
 
 const mediaLiveErrorInternalServerErrorException = {
   name: "InternalServerErrorException",
   retryable: null,
-  schema: Schemas_InternalServerErrorException,
+  schema: InternalServerErrorException,
 };
 
 const mediaLiveErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas_NotFoundException,
+  schema: NotFoundException,
 };
 
 const mediaLiveErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas_TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const mediaLiveErrorUnprocessableEntityException = {
   name: "UnprocessableEntityException",
   retryable: null,
-  schema: Schemas_UnprocessableEntityException,
+  schema: UnprocessableEntityException,
 };
 
 const acceptInputDeviceTransferOperation = () =>
@@ -447,12 +441,12 @@ const acceptInputDeviceTransferOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AcceptInputDeviceTransferRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
+      params: AcceptInputDeviceTransferRequest.mapFields(
+        pick(["InputDeviceId"]),
       ),
     },
-    input: Schemas_AcceptInputDeviceTransferRequest,
-    output: HttpApiSchema_Empty(200),
+    input: AcceptInputDeviceTransferRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -475,8 +469,8 @@ const batchDeleteOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchDeleteRequest.mapFields(
-        FxStruct_pick([
+      payload: BatchDeleteRequest.mapFields(
+        pick([
           "inputIds",
           "inputSecurityGroupIds",
           "multiplexIds",
@@ -484,8 +478,8 @@ const batchDeleteOperation = () =>
         ]),
       ),
     },
-    input: Schemas_BatchDeleteRequest,
-    output: Schemas_BatchDeleteResponseContent,
+    input: BatchDeleteRequest,
+    output: BatchDeleteResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -507,12 +501,12 @@ const batchStartOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchStartRequest.mapFields(
-        FxStruct_pick(["multiplexIds", "channelIds"]),
+      payload: BatchStartRequest.mapFields(
+        pick(["multiplexIds", "channelIds"]),
       ),
     },
-    input: Schemas_BatchStartRequest,
-    output: Schemas_BatchStartResponseContent,
+    input: BatchStartRequest,
+    output: BatchStartResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -534,12 +528,10 @@ const batchStopOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchStopRequest.mapFields(
-        FxStruct_pick(["multiplexIds", "channelIds"]),
-      ),
+      payload: BatchStopRequest.mapFields(pick(["multiplexIds", "channelIds"])),
     },
-    input: Schemas_BatchStopRequest,
-    output: Schemas_BatchStopResponseContent,
+    input: BatchStopRequest,
+    output: BatchStopResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -561,15 +553,13 @@ const batchUpdateScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchUpdateScheduleRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
-      payload: Schemas_BatchUpdateScheduleRequest.mapFields(
-        FxStruct_pick(["creates", "deletes"]),
+      params: BatchUpdateScheduleRequest.mapFields(pick(["ChannelId"])),
+      payload: BatchUpdateScheduleRequest.mapFields(
+        pick(["creates", "deletes"]),
       ),
     },
-    input: Schemas_BatchUpdateScheduleRequest,
-    output: Schemas_BatchUpdateScheduleResponseContent,
+    input: BatchUpdateScheduleRequest,
+    output: BatchUpdateScheduleResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -591,12 +581,12 @@ const cancelInputDeviceTransferOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelInputDeviceTransferRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
+      params: CancelInputDeviceTransferRequest.mapFields(
+        pick(["InputDeviceId"]),
       ),
     },
-    input: Schemas_CancelInputDeviceTransferRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CancelInputDeviceTransferRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -619,10 +609,10 @@ const claimDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ClaimDeviceRequest.mapFields(FxStruct_pick(["id"])),
+      payload: ClaimDeviceRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_ClaimDeviceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: ClaimDeviceRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -645,8 +635,8 @@ const createChannelOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateChannelRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateChannelRequest.mapFields(
+        pick([
           "inputAttachments",
           "inputSpecification",
           "channelSecurityGroups",
@@ -656,6 +646,7 @@ const createChannelOperation = () =>
           "channelEngineVersion",
           "dryRun",
           "maintenance",
+          "jpegXsInputSpecification",
           "logLevel",
           "roleArn",
           "name",
@@ -670,8 +661,8 @@ const createChannelOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateChannelRequest,
-    output: Schemas_CreateChannelResponseContent,
+    input: CreateChannelRequest,
+    output: CreateChannelResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -694,15 +685,13 @@ const createChannelPlacementGroupOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateChannelPlacementGroupRequest.mapFields(
-        FxStruct_pick(["ClusterId"]),
-      ),
-      payload: Schemas_CreateChannelPlacementGroupRequest.mapFields(
-        FxStruct_pick(["requestId", "nodes", "tags", "name"]),
+      params: CreateChannelPlacementGroupRequest.mapFields(pick(["ClusterId"])),
+      payload: CreateChannelPlacementGroupRequest.mapFields(
+        pick(["requestId", "nodes", "tags", "name"]),
       ),
     },
-    input: Schemas_CreateChannelPlacementGroupRequest,
-    output: Schemas_CreateChannelPlacementGroupResponseContent,
+    input: CreateChannelPlacementGroupRequest,
+    output: CreateChannelPlacementGroupResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -724,8 +713,8 @@ const createCloudWatchAlarmTemplateOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateCloudWatchAlarmTemplateRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateCloudWatchAlarmTemplateRequest.mapFields(
+        pick([
           "targetResourceType",
           "comparisonOperator",
           "treatMissingData",
@@ -743,8 +732,8 @@ const createCloudWatchAlarmTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateCloudWatchAlarmTemplateRequest,
-    output: Schemas_CreateCloudWatchAlarmTemplateResponseContent,
+    input: CreateCloudWatchAlarmTemplateRequest,
+    output: CreateCloudWatchAlarmTemplateResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -765,12 +754,12 @@ const createCloudWatchAlarmTemplateGroupOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateCloudWatchAlarmTemplateGroupRequest.mapFields(
-        FxStruct_pick(["description", "requestId", "tags", "name"]),
+      payload: CreateCloudWatchAlarmTemplateGroupRequest.mapFields(
+        pick(["description", "requestId", "tags", "name"]),
       ),
     },
-    input: Schemas_CreateCloudWatchAlarmTemplateGroupRequest,
-    output: Schemas_CreateCloudWatchAlarmTemplateGroupResponseContent,
+    input: CreateCloudWatchAlarmTemplateGroupRequest,
+    output: CreateCloudWatchAlarmTemplateGroupResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -791,8 +780,8 @@ const createClusterOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateClusterRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateClusterRequest.mapFields(
+        pick([
           "networkSettings",
           "instanceRoleArn",
           "requestId",
@@ -802,8 +791,8 @@ const createClusterOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateClusterRequest,
-    output: Schemas_CreateClusterResponseContent,
+    input: CreateClusterRequest,
+    output: CreateClusterResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -825,8 +814,8 @@ const createEventBridgeRuleTemplateOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateEventBridgeRuleTemplateRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateEventBridgeRuleTemplateRequest.mapFields(
+        pick([
           "description",
           "requestId",
           "eventTargets",
@@ -837,8 +826,8 @@ const createEventBridgeRuleTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateEventBridgeRuleTemplateRequest,
-    output: Schemas_CreateEventBridgeRuleTemplateResponseContent,
+    input: CreateEventBridgeRuleTemplateRequest,
+    output: CreateEventBridgeRuleTemplateResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -859,12 +848,12 @@ const createEventBridgeRuleTemplateGroupOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateEventBridgeRuleTemplateGroupRequest.mapFields(
-        FxStruct_pick(["description", "requestId", "tags", "name"]),
+      payload: CreateEventBridgeRuleTemplateGroupRequest.mapFields(
+        pick(["description", "requestId", "tags", "name"]),
       ),
     },
-    input: Schemas_CreateEventBridgeRuleTemplateGroupRequest,
-    output: Schemas_CreateEventBridgeRuleTemplateGroupResponseContent,
+    input: CreateEventBridgeRuleTemplateGroupRequest,
+    output: CreateEventBridgeRuleTemplateGroupResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -885,8 +874,8 @@ const createInputOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateInputRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateInputRequest.mapFields(
+        pick([
           "srtSettings",
           "inputNetworkLocation",
           "requestId",
@@ -907,8 +896,8 @@ const createInputOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateInputRequest,
-    output: Schemas_CreateInputResponseContent,
+    input: CreateInputRequest,
+    output: CreateInputResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -928,12 +917,12 @@ const createInputSecurityGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateInputSecurityGroupRequest.mapFields(
-        FxStruct_pick(["whitelistRules", "tags"]),
+      payload: CreateInputSecurityGroupRequest.mapFields(
+        pick(["whitelistRules", "tags"]),
       ),
     },
-    input: Schemas_CreateInputSecurityGroupRequest,
-    output: Schemas_CreateInputSecurityGroupResponseContent,
+    input: CreateInputSecurityGroupRequest,
+    output: CreateInputSecurityGroupResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -954,8 +943,8 @@ const createMultiplexOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateMultiplexRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateMultiplexRequest.mapFields(
+        pick([
           "requestId",
           "multiplexSettings",
           "availabilityZones",
@@ -964,8 +953,8 @@ const createMultiplexOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateMultiplexRequest,
-    output: Schemas_CreateMultiplexResponseContent,
+    input: CreateMultiplexRequest,
+    output: CreateMultiplexResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -988,15 +977,13 @@ const createMultiplexProgramOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateMultiplexProgramRequest.mapFields(
-        FxStruct_pick(["MultiplexId"]),
-      ),
-      payload: Schemas_CreateMultiplexProgramRequest.mapFields(
-        FxStruct_pick(["requestId", "multiplexProgramSettings", "programName"]),
+      params: CreateMultiplexProgramRequest.mapFields(pick(["MultiplexId"])),
+      payload: CreateMultiplexProgramRequest.mapFields(
+        pick(["requestId", "multiplexProgramSettings", "programName"]),
       ),
     },
-    input: Schemas_CreateMultiplexProgramRequest,
-    output: Schemas_CreateMultiplexProgramResponseContent,
+    input: CreateMultiplexProgramRequest,
+    output: CreateMultiplexProgramResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1019,12 +1006,12 @@ const createNetworkOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateNetworkRequest.mapFields(
-        FxStruct_pick(["ipPools", "requestId", "routes", "tags", "name"]),
+      payload: CreateNetworkRequest.mapFields(
+        pick(["ipPools", "requestId", "routes", "tags", "name"]),
       ),
     },
-    input: Schemas_CreateNetworkRequest,
-    output: Schemas_CreateNetworkResponseContent,
+    input: CreateNetworkRequest,
+    output: CreateNetworkResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1046,19 +1033,13 @@ const createNodeOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateNodeRequest.mapFields(FxStruct_pick(["ClusterId"])),
-      payload: Schemas_CreateNodeRequest.mapFields(
-        FxStruct_pick([
-          "role",
-          "nodeInterfaceMappings",
-          "requestId",
-          "tags",
-          "name",
-        ]),
+      params: CreateNodeRequest.mapFields(pick(["ClusterId"])),
+      payload: CreateNodeRequest.mapFields(
+        pick(["role", "nodeInterfaceMappings", "requestId", "tags", "name"]),
       ),
     },
-    input: Schemas_CreateNodeRequest,
-    output: Schemas_CreateNodeResponseContent,
+    input: CreateNodeRequest,
+    output: CreateNodeResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1080,21 +1061,15 @@ const createNodeRegistrationScriptOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateNodeRegistrationScriptRequest.mapFields(
-        FxStruct_pick(["ClusterId"]),
+      params: CreateNodeRegistrationScriptRequest.mapFields(
+        pick(["ClusterId"]),
       ),
-      payload: Schemas_CreateNodeRegistrationScriptRequest.mapFields(
-        FxStruct_pick([
-          "role",
-          "nodeInterfaceMappings",
-          "requestId",
-          "id",
-          "name",
-        ]),
+      payload: CreateNodeRegistrationScriptRequest.mapFields(
+        pick(["role", "nodeInterfaceMappings", "requestId", "id", "name"]),
       ),
     },
-    input: Schemas_CreateNodeRegistrationScriptRequest,
-    output: Schemas_CreateNodeRegistrationScriptResponseContent,
+    input: CreateNodeRegistrationScriptRequest,
+    output: CreateNodeRegistrationScriptResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1116,15 +1091,11 @@ const createPartnerInputOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreatePartnerInputRequest.mapFields(
-        FxStruct_pick(["InputId"]),
-      ),
-      payload: Schemas_CreatePartnerInputRequest.mapFields(
-        FxStruct_pick(["requestId", "tags"]),
-      ),
+      params: CreatePartnerInputRequest.mapFields(pick(["InputId"])),
+      payload: CreatePartnerInputRequest.mapFields(pick(["requestId", "tags"])),
     },
-    input: Schemas_CreatePartnerInputRequest,
-    output: Schemas_CreatePartnerInputResponseContent,
+    input: CreatePartnerInputRequest,
+    output: CreatePartnerInputResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1145,12 +1116,12 @@ const createSdiSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateSdiSourceRequest.mapFields(
-        FxStruct_pick(["type", "requestId", "mode", "tags", "name"]),
+      payload: CreateSdiSourceRequest.mapFields(
+        pick(["type", "requestId", "mode", "tags", "name"]),
       ),
     },
-    input: Schemas_CreateSdiSourceRequest,
-    output: Schemas_CreateSdiSourceResponseContent,
+    input: CreateSdiSourceRequest,
+    output: CreateSdiSourceResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1172,8 +1143,8 @@ const createSignalMapOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateSignalMapRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateSignalMapRequest.mapFields(
+        pick([
           "description",
           "requestId",
           "eventBridgeRuleTemplateGroupIdentifiers",
@@ -1184,8 +1155,8 @@ const createSignalMapOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateSignalMapRequest,
-    output: Schemas_CreateSignalMapResponseContent,
+    input: CreateSignalMapRequest,
+    output: CreateSignalMapResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -1205,13 +1176,11 @@ const createTagsOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_CreateTagsRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_CreateTagsRequest.mapFields(FxStruct_pick(["tags"])),
+      params: CreateTagsRequest.mapFields(pick(["ResourceArn"])),
+      payload: CreateTagsRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_CreateTagsRequest,
-    output: HttpApiSchema_Empty(204),
+    input: CreateTagsRequest,
+    output: Empty(204),
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -1229,12 +1198,10 @@ const deleteChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteChannelRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
+      params: DeleteChannelRequest.mapFields(pick(["ChannelId"])),
     },
-    input: Schemas_DeleteChannelRequest,
-    output: Schemas_DeleteChannelResponseContent,
+    input: DeleteChannelRequest,
+    output: DeleteChannelResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1256,12 +1223,12 @@ const deleteChannelPlacementGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteChannelPlacementGroupRequest.mapFields(
-        FxStruct_pick(["ChannelPlacementGroupId", "ClusterId"]),
+      params: DeleteChannelPlacementGroupRequest.mapFields(
+        pick(["ChannelPlacementGroupId", "ClusterId"]),
       ),
     },
-    input: Schemas_DeleteChannelPlacementGroupRequest,
-    output: Schemas_DeleteChannelPlacementGroupResponseContent,
+    input: DeleteChannelPlacementGroupRequest,
+    output: DeleteChannelPlacementGroupResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1283,12 +1250,12 @@ const deleteCloudWatchAlarmTemplateOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteCloudWatchAlarmTemplateRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: DeleteCloudWatchAlarmTemplateRequest.mapFields(
+        pick(["Identifier"]),
       ),
     },
-    input: Schemas_DeleteCloudWatchAlarmTemplateRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteCloudWatchAlarmTemplateRequest,
+    output: Empty(204),
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -1308,12 +1275,12 @@ const deleteCloudWatchAlarmTemplateGroupOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteCloudWatchAlarmTemplateGroupRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: DeleteCloudWatchAlarmTemplateGroupRequest.mapFields(
+        pick(["Identifier"]),
       ),
     },
-    input: Schemas_DeleteCloudWatchAlarmTemplateGroupRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteCloudWatchAlarmTemplateGroupRequest,
+    output: Empty(204),
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -1333,12 +1300,10 @@ const deleteClusterOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteClusterRequest.mapFields(
-        FxStruct_pick(["ClusterId"]),
-      ),
+      params: DeleteClusterRequest.mapFields(pick(["ClusterId"])),
     },
-    input: Schemas_DeleteClusterRequest,
-    output: Schemas_DeleteClusterResponseContent,
+    input: DeleteClusterRequest,
+    output: DeleteClusterResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1360,12 +1325,12 @@ const deleteEventBridgeRuleTemplateOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteEventBridgeRuleTemplateRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: DeleteEventBridgeRuleTemplateRequest.mapFields(
+        pick(["Identifier"]),
       ),
     },
-    input: Schemas_DeleteEventBridgeRuleTemplateRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteEventBridgeRuleTemplateRequest,
+    output: Empty(204),
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -1385,12 +1350,12 @@ const deleteEventBridgeRuleTemplateGroupOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteEventBridgeRuleTemplateGroupRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: DeleteEventBridgeRuleTemplateGroupRequest.mapFields(
+        pick(["Identifier"]),
       ),
     },
-    input: Schemas_DeleteEventBridgeRuleTemplateGroupRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteEventBridgeRuleTemplateGroupRequest,
+    output: Empty(204),
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -1410,10 +1375,10 @@ const deleteInputOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteInputRequest.mapFields(FxStruct_pick(["InputId"])),
+      params: DeleteInputRequest.mapFields(pick(["InputId"])),
     },
-    input: Schemas_DeleteInputRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteInputRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1435,12 +1400,12 @@ const deleteInputSecurityGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteInputSecurityGroupRequest.mapFields(
-        FxStruct_pick(["InputSecurityGroupId"]),
+      params: DeleteInputSecurityGroupRequest.mapFields(
+        pick(["InputSecurityGroupId"]),
       ),
     },
-    input: Schemas_DeleteInputSecurityGroupRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteInputSecurityGroupRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1461,12 +1426,10 @@ const deleteMultiplexOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteMultiplexRequest.mapFields(
-        FxStruct_pick(["MultiplexId"]),
-      ),
+      params: DeleteMultiplexRequest.mapFields(pick(["MultiplexId"])),
     },
-    input: Schemas_DeleteMultiplexRequest,
-    output: Schemas_DeleteMultiplexResponseContent,
+    input: DeleteMultiplexRequest,
+    output: DeleteMultiplexResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1488,12 +1451,12 @@ const deleteMultiplexProgramOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteMultiplexProgramRequest.mapFields(
-        FxStruct_pick(["MultiplexId", "ProgramName"]),
+      params: DeleteMultiplexProgramRequest.mapFields(
+        pick(["MultiplexId", "ProgramName"]),
       ),
     },
-    input: Schemas_DeleteMultiplexProgramRequest,
-    output: Schemas_DeleteMultiplexProgramResponseContent,
+    input: DeleteMultiplexProgramRequest,
+    output: DeleteMultiplexProgramResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1515,12 +1478,10 @@ const deleteNetworkOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteNetworkRequest.mapFields(
-        FxStruct_pick(["NetworkId"]),
-      ),
+      params: DeleteNetworkRequest.mapFields(pick(["NetworkId"])),
     },
-    input: Schemas_DeleteNetworkRequest,
-    output: Schemas_DeleteNetworkResponseContent,
+    input: DeleteNetworkRequest,
+    output: DeleteNetworkResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1542,12 +1503,10 @@ const deleteNodeOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteNodeRequest.mapFields(
-        FxStruct_pick(["ClusterId", "NodeId"]),
-      ),
+      params: DeleteNodeRequest.mapFields(pick(["ClusterId", "NodeId"])),
     },
-    input: Schemas_DeleteNodeRequest,
-    output: Schemas_DeleteNodeResponseContent,
+    input: DeleteNodeRequest,
+    output: DeleteNodeResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1569,12 +1528,10 @@ const deleteReservationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteReservationRequest.mapFields(
-        FxStruct_pick(["ReservationId"]),
-      ),
+      params: DeleteReservationRequest.mapFields(pick(["ReservationId"])),
     },
-    input: Schemas_DeleteReservationRequest,
-    output: Schemas_DeleteReservationResponseContent,
+    input: DeleteReservationRequest,
+    output: DeleteReservationResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1596,12 +1553,10 @@ const deleteScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteScheduleRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
+      params: DeleteScheduleRequest.mapFields(pick(["ChannelId"])),
     },
-    input: Schemas_DeleteScheduleRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteScheduleRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1622,12 +1577,10 @@ const deleteSdiSourceOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteSdiSourceRequest.mapFields(
-        FxStruct_pick(["SdiSourceId"]),
-      ),
+      params: DeleteSdiSourceRequest.mapFields(pick(["SdiSourceId"])),
     },
-    input: Schemas_DeleteSdiSourceRequest,
-    output: Schemas_DeleteSdiSourceResponseContent,
+    input: DeleteSdiSourceRequest,
+    output: DeleteSdiSourceResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1649,12 +1602,10 @@ const deleteSignalMapOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteSignalMapRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: DeleteSignalMapRequest.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_DeleteSignalMapRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteSignalMapRequest,
+    output: Empty(204),
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -1674,19 +1625,15 @@ const deleteTagsOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteTagsRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_DeleteTagsRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: DeleteTagsRequest.mapFields(pick(["ResourceArn"])),
+      query: DeleteTagsRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_DeleteTagsRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteTagsRequest,
+    output: Empty(204),
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -1704,8 +1651,8 @@ const describeAccountConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_DescribeAccountConfigurationRequest,
-    output: Schemas_DescribeAccountConfigurationResponseContent,
+    input: DescribeAccountConfigurationRequest,
+    output: DescribeAccountConfigurationResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1725,12 +1672,10 @@ const describeChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeChannelRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
+      params: DescribeChannelRequest.mapFields(pick(["ChannelId"])),
     },
-    input: Schemas_DescribeChannelRequest,
-    output: Schemas_DescribeChannelResponseContent,
+    input: DescribeChannelRequest,
+    output: DescribeChannelResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1751,12 +1696,12 @@ const describeChannelPlacementGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeChannelPlacementGroupRequest.mapFields(
-        FxStruct_pick(["ChannelPlacementGroupId", "ClusterId"]),
+      params: DescribeChannelPlacementGroupRequest.mapFields(
+        pick(["ChannelPlacementGroupId", "ClusterId"]),
       ),
     },
-    input: Schemas_DescribeChannelPlacementGroupRequest,
-    output: Schemas_DescribeChannelPlacementGroupResponseContent,
+    input: DescribeChannelPlacementGroupRequest,
+    output: DescribeChannelPlacementGroupResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1777,12 +1722,10 @@ const describeClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeClusterRequest.mapFields(
-        FxStruct_pick(["ClusterId"]),
-      ),
+      params: DescribeClusterRequest.mapFields(pick(["ClusterId"])),
     },
-    input: Schemas_DescribeClusterRequest,
-    output: Schemas_DescribeClusterResponseContent,
+    input: DescribeClusterRequest,
+    output: DescribeClusterResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1803,12 +1746,10 @@ const describeInputOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeInputRequest.mapFields(
-        FxStruct_pick(["InputId"]),
-      ),
+      params: DescribeInputRequest.mapFields(pick(["InputId"])),
     },
-    input: Schemas_DescribeInputRequest,
-    output: Schemas_DescribeInputResponseContent,
+    input: DescribeInputRequest,
+    output: DescribeInputResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1829,12 +1770,10 @@ const describeInputDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeInputDeviceRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
-      ),
+      params: DescribeInputDeviceRequest.mapFields(pick(["InputDeviceId"])),
     },
-    input: Schemas_DescribeInputDeviceRequest,
-    output: Schemas_DescribeInputDeviceResponseContent,
+    input: DescribeInputDeviceRequest,
+    output: DescribeInputDeviceResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1855,32 +1794,27 @@ const describeInputDeviceThumbnailOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeInputDeviceThumbnailRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
+      params: DescribeInputDeviceThumbnailRequest.mapFields(
+        pick(["InputDeviceId"]),
       ),
-      headers: Schemas_DescribeInputDeviceThumbnailRequest.mapFields(
-        FxStruct_pick(["Accept"]),
+      headers: DescribeInputDeviceThumbnailRequest.mapFields(
+        pick(["Accept"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           Accept: "accept",
         }),
       ),
     },
-    input: Schemas_DescribeInputDeviceThumbnailRequest,
-    output: HttpApiSchema_WithHeaders(
-      HttpApiSchema_StreamUint8Array({
+    input: DescribeInputDeviceThumbnailRequest,
+    output: WithHeaders(
+      StreamUint8Array({
         contentType: "application/octet-stream",
       }),
-      FxSchema_toCodecStringTree(
-        Schemas_DescribeInputDeviceThumbnailResponse.mapFields(
-          FxStruct_pick([
-            "ContentType",
-            "ContentLength",
-            "ETag",
-            "LastModified",
-          ]),
+      toCodecStringTree(
+        DescribeInputDeviceThumbnailResponse.mapFields(
+          pick(["ContentType", "ContentLength", "ETag", "LastModified"]),
         ).pipe(
-          FxSchema_encodeKeys({
+          encodeKeys({
             ContentType: "content-type",
             ContentLength: "content-length",
             ETag: "etag",
@@ -1909,12 +1843,12 @@ const describeInputSecurityGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeInputSecurityGroupRequest.mapFields(
-        FxStruct_pick(["InputSecurityGroupId"]),
+      params: DescribeInputSecurityGroupRequest.mapFields(
+        pick(["InputSecurityGroupId"]),
       ),
     },
-    input: Schemas_DescribeInputSecurityGroupRequest,
-    output: Schemas_DescribeInputSecurityGroupResponseContent,
+    input: DescribeInputSecurityGroupRequest,
+    output: DescribeInputSecurityGroupResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1935,12 +1869,10 @@ const describeMultiplexOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeMultiplexRequest.mapFields(
-        FxStruct_pick(["MultiplexId"]),
-      ),
+      params: DescribeMultiplexRequest.mapFields(pick(["MultiplexId"])),
     },
-    input: Schemas_DescribeMultiplexRequest,
-    output: Schemas_DescribeMultiplexResponseContent,
+    input: DescribeMultiplexRequest,
+    output: DescribeMultiplexResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1961,12 +1893,12 @@ const describeMultiplexProgramOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeMultiplexProgramRequest.mapFields(
-        FxStruct_pick(["MultiplexId", "ProgramName"]),
+      params: DescribeMultiplexProgramRequest.mapFields(
+        pick(["MultiplexId", "ProgramName"]),
       ),
     },
-    input: Schemas_DescribeMultiplexProgramRequest,
-    output: Schemas_DescribeMultiplexProgramResponseContent,
+    input: DescribeMultiplexProgramRequest,
+    output: DescribeMultiplexProgramResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -1987,12 +1919,10 @@ const describeNetworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeNetworkRequest.mapFields(
-        FxStruct_pick(["NetworkId"]),
-      ),
+      params: DescribeNetworkRequest.mapFields(pick(["NetworkId"])),
     },
-    input: Schemas_DescribeNetworkRequest,
-    output: Schemas_DescribeNetworkResponseContent,
+    input: DescribeNetworkRequest,
+    output: DescribeNetworkResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2013,12 +1943,10 @@ const describeNodeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeNodeRequest.mapFields(
-        FxStruct_pick(["ClusterId", "NodeId"]),
-      ),
+      params: DescribeNodeRequest.mapFields(pick(["ClusterId", "NodeId"])),
     },
-    input: Schemas_DescribeNodeRequest,
-    output: Schemas_DescribeNodeResponseContent,
+    input: DescribeNodeRequest,
+    output: DescribeNodeResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2039,12 +1967,10 @@ const describeOfferingOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeOfferingRequest.mapFields(
-        FxStruct_pick(["OfferingId"]),
-      ),
+      params: DescribeOfferingRequest.mapFields(pick(["OfferingId"])),
     },
-    input: Schemas_DescribeOfferingRequest,
-    output: Schemas_DescribeOfferingResponseContent,
+    input: DescribeOfferingRequest,
+    output: DescribeOfferingResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2065,12 +1991,10 @@ const describeReservationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeReservationRequest.mapFields(
-        FxStruct_pick(["ReservationId"]),
-      ),
+      params: DescribeReservationRequest.mapFields(pick(["ReservationId"])),
     },
-    input: Schemas_DescribeReservationRequest,
-    output: Schemas_DescribeReservationResponseContent,
+    input: DescribeReservationRequest,
+    output: DescribeReservationResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2095,20 +2019,18 @@ const describeScheduleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeScheduleRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
-      query: Schemas_DescribeScheduleRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: DescribeScheduleRequest.mapFields(pick(["ChannelId"])),
+      query: DescribeScheduleRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_DescribeScheduleRequest,
-    output: Schemas_DescribeScheduleResponseContent,
+    input: DescribeScheduleRequest,
+    output: DescribeScheduleResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2129,12 +2051,10 @@ const describeSdiSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeSdiSourceRequest.mapFields(
-        FxStruct_pick(["SdiSourceId"]),
-      ),
+      params: DescribeSdiSourceRequest.mapFields(pick(["SdiSourceId"])),
     },
-    input: Schemas_DescribeSdiSourceRequest,
-    output: Schemas_DescribeSdiSourceResponseContent,
+    input: DescribeSdiSourceRequest,
+    output: DescribeSdiSourceResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2155,20 +2075,18 @@ const describeThumbnailsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeThumbnailsRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
-      query: Schemas_DescribeThumbnailsRequest.mapFields(
-        FxStruct_pick(["PipelineId", "ThumbnailType"]),
+      params: DescribeThumbnailsRequest.mapFields(pick(["ChannelId"])),
+      query: DescribeThumbnailsRequest.mapFields(
+        pick(["PipelineId", "ThumbnailType"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           PipelineId: "pipelineId",
           ThumbnailType: "thumbnailType",
         }),
       ),
     },
-    input: Schemas_DescribeThumbnailsRequest,
-    output: Schemas_DescribeThumbnailsResponseContent,
+    input: DescribeThumbnailsRequest,
+    output: DescribeThumbnailsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2190,12 +2108,10 @@ const getCloudWatchAlarmTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCloudWatchAlarmTemplateRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: GetCloudWatchAlarmTemplateRequest.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_GetCloudWatchAlarmTemplateRequest,
-    output: Schemas_GetCloudWatchAlarmTemplateResponseContent,
+    input: GetCloudWatchAlarmTemplateRequest,
+    output: GetCloudWatchAlarmTemplateResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -2214,12 +2130,12 @@ const getCloudWatchAlarmTemplateGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCloudWatchAlarmTemplateGroupRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: GetCloudWatchAlarmTemplateGroupRequest.mapFields(
+        pick(["Identifier"]),
       ),
     },
-    input: Schemas_GetCloudWatchAlarmTemplateGroupRequest,
-    output: Schemas_GetCloudWatchAlarmTemplateGroupResponseContent,
+    input: GetCloudWatchAlarmTemplateGroupRequest,
+    output: GetCloudWatchAlarmTemplateGroupResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -2238,12 +2154,10 @@ const getEventBridgeRuleTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEventBridgeRuleTemplateRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: GetEventBridgeRuleTemplateRequest.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_GetEventBridgeRuleTemplateRequest,
-    output: Schemas_GetEventBridgeRuleTemplateResponseContent,
+    input: GetEventBridgeRuleTemplateRequest,
+    output: GetEventBridgeRuleTemplateResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -2262,12 +2176,12 @@ const getEventBridgeRuleTemplateGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEventBridgeRuleTemplateGroupRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: GetEventBridgeRuleTemplateGroupRequest.mapFields(
+        pick(["Identifier"]),
       ),
     },
-    input: Schemas_GetEventBridgeRuleTemplateGroupRequest,
-    output: Schemas_GetEventBridgeRuleTemplateGroupResponseContent,
+    input: GetEventBridgeRuleTemplateGroupRequest,
+    output: GetEventBridgeRuleTemplateGroupResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -2286,12 +2200,10 @@ const getSignalMapOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSignalMapRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: GetSignalMapRequest.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_GetSignalMapRequest,
-    output: Schemas_GetSignalMapResponseContent,
+    input: GetSignalMapRequest,
+    output: GetSignalMapResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -2314,19 +2226,19 @@ const listAlertsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAlertsRequest.mapFields(FxStruct_pick(["ChannelId"])),
-      query: Schemas_ListAlertsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "StateFilter"]),
+      params: ListAlertsRequest.mapFields(pick(["ChannelId"])),
+      query: ListAlertsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "StateFilter"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           StateFilter: "stateFilter",
         }),
       ),
     },
-    input: Schemas_ListAlertsRequest,
-    output: Schemas_ListAlertsResponseContent,
+    input: ListAlertsRequest,
+    output: ListAlertsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2351,20 +2263,18 @@ const listChannelPlacementGroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListChannelPlacementGroupsRequest.mapFields(
-        FxStruct_pick(["ClusterId"]),
-      ),
-      query: Schemas_ListChannelPlacementGroupsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListChannelPlacementGroupsRequest.mapFields(pick(["ClusterId"])),
+      query: ListChannelPlacementGroupsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListChannelPlacementGroupsRequest,
-    output: Schemas_ListChannelPlacementGroupsResponseContent,
+    input: ListChannelPlacementGroupsRequest,
+    output: ListChannelPlacementGroupsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2388,17 +2298,17 @@ const listChannelsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListChannelsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListChannelsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListChannelsRequest,
-    output: Schemas_ListChannelsResponseContent,
+    input: ListChannelsRequest,
+    output: ListChannelsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2422,15 +2332,10 @@ const listCloudWatchAlarmTemplateGroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListCloudWatchAlarmTemplateGroupsRequest.mapFields(
-        FxStruct_pick([
-          "SignalMapIdentifier",
-          "NextToken",
-          "Scope",
-          "MaxResults",
-        ]),
+      query: ListCloudWatchAlarmTemplateGroupsRequest.mapFields(
+        pick(["SignalMapIdentifier", "NextToken", "Scope", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           SignalMapIdentifier: "signalMapIdentifier",
           NextToken: "nextToken",
           Scope: "scope",
@@ -2438,8 +2343,8 @@ const listCloudWatchAlarmTemplateGroupsOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListCloudWatchAlarmTemplateGroupsRequest,
-    output: Schemas_ListCloudWatchAlarmTemplateGroupsResponseContent,
+    input: ListCloudWatchAlarmTemplateGroupsRequest,
+    output: ListCloudWatchAlarmTemplateGroupsResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -2462,8 +2367,8 @@ const listCloudWatchAlarmTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListCloudWatchAlarmTemplatesRequest.mapFields(
-        FxStruct_pick([
+      query: ListCloudWatchAlarmTemplatesRequest.mapFields(
+        pick([
           "SignalMapIdentifier",
           "NextToken",
           "Scope",
@@ -2471,7 +2376,7 @@ const listCloudWatchAlarmTemplatesOperation = () =>
           "GroupIdentifier",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           SignalMapIdentifier: "signalMapIdentifier",
           NextToken: "nextToken",
           Scope: "scope",
@@ -2480,8 +2385,8 @@ const listCloudWatchAlarmTemplatesOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListCloudWatchAlarmTemplatesRequest,
-    output: Schemas_ListCloudWatchAlarmTemplatesResponseContent,
+    input: ListCloudWatchAlarmTemplatesRequest,
+    output: ListCloudWatchAlarmTemplatesResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -2504,21 +2409,19 @@ const listClusterAlertsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListClusterAlertsRequest.mapFields(
-        FxStruct_pick(["ClusterId"]),
-      ),
-      query: Schemas_ListClusterAlertsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "StateFilter"]),
+      params: ListClusterAlertsRequest.mapFields(pick(["ClusterId"])),
+      query: ListClusterAlertsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "StateFilter"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           StateFilter: "stateFilter",
         }),
       ),
     },
-    input: Schemas_ListClusterAlertsRequest,
-    output: Schemas_ListClusterAlertsResponseContent,
+    input: ListClusterAlertsRequest,
+    output: ListClusterAlertsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2543,17 +2446,17 @@ const listClustersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListClustersRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListClustersRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListClustersRequest,
-    output: Schemas_ListClustersResponseContent,
+    input: ListClustersRequest,
+    output: ListClustersResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2577,18 +2480,18 @@ const listEventBridgeRuleTemplateGroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListEventBridgeRuleTemplateGroupsRequest.mapFields(
-        FxStruct_pick(["SignalMapIdentifier", "NextToken", "MaxResults"]),
+      query: ListEventBridgeRuleTemplateGroupsRequest.mapFields(
+        pick(["SignalMapIdentifier", "NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           SignalMapIdentifier: "signalMapIdentifier",
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListEventBridgeRuleTemplateGroupsRequest,
-    output: Schemas_ListEventBridgeRuleTemplateGroupsResponseContent,
+    input: ListEventBridgeRuleTemplateGroupsRequest,
+    output: ListEventBridgeRuleTemplateGroupsResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -2611,15 +2514,15 @@ const listEventBridgeRuleTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListEventBridgeRuleTemplatesRequest.mapFields(
-        FxStruct_pick([
+      query: ListEventBridgeRuleTemplatesRequest.mapFields(
+        pick([
           "SignalMapIdentifier",
           "NextToken",
           "MaxResults",
           "GroupIdentifier",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           SignalMapIdentifier: "signalMapIdentifier",
           NextToken: "nextToken",
           MaxResults: "maxResults",
@@ -2627,8 +2530,8 @@ const listEventBridgeRuleTemplatesOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListEventBridgeRuleTemplatesRequest,
-    output: Schemas_ListEventBridgeRuleTemplatesResponseContent,
+    input: ListEventBridgeRuleTemplatesRequest,
+    output: ListEventBridgeRuleTemplatesResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -2651,18 +2554,18 @@ const listInputDeviceTransfersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListInputDeviceTransfersRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "TransferType"]),
+      query: ListInputDeviceTransfersRequest.mapFields(
+        pick(["NextToken", "MaxResults", "TransferType"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           TransferType: "transferType",
         }),
       ),
     },
-    input: Schemas_ListInputDeviceTransfersRequest,
-    output: Schemas_ListInputDeviceTransfersResponseContent,
+    input: ListInputDeviceTransfersRequest,
+    output: ListInputDeviceTransfersResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2687,17 +2590,17 @@ const listInputDevicesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListInputDevicesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListInputDevicesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListInputDevicesRequest,
-    output: Schemas_ListInputDevicesResponseContent,
+    input: ListInputDevicesRequest,
+    output: ListInputDevicesResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2721,17 +2624,17 @@ const listInputSecurityGroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListInputSecurityGroupsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListInputSecurityGroupsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListInputSecurityGroupsRequest,
-    output: Schemas_ListInputSecurityGroupsResponseContent,
+    input: ListInputSecurityGroupsRequest,
+    output: ListInputSecurityGroupsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2755,17 +2658,17 @@ const listInputsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListInputsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListInputsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListInputsRequest,
-    output: Schemas_ListInputsResponseContent,
+    input: ListInputsRequest,
+    output: ListInputsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2789,21 +2692,19 @@ const listMultiplexAlertsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMultiplexAlertsRequest.mapFields(
-        FxStruct_pick(["MultiplexId"]),
-      ),
-      query: Schemas_ListMultiplexAlertsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "StateFilter"]),
+      params: ListMultiplexAlertsRequest.mapFields(pick(["MultiplexId"])),
+      query: ListMultiplexAlertsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "StateFilter"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           StateFilter: "stateFilter",
         }),
       ),
     },
-    input: Schemas_ListMultiplexAlertsRequest,
-    output: Schemas_ListMultiplexAlertsResponseContent,
+    input: ListMultiplexAlertsRequest,
+    output: ListMultiplexAlertsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2828,20 +2729,18 @@ const listMultiplexProgramsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMultiplexProgramsRequest.mapFields(
-        FxStruct_pick(["MultiplexId"]),
-      ),
-      query: Schemas_ListMultiplexProgramsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      params: ListMultiplexProgramsRequest.mapFields(pick(["MultiplexId"])),
+      query: ListMultiplexProgramsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListMultiplexProgramsRequest,
-    output: Schemas_ListMultiplexProgramsResponseContent,
+    input: ListMultiplexProgramsRequest,
+    output: ListMultiplexProgramsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2866,17 +2765,17 @@ const listMultiplexesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListMultiplexesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListMultiplexesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListMultiplexesRequest,
-    output: Schemas_ListMultiplexesResponseContent,
+    input: ListMultiplexesRequest,
+    output: ListMultiplexesResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2900,17 +2799,17 @@ const listNetworksOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListNetworksRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListNetworksRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListNetworksRequest,
-    output: Schemas_ListNetworksResponseContent,
+    input: ListNetworksRequest,
+    output: ListNetworksResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2934,18 +2833,16 @@ const listNodesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListNodesRequest.mapFields(FxStruct_pick(["ClusterId"])),
-      query: Schemas_ListNodesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: ListNodesRequest.mapFields(pick(["ClusterId"])),
+      query: ListNodesRequest.mapFields(pick(["NextToken", "MaxResults"])).pipe(
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListNodesRequest,
-    output: Schemas_ListNodesResponseContent,
+    input: ListNodesRequest,
+    output: ListNodesResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -2969,8 +2866,8 @@ const listOfferingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListOfferingsRequest.mapFields(
-        FxStruct_pick([
+      query: ListOfferingsRequest.mapFields(
+        pick([
           "ChannelClass",
           "Codec",
           "VideoQuality",
@@ -2985,7 +2882,7 @@ const listOfferingsOperation = () =>
           "Resolution",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ChannelClass: "channelClass",
           Codec: "codec",
           VideoQuality: "videoQuality",
@@ -3001,8 +2898,8 @@ const listOfferingsOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListOfferingsRequest,
-    output: Schemas_ListOfferingsResponseContent,
+    input: ListOfferingsRequest,
+    output: ListOfferingsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3026,8 +2923,8 @@ const listReservationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListReservationsRequest.mapFields(
-        FxStruct_pick([
+      query: ListReservationsRequest.mapFields(
+        pick([
           "ChannelClass",
           "Codec",
           "VideoQuality",
@@ -3040,7 +2937,7 @@ const listReservationsOperation = () =>
           "Resolution",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           ChannelClass: "channelClass",
           Codec: "codec",
           VideoQuality: "videoQuality",
@@ -3054,8 +2951,8 @@ const listReservationsOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListReservationsRequest,
-    output: Schemas_ListReservationsResponseContent,
+    input: ListReservationsRequest,
+    output: ListReservationsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3079,17 +2976,17 @@ const listSdiSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListSdiSourcesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListSdiSourcesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListSdiSourcesRequest,
-    output: Schemas_ListSdiSourcesResponseContent,
+    input: ListSdiSourcesRequest,
+    output: ListSdiSourcesResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3113,15 +3010,15 @@ const listSignalMapsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListSignalMapsRequest.mapFields(
-        FxStruct_pick([
+      query: ListSignalMapsRequest.mapFields(
+        pick([
           "CloudWatchAlarmTemplateGroupIdentifier",
           "NextToken",
           "MaxResults",
           "EventBridgeRuleTemplateGroupIdentifier",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           CloudWatchAlarmTemplateGroupIdentifier:
             "cloudWatchAlarmTemplateGroupIdentifier",
           NextToken: "nextToken",
@@ -3131,8 +3028,8 @@ const listSignalMapsOperation = () =>
         }),
       ),
     },
-    input: Schemas_ListSignalMapsRequest,
-    output: Schemas_ListSignalMapsResponseContent,
+    input: ListSignalMapsRequest,
+    output: ListSignalMapsResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -3151,12 +3048,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorForbiddenException,
@@ -3174,8 +3069,8 @@ const listVersionsOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_ListVersionsRequest,
-    output: Schemas_ListVersionsResponseContent,
+    input: ListVersionsRequest,
+    output: ListVersionsResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3198,11 +3093,9 @@ const purchaseOfferingOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_PurchaseOfferingRequest.mapFields(
-        FxStruct_pick(["OfferingId"]),
-      ),
-      payload: Schemas_PurchaseOfferingRequest.mapFields(
-        FxStruct_pick([
+      params: PurchaseOfferingRequest.mapFields(pick(["OfferingId"])),
+      payload: PurchaseOfferingRequest.mapFields(
+        pick([
           "renewalSettings",
           "requestId",
           "start",
@@ -3212,8 +3105,8 @@ const purchaseOfferingOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PurchaseOfferingRequest,
-    output: Schemas_PurchaseOfferingResponseContent,
+    input: PurchaseOfferingRequest,
+    output: PurchaseOfferingResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3235,15 +3128,11 @@ const rebootInputDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RebootInputDeviceRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
-      ),
-      payload: Schemas_RebootInputDeviceRequest.mapFields(
-        FxStruct_pick(["force"]),
-      ),
+      params: RebootInputDeviceRequest.mapFields(pick(["InputDeviceId"])),
+      payload: RebootInputDeviceRequest.mapFields(pick(["force"])),
     },
-    input: Schemas_RebootInputDeviceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: RebootInputDeviceRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3265,12 +3154,12 @@ const rejectInputDeviceTransferOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RejectInputDeviceTransferRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
+      params: RejectInputDeviceTransferRequest.mapFields(
+        pick(["InputDeviceId"]),
       ),
     },
-    input: Schemas_RejectInputDeviceTransferRequest,
-    output: HttpApiSchema_Empty(200),
+    input: RejectInputDeviceTransferRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3293,15 +3182,11 @@ const restartChannelPipelinesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RestartChannelPipelinesRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
-      payload: Schemas_RestartChannelPipelinesRequest.mapFields(
-        FxStruct_pick(["pipelineIds"]),
-      ),
+      params: RestartChannelPipelinesRequest.mapFields(pick(["ChannelId"])),
+      payload: RestartChannelPipelinesRequest.mapFields(pick(["pipelineIds"])),
     },
-    input: Schemas_RestartChannelPipelinesRequest,
-    output: Schemas_RestartChannelPipelinesResponseContent,
+    input: RestartChannelPipelinesRequest,
+    output: RestartChannelPipelinesResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3323,12 +3208,10 @@ const startChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartChannelRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
+      params: StartChannelRequest.mapFields(pick(["ChannelId"])),
     },
-    input: Schemas_StartChannelRequest,
-    output: Schemas_StartChannelResponseContent,
+    input: StartChannelRequest,
+    output: StartChannelResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3350,12 +3233,12 @@ const startDeleteMonitorDeploymentOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StartDeleteMonitorDeploymentRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: StartDeleteMonitorDeploymentRequest.mapFields(
+        pick(["Identifier"]),
       ),
     },
-    input: Schemas_StartDeleteMonitorDeploymentRequest,
-    output: Schemas_StartDeleteMonitorDeploymentResponseContent,
+    input: StartDeleteMonitorDeploymentRequest,
+    output: StartDeleteMonitorDeploymentResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -3375,12 +3258,10 @@ const startInputDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartInputDeviceRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
-      ),
+      params: StartInputDeviceRequest.mapFields(pick(["InputDeviceId"])),
     },
-    input: Schemas_StartInputDeviceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StartInputDeviceRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3402,12 +3283,12 @@ const startInputDeviceMaintenanceWindowOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartInputDeviceMaintenanceWindowRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
+      params: StartInputDeviceMaintenanceWindowRequest.mapFields(
+        pick(["InputDeviceId"]),
       ),
     },
-    input: Schemas_StartInputDeviceMaintenanceWindowRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StartInputDeviceMaintenanceWindowRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3429,15 +3310,11 @@ const startMonitorDeploymentOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StartMonitorDeploymentRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_StartMonitorDeploymentRequest.mapFields(
-        FxStruct_pick(["dryRun"]),
-      ),
+      params: StartMonitorDeploymentRequest.mapFields(pick(["Identifier"])),
+      payload: StartMonitorDeploymentRequest.mapFields(pick(["dryRun"])),
     },
-    input: Schemas_StartMonitorDeploymentRequest,
-    output: Schemas_StartMonitorDeploymentResponseContent,
+    input: StartMonitorDeploymentRequest,
+    output: StartMonitorDeploymentResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -3457,12 +3334,10 @@ const startMultiplexOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StartMultiplexRequest.mapFields(
-        FxStruct_pick(["MultiplexId"]),
-      ),
+      params: StartMultiplexRequest.mapFields(pick(["MultiplexId"])),
     },
-    input: Schemas_StartMultiplexRequest,
-    output: Schemas_StartMultiplexResponseContent,
+    input: StartMultiplexRequest,
+    output: StartMultiplexResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3484,11 +3359,9 @@ const startUpdateSignalMapOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StartUpdateSignalMapRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_StartUpdateSignalMapRequest.mapFields(
-        FxStruct_pick([
+      params: StartUpdateSignalMapRequest.mapFields(pick(["Identifier"])),
+      payload: StartUpdateSignalMapRequest.mapFields(
+        pick([
           "description",
           "eventBridgeRuleTemplateGroupIdentifiers",
           "discoveryEntryPointArn",
@@ -3498,8 +3371,8 @@ const startUpdateSignalMapOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartUpdateSignalMapRequest,
-    output: Schemas_StartUpdateSignalMapResponseContent,
+    input: StartUpdateSignalMapRequest,
+    output: StartUpdateSignalMapResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -3519,12 +3392,10 @@ const stopChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StopChannelRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
+      params: StopChannelRequest.mapFields(pick(["ChannelId"])),
     },
-    input: Schemas_StopChannelRequest,
-    output: Schemas_StopChannelResponseContent,
+    input: StopChannelRequest,
+    output: StopChannelResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3546,12 +3417,10 @@ const stopInputDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StopInputDeviceRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
-      ),
+      params: StopInputDeviceRequest.mapFields(pick(["InputDeviceId"])),
     },
-    input: Schemas_StopInputDeviceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: StopInputDeviceRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3573,12 +3442,10 @@ const stopMultiplexOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StopMultiplexRequest.mapFields(
-        FxStruct_pick(["MultiplexId"]),
-      ),
+      params: StopMultiplexRequest.mapFields(pick(["MultiplexId"])),
     },
-    input: Schemas_StopMultiplexRequest,
-    output: Schemas_StopMultiplexResponseContent,
+    input: StopMultiplexRequest,
+    output: StopMultiplexResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3600,15 +3467,13 @@ const transferInputDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TransferInputDeviceRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
-      ),
-      payload: Schemas_TransferInputDeviceRequest.mapFields(
-        FxStruct_pick(["targetRegion", "transferMessage", "targetCustomerId"]),
+      params: TransferInputDeviceRequest.mapFields(pick(["InputDeviceId"])),
+      payload: TransferInputDeviceRequest.mapFields(
+        pick(["targetRegion", "transferMessage", "targetCustomerId"]),
       ),
     },
-    input: Schemas_TransferInputDeviceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TransferInputDeviceRequest,
+    output: Empty(200),
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3631,12 +3496,12 @@ const updateAccountConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateAccountConfigurationRequest.mapFields(
-        FxStruct_pick(["accountConfiguration"]),
+      payload: UpdateAccountConfigurationRequest.mapFields(
+        pick(["accountConfiguration"]),
       ),
     },
-    input: Schemas_UpdateAccountConfigurationRequest,
-    output: Schemas_UpdateAccountConfigurationResponseContent,
+    input: UpdateAccountConfigurationRequest,
+    output: UpdateAccountConfigurationResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3657,11 +3522,9 @@ const updateChannelOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateChannelRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
-      payload: Schemas_UpdateChannelRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateChannelRequest.mapFields(pick(["ChannelId"])),
+      payload: UpdateChannelRequest.mapFields(
+        pick([
           "inputAttachments",
           "inputSpecification",
           "channelSecurityGroups",
@@ -3670,6 +3533,7 @@ const updateChannelOperation = () =>
           "channelEngineVersion",
           "dryRun",
           "maintenance",
+          "jpegXsInputSpecification",
           "logLevel",
           "roleArn",
           "name",
@@ -3681,8 +3545,8 @@ const updateChannelOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateChannelRequest,
-    output: Schemas_UpdateChannelResponseContent,
+    input: UpdateChannelRequest,
+    output: UpdateChannelResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3703,15 +3567,13 @@ const updateChannelClassOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateChannelClassRequest.mapFields(
-        FxStruct_pick(["ChannelId"]),
-      ),
-      payload: Schemas_UpdateChannelClassRequest.mapFields(
-        FxStruct_pick(["channelClass", "destinations"]),
+      params: UpdateChannelClassRequest.mapFields(pick(["ChannelId"])),
+      payload: UpdateChannelClassRequest.mapFields(
+        pick(["channelClass", "destinations"]),
       ),
     },
-    input: Schemas_UpdateChannelClassRequest,
-    output: Schemas_UpdateChannelClassResponseContent,
+    input: UpdateChannelClassRequest,
+    output: UpdateChannelClassResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3734,15 +3596,15 @@ const updateChannelPlacementGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateChannelPlacementGroupRequest.mapFields(
-        FxStruct_pick(["ChannelPlacementGroupId", "ClusterId"]),
+      params: UpdateChannelPlacementGroupRequest.mapFields(
+        pick(["ChannelPlacementGroupId", "ClusterId"]),
       ),
-      payload: Schemas_UpdateChannelPlacementGroupRequest.mapFields(
-        FxStruct_pick(["nodes", "name"]),
+      payload: UpdateChannelPlacementGroupRequest.mapFields(
+        pick(["nodes", "name"]),
       ),
     },
-    input: Schemas_UpdateChannelPlacementGroupRequest,
-    output: Schemas_UpdateChannelPlacementGroupResponseContent,
+    input: UpdateChannelPlacementGroupRequest,
+    output: UpdateChannelPlacementGroupResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3764,11 +3626,11 @@ const updateCloudWatchAlarmTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCloudWatchAlarmTemplateRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: UpdateCloudWatchAlarmTemplateRequest.mapFields(
+        pick(["Identifier"]),
       ),
-      payload: Schemas_UpdateCloudWatchAlarmTemplateRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateCloudWatchAlarmTemplateRequest.mapFields(
+        pick([
           "targetResourceType",
           "comparisonOperator",
           "treatMissingData",
@@ -3784,8 +3646,8 @@ const updateCloudWatchAlarmTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateCloudWatchAlarmTemplateRequest,
-    output: Schemas_UpdateCloudWatchAlarmTemplateResponseContent,
+    input: UpdateCloudWatchAlarmTemplateRequest,
+    output: UpdateCloudWatchAlarmTemplateResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -3805,15 +3667,15 @@ const updateCloudWatchAlarmTemplateGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCloudWatchAlarmTemplateGroupRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: UpdateCloudWatchAlarmTemplateGroupRequest.mapFields(
+        pick(["Identifier"]),
       ),
-      payload: Schemas_UpdateCloudWatchAlarmTemplateGroupRequest.mapFields(
-        FxStruct_pick(["description"]),
+      payload: UpdateCloudWatchAlarmTemplateGroupRequest.mapFields(
+        pick(["description"]),
       ),
     },
-    input: Schemas_UpdateCloudWatchAlarmTemplateGroupRequest,
-    output: Schemas_UpdateCloudWatchAlarmTemplateGroupResponseContent,
+    input: UpdateCloudWatchAlarmTemplateGroupRequest,
+    output: UpdateCloudWatchAlarmTemplateGroupResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -3833,15 +3695,13 @@ const updateClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateClusterRequest.mapFields(
-        FxStruct_pick(["ClusterId"]),
-      ),
-      payload: Schemas_UpdateClusterRequest.mapFields(
-        FxStruct_pick(["networkSettings", "name"]),
+      params: UpdateClusterRequest.mapFields(pick(["ClusterId"])),
+      payload: UpdateClusterRequest.mapFields(
+        pick(["networkSettings", "name"]),
       ),
     },
-    input: Schemas_UpdateClusterRequest,
-    output: Schemas_UpdateClusterResponseContent,
+    input: UpdateClusterRequest,
+    output: UpdateClusterResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3862,11 +3722,11 @@ const updateEventBridgeRuleTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateEventBridgeRuleTemplateRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: UpdateEventBridgeRuleTemplateRequest.mapFields(
+        pick(["Identifier"]),
       ),
-      payload: Schemas_UpdateEventBridgeRuleTemplateRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateEventBridgeRuleTemplateRequest.mapFields(
+        pick([
           "description",
           "eventTargets",
           "eventType",
@@ -3875,8 +3735,8 @@ const updateEventBridgeRuleTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateEventBridgeRuleTemplateRequest,
-    output: Schemas_UpdateEventBridgeRuleTemplateResponseContent,
+    input: UpdateEventBridgeRuleTemplateRequest,
+    output: UpdateEventBridgeRuleTemplateResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -3896,15 +3756,15 @@ const updateEventBridgeRuleTemplateGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateEventBridgeRuleTemplateGroupRequest.mapFields(
-        FxStruct_pick(["Identifier"]),
+      params: UpdateEventBridgeRuleTemplateGroupRequest.mapFields(
+        pick(["Identifier"]),
       ),
-      payload: Schemas_UpdateEventBridgeRuleTemplateGroupRequest.mapFields(
-        FxStruct_pick(["description"]),
+      payload: UpdateEventBridgeRuleTemplateGroupRequest.mapFields(
+        pick(["description"]),
       ),
     },
-    input: Schemas_UpdateEventBridgeRuleTemplateGroupRequest,
-    output: Schemas_UpdateEventBridgeRuleTemplateGroupResponseContent,
+    input: UpdateEventBridgeRuleTemplateGroupRequest,
+    output: UpdateEventBridgeRuleTemplateGroupResponseContent,
     errors: [
       mediaLiveErrorBadRequestException,
       mediaLiveErrorConflictException,
@@ -3924,9 +3784,9 @@ const updateInputOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateInputRequest.mapFields(FxStruct_pick(["InputId"])),
-      payload: Schemas_UpdateInputRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateInputRequest.mapFields(pick(["InputId"])),
+      payload: UpdateInputRequest.mapFields(
+        pick([
           "srtSettings",
           "specialRouterSettings",
           "destinations",
@@ -3942,8 +3802,8 @@ const updateInputOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateInputRequest,
-    output: Schemas_UpdateInputResponseContent,
+    input: UpdateInputRequest,
+    output: UpdateInputResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3964,11 +3824,9 @@ const updateInputDeviceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateInputDeviceRequest.mapFields(
-        FxStruct_pick(["InputDeviceId"]),
-      ),
-      payload: Schemas_UpdateInputDeviceRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateInputDeviceRequest.mapFields(pick(["InputDeviceId"])),
+      payload: UpdateInputDeviceRequest.mapFields(
+        pick([
           "uhdDeviceSettings",
           "availabilityZone",
           "hdDeviceSettings",
@@ -3976,8 +3834,8 @@ const updateInputDeviceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateInputDeviceRequest,
-    output: Schemas_UpdateInputDeviceResponseContent,
+    input: UpdateInputDeviceRequest,
+    output: UpdateInputDeviceResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -3999,15 +3857,15 @@ const updateInputSecurityGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateInputSecurityGroupRequest.mapFields(
-        FxStruct_pick(["InputSecurityGroupId"]),
+      params: UpdateInputSecurityGroupRequest.mapFields(
+        pick(["InputSecurityGroupId"]),
       ),
-      payload: Schemas_UpdateInputSecurityGroupRequest.mapFields(
-        FxStruct_pick(["whitelistRules", "tags"]),
+      payload: UpdateInputSecurityGroupRequest.mapFields(
+        pick(["whitelistRules", "tags"]),
       ),
     },
-    input: Schemas_UpdateInputSecurityGroupRequest,
-    output: Schemas_UpdateInputSecurityGroupResponseContent,
+    input: UpdateInputSecurityGroupRequest,
+    output: UpdateInputSecurityGroupResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -4028,19 +3886,13 @@ const updateMultiplexOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMultiplexRequest.mapFields(
-        FxStruct_pick(["MultiplexId"]),
-      ),
-      payload: Schemas_UpdateMultiplexRequest.mapFields(
-        FxStruct_pick([
-          "multiplexSettings",
-          "packetIdentifiersMapping",
-          "name",
-        ]),
+      params: UpdateMultiplexRequest.mapFields(pick(["MultiplexId"])),
+      payload: UpdateMultiplexRequest.mapFields(
+        pick(["multiplexSettings", "packetIdentifiersMapping", "name"]),
       ),
     },
-    input: Schemas_UpdateMultiplexRequest,
-    output: Schemas_UpdateMultiplexResponseContent,
+    input: UpdateMultiplexRequest,
+    output: UpdateMultiplexResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -4062,15 +3914,15 @@ const updateMultiplexProgramOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMultiplexProgramRequest.mapFields(
-        FxStruct_pick(["MultiplexId", "ProgramName"]),
+      params: UpdateMultiplexProgramRequest.mapFields(
+        pick(["MultiplexId", "ProgramName"]),
       ),
-      payload: Schemas_UpdateMultiplexProgramRequest.mapFields(
-        FxStruct_pick(["multiplexProgramSettings"]),
+      payload: UpdateMultiplexProgramRequest.mapFields(
+        pick(["multiplexProgramSettings"]),
       ),
     },
-    input: Schemas_UpdateMultiplexProgramRequest,
-    output: Schemas_UpdateMultiplexProgramResponseContent,
+    input: UpdateMultiplexProgramRequest,
+    output: UpdateMultiplexProgramResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -4092,15 +3944,13 @@ const updateNetworkOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateNetworkRequest.mapFields(
-        FxStruct_pick(["NetworkId"]),
-      ),
-      payload: Schemas_UpdateNetworkRequest.mapFields(
-        FxStruct_pick(["ipPools", "routes", "name"]),
+      params: UpdateNetworkRequest.mapFields(pick(["NetworkId"])),
+      payload: UpdateNetworkRequest.mapFields(
+        pick(["ipPools", "routes", "name"]),
       ),
     },
-    input: Schemas_UpdateNetworkRequest,
-    output: Schemas_UpdateNetworkResponseContent,
+    input: UpdateNetworkRequest,
+    output: UpdateNetworkResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -4121,15 +3971,13 @@ const updateNodeOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_UpdateNodeRequest.mapFields(
-        FxStruct_pick(["ClusterId", "NodeId"]),
-      ),
-      payload: Schemas_UpdateNodeRequest.mapFields(
-        FxStruct_pick(["role", "sdiSourceMappings", "name"]),
+      params: UpdateNodeRequest.mapFields(pick(["ClusterId", "NodeId"])),
+      payload: UpdateNodeRequest.mapFields(
+        pick(["role", "sdiSourceMappings", "name"]),
       ),
     },
-    input: Schemas_UpdateNodeRequest,
-    output: Schemas_UpdateNodeResponseContent,
+    input: UpdateNodeRequest,
+    output: UpdateNodeResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -4150,15 +3998,11 @@ const updateNodeStateOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_UpdateNodeStateRequest.mapFields(
-        FxStruct_pick(["ClusterId", "NodeId"]),
-      ),
-      payload: Schemas_UpdateNodeStateRequest.mapFields(
-        FxStruct_pick(["state"]),
-      ),
+      params: UpdateNodeStateRequest.mapFields(pick(["ClusterId", "NodeId"])),
+      payload: UpdateNodeStateRequest.mapFields(pick(["state"])),
     },
-    input: Schemas_UpdateNodeStateRequest,
-    output: Schemas_UpdateNodeStateResponseContent,
+    input: UpdateNodeStateRequest,
+    output: UpdateNodeStateResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -4180,15 +4024,13 @@ const updateReservationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateReservationRequest.mapFields(
-        FxStruct_pick(["ReservationId"]),
-      ),
-      payload: Schemas_UpdateReservationRequest.mapFields(
-        FxStruct_pick(["renewalSettings", "name"]),
+      params: UpdateReservationRequest.mapFields(pick(["ReservationId"])),
+      payload: UpdateReservationRequest.mapFields(
+        pick(["renewalSettings", "name"]),
       ),
     },
-    input: Schemas_UpdateReservationRequest,
-    output: Schemas_UpdateReservationResponseContent,
+    input: UpdateReservationRequest,
+    output: UpdateReservationResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -4210,15 +4052,11 @@ const updateSdiSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSdiSourceRequest.mapFields(
-        FxStruct_pick(["SdiSourceId"]),
-      ),
-      payload: Schemas_UpdateSdiSourceRequest.mapFields(
-        FxStruct_pick(["type", "mode", "name"]),
-      ),
+      params: UpdateSdiSourceRequest.mapFields(pick(["SdiSourceId"])),
+      payload: UpdateSdiSourceRequest.mapFields(pick(["type", "mode", "name"])),
     },
-    input: Schemas_UpdateSdiSourceRequest,
-    output: Schemas_UpdateSdiSourceResponseContent,
+    input: UpdateSdiSourceRequest,
+    output: UpdateSdiSourceResponseContent,
     errors: [
       mediaLiveErrorBadGatewayException,
       mediaLiveErrorBadRequestException,
@@ -4232,61 +4070,61 @@ const updateSdiSourceOperation = () =>
 
 /** Accept an incoming input device transfer. The ownership of the device will transfer to your AWS account. Success means AWS accepted the request. */
 export const makeAcceptInputDeviceTransfer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(acceptInputDeviceTransferOperation()),
   );
 
 /** Starts delete of resources. */
 export const makeBatchDelete = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(batchDeleteOperation()),
   );
 
 /** Starts existing resources */
 export const makeBatchStart = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(batchStartOperation()),
   );
 
 /** Stops running resources */
 export const makeBatchStop = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(batchStopOperation()),
   );
 
 /** Update a channel schedule */
 export const makeBatchUpdateSchedule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(batchUpdateScheduleOperation()),
   );
 
 /** Cancel an input device transfer that you have requested. Success means AWS accepted the request. */
 export const makeCancelInputDeviceTransfer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(cancelInputDeviceTransferOperation()),
   );
 
 /** Send a request to claim an AWS Elemental device that you have purchased from a third-party vendor. After the request succeeds, you will own the device. Success means AWS accepted the request. */
 export const makeClaimDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(claimDeviceOperation()),
   );
 
 /** Creates a new channel */
 export const makeCreateChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createChannelOperation()),
   );
 
 /** Create a ChannelPlacementGroup in the specified Cluster. As part of the create operation, you specify the Nodes to attach the group to.After you create a ChannelPlacementGroup, you add Channels to the group (you do this by modifying the Channels to add them to a specific group). You now have an association of Channels to ChannelPlacementGroup, and ChannelPlacementGroup to Nodes. This association means that all the Channels in the group are able to run on any of the Nodes associated with the group. */
 export const makeCreateChannelPlacementGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createChannelPlacementGroupOperation()),
   );
 
 /** Creates a cloudwatch alarm template to dynamically generate cloudwatch metric alarms on targeted resource types. */
 export const makeCreateCloudWatchAlarmTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       createCloudWatchAlarmTemplateOperation(),
     ),
@@ -4294,7 +4132,7 @@ export const makeCreateCloudWatchAlarmTemplate = () =>
 
 /** Creates a cloudwatch alarm template group to group your cloudwatch alarm templates and to attach to signal maps for dynamically creating alarms. */
 export const makeCreateCloudWatchAlarmTemplateGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       createCloudWatchAlarmTemplateGroupOperation(),
     ),
@@ -4302,13 +4140,13 @@ export const makeCreateCloudWatchAlarmTemplateGroup = () =>
 
 /** Create a new Cluster. */
 export const makeCreateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createClusterOperation()),
   );
 
 /** Creates an eventbridge rule template to monitor events and send notifications to your targeted resources. */
 export const makeCreateEventBridgeRuleTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       createEventBridgeRuleTemplateOperation(),
     ),
@@ -4316,7 +4154,7 @@ export const makeCreateEventBridgeRuleTemplate = () =>
 
 /** Creates an eventbridge rule template group to group your eventbridge rule templates and to attach to signal maps for dynamically creating notification rules. */
 export const makeCreateEventBridgeRuleTemplateGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       createEventBridgeRuleTemplateGroupOperation(),
     ),
@@ -4324,43 +4162,43 @@ export const makeCreateEventBridgeRuleTemplateGroup = () =>
 
 /** Create an input */
 export const makeCreateInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createInputOperation()),
   );
 
 /** Creates a Input Security Group */
 export const makeCreateInputSecurityGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createInputSecurityGroupOperation()),
   );
 
 /** Create a new multiplex. */
 export const makeCreateMultiplex = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createMultiplexOperation()),
   );
 
 /** Create a new program in the multiplex. */
 export const makeCreateMultiplexProgram = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createMultiplexProgramOperation()),
   );
 
 /** Create as many Networks as you need. You will associate one or more Clusters with each Network.Each Network provides MediaLive Anywhere with required information about the network in your organization that you are using for video encoding using MediaLive. */
 export const makeCreateNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createNetworkOperation()),
   );
 
 /** Create a Node in the specified Cluster. You can also create Nodes using the CreateNodeRegistrationScript. Note that you can't move a Node to another Cluster. */
 export const makeCreateNode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createNodeOperation()),
   );
 
 /** Create the Register Node script for all the nodes intended for a specific Cluster. You will then run the script on each hardware unit that is intended for that Cluster. The script creates a Node in the specified Cluster. It then binds the Node to this hardware unit, and activates the node hardware for use with MediaLive Anywhere. */
 export const makeCreateNodeRegistrationScript = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       createNodeRegistrationScriptOperation(),
     ),
@@ -4368,43 +4206,43 @@ export const makeCreateNodeRegistrationScript = () =>
 
 /** Create a partner input */
 export const makeCreatePartnerInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createPartnerInputOperation()),
   );
 
 /** Create an SdiSource for each video source that uses the SDI protocol. You will reference the SdiSource when you create an SDI input in MediaLive. You will also reference it in an SdiSourceMapping, in order to create a connection between the logical SdiSource and the physical SDI card and port that the physical SDI source uses. */
 export const makeCreateSdiSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createSdiSourceOperation()),
   );
 
 /** Initiates the creation of a new signal map. Will discover a new mediaResourceMap based on the provided discoveryEntryPointArn. */
 export const makeCreateSignalMap = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createSignalMapOperation()),
   );
 
 /** Create tags for a resource Success means AWS accepted the request. */
 export const makeCreateTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(createTagsOperation()),
   );
 
 /** Starts deletion of channel. The associated outputs are also deleted. */
 export const makeDeleteChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteChannelOperation()),
   );
 
 /** Delete the specified ChannelPlacementGroup that exists in the specified Cluster. */
 export const makeDeleteChannelPlacementGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteChannelPlacementGroupOperation()),
   );
 
 /** Deletes a cloudwatch alarm template. Success means AWS accepted the request. */
 export const makeDeleteCloudWatchAlarmTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       deleteCloudWatchAlarmTemplateOperation(),
     ),
@@ -4412,7 +4250,7 @@ export const makeDeleteCloudWatchAlarmTemplate = () =>
 
 /** Deletes a cloudwatch alarm template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted. Success means AWS accepted the request. */
 export const makeDeleteCloudWatchAlarmTemplateGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       deleteCloudWatchAlarmTemplateGroupOperation(),
     ),
@@ -4420,13 +4258,13 @@ export const makeDeleteCloudWatchAlarmTemplateGroup = () =>
 
 /** Delete a Cluster. The Cluster must be idle. */
 export const makeDeleteCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteClusterOperation()),
   );
 
 /** Deletes an eventbridge rule template. Success means AWS accepted the request. */
 export const makeDeleteEventBridgeRuleTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       deleteEventBridgeRuleTemplateOperation(),
     ),
@@ -4434,7 +4272,7 @@ export const makeDeleteEventBridgeRuleTemplate = () =>
 
 /** Deletes an eventbridge rule template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted. Success means AWS accepted the request. */
 export const makeDeleteEventBridgeRuleTemplateGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       deleteEventBridgeRuleTemplateGroupOperation(),
     ),
@@ -4442,73 +4280,73 @@ export const makeDeleteEventBridgeRuleTemplateGroup = () =>
 
 /** Deletes the input end point Success means AWS accepted the request. */
 export const makeDeleteInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteInputOperation()),
   );
 
 /** Deletes an Input Security Group Success means AWS accepted the request. */
 export const makeDeleteInputSecurityGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteInputSecurityGroupOperation()),
   );
 
 /** Delete a multiplex. The multiplex must be idle. */
 export const makeDeleteMultiplex = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteMultiplexOperation()),
   );
 
 /** Delete a program from a multiplex. */
 export const makeDeleteMultiplexProgram = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteMultiplexProgramOperation()),
   );
 
 /** Delete a Network. The Network must have no resources associated with it. */
 export const makeDeleteNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteNetworkOperation()),
   );
 
 /** Delete a Node. The Node must be IDLE. */
 export const makeDeleteNode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteNodeOperation()),
   );
 
-/** Delete an expired reservation. */
+/** Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month. */
 export const makeDeleteReservation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteReservationOperation()),
   );
 
 /** Delete all schedule actions on a channel. Success means AWS accepted the request. */
 export const makeDeleteSchedule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteScheduleOperation()),
   );
 
 /** Delete an SdiSource. The SdiSource must not be part of any SidSourceMapping and must not be attached to any input. */
 export const makeDeleteSdiSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteSdiSourceOperation()),
   );
 
 /** Deletes the specified signal map. Success means AWS accepted the request. */
 export const makeDeleteSignalMap = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteSignalMapOperation()),
   );
 
 /** Removes tags for a resource Success means AWS accepted the request. */
 export const makeDeleteTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(deleteTagsOperation()),
   );
 
 /** Describe account configuration */
 export const makeDescribeAccountConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       describeAccountConfigurationOperation(),
     ),
@@ -4516,13 +4354,13 @@ export const makeDescribeAccountConfiguration = () =>
 
 /** Gets details about a channel */
 export const makeDescribeChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeChannelOperation()),
   );
 
 /** Get details about a ChannelPlacementGroup. */
 export const makeDescribeChannelPlacementGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       describeChannelPlacementGroupOperation(),
     ),
@@ -4530,104 +4368,102 @@ export const makeDescribeChannelPlacementGroup = () =>
 
 /** Get details about a Cluster. */
 export const makeDescribeCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeClusterOperation()),
   );
 
 /** Produces details about an input */
 export const makeDescribeInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeInputOperation()),
   );
 
 /** Gets the details for the input device */
 export const makeDescribeInputDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeInputDeviceOperation()),
   );
 
 /** Get the latest thumbnail data for the input device. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
 export const makeDescribeInputDeviceThumbnail = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindStreamingOperation(mediaLiveService)(
         describeInputDeviceThumbnailOperation(),
       ),
-      FxEffect_map((response) =>
-        FxStruct_assign(response.headers, { body: response.body }),
-      ),
+      map((response) => assign(response.headers, { body: response.body })),
     ),
   );
 
 /** Produces a summary of an Input Security Group */
 export const makeDescribeInputSecurityGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeInputSecurityGroupOperation()),
   );
 
 /** Gets details about a multiplex. */
 export const makeDescribeMultiplex = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeMultiplexOperation()),
   );
 
 /** Get the details for a program in a multiplex. */
 export const makeDescribeMultiplexProgram = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeMultiplexProgramOperation()),
   );
 
 /** Get details about a Network. */
 export const makeDescribeNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeNetworkOperation()),
   );
 
 /** Get details about a Node in the specified Cluster. */
 export const makeDescribeNode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeNodeOperation()),
   );
 
 /** Get details for an offering. */
 export const makeDescribeOffering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeOfferingOperation()),
   );
 
 /** Get details for a reservation. */
 export const makeDescribeReservation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeReservationOperation()),
   );
 
 /** Get a channel schedule This call returns one page. Use describeSchedulePages to read subsequent pages. */
 export const makeDescribeSchedule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeScheduleOperation()),
   );
 
 /** Gets details about a SdiSource. */
 export const makeDescribeSdiSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeSdiSourceOperation()),
   );
 
 /** Describe the latest thumbnails data. */
 export const makeDescribeThumbnails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(describeThumbnailsOperation()),
   );
 
 /** Retrieves the specified cloudwatch alarm template. */
 export const makeGetCloudWatchAlarmTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(getCloudWatchAlarmTemplateOperation()),
   );
 
 /** Retrieves the specified cloudwatch alarm template group. */
 export const makeGetCloudWatchAlarmTemplateGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       getCloudWatchAlarmTemplateGroupOperation(),
     ),
@@ -4635,13 +4471,13 @@ export const makeGetCloudWatchAlarmTemplateGroup = () =>
 
 /** Retrieves the specified eventbridge rule template. */
 export const makeGetEventBridgeRuleTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(getEventBridgeRuleTemplateOperation()),
   );
 
 /** Retrieves the specified eventbridge rule template group. */
 export const makeGetEventBridgeRuleTemplateGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       getEventBridgeRuleTemplateGroupOperation(),
     ),
@@ -4649,31 +4485,31 @@ export const makeGetEventBridgeRuleTemplateGroup = () =>
 
 /** Retrieves the specified signal map. */
 export const makeGetSignalMap = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(getSignalMapOperation()),
   );
 
 /** List the alerts for a channel with optional filtering based on alert state. This call returns one page. Use listAlertsPages to read subsequent pages. */
 export const makeListAlerts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listAlertsOperation()),
   );
 
 /** Retrieve the list of ChannelPlacementGroups in the specified Cluster. This call returns one page. Use listChannelPlacementGroupsPages to read subsequent pages. */
 export const makeListChannelPlacementGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listChannelPlacementGroupsOperation()),
   );
 
 /** Produces list of channels that have been created This call returns one page. Use listChannelsPages to read subsequent pages. */
 export const makeListChannels = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listChannelsOperation()),
   );
 
 /** Lists cloudwatch alarm template groups. This call returns one page. Use listCloudWatchAlarmTemplateGroupsPages to read subsequent pages. */
 export const makeListCloudWatchAlarmTemplateGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       listCloudWatchAlarmTemplateGroupsOperation(),
     ),
@@ -4681,7 +4517,7 @@ export const makeListCloudWatchAlarmTemplateGroups = () =>
 
 /** Lists cloudwatch alarm templates. This call returns one page. Use listCloudWatchAlarmTemplatesPages to read subsequent pages. */
 export const makeListCloudWatchAlarmTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       listCloudWatchAlarmTemplatesOperation(),
     ),
@@ -4689,19 +4525,19 @@ export const makeListCloudWatchAlarmTemplates = () =>
 
 /** List the alerts for a cluster with optional filtering based on alert state. This call returns one page. Use listClusterAlertsPages to read subsequent pages. */
 export const makeListClusterAlerts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listClusterAlertsOperation()),
   );
 
 /** Retrieve the list of Clusters. This call returns one page. Use listClustersPages to read subsequent pages. */
 export const makeListClusters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listClustersOperation()),
   );
 
 /** Lists eventbridge rule template groups. This call returns one page. Use listEventBridgeRuleTemplateGroupsPages to read subsequent pages. */
 export const makeListEventBridgeRuleTemplateGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       listEventBridgeRuleTemplateGroupsOperation(),
     ),
@@ -4709,7 +4545,7 @@ export const makeListEventBridgeRuleTemplateGroups = () =>
 
 /** Lists eventbridge rule templates. This call returns one page. Use listEventBridgeRuleTemplatesPages to read subsequent pages. */
 export const makeListEventBridgeRuleTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       listEventBridgeRuleTemplatesOperation(),
     ),
@@ -4717,127 +4553,127 @@ export const makeListEventBridgeRuleTemplates = () =>
 
 /** List input devices that are currently being transferred. List input devices that you are transferring from your AWS account or input devices that another AWS account is transferring to you. This call returns one page. Use listInputDeviceTransfersPages to read subsequent pages. */
 export const makeListInputDeviceTransfers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listInputDeviceTransfersOperation()),
   );
 
 /** List input devices This call returns one page. Use listInputDevicesPages to read subsequent pages. */
 export const makeListInputDevices = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listInputDevicesOperation()),
   );
 
 /** Produces a list of Input Security Groups for an account This call returns one page. Use listInputSecurityGroupsPages to read subsequent pages. */
 export const makeListInputSecurityGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listInputSecurityGroupsOperation()),
   );
 
 /** Produces list of inputs that have been created This call returns one page. Use listInputsPages to read subsequent pages. */
 export const makeListInputs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listInputsOperation()),
   );
 
 /** List the alerts for a multiplex with optional filtering based on alert state. This call returns one page. Use listMultiplexAlertsPages to read subsequent pages. */
 export const makeListMultiplexAlerts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listMultiplexAlertsOperation()),
   );
 
 /** List the programs that currently exist for a specific multiplex. This call returns one page. Use listMultiplexProgramsPages to read subsequent pages. */
 export const makeListMultiplexPrograms = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listMultiplexProgramsOperation()),
   );
 
 /** Retrieve a list of the existing multiplexes. This call returns one page. Use listMultiplexesPages to read subsequent pages. */
 export const makeListMultiplexes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listMultiplexesOperation()),
   );
 
 /** Retrieve the list of Networks. This call returns one page. Use listNetworksPages to read subsequent pages. */
 export const makeListNetworks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listNetworksOperation()),
   );
 
 /** Retrieve the list of Nodes. This call returns one page. Use listNodesPages to read subsequent pages. */
 export const makeListNodes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listNodesOperation()),
   );
 
 /** List offerings available for purchase. This call returns one page. Use listOfferingsPages to read subsequent pages. */
 export const makeListOfferings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listOfferingsOperation()),
   );
 
 /** List purchased reservations. This call returns one page. Use listReservationsPages to read subsequent pages. */
 export const makeListReservations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listReservationsOperation()),
   );
 
 /** List all the SdiSources in the AWS account. This call returns one page. Use listSdiSourcesPages to read subsequent pages. */
 export const makeListSdiSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listSdiSourcesOperation()),
   );
 
 /** Lists signal maps. This call returns one page. Use listSignalMapsPages to read subsequent pages. */
 export const makeListSignalMaps = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listSignalMapsOperation()),
   );
 
 /** Produces list of tags that have been created for a resource */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listTagsForResourceOperation()),
   );
 
 /** Retrieves an array of all the encoder engine versions that are available in this AWS account. */
 export const makeListVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(listVersionsOperation()),
   );
 
 /** Purchase an offering and create a reservation. */
 export const makePurchaseOffering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(purchaseOfferingOperation()),
   );
 
 /** Send a reboot command to the specified input device. The device will begin rebooting within a few seconds of sending the command. When the reboot is complete, the device’s connection status will change to connected. Success means AWS accepted the request. */
 export const makeRebootInputDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(rebootInputDeviceOperation()),
   );
 
 /** Reject the transfer of the specified input device to your AWS account. Success means AWS accepted the request. */
 export const makeRejectInputDeviceTransfer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(rejectInputDeviceTransferOperation()),
   );
 
 /** Restart pipelines in one channel that is currently running. */
 export const makeRestartChannelPipelines = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(restartChannelPipelinesOperation()),
   );
 
 /** Starts an existing channel */
 export const makeStartChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(startChannelOperation()),
   );
 
 /** Initiates a deployment to delete the monitor of the specified signal map. */
 export const makeStartDeleteMonitorDeployment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       startDeleteMonitorDeploymentOperation(),
     ),
@@ -4845,13 +4681,13 @@ export const makeStartDeleteMonitorDeployment = () =>
 
 /** Start an input device that is attached to a MediaConnect flow. (There is no need to start a device that is attached to a MediaLive input; MediaLive starts the device when the channel starts.) Success means AWS accepted the request. */
 export const makeStartInputDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(startInputDeviceOperation()),
   );
 
 /** Start a maintenance window for the specified input device. Starting a maintenance window will give the device up to two hours to install software. If the device was streaming prior to the maintenance, it will resume streaming when the software is fully installed. Devices automatically install updates while they are powered on and their MediaLive channels are stopped. A maintenance window allows you to update a device without having to stop MediaLive channels that use the device. The device must remain powered on and connected to the internet for the duration of the maintenance. Success means AWS accepted the request. */
 export const makeStartInputDeviceMaintenanceWindow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       startInputDeviceMaintenanceWindowOperation(),
     ),
@@ -4859,73 +4695,73 @@ export const makeStartInputDeviceMaintenanceWindow = () =>
 
 /** Initiates a deployment to deploy the latest monitor of the specified signal map. */
 export const makeStartMonitorDeployment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(startMonitorDeploymentOperation()),
   );
 
 /** Start (run) the multiplex. Starting the multiplex does not start the channels. You must explicitly start each channel. */
 export const makeStartMultiplex = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(startMultiplexOperation()),
   );
 
 /** Initiates an update for the specified signal map. Will discover a new signal map if a changed discoveryEntryPointArn is provided. */
 export const makeStartUpdateSignalMap = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(startUpdateSignalMapOperation()),
   );
 
 /** Stops a running channel */
 export const makeStopChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(stopChannelOperation()),
   );
 
 /** Stop an input device that is attached to a MediaConnect flow. (There is no need to stop a device that is attached to a MediaLive input; MediaLive automatically stops the device when the channel stops.) Success means AWS accepted the request. */
 export const makeStopInputDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(stopInputDeviceOperation()),
   );
 
 /** Stops a running multiplex. If the multiplex isn't running, this action has no effect. */
 export const makeStopMultiplex = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(stopMultiplexOperation()),
   );
 
 /** Start an input device transfer to another AWS account. After you make the request, the other account must accept or reject the transfer. Success means AWS accepted the request. */
 export const makeTransferInputDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(transferInputDeviceOperation()),
   );
 
 /** Update account configuration */
 export const makeUpdateAccountConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateAccountConfigurationOperation()),
   );
 
 /** Updates a channel. */
 export const makeUpdateChannel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateChannelOperation()),
   );
 
 /** Changes the class of the channel. */
 export const makeUpdateChannelClass = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateChannelClassOperation()),
   );
 
 /** Change the settings for a ChannelPlacementGroup. */
 export const makeUpdateChannelPlacementGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateChannelPlacementGroupOperation()),
   );
 
 /** Updates the specified cloudwatch alarm template. */
 export const makeUpdateCloudWatchAlarmTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       updateCloudWatchAlarmTemplateOperation(),
     ),
@@ -4933,7 +4769,7 @@ export const makeUpdateCloudWatchAlarmTemplate = () =>
 
 /** Updates the specified cloudwatch alarm template group. */
 export const makeUpdateCloudWatchAlarmTemplateGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       updateCloudWatchAlarmTemplateGroupOperation(),
     ),
@@ -4941,13 +4777,13 @@ export const makeUpdateCloudWatchAlarmTemplateGroup = () =>
 
 /** Change the settings for a Cluster. */
 export const makeUpdateCluster = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateClusterOperation()),
   );
 
 /** Updates the specified eventbridge rule template. */
 export const makeUpdateEventBridgeRuleTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       updateEventBridgeRuleTemplateOperation(),
     ),
@@ -4955,7 +4791,7 @@ export const makeUpdateEventBridgeRuleTemplate = () =>
 
 /** Updates the specified eventbridge rule template group. */
 export const makeUpdateEventBridgeRuleTemplateGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(
       updateEventBridgeRuleTemplateGroupOperation(),
     ),
@@ -4963,519 +4799,505 @@ export const makeUpdateEventBridgeRuleTemplateGroup = () =>
 
 /** Updates an input. */
 export const makeUpdateInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateInputOperation()),
   );
 
 /** Updates the parameters for the input device. */
 export const makeUpdateInputDevice = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateInputDeviceOperation()),
   );
 
 /** Update an Input Security Group's Whilelists. */
 export const makeUpdateInputSecurityGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateInputSecurityGroupOperation()),
   );
 
 /** Updates a multiplex. */
 export const makeUpdateMultiplex = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateMultiplexOperation()),
   );
 
 /** Update a program in a multiplex. */
 export const makeUpdateMultiplexProgram = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateMultiplexProgramOperation()),
   );
 
 /** Change the settings for a Network. */
 export const makeUpdateNetwork = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateNetworkOperation()),
   );
 
 /** Change the settings for a Node. */
 export const makeUpdateNode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateNodeOperation()),
   );
 
 /** Update the state of a node. */
 export const makeUpdateNodeState = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateNodeStateOperation()),
   );
 
 /** Update reservation. */
 export const makeUpdateReservation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateReservationOperation()),
   );
 
 /** Change some of the settings in an SdiSource. */
 export const makeUpdateSdiSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaLiveService)(updateSdiSourceOperation()),
   );
 
 /** The makeMediaLiveClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMediaLiveClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(mediaLiveService);
-    const bindStreamingOperation = aws.bindStreamingOperation(mediaLiveService);
-    const bindOperationPages = aws.bindOperationPages(mediaLiveService);
-    const describeScheduleOperationDefinition = describeScheduleOperation();
-    const listAlertsOperationDefinition = listAlertsOperation();
-    const listChannelPlacementGroupsOperationDefinition =
-      listChannelPlacementGroupsOperation();
-    const listChannelsOperationDefinition = listChannelsOperation();
-    const listCloudWatchAlarmTemplateGroupsOperationDefinition =
-      listCloudWatchAlarmTemplateGroupsOperation();
-    const listCloudWatchAlarmTemplatesOperationDefinition =
-      listCloudWatchAlarmTemplatesOperation();
-    const listClusterAlertsOperationDefinition = listClusterAlertsOperation();
-    const listClustersOperationDefinition = listClustersOperation();
-    const listEventBridgeRuleTemplateGroupsOperationDefinition =
-      listEventBridgeRuleTemplateGroupsOperation();
-    const listEventBridgeRuleTemplatesOperationDefinition =
-      listEventBridgeRuleTemplatesOperation();
-    const listInputDeviceTransfersOperationDefinition =
-      listInputDeviceTransfersOperation();
-    const listInputDevicesOperationDefinition = listInputDevicesOperation();
-    const listInputSecurityGroupsOperationDefinition =
-      listInputSecurityGroupsOperation();
-    const listInputsOperationDefinition = listInputsOperation();
-    const listMultiplexAlertsOperationDefinition =
-      listMultiplexAlertsOperation();
-    const listMultiplexProgramsOperationDefinition =
-      listMultiplexProgramsOperation();
-    const listMultiplexesOperationDefinition = listMultiplexesOperation();
-    const listNetworksOperationDefinition = listNetworksOperation();
-    const listNodesOperationDefinition = listNodesOperation();
-    const listOfferingsOperationDefinition = listOfferingsOperation();
-    const listReservationsOperationDefinition = listReservationsOperation();
-    const listSdiSourcesOperationDefinition = listSdiSourcesOperation();
-    const listSignalMapsOperationDefinition = listSignalMapsOperation();
-    return {
-      /** Accept an incoming input device transfer. The ownership of the device will transfer to your AWS account. Success means AWS accepted the request. */
-      acceptInputDeviceTransfer: bindOperation(
-        acceptInputDeviceTransferOperation(),
-      ),
-      /** Starts delete of resources. */
-      batchDelete: bindOperation(batchDeleteOperation()),
-      /** Starts existing resources */
-      batchStart: bindOperation(batchStartOperation()),
-      /** Stops running resources */
-      batchStop: bindOperation(batchStopOperation()),
-      /** Update a channel schedule */
-      batchUpdateSchedule: bindOperation(batchUpdateScheduleOperation()),
-      /** Cancel an input device transfer that you have requested. Success means AWS accepted the request. */
-      cancelInputDeviceTransfer: bindOperation(
-        cancelInputDeviceTransferOperation(),
-      ),
-      /** Send a request to claim an AWS Elemental device that you have purchased from a third-party vendor. After the request succeeds, you will own the device. Success means AWS accepted the request. */
-      claimDevice: bindOperation(claimDeviceOperation()),
-      /** Creates a new channel */
-      createChannel: bindOperation(createChannelOperation()),
-      /** Create a ChannelPlacementGroup in the specified Cluster. As part of the create operation, you specify the Nodes to attach the group to.After you create a ChannelPlacementGroup, you add Channels to the group (you do this by modifying the Channels to add them to a specific group). You now have an association of Channels to ChannelPlacementGroup, and ChannelPlacementGroup to Nodes. This association means that all the Channels in the group are able to run on any of the Nodes associated with the group. */
-      createChannelPlacementGroup: bindOperation(
-        createChannelPlacementGroupOperation(),
-      ),
-      /** Creates a cloudwatch alarm template to dynamically generate cloudwatch metric alarms on targeted resource types. */
-      createCloudWatchAlarmTemplate: bindOperation(
-        createCloudWatchAlarmTemplateOperation(),
-      ),
-      /** Creates a cloudwatch alarm template group to group your cloudwatch alarm templates and to attach to signal maps for dynamically creating alarms. */
-      createCloudWatchAlarmTemplateGroup: bindOperation(
-        createCloudWatchAlarmTemplateGroupOperation(),
-      ),
-      /** Create a new Cluster. */
-      createCluster: bindOperation(createClusterOperation()),
-      /** Creates an eventbridge rule template to monitor events and send notifications to your targeted resources. */
-      createEventBridgeRuleTemplate: bindOperation(
-        createEventBridgeRuleTemplateOperation(),
-      ),
-      /** Creates an eventbridge rule template group to group your eventbridge rule templates and to attach to signal maps for dynamically creating notification rules. */
-      createEventBridgeRuleTemplateGroup: bindOperation(
-        createEventBridgeRuleTemplateGroupOperation(),
-      ),
-      /** Create an input */
-      createInput: bindOperation(createInputOperation()),
-      /** Creates a Input Security Group */
-      createInputSecurityGroup: bindOperation(
-        createInputSecurityGroupOperation(),
-      ),
-      /** Create a new multiplex. */
-      createMultiplex: bindOperation(createMultiplexOperation()),
-      /** Create a new program in the multiplex. */
-      createMultiplexProgram: bindOperation(createMultiplexProgramOperation()),
-      /** Create as many Networks as you need. You will associate one or more Clusters with each Network.Each Network provides MediaLive Anywhere with required information about the network in your organization that you are using for video encoding using MediaLive. */
-      createNetwork: bindOperation(createNetworkOperation()),
-      /** Create a Node in the specified Cluster. You can also create Nodes using the CreateNodeRegistrationScript. Note that you can't move a Node to another Cluster. */
-      createNode: bindOperation(createNodeOperation()),
-      /** Create the Register Node script for all the nodes intended for a specific Cluster. You will then run the script on each hardware unit that is intended for that Cluster. The script creates a Node in the specified Cluster. It then binds the Node to this hardware unit, and activates the node hardware for use with MediaLive Anywhere. */
-      createNodeRegistrationScript: bindOperation(
-        createNodeRegistrationScriptOperation(),
-      ),
-      /** Create a partner input */
-      createPartnerInput: bindOperation(createPartnerInputOperation()),
-      /** Create an SdiSource for each video source that uses the SDI protocol. You will reference the SdiSource when you create an SDI input in MediaLive. You will also reference it in an SdiSourceMapping, in order to create a connection between the logical SdiSource and the physical SDI card and port that the physical SDI source uses. */
-      createSdiSource: bindOperation(createSdiSourceOperation()),
-      /** Initiates the creation of a new signal map. Will discover a new mediaResourceMap based on the provided discoveryEntryPointArn. */
-      createSignalMap: bindOperation(createSignalMapOperation()),
-      /** Create tags for a resource Success means AWS accepted the request. */
-      createTags: bindOperation(createTagsOperation()),
-      /** Starts deletion of channel. The associated outputs are also deleted. */
-      deleteChannel: bindOperation(deleteChannelOperation()),
-      /** Delete the specified ChannelPlacementGroup that exists in the specified Cluster. */
-      deleteChannelPlacementGroup: bindOperation(
-        deleteChannelPlacementGroupOperation(),
-      ),
-      /** Deletes a cloudwatch alarm template. Success means AWS accepted the request. */
-      deleteCloudWatchAlarmTemplate: bindOperation(
-        deleteCloudWatchAlarmTemplateOperation(),
-      ),
-      /** Deletes a cloudwatch alarm template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted. Success means AWS accepted the request. */
-      deleteCloudWatchAlarmTemplateGroup: bindOperation(
-        deleteCloudWatchAlarmTemplateGroupOperation(),
-      ),
-      /** Delete a Cluster. The Cluster must be idle. */
-      deleteCluster: bindOperation(deleteClusterOperation()),
-      /** Deletes an eventbridge rule template. Success means AWS accepted the request. */
-      deleteEventBridgeRuleTemplate: bindOperation(
-        deleteEventBridgeRuleTemplateOperation(),
-      ),
-      /** Deletes an eventbridge rule template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted. Success means AWS accepted the request. */
-      deleteEventBridgeRuleTemplateGroup: bindOperation(
-        deleteEventBridgeRuleTemplateGroupOperation(),
-      ),
-      /** Deletes the input end point Success means AWS accepted the request. */
-      deleteInput: bindOperation(deleteInputOperation()),
-      /** Deletes an Input Security Group Success means AWS accepted the request. */
-      deleteInputSecurityGroup: bindOperation(
-        deleteInputSecurityGroupOperation(),
-      ),
-      /** Delete a multiplex. The multiplex must be idle. */
-      deleteMultiplex: bindOperation(deleteMultiplexOperation()),
-      /** Delete a program from a multiplex. */
-      deleteMultiplexProgram: bindOperation(deleteMultiplexProgramOperation()),
-      /** Delete a Network. The Network must have no resources associated with it. */
-      deleteNetwork: bindOperation(deleteNetworkOperation()),
-      /** Delete a Node. The Node must be IDLE. */
-      deleteNode: bindOperation(deleteNodeOperation()),
-      /** Delete an expired reservation. */
-      deleteReservation: bindOperation(deleteReservationOperation()),
-      /** Delete all schedule actions on a channel. Success means AWS accepted the request. */
-      deleteSchedule: bindOperation(deleteScheduleOperation()),
-      /** Delete an SdiSource. The SdiSource must not be part of any SidSourceMapping and must not be attached to any input. */
-      deleteSdiSource: bindOperation(deleteSdiSourceOperation()),
-      /** Deletes the specified signal map. Success means AWS accepted the request. */
-      deleteSignalMap: bindOperation(deleteSignalMapOperation()),
-      /** Removes tags for a resource Success means AWS accepted the request. */
-      deleteTags: bindOperation(deleteTagsOperation()),
-      /** Describe account configuration */
-      describeAccountConfiguration: bindOperation(
-        describeAccountConfigurationOperation(),
-      ),
-      /** Gets details about a channel */
-      describeChannel: bindOperation(describeChannelOperation()),
-      /** Get details about a ChannelPlacementGroup. */
-      describeChannelPlacementGroup: bindOperation(
-        describeChannelPlacementGroupOperation(),
-      ),
-      /** Get details about a Cluster. */
-      describeCluster: bindOperation(describeClusterOperation()),
-      /** Produces details about an input */
-      describeInput: bindOperation(describeInputOperation()),
-      /** Gets the details for the input device */
-      describeInputDevice: bindOperation(describeInputDeviceOperation()),
-      /** Get the latest thumbnail data for the input device. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
-      describeInputDeviceThumbnail: FxFunction_flow(
-        bindStreamingOperation(describeInputDeviceThumbnailOperation()),
-        FxEffect_map((response) =>
-          FxStruct_assign(response.headers, { body: response.body }),
-        ),
-      ),
-      /** Produces a summary of an Input Security Group */
-      describeInputSecurityGroup: bindOperation(
-        describeInputSecurityGroupOperation(),
-      ),
-      /** Gets details about a multiplex. */
-      describeMultiplex: bindOperation(describeMultiplexOperation()),
-      /** Get the details for a program in a multiplex. */
-      describeMultiplexProgram: bindOperation(
-        describeMultiplexProgramOperation(),
-      ),
-      /** Get details about a Network. */
-      describeNetwork: bindOperation(describeNetworkOperation()),
-      /** Get details about a Node in the specified Cluster. */
-      describeNode: bindOperation(describeNodeOperation()),
-      /** Get details for an offering. */
-      describeOffering: bindOperation(describeOfferingOperation()),
-      /** Get details for a reservation. */
-      describeReservation: bindOperation(describeReservationOperation()),
-      /** Get a channel schedule This call returns one page. Use describeSchedulePages to read subsequent pages. */
-      describeSchedule: bindOperation(describeScheduleOperationDefinition),
-      /** Gets details about a SdiSource. */
-      describeSdiSource: bindOperation(describeSdiSourceOperation()),
-      /** Describe the latest thumbnails data. */
-      describeThumbnails: bindOperation(describeThumbnailsOperation()),
-      /** Retrieves the specified cloudwatch alarm template. */
-      getCloudWatchAlarmTemplate: bindOperation(
-        getCloudWatchAlarmTemplateOperation(),
-      ),
-      /** Retrieves the specified cloudwatch alarm template group. */
-      getCloudWatchAlarmTemplateGroup: bindOperation(
-        getCloudWatchAlarmTemplateGroupOperation(),
-      ),
-      /** Retrieves the specified eventbridge rule template. */
-      getEventBridgeRuleTemplate: bindOperation(
-        getEventBridgeRuleTemplateOperation(),
-      ),
-      /** Retrieves the specified eventbridge rule template group. */
-      getEventBridgeRuleTemplateGroup: bindOperation(
-        getEventBridgeRuleTemplateGroupOperation(),
-      ),
-      /** Retrieves the specified signal map. */
-      getSignalMap: bindOperation(getSignalMapOperation()),
-      /** List the alerts for a channel with optional filtering based on alert state. This call returns one page. Use listAlertsPages to read subsequent pages. */
-      listAlerts: bindOperation(listAlertsOperationDefinition),
-      /** Retrieve the list of ChannelPlacementGroups in the specified Cluster. This call returns one page. Use listChannelPlacementGroupsPages to read subsequent pages. */
-      listChannelPlacementGroups: bindOperation(
-        listChannelPlacementGroupsOperationDefinition,
-      ),
-      /** Produces list of channels that have been created This call returns one page. Use listChannelsPages to read subsequent pages. */
-      listChannels: bindOperation(listChannelsOperationDefinition),
-      /** Lists cloudwatch alarm template groups. This call returns one page. Use listCloudWatchAlarmTemplateGroupsPages to read subsequent pages. */
-      listCloudWatchAlarmTemplateGroups: bindOperation(
-        listCloudWatchAlarmTemplateGroupsOperationDefinition,
-      ),
-      /** Lists cloudwatch alarm templates. This call returns one page. Use listCloudWatchAlarmTemplatesPages to read subsequent pages. */
-      listCloudWatchAlarmTemplates: bindOperation(
-        listCloudWatchAlarmTemplatesOperationDefinition,
-      ),
-      /** List the alerts for a cluster with optional filtering based on alert state. This call returns one page. Use listClusterAlertsPages to read subsequent pages. */
-      listClusterAlerts: bindOperation(listClusterAlertsOperationDefinition),
-      /** Retrieve the list of Clusters. This call returns one page. Use listClustersPages to read subsequent pages. */
-      listClusters: bindOperation(listClustersOperationDefinition),
-      /** Lists eventbridge rule template groups. This call returns one page. Use listEventBridgeRuleTemplateGroupsPages to read subsequent pages. */
-      listEventBridgeRuleTemplateGroups: bindOperation(
-        listEventBridgeRuleTemplateGroupsOperationDefinition,
-      ),
-      /** Lists eventbridge rule templates. This call returns one page. Use listEventBridgeRuleTemplatesPages to read subsequent pages. */
-      listEventBridgeRuleTemplates: bindOperation(
-        listEventBridgeRuleTemplatesOperationDefinition,
-      ),
-      /** List input devices that are currently being transferred. List input devices that you are transferring from your AWS account or input devices that another AWS account is transferring to you. This call returns one page. Use listInputDeviceTransfersPages to read subsequent pages. */
-      listInputDeviceTransfers: bindOperation(
-        listInputDeviceTransfersOperationDefinition,
-      ),
-      /** List input devices This call returns one page. Use listInputDevicesPages to read subsequent pages. */
-      listInputDevices: bindOperation(listInputDevicesOperationDefinition),
-      /** Produces a list of Input Security Groups for an account This call returns one page. Use listInputSecurityGroupsPages to read subsequent pages. */
-      listInputSecurityGroups: bindOperation(
-        listInputSecurityGroupsOperationDefinition,
-      ),
-      /** Produces list of inputs that have been created This call returns one page. Use listInputsPages to read subsequent pages. */
-      listInputs: bindOperation(listInputsOperationDefinition),
-      /** List the alerts for a multiplex with optional filtering based on alert state. This call returns one page. Use listMultiplexAlertsPages to read subsequent pages. */
-      listMultiplexAlerts: bindOperation(
-        listMultiplexAlertsOperationDefinition,
-      ),
-      /** List the programs that currently exist for a specific multiplex. This call returns one page. Use listMultiplexProgramsPages to read subsequent pages. */
-      listMultiplexPrograms: bindOperation(
-        listMultiplexProgramsOperationDefinition,
-      ),
-      /** Retrieve a list of the existing multiplexes. This call returns one page. Use listMultiplexesPages to read subsequent pages. */
-      listMultiplexes: bindOperation(listMultiplexesOperationDefinition),
-      /** Retrieve the list of Networks. This call returns one page. Use listNetworksPages to read subsequent pages. */
-      listNetworks: bindOperation(listNetworksOperationDefinition),
-      /** Retrieve the list of Nodes. This call returns one page. Use listNodesPages to read subsequent pages. */
-      listNodes: bindOperation(listNodesOperationDefinition),
-      /** List offerings available for purchase. This call returns one page. Use listOfferingsPages to read subsequent pages. */
-      listOfferings: bindOperation(listOfferingsOperationDefinition),
-      /** List purchased reservations. This call returns one page. Use listReservationsPages to read subsequent pages. */
-      listReservations: bindOperation(listReservationsOperationDefinition),
-      /** List all the SdiSources in the AWS account. This call returns one page. Use listSdiSourcesPages to read subsequent pages. */
-      listSdiSources: bindOperation(listSdiSourcesOperationDefinition),
-      /** Lists signal maps. This call returns one page. Use listSignalMapsPages to read subsequent pages. */
-      listSignalMaps: bindOperation(listSignalMapsOperationDefinition),
-      /** Produces list of tags that have been created for a resource */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Retrieves an array of all the encoder engine versions that are available in this AWS account. */
-      listVersions: bindOperation(listVersionsOperation()),
-      /** Purchase an offering and create a reservation. */
-      purchaseOffering: bindOperation(purchaseOfferingOperation()),
-      /** Send a reboot command to the specified input device. The device will begin rebooting within a few seconds of sending the command. When the reboot is complete, the device’s connection status will change to connected. Success means AWS accepted the request. */
-      rebootInputDevice: bindOperation(rebootInputDeviceOperation()),
-      /** Reject the transfer of the specified input device to your AWS account. Success means AWS accepted the request. */
-      rejectInputDeviceTransfer: bindOperation(
-        rejectInputDeviceTransferOperation(),
-      ),
-      /** Restart pipelines in one channel that is currently running. */
-      restartChannelPipelines: bindOperation(
-        restartChannelPipelinesOperation(),
-      ),
-      /** Starts an existing channel */
-      startChannel: bindOperation(startChannelOperation()),
-      /** Initiates a deployment to delete the monitor of the specified signal map. */
-      startDeleteMonitorDeployment: bindOperation(
-        startDeleteMonitorDeploymentOperation(),
-      ),
-      /** Start an input device that is attached to a MediaConnect flow. (There is no need to start a device that is attached to a MediaLive input; MediaLive starts the device when the channel starts.) Success means AWS accepted the request. */
-      startInputDevice: bindOperation(startInputDeviceOperation()),
-      /** Start a maintenance window for the specified input device. Starting a maintenance window will give the device up to two hours to install software. If the device was streaming prior to the maintenance, it will resume streaming when the software is fully installed. Devices automatically install updates while they are powered on and their MediaLive channels are stopped. A maintenance window allows you to update a device without having to stop MediaLive channels that use the device. The device must remain powered on and connected to the internet for the duration of the maintenance. Success means AWS accepted the request. */
-      startInputDeviceMaintenanceWindow: bindOperation(
-        startInputDeviceMaintenanceWindowOperation(),
-      ),
-      /** Initiates a deployment to deploy the latest monitor of the specified signal map. */
-      startMonitorDeployment: bindOperation(startMonitorDeploymentOperation()),
-      /** Start (run) the multiplex. Starting the multiplex does not start the channels. You must explicitly start each channel. */
-      startMultiplex: bindOperation(startMultiplexOperation()),
-      /** Initiates an update for the specified signal map. Will discover a new signal map if a changed discoveryEntryPointArn is provided. */
-      startUpdateSignalMap: bindOperation(startUpdateSignalMapOperation()),
-      /** Stops a running channel */
-      stopChannel: bindOperation(stopChannelOperation()),
-      /** Stop an input device that is attached to a MediaConnect flow. (There is no need to stop a device that is attached to a MediaLive input; MediaLive automatically stops the device when the channel stops.) Success means AWS accepted the request. */
-      stopInputDevice: bindOperation(stopInputDeviceOperation()),
-      /** Stops a running multiplex. If the multiplex isn't running, this action has no effect. */
-      stopMultiplex: bindOperation(stopMultiplexOperation()),
-      /** Start an input device transfer to another AWS account. After you make the request, the other account must accept or reject the transfer. Success means AWS accepted the request. */
-      transferInputDevice: bindOperation(transferInputDeviceOperation()),
-      /** Update account configuration */
-      updateAccountConfiguration: bindOperation(
-        updateAccountConfigurationOperation(),
-      ),
-      /** Updates a channel. */
-      updateChannel: bindOperation(updateChannelOperation()),
-      /** Changes the class of the channel. */
-      updateChannelClass: bindOperation(updateChannelClassOperation()),
-      /** Change the settings for a ChannelPlacementGroup. */
-      updateChannelPlacementGroup: bindOperation(
-        updateChannelPlacementGroupOperation(),
-      ),
-      /** Updates the specified cloudwatch alarm template. */
-      updateCloudWatchAlarmTemplate: bindOperation(
-        updateCloudWatchAlarmTemplateOperation(),
-      ),
-      /** Updates the specified cloudwatch alarm template group. */
-      updateCloudWatchAlarmTemplateGroup: bindOperation(
-        updateCloudWatchAlarmTemplateGroupOperation(),
-      ),
-      /** Change the settings for a Cluster. */
-      updateCluster: bindOperation(updateClusterOperation()),
-      /** Updates the specified eventbridge rule template. */
-      updateEventBridgeRuleTemplate: bindOperation(
-        updateEventBridgeRuleTemplateOperation(),
-      ),
-      /** Updates the specified eventbridge rule template group. */
-      updateEventBridgeRuleTemplateGroup: bindOperation(
-        updateEventBridgeRuleTemplateGroupOperation(),
-      ),
-      /** Updates an input. */
-      updateInput: bindOperation(updateInputOperation()),
-      /** Updates the parameters for the input device. */
-      updateInputDevice: bindOperation(updateInputDeviceOperation()),
-      /** Update an Input Security Group's Whilelists. */
-      updateInputSecurityGroup: bindOperation(
-        updateInputSecurityGroupOperation(),
-      ),
-      /** Updates a multiplex. */
-      updateMultiplex: bindOperation(updateMultiplexOperation()),
-      /** Update a program in a multiplex. */
-      updateMultiplexProgram: bindOperation(updateMultiplexProgramOperation()),
-      /** Change the settings for a Network. */
-      updateNetwork: bindOperation(updateNetworkOperation()),
-      /** Change the settings for a Node. */
-      updateNode: bindOperation(updateNodeOperation()),
-      /** Update the state of a node. */
-      updateNodeState: bindOperation(updateNodeStateOperation()),
-      /** Update reservation. */
-      updateReservation: bindOperation(updateReservationOperation()),
-      /** Change some of the settings in an SdiSource. */
-      updateSdiSource: bindOperation(updateSdiSourceOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeSchedulePages: bindOperationPages(
-        describeScheduleOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAlertsPages: bindOperationPages(listAlertsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listChannelPlacementGroupsPages: bindOperationPages(
-        listChannelPlacementGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listChannelsPages: bindOperationPages(listChannelsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCloudWatchAlarmTemplateGroupsPages: bindOperationPages(
-        listCloudWatchAlarmTemplateGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCloudWatchAlarmTemplatesPages: bindOperationPages(
-        listCloudWatchAlarmTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listClusterAlertsPages: bindOperationPages(
-        listClusterAlertsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listClustersPages: bindOperationPages(listClustersOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEventBridgeRuleTemplateGroupsPages: bindOperationPages(
-        listEventBridgeRuleTemplateGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEventBridgeRuleTemplatesPages: bindOperationPages(
-        listEventBridgeRuleTemplatesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listInputDeviceTransfersPages: bindOperationPages(
-        listInputDeviceTransfersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listInputDevicesPages: bindOperationPages(
-        listInputDevicesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listInputSecurityGroupsPages: bindOperationPages(
-        listInputSecurityGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listInputsPages: bindOperationPages(listInputsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMultiplexAlertsPages: bindOperationPages(
-        listMultiplexAlertsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMultiplexProgramsPages: bindOperationPages(
-        listMultiplexProgramsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMultiplexesPages: bindOperationPages(
-        listMultiplexesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listNetworksPages: bindOperationPages(listNetworksOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listNodesPages: bindOperationPages(listNodesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listOfferingsPages: bindOperationPages(listOfferingsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listReservationsPages: bindOperationPages(
-        listReservationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSdiSourcesPages: bindOperationPages(
-        listSdiSourcesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSignalMapsPages: bindOperationPages(
-        listSignalMapsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeMediaLiveClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(mediaLiveService);
+  const bindStreamingOperation = aws.bindStreamingOperation(mediaLiveService);
+  const bindOperationPages = aws.bindOperationPages(mediaLiveService);
+  const describeScheduleOperationDefinition = describeScheduleOperation();
+  const listAlertsOperationDefinition = listAlertsOperation();
+  const listChannelPlacementGroupsOperationDefinition =
+    listChannelPlacementGroupsOperation();
+  const listChannelsOperationDefinition = listChannelsOperation();
+  const listCloudWatchAlarmTemplateGroupsOperationDefinition =
+    listCloudWatchAlarmTemplateGroupsOperation();
+  const listCloudWatchAlarmTemplatesOperationDefinition =
+    listCloudWatchAlarmTemplatesOperation();
+  const listClusterAlertsOperationDefinition = listClusterAlertsOperation();
+  const listClustersOperationDefinition = listClustersOperation();
+  const listEventBridgeRuleTemplateGroupsOperationDefinition =
+    listEventBridgeRuleTemplateGroupsOperation();
+  const listEventBridgeRuleTemplatesOperationDefinition =
+    listEventBridgeRuleTemplatesOperation();
+  const listInputDeviceTransfersOperationDefinition =
+    listInputDeviceTransfersOperation();
+  const listInputDevicesOperationDefinition = listInputDevicesOperation();
+  const listInputSecurityGroupsOperationDefinition =
+    listInputSecurityGroupsOperation();
+  const listInputsOperationDefinition = listInputsOperation();
+  const listMultiplexAlertsOperationDefinition = listMultiplexAlertsOperation();
+  const listMultiplexProgramsOperationDefinition =
+    listMultiplexProgramsOperation();
+  const listMultiplexesOperationDefinition = listMultiplexesOperation();
+  const listNetworksOperationDefinition = listNetworksOperation();
+  const listNodesOperationDefinition = listNodesOperation();
+  const listOfferingsOperationDefinition = listOfferingsOperation();
+  const listReservationsOperationDefinition = listReservationsOperation();
+  const listSdiSourcesOperationDefinition = listSdiSourcesOperation();
+  const listSignalMapsOperationDefinition = listSignalMapsOperation();
+  return {
+    /** Accept an incoming input device transfer. The ownership of the device will transfer to your AWS account. Success means AWS accepted the request. */
+    acceptInputDeviceTransfer: bindOperation(
+      acceptInputDeviceTransferOperation(),
+    ),
+    /** Starts delete of resources. */
+    batchDelete: bindOperation(batchDeleteOperation()),
+    /** Starts existing resources */
+    batchStart: bindOperation(batchStartOperation()),
+    /** Stops running resources */
+    batchStop: bindOperation(batchStopOperation()),
+    /** Update a channel schedule */
+    batchUpdateSchedule: bindOperation(batchUpdateScheduleOperation()),
+    /** Cancel an input device transfer that you have requested. Success means AWS accepted the request. */
+    cancelInputDeviceTransfer: bindOperation(
+      cancelInputDeviceTransferOperation(),
+    ),
+    /** Send a request to claim an AWS Elemental device that you have purchased from a third-party vendor. After the request succeeds, you will own the device. Success means AWS accepted the request. */
+    claimDevice: bindOperation(claimDeviceOperation()),
+    /** Creates a new channel */
+    createChannel: bindOperation(createChannelOperation()),
+    /** Create a ChannelPlacementGroup in the specified Cluster. As part of the create operation, you specify the Nodes to attach the group to.After you create a ChannelPlacementGroup, you add Channels to the group (you do this by modifying the Channels to add them to a specific group). You now have an association of Channels to ChannelPlacementGroup, and ChannelPlacementGroup to Nodes. This association means that all the Channels in the group are able to run on any of the Nodes associated with the group. */
+    createChannelPlacementGroup: bindOperation(
+      createChannelPlacementGroupOperation(),
+    ),
+    /** Creates a cloudwatch alarm template to dynamically generate cloudwatch metric alarms on targeted resource types. */
+    createCloudWatchAlarmTemplate: bindOperation(
+      createCloudWatchAlarmTemplateOperation(),
+    ),
+    /** Creates a cloudwatch alarm template group to group your cloudwatch alarm templates and to attach to signal maps for dynamically creating alarms. */
+    createCloudWatchAlarmTemplateGroup: bindOperation(
+      createCloudWatchAlarmTemplateGroupOperation(),
+    ),
+    /** Create a new Cluster. */
+    createCluster: bindOperation(createClusterOperation()),
+    /** Creates an eventbridge rule template to monitor events and send notifications to your targeted resources. */
+    createEventBridgeRuleTemplate: bindOperation(
+      createEventBridgeRuleTemplateOperation(),
+    ),
+    /** Creates an eventbridge rule template group to group your eventbridge rule templates and to attach to signal maps for dynamically creating notification rules. */
+    createEventBridgeRuleTemplateGroup: bindOperation(
+      createEventBridgeRuleTemplateGroupOperation(),
+    ),
+    /** Create an input */
+    createInput: bindOperation(createInputOperation()),
+    /** Creates a Input Security Group */
+    createInputSecurityGroup: bindOperation(
+      createInputSecurityGroupOperation(),
+    ),
+    /** Create a new multiplex. */
+    createMultiplex: bindOperation(createMultiplexOperation()),
+    /** Create a new program in the multiplex. */
+    createMultiplexProgram: bindOperation(createMultiplexProgramOperation()),
+    /** Create as many Networks as you need. You will associate one or more Clusters with each Network.Each Network provides MediaLive Anywhere with required information about the network in your organization that you are using for video encoding using MediaLive. */
+    createNetwork: bindOperation(createNetworkOperation()),
+    /** Create a Node in the specified Cluster. You can also create Nodes using the CreateNodeRegistrationScript. Note that you can't move a Node to another Cluster. */
+    createNode: bindOperation(createNodeOperation()),
+    /** Create the Register Node script for all the nodes intended for a specific Cluster. You will then run the script on each hardware unit that is intended for that Cluster. The script creates a Node in the specified Cluster. It then binds the Node to this hardware unit, and activates the node hardware for use with MediaLive Anywhere. */
+    createNodeRegistrationScript: bindOperation(
+      createNodeRegistrationScriptOperation(),
+    ),
+    /** Create a partner input */
+    createPartnerInput: bindOperation(createPartnerInputOperation()),
+    /** Create an SdiSource for each video source that uses the SDI protocol. You will reference the SdiSource when you create an SDI input in MediaLive. You will also reference it in an SdiSourceMapping, in order to create a connection between the logical SdiSource and the physical SDI card and port that the physical SDI source uses. */
+    createSdiSource: bindOperation(createSdiSourceOperation()),
+    /** Initiates the creation of a new signal map. Will discover a new mediaResourceMap based on the provided discoveryEntryPointArn. */
+    createSignalMap: bindOperation(createSignalMapOperation()),
+    /** Create tags for a resource Success means AWS accepted the request. */
+    createTags: bindOperation(createTagsOperation()),
+    /** Starts deletion of channel. The associated outputs are also deleted. */
+    deleteChannel: bindOperation(deleteChannelOperation()),
+    /** Delete the specified ChannelPlacementGroup that exists in the specified Cluster. */
+    deleteChannelPlacementGroup: bindOperation(
+      deleteChannelPlacementGroupOperation(),
+    ),
+    /** Deletes a cloudwatch alarm template. Success means AWS accepted the request. */
+    deleteCloudWatchAlarmTemplate: bindOperation(
+      deleteCloudWatchAlarmTemplateOperation(),
+    ),
+    /** Deletes a cloudwatch alarm template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted. Success means AWS accepted the request. */
+    deleteCloudWatchAlarmTemplateGroup: bindOperation(
+      deleteCloudWatchAlarmTemplateGroupOperation(),
+    ),
+    /** Delete a Cluster. The Cluster must be idle. */
+    deleteCluster: bindOperation(deleteClusterOperation()),
+    /** Deletes an eventbridge rule template. Success means AWS accepted the request. */
+    deleteEventBridgeRuleTemplate: bindOperation(
+      deleteEventBridgeRuleTemplateOperation(),
+    ),
+    /** Deletes an eventbridge rule template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted. Success means AWS accepted the request. */
+    deleteEventBridgeRuleTemplateGroup: bindOperation(
+      deleteEventBridgeRuleTemplateGroupOperation(),
+    ),
+    /** Deletes the input end point Success means AWS accepted the request. */
+    deleteInput: bindOperation(deleteInputOperation()),
+    /** Deletes an Input Security Group Success means AWS accepted the request. */
+    deleteInputSecurityGroup: bindOperation(
+      deleteInputSecurityGroupOperation(),
+    ),
+    /** Delete a multiplex. The multiplex must be idle. */
+    deleteMultiplex: bindOperation(deleteMultiplexOperation()),
+    /** Delete a program from a multiplex. */
+    deleteMultiplexProgram: bindOperation(deleteMultiplexProgramOperation()),
+    /** Delete a Network. The Network must have no resources associated with it. */
+    deleteNetwork: bindOperation(deleteNetworkOperation()),
+    /** Delete a Node. The Node must be IDLE. */
+    deleteNode: bindOperation(deleteNodeOperation()),
+    /** Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month. */
+    deleteReservation: bindOperation(deleteReservationOperation()),
+    /** Delete all schedule actions on a channel. Success means AWS accepted the request. */
+    deleteSchedule: bindOperation(deleteScheduleOperation()),
+    /** Delete an SdiSource. The SdiSource must not be part of any SidSourceMapping and must not be attached to any input. */
+    deleteSdiSource: bindOperation(deleteSdiSourceOperation()),
+    /** Deletes the specified signal map. Success means AWS accepted the request. */
+    deleteSignalMap: bindOperation(deleteSignalMapOperation()),
+    /** Removes tags for a resource Success means AWS accepted the request. */
+    deleteTags: bindOperation(deleteTagsOperation()),
+    /** Describe account configuration */
+    describeAccountConfiguration: bindOperation(
+      describeAccountConfigurationOperation(),
+    ),
+    /** Gets details about a channel */
+    describeChannel: bindOperation(describeChannelOperation()),
+    /** Get details about a ChannelPlacementGroup. */
+    describeChannelPlacementGroup: bindOperation(
+      describeChannelPlacementGroupOperation(),
+    ),
+    /** Get details about a Cluster. */
+    describeCluster: bindOperation(describeClusterOperation()),
+    /** Produces details about an input */
+    describeInput: bindOperation(describeInputOperation()),
+    /** Gets the details for the input device */
+    describeInputDevice: bindOperation(describeInputDeviceOperation()),
+    /** Get the latest thumbnail data for the input device. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
+    describeInputDeviceThumbnail: flow(
+      bindStreamingOperation(describeInputDeviceThumbnailOperation()),
+      map((response) => assign(response.headers, { body: response.body })),
+    ),
+    /** Produces a summary of an Input Security Group */
+    describeInputSecurityGroup: bindOperation(
+      describeInputSecurityGroupOperation(),
+    ),
+    /** Gets details about a multiplex. */
+    describeMultiplex: bindOperation(describeMultiplexOperation()),
+    /** Get the details for a program in a multiplex. */
+    describeMultiplexProgram: bindOperation(
+      describeMultiplexProgramOperation(),
+    ),
+    /** Get details about a Network. */
+    describeNetwork: bindOperation(describeNetworkOperation()),
+    /** Get details about a Node in the specified Cluster. */
+    describeNode: bindOperation(describeNodeOperation()),
+    /** Get details for an offering. */
+    describeOffering: bindOperation(describeOfferingOperation()),
+    /** Get details for a reservation. */
+    describeReservation: bindOperation(describeReservationOperation()),
+    /** Get a channel schedule This call returns one page. Use describeSchedulePages to read subsequent pages. */
+    describeSchedule: bindOperation(describeScheduleOperationDefinition),
+    /** Gets details about a SdiSource. */
+    describeSdiSource: bindOperation(describeSdiSourceOperation()),
+    /** Describe the latest thumbnails data. */
+    describeThumbnails: bindOperation(describeThumbnailsOperation()),
+    /** Retrieves the specified cloudwatch alarm template. */
+    getCloudWatchAlarmTemplate: bindOperation(
+      getCloudWatchAlarmTemplateOperation(),
+    ),
+    /** Retrieves the specified cloudwatch alarm template group. */
+    getCloudWatchAlarmTemplateGroup: bindOperation(
+      getCloudWatchAlarmTemplateGroupOperation(),
+    ),
+    /** Retrieves the specified eventbridge rule template. */
+    getEventBridgeRuleTemplate: bindOperation(
+      getEventBridgeRuleTemplateOperation(),
+    ),
+    /** Retrieves the specified eventbridge rule template group. */
+    getEventBridgeRuleTemplateGroup: bindOperation(
+      getEventBridgeRuleTemplateGroupOperation(),
+    ),
+    /** Retrieves the specified signal map. */
+    getSignalMap: bindOperation(getSignalMapOperation()),
+    /** List the alerts for a channel with optional filtering based on alert state. This call returns one page. Use listAlertsPages to read subsequent pages. */
+    listAlerts: bindOperation(listAlertsOperationDefinition),
+    /** Retrieve the list of ChannelPlacementGroups in the specified Cluster. This call returns one page. Use listChannelPlacementGroupsPages to read subsequent pages. */
+    listChannelPlacementGroups: bindOperation(
+      listChannelPlacementGroupsOperationDefinition,
+    ),
+    /** Produces list of channels that have been created This call returns one page. Use listChannelsPages to read subsequent pages. */
+    listChannels: bindOperation(listChannelsOperationDefinition),
+    /** Lists cloudwatch alarm template groups. This call returns one page. Use listCloudWatchAlarmTemplateGroupsPages to read subsequent pages. */
+    listCloudWatchAlarmTemplateGroups: bindOperation(
+      listCloudWatchAlarmTemplateGroupsOperationDefinition,
+    ),
+    /** Lists cloudwatch alarm templates. This call returns one page. Use listCloudWatchAlarmTemplatesPages to read subsequent pages. */
+    listCloudWatchAlarmTemplates: bindOperation(
+      listCloudWatchAlarmTemplatesOperationDefinition,
+    ),
+    /** List the alerts for a cluster with optional filtering based on alert state. This call returns one page. Use listClusterAlertsPages to read subsequent pages. */
+    listClusterAlerts: bindOperation(listClusterAlertsOperationDefinition),
+    /** Retrieve the list of Clusters. This call returns one page. Use listClustersPages to read subsequent pages. */
+    listClusters: bindOperation(listClustersOperationDefinition),
+    /** Lists eventbridge rule template groups. This call returns one page. Use listEventBridgeRuleTemplateGroupsPages to read subsequent pages. */
+    listEventBridgeRuleTemplateGroups: bindOperation(
+      listEventBridgeRuleTemplateGroupsOperationDefinition,
+    ),
+    /** Lists eventbridge rule templates. This call returns one page. Use listEventBridgeRuleTemplatesPages to read subsequent pages. */
+    listEventBridgeRuleTemplates: bindOperation(
+      listEventBridgeRuleTemplatesOperationDefinition,
+    ),
+    /** List input devices that are currently being transferred. List input devices that you are transferring from your AWS account or input devices that another AWS account is transferring to you. This call returns one page. Use listInputDeviceTransfersPages to read subsequent pages. */
+    listInputDeviceTransfers: bindOperation(
+      listInputDeviceTransfersOperationDefinition,
+    ),
+    /** List input devices This call returns one page. Use listInputDevicesPages to read subsequent pages. */
+    listInputDevices: bindOperation(listInputDevicesOperationDefinition),
+    /** Produces a list of Input Security Groups for an account This call returns one page. Use listInputSecurityGroupsPages to read subsequent pages. */
+    listInputSecurityGroups: bindOperation(
+      listInputSecurityGroupsOperationDefinition,
+    ),
+    /** Produces list of inputs that have been created This call returns one page. Use listInputsPages to read subsequent pages. */
+    listInputs: bindOperation(listInputsOperationDefinition),
+    /** List the alerts for a multiplex with optional filtering based on alert state. This call returns one page. Use listMultiplexAlertsPages to read subsequent pages. */
+    listMultiplexAlerts: bindOperation(listMultiplexAlertsOperationDefinition),
+    /** List the programs that currently exist for a specific multiplex. This call returns one page. Use listMultiplexProgramsPages to read subsequent pages. */
+    listMultiplexPrograms: bindOperation(
+      listMultiplexProgramsOperationDefinition,
+    ),
+    /** Retrieve a list of the existing multiplexes. This call returns one page. Use listMultiplexesPages to read subsequent pages. */
+    listMultiplexes: bindOperation(listMultiplexesOperationDefinition),
+    /** Retrieve the list of Networks. This call returns one page. Use listNetworksPages to read subsequent pages. */
+    listNetworks: bindOperation(listNetworksOperationDefinition),
+    /** Retrieve the list of Nodes. This call returns one page. Use listNodesPages to read subsequent pages. */
+    listNodes: bindOperation(listNodesOperationDefinition),
+    /** List offerings available for purchase. This call returns one page. Use listOfferingsPages to read subsequent pages. */
+    listOfferings: bindOperation(listOfferingsOperationDefinition),
+    /** List purchased reservations. This call returns one page. Use listReservationsPages to read subsequent pages. */
+    listReservations: bindOperation(listReservationsOperationDefinition),
+    /** List all the SdiSources in the AWS account. This call returns one page. Use listSdiSourcesPages to read subsequent pages. */
+    listSdiSources: bindOperation(listSdiSourcesOperationDefinition),
+    /** Lists signal maps. This call returns one page. Use listSignalMapsPages to read subsequent pages. */
+    listSignalMaps: bindOperation(listSignalMapsOperationDefinition),
+    /** Produces list of tags that have been created for a resource */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Retrieves an array of all the encoder engine versions that are available in this AWS account. */
+    listVersions: bindOperation(listVersionsOperation()),
+    /** Purchase an offering and create a reservation. */
+    purchaseOffering: bindOperation(purchaseOfferingOperation()),
+    /** Send a reboot command to the specified input device. The device will begin rebooting within a few seconds of sending the command. When the reboot is complete, the device’s connection status will change to connected. Success means AWS accepted the request. */
+    rebootInputDevice: bindOperation(rebootInputDeviceOperation()),
+    /** Reject the transfer of the specified input device to your AWS account. Success means AWS accepted the request. */
+    rejectInputDeviceTransfer: bindOperation(
+      rejectInputDeviceTransferOperation(),
+    ),
+    /** Restart pipelines in one channel that is currently running. */
+    restartChannelPipelines: bindOperation(restartChannelPipelinesOperation()),
+    /** Starts an existing channel */
+    startChannel: bindOperation(startChannelOperation()),
+    /** Initiates a deployment to delete the monitor of the specified signal map. */
+    startDeleteMonitorDeployment: bindOperation(
+      startDeleteMonitorDeploymentOperation(),
+    ),
+    /** Start an input device that is attached to a MediaConnect flow. (There is no need to start a device that is attached to a MediaLive input; MediaLive starts the device when the channel starts.) Success means AWS accepted the request. */
+    startInputDevice: bindOperation(startInputDeviceOperation()),
+    /** Start a maintenance window for the specified input device. Starting a maintenance window will give the device up to two hours to install software. If the device was streaming prior to the maintenance, it will resume streaming when the software is fully installed. Devices automatically install updates while they are powered on and their MediaLive channels are stopped. A maintenance window allows you to update a device without having to stop MediaLive channels that use the device. The device must remain powered on and connected to the internet for the duration of the maintenance. Success means AWS accepted the request. */
+    startInputDeviceMaintenanceWindow: bindOperation(
+      startInputDeviceMaintenanceWindowOperation(),
+    ),
+    /** Initiates a deployment to deploy the latest monitor of the specified signal map. */
+    startMonitorDeployment: bindOperation(startMonitorDeploymentOperation()),
+    /** Start (run) the multiplex. Starting the multiplex does not start the channels. You must explicitly start each channel. */
+    startMultiplex: bindOperation(startMultiplexOperation()),
+    /** Initiates an update for the specified signal map. Will discover a new signal map if a changed discoveryEntryPointArn is provided. */
+    startUpdateSignalMap: bindOperation(startUpdateSignalMapOperation()),
+    /** Stops a running channel */
+    stopChannel: bindOperation(stopChannelOperation()),
+    /** Stop an input device that is attached to a MediaConnect flow. (There is no need to stop a device that is attached to a MediaLive input; MediaLive automatically stops the device when the channel stops.) Success means AWS accepted the request. */
+    stopInputDevice: bindOperation(stopInputDeviceOperation()),
+    /** Stops a running multiplex. If the multiplex isn't running, this action has no effect. */
+    stopMultiplex: bindOperation(stopMultiplexOperation()),
+    /** Start an input device transfer to another AWS account. After you make the request, the other account must accept or reject the transfer. Success means AWS accepted the request. */
+    transferInputDevice: bindOperation(transferInputDeviceOperation()),
+    /** Update account configuration */
+    updateAccountConfiguration: bindOperation(
+      updateAccountConfigurationOperation(),
+    ),
+    /** Updates a channel. */
+    updateChannel: bindOperation(updateChannelOperation()),
+    /** Changes the class of the channel. */
+    updateChannelClass: bindOperation(updateChannelClassOperation()),
+    /** Change the settings for a ChannelPlacementGroup. */
+    updateChannelPlacementGroup: bindOperation(
+      updateChannelPlacementGroupOperation(),
+    ),
+    /** Updates the specified cloudwatch alarm template. */
+    updateCloudWatchAlarmTemplate: bindOperation(
+      updateCloudWatchAlarmTemplateOperation(),
+    ),
+    /** Updates the specified cloudwatch alarm template group. */
+    updateCloudWatchAlarmTemplateGroup: bindOperation(
+      updateCloudWatchAlarmTemplateGroupOperation(),
+    ),
+    /** Change the settings for a Cluster. */
+    updateCluster: bindOperation(updateClusterOperation()),
+    /** Updates the specified eventbridge rule template. */
+    updateEventBridgeRuleTemplate: bindOperation(
+      updateEventBridgeRuleTemplateOperation(),
+    ),
+    /** Updates the specified eventbridge rule template group. */
+    updateEventBridgeRuleTemplateGroup: bindOperation(
+      updateEventBridgeRuleTemplateGroupOperation(),
+    ),
+    /** Updates an input. */
+    updateInput: bindOperation(updateInputOperation()),
+    /** Updates the parameters for the input device. */
+    updateInputDevice: bindOperation(updateInputDeviceOperation()),
+    /** Update an Input Security Group's Whilelists. */
+    updateInputSecurityGroup: bindOperation(
+      updateInputSecurityGroupOperation(),
+    ),
+    /** Updates a multiplex. */
+    updateMultiplex: bindOperation(updateMultiplexOperation()),
+    /** Update a program in a multiplex. */
+    updateMultiplexProgram: bindOperation(updateMultiplexProgramOperation()),
+    /** Change the settings for a Network. */
+    updateNetwork: bindOperation(updateNetworkOperation()),
+    /** Change the settings for a Node. */
+    updateNode: bindOperation(updateNodeOperation()),
+    /** Update the state of a node. */
+    updateNodeState: bindOperation(updateNodeStateOperation()),
+    /** Update reservation. */
+    updateReservation: bindOperation(updateReservationOperation()),
+    /** Change some of the settings in an SdiSource. */
+    updateSdiSource: bindOperation(updateSdiSourceOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeSchedulePages: bindOperationPages(
+      describeScheduleOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAlertsPages: bindOperationPages(listAlertsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listChannelPlacementGroupsPages: bindOperationPages(
+      listChannelPlacementGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listChannelsPages: bindOperationPages(listChannelsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCloudWatchAlarmTemplateGroupsPages: bindOperationPages(
+      listCloudWatchAlarmTemplateGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCloudWatchAlarmTemplatesPages: bindOperationPages(
+      listCloudWatchAlarmTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listClusterAlertsPages: bindOperationPages(
+      listClusterAlertsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listClustersPages: bindOperationPages(listClustersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEventBridgeRuleTemplateGroupsPages: bindOperationPages(
+      listEventBridgeRuleTemplateGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEventBridgeRuleTemplatesPages: bindOperationPages(
+      listEventBridgeRuleTemplatesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listInputDeviceTransfersPages: bindOperationPages(
+      listInputDeviceTransfersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listInputDevicesPages: bindOperationPages(
+      listInputDevicesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listInputSecurityGroupsPages: bindOperationPages(
+      listInputSecurityGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listInputsPages: bindOperationPages(listInputsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMultiplexAlertsPages: bindOperationPages(
+      listMultiplexAlertsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMultiplexProgramsPages: bindOperationPages(
+      listMultiplexProgramsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMultiplexesPages: bindOperationPages(
+      listMultiplexesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listNetworksPages: bindOperationPages(listNetworksOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listNodesPages: bindOperationPages(listNodesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listOfferingsPages: bindOperationPages(listOfferingsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listReservationsPages: bindOperationPages(
+      listReservationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSdiSourcesPages: bindOperationPages(listSdiSourcesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSignalMapsPages: bindOperationPages(listSignalMapsOperationDefinition),
+  };
+});

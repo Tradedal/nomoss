@@ -2,8 +2,8 @@
   "serviceName": "ECRPublic",
   "smithy": {
     "specification": "refs/aws-api-models/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "2aa76f8c601555bb279d1f0d39c79812b12cbd0dd9d2bc9e43dd08d5fb586d09",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "3c28d5230fd628c49e2088f030dd3160493ae05f0edcf063cbf90265ad544796",
     "serviceId": "com.amazonaws.ecrpublic#SpencerFrontendService"
   }
 }
