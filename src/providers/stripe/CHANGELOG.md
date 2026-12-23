@@ -2,10 +2,11 @@
 
 ## [0.0.15](https://github.com/Tradedal/nomoss/compare/stripe-provider-v0.0.14...stripe-provider-v0.0.15) (2026-12-23)
 
+### Stripe Terminal webhooks
 
-### Features
+A stack can now configure Stripe to notify an application when a Terminal reader deployment succeeds, fails or is deferred. For example, add `terminal.reader.deployment_failed` to the webhook's `enabled_events` to receive failure notifications. Stripe can also notify the application when it approves or rejects an app version.
 
-* **stripe-provider:** update resource declarations for 2026-12-16.endive ([757f082](https://github.com/Tradedal/nomoss/commit/757f0827e39a5432990b9dc526d0d1c6574ed4c0))
+Webhook declarations now accept `2026-11-18.endive` and `2026-12-16.endive` for `api_version`.
 
 ## [0.0.14](https://github.com/Tradedal/nomoss/compare/stripe-provider-v0.0.13...stripe-provider-v0.0.14) (2026-12-23)
 
