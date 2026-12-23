@@ -7729,10 +7729,12 @@
                   "properties": {
                     "strict-position-effect-validation": {
                       "type": "boolean",
-                      "description": "If the order should be rejected the open/close position effect is not valid",
-                      "default": false
+                      "description": "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
+                      "default": false,
+                      "example": true
                     }
-                  }
+                  },
+                  "description": "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction)."
                 }
               },
               "required": [
@@ -8031,10 +8033,12 @@
                 "properties": {
                   "strict-position-effect-validation": {
                     "type": "boolean",
-                    "description": "If the order should be rejected the open/close position effect is not valid",
-                    "default": false
+                    "description": "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
+                    "default": false,
+                    "example": true
                   }
-                }
+                },
+                "description": "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction)."
               }
             },
             "required": [
@@ -9652,10 +9656,12 @@
                   "properties": {
                     "strict-position-effect-validation": {
                       "type": "boolean",
-                      "description": "If the order should be rejected the open/close position effect is not valid",
-                      "default": false
+                      "description": "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
+                      "default": false,
+                      "example": true
                     }
-                  }
+                  },
+                  "description": "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction)."
                 }
               },
               "required": [
@@ -9954,10 +9960,12 @@
                 "properties": {
                   "strict-position-effect-validation": {
                     "type": "boolean",
-                    "description": "If the order should be rejected the open/close position effect is not valid",
-                    "default": false
+                    "description": "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
+                    "default": false,
+                    "example": true
                   }
-                }
+                },
+                "description": "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction)."
               }
             },
             "required": [
@@ -10323,10 +10331,12 @@
             "properties": {
               "strict-position-effect-validation": {
                 "type": "boolean",
-                "description": "If the order should be rejected the open/close position effect is not valid",
-                "default": false
+                "description": "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
+                "default": false,
+                "example": true
               }
-            }
+            },
+            "description": "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction)."
           }
         },
         "required": [
@@ -10613,10 +10623,12 @@
             "properties": {
               "strict-position-effect-validation": {
                 "type": "boolean",
-                "description": "If the order should be rejected the open/close position effect is not valid",
-                "default": false
+                "description": "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
+                "default": false,
+                "example": true
               }
-            }
+            },
+            "description": "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction)."
           }
         },
         "required": [
