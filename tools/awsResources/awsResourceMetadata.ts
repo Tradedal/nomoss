@@ -111,7 +111,7 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
           // Import selection is validated before temporary files are created.
           // Decode original definitions here so later catalogs retain the
           // Registry's property classifications when the importer corrects its
-          // copy. See docs/application/generation-architecture.md, "Provider
+          // copy. See docs/design/generation-architecture.md, "Provider
           // contracts and resource metadata".
           const request = yield* Schema.decodeUnknownEffect(ImportInput)(input);
           const definitions = yield* Effect.forEach(
@@ -122,7 +122,7 @@ export class AwsResourceMetadataImporter extends Context.Service<AwsResourceMeta
 
           // The Registry importer reads files grouped by region. Temporary
           // copies receive corrections while the verified originals govern
-          // validation and identity. See docs/application/generation-architecture.md,
+          // validation and identity. See docs/design/generation-architecture.md,
           // "Provider contracts and resource metadata".
           const directory = yield* fs.makeTempDirectoryScoped({
             prefix: "nomoss-registry-definitions-",

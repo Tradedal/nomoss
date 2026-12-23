@@ -41,4 +41,4 @@ Local `dev` includes the VPC changes at merge commit `4a5884d0`. All 43 tests, t
 ## References
 
 - [AWS CDK Service Specification](../refs/aws-cdk-service-spec/README.md) describes which source documents supply the generated CDK contracts.
-- [AWS resource lifecycle requirements](../docs/application/resource-operations.md) describe the behavior that native policies must preserve.
+- [AWS resource lifecycle requirements](../docs/design/resource-operations.md) describe the behavior that native policies must preserve.

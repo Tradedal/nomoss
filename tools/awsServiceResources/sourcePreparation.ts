@@ -97,7 +97,7 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
 
         // The metadata importer retains relationships embedded in a Registry
         // definition when an operation manifest omits an external relationship
-        // file. See docs/application/generation-architecture.md, "Provider
+        // file. See docs/design/generation-architecture.md, "Provider
         // contracts and resource metadata".
         const relationshipsDocument = yield* Option.match(
           Option.fromUndefinedOr(source.relationships),
@@ -122,7 +122,7 @@ export class AwsServiceResourceSources extends Context.Service<AwsServiceResourc
 
         // The output catalog uses the verified Registry definition so imported
         // property types cannot weaken identity or output validation. See
-        // docs/application/generation-architecture.md, "Provider contracts and
+        // docs/design/generation-architecture.md, "Provider contracts and
         // resource metadata".
         const catalogSource: ResourceSource = {
           provider: "AWS",

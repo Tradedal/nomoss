@@ -29,7 +29,7 @@ const declareNetwork = Effect.fnUntraced(function* () {
  * Removing a VPC and its subnet from the declaration asks apply to delete
  * both saved resources. Confirming both are gone detects a deletion that
  * lost either policy or attempted to delete the VPC before its subnet.
- * @see ../../../../docs/application/resource-operations.md (Remove a resource)
+ * @see ../../../../docs/design/resource-operations.md (Remove a resource)
  */
 it.effect(
   "Applying a declaration without the network deletes the saved subnet and VPC",
@@ -75,7 +75,7 @@ it.effect(
  * removed. The saved type selects its policy and the saved ID identifies the
  * table the stack can delete.
  *
- * @see ../../../../docs/application/resource-operations.md (Remove a resource)
+ * @see ../../../../docs/design/resource-operations.md (Remove a resource)
  * @see ../../../../refs/effect/packages/effect/src/Layer.ts (fresh)
  */
 it.effect(

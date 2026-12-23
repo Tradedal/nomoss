@@ -21,7 +21,7 @@ import {
  * The WebSocket model test checks that a failed confirmation read leaves
  * the stack able to update and delete the model that AWS already created.
  *
- * @see ../../../../docs/application/resource-operations.md (Create a resource)
+ * @see ../../../../docs/design/resource-operations.md (Create a resource)
  */
 it.effect(
   "A retry recovers the WebSocket model, changes its schema in place and removes it by saved ID",
@@ -122,7 +122,7 @@ const chatRoute = Effect.fn("chatRoute")(function* (
  * The WebSocket route test checks that apply waits for the new timeout.
  * The integration ID stays the same while AWS reports the old value.
  *
- * @see ../../../../docs/application/resource-operations.md (Update a resource)
+ * @see ../../../../docs/design/resource-operations.md (Update a resource)
  */
 it.effect(
   "A timeout change reaches the existing integration before apply returns and preserves the route target",
@@ -180,7 +180,7 @@ it.effect(
  * The WebSocket response test checks that changing a reply keeps both
  * response IDs. Removing those replies must leave the send route connected.
  *
- * @see ../../../../docs/application/resource-operations.md (Remove a resource)
+ * @see ../../../../docs/design/resource-operations.md (Remove a resource)
  */
 it.effect(
   "A stack changes WebSocket replies in place and can remove them without disconnecting the route",

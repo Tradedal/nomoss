@@ -32,7 +32,7 @@ The published `0.0.12-dev.5` cloud SDK occupies 462.98 MB before dependencies. T
 
 - [ ] A developer looking at a service listing cannot tell which resources Nomoss can manage from the availability of an SDK client. An API may support updating a resource long before Nomoss knows which changes require replacing it. That distinction matters to someone deciding whether they can put an existing resource under stack management.
 
-  The [package guide](../docs/application/provider-packages.md) currently explains which imports belong to the client and which belong to the stack provider. The decision comes earlier, when a developer searches for the service and reads the package description.
+  The [package guide](../docs/providers/provider-packages.md) currently explains which imports belong to the client and which belong to the stack provider. The decision comes earlier, when a developer searches for the service and reads the package description.
 
 ### The cost of a direct API call
 
@@ -78,7 +78,7 @@ The published `0.0.12-dev.5` cloud SDK occupies 462.98 MB before dependencies. T
 
 ## Release handoff
 
-Commit `306c0f51` on `docs/package-consumption` contains the separated packages, their generated modules, and the archive checks. The [package guide](../docs/application/provider-packages.md) identifies the unscoped `nomoss` engine and the scoped SDK and provider packages. The AWS SDK archive contains 149.6 MB of files before dependencies.
+Commit `306c0f51` on `docs/package-consumption` contains the separated packages, their generated modules, and the archive checks. The [package guide](../docs/providers/provider-packages.md) identifies the unscoped `nomoss` engine and the scoped SDK and provider packages. The AWS SDK archive contains 149.6 MB of files before dependencies.
 
 The checkout is `.nomoss/worktrees/package-consumption`. The release owner integrates the changes with `origin/dev` at `6380a8ee` and preserves the stable release metadata. The package checkout passed 35 focused tests, the generator guard and focused type check, npm installation and consumer checks for the SDKs and stack providers, and the archive privacy scan. The staged preview archives passed the same consumer checks with the published `nomoss@0.0.12-dev.6` engine.
 

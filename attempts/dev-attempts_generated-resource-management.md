@@ -42,7 +42,7 @@ Extend generation and generic operations only for behavior the current contracts
 
 | Source | Role in this change |
 |---|---|
-| [Generation contract](../docs/application/generation-architecture.md) and [lifecycle contract](../docs/application/resource-operations.md) | Govern generated declarations, dependencies, provider validation, saved identities and recovery. |
+| [Generation contract](../docs/design/generation-architecture.md) and [lifecycle contract](../docs/design/resource-operations.md) | Govern generated declarations, dependencies, provider validation, saved identities and recovery. |
 | [Billing export test fixture](../tests/support/stripeBillingFixture.ts) | Declares monthly offers and a billing file that consumes their applied IDs. |
 | [Generated declarations](../src/providers/stripe/client/generated/resourceDeclarations.ts) and [provider hints](../tools/stripe/openapi-source.json) | Supply the current resource factories and lifecycle choices. |
 | [Testing contract](../docs/development/testing.md) and [Effect development guide](../docs/development/effect-native-development.md) | Govern application validation and the shared service graph. |

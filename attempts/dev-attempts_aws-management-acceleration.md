@@ -26,6 +26,6 @@ Run the stack through its public commands and verify what the workload does afte
 
 ## References
 
-- [Resource lifecycle operations](../docs/application/resource-operations.md)
+- [Resource lifecycle operations](../docs/design/resource-operations.md)
 - [Structure resource management tests](../docs/development/testing.md#structure-resource-management-tests)
 - [AWS resource generation backlog](dev-attempts_aws-smithy-resource-generation.md#tasks)

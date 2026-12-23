@@ -26,6 +26,6 @@ Pin vendor document versions and checksums. Apply reviewed changes through the s
 
 ## References
 
-- The [Tastytrade example](../examples/tastytrade/README.md) covers credentials, SDK usage, and regeneration.
+- The [SDK example](../src/providers/tastytrade/README.md) shows how to configure OAuth and request accounts. The [account command](../examples/tastytrade/commands.ts) prints each account number and authority level.
 
 - The [tastytrade API reference](https://developer.tastytrade.com/reference/) links the vendor downloads. The [source manifest](../tools/tastytrade/openapi-source.json) records the versions and checksums used for generation.
