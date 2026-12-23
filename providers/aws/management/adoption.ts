@@ -207,7 +207,7 @@ export const adoptQueue = Effect.fn("adoptQueue")(function* (
  * still delegates to that zone before the existing adoption policy claims
  * it. Supply the registration operation ID to verify a recent purchase.
  *
- * @see ../../../docs/application/resource-operations.md (Adopt a public hosted zone)
+ * @see ../../../docs/design/resource-operations.md (Adopt a public hosted zone)
  * @see ../../../refs/aws-api-models/models/route-53-domains/service/2014-05-15/route-53-domains-2014-05-15.json (GetOperationDetail and GetDomainDetail)
  */
 export const adoptRegisteredDomainHostedZone = Effect.fn(

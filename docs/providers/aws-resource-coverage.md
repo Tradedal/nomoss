@@ -1,0 +1,70 @@
+# AWS resource coverage
+
+To decide what belongs in a stack, check which resources the [AWS provider](../../providers/aws/README.md#first-project) can create and which ones it expects to find in the account. For example, Nomoss can add or remove rules on an existing security group. The group itself requires separate setup.
+
+For a specific stack, review the [deployment plan](../cli/stack-commands.md#review-and-apply-infrastructure-changes) to see which existing resources the change would replace.
+
+<a id="resource-types"></a>
+
+## Deployment support by AWS service
+
+[Compute and containers](#compute-and-containers) · [Web applications and DNS](#web-applications-and-dns) · [Databases and storage](#databases-and-storage) · [Messaging and workflows](#messaging-and-workflows) · [Identity, access and configuration](#identity-access-and-configuration) · [Monitoring and logs](#monitoring-and-logs)
+
+### Compute and containers
+
+| Service | Stack support | Deployment limits and update behavior |
+| --- | --- | --- |
+| EC2 and VPC | Create VPCs, subnets, route tables, internet and NAT gateways, Elastic IP addresses and private connections to AWS services. Manage inbound and outbound rules on existing security groups. | Nomoss cannot create security groups, instances, launch templates or volumes. |
+| Elastic Container Registry (ECR) | Create or [adopt a private repository](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn). | Public repositories and registry replication require separate setup. |
+| Elastic Container Service (ECS) | Deploy a cluster, register task definitions and run a service. | Nomoss rejects a launch type change on an existing service. Deploy a replacement service for the new launch type. Configure capacity providers separately. |
+| Elastic Load Balancing V2 | Create a load balancer and route traffic to target groups through listeners with rules and certificates. | Trust stores require separate configuration. |
+| <a id="lambda"></a>Lambda | Deploy functions with layers, versions, aliases, permissions, function URLs and event source mappings. | A change to the function name or package type requires replacement. Layer changes require a new version. [VPC teardown](../design/aws-resource-lifecycle-management.md#lambda-vpc-teardown) can delay deletion. |
+
+### Web applications and DNS
+
+| Service | Stack support | Deployment limits and update behavior |
+| --- | --- | --- |
+| Amplify | Deploy an app from a branch, run build jobs and connect a custom domain. | Change build settings in place. Switching apps or renaming the branch replaces it. |
+| API Gateway | Publish [HTTP APIs](../../examples/items-api/README.md) and WebSocket APIs with routes, integrations, authorizers, stages and custom domains. | Nomoss cannot deploy REST APIs. |
+| Certificate Manager | Request a certificate and validate it through DNS. | [Validation records](../design/aws-resource-lifecycle-management.md#acm-validation-records) can outlive the certificate. |
+| CloudFront | Serve content through distributions with origin access controls, cache policies and CloudFront Functions. | Nomoss cannot manage legacy streaming distributions. |
+| Route 53 | Create hosted zones or [adopt a public zone](../operations/aws-resource-adoption.md#public-hosted-zone-adoption). Publish individual records or record groups and configure health checks. | Manage [DNSSEC signing](../sdk/aws-sdk-client-coverage.md#route-53-dnssec) and CIDR collections outside the stack. |
+
+### Databases and storage
+
+| Service | Stack support | Deployment limits and update behavior |
+| --- | --- | --- |
+| DynamoDB | Create regional tables or [global tables](#dynamodb-global-table-updates). | Global tables require on-demand capacity and eventual consistency. |
+| RDS | Deploy database instances and clusters into DB subnet groups. | Changing an instance's identifier or subnet group requires replacement. Manage parameter groups, proxies and global clusters separately. |
+| S3 | Create buckets and control access through bucket policies. | A new bucket name requires a new bucket. Configure access points and Storage Lens separately. |
+
+#### DynamoDB global table updates
+
+Declare one replica per region, including the stack's region. All replicas must belong to one AWS account. After creation, Nomoss can add or remove replicas but rejects changes to other table settings. It blocks deletion if the table has replicas outside the declared regions.
+
+### Messaging and workflows
+
+| Service | Stack support | Deployment limits and update behavior |
+| --- | --- | --- |
+| EventBridge | Route events with rules, connect sources to targets through pipes and discover schemas in a registry. | Manage custom event buses, archives and EventBridge Scheduler outside the stack. |
+| SNS | Create or [adopt topics](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn), set access policies and subscribe consumers. | Nomoss preserves subscriptions outside the topic declaration when it updates the topic. |
+| SQS | Create or [adopt queues](../operations/aws-resource-adoption.md#aws-resource-adoption-by-arn) and set access policies. | The queue keeps its URL after a [visibility timeout change](../../examples/queue/README.md). Changing the queue name or switching between standard and FIFO queues requires replacement. |
+| Step Functions | Deploy a [state machine with its execution role](../../examples/state-machine/README.md), define activities and publish versions with aliases. | Supply one JSON definition per workflow. |
+
+### Identity, access and configuration
+
+| Service | Stack support | Deployment limits and update behavior |
+| --- | --- | --- |
+| Cognito | Authenticate users through user pools and connect identity pools to IAM roles. | Manage individual users and group memberships outside the stack. |
+| <a id="iam"></a>IAM | Grant access through roles, users, groups and [policies](../design/aws-resource-lifecycle-management.md#policy-attachment-ownership). Configure identity providers. | Changes to a role's [name or path](../design/aws-resource-lifecycle-management.md#role-replacement-criteria) require replacement. Console login profiles and virtual MFA devices require separate setup. |
+| <a id="kms"></a>Key Management Service | Create keys, assign aliases and replicate keys across regions. | Automatic rotation requires a symmetric key with AWS KMS key material. |
+| Resource Access Manager | Share resources with other principals. | Define custom permissions outside the stack. |
+| Secrets Manager | Store [secrets](../design/resource-operations.md#credentials-in-saved-resource-requests), grant access and schedule rotation. | Attach secrets to database targets outside the stack. |
+| Systems Manager | Store configuration in Parameter Store. | Nomoss cannot manage documents, associations or maintenance windows. |
+
+### Monitoring and logs
+
+| Service | Stack support | Deployment limits and update behavior |
+| --- | --- | --- |
+| CloudWatch | Set alarms, combine them into composite alarms and display metrics on dashboards. | Configure metric streams and anomaly detectors outside the stack. |
+| <a id="logs"></a>CloudWatch Logs | Collect logs in groups and streams, extract metrics and forward filtered events to subscribers. | Configure saved queries and account policies separately. |

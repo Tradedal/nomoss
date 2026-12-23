@@ -1,19 +1,19 @@
-# Roadmap
+# Nomoss roadmap
+
+Nomoss is experimental. You can deploy resources with the [AWS and Stripe providers](docs/providers/provider-packages.md#stack-providers) today. The [AWS coverage guide](docs/providers/aws-resource-coverage.md) identifies the resources you can deploy for each service.
 
 ## Proof of concept (complete)
 
-Generated clients and resource definitions drive live AWS and Stripe deployments. The examples show typed dependencies between resources, a CLI diff before apply, and access to provider outputs after deployment.
+The [AWS workflow](examples/state-machine/README.md) and [Stripe billing stack](examples/stripe-billing/README.md) demonstrate how to deploy resources that depend on one another. You can review the plan before deployment and use the identifiers the provider returns afterward.
 
 ## Experimental
 
-The goal is full AWS and Stripe resource coverage through the TypeScript declaration API. Applications can pass related resources directly, grant permissions through resource methods, and manage nested Stripe resources across deployments.
-
-The [AWS provider resource coverage list](docs/application/aws-resource-coverage.md) describes the generated catalog and the native lifecycles verified in stack workflows.
+The goal is to manage the full range of AWS and Stripe resources through TypeScript. Applications need to pass one resource to another, grant permissions through resource methods and update nested Stripe resources across deployments.
 
 ## Beta
 
-The generated SDKs ship separately from the stack engine so applications can use either the provider API or the full deployment workflow. The runtime has zero external SDK dependencies. It uses Smithy-generated AWS clients and protocol code, resolves and refreshes its own credentials, and signs requests through a standalone SigV4 implementation.
+Applications that call a service directly can install its SDK separately from the deployment engine. For beta, the AWS runtime must handle requests with its own clients and no external AWS SDK. Nomoss generates clients and protocol code from Smithy models. Its credential providers obtain and refresh credentials, and its SigV4 implementation signs requests.
 
 ## Stable
 
-Automated tests cover the public TypeScript API and the CLI. Provider integration tests exercise the resource lifecycle, and regression tests protect generated contracts, saved state compatibility, and recovery after interrupted deployments.
+A stable release must protect applications that already have deployed resources. Automated tests must cover the public TypeScript API and CLI. Provider integration tests must exercise resource creation, updates and deletion. Regression tests must check that applications can still use generated types, read saved state and recover from an interrupted deployment.

@@ -10,11 +10,11 @@ Before marking a task complete, compare the requested result and initial behavio
 
 ## Scope statement
 
-This tracker records the declaration generator and the generated Cloud Control client. Current stack management uses native AWS operations. The [AWS resource coverage reference](../docs/application/aws-resource-coverage.md) lists the resource types a stack can deploy.
+This tracker records the declaration generator and the generated Cloud Control client. Current stack management uses native AWS operations. The [AWS resource coverage reference](../docs/providers/aws-resource-coverage.md) lists the resource types a stack can deploy.
 
 ## Direction
 
-Preserve canonical resource output names. Generate the resource declarations and client bindings through TypeScript AST operations, and compile schemas through Effect. Keep the Smithy models in `refs/` and preserve their execution traits in the generated clients. See the [AWS contract](../docs/application/aws-resource-lifecycle-management.md).
+Preserve canonical resource output names. Generate the resource declarations and client bindings through TypeScript AST operations, and compile schemas through Effect. Keep the Smithy models in `refs/` and preserve their execution traits in the generated clients. See the [AWS contract](../docs/design/aws-resource-lifecycle-management.md).
 
 ## Completed work
 
@@ -24,7 +24,7 @@ Preserve canonical resource output names. Generate the resource declarations and
 
 - [x] Generated AWS clients use shared request execution. Retries can use refreshed credentials while preserving the original payload and idempotency token.
 
-- [x] A stack can [adopt a resource by ARN](../docs/application/resource-operations.md#adopt-an-existing-aws-resource-by-arn) through a native read supplied by the declaration. The stack checks identity and ownership. Updates and deletion use the ordinary resource policy. The optional `retainOnDelete` setting applies to both created and adopted resources.
+- [x] A stack can [adopt a resource by ARN](../docs/design/resource-operations.md#adopt-an-existing-aws-resource-by-arn) through a native read supplied by the declaration. The stack checks identity and ownership. Updates and deletion use the ordinary resource policy. The optional `retainOnDelete` setting applies to both created and adopted resources.
 
 The existing Route 53 cases cover adoption through a policy. The [adoption tests](../tests/aws/adoption.test.ts) cover SNS and ECR outputs and reconciliation without a policy, an SQS update followed by deletion, rejection of a mismatched queue ARN, transfer of a retained SNS topic to another stack, and retention enabled after VPC creation. They use the shared AWS fixture and the production stack and state services.
 

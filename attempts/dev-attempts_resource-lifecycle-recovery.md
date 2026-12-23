@@ -41,5 +41,5 @@ A provider author needs to know what core supplies, which facts the policy must 
 
 ## References
 
-- [Resource lifecycle contract](../docs/application/resource-operations.md)
+- [Resource lifecycle contract](../docs/design/resource-operations.md)
 - [AWS resource repair](dev-attempts_aws-resource-management-repair.md)

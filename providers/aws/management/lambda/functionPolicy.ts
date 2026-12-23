@@ -198,7 +198,7 @@ const requestFields = (properties: AWSFunctionRequest) =>
  * before a read can refresh its outputs or teardown can remove it.
  *
  * @see ../../../../refs/effect/migration/services.md (Context.Service with make)
- * @see ../../../../docs/application/resource-operations.md (Read a saved resource and Remove a resource)
+ * @see ../../../../docs/design/resource-operations.md (Read a saved resource and Remove a resource)
  */
 export class LambdaFunctionPolicy extends Context.Service<LambdaFunctionPolicy>()(
   "@nomoss/aws-provider/management/lambda/functionPolicy/LambdaFunctionPolicy",

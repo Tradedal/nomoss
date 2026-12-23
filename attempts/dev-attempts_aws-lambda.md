@@ -70,7 +70,7 @@ These resources extend what a stack can deploy around a function. They have sepa
 
 ## References
 
-The [resource management guide](../docs/development/effect-native-development.md#develop-resource-management) defines the division between a provider policy and the shared lifecycle. The [resource management repair tracker](dev-attempts_aws-resource-management-repair.md) covers the shared AWS work. The [Lambda coverage list](../docs/application/aws-resource-coverage.md#lambda) records provider support.
+The [resource management guide](../docs/development/effect-native-development.md#develop-resource-management) defines the division between a provider policy and the shared lifecycle. The [resource management repair tracker](dev-attempts_aws-resource-management-repair.md) covers the shared AWS work. The [Lambda coverage list](../docs/providers/aws-resource-coverage.md#lambda) records provider support.
 
 ## Integration
 

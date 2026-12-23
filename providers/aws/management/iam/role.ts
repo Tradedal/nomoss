@@ -630,7 +630,7 @@ export class IamRolePolicy extends Context.Service<IamRolePolicy>()(
        * the role. The caller can remove that association and retry.
        *
        * @see ../../../../refs/aws-api-models/models/iam/service/2010-05-08/iam-2010-05-08.json (DeleteRole)
-       * @see ../../../../docs/application/resource-operations.md (Remove a resource)
+       * @see ../../../../docs/design/resource-operations.md (Remove a resource)
        */
       const destroy = lifecycle.remove(
         Effect.fn("IamRole.destroy")(
@@ -709,7 +709,7 @@ export class IamRolePolicy extends Context.Service<IamRolePolicy>()(
        * declared configuration. A retry uses the saved role ID to finish any
        * configuration that was still pending after IAM created the role.
        *
-       * @see ../../../../docs/application/resource-operations.md (Create a resource)
+       * @see ../../../../docs/design/resource-operations.md (Create a resource)
        * @see ../../../../refs/effect/packages/effect/src/Stream.ts (filterEffect)
        */
       const create = Effect.fn("IamRole.create")(function* ({
@@ -742,7 +742,7 @@ export class IamRolePolicy extends Context.Service<IamRolePolicy>()(
        * JSON fails before any write, leaving the caller free to correct it
        * and retry with the same role.
        *
-       * @see ../../../../docs/application/resource-operations.md (Update a resource)
+       * @see ../../../../docs/design/resource-operations.md (Update a resource)
        * @see ../../../../refs/effect/packages/effect/src/Effect.ts (mapError)
        */
       const update = Effect.fn("IamRole.update")(function* ({
@@ -779,7 +779,7 @@ export class IamRolePolicy extends Context.Service<IamRolePolicy>()(
        * The read service method distinguishes confirmed absence from a failed
        * request. The stack can discard the saved ID after confirmed absence.
        *
-       * @see ../../../../docs/application/resource-operations.md (Read a saved resource)
+       * @see ../../../../docs/design/resource-operations.md (Read a saved resource)
        * @see ../../../../refs/aws-api-models/models/iam/service/2010-05-08/iam-2010-05-08.json (GetRole)
        */
       const read = lifecycle.observe;

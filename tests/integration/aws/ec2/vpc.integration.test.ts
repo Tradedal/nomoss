@@ -31,7 +31,7 @@ const integrationLayer = resourceStackOperationsLayer.pipe(
  * The network declaration gives the subnet the VPC resource itself. The
  * stack must resolve the saved VPC ID before it can create the subnet.
  *
- * @see ../../../../docs/application/resource-operations.md (Create a resource)
+ * @see ../../../../docs/design/resource-operations.md (Create a resource)
  */
 const networkDeclaration = Effect.fn("VpcIntegration.networkDeclaration")(
   function* ({
@@ -74,7 +74,7 @@ it.live(
 
       // Destroy through an empty declaration so Nomoss must use the resource
       // type and AWS identity saved by apply. See
-      // docs/application/resource-operations.md (Remove a resource).
+      // docs/design/resource-operations.md (Remove a resource).
       const empty = yield* stacks.Stack(
         name,
         Effect.succeed(() => undefined),
@@ -185,7 +185,7 @@ it.live(
 
       // An empty declaration exercises teardown using saved dependencies.
       // EC2 rejects removal of the VPC while the subnet still exists.
-      // See docs/application/resource-operations.md (Remove a resource).
+      // See docs/design/resource-operations.md (Remove a resource).
       yield* stacks.destroy(empty);
 
       const removedSubnet = yield* readSubnet();

@@ -30,7 +30,7 @@ The generated Lambda client supplies the provider requests. The shared lifecycle
 
 ## References
 
-[Pinned Lambda service model](../tools/awsServiceResources/sources/lambda.json) · [Resource lifecycle](../docs/application/resource-operations.md) · [AWS management policies](../tools/awsServiceResources/sources/resources.json)
+[Pinned Lambda service model](../tools/awsServiceResources/sources/lambda.json) · [Resource lifecycle](../docs/design/resource-operations.md) · [AWS management policies](../tools/awsServiceResources/sources/resources.json)
 
 ## Handoff
 

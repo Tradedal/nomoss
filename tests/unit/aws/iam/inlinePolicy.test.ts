@@ -23,7 +23,7 @@ const readPolicy = Schema.decodeEffect(
  * The reports stack grants access to three principals. Reusing a policy name
  * must still let the stack change one grant and revoke another independently.
  *
- * @see ../../../../docs/application/resource-operations.md (Remove a resource)
+ * @see ../../../../docs/design/resource-operations.md (Remove a resource)
  */
 it.effect(
   "Removing a group grant and changing a role grant preserves the user's same-named policy",

@@ -49,7 +49,7 @@ const privateIntegration = Effect.fn("privateIntegration")(function* (
  * API Gateway rejects an integration whose link is still provisioning.
  * The stack waits for the declared link before it connects the private API.
  *
- * @see ../../../../docs/application/aws-resource-coverage.md (API Gateway V2)
+ * @see ../../../../docs/providers/aws-resource-coverage.md (API Gateway V2)
  */
 it.effect(
   "A private integration waits for its link and remains connected when the link is renamed",
@@ -146,7 +146,7 @@ const ordersApi = Effect.fn("ordersApi")(function* (registerPublicUi: boolean) {
  * Moving the orders API to internal consumers withdraws its public CORS
  * rule and the stage's old log destination and ownership tag.
  *
- * @see ../../../../docs/application/resource-operations.md (Update a resource)
+ * @see ../../../../docs/design/resource-operations.md (Update a resource)
  */
 it.effect(
   "An API and stage update confirm the internal settings and remove the old public configuration",
@@ -195,7 +195,7 @@ it.effect(
  * A failed link leaves an owned resource that a user can remove from the
  * stack. Its failure prevents creation of the private integration.
  *
- * @see ../../../../docs/application/resource-operations.md (Create a resource and Remove a resource)
+ * @see ../../../../docs/design/resource-operations.md (Create a resource and Remove a resource)
  */
 it.effect(
   "A link provisioning failure stops the private integration and leaves the failed link removable",
@@ -258,7 +258,7 @@ const declareDeployment = Effect.fn("declareDeployment")(function* (
  * The deployment's readiness and association are observable separately.
  * A description edit leaves the stage pointing to the original deployment.
  *
- * @see ../../../../docs/application/aws-resource-coverage.md (API Gateway V2)
+ * @see ../../../../docs/providers/aws-resource-coverage.md (API Gateway V2)
  */
 it.effect(
   "A deployed snapshot remains associated with its stage after a description change",
@@ -342,7 +342,7 @@ const declareRouting = Effect.fn("declareRouting")(function* (Stage: string) {
  * A routing rule selects the target stage for matching traffic from a
  * particular private domain. A new target preserves the rule's identity.
  *
- * @see ../../../../docs/application/aws-resource-coverage.md (API Gateway V2)
+ * @see ../../../../docs/providers/aws-resource-coverage.md (API Gateway V2)
  */
 it.effect(
   "A private domain's routing rule moves matching traffic to a new stage in place",

@@ -47,7 +47,7 @@ const productWithPage = Effect.fn("productWithPage")(function* (
  * changing its page ID. Removing a stack tag keeps an independently
  * assigned audit tag. Removing the declarations then removes both objects.
  *
- * @see ../../../../docs/application/resource-operations.md (Update a resource and Remove a resource)
+ * @see ../../../../docs/design/resource-operations.md (Update a resource and Remove a resource)
  */
 it.effect(
   "A stack revises a product guide, withdraws its own tag and removes the product and page",
@@ -173,7 +173,7 @@ const ordersPortal = Effect.fn("ordersPortal")(function* (
  * A portal author can revise the portal's name and withdraw a custom
  * operation label. The same page then uses the label rendered from the API.
  *
- * @see ../../../../docs/application/aws-resource-coverage.md (API Gateway V2)
+ * @see ../../../../docs/providers/aws-resource-coverage.md (API Gateway V2)
  */
 it.effect(
   "A portal revision keeps its REST reference page and restores the API's default label",

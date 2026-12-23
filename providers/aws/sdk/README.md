@@ -1,135 +1,46 @@
 # @nomoss/aws-sdk
 
-<p align="center"><img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.7/media/nomoss-logo.png" alt="Nomoss" width="168" align="middle"></p>
+<p align="center"><strong>Rolling infra gathers</strong> <img src="https://raw.githubusercontent.com/Tradedal/nomoss/v0.0.7/media/nomoss-logo.png" alt="Nomoss" width="168" align="middle"></p>
 
-`@nomoss/aws-sdk` is an experimental TypeScript SDK for [AWS](https://docs.aws.amazon.com/). The service clients validate requests and decode responses against AWS Smithy models. Use the [AWS stack provider](https://github.com/Tradedal/nomoss/tree/v0.0.12/providers/aws#readme) to declare and manage infrastructure.
+The Nomoss AWS SDK exposes [AWS service operations](../../../docs/sdk/aws-sdk-client-coverage.md) as Effects with typed results and errors. Use the [AWS provider](../README.md) to manage resources across deployments.
 
-## Support
+## Installation
 
-See [shared SDK features and wire protocols](https://github.com/Tradedal/nomoss/blob/v0.0.12/docs/application/aws-sdk-feature-support.md) and [service client coverage](https://github.com/Tradedal/nomoss/blob/v0.0.12/docs/application/aws-sdk-client-coverage.md).
-
-## Operation tracing
-
-Generated clients run through Nomoss's Effect services directly. When the application provides an Effect tracer, an AWS operation appears under the span that called it. The trace shows which attempt failed, how long the retry waited, and where time went between request preparation and response decoding. Credential resolution, signing, and HTTP use the same Effect trace. The client makes those calls directly, so tracing needs no separate AWS SDK instrumentation.
-
-For a streaming read such as `GetObject`, keep the call and body consumption in the same Effect scope. Put the parent span around both if you need to time the transfer through the last byte. The [tracing guide](https://github.com/Tradedal/nomoss/blob/v0.0.12/docs/application/tracing.md) explains how to export those spans to an OTLP collector.
-
-## Bundle size and startup
-
-The benchmark used Nomoss SDK `0.0.12`, AWS SDK v3 `3.1187.0`, and esbuild `0.27.7` on December 13, 2026. Each build calls one operation. Nomoss uses Fetch with environment credentials; AWS SDK v3 uses its default service client. Startup counts static imports. Deployment also counts modules that load on demand.
-
-| Operation | Nomoss startup / deployment (KiB) | AWS SDK v3 startup / deployment (KiB) |
-| --- | ---: | ---: |
-| S3 `HeadObject` | 351 / 372 | 312 / 401 |
-| Lambda `GetFunctionConfiguration` | 306 / 326 | 254 / 346 |
-| STS `GetCallerIdentity` | 303 / 318 | 193 / 295 |
-
-Nomoss has more startup code in all three builds. Its deployment bundles are smaller for S3 and Lambda and larger for STS.
-
-Use Effect's public module imports, such as `effect/Effect` and `effect/Schema`, when building a standalone client. With esbuild, selecting a namespace from the `effect` package root can keep its unused exports in the bundle. The SDK and the benchmark applications use the module imports so the bundler can keep only the functions they call.
-
-For deployments that use environment credentials, import the Fetch Layer from the SDK. A Node application that reads shared profiles or discovers workload credentials can add [AWS credentials](https://github.com/Tradedal/nomoss/tree/v0.0.12/providers/aws/sdk/credentials#readme).
-
-## Live request latency
-
-The same SDK versions read the same AWS resources in `us-east-1` with one credential session. After warmup, the benchmark alternated which SDK went first. Each timing includes the network round trip.
-
-| Operation | Timed pairs | Nomoss median / p95 (ms) | AWS SDK v3 median / p95 (ms) |
-| --- | ---: | ---: | ---: |
-| S3 `HeadObject` | 90 | 42 / 51 | 39 / 47 |
-| Lambda `GetFunctionConfiguration` | 30 | 117 / 170 | 107 / 156 |
-| STS `GetCallerIdentity` | 30 | 29 / 35 | 28 / 33 |
-
-## Browser support
-
-For a browser application, provide a temporary credential source to `awsClientFetchLayer` from `@nomoss/aws-sdk`. The S3 `HeadObject` integration test builds that configuration for a browser and checks that the client returns metadata for a signed request. Configure the bucket's CORS rules for the application's origin.
-
-The SDK uses the same CRC32 calculation in both runtimes.
-
-## Install
-
-Use Node.js 24 or later. The SDK runs compiled JavaScript. TypeScript uses the generated schemas to infer request and response types.
+Install the SDK and Effect in a Node.js 24 or later project:
 
 ```sh
 npm install @nomoss/aws-sdk effect@4.2.1
 ```
 
-## Configure
-
-Set `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY` through the application's environment. Include `AWS_SESSION_TOKEN` when the keys belong to a temporary session.
-
-## Examples
-
-The example calls `GetCallerIdentity` on AWS Security Token Service (STS) and returns the caller's ARN. The call is read only.
-
-### Use with Effect
-
-Save this as `whoami.mts`. The example provides `awsClientFetchLayerFromEnvironment` to supply the client's AWS settings, credentials, and HTTP transport. TypeScript checks that the program supplies those dependencies. Use `yield* whoami` to get the ARN inside another Effect program.
-
-```ts
-import { awsClientFetchLayerFromEnvironment } from "@nomoss/aws-sdk";
-import { makeSTSClient } from "@nomoss/aws-sdk/sts";
-import * as Effect from "effect/Effect";
-
-export const whoami = Effect.gen(function* () {
-  const sts = yield* makeSTSClient;
-  const identity = yield* sts.getCallerIdentity({});
-
-  return identity.Arn;
-}).pipe(Effect.provide(awsClientFetchLayerFromEnvironment));
-```
-
-### Use from TypeScript
-
-Save this as `run-whoami.mts` beside `whoami.mts`. The script prints the ARN on success. On failure it prints the error and exits with status 1.
-
-```ts
-import * as Effect from "effect/Effect";
-import { whoami } from "./whoami.mts";
-
-try {
-  console.log(await Effect.runPromise(whoami));
-} catch (error) {
-  console.error(error);
-  process.exitCode = 1;
-}
-```
-
-```sh
-node run-whoami.mts
-```
-
 ## Service imports
 
-`@nomoss/aws-sdk/s3` exports factories for individual operations. For example, `yield* makeHeadObject()` obtains a callable that reads an object's metadata using the current AWS client settings. Keep that callable for subsequent requests. Use `makeS3Client` when you need the full client, including paginators.
+Each service has its own import path. For S3, import `makeHeadObject` from `@nomoss/aws-sdk/s3` if the application only needs object metadata. Inside an Effect program, `yield* makeHeadObject()` returns a function that can handle successive requests with the same client configuration. For multiple S3 operations or paginators, import `makeS3Client` from the same module.
 
-When you only need to check which AWS identity is signing requests, import `makeGetCallerIdentity` from `@nomoss/aws-sdk/sts`. Bind it once with `yield* makeGetCallerIdentity()` and call the result with `{}` to read the account, ARN, and user ID.
+The [bundle comparison](../../../docs/benchmarks/aws-sdk.md#bundle-size-and-startup) shows how much code each workload loads at startup and how much ships with the application.
 
-`@nomoss/aws-sdk/sqs` exports `makeSQSClient` and the types for its queue operations. Import other service clients from their own paths in the same package. Provide `awsClientFetchLayerFromEnvironment` once to share AWS configuration across the clients in one Effect program.
+## Configuration
 
-Import the default credentials Layer from `@nomoss/aws-credentials`. For custom AWS settings or a custom credential provider, use `@nomoss/aws-sdk-core/config`. Shared types such as ARNs and service errors come from `@nomoss/aws-sdk-core/model`.
+Provide `awsClientFetchLayerFromEnvironment` from `@nomoss/aws-sdk` once to share configuration across service clients in an Effect program. It reads `AWS_REGION`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from the environment. Temporary credentials also require `AWS_SESSION_TOKEN`.
 
-For Kinesis `SubscribeToShard`, supply `awsClientNodeHttp2Layer` from `@nomoss/aws-http-node/http2` and a credential provider. The owning Effect scope closes the HTTP/1 and HTTP/2 connections.
+For a shared profile or workload role, supply [`awsClientConfigLayer`](credentials/README.md) from `@nomoss/aws-credentials` to `awsClientFetchLayer`. Applications that supply their own credential provider can import the configuration services from [`@nomoss/aws-sdk-core/config`](client-core/README.md).
 
-When a Node workload receives its region and credentials through `AWS_REGION`, `AWS_ACCESS_KEY_ID`, and `AWS_SECRET_ACCESS_KEY`, provide `awsClientNodeLayerFromEnvironment` from `@nomoss/aws-http-node`. It also reads `AWS_SESSION_TOKEN` for temporary credentials. Use the default credentials layer when the workload needs profile discovery or metadata credentials.
+For native HTTP on Node.js, install [`@nomoss/aws-http-node`](http-node/README.md). Its `awsClientNodeLayerFromEnvironment` reads the same environment variables. If the application already obtains credentials, pass its provider Layer to `awsClientNodeLayerWithCredentialProvider`.
 
-If the application already obtains signing credentials, pass its provider Layer to `awsClientNodeLayerWithCredentialProvider` from `@nomoss/aws-http-node`. The provider supplies the current session whenever the client signs a request. Request settings still come from the environment, and the bundle only needs the provider code the application imports.
+[Kinesis shard subscriptions](../../../docs/sdk/aws-sdk-feature-support.md#kinesis-subscriptions-and-bidirectional-bedrock-requests) require HTTP/2. Provide `awsClientNodeHttp2Layer` from `@nomoss/aws-http-node/http2` with a credential provider. Keep the Effect scope open until the application finishes with the stream.
 
-The [AWS client generation guide](https://github.com/Tradedal/nomoss/blob/v0.0.12/docs/application/generation-architecture.md#api-clients) explains how Smithy models define the client schemas and operation bindings.
+## AWS client services
 
-## Services behind an AWS call
-
-Service clients call [AwsClient](https://github.com/Tradedal/nomoss/blob/v0.0.12/providers/aws/sdk/client-core/awsClient.ts) to encode requests and decode results according to the operation model. The transport resolves the service URL and signs each attempt. The retry policy uses the decoded AWS error to decide whether to send the request again.
-
-Query operations supply their form and XML codecs, and REST XML operations supply an error reader that matches the service's modeled envelope. The SDK installs the protocol libraries required by its catalog.
+The client validates the request against the operation schema. For each attempt, the transport resolves the service URL, obtains credentials and signs the request. If AWS returns an error, the retry policy checks the decoded error before it schedules another attempt.
 
 ![AWS transport dependencies. The client configuration obtains credentials from its provider.](https://raw.githubusercontent.com/Tradedal/nomoss/dev/media/aws-sdk-request-flow.png)
 
-## How the Node credential package chooses credentials and a region
+## Credential and region selection in Node.js
+
+The following rules apply to the [default credential chain](credentials/README.md). `awsClientFetchLayerFromEnvironment` reads environment keys directly and skips profile discovery.
 
 An explicit `AWS_PROFILE` takes precedence over environment credentials. With automatic profile selection, the SDK checks for both `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` first. It uses `AWS_SESSION_TOKEN` with those keys when present. The `default` profile supplies credentials when either key is missing. `AWS_REGION` takes precedence over the region in the selected profile.
 
-A profile with `role_arn` can get source credentials from a `source_profile` or set `credential_source` to `Environment`, `EcsContainer`, or `Ec2InstanceMetadata`. The SDK uses the source credentials to assume the role through STS. Clients in the same runtime share the role session and renew it when they need fresh credentials. Run the [identity probe](https://github.com/Tradedal/nomoss/blob/v0.0.12/examples/aws/README.md) from a Nomoss checkout to check which principal signs requests.
+A profile with `role_arn` can get source credentials from a `source_profile` or set `credential_source` to `Environment`, `EcsContainer`, or `Ec2InstanceMetadata`. The SDK uses the source credentials to assume the role through STS. Clients in the same runtime share the role session and renew it when they need fresh credentials.
 
 ### Local sign-in and credential helpers
 
@@ -148,6 +59,16 @@ On ECS or EKS, `AWS_CONTAINER_CREDENTIALS_RELATIVE_URI` takes precedence over `A
 On EC2, the SDK obtains an IMDSv2 token before it reads the instance role and its credentials. Set `AWS_EC2_METADATA_SERVICE_ENDPOINT_MODE=IPv6` to use the IPv6 metadata address.
 
 In a Lambda handler, leave `AWS_PROFILE` unset to use the function's execution role. [Lambda sets the region and temporary credentials in the environment](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html#configuration-envvars-runtime), so the same Layer can sign requests with the execution role credentials.
+
+## Browser support
+
+For a browser application, provide a temporary credential source to `awsClientFetchLayer` from `@nomoss/aws-sdk`. The S3 `HeadObject` integration test builds that configuration for a browser and checks that the client returns metadata for a signed request. Configure the bucket's CORS rules for the application's origin.
+
+## Operation tracing
+
+With an Effect tracer in the application runtime, each AWS operation appears beneath the span that called it. Expand the operation to inspect credential lookup, signing, HTTP requests and response decoding. For a retry, the trace identifies the failed attempt and the delay before the next request.
+
+For a streaming read such as `GetObject`, keep the call and body consumption in the same Effect scope. Put the parent span around both if you need to time the transfer through the last byte. The [tracing guide](../../../docs/operations/tracing.md) explains how to export those spans to an OTLP collector.
 
 ## License
 

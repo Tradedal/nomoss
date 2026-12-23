@@ -261,7 +261,7 @@ export class StripeResourcePolicy extends Context.Service<StripeResourcePolicy>(
        * deletion response for the saved ID. Authorization, transport, and
        * validation failures leave the record available for a retry.
        *
-       * @see ../../../../docs/application/resource-operations.md (Read a saved resource)
+       * @see ../../../../docs/design/resource-operations.md (Read a saved resource)
        */
       const readOwned = Effect.fn("StripeResourcePolicy.readOwned")(function* <
         Props extends object,

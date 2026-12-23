@@ -27,7 +27,7 @@ const repositoryUri = "123456789012.dkr.ecr.us-east-1.amazonaws.com/team/jobs";
  * The images stack needs both outputs before it can publish its configuration.
  * The SNS topic supplies its own read while ECR supports later policy updates.
  *
- * @see ../../../../docs/application/resource-operations.md (Adopt an existing AWS resource by ARN)
+ * @see ../../../../docs/design/resource-operations.md (Adopt an existing AWS resource by ARN)
  */
 it.effect(
   "A stack adopts a topic and repository, then locks image tags at the adopted URI",

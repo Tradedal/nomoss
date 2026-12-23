@@ -581,7 +581,7 @@ it.effect(
  * TagResource after UntagResource succeeds. Read the tags at the original
  * ARN after apply fails and again after retry with permission to write.
  *
- * @see ../../../../docs/application/resource-operations.md (Update a resource)
+ * @see ../../../../docs/design/resource-operations.md (Update a resource)
  */
 it.effect(
   "Retrying a Lambda tag update adds the new tag and preserves unrelated tags after a partial failure",

@@ -19,7 +19,7 @@ Use Effect's `CodeDocument.Type` and `CodeDocument.runtime` as generated. Share 
 ## Completed work
 
 - [x] The generator compiles each resource's declaration and request schemas together. Both use the same generated validators while keeping separate public input schemas. Commit `01ffcd6` reduced the batch by 50,193 lines, including the new validator files. [PaymentIntent inputs](../src/providers/stripe/client/generated/resourceInputs/StripePaymentIntentPropsSchema.ts) · [Generator tests](../tests/stripe/stripeClientGenerator.test.ts)
-- [x] The published clients retain named operation input, success, and error contracts. Grouped models preserve recursive validation, and application workflow tests use the production declarations and shared Layer. [Generation architecture](../docs/application/generation-architecture.md)
+- [x] The published clients retain named operation input, success, and error contracts. Grouped models preserve recursive validation, and application workflow tests use the production declarations and shared Layer. [Generation architecture](../docs/design/generation-architecture.md)
 
 ## Tasks
 
